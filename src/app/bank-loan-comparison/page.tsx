@@ -1,5 +1,5 @@
 import React from 'react'
-import Loan_Comparison from './Loan_Comparison'
+import Loan_Comparison from './bank-Loan_Comparison'
 
 export default function page() {
     return (

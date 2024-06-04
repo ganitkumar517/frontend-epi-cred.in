@@ -1,5 +1,5 @@
 'use client'
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import OutlinedInput from '@mui/material/OutlinedInput';
 import InputLabel from '@mui/material/InputLabel';
 import MenuItem from '@mui/material/MenuItem';
@@ -22,9 +22,10 @@ const MenuProps = {
 interface MultiSelectBarProps {
     data: string[];
     title: string;
+    setData: () => void;
 }
 
-const MultiSelectBar: React.FC<MultiSelectBarProps> = ({ data, title }) => {
+const MultiSelectBar: React.FC<MultiSelectBarProps> = ({ data, title, setData }) => {
     const [personName, setPersonName] = useState<string[]>([]);
 
     const handleChange = (event: SelectChangeEvent<typeof personName>) => {
@@ -36,6 +37,10 @@ const MultiSelectBar: React.FC<MultiSelectBarProps> = ({ data, title }) => {
         );
     };
 
+    useEffect(() => {
+        setData(personName)
+    }, [personName])
+    console.log(personName, "this")
     return (
         <div>
             <FormControl sx={{ m: 1, width: 300, marginLeft: 0 }}>

@@ -57,7 +57,7 @@ const BankListTable: React.FC<BankTable> = ({ headers, data }) => {
                         </TableRow>
                     </TableHead>
                     <TableBody>
-                        {data ? (
+                        {data && data.length > 0 ? (
                             data?.map((row: any, rowIndex) => (
                                 <StyledTableRow key={rowIndex} >
                                     {headers.map((header, colIndex) => (

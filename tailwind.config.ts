@@ -164,7 +164,13 @@ const config: Config = {
       borderRadius: {
         10: "10px",
       },
-      
+      boxShadow: {
+        'custom': '0px 8px 48px 0px rgba(227, 71, 49, 0.16)',
+        'faq': '0px 20px 50px 0px rgba(227, 71, 49, 0.08)',
+      },
+      backgroundImage: {
+        'custom-gradient': 'linear-gradient(180deg, rgba(227, 71, 49, 0.05) 0%, rgba(18, 20, 29, 0.05) 100%)',
+      },
     },
   },
   plugins: [],

@@ -1,0 +1,14 @@
+import React from 'react'
+import BannerImage from '../../../public/image/banner.svg'
+import Image from 'next/image'
+export default function LandingPage() {
+    return (
+        <div className='bg-gradient-to-b from-[rgba(227,71,49,0.05)] to-[rgba(0,0,0,0.05)] h-[503px] pt-16 pl-24 flex justify-between '>
+            <div >
+                <h1 className='font-bold text-7xl w-[893px]'>Fund your study abroad dream in <span className='text-primary-300'>2 days</span></h1>
+                <button className='bg-primary-300 p-4 rounded-10 mt-32'>Explore Best Loan Offers</button>
+            </div>
+            <Image src={BannerImage} />
+        </div>
+    )
+}

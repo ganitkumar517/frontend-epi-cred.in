@@ -1,0 +1,21 @@
+import React from 'react'
+import Heading from './Heading'
+import SessionForm from './SessionForm'
+import ExpertIcon from '../../../public/image/Expert-icon.svg'
+import Image from 'next/image'
+
+export default function BookSession() {
+    return (
+        <div className='py-16 px-60 bg-primary-75 flex flex-col items-center'>
+            <div className="bg-[#FFFFFF]  pl-20 pr-5 py-10 rounded-10 w-[980px]">
+                <Heading startText={"Book a live counselling session, For "} endText={"Free !"} />
+                <div className='mt-14'>
+                    <div className='flex items-center justify-between gap-20'>
+                        <SessionForm />
+                        <Image src={ExpertIcon} />
+                    </div>
+                </div>
+            </div>
+        </div>
+    )
+}

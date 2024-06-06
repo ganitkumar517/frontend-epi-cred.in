@@ -13,3 +13,21 @@
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
+  .animation {
+    will-change: transform;
+    animation: scroll 10s linear infinite;
+}
+
+@keyframes scroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+.logo {
+    width: auto;
+    height: auto; /* Set appropriate height */
+}

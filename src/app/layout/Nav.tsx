@@ -1,0 +1,31 @@
+'use client'
+import Image from 'next/image'
+import React from 'react'
+import Logo from '../../../public/image/Logo.svg'
+
+export default function Nav({ children }) {
+    return (
+        <div>
+            <div className='flex justify-between px-24 py-4 bg-[#FFFFFF] shadow-custom'>
+                <div>
+                    <Image src={Logo} />
+                </div>
+                <div className='flex items-center gap-6'>
+                    <nav >
+                        <ul className='flex gap-4 font-bold text-base'>
+                            <li >Our Services</li>
+                            <li >Tools</li>
+                            <li >Resources</li>
+                            <li >Loans</li>
+                            <li >Contact</li>
+                        </ul>
+                    </nav>
+                    <button className='px-4 py-2 bg-primary-300 rounded-10'>
+                        Apply Now
+                    </button>
+                </div>
+            </div >
+            {children}
+        </div >
+    )
+}

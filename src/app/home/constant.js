@@ -1,52 +1,52 @@
-export const toolCarousel = [
-    {
-        "image": "../../../public/image/Logo.svg",
-        "title": "Item One",
-        "description": "Description for item one.",
-        "buttonText": "Read More"
-    },
-    {
-        "image": "../../../public/image/Logo.svg",
-        "title": "Item Two",
-        "description": "Description for item two.",
-        "buttonText": "Read More"
-    },
-    {
-        "image": "../../../public/image/Logo.svg",
-        "title": "Item Three",
-        "description": "Description for item three.",
-        "buttonText": "Read More"
-    },
-    {
-        "image": "../../../public/image/Logo.svg",
-        "title": "Item Four",
-        "description": "Description for item four.",
-        "buttonText": "Read More"
-    }, {
-        "image": "../../../public/image/Logo.svg",
-        "title": "Item One",
-        "description": "Description for item one.",
-        "buttonText": "Read More"
-    },
-    {
-        "image": "../../../public/image/Logo.svg",
-        "title": "Item Two",
-        "description": "Description for item two.",
-        "buttonText": "Read More"
-    },
-    {
-        "image": "../../../public/image/Logo.svg",
-        "title": "Item Three",
-        "description": "Description for item three.",
-        "buttonText": "Read More"
-    },
-    {
-        "image": "../../../public/image/Logo.svg",
-        "title": "Item Four",
-        "description": "Description for item four.",
-        "buttonText": "Read More"
-    }
-]
+// export const toolCarousel = [
+//     {
+//         "image": "../../../public/image/Logo.svg",
+//         "title": "Item One",
+//         "description": "Description for item one.",
+//         "buttonText": "Read More"
+//     },
+//     {
+//         "image": "../../../public/image/Logo.svg",
+//         "title": "Item Two",
+//         "description": "Description for item two.",
+//         "buttonText": "Read More"
+//     },
+//     {
+//         "image": "../../../public/image/Logo.svg",
+//         "title": "Item Three",
+//         "description": "Description for item three.",
+//         "buttonText": "Read More"
+//     },
+//     {
+//         "image": "../../../public/image/Logo.svg",
+//         "title": "Item Four",
+//         "description": "Description for item four.",
+//         "buttonText": "Read More"
+//     }, {
+//         "image": "../../../public/image/Logo.svg",
+//         "title": "Item One",
+//         "description": "Description for item one.",
+//         "buttonText": "Read More"
+//     },
+//     {
+//         "image": "../../../public/image/Logo.svg",
+//         "title": "Item Two",
+//         "description": "Description for item two.",
+//         "buttonText": "Read More"
+//     },
+//     {
+//         "image": "../../../public/image/Logo.svg",
+//         "title": "Item Three",
+//         "description": "Description for item three.",
+//         "buttonText": "Read More"
+//     },
+//     {
+//         "image": "../../../public/image/Logo.svg",
+//         "title": "Item Four",
+//         "description": "Description for item four.",
+//         "buttonText": "Read More"
+//     }
+// ]
 
 export const breakPoints = [
     { width: 1, itemsToShow: 1 },
@@ -110,3 +110,128 @@ export const studentReviews = [
         "country": "India"
     }
 ];
+
+export const countries = [
+    {
+        "name": "Australia",
+        "image": "/country-image/Australia.svg"
+    },
+    {
+        "name": "Canada",
+        "image": "/country-image/Canada.svg"
+    },
+    {
+        "name": "France",
+        "image": "/country-image/France.svg"
+    },
+    {
+        "name": "Germany",
+        "image": "/country-image/Germany.svg"
+    },
+    {
+        "name": "Ireland",
+        "image": "/country-image/Ireland.svg"
+    },
+    {
+        "name": "Japan",
+        "image": "/country-image/Japan.svg"
+    },
+    {
+        "name": "UK",
+        "image": "/country-image/UK.svg"
+    },
+    {
+        "name": "US",
+        "image": "/country-image/US.svg"
+    }
+]
+
+export const loanPartners = [
+    { "name": "Auxilo Bank", "logo": "/bank-logo/auxilo.svg" },
+    { "name": "Avanse", "logo": "/bank-logo/avanse.svg" },
+    { "name": "IDFC", "logo": "/bank-logo/idfc.svg" },
+    { "name": "Propelld", "logo": "/bank-logo/propelld.svg" },
+    { "name": "Prodigy", "logo": "/bank-logo/prodigy.svg" },
+    { "name": "Bank Of Baroda", "logo": "/bank-logo/bob.svg" }
+]
+
+export const toolCarousel = [
+    {
+        "title": "Education",
+        "description": "Education Description",
+        "buttonText": "Learn More",
+        "image": "/services/Education-icon.svg"
+    },
+    {
+        "title": "Bank Account",
+        "description": "Bank Account Description",
+        "buttonText": "Learn More",
+        "image": "/services/Bank-acc-icon.svg"
+    },
+    {
+        "title": "Scholarship",
+        "description": "Scholarship Description",
+        "buttonText": "Learn More",
+        "image": "/services/Scholarship-icon.svg"
+    },
+    {
+        "title": "Block Account",
+        "description": "Block Account Description",
+        "buttonText": "Learn More",
+        "image": "/services/Block-acc-icon.svg"
+    },
+    {
+        "title": "GIC",
+        "description": "GIC Description",
+        "buttonText": "Learn More",
+        "image": "/services/GIC-icon.svg"
+    },
+    {
+        "title": "Admission",
+        "description": "Admission Description",
+        "buttonText": "Learn More",
+        "image": "/services/Admission-icon.svg"
+    },
+    {
+        "title": "Credit Card",
+        "description": "Credit Card Description",
+        "buttonText": "Learn More",
+        "image": "/services/Credit-card-icon.svg"
+    },
+    {
+        "title": "Accomodation",
+        "description": "Accomodation Description",
+        "buttonText": "Learn More",
+        "image": "/services/Accomdation.svg"
+    },
+    {
+        "title": "Forex Card",
+        "description": "Forex Card Description",
+        "buttonText": "Learn More",
+        "image": "/services/Forex-card-icon.svg"
+    },
+    {
+        "title": "Insurance",
+        "description": "Insurance Description",
+        "buttonText": "Learn More",
+        "image": "/services/Insurance-icon.svg"
+    },
+    {
+        "title": "Forex Transfers",
+        "description": "Forex Transfers Description",
+        "buttonText": "Learn More",
+        "image": "/services/Forex-transfer-icon.svg"
+    },
+    {
+        "title": "Flight Ticket",
+        "description": "Flight Ticket Description",
+        "buttonText": "Learn More",
+        "image": "/services/Flight-tickets.svg"
+    },
+    {
+        "title": "Sim Card",
+        "description": "Sim Card Description",
+        "buttonText": "Learn More",
+        "image": "/services/Sim-card-icon.svg"
+    }
+]

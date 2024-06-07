@@ -1,11 +1,6 @@
-import React from 'react'
-import AuxiloBank from '../../../public/bank-logo/auxilo.svg'
-import Avanse from '../../../public/bank-logo/avanse.svg'
-import Bob from '../../../public/bank-logo/bob.svg'
-import Idfc from '../../../public/bank-logo/idfc.svg'
-import Prodigy from '../../../public/bank-logo/prodigy.svg'
-import Propelld from '../../../public/bank-logo/propelld.svg'
-import Image from 'next/image'
+import React from 'react';
+import Image from 'next/image';
+import { loanPartners } from './constant';
 
 export default function OurLoanPartners() {
     return (
@@ -14,27 +9,17 @@ export default function OurLoanPartners() {
                 Our loan <span className='text-primary-300 ml-1'>partners</span>
             </span>
             <div className='flex justify-evenly animation gap-28 '>
-                <Image src={AuxiloBank} alt="Auxilo Bank" className="logo" />
-                <Image src={Avanse} alt="Avanse" className="logo" />
-                <Image src={Idfc} alt="IDFC" className="logo" />
-                <Image src={Propelld} alt="Propelld" className="logo" />
-                <Image src={Prodigy} alt="Prodigy" className="logo" />
-                <Image src={Bob} alt="Bank Of Baroda" className="logo" />
-                <Image src={AuxiloBank} alt="Auxilo Bank" className="logo" />
-                <Image src={Avanse} alt="Avanse" className="logo" />
-                <Image src={Idfc} alt="IDFC" className="logo" />
-                <Image src={Propelld} alt="Propelld" className="logo" />
-                <Image src={Prodigy} alt="Prodigy" className="logo" />
-                <Image src={Bob} alt="Bank Of Baroda" className="logo" />
-                <Image src={AuxiloBank} alt="Auxilo Bank" className="logo" />
-                <Image src={Avanse} alt="Avanse" className="logo" />
-                <Image src={Idfc} alt="IDFC" className="logo" />
-                <Image src={Propelld} alt="Propelld" className="logo" />
-                <Image src={Prodigy} alt="Prodigy" className="logo" />
-                <Image src={Bob} alt="Bank Of Baroda" className="logo" />
-                <Image src={AuxiloBank} alt="Auxilo Bank" className="logo" />
-
+                {loanPartners.map((partner, index) => (
+                    <Image key={index} src={partner.logo} alt={partner.name} width={170} height={60} className="logo" />
+                ))}
+                {loanPartners.map((partner, index) => (
+                    <Image key={index} src={partner.logo} alt={partner.name} width={170} height={60} className="logo" />
+                ))}
+                {loanPartners.map((partner, index) => (
+                    <Image key={index} src={partner.logo} alt={partner.name} width={170} height={60} className="logo" />
+                ))}
+                <Image src={loanPartners[0].logo} alt={loanPartners[0].name} width={170} height={60} className="logo" />
             </div>
         </div>
-    )
+    );
 }

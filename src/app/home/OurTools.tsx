@@ -1,12 +1,13 @@
 'use client'
-import React from 'react'
-import Image from 'next/image'
+import React from 'react';
+import Image from 'next/image';
 import Carousel from 'react-elastic-carousel';
 import { breakPoints, toolCarousel } from './constant';
+
 export default function OurTools() {
-    const carouselContent = (item: any) => (
+    const carouselContent = (item) => (
         <div className='flex flex-col justify-between items-center h-full text-white p-4'>
-            <Image src={item.image} alt={item.title} width={150} height={100} />
+            <Image src={item.image} alt={item.title} width={150} height={100} className='pt-10' />
             <div className='flex flex-col gap-4 text-center text-black'>
                 <h2 className='font-bold text-3xl'>{item.title}</h2>
                 <p className='text-xl'>{item.description}</p>
@@ -14,6 +15,7 @@ export default function OurTools() {
             <button className='bg-primary-300 py-3 px-6 rounded-10 w-full'>{item.buttonText}</button>
         </div>
     );
+
     return (
         <div className='bg-[#15294B] p-20'>
             <div className='text-center mb-16'>
@@ -32,5 +34,5 @@ export default function OurTools() {
                 </Carousel>
             </div>
         </div>
-    )
+    );
 }

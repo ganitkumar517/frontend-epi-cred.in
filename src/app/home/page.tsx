@@ -7,6 +7,8 @@ import ImpactNumbers from './ImpactNumbers'
 import Services from './Services'
 import FAQ from './FAQ'
 import BookSession from './BookSession'
+import OurTools from './OurTools'
+import StudentStories from './StudentStories'
 
 export default function page() {
     return (
@@ -22,6 +24,8 @@ export default function page() {
             <OurLoanPartners />
             <DreamDestination />
             <ImpactNumbers />
+            <OurTools />
+            <StudentStories />
             <Services />
             <FAQ />
             <BookSession />

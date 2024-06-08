@@ -159,6 +159,18 @@ const Footer = () => {
                     </Grid>
                 ))}
             </Grid>
+            <hr className='h-0.5 bg-[#3A3A3A] my-10'></hr>
+            <Grid item xs={12} sm={6} md={2} className='flex gap-4 text-primary-300'>
+                <Typography className="cursor-pointer hover:underline">
+                    Terms & Conditions
+                </Typography>
+                <Typography className="cursor-pointer hover:underline" onClick={() => navigateTo('#')}>
+                    Privacy Policy
+                </Typography>
+                <Typography className="cursor-pointer hover:underline" onClick={() => navigateTo('#')}>
+                    Our Policies
+                </Typography>
+            </Grid>
         </Box>
     );
 };

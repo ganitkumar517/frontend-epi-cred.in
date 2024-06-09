@@ -35,3 +35,16 @@
     background-color: #F51616; 
     color: white; 
   }
+
+  @keyframes moveAirplane {
+    0% {
+      left: -20%;
+    }
+    100% {
+      left: 95%;
+    }
+  }
+  
+  .animate-airplane {
+    animation: moveAirplane 10s linear forwards;
+  }

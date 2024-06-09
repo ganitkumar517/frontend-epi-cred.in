@@ -235,3 +235,31 @@ export const toolCarousel = [
         "image": "/services/Sim-card-icon.svg"
     }
 ]
+
+export const HowItWorksCards = [
+    {
+        "image": "/HowItWorks/check-loan-eligibilty.svg",
+        "title": "Check loan eligibility",
+        "description": "Check your loan eligibility with easy and simple steps."
+    },
+    {
+        "image": "/HowItWorks/document.svg",
+        "title": "Submit your documents for verification",
+        "description": "Upload your documents in easy steps to get them verified from bank."
+    },
+    {
+        "image": "/HowItWorks/loan-approval.svg",
+        "title": "Get loan approval & sanctioned in 2 days",
+        "description": "Get your loan amount disbursed in very less time."
+    },
+    {
+        "image": "/HowItWorks/talk-to-expert.svg",
+        "title": "Talk to our loan experts",
+        "description": "Talk with our loan experts for detailed guidance."
+    },
+    {
+        "image": "/HowItWorks/interest-rate.svg",
+        "title": "Choose from best interest rates",
+        "description": "Our experts try their best to get loan on best interest rates for you."
+    }
+]

@@ -1,0 +1,59 @@
+import React from 'react';
+import Image from 'next/image';
+import AirPlane from '../../../public/image/Airplane.svg';
+import { HowItWorksCards } from './constant';
+import Arrow from '../../../public/HowItWorks/rightArrow.svg'
+import StopPoint from '../../../public/HowItWorks/StopPoint.svg';
+
+const Card = ({ image, title, description }) => (
+    <div className="w-52 h-52 bg-white flex flex-col items-center justify-center shadow-lg m-4 rounded-10 border border-primary-75 p-2 text-start">
+        <Image src={image} alt={title} width={100} height={100} className="mb-4" />
+        <div className='flex items-center justify-center w-full gap-1 mb-2'>
+            <h3 className="font-bold text-xs ">{title}</h3>
+            <Image src={Arrow} />
+        </div>
+        <p className="text-[8px]">{description}</p>
+    </div>
+);
+
+const HowItWorks = () => {
+    return (
+        <div className='bg-[#15294B] flex flex-col gap-20 py-12' style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}>
+            <div className='text-center'>
+                <span className='font-bold text-4xl text-white'>
+                    {"How it"}
+                    <span className='text-primary-300 ml-2'>{"works ?"}</span>
+                </span>
+            </div>
+            <div className="flex flex-col px-40">
+                <div className="flex justify-between">
+                    {HowItWorksCards.slice(0, 3).map((card, index) => (
+                        <div className='relative'>
+                            <Card key={index} image={card.image} title={card.title} description={card.description} />
+                            <Image src={StopPoint} className='absolute -bottom-10 z-50 left-24' />
+                        </div>
+                    ))}
+                </div>
+
+                <div className='relative my-8'>
+                    <hr className="w-full h-2 rounded-10 bg-primary-200 " />
+                    <Image src={AirPlane} className='absolute -bottom-[72px] animate-airplane' />
+                </div>
+
+                <div className="flex items-center justify-evenly">
+                    {HowItWorksCards.slice(3).map((card, index) => (
+                        <div className='relative'>
+                            <Card key={index} image={card.image} title={card.title} description={card.description} />
+                            <Image src={StopPoint} className='absolute -top-[72px] z-50 left-24' />
+                        </div>
+                    ))}
+                </div>
+            </div>
+            <div className='flex justify-center w-full'>
+                <button className='bg-primary-300 py-4 w-[260px] rounded-10 text-white'>Apply Now</button>
+            </div>
+        </div>
+    );
+};
+
+export default HowItWorks;

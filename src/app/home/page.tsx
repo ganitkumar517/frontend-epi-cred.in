@@ -9,6 +9,7 @@ import FAQ from './FAQ'
 import BookSession from './BookSession'
 import OurTools from './OurTools'
 import StudentStories from './StudentStories'
+import HowItWorks from './HowItWorks'
 
 export default function page() {
     return (
@@ -23,6 +24,7 @@ export default function page() {
             </div>
             <OurLoanPartners />
             <DreamDestination />
+            <HowItWorks />
             <ImpactNumbers />
             <OurTools />
             <StudentStories />

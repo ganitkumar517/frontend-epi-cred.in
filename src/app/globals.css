@@ -8,3 +8,9 @@
     padding: 4rem;
     text-align: center;
   }
+
+  #outlined-select-currency{
+    display: flex;
+    gap: 2;
+    align-items: center;
+  }

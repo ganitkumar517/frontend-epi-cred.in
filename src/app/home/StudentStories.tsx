@@ -6,6 +6,8 @@ import { breakPoints, studentReviews, toolCarousel } from './constant';
 import PlayCircleIcon from '@mui/icons-material/PlayCircle';
 import StudentPic from '../../../public/image/student.png'
 import StarIcon from '@mui/icons-material/Star';
+import HighLighter from '../../../public/vectors/StudentReviewHighlighter.svg'
+
 export default function StudentStories() {
     const carouselContent = (item: any) => (
         <div className='flex flex-col justify-between items-center text-black h-full  p-4'>
@@ -39,11 +41,13 @@ export default function StudentStories() {
     );
     return (
         <div className='bg-primary-50 pt-16 pb-32 px-20 mt-16'>
-            <div className='text-center mb-16'>
+            <div className='text-center mb-16 relative'>
                 <span className='font-bold text-4xl text-white'>
                     {"Inspiring stories of our"}
                     <span className='text-primary-300 ml-2'>{"students"}</span>
                 </span>
+                <Image src={HighLighter} className='absolute right-12 -top-14' />
+
             </div>
             <div>
                 <Carousel breakPoints={breakPoints}>

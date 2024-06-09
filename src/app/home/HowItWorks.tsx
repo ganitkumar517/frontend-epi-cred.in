@@ -4,7 +4,7 @@ import AirPlane from '../../../public/image/Airplane.svg';
 import { HowItWorksCards } from './constant';
 import Arrow from '../../../public/HowItWorks/rightArrow.svg'
 import StopPoint from '../../../public/HowItWorks/StopPoint.svg';
-
+import HighLighter from '../../../public/vectors/HowItWorkHighlighter.svg'
 const Card = ({ image, title, description }) => (
     <div className="w-52 h-52 bg-white flex flex-col items-center justify-center shadow-lg m-4 rounded-10 border border-primary-75 p-2 text-start">
         <Image src={image} alt={title} width={100} height={100} className="mb-4" />
@@ -19,11 +19,12 @@ const Card = ({ image, title, description }) => (
 const HowItWorks = () => {
     return (
         <div className='bg-[#15294B] flex flex-col gap-20 py-12' style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}>
-            <div className='text-center'>
+            <div className='text-center relative'>
                 <span className='font-bold text-4xl text-white'>
                     {"How it"}
                     <span className='text-primary-300 ml-2'>{"works ?"}</span>
                 </span>
+                <Image src={HighLighter} className='absolute right-[37%] -top-2' />
             </div>
             <div className="flex flex-col px-40">
                 <div className="flex justify-between">

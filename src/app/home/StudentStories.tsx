@@ -46,7 +46,7 @@ export default function StudentStories() {
                     {"Inspiring stories of our"}
                     <span className='text-primary-300 ml-2'>{"students"}</span>
                 </span>
-                <Image src={HighLighter} className='absolute right-12 -top-14' />
+                <Image src={HighLighter} className='absolute right-[31%] -top-14' />
 
             </div>
             <div>

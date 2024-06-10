@@ -24,7 +24,7 @@ const HowItWorks = () => {
                     {"How it"}
                     <span className='text-primary-300 ml-2'>{"works ?"}</span>
                 </span>
-                <Image src={HighLighter} className='absolute right-[37%] -top-2' />
+                <Image src={HighLighter} className='absolute right-[44%] -top-2' />
             </div>
             <div className="flex flex-col px-40">
                 <div className="flex justify-between">

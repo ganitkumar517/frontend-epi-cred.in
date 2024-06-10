@@ -23,7 +23,7 @@ export default function OurTools() {
                     {"Our"}
                     <span className='text-primary-300 ml-2'>{"tools"}</span>
                 </span>
-                <Image src={HighLighter} className='absolute right-[40%] -top-2' />
+                <Image src={HighLighter} className='absolute right-[44%] -top-2' />
             </div>
             <div>
                 <Carousel breakPoints={breakPoints}>

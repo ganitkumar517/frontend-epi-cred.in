@@ -9,7 +9,7 @@ export default function ImpactNumbers() {
     return (
         <div className='mt-10 bg-neutral-50 py-16 px-20'>
             <div className='text-center mb-28'>
-                <Heading startText={"Impactful numbers of"} endText={"EpiCred"} HighLighterComponent={<Image src={HighLighter} className='absolute right-28 -top-20' />} />
+                <Heading startText={"Impactful numbers of"} endText={"EpiCred"} HighLighterComponent={<Image src={HighLighter} className='absolute right-[34%] -top-20' />} />
                 <p className='text-xl mt-4'>Turning your study abroad dream into reality </p>
             </div>
             <div className='flex justify-center items-center gap-16'>

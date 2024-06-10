@@ -14,12 +14,23 @@ import {
 import PeopleAltIcon from '@mui/icons-material/PeopleAlt';
 
 export default function SessionForm() {
-    const [countryCode, setCountryCode] = React.useState('+91');
+    const [countryCode, setCountryCode] = React.useState('IN');
 
     const handleSubmit = (event) => {
         event.preventDefault();
         // Handle form submission
     };
+
+    const renderMenuItem = (currency) => (
+        <MenuItem key={currency.code} value={currency.code} className='flex'>
+            <img
+                src={`https://flagsapi.com/${currency.code.toUpperCase()}/flat/24.png`}
+                alt={`${currency.countryCode} flag`}
+                style={{ marginRight: "10px", width: "24px", height: "24px" }}
+            />
+            {currency.countryCode}
+        </MenuItem>
+    );
 
     return (
         <Box component="form" onSubmit={handleSubmit} sx={{ mt: 3 }}>
@@ -49,15 +60,12 @@ export default function SessionForm() {
                         <InputLabel id="country-code-label">Country Code</InputLabel>
                         <Select
                             labelId="country-code-label"
-                            id="country-code"
+                            id="outlined-select-currency"
                             value={countryCode}
                             label="Country Code"
                             onChange={(event) => setCountryCode(event.target.value)}
                         >
-                            <MenuItem value="+91">+91 (IN)</MenuItem>
-                            <MenuItem value="+1">+1 (US)</MenuItem>
-                            <MenuItem value="+44">+44 (UK)</MenuItem>
-                            {/* Add more country codes as needed */}
+                            {renderMenuItem({ "code": "IN", "countryCode": "+91" })}
                         </Select>
                     </FormControl>
                 </Grid>

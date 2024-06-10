@@ -48,3 +48,9 @@
   .animate-airplane {
     animation: moveAirplane 10s linear forwards;
   }
+
+  #outlined-select-currency{
+    display: flex;
+    gap: 2;
+    align-items: center;
+  }

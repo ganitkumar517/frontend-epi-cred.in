@@ -8,6 +8,7 @@ import PlayCircleIcon from '@mui/icons-material/PlayCircle';
 import StudentPic from '../../../public/image/student.png'
 import StarIcon from '@mui/icons-material/Star';
 import HighLighter from '../../../public/vectors/StudentReviewHighlighter.svg'
+import Heading from './Heading';
 
 const responsiveOptions: CarouselResponsiveOption[] = [
     {
@@ -68,12 +69,7 @@ export default function OurTools() {
     return (
         <div className='bg-primary-50 pt-16 pb-32 px-20 mt-16'>
             <div className='text-center mb-16 relative'>
-                <span className='font-bold text-4xl'>
-                    {"Inspiring stories of our"}
-                    <span className='text-primary-300 ml-2'>{"students"}</span>
-                </span>
-                <Image src={HighLighter} className='absolute right-[28%] -top-14' />
-
+                <Heading startText={"Inspiring stories of our"} endText={"students"} HighLighterComponent={<Image src={HighLighter} className='absolute -right-14 -top-14' />} />
             </div>
             <div>
                 <Carousel value={studentReviews} numVisible={3} numScroll={1} responsiveOptions={responsiveOptions} className="custom-carousel" circular autoplayInterval={3000} itemTemplate={carouselContent} />

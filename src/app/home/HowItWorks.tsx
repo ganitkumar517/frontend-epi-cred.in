@@ -48,12 +48,12 @@ const HowItWorks = () => {
 
     return (
         <div ref={componentRef} className='bg-[#15294B] flex flex-col gap-20 py-12' style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}>
-            <div className='text-center relative'>
-                <span className='font-bold text-4xl text-white'>
+            <div className='text-center'>
+                <span className='font-bold text-4xl text-white relative'>
                     {"How it"}
                     <span className='text-primary-300 ml-2'>{"works ?"}</span>
+                    <Image src={HighLighter} className='absolute right-[5%] -top-2' />
                 </span>
-                <Image src={HighLighter} className='absolute right-[44%] -top-2' />
             </div>
             <div className="flex flex-col px-40">
                 <div className="flex justify-between">

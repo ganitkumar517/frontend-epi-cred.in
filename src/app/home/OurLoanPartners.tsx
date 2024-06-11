@@ -6,7 +6,7 @@ import Heading from './Heading';
 export default function OurLoanPartners() {
     return (
         <div className='flex justify-center flex-col text-center gap-24 bg-[#F5F6F7] py-14 w-full overflow-hidden'>
-            <Heading startText={"Our loan"} endText={"partners"} HighLighterComponent={<Image src={HighLighter} className='absolute right-[38%] -bottom-4' />} />
+            <Heading startText={"Our loan"} endText={"partners"} HighLighterComponent={<Image src={HighLighter} className='absolute left-[95%] -bottom-4' />} />
             <div className='flex justify-evenly animation gap-28 '>
                 {loanPartners.map((partner, index) => (
                     <Image key={index} src={partner.logo} alt={partner.name} width={170} height={60} className="logo" />

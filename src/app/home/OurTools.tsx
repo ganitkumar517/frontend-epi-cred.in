@@ -45,12 +45,13 @@ export default function OurTools() {
 
     return (
         <div className='bg-[#15294B] p-20'>
-            <div className='text-center mb-16 relative'>
-                <span className='font-bold text-4xl text-white'>
+            <div className='text-center mb-16'>
+                <span className='font-bold text-4xl text-white relative'>
                     {"Our"}
                     <span className='text-primary-300 ml-2'>{"tools"}</span>
+                    <Image src={HighLighter} alt="Highlighter" className='absolute right-0 -top-2' />
+
                 </span>
-                <Image src={HighLighter} alt="Highlighter" className='absolute right-[44%] -top-2' />
             </div>
             <div>
                 <Carousel value={toolCarousel} numVisible={3} numScroll={1} responsiveOptions={responsiveOptions} className="custom-carousel" circular autoplayInterval={3000} itemTemplate={carouselContent} />

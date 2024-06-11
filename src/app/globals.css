@@ -49,6 +49,34 @@
     animation: moveAirplane 10s linear forwards;
   }
 
+  @keyframes moveAirplane {
+    0% {
+      left: -20%;
+    }
+    100% {
+      left: 95%;
+    }
+  }
+  
+  .animate-airplane {
+    animation: moveAirplane 8s linear forwards;
+  }
+  
+  .animated-hr {
+    background: linear-gradient(to right, #e63018 0%, #e63018 50%, #F4B4AB 50%, #F4B4AB 100%);
+    background-size: 200% 100%;
+    animation: changeColor 8s linear forwards;
+  }
+  
+  @keyframes changeColor {
+    0% {
+      background-position: 110% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
   #outlined-select-currency{
     display: flex;
     gap: 2;

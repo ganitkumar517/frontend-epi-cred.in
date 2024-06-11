@@ -54,3 +54,25 @@
     gap: 2;
     align-items: center;
   }
+
+  .p-carousel-next,
+.p-carousel-prev {
+    background-color: #F51616;
+    color: white; 
+    border-radius: 50%; 
+    width: 50px; 
+    height: 50px; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.p-carousel-next:hover,
+.p-carousel-prev:hover {
+    background-color: #0056b3;
+}
+.p-carousel-next-icon,
+.p-carousel-prev-icon {
+    width: 20px;
+    height: 20px; 
+  
+}

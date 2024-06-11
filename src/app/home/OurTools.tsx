@@ -1,18 +1,45 @@
 'use client'
 import React from 'react';
 import Image from 'next/image';
-import Carousel from 'react-elastic-carousel';
+import { Carousel, CarouselResponsiveOption } from 'primereact/carousel';
+import { Button } from 'primereact/button';
+import HighLighter from '../../../public/vectors/OurToolHighlighter.svg';
 import { breakPoints, toolCarousel } from './constant';
-import HighLighter from '../../../public/vectors/OurToolHighlighter.svg'
+
+const responsiveOptions: CarouselResponsiveOption[] = [
+    {
+        breakpoint: '1400px',
+        numVisible: 2,
+        numScroll: 1
+    },
+    {
+        breakpoint: '1199px',
+        numVisible: 3,
+        numScroll: 1
+    },
+    {
+        breakpoint: '767px',
+        numVisible: 2,
+        numScroll: 1
+    },
+    {
+        breakpoint: '575px',
+        numVisible: 1,
+        numScroll: 1
+    }
+];
+
 export default function OurTools() {
     const carouselContent = (item) => (
-        <div className='flex flex-col justify-between items-center h-full text-white p-4'>
-            <Image src={item.image} alt={item.title} width={150} height={100} className='pt-10' />
-            <div className='flex flex-col gap-4 text-center text-black'>
-                <h2 className='font-bold text-3xl'>{item.title}</h2>
-                <p className='text-xl'>{item.description}</p>
+        <div key={item} className='bg-success-50 mx-16 h-[500px] rounded-10'>
+            <div className='flex flex-col justify-between items-center h-full text-white p-4'>
+                <Image src={item.image} alt={item.title} width={150} height={100} className='pt-10' />
+                <div className='flex flex-col gap-4 text-center text-black'>
+                    <h2 className='font-bold text-3xl'>{item.title}</h2>
+                    <p className='text-xl'>{item.description}</p>
+                </div>
+                <Button label={item.buttonText} className='bg-primary-300 py-3 px-6 rounded-10 w-full' />
             </div>
-            <button className='bg-primary-300 py-3 px-6 rounded-10 w-full'>{item.buttonText}</button>
         </div>
     );
 
@@ -23,16 +50,10 @@ export default function OurTools() {
                     {"Our"}
                     <span className='text-primary-300 ml-2'>{"tools"}</span>
                 </span>
-                <Image src={HighLighter} className='absolute right-[44%] -top-2' />
+                <Image src={HighLighter} alt="Highlighter" className='absolute right-[44%] -top-2' />
             </div>
             <div>
-                <Carousel breakPoints={breakPoints}>
-                    {toolCarousel.map((item, index) => (
-                        <div key={index} className='bg-success-50 w-[350px] h-[500px] rounded-10'>
-                            {carouselContent(item)}
-                        </div>
-                    ))}
-                </Carousel>
+                <Carousel value={toolCarousel} numVisible={3} numScroll={1} responsiveOptions={responsiveOptions} className="custom-carousel" circular autoplayInterval={3000} itemTemplate={carouselContent} />
             </div>
         </div>
     );

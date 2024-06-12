@@ -14,3 +14,9 @@
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
+
+  #outlined-select-currency{
+    display: flex;
+    gap: 2;
+    align-items: center;
+  }

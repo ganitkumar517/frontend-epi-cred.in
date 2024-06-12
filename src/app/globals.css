@@ -8,3 +8,9 @@
     padding: 4rem;
     text-align: center;
   }
+
+  .rating {
+    background: -webkit-linear-gradient(90deg, #034AFF 0%, #0AC7E1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }

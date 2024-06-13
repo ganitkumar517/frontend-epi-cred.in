@@ -8,7 +8,7 @@ import { currencies } from './constant';
 import InfoIcon from '@mui/icons-material/Info';
 import ExchangeIcon from '../../../public/Exchange.svg'
 
-const BASE_URL = "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies";
+const BASE_URL = "http://localhost:5000/currency-converter";
 
 export default function CurrencyConverter() {
     const [currentCurrency, setCurrentCurrency] = useState('INR');
@@ -16,23 +16,33 @@ export default function CurrencyConverter() {
     const [amount, setAmount] = useState(1);
     const [conversionResult, setConversionResult] = useState('');
 
+    const changeCurrencyHandle = () => {
+        const temp = currentCurrency;
+        setCurrentCurrency(selectedCurrency)
+        setSelectedCurrency(temp);
+    }
+
     const handleConvert = async (event) => {
         event.preventDefault();
         if (!currentCurrency || !selectedCurrency || !amount) return;
 
-        const URL = `${BASE_URL}/${currentCurrency.toLowerCase()}.json`;
+        const URL = `${BASE_URL}?from=${currentCurrency}&to=${selectedCurrency}&amount=${amount}`;
 
         try {
             let response = await fetch(URL);
-            let data = await response.json();
-            let rate = data[currentCurrency.toLowerCase()][selectedCurrency.toLowerCase()];
-            let finalAmount = amount * rate;
-            setConversionResult(`${amount} ${currentCurrency} = ${finalAmount.toFixed(2)} ${selectedCurrency}`);
+            if (response.ok) {
+                let data = await response.json();
+                let finalAmount = data.convertedAmount;
+                setConversionResult(`${amount} ${currentCurrency} = ${finalAmount} ${selectedCurrency}`);
+            } else {
+                setConversionResult('Error fetching exchange rate');
+            }
         } catch (error) {
             console.error("Error fetching exchange rate:", error);
             setConversionResult('Error fetching exchange rate');
         }
     };
+
     const renderMenuItem = (currency) => (
         <MenuItem key={currency.code} value={currency.code} className='flex'>
             <img
@@ -45,6 +55,7 @@ export default function CurrencyConverter() {
             {currency.name}
         </MenuItem>
     );
+
     return (
         <div className='relative'>
             <div className='bg-[#E34731] flex items-center text-white justify-between py-20 px-14 '>
@@ -58,7 +69,7 @@ export default function CurrencyConverter() {
             <div className='px-20 absolute -bottom-80 left-0 right-0 '>
                 <div className=' py-20 px-7  bg-[#F5F5F5] rounded-xl' style={{ boxShadow: '0px 24px 48px 0px #E347311F' }}>
                     <form onSubmit={handleConvert}>
-                        <div className='flex justify-between items-center gap-20'>
+                        <div className='flex justify-between items-center gap-10'>
                             <div className='w-full text-start'>
                                 <label>From</label>
                                 <Select
@@ -72,8 +83,11 @@ export default function CurrencyConverter() {
                                     {currencies.map(renderMenuItem)}
                                 </Select>
                             </div>
-
-                            <Image src={ExchangeIcon} alt="Exchange Icon" />
+                            <div className='flex items-end h-[85px]'>
+                                <div className='cursor-pointer border border-gray-300 rounded-full w-14 h-14 p-2 flex justify-center items-center' onClick={changeCurrencyHandle}  >
+                                    <Image src={ExchangeIcon} alt="Exchange Icon" />
+                                </div>
+                            </div>
                             <div className='w-full text-start'>
                                 <label>To</label>
                                 <Select
@@ -83,10 +97,8 @@ export default function CurrencyConverter() {
                                     fullWidth
                                     variant="outlined"
                                     sx={{ border: 'solid red 1px', outline: 'none', borderRadius: '10px' }}
-
                                 >
                                     {currencies.map(renderMenuItem)}
-
                                 </Select>
                             </div>
                             <div className='w-full text-start'>
@@ -95,7 +107,6 @@ export default function CurrencyConverter() {
                                     value={amount}
                                     onChange={(e) => setAmount(e.target.value)}
                                     fullWidth
-                                    margin="normal"
                                     variant="outlined"
                                     type="number"
                                     placeholder='Enter amount'

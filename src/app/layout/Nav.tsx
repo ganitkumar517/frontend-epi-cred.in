@@ -6,7 +6,7 @@ import Logo from '../../../public/image/Logo.svg'
 export default function Nav({ children }) {
     return (
         <div>
-            <div className='flex justify-between px-24 py-4 bg-[#FFFFFF] shadow-custom'>
+            <div className='flex justify-between px-24 py-4 bg-[#FFFFFF] shadow-custom fixed top-0 left-0 right-0 z-[50000]'>
                 <div>
                     <Image src={Logo} />
                 </div>

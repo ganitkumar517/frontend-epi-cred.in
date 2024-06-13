@@ -35,8 +35,9 @@ export default function RatingSection({ number, numberText, description }) {
         let start = 0;
         const lastChar = number.slice(-1);
         setSymbol(lastChar);
-        const isPercentage = lastChar === '%';
-        const end = isPercentage ? parseFloat(number) : parseInt(number.replace(/\D/g, ''));
+        const isFloat = number.includes('.');
+        console.log(isFloat, "this is float")
+        const end = isFloat ? parseFloat(number) : parseInt(number);
         if (start === end) return;
 
         const duration = 2000;
@@ -56,7 +57,7 @@ export default function RatingSection({ number, numberText, description }) {
         return () => clearInterval(timer);
     }, [isVisible, number]);
 
-    const calculation = symbol === '%' ? currentNumber.toFixed(1) + symbol : Math.floor(currentNumber) + (symbol.match(/[^\d]/) ? symbol : '');
+    const calculation = number.includes('.') ? currentNumber.toFixed(1) + symbol : Math.floor(currentNumber) + (symbol.match(/[^\d]/) ? symbol : '');
 
     return (
         <div ref={sectionRef}>

@@ -239,7 +239,6 @@ const WheelComponent = ({
                 id="canvas"
                 width="700"
                 height="700"
-                className="shadow-2xl"
             />
         </div>
     );

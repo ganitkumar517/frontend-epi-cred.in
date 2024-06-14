@@ -1,9 +1,12 @@
 'use client'
 import React, { useState } from "react";
 import WheelComponent from "./WheelComponent"
-// import "react-wheel-of-prizes/dist/index.css";
+import Dialog from '@mui/material/Dialog';
+import DialogContent from '@mui/material/DialogContent';
+import DialogContentText from '@mui/material/DialogContentText';
 import "./styles.css";
 import Confetti from "react-confetti";
+import { Button } from "@mui/material";
 
 const Spinner: React.FC = () => {
     const [portal, setPortal] = useState(false);
@@ -50,11 +53,8 @@ const Spinner: React.FC = () => {
             style={{
                 display: "flex",
                 justifyContent: "center",
-                paddingTop: "150px",
-                paddingBottom: "150px",
             }}
         >
-            {show && <Confetti width={1600} height={1019} />}
             <WheelComponent
                 segments={segments}
                 segColors={segColors}
@@ -66,21 +66,41 @@ const Spinner: React.FC = () => {
                 buttonText="Play"
                 isOnlyOnce={false}
             />
-
-            {show && (
-                <div className="box">
-                    <div className="imageBox"></div>
-                    <h2 className="titleWin">
-                        CONGRATULATIONS!!! YOU HAVE WON {show} !!!
-                    </h2>
-                    <div className="closeContainer">
-                        <button
-                            className="closepankaj"
-                            onClick={() => setShow(false)}
-                        >
-                            OK
-                        </button>
-                    </div>
+            <Dialog
+                open={show}
+                onClose={() => setShow(false)}
+                aria-labelledby="alert-dialog-title"
+                aria-describedby="alert-dialog-description"
+                className="z-[100002]"
+            >
+                <DialogContent className='' sx={{ height: 300, width: 600 }} >
+                    <DialogContentText id="alert-dialog-description" className="h-full">
+                        <div className="text-center flex justify-between flex-col h-full">
+                            {show === 'Better luck next time' ? (
+                                <h2 className="font-bold text-lg text-black">
+                                    !!!!!!!!!!!!!!
+                                </h2>
+                            ) : (
+                                <h2 className="font-bold text-lg text-black">
+                                    CONGRATULATIONS!!! YOU HAVE WON!!!
+                                </h2>
+                            )}
+                            <p className="text-4xl font-bold text-black text-center">{show}</p>
+                            <div className="">
+                                <Button
+                                    className=" bg-primary-300 py-4 w-full rounded-10 text-black font-bold text-xl hover:bg-blue-500"
+                                    onClick={() => setShow(false)}
+                                >
+                                    OK
+                                </Button>
+                            </div>
+                        </div>
+                    </DialogContentText>
+                </DialogContent>
+            </Dialog>
+            {show && show !== 'Better luck next time' && (
+                <div className="fixed top-0 left-0 w-full h-full z-[100003] pointer-events-none">
+                    <Confetti width={window.innerWidth} height={window.innerHeight} numberOfPieces={300} />
                 </div>
             )}
         </div>

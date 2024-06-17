@@ -3,110 +3,128 @@
 @tailwind utilities;
 
 #root {
-    /* max-width: 1280px; */
-    margin: 0 auto;
-    padding: 4rem;
-    text-align: center;
-  }
-  .rating {
-    background: -webkit-linear-gradient(90deg, #034AFF 0%, #0AC7E1 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-  .animation {
-    will-change: transform;
-    animation: scroll 10s linear infinite;
+  /* max-width: 1280px; */
+  margin: 0 auto;
+  padding: 4rem;
+  text-align: center;
+}
+.rating {
+  background: -webkit-linear-gradient(90deg, #034aff 0%, #0ac7e1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.animation {
+  will-change: transform;
+  animation: scroll 10s linear infinite;
 }
 
 @keyframes scroll {
-    0% {
-        transform: translateX(0);
-    }
-    100% {
-        transform: translateX(-100%);
-    }
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
 }
 
 .logo {
-    width: auto;
-    height: auto; 
+  width: auto;
+  height: auto;
 }
 .rec.rec-arrow {
-    background-color: #F51616; 
-    color: white; 
-  }
+  background-color: #f51616;
+  color: white;
+}
 
-  @keyframes moveAirplane {
-    0% {
-      left: -20%;
-    }
-    100% {
-      left: 95%;
-    }
+@keyframes moveAirplane {
+  0% {
+    left: -20%;
   }
-  
-  .animate-airplane {
-    animation: moveAirplane 10s linear forwards;
+  100% {
+    left: 95%;
   }
+}
 
-  @keyframes moveAirplane {
-    0% {
-      left: -20%;
-    }
-    100% {
-      left: 95%;
-    }
-  }
-  
-  .animate-airplane {
-    animation: moveAirplane 8s linear forwards;
-  }
-  
-  .animated-hr {
-    background: linear-gradient(to right, #e63018 0%, #e63018 50%, #F4B4AB 50%, #F4B4AB 100%);
-    background-size: 200% 100%;
-    animation: changeColor 8s linear forwards;
-  }
-  
-  @keyframes changeColor {
-    0% {
-      background-position: 110% 50%;
-    }
-    100% {
-      background-position: 0% 50%;
-    }
-  }
+.animate-airplane {
+  animation: moveAirplane 10s linear forwards;
+}
 
-  #outlined-select-currency{
-    display: flex;
-    gap: 2;
-    align-items: center;
+@keyframes moveAirplane {
+  0% {
+    left: -20%;
   }
+  100% {
+    left: 95%;
+  }
+}
 
-  .p-carousel-next,
+.animate-airplane {
+  animation: moveAirplane 8s linear forwards;
+}
+
+.animated-hr {
+  background: linear-gradient(
+    to right,
+    #e63018 0%,
+    #e63018 50%,
+    #f4b4ab 50%,
+    #f4b4ab 100%
+  );
+  background-size: 200% 100%;
+  animation: changeColor 8s linear forwards;
+}
+
+@keyframes changeColor {
+  0% {
+    background-position: 110% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+#outlined-select-currency {
+  display: flex;
+  gap: 2;
+  align-items: center;
+}
+
+.p-carousel-next,
 .p-carousel-prev {
-    background-color: #F51616;
-    color: white; 
-    border-radius: 50%; 
-    width: 50px; 
-    height: 50px; 
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  background-color: #f51616;
+  color: white;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 .p-carousel-next:hover,
 .p-carousel-prev:hover {
-    background-color: #0056b3;
+  background-color: #0056b3;
+  transition: all 400ms ease;
 }
 .p-carousel-next-icon,
 .p-carousel-prev-icon {
-    width: 20px;
-    height: 20px; 
+  width: 20px;
+  height: 20px;
 }
 
 body {
-    font-family: 'Montserrat', sans-serif;
+  font-family: "Montserrat", sans-serif;
 }
-h1, h2, h3, h4, h5, h6, label, input, button, div, span, select {
-  font-family: 'Montserrat', sans-serif;
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+label,
+input,
+button,
+div,
+span,
+select {
+  font-family: "Montserrat", sans-serif;
 }

@@ -10,9 +10,9 @@ export default function Nav({ children }) {
                 <div>
                     <Image src={Logo} />
                 </div>
-                <div className='flex items-center gap-6'>
+                <div className='flex items-center gap-12'>
                     <nav >
-                        <ul className='flex gap-4 font-bold text-base'>
+                        <ul className='flex gap-16 font-bold text-base'>
                             <li >Our Services</li>
                             <li >Tools</li>
                             <li >Resources</li>

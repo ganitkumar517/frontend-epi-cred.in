@@ -20,7 +20,7 @@ export default function Nav({ children }) {
                             <li >Contact</li>
                         </ul>
                     </nav>
-                    <button className='px-4 py-2 bg-primary-300 rounded-10'>
+                    <button className='px-4 py-2 bg-primary-300 rounded-10 text-white'>
                         Apply Now
                     </button>
                 </div>

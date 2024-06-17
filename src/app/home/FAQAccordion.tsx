@@ -1,5 +1,6 @@
 'use client'
 import * as React from 'react';
+import { styled } from "@mui/material/styles";
 import Accordion from '@mui/material/Accordion';
 import AccordionDetails from '@mui/material/AccordionDetails';
 import AccordionSummary from '@mui/material/AccordionSummary';
@@ -38,30 +39,34 @@ export default function FAQAccordion() {
         };
 
     return (
-        <div className="flex flex-col gap-10">
-            {accordionData.map((item, index) => (
-                <Accordion
-                    key={index}
-                    expanded={expanded === `panel${index}`}
-                    onChange={handleChange(`panel${index}`)}
-                    className='p-2 border rounded-10 shadow-faq bg-[#FFFFFF]'
-                >
-                    <AccordionSummary
-                        expandIcon={<ExpandMoreIcon />}
-                        aria-controls={`panel${index}bh-content`}
-                        id={`panel${index}bh-header`}
-                    >
-                        <Typography sx={{ width: '33%', flexShrink: 0 }}>
-                            {item.title}
-                        </Typography>
-                    </AccordionSummary>
-                    <AccordionDetails>
-                        <Typography>
-                            {item.description}
-                        </Typography>
-                    </AccordionDetails>
-                </Accordion>
-            ))}
-        </div>
+      <div className="flex flex-col">
+        {accordionData.map((item, index) => (
+          <Accordion
+            disableGutters
+            elevation={0}
+            style={{transition : "all 1000ms ease"}}
+            key={index}
+            expanded={expanded === `panel${index}`}
+            onChange={handleChange(`panel${index}`)}
+            className="p-2 border-y rounded-10 shadow-faq bg-[#FFFFFF]"
+          >
+            <AccordionSummary
+              expandIcon={<ExpandMoreIcon />}
+              aria-controls={`panel${index}bh-content`}
+              id={`panel${index}bh-header`}
+            >
+              <Typography
+                className="text-black font-bold"
+                sx={{ width: "33%", flexShrink: 0 }}
+              >
+                {item.title}
+              </Typography>
+            </AccordionSummary>
+            <AccordionDetails>
+              <Typography className="font-thin">{item.description}</Typography>
+            </AccordionDetails>
+          </Accordion>
+        ))}
+      </div>
     );
 }

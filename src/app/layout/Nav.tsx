@@ -10,9 +10,9 @@ export default function Nav({ children }) {
                 <div>
                     <Image src={Logo} />
                 </div>
-                <div className='flex items-center gap-6'>
+                <div className='flex items-center gap-12'>
                     <nav >
-                        <ul className='flex gap-4 font-bold text-base'>
+                        <ul className='flex gap-16 font-bold text-base'>
                             <li >Our Services</li>
                             <li >Tools</li>
                             <li >Resources</li>
@@ -20,7 +20,7 @@ export default function Nav({ children }) {
                             <li >Contact</li>
                         </ul>
                     </nav>
-                    <button className='px-4 py-2 bg-primary-300 rounded-10'>
+                    <button className='px-4 py-2 bg-primary-300 rounded-10 text-white'>
                         Apply Now
                     </button>
                 </div>

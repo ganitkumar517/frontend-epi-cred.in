@@ -80,7 +80,7 @@ const HowItWorks = () => {
                 </div>
             </div>
             <div className='flex justify-center w-full'>
-                <button className='bg-primary-300 py-4 w-[260px] rounded-10 text-white'>Apply Now</button>
+                <button className='bg-primary-300 p-3 px-8 w-64 rounded-10 text-white'>Apply Now</button>
             </div>
         </div>
     );

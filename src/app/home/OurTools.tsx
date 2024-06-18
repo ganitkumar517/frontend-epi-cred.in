@@ -6,6 +6,13 @@ import { Button } from 'primereact/button';
 import HighLighter from '../../../public/vectors/OurToolHighlighter.svg';
 import { breakPoints, toolCarousel } from './constant';
 
+interface ToolCarouselItem {
+    image: string;
+    title: string;
+    description: string;
+    buttonText: string;
+}
+
 const responsiveOptions: CarouselResponsiveOption[] = [
     {
         breakpoint: '1400px',
@@ -29,9 +36,9 @@ const responsiveOptions: CarouselResponsiveOption[] = [
     }
 ];
 
-export default function OurTools() {
-    const carouselContent = (item) => (
-        <div key={item} className='bg-success-50 mx-16 h-[500px] rounded-10'>
+const OurTools: React.FC = () => {
+    const carouselContent = (item: ToolCarouselItem) => (
+        <div key={item.title} className='bg-success-50 mx-16 h-[500px] rounded-10'>
             <div className='flex flex-col justify-between items-center h-full text-white p-4'>
                 <Image src={item.image} alt={item.title} width={150} height={100} className='pt-10' />
                 <div className='flex flex-col gap-4 text-center text-black'>
@@ -50,7 +57,6 @@ export default function OurTools() {
                     {"Our"}
                     <span className='text-primary-300 ml-2'>{"tools"}</span>
                     <Image src={HighLighter} alt="Highlighter" className='absolute right-0 -top-2' />
-
                 </span>
             </div>
             <div>
@@ -59,3 +65,5 @@ export default function OurTools() {
         </div>
     );
 }
+
+export default OurTools;

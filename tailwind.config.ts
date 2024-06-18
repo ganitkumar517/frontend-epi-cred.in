@@ -11,83 +11,83 @@ const config: Config = {
       fontSize: {
         "xs-regular": [
           "10px",
-          { lineHeight: "120%", fontWeight: "400", fontFamily: "Montserrat" },
+          { lineHeight: "120%", fontWeight: "400" },
         ],
         "xs-bold": [
           "10px",
-          { lineHeight: "120%", fontWeight: "700", fontFamily: "Montserrat" },
+          { lineHeight: "120%", fontWeight: "700" },
         ],
         "sm-regular": [
           "13px",
-          { lineHeight: "120%", fontWeight: "400", fontFamily: "Montserrat" },
+          { lineHeight: "120%", fontWeight: "400" },
         ],
         "sm-bold": [
           "13px",
-          { lineHeight: "120%", fontWeight: "700", fontFamily: "Montserrat" },
+          { lineHeight: "120%", fontWeight: "700" },
         ],
         "base-regular": [
           "16px",
-          { lineHeight: "120%", fontWeight: "400", fontFamily: "Montserrat" },
+          { lineHeight: "120%", fontWeight: "400" },
         ],
         "base-bold": [
           "16px",
-          { lineHeight: "120%", fontWeight: "700", fontFamily: "Montserrat" },
+          { lineHeight: "120%", fontWeight: "700" },
         ],
         "lg-regular": [
           "20px",
-          { lineHeight: "120%", fontWeight: "400", fontFamily: "Montserrat" },
+          { lineHeight: "120%", fontWeight: "400" },
         ],
         "lg-bold": [
           "20px",
-          { lineHeight: "120%", fontWeight: "700", fontFamily: "Montserrat" },
+          { lineHeight: "120%", fontWeight: "700" },
         ],
         "h6-regular": [
           "25px",
-          { lineHeight: "120%", fontWeight: "400", fontFamily: "Montserrat" },
+          { lineHeight: "120%", fontWeight: "400" },
         ],
         "h6-bold": [
           "25px",
-          { lineHeight: "120%", fontWeight: "700", fontFamily: "Montserrat" },
+          { lineHeight: "120%", fontWeight: "700" },
         ],
         "h5-regular": [
           "31px",
-          { lineHeight: "120%", fontWeight: "400", fontFamily: "Montserrat" },
+          { lineHeight: "120%", fontWeight: "400" },
         ],
         "h5-bold": [
           "31px",
-          { lineHeight: "120%", fontWeight: "700", fontFamily: "Montserrat" },
+          { lineHeight: "120%", fontWeight: "700" },
         ],
         "h4-regular": [
           "39px",
-          { lineHeight: "120%", fontWeight: "400", fontFamily: "Montserrat" },
+          { lineHeight: "120%", fontWeight: "400" },
         ],
         "h4-bold": [
           "39px",
-          { lineHeight: "120%", fontWeight: "700", fontFamily: "Montserrat" },
+          { lineHeight: "120%", fontWeight: "700" },
         ],
         "h3-regular": [
           "49px",
-          { lineHeight: "120%", fontWeight: "400", fontFamily: "Montserrat" },
+          { lineHeight: "120%", fontWeight: "400" },
         ],
         "h3-bold": [
           "49px",
-          { lineHeight: "120%", fontWeight: "700", fontFamily: "Montserrat" },
+          { lineHeight: "120%", fontWeight: "700" },
         ],
         "h2-regular": [
           "61px",
-          { lineHeight: "120%", fontWeight: "400", fontFamily: "Montserrat" },
+          { lineHeight: "120%", fontWeight: "400" },
         ],
         "h2-bold": [
           "61px",
-          { lineHeight: "120%", fontWeight: "700", fontFamily: "Montserrat" },
+          { lineHeight: "120%", fontWeight: "700" },
         ],
         "h1-regular": [
           "76px",
-          { lineHeight: "120%", fontWeight: "400", fontFamily: "Montserrat" },
+          { lineHeight: "120%", fontWeight: "400" },
         ],
         "h1-bold": [
           "76px",
-          { lineHeight: "120%", fontWeight: "700", fontFamily: "Inter" },
+          { lineHeight: "120%", fontWeight: "700" },
         ],
       },
       fontFamily: {

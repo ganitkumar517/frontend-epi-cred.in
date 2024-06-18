@@ -2,32 +2,103 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+#root {
+  /* max-width: 1280px; */
+  margin: 0 auto;
+  padding: 4rem;
+  text-align: center;
+}
+.rating {
+  background: -webkit-linear-gradient(90deg, #034aff 0%, #0ac7e1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
+.logo {
+  width: auto;
+  height: auto;
+}
+.rec.rec-arrow {
+  background-color: #f51616;
+  color: white;
+}
+
+@keyframes moveAirplane {
+  0% {
+    left: -20%;
   }
+  100% {
+    left: 95%;
+  }
+}
+
+.animate-airplane {
+  animation: moveAirplane 8s linear forwards;
+}
+
+.animated-hr {
+  background: linear-gradient(
+    to right,
+    #e63018 0%,
+    #e63018 50%,
+    #f4b4ab 50%,
+    #f4b4ab 100%
+  );
+  background-size: 200% 100%;
+  animation: changeColor 8s linear forwards;
+}
+
+@keyframes changeColor {
+  0% {
+    background-position: 115% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+#outlined-select-currency {
+  display: flex;
+  gap: 2;
+  align-items: center;
+}
+
+.p-carousel-next,
+.p-carousel-prev {
+  background-color: #f51616;
+  color: white;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.p-carousel-next:hover,
+.p-carousel-prev:hover {
+  background-color: #0056b3;
+  transition: all 400ms ease;
+}
+.p-carousel-next-icon,
+.p-carousel-prev-icon {
+  width: 20px;
+  height: 20px;
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+  font-family: "Montserrat", sans-serif;
 }
-
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+label,
+input,
+button,
+div,
+span,
+select {
+  font-family: "Montserrat", sans-serif;
 }

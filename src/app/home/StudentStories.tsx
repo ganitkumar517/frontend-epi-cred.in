@@ -69,7 +69,7 @@ export default function OurTools() {
     return (
         <div className='bg-primary-50 pt-16 pb-32 px-20 mt-16'>
             <div className='text-center mb-16 relative'>
-                <Heading startText={"Inspiring stories of our"} endText={"students"} HighLighterComponent={<Image src={HighLighter} className='absolute -right-14 -top-14' />} />
+                <Heading startText={"Inspiring stories of our"} endText={"students"} HighLighterComponent={<Image src={HighLighter} className='absolute -right-14 -top-14' alt='highlighter' />} />
             </div>
             <div>
                 <Carousel value={studentReviews} numVisible={3} numScroll={1} responsiveOptions={responsiveOptions} className="custom-carousel" circular autoplayInterval={3000} itemTemplate={carouselContent} />

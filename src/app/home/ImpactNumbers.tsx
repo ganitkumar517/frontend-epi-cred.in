@@ -33,7 +33,7 @@ export default function ImpactNumbers() {
     return (
         <div className='mt-10 bg-neutral-50 py-24 px-20'>
             <div className='text-center mb-28'>
-                <Heading startText={"Impactful numbers of"} endText={"EpiCred"} HighLighterComponent={<Image src={HighLighter} className='absolute right-0 -top-20' />} />
+                <Heading startText={"Impactful numbers of"} endText={"EpiCred"} HighLighterComponent={<Image src={HighLighter} className='absolute right-0 -top-20' alt='highlighter' />} />
                 <p className='text-xl mt-4'>Turning your study abroad dream into reality </p>
             </div>
             <div className='flex justify-center items-center gap-16'>
@@ -48,8 +48,8 @@ export default function ImpactNumbers() {
                     ))}
                 </div>
                 <div className='relative'>
-                    <Image src={GlobeIcon} className='' />
-                    <Image src={StudentIcon} className='absolute bottom-7 left-[100px]' />
+                    <Image src={GlobeIcon} className='' alt='globIcon' />
+                    <Image src={StudentIcon} className='absolute bottom-7 left-[100px]' alt='studentIcon' />
                 </div>
             </div>
         </div>

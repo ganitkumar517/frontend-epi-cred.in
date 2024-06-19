@@ -1,4 +1,4 @@
-'use client'
+'use client';
 import React from 'react';
 import {
     Box,
@@ -13,15 +13,25 @@ import {
 } from '@mui/material';
 import PeopleAltIcon from '@mui/icons-material/PeopleAlt';
 
-export default function SessionForm() {
-    const [countryCode, setCountryCode] = React.useState('IN');
+interface Currency {
+    code: string;
+    countryCode: string;
+}
 
-    const handleSubmit = (event) => {
+const currencies: Currency[] = [
+    { code: 'IN', countryCode: '+91' },
+    // Add more currencies as needed
+];
+
+const SessionForm: React.FC = () => {
+    const [countryCode, setCountryCode] = React.useState<string>('IN');
+
+    const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
         // Handle form submission
     };
 
-    const renderMenuItem = (currency) => (
+    const renderMenuItem = (currency: Currency) => (
         <MenuItem key={currency.code} value={currency.code} className='flex'>
             <img
                 src={`https://flagsapi.com/${currency.code.toUpperCase()}/flat/24.png`}
@@ -63,9 +73,9 @@ export default function SessionForm() {
                             id="outlined-select-currency"
                             value={countryCode}
                             label="Country Code"
-                            onChange={(event) => setCountryCode(event.target.value)}
+                            onChange={(event) => setCountryCode(event.target.value as string)}
                         >
-                            {renderMenuItem({ "code": "IN", "countryCode": "+91" })}
+                            {currencies.map(renderMenuItem)}
                         </Select>
                     </FormControl>
                 </Grid>
@@ -80,12 +90,14 @@ export default function SessionForm() {
                     />
                 </Grid>
             </Grid>
-            <p className='mt-4'>An OTP will be sent to this number for verification.</p>
-            <div className='mt-16'>
-                <span>
+            <Typography className='mt-4'>
+                An OTP will be sent to this number for verification.
+            </Typography>
+            <Box className='mt-16'>
+                <Typography>
                     By continuing, I have read Epicred’s <span className="text-[#3A71FF]">terms</span> and <span className='text-[#3A71FF]'>privacy policy.</span>
-                </span>
-                <div className='flex gap-4'>
+                </Typography>
+                <Box className='flex gap-4'>
                     <Button
                         type="submit"
                         fullWidth
@@ -95,15 +107,19 @@ export default function SessionForm() {
                     >
                         Submit
                     </Button>
-                    <span className='text-primary-300 flex items-center'>
+                    <Typography className='text-primary-300 flex items-center'>
                         <PeopleAltIcon />
                         <span className='ml-2 text-base'>Limited seats left</span>
-                    </span>
-                </div>
-                <div className="mt-14">
-                    <span className='text-xl'>Already have an account? <span className='text-[#0099FF]'>Click here</span></span>
-                </div>
-            </div>
+                    </Typography>
+                </Box>
+                <Box className="mt-14">
+                    <Typography className='text-xl'>
+                        Already have an account? <span className='text-[#0099FF]'>Click here</span>
+                    </Typography>
+                </Box>
+            </Box>
         </Box>
     );
 }
+
+export default SessionForm;

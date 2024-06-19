@@ -1,11 +1,17 @@
 'use client';
 import React, { useState, useEffect, useRef } from 'react';
 
-export default function RatingSection({ number, numberText, description }) {
-    const [currentNumber, setCurrentNumber] = useState(0);
-    const [symbol, setSymbol] = useState('');
-    const [isVisible, setIsVisible] = useState(false);
-    const sectionRef = useRef(null);
+interface RatingSectionProps {
+    number: string;
+    numberText: string;
+    description: string;
+}
+
+const RatingSection: React.FC<RatingSectionProps> = ({ number, numberText, description }) => {
+    const [currentNumber, setCurrentNumber] = useState<number>(0);
+    const [symbol, setSymbol] = useState<string>('');
+    const [isVisible, setIsVisible] = useState<boolean>(false);
+    const sectionRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         const observer = new IntersectionObserver(
@@ -36,7 +42,6 @@ export default function RatingSection({ number, numberText, description }) {
         const lastChar = number.slice(-1);
         setSymbol(lastChar);
         const isFloat = number.includes('.');
-        console.log(isFloat, "this is float")
         const end = isFloat ? parseFloat(number) : parseInt(number);
         if (start === end) return;
 
@@ -57,7 +62,9 @@ export default function RatingSection({ number, numberText, description }) {
         return () => clearInterval(timer);
     }, [isVisible, number]);
 
-    const calculation = number.includes('.') ? currentNumber.toFixed(1) + symbol : Math.floor(currentNumber) + (symbol.match(/[^\d]/) ? symbol : '');
+    const calculation = number.includes('.')
+        ? currentNumber.toFixed(1) + symbol
+        : Math.floor(currentNumber) + (symbol.match(/[^\d]/) ? symbol : '');
 
     return (
         <div ref={sectionRef}>
@@ -71,3 +78,5 @@ export default function RatingSection({ number, numberText, description }) {
         </div>
     );
 }
+
+export default RatingSection;

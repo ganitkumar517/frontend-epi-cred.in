@@ -13,7 +13,7 @@ import HowItWorks from './HowItWorks'
 
 export default function page() {
     return (
-        <div className='overflow-hidden'>
+        <div>
             <LandingPage />
             <div className='py-16 px-10 flex gap-6 justify-evenly'>
                 <TagNav startedText={"Zero"} endText={"hidden charges"} />

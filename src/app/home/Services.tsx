@@ -94,7 +94,8 @@ export default function Services() {
               </p>
             </div>
             <div className="flex justify-end items-center pr-5 pb-4 cursor-pointer">
-              <span className="text-[#E0E0E0] mr-2 font-bold">
+              <span className="text
+              -[#E0E0E0] mr-2 font-bold">
                 Explore Universities
               </span>
               <ArrowForwardIcon className="text-white h-9 w-9" />
@@ -105,7 +106,7 @@ export default function Services() {
           <div className="flex flex-col justify-between h-full w-full">
             <div className="flex justify-center items-center flex-col gap-10 pt-2">
               <Image alt='serviceIcons' src={InsuranceIcon} />
-              <p className="font-bold text-2xl text-white text-center">
+              <p className="font-bold text-2xl text-black text-center">
                 Insurance
               </p>
             </div>

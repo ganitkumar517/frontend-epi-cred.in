@@ -2,10 +2,10 @@ import React from 'react'
 import Image from "../../../node_modules/next/image";
 
 // image imports
-import entertainmentImage from "../../../public/coast-of-living/Miscellaneous/entertainmentImage.jpg";
-import clothingImage from "../../../public/coast-of-living/Miscellaneous/clothingImage.jpg";
-import mobInternetImage from "../../../public/coast-of-living/Miscellaneous/mob-internetImage.jpg";
-import fitnessImage from "../../../public/coast-of-living/Miscellaneous/fitnessImage.jpg";
+import entertainmentImage from "../../../public/coast-of-living/Miscellaneous/entertainmentImage.svg";
+import clothingImage from "../../../public/coast-of-living/Miscellaneous/clothingImage.svg";
+import mobInternetImage from "../../../public/coast-of-living/Miscellaneous/mobInternetImage.svg";
+import fitnessImage from "../../../public/coast-of-living/Miscellaneous/fitnessImage.svg";
 
 export default function MiscellaneousTab() {
     return (

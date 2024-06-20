@@ -2,10 +2,10 @@ import React from "react";
 import Image from "../../../node_modules/next/image";
 
 // image imports for this section 
-import budgetFood from "../../../public/coast-of-living/FoodTab/budgetFoodImage.png";
-import moderateFood from "../../../public/coast-of-living/FoodTab/moderateFoodImage.jpg";
-import premiumFood from "../../../public/coast-of-living/FoodTab/premiumFoodImage.png";
-import luxuryFoodImage from "../../../public/coast-of-living/FoodTab/luxuryFoodImage.png";
+import budgetFood from "../../../public/coast-of-living/FoodTab/budgetFoodImage.svg";
+import moderateFood from "../../../public/coast-of-living/FoodTab/moderateFoodImage.svg";
+import premiumFood from "../../../public/coast-of-living/FoodTab/premiumFoodImage.svg";
+import luxuryFoodImage from "../../../public/coast-of-living/FoodTab/luxuryFoodImage.svg";
 
 export default function FoodTab() {
   return (

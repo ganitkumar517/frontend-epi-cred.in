@@ -2,10 +2,10 @@ import React from 'react'
 import Image from '../../../node_modules/next/image';
 
 // image imports
-import walkingImage from "../../../public/coast-of-living/TransportationTab/walkingImage.jpg"
-import bycycleImage from "../../../public/coast-of-living/TransportationTab/bycycleImage.jpg"
-import publicTransportImage from "../../../public/coast-of-living/TransportationTab/publicTransitImage.jpg"
-import uberTaxiImage from "../../../public/coast-of-living/TransportationTab/uberTaxiImage.jpg"
+import walkingImage from "../../../public/coast-of-living/TransportationTab/walkingImage.svg"
+import bycycleImage from "../../../public/coast-of-living/TransportationTab/bycycleImage.svg"
+import publicTransportImage from "../../../public/coast-of-living/TransportationTab/publicTransitImage.svg"
+import uberTaxiImage from "../../../public/coast-of-living/TransportationTab/uberTaxiImage.svg"
 
 export default function TransportationTab() {
     return (

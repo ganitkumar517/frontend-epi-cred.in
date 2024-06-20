@@ -12,7 +12,7 @@ export default function MiscellaneousTab() {
       <div className="font-montserrat">
         <h5 className="text-3xl font-bold mb-12">Miscellaneous</h5>
         <div className="flex flex-col gap-12">
-          <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-6 max-w-[1000px]">
             <p className="font-bold text-xl">
               What would be your regular modes of commute to your University?
             </p>
@@ -21,7 +21,7 @@ export default function MiscellaneousTab() {
                 <Image
                   src={entertainmentImage}
                   alt="image-entertainment"
-                  className="w-[422px] h-[208px] rounded-md mb-2"
+                  className="w-full h-[208px] rounded-md mb-2"
                 />
                 <p className="font-montserrat text-base font-normal leading-[30px] text-center mb-2">
                   Entertainment
@@ -45,7 +45,7 @@ export default function MiscellaneousTab() {
                 <Image
                   src={clothingImage}
                   alt="image-clothing"
-                  className="w-[422px] h-[208px] rounded-md mb-2"
+                  className="w-full h-[208px] rounded-md mb-2"
                 />
                 <p className="font-montserrat text-base font-normal leading-[30px] text-center mb-2">
                   Clothing
@@ -69,7 +69,7 @@ export default function MiscellaneousTab() {
                 <Image
                   src={mobInternetImage}
                   alt="image-mobile-internet"
-                  className="w-[422px] h-[208px] rounded-md mb-2"
+                  className="w-full h-[208px] rounded-md mb-2"
                 />
                 <p className="font-montserrat text-base font-normal leading-[30px] text-center mb-2">
                   Mobile plans / Internet
@@ -93,7 +93,7 @@ export default function MiscellaneousTab() {
                 <Image
                   src={fitnessImage}
                   alt="image-fitness"
-                  className="w-[422px] h-[208px] rounded-md mb-2"
+                  className="w-full h-[208px] rounded-md mb-2"
                 />
                 <p className="font-montserrat text-base font-normal leading-[30px] text-center mb-2">
                   Fitness

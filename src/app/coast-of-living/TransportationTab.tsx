@@ -16,12 +16,12 @@ export default function TransportationTab() {
             <p className="font-bold text-xl">
               What would be your regular modes of commute to your University?
             </p>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 gap-4 max-w-[1000px]">
               <div className="p-4 rounded-lg">
                 <Image
                   src={walkingImage}
                   alt="image-walking"
-                  className="w-[422px] h-[208px] rounded-md mb-2"
+                  className="w-full h-[208px] rounded-md mb-2"
                 />
                 <p className="font-montserrat text-base font-normal leading-[30px] text-center mb-2">
                   Walking
@@ -45,7 +45,7 @@ export default function TransportationTab() {
                 <Image
                   src={bycycleImage}
                   alt="image-cycling"
-                  className="w-[422px] h-[208px] rounded-md mb-2"
+                  className="w-full h-[208px] rounded-md mb-2"
                 />
                 <p className="font-montserrat text-base font-normal leading-[30px] text-center mb-2">
                   Bicycling
@@ -69,7 +69,7 @@ export default function TransportationTab() {
                 <Image
                   src={publicTransportImage}
                   alt="image-public-transit"
-                  className="w-[422px] h-[208px] rounded-md mb-2"
+                  className="w-full h-[208px] rounded-md mb-2"
                 />
                 <p className="font-montserrat text-base font-normal leading-[30px] text-center mb-2">
                   Public Transportation
@@ -93,7 +93,7 @@ export default function TransportationTab() {
                 <Image
                   src={uberTaxiImage}
                   alt="image-uber"
-                  className="w-[422px] h-[208px] rounded-md mb-2"
+                  className="w-full h-[208px] rounded-md mb-2"
                 />
                 <p className="font-montserrat text-base font-normal leading-[30px] text-center mb-2">
                   Uber / Taxi services

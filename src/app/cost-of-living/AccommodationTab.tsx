@@ -11,6 +11,7 @@ import OnCampusIcon from "../../../public/coast-of-living/on-campus-Icon.svg";
 import SharedApartmentIcon from "../../../public/coast-of-living/shared-apartment-Icon.svg";
 import PrivateApartmentIcon from "../../../public/coast-of-living/private-apartment-icon.svg";
 import OtherApartmentIcon from "../../../public/coast-of-living/other-icon.svg";
+import CalculatorDialogue from "./CalculatorDialogue";
 
 // Interface for accomodation card component
 interface AccommodationCardProps {
@@ -131,6 +132,7 @@ const AccommodationTab: React.FC = () => {
     <div className="font-montserrat">
       <h5 className="text-3xl font-bold mb-12">Accommodation</h5>
       <div className="flex flex-col gap-12">
+        <CalculatorDialogue />
         <div className="flex flex-col gap-6">
           <p className="font-bold text-xl">Accommodation Type</p>
           <div className="flex flex-nowrap gap-10 overflow-x-auto">

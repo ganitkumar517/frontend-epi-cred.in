@@ -1,5 +1,6 @@
 import React from "react";
 import ReactECharts from "echarts-for-react";
+import CalculatorDialogue from "./CalculatorDialogue";
 
 // Constants
 const constants = {
@@ -62,6 +63,7 @@ export default function FinalTab() {
         className="flex flex-row justify-between gap-12 p-4 rounded-[12px]"
         style={{ backgroundColor: "rgba(227, 71, 49, 0.09)" }}
       >
+        <CalculatorDialogue />
         <div className="flex flex-col gap-6 w-[40%] p-4 ">
           <p className="font-bold text-xl my-6">
             Cost of living for abroad (Monthly)

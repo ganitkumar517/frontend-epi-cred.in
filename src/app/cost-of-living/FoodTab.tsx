@@ -6,6 +6,7 @@ import budgetFood from "../../../public/coast-of-living/FoodTab/budgetFoodImage.
 import moderateFood from "../../../public/coast-of-living/FoodTab/moderateFoodImage.svg";
 import premiumFood from "../../../public/coast-of-living/FoodTab/premiumFoodImage.svg";
 import luxuryFoodImage from "../../../public/coast-of-living/FoodTab/luxuryFoodImage.svg";
+import CalculatorDialogue from "./CalculatorDialogue";
 
 const FoodTab: React.FC = () => {
   // State for selected days and selected food outlet
@@ -34,6 +35,7 @@ const FoodTab: React.FC = () => {
     <div className="font-montserrat">
       <h5 className="text-3xl font-bold mb-12">Food</h5>
       <div className="flex flex-col gap-12">
+        <CalculatorDialogue />
         <div className="flex flex-col gap-6">
           <p className="font-bold text-xl">
             How often do you eat out each week?

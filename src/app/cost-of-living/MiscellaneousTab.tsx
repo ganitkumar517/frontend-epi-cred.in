@@ -6,6 +6,7 @@ import entertainmentImage from "../../../public/coast-of-living/Miscellaneous/en
 import clothingImage from "../../../public/coast-of-living/Miscellaneous/clothingImage.svg";
 import mobInternetImage from "../../../public/coast-of-living/Miscellaneous/mobInternetImage.svg";
 import fitnessImage from "../../../public/coast-of-living/Miscellaneous/fitnessImage.svg";
+import CalculatorDialogue from "./CalculatorDialogue";
 
 // Array for options of miscallenios services
 const categoryOptions = [
@@ -34,6 +35,7 @@ const MiscellaneousTab: React.FC = () => {
     <div className="font-montserrat">
       <h5 className="text-3xl font-bold mb-12">Miscellaneous</h5>
       <div className="flex flex-col gap-12">
+        <CalculatorDialogue />
         <div className="flex flex-col gap-6 max-w-[1000px]">
           <p className="font-bold text-xl">
             What would be your regular modes of commute to your University?

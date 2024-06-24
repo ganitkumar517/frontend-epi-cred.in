@@ -1,0 +1,82 @@
+import React, { useState } from "react";
+import Image from "next/image";
+
+// image imports
+import walkingImage from "../../../public/coast-of-living/TransportationTab/walkingImage.svg";
+import bycycleImage from "../../../public/coast-of-living/TransportationTab/bycycleImage.svg";
+import publicTransportImage from "../../../public/coast-of-living/TransportationTab/publicTransitImage.svg";
+import uberTaxiImage from "../../../public/coast-of-living/TransportationTab/uberTaxiImage.svg";
+import CalculatorDialogue from "./CalculatorDialogue";
+
+// Array for options of transportations
+const transportationOptions = [
+  { label: "Walking", image: walkingImage },
+  { label: "Bicycling", image: bycycleImage },
+  { label: "Public Transportation", image: publicTransportImage },
+  { label: "Uber / Taxi services", image: uberTaxiImage },
+];
+// Array for sub options in each option
+const frequencyOptions = ["Never", "Rarely", "Sometimes", "Often"];
+
+const TransportationTab: React.FC = () => {
+  // State management of selected option and sub options for transportations
+  const [selectedOption, setSelectedOption] = useState<string | null>(null);
+  const [selectedFrequency, setSelectedFrequency] = useState<string | null>(
+    null
+  );
+
+  // Function for click handlers on every sub option
+  const handleFrequencyClick = (optionLabel: string, frequency: string) => {
+    setSelectedOption(optionLabel);
+    setSelectedFrequency(frequency);
+  };
+
+  return (
+    <div className="font-montserrat">
+      <h5 className="text-3xl font-bold mb-12">Transportation</h5>
+      <div className="flex flex-col gap-12">
+        <CalculatorDialogue />
+        <div className="flex flex-col gap-6">
+          <p className="font-bold text-xl">
+            What would be your regular modes of commute to your University?
+          </p>
+          <div className="grid grid-cols-2 gap-4 max-w-[1000px]">
+            {/* rendering every option for transportation here */}
+            {transportationOptions.map((option, index) => (
+              <div key={index} className="p-4 rounded-lg">
+                <Image
+                  src={option.image}
+                  alt={`image-${option.label.toLowerCase()}`}
+                  className="w-full h-[208px] rounded-md mb-2"
+                />
+                <p className="font-montserrat text-base font-normal leading-[30px] text-center mb-2">
+                  {option.label}
+                </p>
+                <div className="grid grid-cols-2 gap-2">
+                  {frequencyOptions.map((frequency, idx) => (
+                    <div
+                      key={idx}
+                      onClick={() =>
+                        handleFrequencyClick(option.label, frequency)
+                      }
+                      className={`cursor-pointer ${
+                        selectedOption === option.label &&
+                        selectedFrequency === frequency
+                          ? "border-[#2B2B2B] border-2"
+                          : "border-gray-400"
+                      } text-center p-2 rounded-lg border border-gray-500`}
+                    >
+                      {frequency}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default TransportationTab;

@@ -1,0 +1,80 @@
+import React, { useState } from "react";
+import Image from "../../../node_modules/next/image";
+
+// image imports
+import entertainmentImage from "../../../public/coast-of-living/Miscellaneous/entertainmentImage.svg";
+import clothingImage from "../../../public/coast-of-living/Miscellaneous/clothingImage.svg";
+import mobInternetImage from "../../../public/coast-of-living/Miscellaneous/mobInternetImage.svg";
+import fitnessImage from "../../../public/coast-of-living/Miscellaneous/fitnessImage.svg";
+import CalculatorDialogue from "./CalculatorDialogue";
+
+// Array for options of miscallenios services
+const categoryOptions = [
+  { label: "Entertainment", image: entertainmentImage },
+  { label: "Clothing", image: clothingImage },
+  { label: "Mobile plans / Internet", image: mobInternetImage },
+  { label: "Fitness", image: fitnessImage },
+];
+// Array for sub options in each option
+const frequencyOptions = ["Never", "Rarely", "Sometimes", "Often"];
+
+const MiscellaneousTab: React.FC = () => {
+  // State management of selected option and sub options for miscellaneous services
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [selectedFrequency, setSelectedFrequency] = useState<string | null>(
+    null
+  );
+
+  // Function for click handlers on every sub option
+  const handleFrequencyClick = (categoryLabel: string, frequency: string) => {
+    setSelectedCategory(categoryLabel);
+    setSelectedFrequency(frequency);
+  };
+
+  return (
+    <div className="font-montserrat">
+      <h5 className="text-3xl font-bold mb-12">Miscellaneous</h5>
+      <div className="flex flex-col gap-12">
+        <CalculatorDialogue />
+        <div className="flex flex-col gap-6 max-w-[1000px]">
+          <p className="font-bold text-xl">
+            What would be your regular modes of commute to your University?
+          </p>
+          <div className="grid grid-cols-2 gap-4">
+            {categoryOptions.map((option, index) => (
+              <div key={index} className="p-4 rounded-lg">
+                <Image
+                  src={option.image}
+                  alt={`image-${option.label.toLowerCase()}`}
+                  className="w-full h-[208px] rounded-md mb-2"
+                />
+                <p className="font-montserrat text-base font-normal leading-[30px] text-center mb-2">
+                  {option.label}
+                </p>
+                <div className="grid grid-cols-2 gap-2">
+                  {frequencyOptions.map((frequency, idx) => (
+                    <div
+                      key={idx}
+                      onClick={() =>
+                        handleFrequencyClick(option.label, frequency)
+                      }
+                      className={`cursor-pointer text-center p-2 rounded-lg border ${
+                        selectedCategory === option.label &&
+                        selectedFrequency === frequency
+                          ? "border-[#2B2B2B] border-2"
+                          : "border-gray-400"
+                      }`}
+                    >
+                      {frequency}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+export default MiscellaneousTab;

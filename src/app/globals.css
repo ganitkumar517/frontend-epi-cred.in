@@ -8,6 +8,11 @@
   padding: 4rem;
   text-align: center;
 }
+html {
+  /* font-size: 60%;  */
+  zoom: 80%;
+}
+
 .rating {
   background: -webkit-linear-gradient(90deg, #034aff 0%, #0ac7e1 100%);
   -webkit-background-clip: text;
@@ -103,6 +108,9 @@ select {
   font-family: "Montserrat", sans-serif;
 }
 
+<<<<<<< HEAD
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+=======
+>>>>>>> dev

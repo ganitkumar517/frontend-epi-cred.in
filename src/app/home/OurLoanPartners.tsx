@@ -23,7 +23,7 @@ export default function OurLoanPartners() {
           speed={200}
           gradient={true}
           gradientColor={"#F5F6F7"}
-          gradientWidth={400}
+          gradientWidth={100}
         >
           {[...loanPartners, ...loanPartners].map((partner, index) => (
             <Image

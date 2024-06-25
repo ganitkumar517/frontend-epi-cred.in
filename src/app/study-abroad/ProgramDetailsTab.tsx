@@ -1,5 +1,110 @@
-import React from "react";
+import React, { useState } from "react";
+import Image from "next/image";
+import CalculatorDialogue from "./CalculatorDialogue";
+
+// image imports
+import UG from "../../../public/study-abroad/ProgramDetails/UG.svg";
+import PG from "../../../public/study-abroad/ProgramDetails/PG.svg";
+
+// dropdown options for course duration
+const durationOptions = [
+  { label: "1 Year" },
+  { label: "2 Years" },
+  { label: "3 Years" },
+  { label: "4 Years" },
+  { label: "5 Years" },
+];
 
 export default function ProgramDetailsTab() {
-  return <div>Program Details Tab</div>;
+  const [programLevel, setProgramLevel] = useState("UG");
+  const [programName, setProgramName] = useState("");
+  const [programDuration, setProgramDuration] = useState("");
+  return (
+    <div className="font-montserrat">
+      <h5 className="text-3xl font-bold mb-12">Program Details</h5>
+      <div className="flex flex-col gap-12">
+        <CalculatorDialogue />
+        <div className="flex flex-col gap-6">
+          <p className="font-bold text-xl">Select your program level</p>
+          <div className="flex justify-start">
+            <div
+              className={`border rounded-10 p-2 w-52 h-52 text-center flex justify-between flex-col shrink-0 cursor-pointer hover:border-[#2B2B2B] mr-16 ${
+                programLevel === "UG" ? "border-[#2B2B2B]" : ""
+              }`}
+              onClick={() => setProgramLevel("UG")}
+            >
+              <Image
+                src={UG}
+                alt="UG"
+                width={202}
+                height={202}
+                className="rounded-10 h-[160px] w-[202px]"
+              />
+              <span className="font-semibold">UG</span>
+            </div>
+            <div
+              className={`border rounded-10 p-2 w-52 h-52 text-center flex justify-between flex-col shrink-0 cursor-pointer hover:border-[#2B2B2B] ${
+                programLevel === "PG" ? "border-[#2B2B2B]" : ""
+              }`}
+              onClick={() => setProgramLevel("PG")}
+            >
+              <Image
+                src={PG}
+                alt="PG"
+                width={202}
+                height={202}
+                className="rounded-10 h-[160px] w-[202px]"
+              />
+              <span className="font-semibold">PG</span>
+            </div>
+          </div>
+        </div>
+        <div className="flex flex-col gap-6">
+          <p className="font-bold text-xl">Name and Duration</p>
+          <div className="flex justify-start">
+            <div className="mr-16">
+              <p className="font-bold text-md mb-3 text-[#E34731]">
+                Program Name
+              </p>
+              <input
+                type="text"
+                placeholder="Enter school / College name ..."
+                value={programName}
+                onChange={(e) => setProgramName(e.target.value)}
+                className="w-[350px] p-3 border-2 rounded-2xl border-[#E6E6E6]"
+              />
+            </div>
+            <div>
+              <p className="font-bold text-md mb-3 text-[#E34731]">
+                Program Duration
+              </p>
+              <select
+                className="w-[350px] p-3 border-2 rounded-2xl border-[#E6E6E6]"
+                value={programDuration}
+                onChange={(e) => setProgramDuration(e.target.value)}
+                aria-label="Program Duration"
+              >
+                <option value="" disabled className="">
+                  Select duration
+                </option>
+                {durationOptions.map((option) => (
+                  <option key={option.label} value={option.label}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+        </div>
+        <div className="flex flex-col gap-6">
+          <p className="font-bold text-xl">Tuition Fee</p>
+          <input
+            type="text"
+            placeholder="$ 1200"
+            className="w-[350px] p-3 border-2 rounded-2xl border-[#E6E6E6]"
+          />
+        </div>
+      </div>
+    </div>
+  );
 }

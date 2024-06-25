@@ -20,6 +20,7 @@ import FoodTab from "./FoodTab";
 import TransportationTab from "./TransportationTab";
 import MiscellaneousTab from "./MiscellaneousTab";
 import FinalTab from "./FinalTab";
+import { useCalculateCostMutation } from "../store/Api";
 
 const ColorlibConnector = styled(StepConnector)(({ theme }) => ({
     [`&.${stepConnectorClasses.alternativeLabel}`]: {
@@ -93,21 +94,27 @@ function ColorlibStepIcon(props: StepIconProps) {
 }
 
 const steps = ["Step 1", "Step 2", "Step 3", "Step 4", "Step 5", "Step 6"];
+interface StepContentProps {
+    step: number;
+    setPayload: React.Dispatch<React.SetStateAction<any>>;
+    costData: any;
+    setLocation: React.Dispatch<React.SetStateAction<any>>;
+}
 
-const StepContent = ({ step }: { step: number }) => {
+const StepContent: React.FC<StepContentProps> = ({ step, setPayload, setLocation, costData }) => {
     switch (step) {
         case 0:
-            return <CountryTab />;
+            return <CountryTab setLocation={setLocation} />;
         case 1:
-            return <AccommodationTab />;
+            return <AccommodationTab setPayload={setPayload} costData={costData} />;
         case 2:
-            return <FoodTab />;
+            return <FoodTab setPayload={setPayload} costData={costData} />;
         case 3:
-            return <TransportationTab />;
+            return <TransportationTab setPayload={setPayload} costData={costData} />;
         case 4:
-            return <MiscellaneousTab />;
+            return <MiscellaneousTab setPayload={setPayload} costData={costData} />;
         case 5:
-            return <FinalTab />;
+            return <FinalTab costData={costData} />;
         default:
             return null;
     }
@@ -115,6 +122,19 @@ const StepContent = ({ step }: { step: number }) => {
 
 export default function Wizard() {
     const [activeStep, setActiveStep] = React.useState(0);
+    const [payload, setPayload] = React.useState<any>(null)
+    const [calculateCost, { isLoading }] = useCalculateCostMutation<any>()
+    const [costData, setCostData] = React.useState<any>(null)
+    const [location, setLocation] = React.useState<any>({ countryName: "", cityName: "" });
+
+    React.useEffect(() => {
+        if (payload && payload !== null) {
+            calculateCost({ ...location, ...payload })
+                .then((res) => setCostData(res))
+                .catch((err) => console.log(err));
+            console.log(payload);
+        }
+    }, [payload, location]);
 
     const handleNext = () => {
         setActiveStep((prevActiveStep) => prevActiveStep + 1);
@@ -154,7 +174,7 @@ export default function Wizard() {
                     ))}
                 </Stepper>
                 <div className="px-24">
-                    <StepContent step={activeStep} />
+                    <StepContent step={activeStep} setPayload={setPayload} costData={costData} setLocation={setLocation} />
                 </div>
                 <Stack direction="row" spacing={2} className="px-24">
                     <Button

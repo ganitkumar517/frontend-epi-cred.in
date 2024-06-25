@@ -10,15 +10,15 @@ import CalculatorDialogue from "./CalculatorDialogue";
 
 // Array for options of transportations
 const transportationOptions = [
-  { label: "Walking", image: walkingImage },
-  { label: "Bicycling", image: bycycleImage },
-  { label: "Public Transportation", image: publicTransportImage },
-  { label: "Uber / Taxi services", image: uberTaxiImage },
+  { label: "Walking", image: walkingImage, value: 'walking' },
+  { label: "Bicycling", image: bycycleImage, value: 'bicycle' },
+  { label: "Public Transportation", image: publicTransportImage, value: 'publicTransport' },
+  { label: "Uber / Taxi services", image: uberTaxiImage, value: 'uberTaxiServices' },
 ];
 // Array for sub options in each option
 const frequencyOptions = ["Never", "Rarely", "Sometimes", "Often"];
 
-const TransportationTab: React.FC = () => {
+const TransportationTab: React.FC<{ setPayload: React.Dispatch<React.SetStateAction<any>>, costData: any }> = ({ setPayload, costData }) => {
   // State management of selected option and sub options for transportations
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [selectedFrequency, setSelectedFrequency] = useState<string | null>(
@@ -26,16 +26,23 @@ const TransportationTab: React.FC = () => {
   );
 
   // Function for click handlers on every sub option
-  const handleFrequencyClick = (optionLabel: string, frequency: string) => {
+  const handleFrequencyClick = (optionLabel: string, frequency: string, value: string) => {
     setSelectedOption(optionLabel);
     setSelectedFrequency(frequency);
-  };
 
+    setPayload((prev: any) => ({
+      ...prev,
+      transportationType: {
+        ...prev.transportationType,
+        [value]: frequency,
+      }
+    }));
+  };
   return (
     <div className="font-montserrat">
       <h5 className="text-3xl font-bold mb-12">Transportation</h5>
       <div className="flex flex-col gap-12">
-        <CalculatorDialogue />
+        <CalculatorDialogue costData={costData?.data} />
         <div className="flex flex-col gap-6">
           <p className="font-bold text-xl">
             What would be your regular modes of commute to your University?
@@ -57,14 +64,13 @@ const TransportationTab: React.FC = () => {
                     <div
                       key={idx}
                       onClick={() =>
-                        handleFrequencyClick(option.label, frequency)
+                        handleFrequencyClick(option.label, frequency, option.value)
                       }
-                      className={`cursor-pointer ${
-                        selectedOption === option.label &&
+                      className={`cursor-pointer ${selectedOption === option.label &&
                         selectedFrequency === frequency
-                          ? "border-[#2B2B2B] border-2"
-                          : "border-gray-400"
-                      } text-center p-2 rounded-lg border border-gray-500`}
+                        ? "border-[#2B2B2B] border-2"
+                        : "border-gray-400 border"
+                        } text-center p-2 rounded-lg`}
                     >
                       {frequency}
                     </div>

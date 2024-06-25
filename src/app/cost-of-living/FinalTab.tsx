@@ -55,15 +55,17 @@ const chartOption = {
     },
   ],
 };
-
-export default function FinalTab() {
+interface FinalTab {
+  costData: any;
+}
+const FinalTab: React.FC<FinalTab> = ({ costData }) => {
   return (
     <div className="font-montserrat">
       <div
         className="flex flex-row justify-between gap-12 p-4 rounded-[12px]"
         style={{ backgroundColor: "rgba(227, 71, 49, 0.09)" }}
       >
-        <CalculatorDialogue />
+        <CalculatorDialogue costData={costData?.data} />
         <div className="flex flex-col gap-6 w-[40%] p-4 ">
           <p className="font-bold text-xl my-6">
             Cost of living for abroad (Monthly)
@@ -88,3 +90,4 @@ export default function FinalTab() {
     </div>
   );
 }
+export default FinalTab

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import LocationIcon from "@mui/icons-material/FmdGood";
 import DistanceIcon from "../../../public/coast-of-living/distance-Icon.svg";
 import ShoePrint from "../../../public/coast-of-living/shoe-print.svg";
@@ -34,12 +34,11 @@ const AccommodationCard: React.FC<AccommodationCardProps> = ({
   onClick,
 }) => (
   <div
-    className={`border ${
-      selected ? "border-primary-500" : "border-secondary-50"
-    } rounded-10 p-2 w-44 text-center flex justify-between flex-col shrink-0 relative cursor-pointer overflow-hidden`}
+    className={`border ${selected ? "border-primary-500" : "border-secondary-50"
+      } rounded-10 p-2 w-44 text-center flex justify-between flex-col shrink-0 relative cursor-pointer overflow-hidden`}
     onClick={
       title === "Shared Apartments" || title === "Private Apartments"
-        ? () => {}
+        ? () => { }
         : onClick
     }
   >
@@ -77,9 +76,8 @@ const LocationOption: React.FC<LocationOptionProps> = ({
   onClick,
 }) => (
   <div
-    className={`border ${
-      selected ? "border-primary-500" : "border-secondary-50"
-    } rounded-10 p-4 w-[350px] text-center flex flex-col gap-2 cursor-pointer`}
+    className={`border ${selected ? "border-primary-500" : "border-secondary-50"
+      } rounded-10 p-4 w-[350px] text-center flex flex-col gap-2 cursor-pointer`}
     onClick={onClick}
   >
     <span className="text-base">
@@ -98,15 +96,24 @@ const LocationOption: React.FC<LocationOptionProps> = ({
 );
 
 // Accomodation Tab component (parent component)
-const AccommodationTab: React.FC = () => {
+const AccommodationTab: React.FC<{ setPayload: React.Dispatch<React.SetStateAction<any>>, costData: any }> = ({ setPayload, costData }) => {
   // State management for accomodatioType and distance and time
   const [accommodationType, setAccommodationType] = useState<{
     name: string;
     value: string;
-  }>({ name: "", value: "" });
-  const [distance, setDistance] = useState<number | string>(0);
+  }>({ name: "onCampus", value: "none" });
+  const [distance, setDistance] = useState<number | string>(3);
   const [time, setTime] = useState<number | string>(0);
 
+
+  useEffect(() => {
+    setPayload((prev: any) => ({
+      ...prev,
+      accommodationType: {
+        [accommodationType.name]: accommodationType.value,
+      },
+    }));
+  }, [accommodationType])
   // 5 functions to handle accomodationType, time and distance changes
   const handleAccommodationChange = (name: string, value: string) => {
     setAccommodationType({ name, value });
@@ -114,6 +121,10 @@ const AccommodationTab: React.FC = () => {
 
   const handleDistanceChange = (value: number | string) => {
     setDistance(value);
+    setPayload((prev: any) => ({
+      ...prev,
+      distance: value,
+    }));
   };
   const handleCustomDistanceChange = (
     e: React.ChangeEvent<HTMLInputElement>
@@ -132,7 +143,7 @@ const AccommodationTab: React.FC = () => {
     <div className="font-montserrat">
       <h5 className="text-3xl font-bold mb-12">Accommodation</h5>
       <div className="flex flex-col gap-12">
-        <CalculatorDialogue />
+        <CalculatorDialogue costData={costData?.data} />
         <div className="flex flex-col gap-6">
           <p className="font-bold text-xl">Accommodation Type</p>
           <div className="flex flex-nowrap gap-10 overflow-x-auto">
@@ -373,7 +384,7 @@ const AccommodationTab: React.FC = () => {
                   placeholder="Enter approx. distance(in miles)"
                   className="w-full bg-transparent outline-none"
                   value={`${distance}`}
-                  onChange={handleCustomDistanceChange}
+                  onChange={(e) => handleDistanceChange(e.target.value)}
                 />
               }
               time={
@@ -386,7 +397,7 @@ const AccommodationTab: React.FC = () => {
                 />
               }
               selected={distance === null}
-              onClick={() => {}}
+              onClick={() => { }}
             />
           </div>
         </div>

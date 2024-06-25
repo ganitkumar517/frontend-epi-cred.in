@@ -5,11 +5,13 @@ import textfieldIcon from "../../../public/country-image/Australia.svg";
 
 interface CalculatorDialogueProps {
   customStyle?: string;
+  costData: any;
 }
-
 const CalculatorDialogue: React.FC<CalculatorDialogueProps> = ({
   customStyle,
+  costData
 }) => {
+
   return (
     <div
       className={`w-[240px] p-4 rounded-[12px] shadow-md border-[#E34731] border-2 font-montserrat ${customStyle} absolute right-14 top-[93%]`}
@@ -29,7 +31,7 @@ const CalculatorDialogue: React.FC<CalculatorDialogueProps> = ({
         <span className="ml-4">Australia</span>
       </div>
       <div className="text-left mb-4">
-        <span className="font-bold text-lg">$0.00</span>
+        <span className="font-bold text-lg">{costData?.totalCost || 0.00}</span>
       </div>
 
       <hr className="my-8 mx-2 border-gray-800" />
@@ -50,7 +52,7 @@ const CalculatorDialogue: React.FC<CalculatorDialogueProps> = ({
         </select>
       </div>
       <div className="text-left mb-4">
-        <span className="font-bold text-lg">$0.00</span>
+        <span className="font-bold text-lg">{costData?.totalCost || 0.00}</span>
       </div>
 
       <footer className="text-xs text-gray-500 mt-4">

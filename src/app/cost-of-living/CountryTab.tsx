@@ -118,13 +118,22 @@ interface City {
 //   },
 // ];
 
-const CountryTab: React.FC<{ setLocation: React.Dispatch<React.SetStateAction<any>> }> = ({ setLocation }) => {
+const CountryTab: React.FC<{
+  setLocation: React.Dispatch<React.SetStateAction<any>>;
+}> = ({ setLocation }) => {
   // State management for country and cities
-  const { data: countries, isLoading: isCountryLoading } = useGetCountryQuery<any>(null);
+  const { data: countries, isLoading: isCountryLoading } =
+    useGetCountryQuery<any>(null);
 
-  const [selectedCountry, setSelectedCountry] = useState<string>('')
+  const [selectedCountry, setSelectedCountry] = useState<string>("");
 
-  const { data: cities, isLoading: isCitiesLoading } = isCountryLoading ? useGetCitiesQuery({}) : useGetCitiesQuery({ country: selectedCountry });
+  const {
+    data: cities,
+    isLoading: isCitiesLoading,
+    refetch: refetchCities,
+  } = isCountryLoading
+    ? useGetCitiesQuery({})
+    : useGetCitiesQuery({ country: selectedCountry });
   const [selectedCity, setSelectedCity] = useState<string>("");
 
   useEffect(() => {
@@ -133,35 +142,39 @@ const CountryTab: React.FC<{ setLocation: React.Dispatch<React.SetStateAction<an
       setLocation((prev: any) => ({
         ...prev,
         countryName: countries[0].name,
-      }))
+      }));
     }
+  }, [isCountryLoading, countries, setLocation]);
+
+  useEffect(() => {
     if (!isCitiesLoading && cities && cities.length > 0) {
       setSelectedCity(cities[0].name);
       setLocation((prev: any) => ({
         ...prev,
         cityName: cities[0].name,
-      }))
+      }));
     }
-  }, [isCitiesLoading, isCountryLoading]);
+  }, [isCitiesLoading, cities, setLocation]);
 
-  // Handlers for change on click events
   const handleCountryClick = (countryName: string) => {
     setSelectedCountry(countryName);
     setLocation((prev: any) => ({
       ...prev,
       countryName: countryName,
-    }))
+      cityName: "",
+    }));
+    refetchCities();
   };
   const handleCityClick = (cityName: string) => {
     setSelectedCity(cityName);
     setLocation((prev: any) => ({
       ...prev,
       cityName: cityName,
-    }))
+    }));
   };
 
   if (isCountryLoading || isCitiesLoading) {
-    return <div>Loading...</div>
+    return <div>Loading...</div>;
   }
 
   return (
@@ -176,10 +189,11 @@ const CountryTab: React.FC<{ setLocation: React.Dispatch<React.SetStateAction<an
               <div
                 key={index}
                 onClick={() => handleCountryClick(country?.name)}
-                className={`border ${selectedCountry === country?.name
-                  ? "border-[#2B2B2B] border-2"
-                  : "border-secondary-50"
-                  } rounded-10 p-2 w-52 h-52 text-center flex justify-between flex-col shrink-0 cursor-pointer hover:border-[#2B2B2B]`}
+                className={`border ${
+                  selectedCountry === country?.name
+                    ? "border-[#2B2B2B] border-2"
+                    : "border-secondary-50"
+                } rounded-10 p-2 w-52 h-52 text-center flex justify-between flex-col shrink-0 cursor-pointer hover:border-[#2B2B2B]`}
               >
                 <img
                   src={country.flag}
@@ -203,10 +217,11 @@ const CountryTab: React.FC<{ setLocation: React.Dispatch<React.SetStateAction<an
               <div
                 key={index}
                 onClick={() => handleCityClick(city?.name)}
-                className={`border ${selectedCity === city?.name
-                  ? "border-[#2B2B2B] border-2"
-                  : "border-secondary-50"
-                  } rounded-10 p-2 w-52 h-52 text-center flex justify-between flex-col shrink-0 cursor-pointer hover:border-[#2B2B2B]`}
+                className={`border ${
+                  selectedCity === city?.name
+                    ? "border-[#2B2B2B] border-2"
+                    : "border-secondary-50"
+                } rounded-10 p-2 w-52 h-52 text-center flex justify-between flex-col shrink-0 cursor-pointer hover:border-[#2B2B2B]`}
               >
                 <img
                   src={city?.image}

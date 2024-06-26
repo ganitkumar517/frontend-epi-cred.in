@@ -112,8 +112,11 @@ const AccommodationTab: React.FC<{ setPayload: React.Dispatch<React.SetStateActi
       accommodationType: {
         [accommodationType.name]: accommodationType.value,
       },
+      distance : distance,
+      time : time
     }));
-  }, [accommodationType])
+  }, [accommodationType, distance, time])
+
   // 5 functions to handle accomodationType, time and distance changes
   const handleAccommodationChange = (name: string, value: string) => {
     setAccommodationType({ name, value });
@@ -181,11 +184,14 @@ const AccommodationTab: React.FC<{ setPayload: React.Dispatch<React.SetStateActi
                         name="roommates"
                         value="1"
                         onChange={() =>
-                          handleAccommodationChange("sharedApartments", "1")
+                          handleAccommodationChange(
+                            "sharedApartments",
+                            "sharingWith1"
+                          )
                         }
                         checked={
                           accommodationType.name === "sharedApartments" &&
-                          accommodationType.value === "1"
+                          accommodationType.value === "sharingWith1"
                         }
                       />{" "}
                       1 Roommate
@@ -196,11 +202,14 @@ const AccommodationTab: React.FC<{ setPayload: React.Dispatch<React.SetStateActi
                         name="roommates"
                         value="2"
                         onChange={() =>
-                          handleAccommodationChange("sharedApartments", "2")
+                          handleAccommodationChange(
+                            "sharedApartments",
+                            "sharingWith2"
+                          )
                         }
                         checked={
                           accommodationType.name === "sharedApartments" &&
-                          accommodationType.value === "2"
+                          accommodationType.value === "sharingWith2"
                         }
                       />{" "}
                       2 Roommates
@@ -211,11 +220,14 @@ const AccommodationTab: React.FC<{ setPayload: React.Dispatch<React.SetStateActi
                         name="roommates"
                         value="3"
                         onChange={() =>
-                          handleAccommodationChange("sharedApartments", "3")
+                          handleAccommodationChange(
+                            "sharedApartments",
+                            "sharingWith3"
+                          )
                         }
                         checked={
                           accommodationType.name === "sharedApartments" &&
-                          accommodationType.value === "3"
+                          accommodationType.value === "sharingWith3"
                         }
                       />{" "}
                       3 Roommates
@@ -226,11 +238,14 @@ const AccommodationTab: React.FC<{ setPayload: React.Dispatch<React.SetStateActi
                         name="roommates"
                         value="4"
                         onChange={() =>
-                          handleAccommodationChange("sharedApartments", "4")
+                          handleAccommodationChange(
+                            "sharedApartments",
+                            "sharingWith4"
+                          )
                         }
                         checked={
                           accommodationType.name === "sharedApartments" &&
-                          accommodationType.value === "4"
+                          accommodationType.value === "sharingWith4"
                         }
                       />{" "}
                       4 Roommates
@@ -310,16 +325,16 @@ const AccommodationTab: React.FC<{ setPayload: React.Dispatch<React.SetStateActi
                       <input
                         type="radio"
                         name="apartmentType"
-                        value="3BHK+"
+                        value="3BHK"
                         onChange={() =>
                           handleAccommodationChange(
                             "privateApartments",
-                            "3BHK+"
+                            "3BHK"
                           )
                         }
                         checked={
                           accommodationType.name === "privateApartments" &&
-                          accommodationType.value === "3BHK+"
+                          accommodationType.value === "3BHK"
                         }
                       />{" "}
                       3 BHK
@@ -397,7 +412,7 @@ const AccommodationTab: React.FC<{ setPayload: React.Dispatch<React.SetStateActi
                 />
               }
               selected={distance === null}
-              onClick={() => { }}
+              onClick={() => {}}
             />
           </div>
         </div>

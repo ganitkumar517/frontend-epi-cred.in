@@ -1,9 +1,7 @@
-import React, { useState, useEffect } from "react";
-import Image from "next/image";
-import currencyIcon from "../../../public/country-image/Australia.svg";
-import textfieldIcon from "../../../public/country-image/Australia.svg";
-
-import { useGetCountryQuery, useConvertCurrencyQuery } from "../store/Api";
+import React, { useState } from "react";
+import { countryImage, currenciesList } from './constant'
+import { useConvertCurrencyQuery } from "../store/Api";
+import { MenuItem, Select } from "@mui/material";
 
 interface CalculatorDialogueProps {
   customStyle?: string;
@@ -14,30 +12,16 @@ const CalculatorDialogue: React.FC<CalculatorDialogueProps> = ({
   customStyle,
   costData,
 }) => {
-  const { data: countries = [], isLoading: isLoadingCountries } =
-    useGetCountryQuery({});
 
   // default values on the basis on country chosen on previous page
-  const [selectedCountry, setSelectedCountry] = useState<string>(
-    costData?.countryName
-  );
-  const [selectedCountrySymbol, setSelectedCountrySymbol] = useState<string>(
-    costData?.symbol
-  );
-  const [selectedCountryImage, setSelectedCountryImage] = useState<string>(
-    costData?.flagURL
-  );
-  const [convertedCost, setConvertedCost] = useState<number>(
-    costData?.totalCost
-  );
   const [selectedCountryCode, setSelectedCountryCode] = useState<string>(
-    costData?.currencyCode
+    "INR"
   );
 
   const {
     data: convertedValue,
     isLoading: isLoadingConversion,
-    refetch,
+    isFetching
   } = useConvertCurrencyQuery(
     {
       from: costData?.currencyCode,
@@ -50,27 +34,16 @@ const CalculatorDialogue: React.FC<CalculatorDialogueProps> = ({
     }
   );
 
-  useEffect(() => {
-    if (convertedValue !== undefined) {
-      setConvertedCost(convertedValue);
-    }
-  }, [convertedValue]);
-
-  const handleCountryChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
-    const newSelectedCountry = event.target.value;
-    setSelectedCountry(newSelectedCountry);
-    const selectedCountryData = countries.find(
-      (country) => country.name === newSelectedCountry
-    );
-    if (selectedCountryData) {
-      setSelectedCountrySymbol(selectedCountryData.currencySymbol);
-      setSelectedCountryImage(selectedCountryData.flag);
-      setSelectedCountryCode(selectedCountryData.code);
-      setConvertedCost(costData?.totalCost || 0);
-      refetch();
-    }
-  };
-
+  const renderMenuItem = (currency: any) => (
+    <MenuItem key={currency.code} value={currency.code} className='flex'>
+      <img
+        src={countryImage(currency.code.substring(0, 2).toUpperCase())}
+        alt={`${currency.name} flag`}
+        style={{ marginRight: "10px", width: "24px", height: "24px" }}
+      />
+      {currency.country}
+    </MenuItem>
+  );
   return (
     <div
       className={`w-[240px] p-4 rounded-[12px] shadow-md border-[#E34731] border-2 font-montserrat ${customStyle} absolute right-14 top-[93%]`}
@@ -79,7 +52,7 @@ const CalculatorDialogue: React.FC<CalculatorDialogueProps> = ({
 
       {/* Country Name and Currency Value Field */}
       <div className="flex p-2 rounded-lg items-center mb-4 bg-[#E6E6E6] text-[#3A3A3A]">
-        <Image src={textfieldIcon} alt="Currency Icon" width={30} height={20} />
+        <img src={countryImage(costData?.currencyCode.substring(0, 2).toUpperCase())} alt="Currency Icon" width={24} height={24} />
         <span className="ml-4">{costData?.countryName}</span>
       </div>
       <div className="text-left mb-4">
@@ -91,38 +64,26 @@ const CalculatorDialogue: React.FC<CalculatorDialogueProps> = ({
       <hr className="my-8 mx-2 border-gray-800" />
 
       {/* Country Dropdown and Currency Value Field */}
-      <div className="flex p-2 rounded-lg items-center mb-4 bg-[#E6E6E6]">
-        <Image
-          src={textfieldIcon}
-          alt="Textfield Icon"
-          width={30}
-          height={20}
-        />
-        <select
-          className="ml-2 border rounded-md w-full bg-[#E6E6E6] text-[#3A3A3A] cursor-pointer outline-none"
-          onChange={handleCountryChange}
+
+      <div className='w-full text-start'>
+        <Select
+          id="outlined-select-currency"
+          value={selectedCountryCode}
+          onChange={(e) => setSelectedCountryCode(e.target.value)}
+          fullWidth
+          variant="outlined"
+          sx={{ border: 'solid red 1px', outline: 'none', borderRadius: '10px' }}
         >
-          <option value={costData?.currencyCode} selected>
-            {costData?.countryName}
-          </option>
-          {isLoadingCountries ? (
-            <option>Loading...</option>
-          ) : (
-            countries?.map((country) => (
-              <option key={country.name} value={country.code}>
-                {country.name}
-              </option>
-            ))
-          )}
-        </select>
+          {currenciesList.map(renderMenuItem)}
+        </Select>
       </div>
-      <div className="text-left mb-4">
+      <div className="text-left mb-4 mt-4">
         <span className="font-bold text-lg">
-          {isLoadingConversion
+          {isLoadingConversion || isFetching
             ? "Loading..."
-            : (convertedCost || costData?.totalCost) +
-              " " +
-              (selectedCountrySymbol || costData?.symbol)}
+            : (convertedValue?.convertedAmount || costData?.totalCost) +
+            " " +
+            (currenciesList.find(currency => currency.code === selectedCountryCode)?.symbol)}
         </span>
       </div>
 

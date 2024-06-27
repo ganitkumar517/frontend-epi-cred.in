@@ -1,64 +1,64 @@
-import React from "react";
+import React, { useEffect } from "react";
 import ReactECharts from "echarts-for-react";
 import CalculatorDialogue from "./CalculatorDialogue";
-
-// Constants
-const constants = {
-  colors: ["#031B65", "#FDE220", "#E20725", "#B00B72"],
-  values: [
-    { value: 20, name: "Food" },
-    { value: 35, name: "Housing" },
-    { value: 25, name: "Transportation" },
-    { value: 20, name: "Utilities" },
-  ],
-};
-
-// options for chart 
-const chartOption = {
-  tooltip: {
-    trigger: "item",
-  },
-  legend: {
-    show: false,
-    top: "50%",
-    left: "0",
-    orient: "vertical",
-  },
-  series: [
-    {
-      name: "Estimated Amount",
-      type: "pie",
-      radius: ["50%", "85%"],
-      avoidLabelOverlap: false,
-      itemStyle: {
-        borderRadius: 10,
-        borderColor: "#fff",
-        borderWidth: 2,
-      },
-      label: {
-        show: true,
-        position: "center",
-        fontSize: 25,
-        fontWeight: "bold",
-        formatter: () => "3900$",
-      },
-      emphasis: {
-        label: {
-          show: false,
-        },
-      },
-      labelLine: {
-        show: false,
-      },
-      data: constants.values,
-      color: constants.colors,
-    },
-  ],
-};
 interface FinalTab {
   costData: any;
 }
-const FinalTab: React.FC<FinalTab> = ({ costData }) => {
+const FinalTab: React.FC<{ costData: any }> = ({ costData }) => {
+  // Constants
+  let constants = {
+    colors: ["#031B65", "#FDE220", "#E20725", "#B00B72"],
+    values: [
+      { value: parseInt((costData.data.accommodationPercentage)), name: "Accomodation" },
+      { value: parseInt((costData.data.foodPercentage)), name: "Food" },
+      { value: parseInt((costData.data.transportationPercentage)), name: "Transportation" },
+      { value: parseInt((costData.data.miscellaneousPercentage)), name: "Utilities" },
+    ],
+  };
+
+  // options for chart
+  const chartOption = {
+    tooltip: {
+      trigger: "item",
+    },
+    legend: {
+      show: false,
+      top: "50%",
+      left: "0",
+      orient: "vertical",
+    },
+    series: [
+      {
+        name: "Estimated Percentage share",
+        type: "pie",
+        radius: ["50%", "85%"],
+        avoidLabelOverlap: false,
+        itemStyle: {
+          borderRadius: 10,
+          borderColor: "#fff",
+          borderWidth: 2,
+        },
+        label: {
+          show: true,
+          position: "center",
+          fontSize: 25,
+          fontWeight: "bold",
+          formatter: () => `${costData.data.totalCost + " " + costData.data.symbol}`,
+        },
+        emphasis: {
+          label: {
+            show: false,
+          },
+        },
+        labelLine: {
+          show: false,
+        },
+        data: constants.values,
+        color: constants.colors,
+      },
+    ],
+  };
+
   return (
     <div className="font-montserrat">
       <div
@@ -89,5 +89,5 @@ const FinalTab: React.FC<FinalTab> = ({ costData }) => {
       </div>
     </div>
   );
-}
-export default FinalTab
+};
+export default FinalTab;

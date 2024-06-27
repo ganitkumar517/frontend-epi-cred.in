@@ -34,6 +34,13 @@ export const EpiCred = createApi({
                 body,
             }),
         }),
+        convertCurrency: builder.query({
+            query : (params) =>({
+                method : 'get',
+                url : "/currency-converter",
+                params
+            }),
+        })
     }),
 });
 
@@ -42,4 +49,5 @@ export const {
     useGetCountryQuery,
     useGetCitiesQuery,
     useCalculateCostMutation,
+    useConvertCurrencyQuery
 } = EpiCred;

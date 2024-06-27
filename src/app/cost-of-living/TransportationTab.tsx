@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import Image from "next/image";
+import Image, { StaticImageData } from "next/image";
 
 // image imports
 import walkingImage from "../../../public/coast-of-living/TransportationTab/walkingImage.svg";
@@ -8,36 +8,64 @@ import publicTransportImage from "../../../public/coast-of-living/Transportation
 import uberTaxiImage from "../../../public/coast-of-living/TransportationTab/uberTaxiImage.svg";
 import CalculatorDialogue from "./CalculatorDialogue";
 
+// Define types for transportation options and selections
+interface TransportationOption {
+  label: string;
+  image: StaticImageData;
+  value: string;
+}
+
+interface Selections {
+  [key: string]: string;
+}
+
 // Array for options of transportations
-const transportationOptions = [
-  { label: "Walking", image: walkingImage, value: 'walking' },
-  { label: "Bicycling", image: bycycleImage, value: 'bicycle' },
-  { label: "Public Transportation", image: publicTransportImage, value: 'publicTransport' },
-  { label: "Uber / Taxi services", image: uberTaxiImage, value: 'uberTaxiServices' },
+const transportationOptions: TransportationOption[] = [
+  { label: "Walking", image: walkingImage, value: "walking" },
+  { label: "Bicycling", image: bycycleImage, value: "bicycle" },
+  {
+    label: "Public Transportation",
+    image: publicTransportImage,
+    value: "publicTransport",
+  },
+  {
+    label: "Uber / Taxi services",
+    image: uberTaxiImage,
+    value: "uberTaxiServices",
+  },
 ];
+
 // Array for sub options in each option
-const frequencyOptions = ["Never", "Rarely", "Sometimes", "Often"];
+const frequencyOptions = ["never", "rarely", "sometimes", "often"];
 
-const TransportationTab: React.FC<{ setPayload: React.Dispatch<React.SetStateAction<any>>, costData: any }> = ({ setPayload, costData }) => {
+// Function to capitalize the first letter of a frequencies in display
+const capitalizeFirstLetter = (string: string) =>
+  string.charAt(0).toUpperCase() + string.slice(1).toLowerCase();
+
+const TransportationTab: React.FC<{
+  setPayload: React.Dispatch<React.SetStateAction<any>>;
+  costData: any;
+}> = ({ setPayload, costData }) => {
+
   // State management of selected option and sub options for transportations
-  const [selectedOption, setSelectedOption] = useState<string | null>(null);
-  const [selectedFrequency, setSelectedFrequency] = useState<string | null>(
-    null
-  );
+  const [selections, setSelections] = useState<Selections>({
+    walking: "never",
+    bicycle: "never",
+    publicTransport: "never",
+    uberTaxiServices: "never",
+  });
 
-  // Function for click handlers on every sub option
-  const handleFrequencyClick = (optionLabel: string, frequency: string, value: string) => {
-    setSelectedOption(optionLabel);
-    setSelectedFrequency(frequency);
+  // Function for click handlers on every sub option to fire payload
+  const handleFrequencyClick = (value: string, frequency: string) => {
+    const updatedSelections: Selections = { ...selections, [value]: frequency };
+    setSelections(updatedSelections);
 
     setPayload((prev: any) => ({
       ...prev,
-      transportationType: {
-        ...prev.transportationType,
-        [value]: frequency,
-      }
+      transportationType: updatedSelections,
     }));
   };
+
   return (
     <div className="font-montserrat">
       <h5 className="text-3xl font-bold mb-12">Transportation</h5>
@@ -64,15 +92,15 @@ const TransportationTab: React.FC<{ setPayload: React.Dispatch<React.SetStateAct
                     <div
                       key={idx}
                       onClick={() =>
-                        handleFrequencyClick(option.label, frequency, option.value)
+                        handleFrequencyClick(option.value, frequency)
                       }
-                      className={`cursor-pointer ${selectedOption === option.label &&
-                        selectedFrequency === frequency
-                        ? "border-[#2B2B2B] border-2"
-                        : "border-gray-400 border"
-                        } text-center p-2 rounded-lg`}
+                      className={`cursor-pointer ${
+                        selections[option.value] === frequency
+                          ? "border-[#2B2B2B] border-2"
+                          : "border-gray-400 border"
+                      } text-center p-2 rounded-lg`}
                     >
-                      {frequency}
+                      {capitalizeFirstLetter(frequency)}
                     </div>
                   ))}
                 </div>

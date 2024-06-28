@@ -1,4 +1,4 @@
-'use client'
+"use client";
 import * as React from "react";
 import { styled } from "@mui/material/styles";
 import Stack from "@mui/material/Stack";
@@ -10,7 +10,7 @@ import ArrowRightIcon from "@mui/icons-material/ArrowForward";
 import ArrowLeftIcon from "@mui/icons-material/ArrowBack";
 
 import StepConnector, {
-  stepConnectorClasses
+  stepConnectorClasses,
 } from "@mui/material/StepConnector";
 import { StepIconProps } from "@mui/material/StepIcon";
 import Button from "@mui/material/Button";
@@ -119,7 +119,7 @@ const StepContent: React.FC<StepContentProps> = ({
     case 4:
       return <MiscellaneousTab setPayload={setPayload} costData={costData} />;
     case 5:
-      return <FinalTab costData={costData} />;
+      return <FinalTab costData={costData} step={step + 1} />;
     default:
       return null;
   }
@@ -148,6 +148,9 @@ export default function Wizard() {
     if (activeStep < steps.length - 1) {
       setActiveStep((prevActiveStep) => prevActiveStep + 1);
     }
+    if (activeStep == 6) {
+      console.log("moved to apply for loan");
+    }
   };
 
   const handleBack = () => {
@@ -161,9 +164,9 @@ export default function Wizard() {
       setActiveStep(step);
     }
   };
-  
+
   return (
-    <div className="bg-[#FAFBFB] py-14 px-40 ml-28 mr-12">
+    <div className="bg-[#FAFAFA] py-14 pr-40 ml-28 mr-12">
       <Stack sx={{ width: "100%" }} spacing={4}>
         <Stepper
           alternativeLabel
@@ -210,10 +213,10 @@ export default function Wizard() {
             variant="contained"
             color="primary"
             onClick={handleNext}
-            disabled={activeStep === steps.length - 1}
+            // disabled={activeStep === steps.length - 1}
             className="bg-primary-300 rounded-10 flex items-center gap-2 py-2 px-5"
           >
-            {activeStep === steps.length - 1 ? "Calculate" : "Next"}
+            {activeStep === steps.length - 1 ? "Apply For Loan " : "Next"}
             <ArrowRightIcon />
           </Button>
         </Stack>

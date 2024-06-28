@@ -146,7 +146,7 @@ const AccommodationTab: React.FC<{ setPayload: React.Dispatch<React.SetStateActi
     <div className="font-montserrat">
       <h5 className="text-3xl font-bold mb-12">Accommodation</h5>
       <div className="flex flex-col gap-12">
-        <CalculatorDialogue costData={costData?.data} />
+        <CalculatorDialogue step={0} costData={costData?.data} />
         <div className="flex flex-col gap-6">
           <p className="font-bold text-xl">Accommodation Type</p>
           <div className="flex flex-nowrap gap-10 overflow-x-auto">
@@ -327,10 +327,7 @@ const AccommodationTab: React.FC<{ setPayload: React.Dispatch<React.SetStateActi
                         name="apartmentType"
                         value="3BHK"
                         onChange={() =>
-                          handleAccommodationChange(
-                            "privateApartments",
-                            "3BHK"
-                          )
+                          handleAccommodationChange("privateApartments", "3BHK")
                         }
                         checked={
                           accommodationType.name === "privateApartments" &&

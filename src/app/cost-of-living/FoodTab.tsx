@@ -41,7 +41,7 @@ const FoodTab: React.FC<{ setPayload: React.Dispatch<React.SetStateAction<any>>,
     <div className="font-montserrat">
       <h5 className="text-3xl font-bold mb-12">Food</h5>
       <div className="flex flex-col gap-12">
-        <CalculatorDialogue costData={costData?.data} />
+        <CalculatorDialogue step={0} costData={costData?.data} />
         <div className="flex flex-col gap-6">
           <p className="font-bold text-xl">
             How often do you eat out each week?

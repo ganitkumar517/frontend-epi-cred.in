@@ -65,7 +65,7 @@ const MiscellaneousTab: React.FC<{
     <div className="font-montserrat">
       <h5 className="text-3xl font-bold mb-12">Miscellaneous</h5>
       <div className="flex flex-col gap-12">
-        <CalculatorDialogue costData={costData?.data} />
+        <CalculatorDialogue step={0} costData={costData?.data} />
         <div className="flex flex-col gap-6 max-w-[1000px]">
           <p className="font-bold text-xl">
             What will be expense ranges in these categories?

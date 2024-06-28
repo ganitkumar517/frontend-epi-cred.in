@@ -47,7 +47,7 @@ const FoodTab: React.FC<{ setPayload: React.Dispatch<React.SetStateAction<any>>,
             How often do you eat out each week?
           </p>
           {/* rendering all days in form of clickable buttons */}
-          <div className="flex flex-nowrap gap-10 overflow-x-scroll no-scrollbar justify-evenly">
+          <div className="flex flex-nowrap gap-10 overflow-x-scroll no-scrollbar justify-evenly max-w-[1000px]">
             {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(
               (day, index) => (
                 <div

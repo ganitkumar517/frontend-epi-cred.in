@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import Box from "@mui/material/Box";
 import TextField from "@mui/material/TextField";
 import Autocomplete from "@mui/material/Autocomplete";
@@ -15,18 +15,19 @@ import Jap from "../../../public/study-abroad/countryTabFlags/Japan.svg";
 
 import flightImage from "../../../public/study-abroad/flight-image.svg";
 import Image from "next/image";
+import { useStudyAbroadCountriesQuery, useStudyAbroadUniversityListQuery } from "../store/Api";
 
 // dummy data for country names and their flags
-const countries = [
-  { name: "Australia", image: Aus },
-  { name: "United States", image: US },
-  { name: "Ireland", image: Ire },
-  { name: "England", image: Eng },
-  { name: "France", image: France },
-  { name: "Germany", image: Ger },
-  { name: "Canada", image: Can },
-  { name: "Japan", image: Jap },
-];
+// const countries = [
+//   { name: "Australia", image: Aus },
+//   { name: "United States", image: US },
+//   { name: "Ireland", image: Ire },
+//   { name: "England", image: Eng },
+//   { name: "France", image: France },
+//   { name: "Germany", image: Ger },
+//   { name: "Canada", image: Can },
+//   { name: "Japan", image: Jap },
+// ];
 
 // Country data for autocomplete search dropdown
 interface CountryType {
@@ -460,7 +461,28 @@ const countriesForAutoComplete: readonly CountryType[] = [
   { code: "ZW", label: "Zimbabwe", phone: "263" },
 ];
 
-export default function UniversityTab() {
+export default function UniversityTab({ setProgramListPayload }) {
+  const { data: countries, isLoading: isCountriesLoading } = useStudyAbroadCountriesQuery<any>(null)
+  const [selectedCountry, setSelectedCountry] = useState(null);
+  const { data: universityList, isLoading: isUniversityLoading } = isCountriesLoading ? useStudyAbroadUniversityListQuery<any>({}) : useStudyAbroadUniversityListQuery<any>({ country: selectedCountry });
+
+  useEffect(() => {
+    if (!isCountriesLoading && countries && countries.length > 0) {
+      setSelectedCountry(countries[0].name)
+    }
+  }, [isCountriesLoading, countries])
+
+
+  useEffect(() => {
+    setProgramListPayload((prev: any) => ({
+      ...prev,
+      countryName: selectedCountry,
+    }))
+  }, [selectedCountry])
+
+  if (isCountriesLoading) {
+    return <div>loading...</div>
+  }
   return (
     <div className="font-montserrat">
       <h5 className="text-3xl font-bold mb-12">University</h5>
@@ -468,13 +490,13 @@ export default function UniversityTab() {
         <div className="flex flex-col gap-6">
           <p className="font-bold text-xl">Chose a country</p>
           <div className="flex flex-wrap max-w-full">
-            {countries.map((country, index) => (
-              <div key={index} className="p-2 flex justify-start">
-                <div className="border-2 border-[#E34731] rounded-[24px] overflow-hidden text-center mx-2 flex p-2 px-5 w-max">
-                  <p className="m-2">{country.name}</p>
-                  <Image
-                    src={country.image}
-                    alt={country.name}
+            {countries?.map((country: any, index: number) => (
+              <div key={index} className={`p-2 flex justify-start cursor-pointer`} onClick={() => setSelectedCountry(country?.name)}>
+                <div className={`${selectedCountry === country?.name ? "border-2 border-neutral-600 bg-green-100" : "border-2 border-[#E34731]"} rounded-[24px] overflow-hidden text-center mx-2 flex p-2 px-5 w-max`}>
+                  <p className="m-2">{country?.name}</p>
+                  <img
+                    src={country?.flag}
+                    alt={country?.name}
                     className="w-[30px] h-auto"
                   />
                 </div>
@@ -489,25 +511,27 @@ export default function UniversityTab() {
           <div className="flex flex-row align-top overflow-visible">
             <Autocomplete
               id="country-select-demo"
-              options={countriesForAutoComplete}
+              options={universityList}
               autoHighlight
-              getOptionLabel={(option) => option.label}
+              onChange={(event: any, newValue: string | null) => {
+                setProgramListPayload((prev: any) => ({
+                  ...prev,
+                  universityName: newValue.universityName,
+                }));
+              }}
+              getOptionLabel={(option: any) => option?.universityName}
               className="mx-auto w-[60%] rounded-10 outline-none"
-              renderOption={(props, option) => (
+              renderOption={(props: any, option: any) => (
                 <Box
                   component="li"
                   className="outline-none"
-                  sx={{ "& > img": { mr: 2, flexShrink: 0 } }}
+                  sx={{ "& > img": { mr: 2, flexShrink: 0, flexDirection: "column" } }}
                   {...props}
                 >
-                  <img
-                    loading="lazy"
-                    width="20"
-                    srcSet={`https://flagcdn.com/w40/${option.code.toLowerCase()}.png 2x`}
-                    src={`https://flagcdn.com/w20/${option.code.toLowerCase()}.png`}
-                    alt=""
-                  />
-                  {option.label} ({option.code}) +{option.phone}
+                  <div className="flex flex-col">
+                    <div>{option?.universityName}</div>
+                    <div className="text-neutral-400 text-xs">{option?.location}</div>
+                  </div>
                 </Box>
               )}
               renderInput={(params) => (
@@ -522,10 +546,10 @@ export default function UniversityTab() {
                 />
               )}
             />
-            <Image src={flightImage} className="w-[250px] h-auto" />
+            <Image src={flightImage} alt="bannerImage" className="w-[250px] h-auto" />
           </div>
         </div>
-      </div>
-    </div>
+      </div >
+    </div >
   );
 }

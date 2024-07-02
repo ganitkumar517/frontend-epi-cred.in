@@ -10,32 +10,47 @@ import CalculatorDialogue from "./CalculatorDialogue";
 
 // Array for options of miscallenios services
 const categoryOptions = [
-  { label: "Entertainment", image: entertainmentImage },
-  { label: "Clothing", image: clothingImage },
-  { label: "Mobile plans / Internet", image: mobInternetImage },
-  { label: "Fitness", image: fitnessImage },
+  { label: "Entertainment", image: entertainmentImage, value: "entertainment" },
+  { label: "Clothing", image: clothingImage, value: "clothing" },
+  {
+    label: "Mobile plans / Internet",
+    image: mobInternetImage,
+    value: "mobileInternetPlan",
+  },
+  { label: "Fitness", image: fitnessImage, value: "fitness" },
 ];
+
 // Array for sub options in each option
 const frequencyOptions = ["Never", "Rarely", "Sometimes", "Often"];
 
-const MiscellaneousTab: React.FC = () => {
+const MiscellaneousTab: React.FC = ({ setPayload, costData }) => {
   // State management of selected option and sub options for miscellaneous services
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [selectedFrequency, setSelectedFrequency] = useState<string | null>(
     null
   );
-
+  const [selections, setSelections] = useState<Selections>({
+    entertainment: "never",
+    clothing: "never",
+    mobileInternetPlan: "never",
+    fitness: "never",
+  });
   // Function for click handlers on every sub option
-  const handleFrequencyClick = (categoryLabel: string, frequency: string) => {
-    setSelectedCategory(categoryLabel);
-    setSelectedFrequency(frequency);
+  const handleFrequencyClick = (value: string, frequency: string) => {
+    const updatedSelections: Selections = { ...selections, [value]: frequency };
+    setSelections(updatedSelections);
+
+    setPayload((prev: any) => ({
+      ...prev,
+      miscellaneous: updatedSelections,
+    }));
   };
 
   return (
     <div className="font-montserrat">
       <h5 className="text-3xl font-bold mb-12">Miscellaneous</h5>
       <div className="flex flex-col gap-12">
-        <CalculatorDialogue />
+        <CalculatorDialogue costData={costData?.data} />
         <div className="flex flex-col gap-6 max-w-[1000px]">
           <p className="font-bold text-xl">
             What would be your regular modes of commute to your University?
@@ -56,14 +71,12 @@ const MiscellaneousTab: React.FC = () => {
                     <div
                       key={idx}
                       onClick={() =>
-                        handleFrequencyClick(option.label, frequency)
+                        handleFrequencyClick(option.value, frequency)
                       }
-                      className={`cursor-pointer text-center p-2 rounded-lg border ${
-                        selectedCategory === option.label &&
-                        selectedFrequency === frequency
-                          ? "border-[#2B2B2B] border-2"
-                          : "border-gray-400"
-                      }`}
+                      className={`cursor-pointer text-center p-2 rounded-lg border ${selections[option.value] === frequency
+                        ? "border-[#2B2B2B] border-2"
+                        : "border-gray-400"
+                        }`}
                     >
                       {frequency}
                     </div>

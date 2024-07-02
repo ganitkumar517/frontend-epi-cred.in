@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "../../../node_modules/next/image";
 
 // image imports for this section
@@ -8,11 +8,18 @@ import premiumFood from "../../../public/coast-of-living/FoodTab/premiumFoodImag
 import luxuryFoodImage from "../../../public/coast-of-living/FoodTab/luxuryFoodImage.svg";
 import CalculatorDialogue from "./CalculatorDialogue";
 
-const FoodTab: React.FC = () => {
+const FoodTab: React.FC = ({ setPayload, costData }) => {
   // State for selected days and selected food outlet
-  const [selectedDays, setSelectedDays] = useState<string[]>([]);
-  const [selectedFoodType, setSelectedFoodType] = useState<string | null>(null);
+  const [selectedDays, setSelectedDays] = useState<string[]>(["Mon"]);
+  const [selectedFoodType, setSelectedFoodType] = useState<string | null>("Budget");
 
+  useEffect(() => {
+    setPayload((prev: any) => ({
+      ...prev,
+      numOfDaysEat: selectedDays.length,
+      foodOutletType: selectedFoodType,
+    }))
+  }, [selectedDays, selectedFoodType])
   // Function to handle click on a day
   const handleDayClick = (day: string) => {
     setSelectedDays((prevSelected) =>
@@ -35,7 +42,7 @@ const FoodTab: React.FC = () => {
     <div className="font-montserrat">
       <h5 className="text-3xl font-bold mb-12">Food</h5>
       <div className="flex flex-col gap-12">
-        <CalculatorDialogue />
+        <CalculatorDialogue costData={costData?.data} />
         <div className="flex flex-col gap-6">
           <p className="font-bold text-xl">
             How often do you eat out each week?
@@ -47,11 +54,10 @@ const FoodTab: React.FC = () => {
                 <div
                   key={index}
                   onClick={() => handleDayClick(day)}
-                  className={`border-2 rounded-lg px-6 py-2 text-base max-w-[100px] max-h-[50px] cursor-pointer ${
-                    isDaySelected(day)
-                      ? "border-[#2B2B2B] border-2"
-                      : "border-gray-400"
-                  }`}
+                  className={`border-2 rounded-lg px-6 py-2 text-base max-w-[100px] max-h-[50px] cursor-pointer ${isDaySelected(day)
+                    ? "border-[#2B2B2B] border-2"
+                    : "border-gray-400"
+                    }`}
                 >
                   {day}
                 </div>
@@ -74,11 +80,10 @@ const FoodTab: React.FC = () => {
               <div
                 key={index}
                 onClick={() => handleFoodTypeClick(foodType.type)}
-                className={`p-2.5 border-[1px] rounded-xl cursor-pointer ${
-                  selectedFoodType === foodType.type
-                    ? "border-[#2B2B2B] border-2"
-                    : ""
-                }`}
+                className={`p-2.5 border-[1px] rounded-xl cursor-pointer ${selectedFoodType === foodType.type
+                  ? "border-[#2B2B2B] border-2"
+                  : ""
+                  }`}
               >
                 <Image
                   src={foodType.image}

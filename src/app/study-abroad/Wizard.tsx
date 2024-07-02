@@ -22,6 +22,7 @@ import FinalTab from "./FinalTab";
 import UniversityTab from "./UniversityTab";
 import ProgramDetailsTab from "./ProgramDetailsTab";
 import OthersTab from "./OthersTab";
+import { useStudyAbroadCalculatorMutation } from "../store/Api";
 
 const ColorlibConnector = styled(StepConnector)(({ theme }) => ({
     [`&.${stepConnectorClasses.alternativeLabel}`]: {
@@ -76,14 +77,14 @@ function ColorlibStepIcon(props: StepIconProps) {
     const { active, completed, className, icon } = props;
 
     const icons: { [index: string]: React.ReactElement } = {
-      1: <span>1</span>,
-      2: <span>2</span>,
-      3: <span>3</span>,
-      4: <span>4</span>,
-      5: <span>5</span>,
-      6: <span>6</span>,
-      7: <span>7</span>,
-      8: <Check />,
+        1: <span>1</span>,
+        2: <span>2</span>,
+        3: <span>3</span>,
+        4: <span>4</span>,
+        5: <span>5</span>,
+        6: <span>6</span>,
+        7: <span>7</span>,
+        8: <Check />,
     };
 
     return (
@@ -96,46 +97,68 @@ function ColorlibStepIcon(props: StepIconProps) {
     );
 }
 
-const steps = ["Step 1", "Step 2", "Step 3", "Step 4", "Step 5", "Step 6","Step 7", "Step 8"];
+const steps = ["Step 1", "Step 2", "Step 3", "Step 4", "Step 5", "Step 6", "Step 7", "Step 8"];
 
-const StepContent = ({ step }: { step: number }) => {
+const StepContent = ({ step, setProgramListPayload, programListPayload, setPayload, costData }: { step: number, setProgramListPayload: any, programListPayload: any, setPayload: any, costData: any }) => {
     switch (step) {
-      case 0:
-        return <UniversityTab />;
-      case 1:
-        return <ProgramDetailsTab />;
-      case 2:
-        return <AccommodationTab />;
-      case 3:
-        return <FoodTab />;
-      case 4:
-        return <TransportationTab />;
-      case 5:
-        return <MiscellaneousTab />;
-      case 6:
-        return <OthersTab />;
-      case 7:
-        return <FinalTab />;
-      default:
-        return null;
+        case 0:
+            return <UniversityTab setProgramListPayload={setProgramListPayload} />;
+        case 1:
+            return <ProgramDetailsTab setProgramListPayload={setProgramListPayload} programListPayload={programListPayload} costData={costData} />;
+        case 2:
+            return <AccommodationTab setPayload={setPayload} costData={costData} />;
+        case 3:
+            return <FoodTab setPayload={setPayload} costData={costData} />;
+        case 4:
+            return <TransportationTab setPayload={setPayload} costData={costData} />;
+        case 5:
+            return <MiscellaneousTab setPayload={setPayload} costData={costData} />;
+        case 6:
+            return <OthersTab setPayload={setPayload} costData={costData} />;
+        case 7:
+            return <FinalTab costData={costData} step={step + 1} />;
+        default:
+            return null;
     }
 };
 
 export default function Wizard() {
     const [activeStep, setActiveStep] = React.useState(0);
+    const [programListPayload, setProgramListPayload] = React.useState({});
+    const [payload, setPayload] = React.useState<any>({ other: null });
+    const [calculateCost, { isLoading }] = useStudyAbroadCalculatorMutation<any>();
+    const [costData, setCostData] = React.useState<any>(null);
+
+
+    React.useEffect(() => {
+        if (payload && payload.other !== null || !!programListPayload.branchName) {
+            calculateCost({ programDetail: programListPayload, countryName: programListPayload.countryName, ...payload })
+                .then((res) => setCostData(res))
+                .catch((err) => console.log(err));
+            console.log(payload);
+        }
+    }, [payload, programListPayload.branchName, programListPayload.programFee]);
 
     const handleNext = () => {
-        setActiveStep((prevActiveStep) => prevActiveStep + 1);
+        if (activeStep < steps.length - 1) {
+            setActiveStep((prevActiveStep) => prevActiveStep + 1);
+        }
+        if (activeStep == 6) {
+            console.log("moved to apply for loan");
+        }
     };
 
     const handleBack = () => {
-        setActiveStep((prevActiveStep) => prevActiveStep - 1);
+        if (activeStep > 0) {
+            setActiveStep((prevActiveStep) => prevActiveStep - 1);
+        }
     };
 
     const handleStep = (step: number) => {
-        setActiveStep(step);
+        if (step <= activeStep) {
+            setActiveStep(step);
+        }
     };
-
     return (
         <div className="bg-[#FAFBFB] py-14 px-40 ml-28 mr-12">
             <Stack sx={{ width: "100%" }} spacing={4}>
@@ -162,7 +185,7 @@ export default function Wizard() {
                     ))}
                 </Stepper>
                 <div className="px-24">
-                    <StepContent step={activeStep} />
+                    <StepContent step={activeStep} setProgramListPayload={setProgramListPayload} programListPayload={programListPayload} setPayload={setPayload} costData={costData} />
                 </div>
                 <Stack direction="row" spacing={2} className="px-24">
                     <Button
@@ -177,10 +200,10 @@ export default function Wizard() {
                         variant="contained"
                         color="primary"
                         onClick={handleNext}
-                        disabled={activeStep === steps.length - 1}
+                        // disabled={activeStep === steps.length - 1}
                         className="bg-primary-300 rounded-10 flex items-center gap-2 py-2 px-5"
                     >
-                        {activeStep === steps.length - 1 ? "Calculate" : "Next"}
+                        {activeStep === steps.length - 1 ? "Apply For Loan " : "Next"}
                         <ArrowRightIcon />
                     </Button>
                 </Stack>

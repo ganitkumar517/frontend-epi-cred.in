@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import Image from "../../../node_modules/next/image";
+import Image, {StaticImageData} from "../../../node_modules/next/image";
 
 // image imports for this section
 import budgetFood from "../../../public/coast-of-living/FoodTab/budgetFoodImage.svg";
@@ -8,7 +8,13 @@ import premiumFood from "../../../public/coast-of-living/FoodTab/premiumFoodImag
 import luxuryFoodImage from "../../../public/coast-of-living/FoodTab/luxuryFoodImage.svg";
 import CalculatorDialogue from "./CalculatorDialogue";
 
-const FoodTab: React.FC = ({ setPayload, costData }) => {
+// Interface for Foodtab component
+interface FoodTabProps {
+  setPayload: (payload: any) => void;
+  costData: { data: number } | null;
+}
+
+const FoodTab: React.FC<FoodTabProps> = ({ setPayload, costData }) => {
   // State for selected days and selected food outlet
   const [selectedDays, setSelectedDays] = useState<string[]>(["Mon"]);
   const [selectedFoodType, setSelectedFoodType] = useState<string | null>("Budget");
@@ -42,7 +48,7 @@ const FoodTab: React.FC = ({ setPayload, costData }) => {
     <div className="font-montserrat">
       <h5 className="text-3xl font-bold mb-12">Food</h5>
       <div className="flex flex-col gap-12">
-        <CalculatorDialogue costData={costData?.data} />
+        <CalculatorDialogue step={0} costData={costData?.data} />
         <div className="flex flex-col gap-6">
           <p className="font-bold text-xl">
             How often do you eat out each week?

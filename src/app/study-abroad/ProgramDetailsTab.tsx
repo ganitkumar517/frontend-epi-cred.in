@@ -8,35 +8,52 @@ import PG from "../../../public/study-abroad/ProgramDetails/PG.svg";
 import { useStudyAbroadProgramListMutation } from "../store/Api";
 import { Autocomplete, TextField } from "@mui/material";
 
-// dropdown options for course duration
-const durationOptions = [
-  { label: "1 Year" },
-  { label: "2 Years" },
-  { label: "3 Years" },
-  { label: "4 Years" },
-  { label: "5 Years" },
-];
+interface ProgramDetailsTabProps {
+  programListPayload: any;
+  setProgramListPayload: React.Dispatch<React.SetStateAction<any>>;
+  costData: { data: number } | null;
+}
 
-export default function ProgramDetailsTab({ programListPayload, setProgramListPayload, costData }) {
+interface ProgramList {
+  data: {
+    [programName: string]: {
+      [durationIndex: number]: {
+        fee: number;
+        duration: string;
+      };
+    };
+  };
+}
+
+interface Program {
+  [key: string]: { [key: number]: { fee: number; duration: string } };
+}
+
+const ProgramDetailsTab: React.FC<ProgramDetailsTabProps> = ({
+  programListPayload,
+  setProgramListPayload,
+  costData,
+}) => {
   const [programLevel, setProgramLevel] = useState("UG");
-  const [programName, setProgramName] = useState("");
-  const [postProgram, { isLoading }] = useStudyAbroadProgramListMutation()
-  const [programList, setProgramList] = useState({ data: {} });
-  const [selectedDurationIndex, setSelectedDurationIndex] = useState(0)
-  const [programFee, setProgramFee] = useState<any>(0);
+  const [programName, setProgramName] = useState<string>("");
+  const [postProgram, { isLoading }] = useStudyAbroadProgramListMutation();
+  const [programList, setProgramList] = useState<ProgramList>({ data: {} });
+  const [selectedDurationIndex, setSelectedDurationIndex] = useState<number>(0);
+  const [programFee, setProgramFee] = useState<number>(0);
   const [programDuration, setProgramDuration] = useState("");
 
   useEffect(() => {
     postProgram({ branchName: programLevel, ...programListPayload })
       .then((res: any) => setProgramList(res))
-      .catch((err: any) => console.log(err))
-  }, [programLevel])
+      .catch((err: any) => console.log(err));
+  }, [programLevel]);
 
   useEffect(() => {
     if (programList?.data && programName && selectedDurationIndex !== null) {
       const programData = programList.data[programName];
       if (programData) {
-        const selectedProgram = Object.values(programData)[selectedDurationIndex];
+        const selectedProgram =
+          Object.values(programData)[selectedDurationIndex];
         if (selectedProgram) {
           setProgramFee(selectedProgram.fee);
           setProgramDuration(selectedProgram.duration);
@@ -48,17 +65,20 @@ export default function ProgramDetailsTab({ programListPayload, setProgramListPa
   useEffect(() => {
     setProgramListPayload((prev: any) => ({
       ...prev,
-      branchName: programLevel, programName, programFee: parseInt(programFee)
-    }))
-  }, [programFee])
-
+      branchName: programLevel,
+      programName,
+      programFee: programFee,
+    }));
+  }, [programFee]);
 
   const handleSelectBranch = (value: string) => {
     setProgramLevel(value);
-  }
+  };
   const getDurationOptions = () => {
     if (programList?.data && programList?.data[programName]) {
-      return Object.keys(programList.data[programName]).map((key) => programList.data[programName][key]?.duration);
+      return Object.keys(programList.data[programName]).map(
+        (key) => programList.data[programName][parseInt(key)]?.duration
+      );
     }
     return [];
   };
@@ -66,13 +86,14 @@ export default function ProgramDetailsTab({ programListPayload, setProgramListPa
     <div className="font-montserrat">
       <h5 className="text-3xl font-bold mb-12">Program Details</h5>
       <div className="flex flex-col gap-12">
-        <CalculatorDialogue costData={costData?.data} />
+        <CalculatorDialogue step={0} costData={costData?.data} />
         <div className="flex flex-col gap-6">
           <p className="font-bold text-xl">Select your program level</p>
           <div className="flex justify-start">
             <div
-              className={`border rounded-10 p-2 w-52 h-52 text-center flex justify-between flex-col shrink-0 cursor-pointer hover:border-[#2B2B2B] mr-16 ${programLevel === "UG" ? "border-[#2B2B2B]" : ""
-                }`}
+              className={`border rounded-10 p-2 w-52 h-52 text-center flex justify-between flex-col shrink-0 cursor-pointer hover:border-[#2B2B2B] mr-16 ${
+                programLevel === "UG" ? "border-[#2B2B2B]" : ""
+              }`}
               onClick={() => handleSelectBranch("UG")}
             >
               <Image
@@ -85,8 +106,9 @@ export default function ProgramDetailsTab({ programListPayload, setProgramListPa
               <span className="font-semibold">UG</span>
             </div>
             <div
-              className={`border rounded-10 p-2 w-52 h-52 text-center flex justify-between flex-col shrink-0 cursor-pointer hover:border-[#2B2B2B] ${programLevel === "PG" ? "border-[#2B2B2B]" : ""
-                }`}
+              className={`border rounded-10 p-2 w-52 h-52 text-center flex justify-between flex-col shrink-0 cursor-pointer hover:border-[#2B2B2B] ${
+                programLevel === "PG" ? "border-[#2B2B2B]" : ""
+              }`}
               onClick={() => handleSelectBranch("PG")}
             >
               <Image
@@ -122,8 +144,10 @@ export default function ProgramDetailsTab({ programListPayload, setProgramListPa
                 }}
                 id="controllable-states-demo"
                 options={programList.data ? Object.keys(programList.data) : []}
-                sx={{ width: 300, borderRadius: '10px' }}
-                renderInput={(params) => <TextField {...params} label="Select Program Name" />}
+                sx={{ width: 300, borderRadius: "10px" }}
+                renderInput={(params) => (
+                  <TextField {...params} label="Select Program Name" />
+                )}
               />
             </div>
             <div>
@@ -134,16 +158,20 @@ export default function ProgramDetailsTab({ programListPayload, setProgramListPa
                 value={programDuration}
                 inputValue={programDuration}
                 onChange={(event, newValue, reason, details) => {
-                  const selectedIndex = details?.option ? getDurationOptions().indexOf(newValue) : -1;
-                  setSelectedDurationIndex(selectedIndex)
+                  const selectedIndex = details?.option
+                    ? getDurationOptions().indexOf(newValue || "")
+                    : -1;
+                  setSelectedDurationIndex(selectedIndex);
                 }}
                 onInputChange={(event, newInputValue) => {
                   setProgramDuration(newInputValue);
                 }}
                 id="controllable-states-demo"
                 options={getDurationOptions()}
-                sx={{ width: 300, borderRadius: '10px' }}
-                renderInput={(params) => <TextField {...params} label="Select Program Duration" />}
+                sx={{ width: 300, borderRadius: "10px" }}
+                renderInput={(params) => (
+                  <TextField {...params} label="Select Program Duration" />
+                )}
               />
             </div>
           </div>
@@ -154,11 +182,13 @@ export default function ProgramDetailsTab({ programListPayload, setProgramListPa
             type="text"
             value={programFee}
             placeholder="$ 1200"
-            onChange={(e) => setProgramFee(e.target.value)}
+            onChange={(e) => setProgramFee(parseInt(e.target.value))}
             className="w-[350px] p-3 border-2 rounded-2xl border-[#E6E6E6]"
           />
         </div>
       </div>
     </div>
   );
-}
+};
+
+export default ProgramDetailsTab;

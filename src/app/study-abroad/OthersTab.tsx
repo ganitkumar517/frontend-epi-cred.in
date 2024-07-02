@@ -16,64 +16,54 @@ const othersOptions = [
 ];
 
 // Array for sub options in each option
-const moneyOptions = ["$", "$$", "$$$", "$$$$"];
+const moneyOptions = ["Never", "$$", "$$$", "$$$$"];
 
-// options for visa
-const visaOptions = [
-  { label: "500 $", price: 5000 },
-  { label: "500 $", price: 5000 },
-  { label: "500 $", price: 5000 },
-  { label: "500 $", price: 5000 },
-  { label: "500 $", price: 5000 },
-  { label: "500 $", price: 5000 },
-  { label: "500 $", price: 5000 },
-  { label: "500 $", price: 5000 },
-  { label: "500 $", price: 5000 },
-];
+interface OthersTabProps {
+  setPayload: (payload: any) => void;
+  costData: { data: number } | null;
+}
 
-// options for exams
-const examOptions = [
-  { label: "IELTS", price: 5000 },
-  { label: "IELTS", price: 5000 },
-  { label: "IELTS", price: 5000 },
-  { label: "IELTS", price: 5000 },
-  { label: "IELTS", price: 5000 },
-  { label: "IELTS", price: 5000 },
-  { label: "IELTS", price: 5000 },
-  { label: "IELTS", price: 5000 },
-  { label: "IELTS", price: 5000 },
-];
+interface Selection {
+  [key: string]: string;
+}
 
-export default function OthersTab({ setPayload, costData }) {
+const OthersTab: React.FC<OthersTabProps> = ({ setPayload, costData }) => {
   // State management of selected option and sub options for transportations
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [selectedMoney, setSelectedMoney] = useState<string | null>(null);
   const [selectedExamination, setSelectedExamination] = useState();
   const [visaFee, setVisaFee] = useState(null);
-  const { data: examinationList } = useStudyAbroadExaminationQuery<any>()
-  const [selections, setSelections] = useState<Selections>({
-    "books": "",
-    "insurance": "",
+  const { data: examinationList } = useStudyAbroadExaminationQuery<any>({});
+  const [selections, setSelections] = useState<Selection>({
+    books: "",
+    insurance: "",
   });
 
   useEffect(() => {
-    if (examinationList?.examinations && examinationList?.examinations.length > 0) {
-      const selectedExam = selectedExamination ? examinationList?.examinations?.find((e: any) => e?.name === selectedExamination).fee.amount : 0;
-      console.log("fee")
+    if (
+      examinationList?.examinations &&
+      examinationList?.examinations.length > 0
+    ) {
+      const selectedExam = selectedExamination
+        ? examinationList?.examinations?.find(
+            (e: any) => e?.name === selectedExamination
+          ).fee.amount
+        : 0;
+      console.log("fee");
       setPayload((prev: any) => ({
         ...prev,
         other: {
           ...prev.other,
-          visaFee: parseInt(visaFee),
-          examinationFee: selectedExam
-        }
+          visaFee: parseInt(visaFee || "0"),
+          examinationFee: selectedExam,
+        },
       }));
     }
   }, [selectedExamination, visaFee]);
 
   // Function for click handlers on every sub option
   const handleMoneyClick = (value: string, frequency: string) => {
-    const updatedSelections: Selections = { ...selections, [value]: frequency };
+    const updatedSelections: Selection = { ...selections, [value]: frequency };
     setSelections(updatedSelections);
     setSelectedOption(value);
     setSelectedMoney(frequency);
@@ -82,15 +72,15 @@ export default function OthersTab({ setPayload, costData }) {
       ...prev,
       other: {
         ...prev.other,
-        ...updatedSelections
-      }
+        ...updatedSelections,
+      },
     }));
   };
   return (
     <div className="font-montserrat">
       <h5 className="text-3xl font-bold mb-12">Others</h5>
       <div className="flex flex-col gap-12">
-        <CalculatorDialogue costData={costData?.data} />
+        <CalculatorDialogue step={0} costData={costData?.data} />
         <div className="flex flex-col gap-6">
           <p className="font-bold text-xl">
             What will be expense ranges in these categories?
@@ -112,10 +102,11 @@ export default function OthersTab({ setPayload, costData }) {
                     <div
                       key={idx}
                       onClick={() => handleMoneyClick(option.value, money)}
-                      className={`cursor-pointer ${selections[option.value] === money
-                        ? "border-[#2B2B2B] border-2"
-                        : "border-gray-400"
-                        } text-center p-2 rounded-lg border border-gray-500`}
+                      className={`cursor-pointer ${
+                        selections[option.value] === money
+                          ? "border-[#2B2B2B] border-2"
+                          : "border-gray-400"
+                      } text-center p-2 rounded-lg border border-gray-500`}
                     >
                       {money}
                     </div>
@@ -165,10 +156,14 @@ export default function OthersTab({ setPayload, costData }) {
                 onInputChange={(event, newInputValue: any, newValue) => {
                   setSelectedExamination(newInputValue);
                 }}
-                options={examinationList?.examinations ? examinationList?.examinations?.map((ele: any) => ({
-                  label: ele?.name,
-                  fee: ele?.fee?.amount,
-                })) : []}
+                options={
+                  examinationList?.examinations
+                    ? examinationList?.examinations?.map((ele: any) => ({
+                        label: ele?.name,
+                        fee: ele?.fee?.amount,
+                      }))
+                    : []
+                }
                 sx={{ width: 300 }}
                 renderInput={(params) => (
                   <TextField
@@ -184,4 +179,6 @@ export default function OthersTab({ setPayload, costData }) {
       </div>
     </div>
   );
-}
+};
+
+export default OthersTab

@@ -95,8 +95,14 @@ const LocationOption: React.FC<LocationOptionProps> = ({
   </div>
 );
 
+// Type safe accomodation props
+interface AccommodationTabProps {
+  setPayload: (payload: any) => void;
+  costData: { data: number } | null;
+}
+
 // Accomodation Tab component (parent component)
-const AccommodationTab: React.FC = ({ setPayload, costData }) => {
+const AccommodationTab: React.FC<AccommodationTabProps> = ({ setPayload, costData }) => {
   // State management for accomodatioType and distance and time
   const [accommodationType, setAccommodationType] = useState<{
     name: string;
@@ -147,7 +153,7 @@ const AccommodationTab: React.FC = ({ setPayload, costData }) => {
     <div className="font-montserrat">
       <h5 className="text-3xl font-bold mb-12">Accommodation</h5>
       <div className="flex flex-col gap-12">
-        <CalculatorDialogue costData={costData?.data} />
+        <CalculatorDialogue step={0} costData={costData?.data} />
         <div className="flex flex-col gap-6">
           <p className="font-bold text-xl">Accommodation Type</p>
           <div className="flex flex-nowrap gap-10 overflow-x-auto">

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import Image from "next/image";
+import Image, {StaticImageData} from "next/image";
 
 // image imports
 import walkingImage from "../../../public/coast-of-living/TransportationTab/walkingImage.svg";
@@ -7,6 +7,13 @@ import bycycleImage from "../../../public/coast-of-living/TransportationTab/bycy
 import publicTransportImage from "../../../public/coast-of-living/TransportationTab/publicTransitImage.svg";
 import uberTaxiImage from "../../../public/coast-of-living/TransportationTab/uberTaxiImage.svg";
 import CalculatorDialogue from "./CalculatorDialogue";
+
+// Define types
+interface TransportationOption {
+  label: string;
+  image: StaticImageData;
+  value: string;
+}
 
 // Array for options of transportations
 const transportationOptions: TransportationOption[] = [
@@ -23,16 +30,32 @@ const transportationOptions: TransportationOption[] = [
     value: "uberTaxiServices",
   },
 ];
-// Array for sub options in each option
-const frequencyOptions = ["Never", "Rarely", "Sometimes", "Often"];
 
-const TransportationTab: React.FC = ({ setPayload, costData }) => {
+type Frequency = "Never" | "Rarely" | "Sometimes" | "Often" | "never" | "rarely" | "sometimes" | "often";
+
+// Array for sub options in each option
+const frequencyOptions: Frequency[] = ["Never", "Rarely", "Sometimes", "Often"];
+
+interface Selection {
+  walking: Frequency;
+  bicycle: Frequency;
+  publicTransport: Frequency;
+  uberTaxiServices: Frequency;
+  [key: string]: string;
+}
+
+interface TransportationTabProps {
+  setPayload: (payload: any) => void;
+  costData: { data: number } | null;
+}
+
+const TransportationTab: React.FC<TransportationTabProps> = ({ setPayload, costData }) => {
   // State management of selected option and sub options for transportations
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [selectedFrequency, setSelectedFrequency] = useState<string | null>(
     null
   );
-  const [selections, setSelections] = useState<Selections>({
+  const [selections, setSelections] = useState<Selection>({
     walking: "never",
     bicycle: "never",
     publicTransport: "never",
@@ -41,7 +64,7 @@ const TransportationTab: React.FC = ({ setPayload, costData }) => {
 
   // Function for click handlers on every sub option
   const handleFrequencyClick = (value: string, frequency: string) => {
-    const updatedSelections: Selections = { ...selections, [value]: frequency };
+    const updatedSelections: Selection = { ...selections, [value]: frequency };
     setSelections(updatedSelections);
 
     setPayload((prev: any) => ({
@@ -54,7 +77,7 @@ const TransportationTab: React.FC = ({ setPayload, costData }) => {
     <div className="font-montserrat">
       <h5 className="text-3xl font-bold mb-12">Transportation</h5>
       <div className="flex flex-col gap-12">
-        <CalculatorDialogue costData={costData?.data} />
+        <CalculatorDialogue step={0} costData={costData?.data} />
         <div className="flex flex-col gap-6">
           <p className="font-bold text-xl">
             What would be your regular modes of commute to your University?

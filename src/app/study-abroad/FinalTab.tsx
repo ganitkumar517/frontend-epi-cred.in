@@ -2,21 +2,52 @@ import React from "react";
 import ReactECharts from "echarts-for-react";
 import CalculatorDialogue from "./CalculatorDialogue";
 
-export default function FinalTab({ costData, step }) {
+interface CostData {
+  data: {
+    programPercentage: string;
+    accommodationPercentage: string;
+    foodPercentage: string;
+    transportationPercentage: string;
+    miscellaneousPercentage: string;
+    otherPercentage: string;
+    totalCost: number;
+    symbol: string;
+  };
+}
+
+// Define the props for FinalTab component
+interface FinalTabProps {
+  costData: CostData;
+  step: number;
+}
+
+const FinalTab: React.FC<FinalTabProps> = ({ costData, step }) => {
   // Constants
   const constants = {
     colors: ["#FDE220", "#031B65", "#E20725", "#318341", "#B2B2B2", "#B00B72"],
     values: [
-      { value: parseInt(costData.data.programPercentage), name: "Program Fees" },
-      { value: parseInt(costData.data.accommodationPercentage), name: "Accommodation" },
+      {
+        value: parseInt(costData.data.programPercentage),
+        name: "Program Fees",
+      },
+      {
+        value: parseInt(costData.data.accommodationPercentage),
+        name: "Accommodation",
+      },
       { value: parseInt(costData.data.foodPercentage), name: "Food" },
-      { value: parseInt(costData.data.transportationPercentage), name: "Transportation" },
-      { value: parseInt(costData.data.miscellaneousPercentage), name: "Miscellaneous" },
+      {
+        value: parseInt(costData.data.transportationPercentage),
+        name: "Transportation",
+      },
+      {
+        value: parseInt(costData.data.miscellaneousPercentage),
+        name: "Miscellaneous",
+      },
       { value: parseInt(costData.data.otherPercentage), name: "Others" },
     ],
   };
 
-  // options for chart 
+  // options for chart
   const chartOption = {
     tooltip: {
       trigger: "item",
@@ -90,4 +121,6 @@ export default function FinalTab({ costData, step }) {
       </div>
     </div>
   );
-}
+};
+
+export default FinalTab

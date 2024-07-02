@@ -23,13 +23,28 @@ const categoryOptions = [
 // Array for sub options in each option
 const frequencyOptions = ["Never", "Rarely", "Sometimes", "Often"];
 
-const MiscellaneousTab: React.FC = ({ setPayload, costData }) => {
+// Interface for Miscellaneoustab component
+interface MiscellaneousTabProps {
+  setPayload: (payload: any) => void;
+  costData: { data: number } | null;
+}
+
+// Type for the selections state
+interface Selection {
+  entertainment: string;
+  clothing: string;
+  mobileInternetPlan: string;
+  fitness: string;
+  [key: string]: string;
+}
+
+const MiscellaneousTab: React.FC<MiscellaneousTabProps> = ({ setPayload, costData }) => {
   // State management of selected option and sub options for miscellaneous services
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [selectedFrequency, setSelectedFrequency] = useState<string | null>(
     null
   );
-  const [selections, setSelections] = useState<Selections>({
+  const [selections, setSelections] = useState<Selection>({
     entertainment: "never",
     clothing: "never",
     mobileInternetPlan: "never",
@@ -37,7 +52,7 @@ const MiscellaneousTab: React.FC = ({ setPayload, costData }) => {
   });
   // Function for click handlers on every sub option
   const handleFrequencyClick = (value: string, frequency: string) => {
-    const updatedSelections: Selections = { ...selections, [value]: frequency };
+    const updatedSelections: Selection = { ...selections, [value]: frequency };
     setSelections(updatedSelections);
 
     setPayload((prev: any) => ({
@@ -50,7 +65,7 @@ const MiscellaneousTab: React.FC = ({ setPayload, costData }) => {
     <div className="font-montserrat">
       <h5 className="text-3xl font-bold mb-12">Miscellaneous</h5>
       <div className="flex flex-col gap-12">
-        <CalculatorDialogue costData={costData?.data} />
+        <CalculatorDialogue step={0} costData={costData?.data} />
         <div className="flex flex-col gap-6 max-w-[1000px]">
           <p className="font-bold text-xl">
             What would be your regular modes of commute to your University?

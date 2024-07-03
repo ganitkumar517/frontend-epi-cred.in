@@ -328,3 +328,114 @@ export const FaqData = {
         }
     ]
 };
+
+export const toolCategory = {
+    "Academic Tools": {
+        "GPA Calculator": {
+            "toolName": "GPA Calculator",
+            "screenshotImage": "gpa_calculator_screenshot.png",
+            "styleClassName": "gpa-calculator",
+            "icon": "gpa_calculator_icon.png",
+            "description": "Calculate your GPA with ease using our GPA Calculator."
+        },
+        "University Compare Tool": {
+            "toolName": "University Compare Tool",
+            "screenshotImage": "university_compare_screenshot.png",
+            "styleClassName": "university-compare",
+            "icon": "university_compare_icon.png",
+            "description": "Compare universities to find the best fit for you."
+        },
+        "Admit Predictor": {
+            "toolName": "Admit Predictor",
+            "screenshotImage": "admit_predictor_screenshot.png",
+            "styleClassName": "admit-predictor",
+            "icon": "admit_predictor_icon.png",
+            "description": "Predict your chances of admission to various universities."
+        },
+        "Scholarship Predictor": {
+            "toolName": "Scholarship Predictor",
+            "screenshotImage": "scholarship_predictor_screenshot.png",
+            "styleClassName": "scholarship-predictor",
+            "icon": "scholarship_predictor_icon.png",
+            "description": "Estimate your eligibility for various scholarships."
+        },
+        "SOP Generator": {
+            "toolName": "SOP Generator",
+            "screenshotImage": "sop_generator_screenshot.png",
+            "styleClassName": "sop-generator",
+            "icon": "sop_generator_icon.png",
+            "description": "Generate a strong Statement of Purpose for your applications."
+        },
+        "SOP Review": {
+            "toolName": "SOP Review",
+            "screenshotImage": "sop_review_screenshot.png",
+            "styleClassName": "sop-review",
+            "icon": "sop_review_icon.png",
+            "description": "Get your Statement of Purpose reviewed by experts."
+        }
+    },
+    "Loan Tools": {
+        "Loan Calculator": {
+            "toolName": "Loan Calculator",
+            "screenshotImage": "loan_calculator_screenshot.png",
+            "styleClassName": "loan-calculator",
+            "icon": "loan_calculator_icon.png",
+            "description": "Calculate your loan payments with our Loan Calculator."
+        },
+        "Loan Eligibility Checker": {
+            "toolName": "Loan Eligibility Checker",
+            "screenshotImage": "loan_eligibility_screenshot.png",
+            "styleClassName": "loan-eligibility",
+            "icon": "loan_eligibility_icon.png",
+            "description": "Check your eligibility for various loan options."
+        }
+    },
+    "Travel & Insurance Tools": {
+        "Travel Insurance Calculator": {
+            "toolName": "Travel Insurance Calculator",
+            "screenshotImage": "travel_insurance_calculator_screenshot.png",
+            "styleClassName": "travel-insurance-calculator",
+            "icon": "travel_insurance_calculator_icon.png",
+            "description": "Calculate travel insurance costs easily."
+        },
+        "Travel Planner": {
+            "toolName": "Travel Planner",
+            "screenshotImage": "travel_planner_screenshot.png",
+            "styleClassName": "travel-planner",
+            "icon": "travel_planner_icon.png",
+            "description": "Plan your trips with our comprehensive Travel Planner."
+        }
+    },
+    "Financial Planning Tools": {
+        "Budget Planner": {
+            "toolName": "Budget Planner",
+            "screenshotImage": "budget_planner_screenshot.png",
+            "styleClassName": "budget-planner",
+            "icon": "budget_planner_icon.png",
+            "description": "Create and manage your budget with our Budget Planner."
+        },
+        "Investment Calculator": {
+            "toolName": "Investment Calculator",
+            "screenshotImage": "investment_calculator_screenshot.png",
+            "styleClassName": "investment-calculator",
+            "icon": "investment_calculator_icon.png",
+            "description": "Calculate potential returns on your investments."
+        }
+    },
+    "Utilities Tools": {
+        "Unit Converter": {
+            "toolName": "Unit Converter",
+            "screenshotImage": "unit_converter_screenshot.png",
+            "styleClassName": "unit-converter",
+            "icon": "unit_converter_icon.png",
+            "description": "Convert units across various measurements."
+        },
+        "Currency Converter": {
+            "toolName": "Currency Converter",
+            "screenshotImage": "currency_converter_screenshot.png",
+            "styleClassName": "currency-converter",
+            "icon": "currency_converter_icon.png",
+            "description": "Convert currency values with up-to-date exchange rates."
+        }
+    }
+}

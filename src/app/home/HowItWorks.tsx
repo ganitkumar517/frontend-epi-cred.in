@@ -53,15 +53,14 @@ const HowItWorks: React.FC = () => {
     }, []);
 
     return (
-        <div ref={componentRef} className='bg-[#15294B] flex flex-col gap-20 py-12' style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}>
+        <div ref={componentRef} className='bg-white flex flex-col gap-20 py-20' style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}>
             <div className='text-center'>
-                <span className='font-bold text-4xl text-white relative'>
+                <span className='font-bold text-3xl text-black'>
                     {"How it"}
-                    <span className='text-primary-300 ml-2'>{"works ?"}</span>
-                    <Image src={HighLighter} className='absolute right-[5%] -top-2' alt='highlighter' />
+                    <span className='text-gradient ml-2 text-gradient'>{"works ?"}</span>
                 </span>
             </div>
-            <div className="flex flex-col px-40">
+            <div className="flex flex-col px-24">
                 <div className="flex justify-between">
                     {HowItWorksCards.slice(0, 3).map((card, index) => (
                         <div key={index} className='relative'>
@@ -86,7 +85,7 @@ const HowItWorks: React.FC = () => {
                 </div>
             </div>
             <div className='flex justify-center w-full'>
-                <button className='bg-primary-300 p-3 px-8 w-64 rounded-10 text-white'>Apply Now</button>
+                <button className='bg-custom-effect p-3 px-6 w-44 rounded-10 text-white font-bold'>Apply Now</button>
             </div>
         </div>
     );

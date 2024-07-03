@@ -58,10 +58,10 @@ export const studentReviews = [
     {
         "name": "John Doe",
         "thumbnail": "/public/image/student.png",
-        "description": "An exemplary student who has shown great dedication and outstanding performance in their current field of study.",
+        "description": "It was a great experience to sanctioned my education loan through EpiCred. They supported like a friend throughout the process. ",
         "picture": "/public/image/student.png",
         "currentStudy": "Master's",
-        "amount": "₹65,00,000",
+        "amount": "65 lakhs",
         "country": "India"
     },
     {
@@ -70,7 +70,7 @@ export const studentReviews = [
         "description": "A diligent student with a passion for research and innovation.",
         "picture": "/public/image/student.png",
         "currentStudy": "Master's",
-        "amount": "₹65,00,000",
+        "amount": "65 lakhs",
         "country": "India"
     },
     {
@@ -79,7 +79,7 @@ export const studentReviews = [
         "description": "Known for their exceptional academic performance and community involvement.",
         "picture": "/public/image/student.png",
         "currentStudy": "Master's",
-        "amount": "₹65,00,000",
+        "amount": "65 lakhs",
         "country": "India"
     },
     {
@@ -88,7 +88,7 @@ export const studentReviews = [
         "description": "A highly motivated student with a keen interest in software development.",
         "picture": "/public/image/student.png",
         "currentStudy": "Master's",
-        "amount": "₹65,00,000",
+        "amount": "65 lakhs",
         "country": "India"
     },
     {
@@ -97,7 +97,7 @@ export const studentReviews = [
         "description": "A dedicated scholar with a focus on sustainable engineering practices.",
         "picture": "/public/image/student.png",
         "currentStudy": "Master's",
-        "amount": "₹65,00,000",
+        "amount": "65 lakhs",
         "country": "India"
     },
     {
@@ -106,7 +106,7 @@ export const studentReviews = [
         "description": "An innovative thinker with a strong background in data science and analytics.",
         "picture": "/public/image/student.png",
         "currentStudy": "Master's",
-        "amount": "₹65,00,000",
+        "amount": "65 lakhs",
         "country": "India"
     }
 ];
@@ -137,11 +137,11 @@ export const countries = [
         "image": "/country-image/Japan.svg"
     },
     {
-        "name": "UK",
+        "name": "United kingdom",
         "image": "/country-image/UK.svg"
     },
     {
-        "name": "US",
+        "name": "United States",
         "image": "/country-image/US.svg"
     }
 ]
@@ -263,3 +263,68 @@ export const HowItWorksCards = [
         "description": "Our experts try their best to get loan on best interest rates for you."
     }
 ]
+
+export const FaqData = {
+    "General": [
+        {
+            "title": "General settings",
+            "description": "Nulla facilisi. Phasellus sollicitudin nulla et quam mattis feugiat. Aliquam eget maximus est, id dignissim quam."
+        },
+        {
+            "title": "Users",
+            "description": "Donec placerat, lectus sed mattis semper, neque lectus feugiat lectus, varius pulvinar diam eros in elit. Pellentesque convallis laoreet laoreet."
+        },
+        {
+            "title": "Advanced settings",
+            "description": "Nunc vitae orci ultricies, auctor nunc in, volutpat nisl. Integer sit amet egestas eros, vitae egestas augue. Duis vel est augue."
+        },
+        {
+            "title": "Personal data",
+            "description": "Nunc vitae orci ultricies, auctor nunc in, volutpat nisl. Integer sit amet egestas eros, vitae egestas augue. Duis vel est augue."
+        },
+        {
+            "title": "Security",
+            "description": "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam."
+        }
+    ],
+    "Student": [
+        {
+            "title": "Enrollment",
+            "description": "Information about student enrollment procedures and requirements."
+        },
+        {
+            "title": "Financial Aid",
+            "description": "Details on scholarships, grants, and other financial aid options available to students."
+        }
+    ],
+    "Loan": [
+        {
+            "title": "Loan Application",
+            "description": "Steps and requirements for applying for a student loan."
+        },
+        {
+            "title": "Repayment Plans",
+            "description": "Information on different repayment plans available for student loans."
+        }
+    ],
+    "Service": [
+        {
+            "title": "Customer Support",
+            "description": "How to contact customer support and what services are available."
+        },
+        {
+            "title": "Technical Support",
+            "description": "Help with technical issues and troubleshooting."
+        }
+    ],
+    "Other": [
+        {
+            "title": "Feedback",
+            "description": "How to provide feedback and suggestions."
+        },
+        {
+            "title": "Policies",
+            "description": "Overview of company policies and procedures."
+        }
+    ]
+};

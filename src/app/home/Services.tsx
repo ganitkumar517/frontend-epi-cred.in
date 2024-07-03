@@ -14,19 +14,13 @@ import Flight_TicketIcon from '../../../public/services/Flight-tickets.svg'
 import Sim_CardIcon from '../../../public/services/Sim-card-icon.svg'
 import Image from 'next/image'
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
-import HighLighter from '../../../public/vectors/ServiceHighlight.svg'
+import Heading from './Heading'
 
 export default function Services() {
   return (
-    <div className="flex justify-center items-center flex-col py-28 px-32 pb-[0px]">
-      <div className="text-center mb-28 relative">
-        <span className="font-bold text-4xl">
-          Our
-          <span className="text-primary-300 ml-2">Services</span>
-        </span>
-        <Image src={HighLighter} className="absolute -right-5 -top-2" alt='highlighter' />
-      </div>
-      <div className="columns-4 space-y-6 space-x-0 w-[1192px]">
+    <div className="flex justify-center items-center flex-col py-20 px-32" style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}>
+      <Heading startText='Our' endText='Services' />
+      <div className="columns-4 space-y-6 space-x-0 w-[1192px] mt-16">
         <div className="rounded-10 relative bg-primary-300 h-[600px] w-[280px] p-4">
           <div className="flex flex-col justify-between h-full w-full">
             <div className="flex justify-center items-center flex-col gap-10 pt-10">

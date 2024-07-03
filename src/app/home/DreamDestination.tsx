@@ -5,20 +5,23 @@ import { countries } from './constant';
 import HighlighterPlan from '../../../public/vectors/destinationPlane.svg'
 export default function DreamDestination() {
     return (
-        <div className='mt-16 py-16 bg-custom-gradient flex flex-col justify-center items-center'>
+        <div className='py-20 flex flex-col justify-center items-center'>
             <div className='mb-28 text-center'>
-                <Heading startText={"Loan for your dream"} endText={"destination"} HighLighterComponent={<Image src={HighlighterPlan} className='absolute right-0 -top-16' alt='highlighter' />} />
+                <Heading startText={"Loan for your dream"} endText={"destination"} HighLighterComponent={<Image src={HighlighterPlan} className='absolute -right-36 -top-14' alt='highlighter' />} />
                 <p className='text-xl mt-6'>You can choose from top countries for your dream</p>
             </div>
             <div className='grid grid-cols-4 gap-6 p-4 justify-center px-20'>
                 {countries.map((country, index) => (
-                    <Image
-                        key={index}
-                        src={country.image}
-                        alt={country.name}
-                        width={293}
-                        height={293}
-                    />
+                    <div className='relative '>
+                        <Image
+                            key={index}
+                            src={country.image}
+                            alt={country.name}
+                            width={293}
+                            height={293}
+                        />
+                        <span className='h-10 bg-custom-blur absolute bottom-0 w-full rounded-b-3xl text-center text-white py-2'>{country.name}</span>
+                    </div>
                 ))}
             </div>
         </div>

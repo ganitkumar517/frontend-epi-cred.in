@@ -9,6 +9,9 @@ import StudentPic from '../../../public/image/student.png'
 import StarIcon from '@mui/icons-material/Star';
 import HighLighter from '../../../public/vectors/StudentReviewHighlighter.svg'
 import Heading from './Heading';
+import PlayIcon from '../../../public/vectors/playIcon.svg'
+import DoubleCotIcon from '../../../public/vectors/doubleCotIcon.svg'
+import CircleHighlighter from '../../../public/vectors/Circles.svg'
 
 const responsiveOptions: CarouselResponsiveOption[] = [
     {
@@ -35,44 +38,46 @@ const responsiveOptions: CarouselResponsiveOption[] = [
 
 export default function OurTools() {
     const carouselContent = (item: any) => (
-        <div key={item} className='bg-[#FAFBFB] border-primary-300 border h-[426px] mx-16 rounded-10'>
-            <div className='flex flex-col justify-between items-center text-black h-full  p-4'>
-                <div className='relative'>
-                    <Image src={StudentPic} alt={item.name} className='w-full h-full blur-sm' />
-                    <PlayCircleIcon className='absolute inset-0 m-auto text-yellow-300 w-16 h-16' />
-                    <div className='flex items-center text-base gap-1 absolute top-1 right-2'>
-                        <span>
-                            4.8
-                        </span>
-                        <StarIcon className='text-yellow-300' />
-                    </div>
+        <div key={item} className='border-gradient h-[413px] mx-16 flex justify-between gap-6 items-center text-black p-3'>
+            <div className='h-full relative'>
+                <Image src={StudentPic} alt={item.name} className='w-full h-full blur-[1px] rounded-lg' />
+                <Image src={PlayIcon} alt="play-icon" className='absolute inset-0 m-auto ' />
+                <div className='flex items-center text-base gap-1 absolute top-1 right-2'>
+                    <span>
+                        4.8
+                    </span>
+                    <StarIcon className='text-yellow-300' />
                 </div>
+            </div>
+            <div className='flex flex-col gap-6 relative mt-3 '>
                 <div className='flex flex-col gap-4 text-center text-black'>
-                    <p className='text-base'>{item.description}</p>
+                    <Image src={DoubleCotIcon} alt="cots" />
+                    <p className='text-base text-start'>{item.description}</p>
                 </div>
-                <div className='flex justify-between items-center gap-10'>
+                <div>
+                    <div className='text-base'>Loan amount</div>
+                    <div className='text-gradient font-bold text-base'>{item.amount}</div>
+                </div>
+                <div className='flex justify-between items-center gap-10 flex-1'>
                     <div className='flex items-center gap-4'>
-                        <Image src={StudentPic} alt='pic' className='rounded-full w-10 h-10 object-contain' />
+                        <Image src={StudentPic} alt='pic' className='rounded-full w-10 h-10 object-fill' />
                         <div className='flex flex-col'>
-                            <p className='font-bold'>{item.name}</p>
+                            <p className='font-bold text-xs'>{item.name}</p>
                             <span className='text-[10px]'>Pursuing {item.currentStudy} from <span className='font-bold'>{item.country}</span></span>
                         </div>
                     </div>
-                    <div>
-                        <div className='text-xs'>Loan amount</div>
-                        <div className='text-primary-300 font-bold text-xs'>{item.amount}</div>
-                    </div>
                 </div>
+                <Image src={CircleHighlighter} alt='circle' className='absolute -bottom-10 -left-10' />
             </div>
         </div>
     );
     return (
-        <div className='bg-primary-50 pt-16 pb-32 px-20 mt-16'>
+        <div className='pt-16 pb-32 px-20 mt-16'>
             <div className='text-center mb-16 relative'>
-                <Heading startText={"Inspiring stories of our"} endText={"students"} HighLighterComponent={<Image src={HighLighter} className='absolute -right-14 -top-14' alt='highlighter' />} />
+                <Heading startText={"Inspiring stories of our"} endText={"students"} />
             </div>
             <div>
-                <Carousel value={studentReviews} numVisible={3} numScroll={1} responsiveOptions={responsiveOptions} className="custom-carousel" circular autoplayInterval={3000} itemTemplate={carouselContent} />
+                <Carousel value={studentReviews} numVisible={2} numScroll={1} responsiveOptions={responsiveOptions} className="custom-carousel" circular autoplayInterval={3000} itemTemplate={carouselContent} />
             </div>
         </div>
     );

@@ -1,7 +1,6 @@
 import React from 'react';
 import RatingSection from './RatingSection';
-import GlobeIcon from '../../../public/image/Globe.svg';
-import StudentIcon from '../../../public/image/Students.svg';
+import VectorImage from '../../../public/image/ImpactNumberVector.svg';
 import Image from 'next/image';
 import Heading from './Heading';
 import HighLighter from '../../../public/vectors/ImpactCrown.svg';
@@ -31,25 +30,38 @@ const impactData = [
 
 export default function ImpactNumbers() {
     return (
-        <div className='mt-10 bg-neutral-50 py-24 px-20'>
+        <div className='py-20 px-20 flex flex-col justify-center items-center'>
             <div className='text-center mb-28'>
                 <Heading startText={"Impactful numbers of"} endText={"EpiCred"} HighLighterComponent={<Image src={HighLighter} className='absolute right-0 -top-20' alt='highlighter' />} />
                 <p className='text-xl mt-4'>Turning your study abroad dream into reality </p>
             </div>
-            <div className='flex justify-center items-center gap-16'>
-                <div className='grid grid-cols-2 gap-28'>
-                    {impactData.map((item, index) => (
-                        <RatingSection
-                            key={index}
-                            number={item.number}
-                            numberText={item.numberText}
-                            description={item.description}
-                        />
-                    ))}
+            <div className='flex justify-center flex-col items-center text-center'>
+                <div className='flex w-full justify-evenly items-center'>
+                    <RatingSection
+                        number={impactData[0].number}
+                        numberText={impactData[0].numberText}
+                        description={impactData[0].description}
+                    />
+                    <RatingSection
+                        number={impactData[1].number}
+                        numberText={impactData[1].numberText}
+                        description={impactData[1].description}
+                    />
                 </div>
-                <div className='relative'>
-                    <Image src={GlobeIcon} className='' alt='globIcon' />
-                    <Image src={StudentIcon} className='absolute bottom-7 left-[100px]' alt='studentIcon' />
+                <div className='flex justify-evenly w-full gap-6 items-center '>
+                    <RatingSection
+                        number={impactData[2].number}
+                        numberText={impactData[2].numberText}
+                        description={impactData[2].description}
+                    />
+                    <div>
+                        <Image src={VectorImage} alt='globIcon' />
+                    </div>
+                    <RatingSection
+                        number={impactData[3].number}
+                        numberText={impactData[3].numberText}
+                        description={impactData[3].description}
+                    />
                 </div>
             </div>
         </div>

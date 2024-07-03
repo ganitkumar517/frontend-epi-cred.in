@@ -15,16 +15,16 @@ export default function page() {
     return (
         <div>
             <LandingPage />
-            <div className='py-16 px-10 flex gap-6 justify-evenly'>
+            {/* <div className='py-16 px-10 flex gap-6 justify-evenly'>
                 <TagNav startedText={"Zero"} endText={"hidden charges"} />
                 <TagNav startedText={"Best interest"} endText={"upto 9.2 %"} />
                 <TagNav startedText={"Without"} endText={"collateral"} />
                 <TagNav startedText={"Same day"} endText={"disbursement"} />
                 <TagNav startedText={"99.9 %"} endText={"success rate"} />
-            </div>
-            <OurLoanPartners />
-            <DreamDestination />
+            </div> */}
             <HowItWorks />
+            <DreamDestination />
+            <OurLoanPartners />
             <ImpactNumbers />
             <OurTools />
             <StudentStories />

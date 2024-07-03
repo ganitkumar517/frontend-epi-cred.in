@@ -6,17 +6,10 @@ import Heading from './Heading';
 import Marquee from "react-fast-marquee";
 export default function OurLoanPartners() {
   return (
-    <div className="flex justify-center flex-col text-center gap-24 bg-[#F5F6F7] py-14 w-full overflow-hidden">
+    <div className="flex justify-center flex-col text-center gap-16 py-20 w-full overflow-hidden" style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}>
       <Heading
         startText={"Our loan"}
         endText={"partners"}
-        HighLighterComponent={
-          <Image
-            src={HighLighter}
-            className="absolute left-[95%] -bottom-4"
-            alt='highlighter'
-          />
-        }
       />
       <div className="flex justify-evenly  ">
         <Marquee

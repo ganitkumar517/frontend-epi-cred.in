@@ -70,29 +70,30 @@ html {
 
 .p-carousel-next,
 .p-carousel-prev {
-  background-color: #f51616;
+  /* background-color: #f51616; */
+  border: #DA00FF 1px solid;
   color: white;
   border-radius: 50%;
-  width: 50px;
-  height: 50px;
+  width: 48px;
+  height: 48px;
   display: flex;
   justify-content: center;
   align-items: center;
 }
 .p-carousel-next:hover,
 .p-carousel-prev:hover {
-  background-color: #0056b3;
+  /* background-color: #DA00FF; */
   transition: all 400ms ease;
 }
 .p-carousel-next-icon,
 .p-carousel-prev-icon {
   width: 20px;
   height: 20px;
+  color: #DA00FF;
 }
 
 body {
-  font-family: "Montserrat", sans-serif;
-}
+  font-family: "Sarabun", sans-serif;}
 h1,
 h2,
 h3,
@@ -105,6 +106,27 @@ button,
 div,
 span,
 select {
-  font-family: "Montserrat", sans-serif;
+  font-family: "Sarabun", sans-serif;
 }
 
+.text-gradient {
+  background: linear-gradient(90deg, #DA00FF 0%, #4479CE 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.border-gradient {
+  border: double 2px transparent;
+  border-radius: 8px;
+  background-image: linear-gradient(white, white), linear-gradient(90deg, #DA00FF 0%, #4479CE 100%);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+.MuiPaper-root.MuiAccordion-root::before{
+  display: none;
+}
+.MuiPaper-root.MuiAccordion-root:first-of-type, .MuiPaper-root.MuiAccordion-root:last-of-type{
+  border-radius: 8px;
+}

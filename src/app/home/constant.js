@@ -439,3 +439,18 @@ export const toolCategory = {
         }
     }
 }
+
+export const textSequenceLandingPage = [
+    'in 2 days',
+    1000,
+    'zero hidden charges',
+    1000,
+    'best interest upto 9.2%',
+    1000,
+    'out collateral',
+    1000,
+    'same day disbursement',
+    1000,
+    '99.9% success rate',
+    1000,
+];

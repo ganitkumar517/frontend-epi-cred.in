@@ -1,14 +1,25 @@
+'use client'
 import React from 'react'
 import BannerImage from '../../../public/image/banner.svg'
 import Image from 'next/image'
+import { TypeAnimation } from 'react-type-animation';
+import { textSequenceLandingPage } from './constant';
+
 export default function LandingPage() {
   return (
     <div className="h-[503px] pl-28 pr-14 flex justify-between items-center mt-16">
       <div>
-        <div className='font-bold text-5xl'>
+        <div className='font-bold text-5xl text-[#091E42]'>
           Fund your study abroad dream{" "}
-          <div className='text-gradient p-2'>
-            with zero hidden layer charges
+          <div>
+            <span className='mr-2.5'>with</span>
+            <TypeAnimation
+              sequence={textSequenceLandingPage}
+              speed={80}
+              deletionSpeed={80}
+              repeat={Infinity}
+              className='text-gradient'
+            />
           </div>
         </div>
         <button className="bg-custom-effect p-3 px-6 rounded-10 mt-32 text-[#FFCB45] font-bold">

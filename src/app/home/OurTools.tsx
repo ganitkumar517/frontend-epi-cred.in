@@ -16,11 +16,11 @@ const OurTools: React.FC = () => {
             <div>
                 <div className='flex justify-between items-center gap-10 mt-16 mb-11'>
                     {toolCategories.map((ele) => (
-                        <div className={`${selectedCategories === ele ? "border-2 border-success-200" : 'border border-[#E6E6E6]'}  py-4 px-14 rounded-lg  bg-white font-bold text-base cursor-pointer`} onClick={() => setSelectedCategories(ele)}>{ele}</div>
+                        <div className={`${selectedCategories === ele ? "border-2 border-success-200" : 'border border-[#E6E6E6]'}  py-4 min-w-[218px] rounded-lg text-center bg-white font-bold text-base cursor-pointer`} onClick={() => setSelectedCategories(ele)}>{ele}</div>
                     ))}
                 </div>
                 <div className='flex gap-16 items-center justify-between'>
-                    <div className='flex flex-col gap-10 border border-[#097D2A] rounded-lg bg-[#EDFFE3] pt-28 pb-10 px-5 w-[218px] min-h-[557px]'>
+                    <div className='flex flex-col gap-10 border border-[#097D2A] rounded-lg bg-[#EDFFE3] pt-28 pb-7 px-5 w-[218px] min-h-[582px]'>
                         {Object.keys(toolCategory[selectedCategories]).map((ele) => (
                             <div className={`${selectedTool === ele ? "border-4 border-purple-700" : ""} min-h-10 py-1 text-center bg-[#097D2A] text-white rounded-lg text-base cursor-pointer`} onClick={() => setSelectedTool(ele)}>{ele}</div>
                         ))}

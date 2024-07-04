@@ -36,7 +36,7 @@ export default function ImpactNumbers() {
                 <p className='text-xl mt-4'>Turning your study abroad dream into reality </p>
             </div>
             <div className='flex justify-center flex-col items-center text-center'>
-                <div className='flex w-full justify-evenly items-center'>
+                <div className='flex w-full justify-evenly items-center -ml-[60px]'>
                     <RatingSection
                         number={impactData[0].number}
                         numberText={impactData[0].numberText}

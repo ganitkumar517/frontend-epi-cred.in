@@ -1,66 +1,46 @@
 'use client'
-import React from 'react';
+import React, { useState } from 'react';
+import Heading from './Heading';
+import { toolCategory } from './constant';
+import ToolScreenShot from '../../../public/tools/tool-ss.svg'
+import ExpertIcon from '../../../public/tools/expert-icon.svg'
 import Image from 'next/image';
-import { Carousel, CarouselResponsiveOption } from 'primereact/carousel';
-import { Button } from 'primereact/button';
-import HighLighter from '../../../public/vectors/OurToolHighlighter.svg';
-import { breakPoints, toolCarousel } from './constant';
-
-interface ToolCarouselItem {
-    image: string;
-    title: string;
-    description: string;
-    buttonText: string;
-}
-
-const responsiveOptions: CarouselResponsiveOption[] = [
-    {
-        breakpoint: '1400px',
-        numVisible: 2,
-        numScroll: 1
-    },
-    {
-        breakpoint: '1199px',
-        numVisible: 3,
-        numScroll: 1
-    },
-    {
-        breakpoint: '767px',
-        numVisible: 2,
-        numScroll: 1
-    },
-    {
-        breakpoint: '575px',
-        numVisible: 1,
-        numScroll: 1
-    }
-];
 
 const OurTools: React.FC = () => {
-    const carouselContent = (item: ToolCarouselItem) => (
-        <div key={item.title} className='bg-success-50 mx-16 h-[500px] rounded-10'>
-            <div className='flex flex-col justify-between items-center h-full text-white p-4'>
-                <Image src={item.image} alt={item.title} width={150} height={100} className='pt-10' />
-                <div className='flex flex-col gap-4 text-center text-black'>
-                    <h2 className='font-bold text-3xl'>{item.title}</h2>
-                    <p className='text-xl'>{item.description}</p>
-                </div>
-                <Button label={item.buttonText} className='bg-primary-300 py-3 px-6 rounded-10 w-full' />
-            </div>
-        </div>
-    );
-
+    const toolCategories = Object.keys(toolCategory)
+    const [selectedCategories, setSelectedCategories] = useState(toolCategories[0])
+    const [selectedTool, setSelectedTool] = useState(Object.keys(toolCategory[Object.keys(toolCategory)[0]])[0])
     return (
-        <div className='bg-[#15294B] p-20'>
-            <div className='text-center mb-16'>
-                <span className='font-bold text-4xl text-white relative'>
-                    {"Our"}
-                    <span className='text-primary-300 ml-2'>{"tools"}</span>
-                    <Image src={HighLighter} alt="Highlighter" className='absolute right-0 -top-2' />
-                </span>
-            </div>
+        <div className='p-20' style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }} >
+            <Heading startText='Our' endText='tools' />
             <div>
-                <Carousel value={toolCarousel} numVisible={3} numScroll={1} responsiveOptions={responsiveOptions} className="custom-carousel" circular autoplayInterval={3000} itemTemplate={carouselContent} />
+                <div className='flex justify-between items-center gap-10 mt-16 mb-11'>
+                    {toolCategories.map((ele) => (
+                        <div className={`${selectedCategories === ele ? "border-2 border-success-200" : 'border border-[#E6E6E6]'}  py-4 min-w-[218px] rounded-lg text-center bg-white font-bold text-base cursor-pointer`} onClick={() => setSelectedCategories(ele)}>{ele}</div>
+                    ))}
+                </div>
+                <div className='flex gap-16 items-center justify-between'>
+                    <div className='flex flex-col gap-10 border border-[#097D2A] rounded-lg bg-[#EDFFE3] pt-28 pb-7 px-5 w-[218px] min-h-[582px]'>
+                        {Object.keys(toolCategory[selectedCategories]).map((ele) => (
+                            <div className={`${selectedTool === ele ? "border-4 border-purple-700" : ""} min-h-10 py-1 text-center bg-[#097D2A] text-white rounded-lg text-base cursor-pointer`} onClick={() => setSelectedTool(ele)}>{ele}</div>
+                        ))}
+                    </div>
+                    <div className='relative'>
+                        <div className='rounded-[32px] w-[350px] h-[400px] flex justify-between items-center flex-col text-center pt-32 pb-11' style={{ background: "linear-gradient(180deg, rgba(52, 205, 29, 0.2) 0%, rgba(23, 216, 133, 0.2) 100%)", border: "1px solid #E6E6E6" }}>
+                            <div className='flex flex-col gap-6' >
+                                <h5 className='font-bold text-3xl'>GPA Calculator</h5>
+                                <span className='text-xl'>Calculate your GPA with easy steps. </span>
+                            </div>
+                            <button className='bg-custom-effect py-3 px-6 rounded-lg w-44'>Calculate</button>
+                        </div>
+                        <div className='w-36 h-36 flex justify-center items-center bg-white border border-solid rounded-full absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2'>
+                            <Image src={ExpertIcon} alt='icon' />
+                        </div>
+                    </div>
+                    <div className='border'>
+                        <Image src={ToolScreenShot} alt="screen-shot" />
+                    </div>
+                </div>
             </div>
         </div>
     );

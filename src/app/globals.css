@@ -130,3 +130,9 @@ select {
 .MuiPaper-root.MuiAccordion-root:first-of-type, .MuiPaper-root.MuiAccordion-root:last-of-type{
   border-radius: 8px;
 }
+
+.transition-custom {
+  transition-property: all ;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+}

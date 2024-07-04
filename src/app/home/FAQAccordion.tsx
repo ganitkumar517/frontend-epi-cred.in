@@ -7,15 +7,16 @@ import AccordionSummary from '@mui/material/AccordionSummary';
 import Typography from '@mui/material/Typography';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 
-
-export default function FAQAccordion({ data }) {
+interface FAQAccordion {
+  data: {}[];
+}
+const FAQAccordion: React.FC<FAQAccordion> = ({ data }) => {
   const [expanded, setExpanded] = React.useState<string | false>(false);
 
   const handleChange =
     (panel: string) => (event: React.SyntheticEvent, isExpanded: boolean) => {
       setExpanded(isExpanded ? panel : false);
     };
-  console.log(expanded, "this is ")
   return (
     <div className="flex flex-col gap-7">
       {data.map((item: any, index: number) => (
@@ -35,17 +36,18 @@ export default function FAQAccordion({ data }) {
 
           >
             <Typography
-              className={`${expanded === `panel${index}` ? "font-bold" : "font-normal"} text-black text-xl font-sarabun`}
+              className={`${expanded === `panel${index}` ? "font-bold" : "font-normal"} text-[#3A3A3A] text-xl font-sarabun`}
               sx={{ width: "100%", flexShrink: 0 }}
             >
               {item.title}
             </Typography>
           </AccordionSummary>
           <AccordionDetails >
-            <Typography className="font-thin font-sarabun">{item.description}</Typography>
+            <Typography className="text-[#3A3A3A] font-sarabun">{item.description}</Typography>
           </AccordionDetails>
         </Accordion>
       ))}
     </div>
   );
 }
+export default FAQAccordion;

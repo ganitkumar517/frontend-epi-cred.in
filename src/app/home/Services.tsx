@@ -1,3 +1,4 @@
+'use client'
 import React from 'react'
 import Education_Icon from '../../../public/services/Education-icon.svg'
 import Bank_AccountIcon from '../../../public/services/Bank-acc-icon.svg'
@@ -6,7 +7,7 @@ import BlockAccountIcon from '../../../public/services/Block-acc-icon.svg'
 import GICIcon from '../../../public/services/GIC-icon.svg'
 import AdmissionIcon from '../../../public/services/Admission-icon.svg'
 import Credit_CardIcon from '../../../public/services/Credit-card-icon.svg'
-import AccomodationIcon from '../../../public/services/Accomdation.svg'
+import AccommodationIcon from '../../../public/services/Accomdation.svg'
 import Forex_CardIcon from '../../../public/services/Forex-card-icon.svg'
 import InsuranceIcon from '../../../public/services/Insurance-icon.svg'
 import Forex_TransfersIcon from '../../../public/services/Forex-transfer-icon.svg'
@@ -21,190 +22,189 @@ export default function Services() {
     <div className="flex justify-center items-center flex-col py-20 px-32" style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}>
       <Heading startText='Our' endText='Services' />
       <div className="columns-4 space-y-6 space-x-0 w-[1192px] mt-16">
-        <div className="rounded-10 relative bg-primary-300 h-[600px] w-[280px] p-4">
+        <div className="rounded-2xl relative h-[600px] w-[280px] pt-10 pb-7 px-4 hover:scale-105 transition-custom" style={{ background: 'linear-gradient(180deg, #B568C8 0%, #7D271B 100%)' }}>
           <div className="flex flex-col justify-between h-full w-full">
-            <div className="flex justify-center items-center flex-col gap-10 pt-10">
+            <div className="flex justify-center items-center flex-col gap-12 pt-10">
               <Image alt='serviceIcons' src={Education_Icon} />
-              <p className="font-bold text-3xl text-white text-center">
+              <p className="font-bold text-3xl text-white w-[170px] text-center">
                 Education Loan
               </p>
             </div>
-            <div className="flex justify-end items-center pr-5 pb-4 cursor-pointer">
-              <span className="text-[#E0E0E0] mr-2 font-bold">
+            <div className="flex justify-end gap-3 items-center cursor-pointer" onClick={() => null}>
+              <span className="text-[#E0E0E0] font-bold text-xs">
                 Explore Loan Offers
               </span>
               <ArrowForwardIcon className="text-white h-9 w-9" />
             </div>
           </div>
         </div>
-        <div className="rounded-10 relative bg-[#FAD9FF] border border-[#ED8AFF] w-[280px] h-[300px] p-4">
+        <div className="rounded-2xl relative text-[#3A3A3A] bg-[#EBEDF0] border border-[#B8D5FF] w-[280px] h-[300px] px-4 pt-11 pb-6 hover:scale-105 transition-custom">
           <div className="flex flex-col justify-between h-full w-full">
-            <div className="flex justify-center items-center flex-col gap-10 pt-2">
+            <div className="flex justify-center items-center flex-col gap-12">
               <Image alt='serviceIcons' src={GICIcon} />
-              <p className="font-bold text-xl text-black text-center">
+              <p className="font-bold text-xl text-center">
                 Guaranteed Investment Certificate (Canada)
               </p>
             </div>
-            <div className="flex justify-end items-center pr-5 pb-4 cursor-pointer text-primary-300 ">
-              <span className=" mr-2 font-bold">Explore Options</span>
-              <ArrowForwardIcon className=" h-9 w-9" />
+            <div className="flex justify-end items-center gap-3 cursor-pointer text-primary-300 " onClick={() => null}>
+              <span className="font-bold text-xs">Explore Options</span>
+              <ArrowForwardIcon className=" h-7 w-7" />
             </div>
           </div>
         </div>
-        <div className="rounded-10 relative bg-[#E4F6D7] border border-[#61E35F] w-[280px] h-[300px] p-4">
+        <div className="rounded-2xl relative bg-[#E4F6D7] border border-[#61E35F] w-[280px] h-[300px] pt-10 pb-6 px-4 hover:scale-105 transition-custom">
           <div className="flex flex-col justify-between h-full w-full">
-            <div className="flex justify-center items-center flex-col gap-10 pt-2">
+            <div className="flex justify-center items-center flex-col gap-6">
               <Image alt='serviceIcons' src={Forex_CardIcon} />
-              <p className="font-bold text-2xl text-black text-center">
+              <p className="font-bold text-2xl text-[#3A3A3A] text-center">
                 Forex Card
               </p>
             </div>
-            <div className="flex justify-end items-center pr-5 pb-4 cursor-pointer text-primary-300">
-              <span className=" mr-2 font-bold">Explore Options</span>
-              <ArrowForwardIcon className=" h-9 w-9" />
+            <div className="flex justify-end items-center cursor-pointer text-primary-300" onClick={() => null}>
+              <span className=" mr-2 font-bold text-xs">Explore Options</span>
+              <ArrowForwardIcon className=" h-7 w-7" />
             </div>
           </div>
         </div>
-        <div className="rounded-10 relative bg-[#FAD9FF] border border-[#ED8AFF] w-[280px] h-[300px] p-4">
+        <div className="rounded-2xl relative bg-[#FAD9FF] border border-[#ED8AFF] w-[280px] h-[300px] pt-11 pb-6 px-4 hover:scale-105 transition-custom">
           <div className="flex flex-col justify-between h-full w-full">
-            <div className="flex justify-center items-center flex-col gap-10 pt-4">
+            <div className="flex justify-center items-center flex-col gap-6">
               <Image alt='serviceIcons' src={BlockAccountIcon} />
-              <p className="font-bold text-xl text-black text-center">
+              <p className="font-bold text-xl w-[170px] text-[#3A3A3A] text-center">
                 Block Account (Germany)
               </p>
             </div>
-            <div className="flex justify-end items-center pr-5 pb-4 cursor-pointer text-primary-300">
-              <span className=" mr-2 font-bold">Explore Options</span>
-              <ArrowForwardIcon className=" h-9 w-9" />
+            <div className="flex justify-end items-center gap-3 cursor-pointer text-primary-300" onClick={() => null}>
+              <span className="font-bold text-xs">Explore Options</span>
+              <ArrowForwardIcon className=" h-7 w-7" />
             </div>
           </div>
         </div>
-        <div className="rounded-10 relative bg-[#109E90] w-[280px] h-[600px] p-4">
+        <div className="rounded-2xl relative w-[280px] h-[600px] pt-10 pb-7 px-4 hover:scale-105 transition-custom" style={{ background: 'linear-gradient(180deg, #109E90 0%, #063833 100%)' }}>
           <div className="flex flex-col justify-between h-full w-full">
-            <div className="flex justify-center items-center flex-col gap-10 pt-10">
+            <div className="flex justify-center items-center flex-col gap-12">
               <Image alt='serviceIcons' src={AdmissionIcon} />
-              <p className="font-bold text-3xl text-white text-center">
+              <p className="font-bold text-3xl text-white text-center w-[185px]">
                 Admission Abroad
               </p>
             </div>
-            <div className="flex justify-end items-center pr-5 pb-4 cursor-pointer">
-              <span className="text
-              -[#E0E0E0] mr-2 font-bold">
+            <div className="flex justify-end items-center gap-3 cursor-pointer" onClick={() => null}>
+              <span className="text-[#E0E0E0] font-bold text-xs">
                 Explore Universities
               </span>
               <ArrowForwardIcon className="text-white h-9 w-9" />
             </div>
           </div>
         </div>
-        <div className="rounded-10 relative bg-[#FAD9FF] border border-[#ED8AFF] w-[280px] h-[300px] p-4">
+        <div className="rounded-2xl relative bg-[#FAD9FF] border border-[#ED8AFF] w-[280px] h-[300px] pt-10 pb-7 px-4 hover:scale-105 transition-custom">
           <div className="flex flex-col justify-between h-full w-full">
-            <div className="flex justify-center items-center flex-col gap-10 pt-2">
+            <div className="flex justify-center items-center flex-col gap-6">
               <Image alt='serviceIcons' src={InsuranceIcon} />
-              <p className="font-bold text-2xl text-black text-center">
+              <p className="font-bold text-2xl text-[#3A3A3A] text-center">
                 Insurance
               </p>
             </div>
-            <div className="flex justify-end items-center pr-5 pb-4 cursor-pointer text-primary-300">
-              <span className=" mr-2 font-bold">Explore Options</span>
-              <ArrowForwardIcon className="h-9 w-9" />
+            <div className="flex justify-end items-center gap-3 cursor-pointer text-primary-300" onClick={() => null}>
+              <span className="text-xs font-bold">Explore Options</span>
+              <ArrowForwardIcon className="h-7 w-7" />
             </div>
           </div>
         </div>
-        <div className="rounded-10 relative bg-[#66C2FF] w-[280px] h-[600px] p-4">
+        <div className="rounded-2xl relative w-[280px] h-[600px] pt-10 pb-7 px-4 hover:scale-105 transition-custom" style={{ background: 'linear-gradient(180deg, #66C2FF 0%, #3D7499 100%)' }}>
           <div className="flex flex-col justify-between h-full w-full">
-            <div className="flex justify-center items-center flex-col gap-10 pt-10">
+            <div className="flex justify-center items-center flex-col gap-16">
               <Image alt='serviceIcons' src={ScholarShipIcon} />
               <p className="font-bold text-3xl text-white text-center">
                 Scholarships
               </p>
             </div>
-            <div className="flex justify-end items-center pr-5 pb-4 cursor-pointer">
-              <span className="text-[#E0E0E0] mr-2 font-bold">Apply Now</span>
+            <div className="flex justify-end items-center gap-3 cursor-pointer" onClick={() => null}>
+              <span className="text-[#E0E0E0] font-bold text-xs">Apply Now</span>
               <ArrowForwardIcon className="text-white h-9 w-9" />
             </div>
           </div>
         </div>
-        <div className="rounded-10 relative bg-[#E4F6D7] border border-[#61E35F] w-[280px] h-[300px] p-4">
+        <div className="rounded-2xl relative bg-[#E4F6D7] border border-[#61E35F] w-[280px] h-[300px] pt-11 pb-7 px-4 hover:scale-105 transition-custom">
           <div className="flex flex-col justify-between h-full w-full">
-            <div className="flex justify-center items-center flex-col gap-10 pt-2">
+            <div className="flex justify-center items-center flex-col gap-3">
               <Image alt='serviceIcons' src={Credit_CardIcon} />
-              <p className="font-bold text-2xl text-black text-center">
+              <p className="font-bold text-2xl text-[#3A3A3A] text-center">
                 Credit Card
               </p>
             </div>
-            <div className="flex justify-end items-center pr-5 pb-4 cursor-pointer text-primary-300">
-              <span className=" mr-2 font-bold">Explore Options</span>
-              <ArrowForwardIcon className="h-9 w-9" />
+            <div className="flex justify-end items-center gap-3 cursor-pointer text-primary-300" onClick={() => null}>
+              <span className="font-bold text-xs">Explore Options</span>
+              <ArrowForwardIcon className="h-7 w-7" />
             </div>
           </div>
         </div>
-        <div className="rounded-10 relative bg-[#EBEDF0] border border-[#B8D5FF] w-[280px] h-[300px] p-4">
+        <div className="rounded-2xl relative bg-[#EBEDF0] border border-[#B8D5FF] w-[280px] h-[300px] pt-10 pb-7 px-4 hover:scale-105 transition-custom">
           <div className="flex flex-col justify-between h-full w-full">
-            <div className="flex justify-center items-center flex-col gap-10 pt-2">
+            <div className="flex justify-center items-center flex-col gap-10">
               <Image alt='serviceIcons' src={Forex_TransfersIcon} />
-              <p className="font-bold text-2xl text-black text-center">
+              <p className="font-bold text-2xl text-[#3A3A3A] text-center">
                 Forex Transfers
               </p>
             </div>
-            <div className="flex justify-end items-center pr-5 pb-4 cursor-pointer text-primary-300">
-              <span className="mr-2 font-bold">Explore Options</span>
-              <ArrowForwardIcon className=" h-9 w-9" />
+            <div className="flex justify-end items-center gap-3 cursor-pointer text-primary-300" onClick={() => null}>
+              <span className="font-bold text-xs">Explore Options</span>
+              <ArrowForwardIcon className=" h-7 w-7" />
             </div>
           </div>
         </div>
-        <div className="rounded-10 relative bg-[#FAD9FF] border border-[#ED8AFF] w-[280px] h-[300px] p-4">
+        <div className="rounded-2xl relative bg-[#EBEDF0] border border-[#B8D5FF] w-[280px] h-[300px] pt-11 pb-7 px-4 hover:scale-105 transition-custom">
           <div className="flex flex-col justify-between h-full w-full">
-            <div className="flex justify-center items-center flex-col gap-10 pt-4">
+            <div className="flex justify-center items-center flex-col gap-12">
               <Image alt='serviceIcons' src={Bank_AccountIcon} />
-              <p className="font-bold text-xl text-white text-center">
+              <p className="font-bold text-xl text-[#3A3A3A] text-center">
                 Bank Account
               </p>
             </div>
-            <div className="flex justify-end items-center pr-5 pb-4 cursor-pointer text-primary-300">
-              <span className=" mr-2 font-bold">Explore Options</span>
-              <ArrowForwardIcon className=" h-9 w-9" />
+            <div className="flex justify-end items-center gap-3 cursor-pointer text-primary-300" onClick={() => null}>
+              <span className="font-bold text-xs">Explore Options</span>
+              <ArrowForwardIcon className=" h-7 w-7" />
             </div>
           </div>
         </div>
-        <div className="rounded-10 relative bg-[#F0B827] w-[280px] h-[600px] p-4">
+        <div className="rounded-2xl relative w-[280px] h-[600px] pt-10 pb-7 px-4 hover:scale-105 transition-custom" style={{ background: 'linear-gradient(180deg, #F0B827 0%, #8A6A16 100%)' }}>
           <div className="flex flex-col justify-between h-full w-full">
-            <div className="flex justify-center items-center flex-col gap-10 pt-10">
-              <Image alt='serviceIcons' src={AccomodationIcon} />
+            <div className="flex justify-center items-center flex-col gap-16">
+              <Image alt='serviceIcons' src={AccommodationIcon} />
               <p className="font-bold text-3xl text-white text-center">
-                Accomodations
+                Accommodations
               </p>
             </div>
-            <div className="flex justify-end items-center pr-5 pb-4 cursor-pointer">
-              <span className="text-[#E0E0E0] mr-2 font-bold">
+            <div className="flex justify-end items-center gap-3 cursor-pointer" onClick={() => null}>
+              <span className="text-[#E0E0E0] text-xs font-bold">
                 Find Place
               </span>
               <ArrowForwardIcon className="text-white h-9 w-9" />
             </div>
           </div>
         </div>
-        <div className="rounded-10 relative bg-[#E4F6D7] border border-[#61E35F] w-[280px] h-[128px]">
+        <div className="rounded-2xl relative bg-[#E4F6D7] border border-[#61E35F] w-[280px] h-[128px] pl-6 pr-[10px] hover:scale-105 transition-custom">
           <div className="flex justify-between h-full w-full">
-            <div className="flex justify-center flex-col gap-1 pl-4">
-              <p className="font-bold text-base text-black text-start">
+            <div className="flex justify-center pt-14 flex-col gap-6 pb-4">
+              <p className="font-bold text-base text-[#3A3A3A] text-start">
                 Flight Tickets
               </p>
-              <div className="flex justify-end items-center pr-5 pb-4 cursor-pointer text-primary-300">
-                <span className=" mr-2 font-bold">Book Now</span>
-                <ArrowForwardIcon className="h-9 w-9" />
+              <div className="flex gap-3 item-center cursor-pointer text-primary-300" onClick={() => null}>
+                <span className="text-[10px] font-bold">Book Now</span>
+                <ArrowForwardIcon className="h-4 w-4" />
               </div>
             </div>
             <Image alt='serviceIcons' src={Flight_TicketIcon} />
           </div>
         </div>
-        <div className="rounded-10 relative bg-[#EBEDF0] border border-[#B8D5FF] w-[280px] h-[150px]">
+        <div className="rounded-2xl relative bg-[#F9D9FF] border border-[#ED8AFF] w-[280px] h-[150px] pl-6 pr-[10px] hover:scale-105 transition-custom">
           <div className="flex justify-between h-full w-full">
-            <div className="flex justify-center flex-col gap-1 pl-4">
-              <p className="font-bold text-base text-black text-start">
+            <div className="flex justify-center pt-16 flex-col gap-6 pb-4">
+              <p className="font-bold text-base text-[#3A3A3A] text-start">
                 Sim Card
               </p>
-              <div className="flex justify-end items-center pr-5 pb-4 cursor-pointer text-primary-300">
-                <span className=" mr-2 font-bold">Apply Now</span>
-                <ArrowForwardIcon className=" h-9 w-9" />
+              <div className="flex items-center gap-3 cursor-pointer text-primary-300" onClick={() => null}>
+                <span className="text-[10px] font-bold">Apply Now</span>
+                <ArrowForwardIcon className=" h-4 w-4" />
               </div>
             </div>
             <Image alt='serviceIcons' src={Sim_CardIcon} />

@@ -93,7 +93,9 @@ html {
 }
 
 body {
-  font-family: "Sarabun", sans-serif;}
+  font-family: "Sarabun", sans-serif;
+  scroll-behavior: smooth;
+}
 h1,
 h2,
 h3,

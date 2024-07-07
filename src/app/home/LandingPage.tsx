@@ -10,7 +10,7 @@ export default function LandingPage() {
     <div className="h-[503px] pl-28 pr-14 flex justify-between items-center mt-16">
       <div>
         <div className='font-bold text-5xl text-[#091E42]'>
-          Fund your study abroad dream{" "}
+          Fund your study abroad dream {" "}
           <div>
             <span className='mr-2.5'>with</span>
             <TypeAnimation

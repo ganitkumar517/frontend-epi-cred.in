@@ -152,7 +152,7 @@ const HowItWorks: React.FC = () => {
       >
         <div className="relative w-full h-2">
           <div
-            className="absolute top-0 left-0 h-full z-10"
+            className="absolute top-0 left-0 h-full transition-all ease-out duration-500 z-10"
             style={{
               width: `${scrollPercentage - 2}%`,
               background: `linear-gradient(to right, #32CD32 ${scrollPercentage}%, #D9F99D ${scrollPercentage}%)`,

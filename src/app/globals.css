@@ -160,3 +160,11 @@ select {
     transform: rotateZ(145deg) translate(1em, -9em);
   }
 }
+
+
+.progressBar > div {
+  top: unset !important;
+  background-image: linear-gradient(90deg, #DA00FF 0%, #4479CE 100%) !important;
+  box-shadow: 0px 2px 4px rgba(6, 1, 1,0.5) !important;
+  
+}

@@ -441,16 +441,16 @@ export const toolCategory = {
 }
 
 export const textSequenceLandingPage = [
-    'in 2 days',
+    'within 2 days',
     1000,
-    'zero hidden charges',
+    'with zero hidden charges',
     1000,
-    'best interest upto 9.2%',
+    'with best interest upto 9.2%',
     1000,
-    'out collateral',
+    'without collateral',
     1000,
-    'same day disbursement',
+    'with same day disbursement',
     1000,
-    '99.9% success rate',
+    'with 99.9% success rate',
     1000,
 ];

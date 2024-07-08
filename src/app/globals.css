@@ -153,7 +153,7 @@ select {
   transform: rotateZ(145deg) translate(-5em, 7.5em);
 }
 .shin::after {
-  animation: sheen 2s infinite;
+  animation: sheen 4s infinite;
 }
 @keyframes sheen {
   100% {

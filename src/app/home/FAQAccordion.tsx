@@ -33,10 +33,13 @@ const FAQAccordion: React.FC<FAQAccordion> = ({ data }) => {
             expandIcon={<ExpandMoreIcon />}
             aria-controls={`panel${index}bh-content`}
             id={`panel${index}bh-header`}
+            sx={{
+              borderBottom: expanded === `panel${index}` ? '1px solid #e6e6e6' : 'none'
+            }}
 
           >
             <Typography
-              className={`${expanded === `panel${index}` ? "font-bold" : "font-normal"} text-[#3A3A3A] text-xl font-sarabun`}
+              className={`${expanded === `panel${index}` ? "font-bold" : "font-normal"} text-[#3A3A3A] text-xl font-sarabun `}
               sx={{ width: "100%", flexShrink: 0 }}
             >
               {item.title}

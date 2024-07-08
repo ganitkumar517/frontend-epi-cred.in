@@ -24,7 +24,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                             <li>Contact</li>
                         </ul>
                     </nav>
-                    <button className=' bg-custom-effect rounded-lg text-white text-base h-10 w-36 font-bold'>
+                    <button className='shin bg-custom-effect rounded-lg text-white text-base h-10 w-36 font-bold'>
                         Apply Now
                     </button>
                 </div>

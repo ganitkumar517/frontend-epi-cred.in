@@ -12,7 +12,6 @@ export default function LandingPage() {
         <div className='font-bold text-5xl text-[#091E42]'>
           Fund your study abroad dream {" "}
           <div>
-            <span className='mr-2.5'>with</span>
             <TypeAnimation
               sequence={textSequenceLandingPage}
               speed={80}
@@ -22,7 +21,7 @@ export default function LandingPage() {
             />
           </div>
         </div>
-        <button className="bg-custom-effect p-3 px-6 rounded-10 mt-32 text-[#FFCB45] font-bold">
+        <button className="shin bg-custom-effect p-3 px-6 rounded-10 mt-32 text-white font-bold">
           Explore Best Loan Offers
         </button>
       </div>

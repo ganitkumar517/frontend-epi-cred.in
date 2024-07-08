@@ -31,7 +31,7 @@ const OurTools: React.FC = () => {
                                 <h5 className='font-bold text-3xl'>GPA Calculator</h5>
                                 <span className='text-xl'>Calculate your GPA with easy steps. </span>
                             </div>
-                            <button className='bg-custom-effect py-3 px-6 rounded-lg w-44'>Calculate</button>
+                            <button className='shin bg-custom-effect py-3 px-6 rounded-lg w-44'>Calculate</button>
                         </div>
                         <div className='w-36 h-36 flex justify-center items-center bg-white border border-solid rounded-full absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2'>
                             <Image src={ExpertIcon} alt='icon' />

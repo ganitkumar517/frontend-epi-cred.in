@@ -1,7 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
 import { loanPartners } from './constant';
-import HighLighter from '../../../public/vectors/loanPartner.svg'
 import Heading from './Heading';
 import Marquee from "react-fast-marquee";
 export default function OurLoanPartners() {
@@ -13,10 +12,13 @@ export default function OurLoanPartners() {
       />
       <div className="flex justify-evenly  ">
         <Marquee
-          speed={200}
+          speed={80}
+          pauseOnHover={true}
           gradient={true}
           gradientColor={"#F5F6F7"}
           gradientWidth={100}
+          style={{ transition: 'all 0.5s ease-in-out' }}
+
         >
           {[...loanPartners, ...loanPartners].map((partner, index) => (
             <Image

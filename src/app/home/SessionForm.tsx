@@ -47,7 +47,7 @@ const SessionForm: React.FC = () => {
             <div className='text-center text-3xl  wow animate__animated animate__fadeInUp'>
                 <span className='font-bold text-4xl relative'>
                     Book a live counselling session, For
-                    <span className='text-primary-300 ml-2'>Free !</span>
+                    <span className='text-gradient ml-2'>Free !</span>
                 </span>
             </div>
             <Box component="form" onSubmit={handleSubmit} sx={{ mt: 3 }}>

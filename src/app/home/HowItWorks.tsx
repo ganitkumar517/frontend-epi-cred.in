@@ -80,41 +80,36 @@ const HowItWorks: React.FC = () => {
               image: loanEligible,
               alt: "Loan Eligibility",
               description: "Check loan eligibility",
-              divStyle: "-ml-7 ",
-              textGradient:
-                "bg-gradient-to-r from-purple-700 to-blue-500 text-transparent bg-clip-text ",
+              divStyle: "-ml-7",
+              textGradient: "linear-gradient(90deg, #943DAB 2.31%, #4479CE 844.04%)",
             },
             {
               image: experts,
               alt: "Experts",
               description: "Talk to our loan experts",
               divStyle: "-mr-4",
-              textGradient:
-                "bg-gradient-to-r from-purple-600 to-blue-500 text-transparent bg-clip-text ",
+              textGradient: "linear-gradient(90.02deg, #DA00FF -132.99%, #4479CE 617.67%)",
             },
             {
               image: document,
               alt: "Documents",
               description: "Get your documents verified",
               divStyle: "-mr-10",
-              textGradient:
-                "bg-gradient-to-r from-purple-600 via-purple-700 to-blue-500 text-transparent bg-clip-text ",
+              textGradient: "linear-gradient(90.01deg, #DA00FF -233.94%, #4479CE 390.24%)",
             },
             {
               image: lowestInterests,
               alt: "Lowest Interests",
               description: "Choose from best interest rates",
               divStyle: "-mr-10",
-              textGradient:
-                "bg-gradient-to-r from-purple-600 to-blue-500 text-transparent bg-clip-text ",
+              textGradient: "linear-gradient(90deg, #DA00FF -330.74%, #4479CE 227.06%)",
             },
             {
               image: loanApproval,
               alt: "Loan Approval",
               description: "Get loan sanctioned in 2 days",
               divStyle: "-mr-10",
-              textGradient:
-                "bg-gradient-to-r from-purple-600 to-blue-500 text-transparent bg-clip-text",
+              textGradient: "linear-gradient(90.01deg, #DA00FF -513.27%, #4479CE 98.81%)",
             },
           ].map(({ image, alt, description, textGradient, divStyle }, index) => (
             <div
@@ -122,7 +117,7 @@ const HowItWorks: React.FC = () => {
               className={`flex flex-col items-center text-center textCheck ${divStyle}`}
             >
               <Image src={image} alt={alt} className={`w-[100px] h-[200px] ${activeStep === index + 1 ? "scale-150 transition-custom" : ""} hover:scale-150 transition-custom`} />
-              <p className={`mt-36 text-base font-bold ${textGradient}`}>{description}</p>
+              <p className={`mt-36 text-base font-bold text-transparent bg-clip-text`} style={{ backgroundImage: textGradient }}>{description}</p>
             </div>
           ))}
         </div>

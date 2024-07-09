@@ -332,113 +332,222 @@ export const FaqData = {
 export const toolCategory = {
     "Academic Tools": {
         "GPA Calculator": {
+            "id": 1,
             "toolName": "GPA Calculator",
             "screenshotImage": "gpa_calculator_screenshot.png",
             "styleClassName": "gpa-calculator",
-            "icon": "gpa_calculator_icon.png",
-            "description": "Calculate your GPA with ease using our GPA Calculator."
+            "icon": "/tools/our-tools/gpa-calculator.svg",
+            "description": "Calculate your GPA with ease using our GPA Calculator.",
+            "navigate": "/gpa-calculator"
         },
         "University Compare Tool": {
-            "toolName": "University Compare Tool",
+            "id": 2,
+            "toolName": "University Compare",
             "screenshotImage": "university_compare_screenshot.png",
             "styleClassName": "university-compare",
-            "icon": "university_compare_icon.png",
-            "description": "Compare universities to find the best fit for you."
+            "icon": "/tools/our-tools/university-compare.svg",
+            "description": "Compare university with easy steps. ",
+            "navigate": "/university-compare"
         },
         "Admit Predictor": {
+            "id": 3,
             "toolName": "Admit Predictor",
             "screenshotImage": "admit_predictor_screenshot.png",
             "styleClassName": "admit-predictor",
-            "icon": "admit_predictor_icon.png",
-            "description": "Predict your chances of admission to various universities."
+            "icon": "/tools/our-tools/admit-predictor.svg",
+            "description": "Predict your chances of admission to various universities.",
+            "navigate": "/admit-predictor"
         },
         "Scholarship Predictor": {
+            "id": 4,
             "toolName": "Scholarship Predictor",
             "screenshotImage": "scholarship_predictor_screenshot.png",
             "styleClassName": "scholarship-predictor",
-            "icon": "scholarship_predictor_icon.png",
-            "description": "Estimate your eligibility for various scholarships."
+            "icon": "/tools/our-tools/scholarship-predictor.svg",
+            "description": "Estimate your eligibility for various scholarships.",
+            "navigate": "/scholarship-predictor"
         },
         "SOP Generator": {
+            "id": 5,
             "toolName": "SOP Generator",
             "screenshotImage": "sop_generator_screenshot.png",
             "styleClassName": "sop-generator",
-            "icon": "sop_generator_icon.png",
-            "description": "Generate a strong Statement of Purpose for your applications."
+            "icon": "/tools/our-tools/sop-generator.svg",
+            "description": "Generate your SOP with easy steps. ",
+            "navigate": "/sop-generator"
         },
         "SOP Review": {
+            "id": 6,
             "toolName": "SOP Review",
             "screenshotImage": "sop_review_screenshot.png",
             "styleClassName": "sop-review",
-            "icon": "sop_review_icon.png",
-            "description": "Get your Statement of Purpose reviewed by experts."
+            "icon": "/tools/our-tools/sop-review.svg",
+            "description": "Get your Statement of Purpose reviewed by experts.",
+            "navigate": "/sop-review"
         }
     },
     "Loan Tools": {
-        "Loan Calculator": {
-            "toolName": "Loan Calculator",
-            "screenshotImage": "loan_calculator_screenshot.png",
-            "styleClassName": "loan-calculator",
-            "icon": "loan_calculator_icon.png",
-            "description": "Calculate your loan payments with our Loan Calculator."
+        "Compare Loan Offers": {
+            "id": 1,
+            "toolName": "Compare Loan Offers",
+            "screenshotImage": "compare_loan_offers_screenshot.png",
+            "styleClassName": "compare-loan-offers",
+            "icon": "/tools/our-tools/compare-loan-offers.svg",
+            "description": "Compare loan offers from different providers.",
+            "navigate": "/compare-loan-offers"
         },
-        "Loan Eligibility Checker": {
-            "toolName": "Loan Eligibility Checker",
-            "screenshotImage": "loan_eligibility_screenshot.png",
-            "styleClassName": "loan-eligibility",
-            "icon": "loan_eligibility_icon.png",
-            "description": "Check your eligibility for various loan options."
+        "Interest Calculator": {
+            "id": 2,
+            "toolName": "Interest Calculator",
+            "screenshotImage": "interest_calculator_screenshot.png",
+            "styleClassName": "interest-calculator",
+            "icon": "/tools/our-tools/interest-calculator.svg",
+            "description": "Calculate interest rates for loans or investments.",
+            "navigate": "/interest-calculator"
+        },
+        "Loan Repayment Calculator": {
+            "id": 3,
+            "toolName": "Loan Repayment Calculator",
+            "screenshotImage": "loan_repayment_calculator_screenshot.png",
+            "styleClassName": "loan-repayment-calculator",
+            "icon": "/tools/our-tools/loan-repayment-calculator.svg",
+            "description": "Plan your loan repayment schedule.",
+            "navigate": "/loan-repayment-calculator"
+        },
+        "Check Loan Eligibility": {
+            "id": 4,
+            "toolName": "Check Loan Eligibility",
+            "screenshotImage": "check_loan_eligibility_screenshot.png",
+            "styleClassName": "check-loan-eligibility",
+            "icon": "/tools/our-tools/loan-eligibility.svg",
+            "description": "Check your eligibility for various loan options.",
+            "navigate": "/check-loan-eligibility"
+        },
+        "EMI Calculator": {
+            "id": 5,
+            "toolName": "EMI Calculator",
+            "screenshotImage": "emi_calculator_screenshot.png",
+            "styleClassName": "emi-calculator",
+            "icon": "/tools/our-tools/emi-calculator.svg",
+            "description": "Calculate your EMI (Equated Monthly Installment).",
+            "navigate": "/emi-calculator"
+        },
+        "Bank Comparison": {
+            "id": 6,
+            "toolName": "Bank Comparison",
+            "screenshotImage": "bank_comparison_screenshot.png",
+            "styleClassName": "bank-comparison",
+            "icon": "/tools/our-tools/bank-comparison.svg",
+            "description": "Compare banks and their financial products.",
+            "navigate": "/bank-comparison"
         }
     },
     "Travel & Insurance Tools": {
-        "Travel Insurance Calculator": {
-            "toolName": "Travel Insurance Calculator",
-            "screenshotImage": "travel_insurance_calculator_screenshot.png",
-            "styleClassName": "travel-insurance-calculator",
-            "icon": "travel_insurance_calculator_icon.png",
-            "description": "Calculate travel insurance costs easily."
+        "Student Packing List Generator": {
+            "id": 1,
+            "toolName": "Student Packing List Generator",
+            "screenshotImage": "student_packing_list_generator_screenshot.png",
+            "styleClassName": "student-packing-list-generator",
+            "icon": "/tools/our-tools/packing-list-generator.svg",
+            "description": "Generate a packing list for students traveling abroad.",
+            "navigate": "/student-packing-list-generator"
         },
-        "Travel Planner": {
-            "toolName": "Travel Planner",
-            "screenshotImage": "travel_planner_screenshot.png",
-            "styleClassName": "travel-planner",
-            "icon": "travel_planner_icon.png",
-            "description": "Plan your trips with our comprehensive Travel Planner."
+        "International Sim Cards & Internet Rates": {
+            "id": 2,
+            "toolName": "International Sim Cards & Internet Rates",
+            "screenshotImage": "international_sim_cards_screenshot.png",
+            "styleClassName": "international-sim-cards",
+            "icon": "/tools/our-tools/simcard.svg",
+            "description": "Compare international SIM cards and internet rates.",
+            "navigate": "/international-sim-cards"
+        },
+        "Visa Fee Calculator": {
+            "id": 3,
+            "toolName": "Visa Fee Calculator",
+            "screenshotImage": "visa_fee_calculator_screenshot.png",
+            "styleClassName": "visa-fee-calculator",
+            "icon": "/tools/our-tools/visa-fee-calculator.svg",
+            "description": "Calculate visa fees for different countries.",
+            "navigate": "/visa-fee-calculator"
+        },
+        "Health Insurance Compare": {
+            "id": 4,
+            "toolName": "Health Insurance Compare",
+            "screenshotImage": "health_insurance_compare_screenshot.png",
+            "styleClassName": "health-insurance-compare",
+            "icon": "/tools/our-tools/health-insurance-compare.svg",
+            "description": "Compare health insurance plans.",
+            "navigate": "/health-insurance-compare"
         }
     },
     "Financial Planning Tools": {
-        "Budget Planner": {
-            "toolName": "Budget Planner",
-            "screenshotImage": "budget_planner_screenshot.png",
-            "styleClassName": "budget-planner",
-            "icon": "budget_planner_icon.png",
-            "description": "Create and manage your budget with our Budget Planner."
+        "Cost of Study Abroad": {
+            "id": 1,
+            "toolName": "Cost of Study Abroad",
+            "screenshotImage": "cost_of_study_abroad_screenshot.png",
+            "styleClassName": "cost-of-study-abroad",
+            "icon": "/tools/our-tools/study-abroad.svg",
+            "description": "Estimate the cost of studying abroad.",
+            "navigate": "/cost-of-study-abroad"
         },
-        "Investment Calculator": {
-            "toolName": "Investment Calculator",
-            "screenshotImage": "investment_calculator_screenshot.png",
-            "styleClassName": "investment-calculator",
-            "icon": "investment_calculator_icon.png",
-            "description": "Calculate potential returns on your investments."
-        }
+        "Cost of Living Abroad": {
+            "id": 2,
+            "toolName": "Cost of Living Abroad",
+            "screenshotImage": "cost_of_living_abroad_screenshot.png",
+            "styleClassName": "cost-of-living-abroad",
+            "icon": "/tools/our-tools/living-abroad.svg",
+            "description": "Estimate the cost of living abroad.",
+            "navigate": "/cost-of-living-abroad"
+        },
+        "ROI Calculator": {
+            "id": 3,
+            "toolName": "ROI Calculator",
+            "screenshotImage": "roi_calculator_screenshot.png",
+            "styleClassName": "roi-calculator",
+            "icon": "/tools/our-tools/roi-calculator.svg",
+            "description": "Calculate the Return on Investment (ROI) for your education.",
+            "navigate": "/roi-calculator"
+        },
+        "Future Earnings Calculator": {
+            "id": 4,
+            "toolName": "Future Earnings Calculator",
+            "screenshotImage": "future_earnings_calculator_screenshot.png",
+            "styleClassName": "future-earnings-calculator",
+            "icon": "/tools/our-tools/future-earnings.svg",
+            "description": "Estimate your future earnings potential based on your education.",
+            "navigate": "/future-earnings-calculator"
+        },
     },
     "Utilities Tools": {
-        "Unit Converter": {
-            "toolName": "Unit Converter",
-            "screenshotImage": "unit_converter_screenshot.png",
-            "styleClassName": "unit-converter",
-            "icon": "unit_converter_icon.png",
-            "description": "Convert units across various measurements."
+        "Time Zone Converter": {
+            "id": 1,
+            "toolName": "Time Zone Converter",
+            "screenshotImage": "time_zone_converter_screenshot.png",
+            "styleClassName": "time-zone-converter",
+            "icon": "/tools/our-tools/time-zone.svg",
+            "description": "Convert between different time zones easily.",
+            "navigate": "/time-zone-converter"
+        },
+        "Budget Calculator": {
+            "id": 2,
+            "toolName": "Budget Calculator",
+            "screenshotImage": "budget_calculator_screenshot.png",
+            "styleClassName": "budget-calculator",
+            "icon": "/tools/our-tools/budget-calculator.svg",
+            "description": "Calculate and manage your budget effectively.",
+            "navigate": "/budget-calculator"
         },
         "Currency Converter": {
+            "id": 3,
             "toolName": "Currency Converter",
             "screenshotImage": "currency_converter_screenshot.png",
             "styleClassName": "currency-converter",
-            "icon": "currency_converter_icon.png",
-            "description": "Convert currency values with up-to-date exchange rates."
+            "icon": "/tools/our-tools/currency-converter.svg",
+            "description": "Convert currency values with up-to-date exchange rates.",
+            "navigate": "/currency-converter"
         }
     }
-}
+};
 
 export const textSequenceLandingPage = [
     'within 2 days',

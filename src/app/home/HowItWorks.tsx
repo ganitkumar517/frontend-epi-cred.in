@@ -85,7 +85,7 @@ const HowItWorks: React.FC = () => {
       className="bg-white flex flex-col gap-20 py-20 relative"
       style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}
     >
-      <div className="text-center">
+      <div className="text-center wow animate__animated animate__fadeInUp">
         <span className="font-bold text-4xl text-black">
           {"How it"}
           <span className="text-gradient ml-2 text-gradient">{"works ?"}</span>
@@ -177,7 +177,7 @@ const HowItWorks: React.FC = () => {
       </div>
       {/* // apply now button // */}
       <div className="flex justify-center w-full">
-        <button className="shin bg-custom-effect p-3 px-6 w-44 rounded-10 text-white font-bold">
+        <button className="shin bg-custom-effect p-3 px-6 w-44 rounded-10 text-white font-bold wow animate__animated animate__fadeInUp">
           Apply Now
         </button>
       </div>

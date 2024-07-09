@@ -10,7 +10,7 @@ export default function OurLoanPartners() {
         startText={"Our loan"}
         endText={"partners"}
       />
-      <div className="flex justify-evenly  ">
+      <div className="flex justify-evenly wow animate__animated animate__fadeInUp">
         <Marquee
           speed={80}
           pauseOnHover={true}
@@ -27,7 +27,7 @@ export default function OurLoanPartners() {
               alt={partner.name}
               width={170}
               height={60}
-              className="logo m-8"
+              className="logo m-8 wow animate__animated animate__fadeInUp"
             />
           ))}
         </Marquee>

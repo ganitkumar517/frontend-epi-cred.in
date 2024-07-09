@@ -13,12 +13,12 @@ const Nav: React.FC<NavProps> = ({ children }) => {
         <div>
             <div className='fixed top-0 left-0 right-0 z-[50000]'>
                 <div className='flex justify-between items-center px-24 h-[60px] bg-[#FFFFFF]'>
-                    <div>
+                    <div className=' wow animate__animated animate__fadeInUp'>
                         <Image src={Logo} alt="Logo" />
                     </div>
                     <div className='flex items-center gap-16'>
                         <nav>
-                            <ul className='flex gap-11 font-bold text-base'>
+                            <ul className='flex gap-11 font-bold text-base  wow animate__animated animate__fadeInUp'>
                                 <li>Our Services</li>
                                 <li>Tools</li>
                                 <li>Resources</li>
@@ -26,7 +26,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                                 <li>Contact</li>
                             </ul>
                         </nav>
-                        <button className='shin bg-custom-effect rounded-lg text-white text-base h-10 w-36 font-bold'>
+                        <button className='shin bg-custom-effect rounded-lg text-white text-base h-10 w-36 font-bold  wow animate__animated animate__fadeInUp'>
                             Apply Now
                         </button>
                     </div>

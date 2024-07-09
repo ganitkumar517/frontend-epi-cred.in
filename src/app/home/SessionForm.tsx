@@ -44,7 +44,7 @@ const SessionForm: React.FC = () => {
 
     return (
         <div className='w-[514px] p-10 rounded-xl bg-white' style={{ boxShadow: "0px 4px 16px 0px #0000001F", border: "1.5px solid #E6E6E6" }} >
-            <div className='text-center text-3xl'>
+            <div className='text-center text-3xl  wow animate__animated animate__fadeInUp'>
                 <span className='font-bold text-4xl relative'>
                     Book a live counselling session, For
                     <span className='text-primary-300 ml-2'>Free !</span>
@@ -53,7 +53,7 @@ const SessionForm: React.FC = () => {
             <Box component="form" onSubmit={handleSubmit} sx={{ mt: 3 }}>
                 <Grid container spacing={2}>
                     <Grid item xs={12}>
-                        <label className='mb-1'>Name</label>
+                        <label className='mb-1  wow animate__animated animate__fadeInUp'>Name</label>
                         <TextField
                             required
                             fullWidth
@@ -64,7 +64,7 @@ const SessionForm: React.FC = () => {
                         />
                     </Grid>
                     <Grid item xs={12}>
-                        <label className='mb-1'>Email</label>
+                        <label className='mb-1  wow animate__animated animate__fadeInUp'>Email</label>
                         <TextField
                             required
                             fullWidth
@@ -75,7 +75,7 @@ const SessionForm: React.FC = () => {
                         />
                     </Grid>
                     <Grid item xs={10} className='-mb-4'>
-                        <label >Mobile number</label>
+                        <label className=' wow animate__animated animate__fadeInUp'>Mobile number</label>
                     </Grid>
                     <Grid item xs={4}>
                         <FormControl fullWidth>
@@ -107,12 +107,12 @@ const SessionForm: React.FC = () => {
                     <Typography className="text-xs">
                         By continuing, I have read Epicred’s <span className="text-[#3A71FF]">terms</span> and <span className='text-[#3A71FF]'>privacy policy.</span>
                     </Typography>
-                    <Box className='flex gap-4 justify-center'>
+                    <Box className='flex gap-4 justify-center  wow animate__animated animate__fadeInUp'>
                         <button type="submit" className="bg-custom-effect shin py-3 px-8 w-60 rounded-lg text-white my-2 font-bold">
                             Continue Booking
                         </button>
                     </Box>
-                    <Box className="mt-14">
+                    <Box className="mt-14  wow animate__animated animate__fadeInUp">
                         <Typography className='text-xl'>
                             Already have an account? <span className='text-[#0099FF]'>Click here</span>
                         </Typography>

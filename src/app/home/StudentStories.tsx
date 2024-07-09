@@ -53,7 +53,7 @@ const CustomRightArrow = ({ onClick }) => {
 
 export default function OurTools() {
     const carouselContent = (item: any) => (
-        <div key={item} className='border-gradient h-[413px] w-[570px] flex justify-between gap-6 items-center text-black p-3 mx-auto my-12'>
+        <div key={item} className='border-gradient h-[413px] w-[570px] flex justify-between gap-6 items-center text-black p-3 mx-auto my-12 wow animate__animated animate__fadeInUp'>
             <div className='h-full relative w-[300px] cursor-pointer'>
                 <Image src={StudentPic} alt={item.name} className='w-full h-full blur-[1px] rounded-lg' />
                 <Image src={PlayIcon} alt="play-icon" className='absolute inset-0 m-auto ' />
@@ -89,7 +89,7 @@ export default function OurTools() {
 
     return (
         <div className='pt-16 pb-32 px-20 mt-16 relative'>
-            <div className='text-center mb-16'>
+            <div className='text-center mb-16 animate__animated animate__fadeInUp'>
                 <Heading startText={"Inspiring stories of our"} endText={"students"} />
             </div>
             <div className='relative'>

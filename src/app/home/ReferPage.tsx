@@ -10,7 +10,7 @@ export default function ReferPage() {
             }}>
                 <div className='z-50 relative border-2 border-white flex justify-between items-center px-10 h-full rounded-xl'>
                     <span className='text-3xl text-white font-bold  wow animate__animated animate__fadeInUp'>Introduce Friends to Better Loans & <span className='ml-2 text-[#FF9C24]'>Get Rs. 2500 Each!</span></span>
-                    <button className='py-2 w-36 font-bold text-2xl rounded-lg bg-custom-effect shin text-white  wow animate__animated animate__fadeInUp'>Refer Now</button>
+                    <button className='py-2 w-36 font-bold text-2xl rounded-lg bg-custom-effect text-white  wow animate__animated animate__fadeInUp'>Refer Now</button>
 
                 </div>
             </div>

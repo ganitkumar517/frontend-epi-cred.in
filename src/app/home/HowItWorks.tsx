@@ -169,7 +169,7 @@ const HowItWorks: React.FC = () => {
       </div>
       {/* // apply now button // */}
       <div className="flex justify-center w-full">
-        <button className="shin bg-custom-effect p-3 px-6 w-44 rounded-10 text-white font-bold wow animate__animated animate__fadeInUp">
+        <button className=" bg-custom-effect p-3 px-6 w-44 rounded-10 text-white font-bold wow animate__animated animate__fadeInUp">
           Apply Now
         </button>
       </div>

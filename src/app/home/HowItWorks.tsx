@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import loanEligible from "../../../public/HowItWorks/loanEligibility.svg";
 import experts from "../../../public/HowItWorks/Experts.svg";
@@ -20,17 +20,6 @@ interface CardProps {
   description: string;
 }
 
-const Card: React.FC<CardProps> = ({ image, title, description }) => (
-  <div className="w-52 h-52 bg-white flex flex-col items-center justify-center shadow-lg m-4 rounded-10 border border-primary-75 p-2 text-start">
-    <Image src={image} alt={title} width={100} height={100} className="mb-4" />
-    <div className="flex items-center justify-center w-full gap-1 mb-2">
-      <h3 className="font-bold text-xs">{title}</h3>
-      <Image src={Arrow} alt="arrow" />
-    </div>
-    <p className="text-[8px]">{description}</p>
-  </div>
-);
-
 const HowItWorks: React.FC = () => {
   const componentRef = useRef<HTMLDivElement>(null);
   const [activeStep, setActiveStep] = useState(0);
@@ -43,41 +32,34 @@ const HowItWorks: React.FC = () => {
     { icon: greyCoin5, activeIcon: greenIcon, label: "Step 5" },
   ];
 
-  useEffect(() => {
-    const handleScroll = () => {
-      if (componentRef.current) {
-        const rect = componentRef.current.getBoundingClientRect();
-        const totalHeight = rect.height;
-        const windowScroll = window.scrollY || window.pageYOffset;
-        const offsetTop = rect.top + windowScroll / 2;
-        const windowBottom = windowScroll + window.innerHeight / 2;
-        const scrolled = ((windowBottom - offsetTop) / totalHeight) * 100;
+  const handleScroll = useCallback(() => {
+    if (componentRef.current) {
+      const rect = componentRef.current.getBoundingClientRect();
+      const totalHeight = rect.height;
+      const windowScroll = window.scrollY || window.pageYOffset;
+      const offsetTop = rect.top + windowScroll / 2;
+      const windowBottom = windowScroll + window.innerHeight / 2;
+      const scrolled = Math.min(((windowBottom - offsetTop) / totalHeight) * 100, 100);
 
-        if (scrolled <= 100) {
-          setScrollPercentage(scrolled);
-        } else if (scrolled > 100) {
-          setScrollPercentage(100);
-        }
+      setScrollPercentage(scrolled);
 
-        let step = 0;
-        if (scrolled >= 20 && scrolled < 50) {
-          step = 1;
-        } else if (scrolled >= 50 && scrolled < 70) {
-          step = 2;
-        } else if (scrolled >= 70 && scrolled < 85) {
-          step = 3;
-        } else if (scrolled >= 85 && scrolled < 100) {
-          step = 4;
-        } else if (scrolled >= 98) {
-          step = 5;
-        }
-        setActiveStep(step);
+      const newStep =
+        scrolled >= 98 ? 5 :
+          scrolled >= 85 ? 4 :
+            scrolled >= 70 ? 3 :
+              scrolled >= 50 ? 2 :
+                scrolled >= 20 ? 1 : 0;
+
+      if (newStep !== activeStep) {
+        setActiveStep(newStep);
       }
-    };
+    }
+  }, [activeStep]);
 
-    window.addEventListener("scroll", handleScroll);
+  useEffect(() => {
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [steps]);
+  }, [handleScroll]);
 
   return (
     <div
@@ -156,21 +138,31 @@ const HowItWorks: React.FC = () => {
             style={{
               width: `${scrollPercentage - 2}%`,
               background: `linear-gradient(to right, #32CD32 ${scrollPercentage}%, #D9F99D ${scrollPercentage}%)`,
-              transition: "width 0.1s, background 0.1s",
+              transitionProperty: 'width',
+              transitionDuration: '0.0s',
+              transitionTimingFunction: 'ease-out'
             }}
           ></div>
           <div className="absolute top-0 h-full bg-lime-200 w-[98%]"></div>
           <div className="flex items-center justify-between absolute top-[-25px] -left-3 w-full overflow-hidden z-40">
             {steps.map((step, index) => (
-              <React.Fragment key={index}>
+              <div key={index} className="relative">
                 <Image
-                  src={activeStep > index ? step.activeIcon : step.icon}
+                  src={step.icon}
                   alt={step.label}
                   width={64}
                   height={64}
-                  className="mx-0 transition-all"
+                  className="mx-0"
                 />
-              </React.Fragment>
+                <Image
+                  src={step.activeIcon}
+                  alt={`${step.label} active`}
+                  width={64}
+                  height={64}
+                  className={`mx-0 absolute top-0 left-0 transition-opacity duration-0 ${activeStep > index ? 'opacity-100' : 'opacity-0'
+                    }`}
+                />
+              </div>
             ))}
           </div>
         </div>

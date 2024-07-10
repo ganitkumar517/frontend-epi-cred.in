@@ -31,7 +31,7 @@ export default function Services() {
               </p>
             </div>
             <div className="flex gap-3 items-center justify-start cursor-pointer" onClick={() => null}>
-              <span className=" wow animate__animated animate__fadeInUp text-[#E0E0E0] font-bold text-xs">
+              <span className=" hover:underline wow animate__animated animate__fadeInUp text-[#E0E0E0] font-bold text-xs">
                 Explore Loan Offers
               </span>
               <ArrowForwardIcon className="text-white h-9 w-9" />
@@ -47,7 +47,7 @@ export default function Services() {
               </p>
             </div>
             <div className="flex justify-start items-center gap-3 cursor-pointer text-[#02347D] " onClick={() => null}>
-              <span className=" wow animate__animated animate__fadeInUp font-bold text-xs">Explore Options</span>
+              <span className=" hover:underline wow animate__animated animate__fadeInUp font-bold text-xs">Explore Options</span>
               <ArrowForwardIcon className=" h-7 w-7" />
             </div>
           </div>
@@ -61,7 +61,7 @@ export default function Services() {
               </p>
             </div>
             <div className="flex justify-start items-center cursor-pointer text-[#02347D]" onClick={() => null}>
-              <span className=" wow animate__animated animate__fadeInUp  mr-2 font-bold text-xs">Explore Options</span>
+              <span className=" hover:underline wow animate__animated animate__fadeInUp  mr-2 font-bold text-xs">Explore Options</span>
               <ArrowForwardIcon className=" h-7 w-7" />
             </div>
           </div>
@@ -75,7 +75,7 @@ export default function Services() {
               </p>
             </div>
             <div className="flex justify-start items-center gap-3 cursor-pointer text-[#02347D]" onClick={() => null}>
-              <span className=" wow animate__animated animate__fadeInUp font-bold text-xs">Explore Options</span>
+              <span className=" hover:underline wow animate__animated animate__fadeInUp font-bold text-xs">Explore Options</span>
               <ArrowForwardIcon className=" h-7 w-7" />
             </div>
           </div>
@@ -89,7 +89,7 @@ export default function Services() {
               </p>
             </div>
             <div className="flex justify-start items-center gap-3 cursor-pointer" onClick={() => null}>
-              <span className=" wow animate__animated animate__fadeInUp text-[#E0E0E0] font-bold text-xs">
+              <span className=" hover:underline wow animate__animated animate__fadeInUp text-[#E0E0E0] font-bold text-xs">
                 Explore Universities
               </span>
               <ArrowForwardIcon className="text-white h-9 w-9" />
@@ -105,7 +105,7 @@ export default function Services() {
               </p>
             </div>
             <div className="flex justify-start items-center gap-3 cursor-pointer text-[#02347D]" onClick={() => null}>
-              <span className=" wow animate__animated animate__fadeInUp text-xs font-bold">Explore Options</span>
+              <span className=" hover:underline wow animate__animated animate__fadeInUp text-xs font-bold">Explore Options</span>
               <ArrowForwardIcon className="h-7 w-7" />
             </div>
           </div>
@@ -119,7 +119,7 @@ export default function Services() {
               </p>
             </div>
             <div className="flex justify-start items-center gap-3 cursor-pointer" onClick={() => null}>
-              <span className=" wow animate__animated animate__fadeInUp text-[#E0E0E0] font-bold text-xs">Apply Now</span>
+              <span className=" hover:underline wow animate__animated animate__fadeInUp text-[#E0E0E0] font-bold text-xs">Apply Now</span>
               <ArrowForwardIcon className="text-white h-9 w-9" />
             </div>
           </div>
@@ -133,7 +133,7 @@ export default function Services() {
               </p>
             </div>
             <div className="flex justify-start items-center gap-3 cursor-pointer text-[#02347D]" onClick={() => null}>
-              <span className=" wow animate__animated animate__fadeInUp font-bold text-xs">Explore Options</span>
+              <span className=" hover:underline wow animate__animated animate__fadeInUp font-bold text-xs">Explore Options</span>
               <ArrowForwardIcon className="h-7 w-7" />
             </div>
           </div>
@@ -147,7 +147,7 @@ export default function Services() {
               </p>
             </div>
             <div className="flex justify-start items-center gap-3 cursor-pointer text-[#02347D]" onClick={() => null}>
-              <span className=" wow animate__animated animate__fadeInUp font-bold text-xs">Explore Options</span>
+              <span className=" hover:underline wow animate__animated animate__fadeInUp font-bold text-xs">Explore Options</span>
               <ArrowForwardIcon className=" h-7 w-7" />
             </div>
           </div>
@@ -161,7 +161,7 @@ export default function Services() {
               </p>
             </div>
             <div className="flex justify-start items-center gap-3 cursor-pointer text-[#02347D]" onClick={() => null}>
-              <span className=" wow animate__animated animate__fadeInUp font-bold text-xs">Explore Options</span>
+              <span className=" hover:underline wow animate__animated animate__fadeInUp font-bold text-xs">Explore Options</span>
               <ArrowForwardIcon className=" h-7 w-7" />
             </div>
           </div>
@@ -175,7 +175,7 @@ export default function Services() {
               </p>
             </div>
             <div className="flex justify-start items-center gap-3 cursor-pointer" onClick={() => null}>
-              <span className=" wow animate__animated animate__fadeInUp text-[#E0E0E0] text-xs font-bold">
+              <span className=" hover:underline wow animate__animated animate__fadeInUp text-[#E0E0E0] text-xs font-bold">
                 Find Place
               </span>
               <ArrowForwardIcon className="text-white h-9 w-9" />
@@ -189,7 +189,7 @@ export default function Services() {
                 Flight Tickets
               </p>
               <div className="flex gap-3 item-center cursor-pointer text-[#02347D]" onClick={() => null}>
-                <span className=" wow animate__animated animate__fadeInUp text-[10px] font-bold">Book Now</span>
+                <span className=" hover:underline wow animate__animated animate__fadeInUp text-[10px] font-bold">Book Now</span>
                 <ArrowForwardIcon className="h-4 w-4" />
               </div>
             </div>
@@ -203,7 +203,7 @@ export default function Services() {
                 Sim Card
               </p>
               <div className="flex items-center gap-3 cursor-pointer text-[#02347D]" onClick={() => null}>
-                <span className=" wow animate__animated animate__fadeInUp text-[10px] font-bold">Apply Now</span>
+                <span className=" hover:underline wow animate__animated animate__fadeInUp text-[10px] font-bold">Apply Now</span>
                 <ArrowForwardIcon className=" h-4 w-4" />
               </div>
             </div>

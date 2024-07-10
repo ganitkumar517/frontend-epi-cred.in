@@ -12,7 +12,7 @@ export default function DreamDestination() {
             </div>
             <div className='grid grid-cols-4 gap-6 p-4 justify-center px-20 wow animate__animated animate__fadeInUp'>
                 {countries.map((country, index) => (
-                    <div className='relative '>
+                    <div className='relative hover:scale-105 transition-custom hover:shadow-large rounded-3xl'>
                         <Image
                             key={index}
                             src={country.image}

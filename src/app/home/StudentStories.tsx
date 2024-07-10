@@ -1,5 +1,5 @@
 'use client'
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import AliceCarousel from 'react-alice-carousel';
 import 'react-alice-carousel/lib/alice-carousel.css';
@@ -19,34 +19,87 @@ const responsive = {
     1400: { items: 2 }
 };
 
-const CustomLeftArrow = ({ onClick }) => {
+const CustomLeftArrow: React.FC<{ onClick: () => void }> = ({ onClick }) => {
     return (
         <button onClick={onClick} className='custom-arrow left-arrow pl-3 ml-[5%]'>
-            <ArrowBackIos fontSize='large' className='w-6 h-6 text-[#DA00FF]' />
+            <ArrowBackIos className='w-3 h-6 text-[#DA00FF]' />
         </button >
     );
 };
 
-const CustomRightArrow = ({ onClick }) => {
+const CustomRightArrow: React.FC<{ onClick: () => void }> = ({ onClick }) => {
     return (
         <button onClick={onClick} className='custom-arrow right-arrow mr-[5%]'>
-            <ArrowForwardIos fontSize='large' className='w-6 h-6 text-[#DA00FF]' />
+            <ArrowForwardIos className='w-3 h-6 text-[#DA00FF]' />
         </button>
     );
 };
 
-export default function OurTools() {
+export default function StudentStories() {
+    const [playingVideoIndex, setPlayingVideoIndex] = useState<number | null>(null);
+    const [isFullScreen, setIsFullScreen] = useState(false);
+    const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
+
+    useEffect(() => {
+        const handleFullScreenChange = () => {
+            setIsFullScreen(!!document.fullscreenElement);
+        };
+
+        document.addEventListener('fullscreenchange', handleFullScreenChange);
+
+        return () => {
+            document.removeEventListener('fullscreenchange', handleFullScreenChange);
+        };
+    }, []);
+
+    const handleVideoPlay = (index: number) => {
+        if (playingVideoIndex !== null && playingVideoIndex !== index) {
+            const currentVideoElement = document.getElementById(`video-${playingVideoIndex}`) as HTMLVideoElement | null;
+            if (currentVideoElement) {
+                currentVideoElement.pause();
+            }
+        }
+        setPlayingVideoIndex(index);
+    };
+
+    const handleVideoPause = () => {
+        setPlayingVideoIndex(null);
+    };
     const carouselContent = studentReviews.map((item, index) => (
         <div key={index} className='border-gradient h-[413px] w-[570px] flex justify-between gap-6 items-center text-black p-3 mx-auto wow animate__animated animate__fadeInUp'>
-            <div className='h-full relative w-[300px] cursor-pointer'>
-                <Image src={StudentPic} alt={item.name} className='w-full h-full blur-[1px] rounded-lg' />
-                <Image src={PlayIcon} alt="play-icon" className='absolute inset-0 m-auto ' />
-                <div className='flex items-center text-base gap-1 absolute top-1 right-2'>
-                    <span>
-                        4.8
-                    </span>
-                    <StarIcon className='text-yellow-300' />
-                </div>
+            <div className='h-full relative w-[300px] cursor-pointer border border-neutral-200 rounded-lg transition-all'>
+                <video
+                    ref={(el: any) => videoRefs.current[index] = el}
+                    id={`video-${index}`}
+                    src="/video/epicred-student-review.mp4"
+                    className={`w-full h-full ${playingVideoIndex === index ? '' : 'blur-[1px]'} ${!isFullScreen ? "object-cover" : ""} rounded-lg`}
+                    onPlay={() => handleVideoPlay(index)}
+                    onPause={handleVideoPause}
+                    controls={playingVideoIndex === index ? true : false}
+                />
+                {playingVideoIndex !== index && (
+                    <div>
+                        <Image
+                            src={PlayIcon}
+                            alt="play-icon"
+                            className='absolute inset-0 m-auto cursor-pointer'
+                            onClick={() => {
+                                const video = document.getElementById(`video-${index}`) as HTMLVideoElement;
+                                if (video.paused) {
+                                    handleVideoPlay(index);
+                                    video.play();
+                                } else {
+                                    handleVideoPause();
+                                    video.pause();
+                                }
+                            }}
+                        />
+                        <div className='flex items-center text-base gap-1 absolute top-1 right-2'>
+                            <span>4.8</span>
+                            <StarIcon className='text-yellow-300' />
+                        </div>
+                    </div>
+                )}
             </div>
             <div className='flex flex-col gap-6 relative max-w-[222px] max-h-[264px]'>
                 <div className='flex flex-col gap-4 text-center text-black'>
@@ -84,8 +137,8 @@ export default function OurTools() {
                         responsive={responsive}
                         infinite
                         disableDotsControls={false}
-                        renderPrevButton={() => <CustomLeftArrow />}
-                        renderNextButton={() => <CustomRightArrow />}
+                        renderPrevButton={({ onClick }: { onClick: () => void }) => <CustomLeftArrow onClick={onClick} />}
+                        renderNextButton={({ onClick }: { onClick: () => void }) => <CustomRightArrow onClick={onClick} />}
                     />
                 </div>
             </div>

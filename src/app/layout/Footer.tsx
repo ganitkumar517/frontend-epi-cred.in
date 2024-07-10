@@ -278,9 +278,6 @@ const Footer = () => {
         <Typography className="cursor-pointer hover:underline font-sarabun  wow animate__animated animate__fadeInUp" onClick={() => navigateTo("#")}>
           Privacy Policy
         </Typography>
-        <Typography className="cursor-pointer hover:underline font-sarabun  wow animate__animated animate__fadeInUp" onClick={() => navigateTo("#")}>
-          Our Policies
-        </Typography>
       </Grid>
       <div className='text-[#3A3A3A] text-center mt-20 text-base'>
         <span className=' wow animate__animated animate__fadeInUp'>Made with ♡ from <span className='font-bold'>EpiCred</span></span>

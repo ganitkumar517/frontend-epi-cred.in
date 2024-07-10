@@ -27,7 +27,7 @@ const FAQAccordion: React.FC<FAQAccordion> = ({ data }) => {
           key={index}
           expanded={expanded === `panel${index}`}
           onChange={handleChange(`panel${index}`)}
-          className={` rounded-lg py-[5.5px] border border-secondary-50`}
+          className={` rounded-lg py-[7px] border border-secondary-50`}
         >
           <AccordionSummary
             expandIcon={<ExpandMoreIcon />}

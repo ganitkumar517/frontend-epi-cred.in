@@ -58,7 +58,7 @@ const OurTools: React.FC = () => {
                                 <h5 className='font-bold text-2xl wow animate__animated animate__fadeInUp'>{selectedToolData.toolName || 'Tool Name'}</h5>
                                 <span className='text-base mx-3 wow animate__animated animate__fadeInUp'>{selectedToolData.description || 'Description not available.'}</span>
                             </div>
-                            <button className='bg-custom-effect py-3 px-6 rounded-lg w-44 z-50 wow animate__animated animate__fadeInUp'>Calculate</button>
+                            <button className='bg-custom-effect hover:scale-105 transition-custom py-3 px-6 rounded-lg w-44 z-50 wow animate__animated animate__fadeInUp'>Calculate</button>
                         </div>
                         <div className='w-36 h-36 flex justify-center items-center bg-white border-gradient !rounded-full absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2'>
                             <Image src={selectedToolData.icon} alt='icon' width={64} height={64} />

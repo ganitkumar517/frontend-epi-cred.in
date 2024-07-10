@@ -21,7 +21,7 @@ export default function LandingPage() {
             />
           </div>
         </div>
-        <button className="shin bg-custom-effect p-3 px-6 rounded-10 mt-32 text-white font-bold wow animate__animated animate__fadeInUp">
+        <button className="shin bg-custom-effect p-3 px-6 rounded-10 mt-32 text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom ">
           Explore Best Loan Offers
         </button>
       </div>

@@ -21,15 +21,15 @@ const responsive = {
 
 const CustomLeftArrow = ({ onClick }) => {
     return (
-        <button onClick={onClick} className='custom-arrow left-arrow pl-3'>
+        <button onClick={onClick} className='custom-arrow left-arrow pl-3 ml-[5%]'>
             <ArrowBackIos fontSize='large' className='w-6 h-6 text-[#DA00FF]' />
-        </button>
+        </button >
     );
 };
 
 const CustomRightArrow = ({ onClick }) => {
     return (
-        <button onClick={onClick} className='custom-arrow right-arrow'>
+        <button onClick={onClick} className='custom-arrow right-arrow mr-[5%]'>
             <ArrowForwardIos fontSize='large' className='w-6 h-6 text-[#DA00FF]' />
         </button>
     );
@@ -72,25 +72,27 @@ export default function OurTools() {
     ));
 
     return (
-        <div className='pt-16 pb-32 px-20 mt-16 relative'>
+        <div className='pt-16 pb-32 px-20 mt-16 relative flex flex-col items-center'>
             <div className='text-center mb-16 animate__animated animate__fadeInUp'>
                 <Heading startText={"Inspiring stories of our"} endText={"students"} />
             </div>
-            <div className='relative'>
-                <AliceCarousel
-                    mouseTracking
-                    items={carouselContent}
-                    responsive={responsive}
-                    infinite
-                    disableDotsControls={false}
-                    renderPrevButton={() => <CustomLeftArrow />}
-                    renderNextButton={() => <CustomRightArrow />}
-                />
+            <div className='w-[1440px] relative flex flex-col items-center'>
+                <div className='w-[1216px]'>
+                    <AliceCarousel
+                        mouseTracking
+                        items={carouselContent}
+                        responsive={responsive}
+                        infinite
+                        disableDotsControls={false}
+                        renderPrevButton={() => <CustomLeftArrow />}
+                        renderNextButton={() => <CustomRightArrow />}
+                    />
+                </div>
             </div>
             <style jsx global>{`
                 .custom-arrow {
                     position: absolute;
-                    top: 40%;
+                    top: 42%;
                     transform: translateY(-50%);
                     border: 1px solid #DA00FF;
                     border-radius: 50%;
@@ -110,6 +112,9 @@ export default function OurTools() {
                 .right-arrow {
                     right: 0;
                 }
+               .alice-carousel{
+                   position: unset;
+               }
             `}</style>
         </div>
     );

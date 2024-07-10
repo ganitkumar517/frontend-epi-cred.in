@@ -22,7 +22,7 @@ export default function Services() {
     <div className="flex justify-center items-center flex-col py-20 px-32" style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}>
       <Heading startText='Our' endText='Services' />
       <div className="columns-4 space-y-6 space-x-0 w-[1192px] mt-16  wow animate__animated animate__fadeInUp">
-        <div className="rounded-2xl  wow animate__animated animate__fadeInUp relative h-[600px] w-[280px] pt-10 pb-7 px-4 hover:scale-105 transition-custom" style={{ background: 'linear-gradient(180deg, #B568C8 0%, #7D271B 100%)' }}>
+        <div className="rounded-2xl cursor-default  wow animate__animated animate__fadeInUp relative h-[600px] w-[280px] pt-10 pb-7 px-6 hover:scale-105 transition-custom hover:shadow-large" style={{ background: 'linear-gradient(180deg, #B568C8 0%, #7D271B 100%)' }}>
           <div className="flex flex-col justify-between h-full w-full">
             <div className="flex justify-center items-center flex-col gap-12 pt-10">
               <Image className=' wow animate__animated animate__fadeInUp' alt='serviceIcons' src={Education_Icon} />
@@ -30,7 +30,7 @@ export default function Services() {
                 Education Loan
               </p>
             </div>
-            <div className="flex justify-end gap-3 items-center cursor-pointer" onClick={() => null}>
+            <div className="flex gap-3 items-center justify-start cursor-pointer" onClick={() => null}>
               <span className=" wow animate__animated animate__fadeInUp text-[#E0E0E0] font-bold text-xs">
                 Explore Loan Offers
               </span>
@@ -38,21 +38,21 @@ export default function Services() {
             </div>
           </div>
         </div>
-        <div className="rounded-2xl  wow animate__animated animate__fadeInUp relative text-[#3A3A3A] bg-[#EBEDF0] border border-[#B8D5FF] w-[280px] h-[300px] px-4 pt-11 pb-6 hover:scale-105 transition-custom">
+        <div className="rounded-2xl hover:shadow-large cursor-default  wow animate__animated animate__fadeInUp relative text-[#3A3A3A] bg-[#EBEDF0] border border-[#B8D5FF] w-[280px] h-[300px] px-6 pt-11 pb-6 hover:scale-105 transition-custom">
           <div className="flex flex-col justify-between h-full w-full">
-            <div className="flex justify-center items-center flex-col gap-12">
+            <div className="flex justify-center items-center flex-col gap-8">
               <Image className=' wow animate__animated animate__fadeInUp' alt='serviceIcons' src={GICIcon} />
               <p className="font-bold  wow animate__animated animate__fadeInUp text-xl text-center">
                 Guaranteed Investment Certificate (Canada)
               </p>
             </div>
-            <div className="flex justify-end items-center gap-3 cursor-pointer text-primary-300 " onClick={() => null}>
+            <div className="flex justify-start items-center gap-3 cursor-pointer text-[#02347D] " onClick={() => null}>
               <span className=" wow animate__animated animate__fadeInUp font-bold text-xs">Explore Options</span>
               <ArrowForwardIcon className=" h-7 w-7" />
             </div>
           </div>
         </div>
-        <div className="rounded-2xl  wow animate__animated animate__fadeInUp relative bg-[#E4F6D7] border border-[#61E35F] w-[280px] h-[300px] pt-10 pb-6 px-4 hover:scale-105 transition-custom">
+        <div className="rounded-2xl hover:shadow-large cursor-default  wow animate__animated animate__fadeInUp relative bg-[#E4F6D7] border border-[#61E35F] w-[280px] h-[300px] pt-10 pb-6 px-6 hover:scale-105 transition-custom">
           <div className="flex flex-col justify-between h-full w-full">
             <div className="flex justify-center items-center flex-col gap-6">
               <Image className=' wow animate__animated animate__fadeInUp' alt='serviceIcons' src={Forex_CardIcon} />
@@ -60,13 +60,13 @@ export default function Services() {
                 Forex Card
               </p>
             </div>
-            <div className="flex justify-end items-center cursor-pointer text-primary-300" onClick={() => null}>
+            <div className="flex justify-start items-center cursor-pointer text-[#02347D]" onClick={() => null}>
               <span className=" wow animate__animated animate__fadeInUp  mr-2 font-bold text-xs">Explore Options</span>
               <ArrowForwardIcon className=" h-7 w-7" />
             </div>
           </div>
         </div>
-        <div className="rounded-2xl  wow animate__animated animate__fadeInUp relative bg-[#FAD9FF] border border-[#ED8AFF] w-[280px] h-[300px] pt-11 pb-6 px-4 hover:scale-105 transition-custom">
+        <div className="rounded-2xl hover:shadow-large cursor-default  wow animate__animated animate__fadeInUp relative bg-[#FAD9FF] border border-[#ED8AFF] w-[280px] h-[300px] pt-11 pb-6 px-6 hover:scale-105 transition-custom">
           <div className="flex flex-col justify-between h-full w-full">
             <div className="flex justify-center items-center flex-col gap-6">
               <Image className=' wow animate__animated animate__fadeInUp' alt='serviceIcons' src={BlockAccountIcon} />
@@ -74,13 +74,13 @@ export default function Services() {
                 Block Account (Germany)
               </p>
             </div>
-            <div className="flex justify-end items-center gap-3 cursor-pointer text-primary-300" onClick={() => null}>
+            <div className="flex justify-start items-center gap-3 cursor-pointer text-[#02347D]" onClick={() => null}>
               <span className=" wow animate__animated animate__fadeInUp font-bold text-xs">Explore Options</span>
               <ArrowForwardIcon className=" h-7 w-7" />
             </div>
           </div>
         </div>
-        <div className="rounded-2xl  wow animate__animated animate__fadeInUp relative w-[280px] h-[600px] pt-10 pb-7 px-4 hover:scale-105 transition-custom" style={{ background: 'linear-gradient(180deg, #109E90 0%, #063833 100%)' }}>
+        <div className="rounded-2xl hover:shadow-large cursor-default  wow animate__animated animate__fadeInUp relative w-[280px] h-[600px] pt-10 pb-7 px-6 hover:scale-105 transition-custom" style={{ background: 'linear-gradient(180deg, #109E90 0%, #063833 100%)' }}>
           <div className="flex flex-col justify-between h-full w-full">
             <div className="flex justify-center items-center flex-col gap-12">
               <Image className=' wow animate__animated animate__fadeInUp' alt='serviceIcons' src={AdmissionIcon} />
@@ -88,7 +88,7 @@ export default function Services() {
                 Admission Abroad
               </p>
             </div>
-            <div className="flex justify-end items-center gap-3 cursor-pointer" onClick={() => null}>
+            <div className="flex justify-start items-center gap-3 cursor-pointer" onClick={() => null}>
               <span className=" wow animate__animated animate__fadeInUp text-[#E0E0E0] font-bold text-xs">
                 Explore Universities
               </span>
@@ -96,7 +96,7 @@ export default function Services() {
             </div>
           </div>
         </div>
-        <div className="rounded-2xl  wow animate__animated animate__fadeInUp relative bg-[#FAD9FF] border border-[#ED8AFF] w-[280px] h-[300px] pt-10 pb-7 px-4 hover:scale-105 transition-custom">
+        <div className="rounded-2xl hover:shadow-large cursor-default  wow animate__animated animate__fadeInUp relative bg-[#FAD9FF] border border-[#ED8AFF] w-[280px] h-[300px] pt-10 pb-7 px-6 hover:scale-105 transition-custom">
           <div className="flex flex-col justify-between h-full w-full">
             <div className="flex justify-center items-center flex-col gap-6">
               <Image className=' wow animate__animated animate__fadeInUp' alt='serviceIcons' src={InsuranceIcon} />
@@ -104,13 +104,13 @@ export default function Services() {
                 Insurance
               </p>
             </div>
-            <div className="flex justify-end items-center gap-3 cursor-pointer text-primary-300" onClick={() => null}>
+            <div className="flex justify-start items-center gap-3 cursor-pointer text-[#02347D]" onClick={() => null}>
               <span className=" wow animate__animated animate__fadeInUp text-xs font-bold">Explore Options</span>
               <ArrowForwardIcon className="h-7 w-7" />
             </div>
           </div>
         </div>
-        <div className="rounded-2xl  wow animate__animated animate__fadeInUp relative w-[280px] h-[600px] pt-10 pb-7 px-4 hover:scale-105 transition-custom" style={{ background: 'linear-gradient(180deg, #66C2FF 0%, #3D7499 100%)' }}>
+        <div className="rounded-2xl hover:shadow-large cursor-default  wow animate__animated animate__fadeInUp relative w-[280px] h-[600px] pt-10 pb-7 px-6 hover:scale-105 transition-custom" style={{ background: 'linear-gradient(180deg, #66C2FF 0%, #3D7499 100%)' }}>
           <div className="flex flex-col justify-between h-full w-full">
             <div className="flex justify-center items-center flex-col gap-16">
               <Image className=' wow animate__animated animate__fadeInUp' alt='serviceIcons' src={ScholarShipIcon} />
@@ -118,13 +118,13 @@ export default function Services() {
                 Scholarships
               </p>
             </div>
-            <div className="flex justify-end items-center gap-3 cursor-pointer" onClick={() => null}>
+            <div className="flex justify-start items-center gap-3 cursor-pointer" onClick={() => null}>
               <span className=" wow animate__animated animate__fadeInUp text-[#E0E0E0] font-bold text-xs">Apply Now</span>
               <ArrowForwardIcon className="text-white h-9 w-9" />
             </div>
           </div>
         </div>
-        <div className="rounded-2xl  wow animate__animated animate__fadeInUp relative bg-[#E4F6D7] border border-[#61E35F] w-[280px] h-[300px] pt-11 pb-7 px-4 hover:scale-105 transition-custom">
+        <div className="rounded-2xl hover:shadow-large cursor-default  wow animate__animated animate__fadeInUp relative bg-[#E4F6D7] border border-[#61E35F] w-[280px] h-[300px] pt-11 pb-7 px-6 hover:scale-105 transition-custom">
           <div className="flex flex-col justify-between h-full w-full">
             <div className="flex justify-center items-center flex-col gap-3">
               <Image className=' wow animate__animated animate__fadeInUp' alt='serviceIcons' src={Credit_CardIcon} />
@@ -132,13 +132,13 @@ export default function Services() {
                 Credit Card
               </p>
             </div>
-            <div className="flex justify-end items-center gap-3 cursor-pointer text-primary-300" onClick={() => null}>
+            <div className="flex justify-start items-center gap-3 cursor-pointer text-[#02347D]" onClick={() => null}>
               <span className=" wow animate__animated animate__fadeInUp font-bold text-xs">Explore Options</span>
               <ArrowForwardIcon className="h-7 w-7" />
             </div>
           </div>
         </div>
-        <div className="rounded-2xl  wow animate__animated animate__fadeInUp relative bg-[#EBEDF0] border border-[#B8D5FF] w-[280px] h-[300px] pt-10 pb-7 px-4 hover:scale-105 transition-custom">
+        <div className="rounded-2xl hover:shadow-large cursor-default  wow animate__animated animate__fadeInUp relative bg-[#EBEDF0] border border-[#B8D5FF] w-[280px] h-[300px] pt-10 pb-7 px-6 hover:scale-105 transition-custom">
           <div className="flex flex-col justify-between h-full w-full">
             <div className="flex justify-center items-center flex-col gap-10">
               <Image className=' wow animate__animated animate__fadeInUp' alt='serviceIcons' src={Forex_TransfersIcon} />
@@ -146,13 +146,13 @@ export default function Services() {
                 Forex Transfers
               </p>
             </div>
-            <div className="flex justify-end items-center gap-3 cursor-pointer text-primary-300" onClick={() => null}>
+            <div className="flex justify-start items-center gap-3 cursor-pointer text-[#02347D]" onClick={() => null}>
               <span className=" wow animate__animated animate__fadeInUp font-bold text-xs">Explore Options</span>
               <ArrowForwardIcon className=" h-7 w-7" />
             </div>
           </div>
         </div>
-        <div className="rounded-2xl  wow animate__animated animate__fadeInUp relative bg-[#EBEDF0] border border-[#B8D5FF] w-[280px] h-[300px] pt-11 pb-7 px-4 hover:scale-105 transition-custom">
+        <div className="rounded-2xl hover:shadow-large cursor-default  wow animate__animated animate__fadeInUp relative bg-[#EBEDF0] border border-[#B8D5FF] w-[280px] h-[300px] pt-11 pb-7 px-6 hover:scale-105 transition-custom">
           <div className="flex flex-col justify-between h-full w-full">
             <div className="flex justify-center items-center flex-col gap-12">
               <Image className=' wow animate__animated animate__fadeInUp' alt='serviceIcons' src={Bank_AccountIcon} />
@@ -160,13 +160,13 @@ export default function Services() {
                 Bank Account
               </p>
             </div>
-            <div className="flex justify-end items-center gap-3 cursor-pointer text-primary-300" onClick={() => null}>
+            <div className="flex justify-start items-center gap-3 cursor-pointer text-[#02347D]" onClick={() => null}>
               <span className=" wow animate__animated animate__fadeInUp font-bold text-xs">Explore Options</span>
               <ArrowForwardIcon className=" h-7 w-7" />
             </div>
           </div>
         </div>
-        <div className="rounded-2xl  wow animate__animated animate__fadeInUp relative w-[280px] h-[600px] pt-10 pb-7 px-4 hover:scale-105 transition-custom" style={{ background: 'linear-gradient(180deg, #F0B827 0%, #8A6A16 100%)' }}>
+        <div className="rounded-2xl hover:shadow-large cursor-default  wow animate__animated animate__fadeInUp relative w-[280px] h-[600px] pt-10 pb-7 px-6 hover:scale-105 transition-custom" style={{ background: 'linear-gradient(180deg, #F0B827 0%, #8A6A16 100%)' }}>
           <div className="flex flex-col justify-between h-full w-full">
             <div className="flex justify-center items-center flex-col gap-16">
               <Image className=' wow animate__animated animate__fadeInUp' alt='serviceIcons' src={AccommodationIcon} />
@@ -174,7 +174,7 @@ export default function Services() {
                 Accommodations
               </p>
             </div>
-            <div className="flex justify-end items-center gap-3 cursor-pointer" onClick={() => null}>
+            <div className="flex justify-start items-center gap-3 cursor-pointer" onClick={() => null}>
               <span className=" wow animate__animated animate__fadeInUp text-[#E0E0E0] text-xs font-bold">
                 Find Place
               </span>
@@ -182,13 +182,13 @@ export default function Services() {
             </div>
           </div>
         </div>
-        <div className="rounded-2xl  wow animate__animated animate__fadeInUp relative bg-[#E4F6D7] border border-[#61E35F] w-[280px] h-[128px] pl-6 pr-[10px] hover:scale-105 transition-custom">
+        <div className="rounded-2xl hover:shadow-large cursor-default  wow animate__animated animate__fadeInUp relative bg-[#E4F6D7] border border-[#61E35F] w-[280px] h-[128px] pl-6 pr-[10px] hover:scale-105 transition-custom">
           <div className="flex justify-between h-full w-full">
             <div className="flex justify-center pt-14 flex-col gap-6 pb-4">
               <p className="font-bold  wow animate__animated animate__fadeInUp text-base text-[#3A3A3A] text-start">
                 Flight Tickets
               </p>
-              <div className="flex gap-3 item-center cursor-pointer text-primary-300" onClick={() => null}>
+              <div className="flex gap-3 item-center cursor-pointer text-[#02347D]" onClick={() => null}>
                 <span className=" wow animate__animated animate__fadeInUp text-[10px] font-bold">Book Now</span>
                 <ArrowForwardIcon className="h-4 w-4" />
               </div>
@@ -196,13 +196,13 @@ export default function Services() {
             <Image className=' wow animate__animated animate__fadeInUp' alt='serviceIcons' src={Flight_TicketIcon} />
           </div>
         </div>
-        <div className="rounded-2xl  wow animate__animated animate__fadeInUp relative bg-[#F9D9FF] border border-[#ED8AFF] w-[280px] h-[150px] pl-6 pr-[10px] hover:scale-105 transition-custom">
+        <div className="rounded-2xl hover:shadow-large cursor-default  wow animate__animated animate__fadeInUp relative bg-[#F9D9FF] border border-[#ED8AFF] w-[280px] h-[148px] pl-6 pr-[10px] hover:scale-105 transition-custom">
           <div className="flex justify-between h-full w-full">
             <div className="flex justify-center pt-16 flex-col gap-6 pb-4">
               <p className="font-bold  wow animate__animated animate__fadeInUp text-base text-[#3A3A3A] text-start">
                 Sim Card
               </p>
-              <div className="flex items-center gap-3 cursor-pointer text-primary-300" onClick={() => null}>
+              <div className="flex items-center gap-3 cursor-pointer text-[#02347D]" onClick={() => null}>
                 <span className=" wow animate__animated animate__fadeInUp text-[10px] font-bold">Apply Now</span>
                 <ArrowForwardIcon className=" h-4 w-4" />
               </div>

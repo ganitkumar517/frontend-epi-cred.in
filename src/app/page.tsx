@@ -8,6 +8,10 @@ import WOW from 'wowjs';
 
 export default function Home() {
   useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+  useEffect(() => {
     const wow = new WOW.WOW({
       boxClass: 'wow',
       animateClass: 'animated',

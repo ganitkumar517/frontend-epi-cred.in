@@ -74,10 +74,10 @@ const SessionForm: React.FC = () => {
                             placeholder='Enter your Email'
                         />
                     </Grid>
-                    <Grid item xs={10} className='-mb-4'>
-                        <label className=' wow animate__animated animate__fadeInUp'>Mobile number</label>
+                    <Grid item xs={10}>
+                        <label className='wow animate__animated animate__fadeInUp -mb-4'>Mobile number</label>
                     </Grid>
-                    <Grid item xs={4}>
+                    <Grid item xs={4} className="!pt-0">
                         <FormControl fullWidth>
                             <Select
                                 labelId="country-code-label"
@@ -89,7 +89,7 @@ const SessionForm: React.FC = () => {
                             </Select>
                         </FormControl>
                     </Grid>
-                    <Grid item xs={8}>
+                    <Grid item xs={8} className="!pt-0">
                         <TextField
                             required
                             fullWidth
@@ -100,22 +100,22 @@ const SessionForm: React.FC = () => {
                         />
                     </Grid>
                 </Grid>
-                <Typography className='mt-4 text-xs'>
+                <div className='mt-4 text-xs font-sarabun'>
                     An OTP will be sent to this number for verification.
-                </Typography>
+                </div>
                 <Box className='mt-16 text-center'>
-                    <Typography className="text-xs">
+                    <div className="text-xs font-sarabun">
                         By continuing, I have read Epicred’s <span className="text-[#3A71FF]">terms</span> and <span className='text-[#3A71FF]'>privacy policy.</span>
-                    </Typography>
+                    </div>
                     <Box className='flex gap-4 justify-center  wow animate__animated animate__fadeInUp'>
                         <button type="submit" className="bg-custom-effect hover:scale-105 transition-custom py-3 px-8 w-60 rounded-lg text-white my-2 font-bold">
                             Continue Booking
                         </button>
                     </Box>
                     <Box className="mt-14  wow animate__animated animate__fadeInUp">
-                        <Typography className='text-xl'>
+                        <div className='text-xs font-sarabun'>
                             Already have an account? <span className='text-[#0099FF]'>Click here</span>
-                        </Typography>
+                        </div>
                     </Box>
                 </Box>
             </Box>

@@ -71,7 +71,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                             <button className=" shin bg-custom-effect hover:scale-105 transition-custom rounded-lg text-white text-base h-10 w-36 font-bold">
                                 Apply Now
                             </button>
-                            <div className='relative'>
+                            <div className='relative lg:hidden xl:hidden'>
                                 <button
                                     type="button"
                                     aria-describedby={id}

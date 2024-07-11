@@ -5,7 +5,7 @@ import Heading from './Heading';
 import Marquee from "react-fast-marquee";
 export default function OurLoanPartners() {
   return (
-    <div className="flex justify-center flex-col text-center gap-16 py-20 w-full overflow-hidden" style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}>
+    <div className="flex justify-center flex-col text-center lg:gap-16 xl:gap-16 gap-5 lg:py-20 xl:py-20 py-10 w-full overflow-hidden" style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}>
       <Heading
         startText={"Our loan"}
         endText={"partners"}

@@ -2,27 +2,59 @@ import React from 'react';
 import Image from 'next/image';
 import Heading from './Heading';
 import { countries } from './constant';
-import HighlighterPlan from '../../../public/vectors/destinationPlane.svg'
+import HighlighterPlan from '../../../public/vectors/destinationPlane.svg';
+import AliceCarousel from 'react-alice-carousel';
+import 'react-alice-carousel/lib/alice-carousel.css';
+
 export default function DreamDestination() {
+    const renderCountryCard = (country, index) => (
+        <div key={index} className='relative hover:scale-105 transition-custom hover:shadow-large rounded-3xl overflow-hidden'>
+            <Image
+                src={country.image}
+                alt={country.name}
+                width={500}
+                height={500}
+                layout='responsive'
+            />
+            <span className='h-10 bg-custom-blur absolute bottom-0 w-full rounded-b-[29px] lg:rounded-b-3xl xl:rounded-b-3xl text-center text-white py-2 animate__animated animate__fadeInUp'>{country.name}</span>
+        </div>
+    );
+
+    const items = countries.map((country, index) => (
+        <div key={index} className='p-2'>
+            {renderCountryCard(country, index)}
+        </div>
+    ));
+
+    const responsive = {
+        0: { items: 1 },
+        600: { items: 3 },
+        1024: { items: 3 },
+    };
+
     return (
-        <div className='py-20 flex flex-col justify-center items-center'>
-            <div className='mb-28 text-center'>
-                <Heading startText={"Loan for your dream"} endText={"destination"} HighLighterComponent={<Image src={HighlighterPlan} className='absolute -right-36 -top-14' alt='highlighter' />} />
+        <div className='py-20 flex flex-col justify-center items-center '>
+            <div className='lg:mb-28 xl:mb-28 mb-10 text-center flex justify-center flex-col items-center wow animate__animated animate__fadeInUp'>
+                <div className='font-bold lg:text-4xl xl:text-4xl md:text-4xl text-2xl relative '>
+                    Loan for your
+                    <div className='text-gradient ml-2 lg:inline xl:inline md:inline'>dream destination</div>
+                    <Image src={HighlighterPlan} className='absolute lg:-right-36 lg:-top-14 xl:-right-36 xl:-top-14 md:-top-14 md:-right-36 -right-24 -top-[70px]' alt='highlighter' />
+                </div>
                 <p className='text-xl mt-6 wow animate__animated animate__fadeInUp'>You can choose from top countries for your dream</p>
             </div>
-            <div className='grid grid-cols-4 gap-6 p-4 justify-center px-20 wow animate__animated animate__fadeInUp'>
-                {countries.map((country, index) => (
-                    <div className='relative hover:scale-105 transition-custom hover:shadow-large rounded-3xl'>
-                        <Image
-                            key={index}
-                            src={country.image}
-                            alt={country.name}
-                            width={293}
-                            height={293}
-                        />
-                        <span className='h-10 bg-custom-blur absolute bottom-0 w-full rounded-b-3xl text-center text-white py-2 wow animate__animated animate__fadeInUp'>{country.name}</span>
-                    </div>
-                ))}
+            <div className='block lg:hidden w-full px-4'>
+                <AliceCarousel
+                    items={items}
+                    responsive={responsive}
+                    autoPlay={true}
+                    autoPlayInterval={2000}
+                    infinite={true}
+                    disableDotsControls={false}
+                    disableButtonsControls={true}
+                />
+            </div>
+            <div className='hidden lg:grid grid-cols-4 gap-6 px-6 md:px-10 lg:px-20'>
+                {countries.map((country, index) => renderCountryCard(country, index))}
             </div>
         </div>
     );

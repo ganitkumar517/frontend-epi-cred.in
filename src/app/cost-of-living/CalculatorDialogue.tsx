@@ -64,13 +64,10 @@ const CalculatorDialogue: React.FC<CalculatorDialogueProps> = ({
           <h3 className="text-md font-light mb-4 text-[#3A3A3A]">
             Monthly Total
           </h3>
-
           {/* Country Name and Currency Value Field */}
           <div className="flex p-2 rounded-lg items-center mb-4 bg-[#E6E6E6] text-[#3A3A3A]">
             <img
-              src={countryImage(
-                costData?.currencyCode.substring(0, 2).toUpperCase()
-              )}
+              src={costData?.flagURL}
               alt="Currency Icon"
               width={24}
               height={24}

@@ -12,112 +12,6 @@ interface City {
   image: string;
 }
 
-// Dummy data for cities and countries
-// const countries = [
-//   {
-//     name: "United States",
-//     image:
-//       "https://upload.wikimedia.org/wikipedia/en/thumb/a/a4/Flag_of_the_United_States.svg/300px-Flag_of_the_United_States.svg.png",
-//   },
-//   {
-//     name: "Canada",
-//     image:
-//       "https://upload.wikimedia.org/wikipedia/en/thumb/c/cf/Flag_of_Canada.svg/300px-Flag_of_Canada.svg.png",
-//   },
-//   {
-//     name: "United Kingdom",
-//     image:
-//       "https://upload.wikimedia.org/wikipedia/en/thumb/a/ae/Flag_of_the_United_Kingdom.svg/300px-Flag_of_the_United_Kingdom.svg.png",
-//   },
-//   {
-//     name: "Australia",
-//     image:
-//       "https://upload.wikimedia.org/wikipedia/en/thumb/b/b9/Flag_of_Australia.svg/300px-Flag_of_Australia.svg.png",
-//   },
-//   {
-//     name: "Germany",
-//     image:
-//       "https://upload.wikimedia.org/wikipedia/en/thumb/b/ba/Flag_of_Germany.svg/300px-Flag_of_Germany.svg.png",
-//   },
-//   {
-//     name: "France",
-//     image:
-//       "https://upload.wikimedia.org/wikipedia/en/thumb/c/c3/Flag_of_France.svg/300px-Flag_of_France.svg.png",
-//   },
-//   {
-//     name: "Japan",
-//     image:
-//       "https://upload.wikimedia.org/wikipedia/en/thumb/9/9e/Flag_of_Japan.svg/300px-Flag_of_Japan.svg.png",
-//   },
-//   {
-//     name: "China",
-//     image:
-//       "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Flag_of_the_People%27s_Republic_of_China.svg/300px-Flag_of_the_People%27s_Republic_of_China.svg.png",
-//   },
-//   {
-//     name: "India",
-//     image:
-//       "https://upload.wikimedia.org/wikipedia/en/thumb/4/41/Flag_of_India.svg/300px-Flag_of_India.svg.png",
-//   },
-//   {
-//     name: "Brazil",
-//     image:
-//       "https://upload.wikimedia.org/wikipedia/en/thumb/0/05/Flag_of_Brazil.svg/300px-Flag_of_Brazil.svg.png",
-//   },
-// ];
-// const cities = [
-//   {
-//     name: "New York",
-//     image:
-//       "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Above_Gotham.jpg/800px-Above_Gotham.jpg",
-//   },
-//   {
-//     name: "London",
-//     image:
-//       "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/London_Night_January_2015.jpg/800px-London_Night_January_2015.jpg",
-//   },
-//   {
-//     name: "Paris",
-//     image:
-//       "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques%2C_Paris_août_2014.jpg/800px-La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques%2C_Paris_août_2014.jpg",
-//   },
-//   {
-//     name: "Tokyo",
-//     image:
-//       "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Tokyo_Skyline_Roppongi_Hills_June_2008.jpg/800px-Tokyo_Skyline_Roppongi_Hills_June_2008.jpg",
-//   },
-//   {
-//     name: "Sydney",
-//     image:
-//       "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Sydney_Opera_House_and_harbour%2C_viewed_from_North_Sydney_%28evening%29%2C_2022.jpg/800px-Sydney_Opera_House_and_harbour%2C_viewed_from_North_Sydney_%28evening%29%2C_2022.jpg",
-//   },
-//   {
-//     name: "Rio de Janeiro",
-//     image:
-//       "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Rio_de_Janeiro_Skyline_2019.jpg/800px-Rio_de_Janeiro_Skyline_2019.jpg",
-//   },
-//   {
-//     name: "Rome",
-//     image:
-//       "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Basilica_San_Pietro_in_Vaticano_September_2015_panorama_2.jpg/800px-Basilica_San_Pietro_in_Vaticano_September_2015_panorama_2.jpg",
-//   },
-//   {
-//     name: "Barcelona",
-//     image:
-//       "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Panoramica_Barcelona_Tibidabo_2020.jpg/800px-Panoramica_Barcelona_Tibidabo_2020.jpg",
-//   },
-//   {
-//     name: "Amsterdam",
-//     image:
-//       "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/KeizersgrachtReguliersgrachtBinnenAmsterdamPanorama.jpg/800px-KeizersgrachtReguliersgrachtBinnenAmsterdamPanorama.jpg",
-//   },
-//   {
-//     name: "Dubai",
-//     image:
-//       "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Dubai_skyline_at_night.jpg/800px-Dubai_skyline_at_night.jpg",
-//   },
-// ];
-
 const CountryTab: React.FC<{
   setLocation: React.Dispatch<React.SetStateAction<any>>;
 }> = ({ setLocation }) => {
@@ -156,27 +50,30 @@ const CountryTab: React.FC<{
     }
   }, [isCitiesLoading, cities, setLocation]);
 
-  const handleCountryClick = (countryName: string) => {
+  const handleCountryClick = (countryId: string, countryName : string) => {
     setSelectedCountry(countryName);
     setLocation((prev: any) => ({
       ...prev,
-      countryName: countryName,
+      countryId: countryId,
+      countryName : countryName,
       cityName: "",
+      cityId : ""
     }));
     refetchCities();
   };
-  const handleCityClick = (cityName: string) => {
+  const handleCityClick = (cityId: string, cityName : string) => {
     setSelectedCity(cityName);
     setLocation((prev: any) => ({
       ...prev,
-      cityName: cityName,
+      cityId: cityId,
+      cityName : cityName
     }));
   };
 
   if (isCountryLoading || isCitiesLoading) {
     return <div>Loading...</div>;
   }
-
+  console.log(countries, cities)
   return (
     <div className="font-montserrat">
       <h5 className="text-3xl font-bold mb-12">Country</h5>
@@ -188,7 +85,7 @@ const CountryTab: React.FC<{
             {countries?.map((country: any, index: number) => (
               <div
                 key={index}
-                onClick={() => handleCountryClick(country?.name)}
+                onClick={() => handleCountryClick(country?.countryId, country?.name)}
                 className={`border ${
                   selectedCountry === country?.name
                     ? "border-[#2B2B2B] border-2"
@@ -216,7 +113,7 @@ const CountryTab: React.FC<{
             {cities?.map((city: any, index: number) => (
               <div
                 key={index}
-                onClick={() => handleCityClick(city?.name)}
+                onClick={() => handleCityClick(city?.cityId, city?.name)}
                 className={`border ${
                   selectedCity === city?.name
                     ? "border-[#2B2B2B] border-2"

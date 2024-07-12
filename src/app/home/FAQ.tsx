@@ -7,16 +7,15 @@ import { FaqData } from './constant';
 export default function FAQ() {
     const FaqCategories = Object.keys(FaqData);
     const [selectFaqCategories, setSelectFaqCategories] = useState(FaqCategories[0])
-    console.log(selectFaqCategories, "this is a list of")
     return (
         <div className='mt-36 mb-28'>
-            <div className='mb-28 text-center  wow animate__animated animate__fadeInUp'>
+            <div className='xl:mb-28 lg:mb-28 mb-6 text-center  wow animate__animated animate__fadeInUp'>
                 <Heading startText={"Frequently Asked "} endText={"Questions"} />
             </div>
-            <div className='px-20 flex gap-10 justify-center  wow animate__animated animate__fadeInUp'>
-                <div className='flex flex-col gap-7 max-w-[500px]'>
+            <div className='xl:px-20 lg:px-20 px-2.5 xl:text-xl lg:text-xl text-base flex flex-col xl:flex-row lg:flex-row gap-10 justify-center  wow animate__animated animate__fadeInUp'>
+                <div className='flex lg:flex-col xl:flex-col justify-between md:justify-evenly gap-7 overflow-auto xl:overflow-hidden lg:overflow-hidden xl:max-w-[500px] lg:max-w-[500px] scroll-hide'>
                     {FaqCategories.map((ele) => (
-                        <div className={`${selectFaqCategories === ele ? "border-gradient" : "border border-secondary-50 rounded-lg"} py-4 px-52 text-2xl text-center cursor-pointer h-16  wow animate__animated animate__fadeInUp`} onClick={() => setSelectFaqCategories(ele)}>
+                        <div className={`${selectFaqCategories === ele ? "border-gradient font-bold" : "border border-secondary-50 "} text-[#3A3A3A] w-auto px-4 py-1.5 xl:!rounded-lg lg:!rounded-lg !rounded-full xl:py-4 lg:py-4  xl:w-[500px] lg:w-[500px] text-center cursor-pointer xl:h-16 lg:h-16 wow animate__animated animate__fadeInUp`} onClick={() => setSelectFaqCategories(ele)} >
                             {ele}
                         </div>
                     ))}

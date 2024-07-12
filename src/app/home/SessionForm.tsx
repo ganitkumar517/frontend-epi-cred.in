@@ -28,7 +28,6 @@ const SessionForm: React.FC = () => {
 
     const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
-        // Handle form submission
     };
 
     const renderMenuItem = (currency: Currency) => (
@@ -43,7 +42,7 @@ const SessionForm: React.FC = () => {
     );
 
     return (
-        <div className='w-[514px] p-10 rounded-xl bg-white' style={{ boxShadow: "0px 4px 16px 0px #0000001F", border: "1.5px solid #E6E6E6" }} >
+        <div className='w-[514px] p-10 bg-white lg:rounded-xl lg:shadow-lg xl:rounded-xl xl:shadow-lg xl:border xl:border-[#E6E6E6] lg:border lg:border-[#E6E6E6] lg:style-[box-shadow: 0px 4px 16px 0px #0000001F;] xl:style-[box-shadow: 0px 4px 16px 0px #0000001F;]'>
             <div className='text-center text-3xl  wow animate__animated animate__fadeInUp'>
                 <span className='font-bold text-4xl relative'>
                     Book a live counselling session, For
@@ -112,7 +111,7 @@ const SessionForm: React.FC = () => {
                             Continue Booking
                         </button>
                     </Box>
-                    <Box className="mt-14  wow animate__animated animate__fadeInUp">
+                    <Box className="xl:mt-14 lg:mt-14 mt-10 wow animate__animated animate__fadeInUp">
                         <div className='text-xs font-sarabun'>
                             Already have an account? <span className='text-[#0099FF]'>Click here</span>
                         </div>

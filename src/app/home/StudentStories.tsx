@@ -15,21 +15,21 @@ import { ArrowBackIos, ArrowForwardIos } from '@mui/icons-material';
 const responsive = {
     0: { items: 1 },
     767: { items: 1 },
-    1199: { items: 2 },
+    1024: { items: 2 },
     1400: { items: 2 }
 };
 
 const CustomLeftArrow: React.FC<{ onClick: () => void }> = ({ onClick }) => {
     return (
-        <button onClick={onClick} className='custom-arrow left-arrow pl-3 ml-[5%]'>
+        <button onClick={onClick} className='custom-arrow left-arrow pl-3 ml-2 sm:ml-4 '>
             <ArrowBackIos className='w-3 h-6 text-[#DA00FF]' />
-        </button >
+        </button>
     );
 };
 
 const CustomRightArrow: React.FC<{ onClick: () => void }> = ({ onClick }) => {
     return (
-        <button onClick={onClick} className='custom-arrow right-arrow mr-[5%]'>
+        <button onClick={onClick} className='custom-arrow right-arrow mr-2 sm:mr-4 '>
             <ArrowForwardIos className='w-3 h-6 text-[#DA00FF]' />
         </button>
     );
@@ -39,16 +39,23 @@ export default function StudentStories() {
     const [playingVideoIndex, setPlayingVideoIndex] = useState<number | null>(null);
     const [isFullScreen, setIsFullScreen] = useState(false);
     const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
+    const [screenWidth, setScreenWidth] = useState(typeof window !== 'undefined' ? window.innerWidth : 0);
 
     useEffect(() => {
         const handleFullScreenChange = () => {
             setIsFullScreen(!!document.fullscreenElement);
         };
 
+        const handleResize = () => {
+            setScreenWidth(window.innerWidth);
+        };
+
         document.addEventListener('fullscreenchange', handleFullScreenChange);
+        window.addEventListener('resize', handleResize);
 
         return () => {
             document.removeEventListener('fullscreenchange', handleFullScreenChange);
+            window.removeEventListener('resize', handleResize);
         };
     }, []);
 
@@ -66,7 +73,7 @@ export default function StudentStories() {
         setPlayingVideoIndex(null);
     };
     const carouselContent = studentReviews.map((item, index) => (
-        <div key={index} className='border-gradient h-[413px] w-[570px] flex justify-between gap-6 items-center text-black p-3 mx-auto wow animate__animated animate__fadeInUp'>
+        <div key={index} className='border-gradient h-[413px] w-full max-w-[570px] flex justify-between gap-6 items-center text-black p-3 mx-auto wow animate__animated animate__fadeInUp'>
             <div className='h-full relative w-[300px] cursor-pointer border border-neutral-200 rounded-lg transition-all'>
                 <video
                     ref={(el: any) => videoRefs.current[index] = el}
@@ -125,18 +132,18 @@ export default function StudentStories() {
     ));
 
     return (
-        <div className='pt-16 pb-10 px-20 mt-16 relative flex flex-col items-center'>
+        <div className='pt-16 pb-10 px-4 sm:px-10 lg:px-20 mt-16 relative flex flex-col items-center'>
             <div className='text-center mb-16 animate__animated animate__fadeInUp'>
                 <Heading startText={"Inspiring stories of our"} endText={"students"} />
             </div>
-            <div className='w-[1440px] relative flex flex-col items-center'>
-                <div className='w-[1216px]'>
+            <div className='w-full max-w-[1440px] relative flex flex-col items-center'>
+                <div className='w-full max-w-[1216px]'>
                     <AliceCarousel
                         mouseTracking
                         items={carouselContent}
                         responsive={responsive}
                         infinite
-                        disableDotsControls={false}
+                        disableButtonsControls={screenWidth < 768}
                         renderPrevButton={({ onClick }: { onClick: () => void }) => <CustomLeftArrow onClick={onClick} />}
                         renderNextButton={({ onClick }: { onClick: () => void }) => <CustomRightArrow onClick={onClick} />}
                     />

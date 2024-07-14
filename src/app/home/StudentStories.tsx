@@ -73,7 +73,7 @@ export default function StudentStories() {
         setPlayingVideoIndex(null);
     };
     const carouselContent = studentReviews.map((item, index) => (
-        <div key={index} className='border-gradient h-[413px] w-full max-w-[570px] flex justify-between gap-6 items-center text-black p-3 mx-auto wow animate__animated animate__fadeInUp'>
+        <div key={index} className='border-gradient h-[413px] w-full max-w-[570px] flex justify-between gap-6 items-center text-black p-3 mx-auto wow animate__animated animate__fadeInUp mobile-carousel-item'>
             <div className='h-full relative w-[300px] cursor-pointer border border-neutral-200 rounded-lg transition-all'>
                 <video
                     ref={(el: any) => videoRefs.current[index] = el}
@@ -108,7 +108,7 @@ export default function StudentStories() {
                     </div>
                 )}
             </div>
-            <div className='flex flex-col gap-6 relative max-w-[222px] max-h-[264px]'>
+            <div className='flex flex-col gap-6 relative max-w-[180px] max-h-[264px]'>
                 <div className='flex flex-col gap-4 text-center text-black'>
                     <Image src={DoubleCotIcon} alt="cots" />
                     <p className='text-base text-start'>{item.description}</p>
@@ -150,6 +150,19 @@ export default function StudentStories() {
                 </div>
             </div>
             <style jsx global>{`
+            @media (max-width: 767px) {
+                    .mobile-carousel-item {
+                        width: calc(100% - 20px) !important;
+                    }
+
+                    .mobile-gap-carousel .alice-carousel__stage-item {
+                        padding: 0 10px;
+                    }
+                    
+                    .mobile-gap-carousel .alice-carousel__stage {
+                        padding: 0 10px;
+                    }
+                }
                 .custom-arrow {
                     position: absolute;
                     top: 42%;

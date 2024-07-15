@@ -79,18 +79,22 @@ const CountryTab: React.FC<{
       <h5 className="text-3xl font-bold mb-12">Country</h5>
       <div className="flex flex-col gap-12">
         <div className="flex flex-col gap-6">
-          <p className="font-bold text-xl">Select a country of your choice</p>
+          <p className="font-bold text-xl text-[#02347D]">
+            Select a country of your choice
+          </p>
           {/* component to render all countries  */}
           <div className="flex flex-nowrap gap-10 overflow-x-scroll no-scrollbar">
             {countries?.map((country: any, index: number) => (
               <div
                 key={index}
-                onClick={() => handleCountryClick(country?.countryId, country?.name)}
+                onClick={() =>
+                  handleCountryClick(country?.countryId, country?.name)
+                }
                 className={`border ${
                   selectedCountry === country?.name
-                    ? "border-[#2B2B2B] border-2"
-                    : "border-secondary-50"
-                } rounded-10 p-2 w-52 h-52 text-center flex justify-between flex-col shrink-0 cursor-pointer hover:border-[#2B2B2B]`}
+                    ? "grad-border"
+                    : "border-[#E6E6E6]"
+                } rounded-10 p-2 w-52 h-52 text-center flex justify-between flex-col shrink-0 cursor-pointer hover:grad-border`}
               >
                 <img
                   src={country.flag}
@@ -99,26 +103,28 @@ const CountryTab: React.FC<{
                   height={202}
                   className="rounded-10 h-[160px] w-[202px]"
                 />
-                <span className="font-semibold">{country?.name}</span>
+                <span className="font-normal text-[#4479CE]">
+                  {country?.name}
+                </span>
               </div>
             ))}
           </div>
         </div>
         <div className="flex flex-col gap-6">
-          <p className="font-bold text-xl">
+          <p className="font-bold text-xl text-[#02347D]">
             Select a city of your choice (Optional)
           </p>
           {/* component to render all cities  */}
-          <div className="flex flex-nowrap gap-10 overflow-x-scroll no-scrollbar">
+          <div className="flex flex-nowrap gap-10 overflow-x-scroll overflow-y-hidden no-scrollbar">
             {cities?.map((city: any, index: number) => (
               <div
                 key={index}
                 onClick={() => handleCityClick(city?.cityId, city?.name)}
                 className={`border ${
                   selectedCity === city?.name
-                    ? "border-[#2B2B2B] border-2"
-                    : "border-secondary-50"
-                } rounded-10 p-2 w-52 h-52 text-center flex justify-between flex-col shrink-0 cursor-pointer hover:border-[#2B2B2B]`}
+                    ? "grad-border"
+                    : "border-[#E6E6E6]"
+                } rounded-10 p-2 w-52 h-52 text-center flex justify-between flex-col shrink-0 cursor-pointer hover:grad-border`}
               >
                 <img
                   src={city?.image}
@@ -127,7 +133,9 @@ const CountryTab: React.FC<{
                   height={202}
                   className="rounded-10 h-[160px] w-[202px]"
                 />
-                <span className="font-semibold">{city?.name}</span>
+                <span className="font-normal text-[#4479CE]">
+                  {city?.name}
+                </span>
               </div>
             ))}
           </div>

@@ -109,5 +109,33 @@ select {
 }
 
 .no-scrollbar::-webkit-scrollbar {
-  display: none;
+  /* display: none; */
+}
+/* WebKit-based browsers */
+.no-scrollbar::-webkit-scrollbar {
+    width: 5px; /* Width of the scrollbar */
+    margin-top: 10px;
+}
+
+.no-scrollbar::-webkit-scrollbar-track {
+    background: #ffffff;
+    padding-top: 10px;
+}
+
+.no-scrollbar::-webkit-scrollbar-thumb {
+    background-color: rgb(59, 101, 185); /* Color of the scrollbar thumb */
+    border-radius: 10px; /* Roundness of the scrollbar thumb */
+    border: 3px solid #f1f1f1; /* Padding around the scrollbar thumb */
+}
+
+/* // new gradient for button  */
+.btn-grad {
+  background: linear-gradient(90deg, #da00ff 0%, #4479ce 100%);
+}
+.grad-border {
+  border: 1px solid;
+  /* border-image-source: linear-gradient(90deg, #da00ff 0%, #4479ce 100%); */
+  border-radius: 12px;
+  border-image-slice: 9;
+  border-color: #da00ff;
 }

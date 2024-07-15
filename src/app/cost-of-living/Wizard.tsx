@@ -166,7 +166,7 @@ export default function Wizard() {
   };
 
   return (
-    <div className="bg-[#FAFAFA] py-14 pr-40 ml-28 mr-12">
+    <div className="bg-white py-14 pr-40 ml-28 mr-12">
       <Stack sx={{ width: "100%" }} spacing={4}>
         <Stepper
           alternativeLabel
@@ -198,12 +198,12 @@ export default function Wizard() {
             setLocation={setLocation}
           />
         </div>
-        <Stack direction="row" spacing={2} className="px-24">
+        <Stack direction="row" spacing={2} className="px-24 pt-20">
           <Button
             color="inherit"
             onClick={handleBack}
             variant="outlined"
-            className={`border border-primary-300 rounded-10 text-primary-300 ${
+            className={`border text-white rounded-10 btn-grad ${
               activeStep === 0 ? "hidden" : ""
             }`}
           >
@@ -214,7 +214,7 @@ export default function Wizard() {
             color="primary"
             onClick={handleNext}
             // disabled={activeStep === steps.length - 1}
-            className="bg-primary-300 rounded-10 flex items-center gap-2 py-2 px-5"
+            className="btn-grad rounded-10 flex items-center gap-5 py-3 px-8"
           >
             {activeStep === steps.length - 1 ? "Apply For Loan " : "Next"}
             <ArrowRightIcon />

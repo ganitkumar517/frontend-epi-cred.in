@@ -59,13 +59,13 @@ const CalculatorDialogue: React.FC<CalculatorDialogueProps> = ({
         <ShareDialogueBox open={dialogueState} onClose={setDialogueState} />
       ) : (
         <div
-          className={`w-[240px] p-4 rounded-[12px] shadow-md border-[#E34731] border-2 font-montserrat ${customStyle} absolute right-14 top-[93%]`}
+          className={`w-[240px] p-4 rounded-[12px] shadow-md grad-border border-2 font-montserrat ${customStyle} absolute right-14 top-[85%]`}
         >
-          <h3 className="text-md font-light mb-4 text-[#3A3A3A]">
+          <h3 className="text-md font-semibold mb-4 text-[#3A3A3A]">
             Monthly Total
           </h3>
           {/* Country Name and Currency Value Field */}
-          <div className="flex p-2 rounded-lg items-center mb-4 bg-[#E6E6E6] text-[#3A3A3A]">
+          <div className="flex p-4 rounded-lg items-center mb-4 bg-[#E6E6E6] text-[#3A3A3A]">
             <img
               src={costData?.flagURL}
               alt="Currency Icon"
@@ -84,7 +84,7 @@ const CalculatorDialogue: React.FC<CalculatorDialogueProps> = ({
 
           {/* Country Dropdown and Currency Value Field */}
 
-          <div className="w-full text-start">
+          <div className="w-full text-start bg-[#E6E6E6] rounded-10">
             <Select
               id="outlined-select-currency"
               value={selectedCountryCode}
@@ -92,7 +92,6 @@ const CalculatorDialogue: React.FC<CalculatorDialogueProps> = ({
               fullWidth
               variant="outlined"
               sx={{
-                border: "solid red 1px",
                 outline: "none",
                 borderRadius: "10px",
               }}
@@ -118,7 +117,7 @@ const CalculatorDialogue: React.FC<CalculatorDialogueProps> = ({
           {step == 6 ? (
             <div className="p-5 flex justify-center">
               <button
-                className="flex align-center justify-center p-3 pr-8 rounded-lg bg-[#E34731] text-white"
+                className="flex align-center justify-center p-3 pr-8 rounded-lg btn-grad text-white"
                 onClick={shareClickHandler}
               >
                 {" "}

@@ -8,11 +8,19 @@ import mobInternetImage from "../../../public/coast-of-living/Miscellaneous/mobI
 import fitnessImage from "../../../public/coast-of-living/Miscellaneous/fitnessImage.svg";
 import CalculatorDialogue from "./CalculatorDialogue";
 
+// icons import
+import entertainmentIcon from "../../../public/coast-of-living/Miscellaneous/heroicons_tv.svg";
+import clothingIcon from "../../../public/coast-of-living/Miscellaneous/mdi_shopping-outline.svg";
+import mobilePlanIcon from "../../../public/coast-of-living/Miscellaneous/streamline_cellular-network-5g.svg";
+import fitnessIcon from "../../../public/coast-of-living/Miscellaneous/iconoir_gym.svg";
+
+
 // Define types for transportation options and selections
 interface MiscellaneousOption {
   label: string;
   image: StaticImageData;
   value: string;
+  icon : string
 }
 
 interface Selections {
@@ -21,14 +29,15 @@ interface Selections {
 
 // Array for options of miscallenios services
 const categoryOptions : MiscellaneousOption[] = [
-  { label: "Entertainment", image: entertainmentImage, value: "entertainment" },
-  { label: "Clothing", image: clothingImage, value: "clothing" },
+  { label: "Entertainment", image: entertainmentImage, value: "entertainment", icon : entertainmentIcon },
+  { label: "Clothing", image: clothingImage, value: "clothing", icon : clothingIcon },
   {
     label: "Mobile plans / Internet",
     image: mobInternetImage,
     value: "mobileInternetPlan",
+    icon : mobilePlanIcon
   },
-  { label: "Fitness", image: fitnessImage, value: "fitness" },
+  { label: "Fitness", image: fitnessImage, value: "fitness", icon : fitnessIcon },
 ];
 
 // Array for sub options in each option
@@ -67,21 +76,26 @@ const MiscellaneousTab: React.FC<{
       <div className="flex flex-col gap-12">
         <CalculatorDialogue step={0} costData={costData?.data} />
         <div className="flex flex-col gap-6 max-w-[1000px]">
-          <p className="font-bold text-xl">
+          <p className="font-bold text-xl text-[#02347D]">
             What will be expense ranges in these categories?
           </p>
           <div className="grid grid-cols-2 gap-4">
             {categoryOptions.map((option, index) => (
-              <div key={index} className="p-4 rounded-lg">
+              <div key={index} className="p-10 rounded-lg">
                 <Image
                   src={option.image}
                   alt={`image-${option.label.toLowerCase()}`}
                   className="w-full h-[208px] rounded-md mb-2"
                 />
-                <p className="font-montserrat text-base font-normal leading-[30px] text-center mb-2">
-                  {option.label}
+                <p className="font-montserrat text-base font-semibold leading-[30px] mb-3 align-middle flex text-[#02347D]">
+                  {option.label}{" "}
+                  <Image
+                    className="ml-3"
+                    src={option.icon}
+                    alt={option.label}
+                  />
                 </p>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-2 gap-2 text-[#4479CE]">
                   {frequencyOptions.map((frequency, idx) => (
                     <div
                       key={idx}
@@ -90,8 +104,8 @@ const MiscellaneousTab: React.FC<{
                       }
                       className={`cursor-pointer ${
                         selections[option.value] === frequency
-                          ? "border-[#2B2B2B] border-2"
-                          : "border-gray-400 border"
+                          ? "grad-border border-2"
+                          : "border-[e6e6e6] border"
                       } text-center p-2 rounded-lg`}
                     >
                       {capitalizeFirstLetter(frequency)}

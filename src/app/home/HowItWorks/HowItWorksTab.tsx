@@ -44,7 +44,7 @@ const HowItWorksDesktop: React.FC = () => {
                 const windowBottom = windowScroll + window.innerHeight / 2;
                 const scrolled = ((windowBottom - offsetTop) / totalHeight) * 100;
 
-                if (scrolled <= 100) {
+                if (scrolled <= 104) {
                     setScrollPercentage(scrolled);
                 } else if (scrolled > 100) {
                     setScrollPercentage(100);
@@ -59,7 +59,7 @@ const HowItWorksDesktop: React.FC = () => {
                     step = 3;
                 } else if (scrolled >= 85 && scrolled < 100) {
                     step = 4;
-                } else if (scrolled >= 98) {
+                } else if (scrolled >= 100) {
                     step = 5;
                 }
                 setActiveStep(step);
@@ -82,13 +82,14 @@ const HowItWorksDesktop: React.FC = () => {
                     <span className="text-gradient ml-2 text-gradient">{"works ?"}</span>
                 </span>
             </div>
-            <div className="hidden md:flex md:flex-col md:items-center md:justify-center md:relative md:py-16">
-                <div className="absolute w-1 bg-lime-200 h-full left-1/2 transform -translate-x-1/2"></div>
+            <div className="relative">
+                <div className="absolute w-1 bg-lime-200 h-[93%] left-1/2 transform -translate-x-1/2 "></div>
                 {[
                     {
                         image: loanEligible,
                         alt: "Loan Eligibility",
                         description: "Check loan eligibility",
+                        divStyle: '-mt-[100px]',
                         textGradient:
                             "bg-gradient-to-r from-purple-700 to-blue-500 text-transparent bg-clip-text",
                     },
@@ -96,6 +97,7 @@ const HowItWorksDesktop: React.FC = () => {
                         image: experts,
                         alt: "Experts",
                         description: "Talk to our loan experts",
+                        divStyle: 'mt-0',
                         textGradient:
                             "bg-gradient-to-r from-purple-600 to-blue-500 text-transparent bg-clip-text",
                     },
@@ -103,6 +105,7 @@ const HowItWorksDesktop: React.FC = () => {
                         image: document,
                         alt: "Documents",
                         description: "Get your documents verified",
+                        divStyle: 'mt-0',
                         textGradient:
                             "bg-gradient-to-r from-purple-600 via-purple-700 to-blue-500 text-transparent bg-clip-text",
                     },
@@ -110,6 +113,7 @@ const HowItWorksDesktop: React.FC = () => {
                         image: lowestInterests,
                         alt: "Lowest Interests",
                         description: "Choose from best interest rates",
+                        divStyle: 'mt-0',
                         textGradient:
                             "bg-gradient-to-r from-purple-600 to-blue-500 text-transparent bg-clip-text",
                     },
@@ -117,17 +121,17 @@ const HowItWorksDesktop: React.FC = () => {
                         image: loanApproval,
                         alt: "Loan Approval",
                         description: "Get loan sanctioned in 2 days",
+                        divStyle: '-mb-[90px]',
                         textGradient:
                             "bg-gradient-to-r from-purple-600 to-blue-500 text-transparent bg-clip-text",
                     },
-                ].map(({ image, alt, description, textGradient }, index) => (
+                ].map(({ image, alt, description, textGradient, divStyle }, index) => (
                     <div
                         key={index}
-                        className={`flex items-center mb-16 w-full ${index % 2 === 0 ? "flex-row" : "flex-row-reverse"
+                        className={` flex items-center w-full ${index % 2 === 0 ? "flex-row" : "flex-row-reverse"
                             }`}
                     >
-                        <div className={`w-1/2 flex flex-col items-center ${index % 2 === 0 ? "pr-16" : "pl-16"
-                            }`}>
+                        <div className={`${divStyle} w-1/2 flex flex-col items-center`}>
                             <Image
                                 src={image}
                                 alt={alt}
@@ -139,29 +143,34 @@ const HowItWorksDesktop: React.FC = () => {
                         <div className="w-1/2"></div>
                     </div>
                 ))}
-            </div>
 
-            <div className="relative w-full max-w-6xl mt-12 mx-auto md:h-full">
-                <div className="absolute w-1 bg-lime-200 h-full left-1/2 transform -translate-x-1/2">
-                    <div
-                        className="absolute top-0 left-0 w-full transition-all ease-out duration-500"
-                        style={{
-                            background: `linear-gradient(to bottom, #32CD32, #D9F99D)`,
-                            transition: "height 0.1s",
-                            height: `${scrollPercentage}%`,
-                        }}
-                    ></div>
-                </div>
-                <div className="absolute top-0 left-1/2 transform -translate-x-1/2 h-full">
-                    <div className="flex flex-col justify-between h-full">
+                <div className="w-full max-w-6xl mt-12 mx-auto md:h-full">
+                    <div className="absolute top-0 w-1 bg-lime-200 h-[93%] left-1/2 transform -translate-x-1/2">
+                        <div
+                            className="absolute top-0 left-0 w-full transition-all ease-out duration-500"
+                            style={{
+                                background: `linear-gradient(to bottom, #32CD32 ${scrollPercentage}%, #D9F99D ${scrollPercentage}%)`,
+                                transition: "height 0.1s",
+                                height: `${scrollPercentage - 2}%`,
+                            }}
+                        ></div>
+                    </div>
+                    <div className="absolute -top-3 h-[96%] left-1/2 transform -translate-x-1/2 flex flex-col justify-between">
                         {steps.map((step, index) => (
                             <div key={index} className="relative">
                                 <Image
-                                    src={activeStep > index ? step.activeIcon : step.icon}
+                                    src={step.icon}
                                     alt={step.label}
-                                    width={40}
-                                    height={40}
-                                    className={`transition-all absolute left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10 ${activeStep > index ? 'scale-125' : ''
+                                    width={64}
+                                    height={64}
+                                    className="mx-0"
+                                />
+                                <Image
+                                    src={step.activeIcon}
+                                    alt={`${step.label} active`}
+                                    width={64}
+                                    height={64}
+                                    className={`mx-0 absolute top-0 left-0 transition-opacity duration-0 ${activeStep > index ? 'opacity-100' : 'opacity-0'
                                         }`}
                                 />
                             </div>
@@ -169,7 +178,6 @@ const HowItWorksDesktop: React.FC = () => {
                     </div>
                 </div>
             </div>
-
             <div className="flex justify-center w-full mt-8 md:mt-16">
                 <button className="bg-custom-effect p-3 px-6 w-44 rounded-10 text-white font-bold">
                     Apply Now

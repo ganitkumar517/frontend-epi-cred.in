@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import loanEligible from "../../../../public/HowItWorks/loanEligibility.svg";
 import experts from "../../../../public/HowItWorks/Experts.svg";
@@ -20,17 +20,6 @@ interface CardProps {
   description: string;
 }
 
-const Card: React.FC<CardProps> = ({ image, title, description }) => (
-  <div className="w-52 h-52 bg-white flex flex-col items-center justify-center shadow-lg m-4 rounded-10 border border-primary-75 p-2 text-start">
-    <Image src={image} alt={title} width={100} height={100} className="mb-4" />
-    <div className="flex items-center justify-center w-full gap-1 mb-2">
-      <h3 className="font-bold text-xs">{title}</h3>
-      <Image src={Arrow} alt="arrow" />
-    </div>
-    <p className="text-[8px]">{description}</p>
-  </div>
-);
-
 const HowItWorksDesktop: React.FC = () => {
   const componentRef = useRef<HTMLDivElement>(null);
   const [activeStep, setActiveStep] = useState(0);
@@ -43,41 +32,34 @@ const HowItWorksDesktop: React.FC = () => {
     { icon: greyCoin5, activeIcon: greenIcon, label: "Step 5" },
   ];
 
-  useEffect(() => {
-    const handleScroll = () => {
-      if (componentRef.current) {
-        const rect = componentRef.current.getBoundingClientRect();
-        const totalHeight = rect.height;
-        const windowScroll = window.scrollY || window.pageYOffset;
-        const offsetTop = rect.top + windowScroll / 2;
-        const windowBottom = windowScroll + window.innerHeight / 2;
-        const scrolled = ((windowBottom - offsetTop) / totalHeight) * 100;
+  const handleScroll = useCallback(() => {
+    if (componentRef.current) {
+      const rect = componentRef.current.getBoundingClientRect();
+      const totalHeight = rect.height;
+      const windowScroll = window.scrollY || window.pageYOffset;
+      const offsetTop = rect.top + windowScroll / 2;
+      const windowBottom = windowScroll + window.innerHeight / 2;
+      const scrolled = Math.min(((windowBottom - offsetTop) / totalHeight) * 100, 100);
 
-        if (scrolled <= 100) {
-          setScrollPercentage(scrolled);
-        } else if (scrolled > 100) {
-          setScrollPercentage(100);
-        }
+      setScrollPercentage(scrolled);
 
-        let step = 0;
-        if (scrolled >= 20 && scrolled < 50) {
-          step = 1;
-        } else if (scrolled >= 50 && scrolled < 70) {
-          step = 2;
-        } else if (scrolled >= 70 && scrolled < 85) {
-          step = 3;
-        } else if (scrolled >= 85 && scrolled < 100) {
-          step = 4;
-        } else if (scrolled >= 98) {
-          step = 5;
-        }
-        setActiveStep(step);
+      const newStep =
+        scrolled >= 98 ? 5 :
+          scrolled >= 85 ? 4 :
+            scrolled >= 70 ? 3 :
+              scrolled >= 50 ? 2 :
+                scrolled >= 20 ? 1 : 0;
+
+      if (newStep !== activeStep) {
+        setActiveStep(newStep);
       }
-    };
+    }
+  }, [activeStep]);
 
-    window.addEventListener("scroll", handleScroll);
+  useEffect(() => {
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [steps]);
+  }, [handleScroll]);
 
   return (
     <div
@@ -85,8 +67,8 @@ const HowItWorksDesktop: React.FC = () => {
       className="bg-white flex flex-col gap-20 py-20 relative"
       style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}
     >
-      <div className="text-center">
-        <span className="font-bold text-3xl text-black">
+      <div className="text-center wow animate__animated animate__fadeInUp">
+        <span className="font-bold text-4xl text-black">
           {"How it"}
           <span className="text-gradient ml-2 text-gradient">{"works ?"}</span>
         </span>
@@ -98,41 +80,36 @@ const HowItWorksDesktop: React.FC = () => {
               image: loanEligible,
               alt: "Loan Eligibility",
               description: "Check loan eligibility",
-              divStyle: "-ml-7 ",
-              textGradient:
-                "bg-gradient-to-r from-purple-700 to-blue-500 text-transparent bg-clip-text ",
+              divStyle: "-ml-7",
+              textGradient: "linear-gradient(90deg, #943DAB 2.31%, #4479CE 844.04%)",
             },
             {
               image: experts,
               alt: "Experts",
               description: "Talk to our loan experts",
               divStyle: "-mr-4",
-              textGradient:
-                "bg-gradient-to-r from-purple-600 to-blue-500 text-transparent bg-clip-text ",
+              textGradient: "linear-gradient(90.02deg, #DA00FF -132.99%, #4479CE 617.67%)",
             },
             {
               image: document,
               alt: "Documents",
               description: "Get your documents verified",
               divStyle: "-mr-10",
-              textGradient:
-                "bg-gradient-to-r from-purple-600 via-purple-700 to-blue-500 text-transparent bg-clip-text ",
+              textGradient: "linear-gradient(90.01deg, #DA00FF -233.94%, #4479CE 390.24%)",
             },
             {
               image: lowestInterests,
               alt: "Lowest Interests",
               description: "Choose from best interest rates",
               divStyle: "-mr-10",
-              textGradient:
-                "bg-gradient-to-r from-purple-600 to-blue-500 text-transparent bg-clip-text ",
+              textGradient: "linear-gradient(90deg, #DA00FF -330.74%, #4479CE 227.06%)",
             },
             {
               image: loanApproval,
               alt: "Loan Approval",
               description: "Get loan sanctioned in 2 days",
               divStyle: "-mr-10",
-              textGradient:
-                "bg-gradient-to-r from-purple-600 to-blue-500 text-transparent bg-clip-text",
+              textGradient: "linear-gradient(90.01deg, #DA00FF -513.27%, #4479CE 98.81%)",
             },
           ].map(({ image, alt, description, textGradient, divStyle }, index) => (
             <div
@@ -140,7 +117,7 @@ const HowItWorksDesktop: React.FC = () => {
               className={`flex flex-col items-center text-center textCheck ${divStyle}`}
             >
               <Image src={image} alt={alt} className={`w-[100px] h-[200px] ${activeStep === index + 1 ? "scale-150 transition-custom" : ""} hover:scale-150 transition-custom`} />
-              <p className={`mt-36 text-base font-bold ${textGradient}`}>{description}</p>
+              <p className={`mt-36 text-base font-bold text-transparent bg-clip-text`} style={{ backgroundImage: textGradient }}>{description}</p>
             </div>
           ))}
         </div>
@@ -156,28 +133,38 @@ const HowItWorksDesktop: React.FC = () => {
             style={{
               width: `${scrollPercentage - 2}%`,
               background: `linear-gradient(to right, #32CD32 ${scrollPercentage}%, #D9F99D ${scrollPercentage}%)`,
-              transition: "width 0.1s, background 0.1s",
+              transitionProperty: 'width',
+              transitionDuration: '0.0s',
+              transitionTimingFunction: 'ease-out'
             }}
           ></div>
           <div className="absolute top-0 h-full bg-lime-200 w-[98%]"></div>
           <div className="flex items-center justify-between absolute top-[-25px] -left-3 w-full overflow-hidden z-40">
             {steps.map((step, index) => (
-              <React.Fragment key={index}>
+              <div key={index} className="relative">
                 <Image
-                  src={activeStep > index ? step.activeIcon : step.icon}
+                  src={step.icon}
                   alt={step.label}
                   width={64}
                   height={64}
-                  className="mx-0 transition-all"
+                  className="mx-0"
                 />
-              </React.Fragment>
+                <Image
+                  src={step.activeIcon}
+                  alt={`${step.label} active`}
+                  width={64}
+                  height={64}
+                  className={`mx-0 absolute top-0 left-0 transition-opacity duration-0 ${activeStep > index ? 'opacity-100' : 'opacity-0'
+                    }`}
+                />
+              </div>
             ))}
           </div>
         </div>
       </div>
       {/* // apply now button // */}
       <div className="flex justify-center w-full">
-        <button className="bg-custom-effect p-3 px-6 w-44 rounded-10 text-white font-bold">
+        <button className=" bg-custom-effect p-3 px-6 w-44 rounded-10 text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom">
           Apply Now
         </button>
       </div>

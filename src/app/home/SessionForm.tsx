@@ -28,7 +28,6 @@ const SessionForm: React.FC = () => {
 
     const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
-        // Handle form submission
     };
 
     const renderMenuItem = (currency: Currency) => (
@@ -43,17 +42,17 @@ const SessionForm: React.FC = () => {
     );
 
     return (
-        <div className='w-[514px] p-10 rounded-xl bg-white' style={{ boxShadow: "0px 4px 16px 0px #0000001F", border: "1.5px solid #E6E6E6" }} >
-            <div className='text-center text-3xl'>
+        <div className='w-[514px] p-10 bg-white lg:rounded-xl lg:shadow-lg xl:rounded-xl xl:shadow-lg xl:border xl:border-[#E6E6E6] lg:border lg:border-[#E6E6E6] lg:style-[box-shadow: 0px 4px 16px 0px #0000001F;] xl:style-[box-shadow: 0px 4px 16px 0px #0000001F;]'>
+            <div className='text-center text-3xl  wow animate__animated animate__fadeInUp'>
                 <span className='font-bold text-4xl relative'>
                     Book a live counselling session, For
-                    <span className='text-primary-300 ml-2'>Free !</span>
+                    <span className='text-gradient ml-2'>Free !</span>
                 </span>
             </div>
             <Box component="form" onSubmit={handleSubmit} sx={{ mt: 3 }}>
                 <Grid container spacing={2}>
                     <Grid item xs={12}>
-                        <label className='mb-1'>Name</label>
+                        <label className='mb-1  wow animate__animated animate__fadeInUp'>Name</label>
                         <TextField
                             required
                             fullWidth
@@ -64,7 +63,7 @@ const SessionForm: React.FC = () => {
                         />
                     </Grid>
                     <Grid item xs={12}>
-                        <label className='mb-1'>Email</label>
+                        <label className='mb-1  wow animate__animated animate__fadeInUp'>Email</label>
                         <TextField
                             required
                             fullWidth
@@ -74,10 +73,10 @@ const SessionForm: React.FC = () => {
                             placeholder='Enter your Email'
                         />
                     </Grid>
-                    <Grid item xs={10} className='-mb-4'>
-                        <label >Mobile number</label>
+                    <Grid item xs={10}>
+                        <label className='wow animate__animated animate__fadeInUp -mb-4'>Mobile number</label>
                     </Grid>
-                    <Grid item xs={4}>
+                    <Grid item xs={4} className="!pt-0">
                         <FormControl fullWidth>
                             <Select
                                 labelId="country-code-label"
@@ -89,7 +88,7 @@ const SessionForm: React.FC = () => {
                             </Select>
                         </FormControl>
                     </Grid>
-                    <Grid item xs={8}>
+                    <Grid item xs={8} className="!pt-0">
                         <TextField
                             required
                             fullWidth
@@ -100,22 +99,22 @@ const SessionForm: React.FC = () => {
                         />
                     </Grid>
                 </Grid>
-                <Typography className='mt-4 text-xs'>
+                <div className='mt-4 text-xs font-sarabun'>
                     An OTP will be sent to this number for verification.
-                </Typography>
+                </div>
                 <Box className='mt-16 text-center'>
-                    <Typography className="text-xs">
+                    <div className="text-xs font-sarabun">
                         By continuing, I have read Epicred’s <span className="text-[#3A71FF]">terms</span> and <span className='text-[#3A71FF]'>privacy policy.</span>
-                    </Typography>
-                    <Box className='flex gap-4 justify-center'>
-                        <button type="submit" className="bg-custom-effect py-3 px-8 w-60 rounded-lg text-white my-2 font-bold">
+                    </div>
+                    <Box className='flex gap-4 justify-center  wow animate__animated animate__fadeInUp'>
+                        <button type="submit" className="bg-custom-effect hover:scale-105 transition-custom py-3 px-8 w-60 rounded-lg text-white my-2 font-bold">
                             Continue Booking
                         </button>
                     </Box>
-                    <Box className="mt-14">
-                        <Typography className='text-xl'>
+                    <Box className="xl:mt-14 lg:mt-14 mt-10 wow animate__animated animate__fadeInUp">
+                        <div className='text-xs font-sarabun'>
                             Already have an account? <span className='text-[#0099FF]'>Click here</span>
-                        </Typography>
+                        </div>
                     </Box>
                 </Box>
             </Box>

@@ -167,6 +167,7 @@ const config: Config = {
       boxShadow: {
         'custom': '0px 8px 48px 0px rgba(227, 71, 49, 0.16)',
         'faq': '0px 20px 50px 0px rgba(227, 71, 49, 0.08)',
+        'large': '0 10px 15px rgba(0, 0, 0, 0.5), 0 4px 6px rgba(0, 0, 0, 0.3)',
       },
       backgroundImage: {
         'custom-gradient': 'linear-gradient(180deg, rgba(227, 71, 49, 0.05) 0%, rgba(18, 20, 29, 0.05) 100%)',

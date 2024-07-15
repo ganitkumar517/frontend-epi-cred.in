@@ -1,45 +1,116 @@
 'use client'
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Heading from './Heading';
 import { toolCategory } from './constant';
-import ToolScreenShot from '../../../public/tools/tool-ss.svg'
-import ExpertIcon from '../../../public/tools/expert-icon.svg'
+import ToolScreenShot from '../../../public/tools/tool-ss.svg';
+import PinkCircle from '../../../public/tools/Background-circles-pink.svg'
+import BlueCircle from '../../../public/tools/Background-circle-blue.svg'
 import Image from 'next/image';
+import AliceCarousel from 'react-alice-carousel';
+
+const responsive = {
+    0: { items: 1 },
+    767: { items: 2 },
+    1024: { items: 2 },
+    1400: { items: 2 }
+};
 
 const OurTools: React.FC = () => {
-    const toolCategories = Object.keys(toolCategory)
-    const [selectedCategories, setSelectedCategories] = useState(toolCategories[0])
-    const [selectedTool, setSelectedTool] = useState(Object.keys(toolCategory[Object.keys(toolCategory)[0]])[0])
+    const toolCategories = Object.keys(toolCategory);
+    const [selectedCategories, setSelectedCategories] = useState(toolCategories[0]);
+    const [selectedTool, setSelectedTool] = useState(Object.keys(toolCategory[toolCategories[0]])[0]);
+
+    const selectedCategoryTools = toolCategory[selectedCategories] || {};
+    const selectedToolsInCategory = Object.keys(selectedCategoryTools);
+
+    useEffect(() => {
+        if (selectedToolsInCategory.length > 0) {
+            setSelectedTool(selectedToolsInCategory[0]);
+        }
+    }, [selectedCategories]);
+
+    const selectedToolData = selectedCategoryTools[selectedTool] || {};
+    const carouselContent = Object.keys(toolCategory[selectedCategories]).map((toolKey) => {
+        const item = toolCategory[selectedCategories][toolKey];
+        return (
+            <div key={item.id} className='overflow-hidden w-full flex justify-center items-center pt-12'>
+                <div className='relative bg-white w-[275px] h-[300px] md:w-[350px] md:h-[300px] lg:w-[400px] lg:h-[350px]'>
+                    <div className={`rounded-[32px] border ${item.id % 2 === 0 ? "border-[#4479CE]" : "border-[#DA00FF]"} w-full h-full flex  justify-between items-center flex-col text-center pt-16 pb-6`}>
+                        <div className='flex flex-col gap-4 sm:gap-6'>
+                            <h5 className='font-bold text-base sm:text-xl lg:text-2xl wow animate__animated animate__fadeInUp'>{item.toolName || 'Tool Name'}</h5>
+                            <span className='text-xs sm:text-sm lg:text-base mx-2 sm:mx-3 wow animate__animated animate__fadeInUp'>{item.description || 'Description not available.'}</span>
+                        </div>
+                        <button className='bg-custom-effect hover:scale-105 transition-custom py-2 sm:py-3 px-4 sm:px-6 rounded-lg w-32 sm:w-44 z-50 wow animate__animated animate__fadeInUp text-white font-bold text-xs sm:text-sm lg:text-base'>Calculate</button>
+                    </div>
+                    <div className='w-20 h-20  p-2 flex justify-center items-center bg-white border-gradient !rounded-full absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2'>
+                        <Image src={item.icon} alt='icon' width={50} height={50} />
+                    </div>
+                    <div >
+                        <Image src={item.id % 2 === 0 ? BlueCircle : PinkCircle} alt='circle' className='absolute bottom-0 overflow-hidden rounded-[35px]' />
+                    </div>
+                </div>
+            </div>
+        );
+    });
+
+
     return (
-        <div className='p-20' style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }} >
+        <div className='p-6 sm:p-10 md:p-20' style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }} >
             <Heading startText='Our' endText='tools' />
             <div>
-                <div className='flex justify-between items-center gap-10 mt-16 mb-11'>
-                    {toolCategories.map((ele) => (
-                        <div className={`${selectedCategories === ele ? "border-2 border-success-200" : 'border border-[#E6E6E6]'}  py-4 min-w-[218px] rounded-lg text-center bg-white font-bold text-base cursor-pointer`} onClick={() => setSelectedCategories(ele)}>{ele}</div>
+                <div className='scroll-hide flex justify-between items-center gap-4 md:gap-10 mt-8 md:mt-16 mb-6 md:mb-11 wow animate__animated animate__fadeInUp overflow-scroll'>
+                    {toolCategories.map((category) => (
+                        <div
+                            key={category}
+                            className={`${selectedCategories === category ? " text-white" : 'border border-[#E6E6E6]'} py-2 sm:py-4 px-4 min-w-[218px] rounded-full bg-white text-center font-bold text-sm sm:text-base cursor-pointer`}
+                            onClick={() => setSelectedCategories(category)}
+                            style={{ background: selectedCategories === category ? "linear-gradient(180deg, #390342 0%, #021339 100%)" : "" }}
+                        >
+                            {category}
+                        </div>
                     ))}
                 </div>
-                <div className='flex gap-16 items-center justify-between'>
-                    <div className='flex flex-col gap-10 border border-[#097D2A] rounded-lg bg-[#EDFFE3] pt-28 pb-7 px-5 w-[218px] min-h-[582px]'>
-                        {Object.keys(toolCategory[selectedCategories]).map((ele) => (
-                            <div className={`${selectedTool === ele ? "border-4 border-purple-700" : ""} min-h-10 py-1 text-center bg-[#097D2A] text-white rounded-lg text-base cursor-pointer`} onClick={() => setSelectedTool(ele)}>{ele}</div>
-                        ))}
+                <div className='hidden xl:flex lg:flex flex-col md:flex-row gap-4 md:gap-16 items-center justify-between wow animate__animated animate__fadeInUp'>
+                    <div className='rounded-3xl py-8 md:py-16 px-3 sm:px-5 w-full md:w-[218px] min-h-[300px] md:min-h-[557px]' style={{ background: "linear-gradient(180deg, #390342 0%, #021339 100%)" }}>
+                        <div className='flex flex-col gap-4 sm:gap-10'>
+                            {selectedToolsInCategory.map((tool) => (
+                                <div
+                                    key={tool}
+                                    className={`${selectedTool === tool ? "border-2 border-[#DA00FF] font-bold" : "border border-[#4479CE]"} align-middle py-2 sm:py-2.5 text-center text-white rounded-lg text-xs cursor-pointer wow animate__animated animate__fadeInUp`}
+                                    onClick={() => setSelectedTool(tool)}
+                                >
+                                    {tool}
+                                </div>
+                            ))}
+                        </div>
                     </div>
-                    <div className='relative'>
-                        <div className='rounded-[32px] w-[350px] h-[400px] flex justify-between items-center flex-col text-center pt-32 pb-11' style={{ background: "linear-gradient(180deg, rgba(52, 205, 29, 0.2) 0%, rgba(23, 216, 133, 0.2) 100%)", border: "1px solid #E6E6E6" }}>
-                            <div className='flex flex-col gap-6' >
-                                <h5 className='font-bold text-3xl'>GPA Calculator</h5>
-                                <span className='text-xl'>Calculate your GPA with easy steps. </span>
+                    <div className='relative bg-white'>
+                        <div className={`rounded-[32px] border ${selectedToolData.id % 2 === 0 ? "border-[#4479CE]" : "border-[#DA00FF]"} w-[350px] h-[400px] flex justify-between items-center flex-col text-center pt-32 pb-11`} >
+                            <div className='flex flex-col gap-6'>
+                                <h5 className='font-bold text-2xl wow animate__animated animate__fadeInUp'>{selectedToolData.toolName || 'Tool Name'}</h5>
+                                <span className='text-base mx-3 wow animate__animated animate__fadeInUp'>{selectedToolData.description || 'Description not available.'}</span>
                             </div>
-                            <button className='bg-custom-effect py-3 px-6 rounded-lg w-44'>Calculate</button>
+                            <button className='bg-custom-effect hover:scale-105 transition-custom py-3 px-6 rounded-lg w-44 z-50 wow animate__animated animate__fadeInUp text-white font-bold'>Calculate</button>
                         </div>
-                        <div className='w-36 h-36 flex justify-center items-center bg-white border border-solid rounded-full absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2'>
-                            <Image src={ExpertIcon} alt='icon' />
+                        <div className='w-36 h-36 flex justify-center items-center bg-white border-gradient !rounded-full absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2'>
+                            <Image src={selectedToolData.icon} alt='icon' width={86} height={100} />
+                        </div>
+                        <div className='absolute bottom-0 overflow-hidden rounded-[35px]'>
+                            <Image src={selectedToolData.id % 2 === 0 ? BlueCircle : PinkCircle} alt='circle' />
                         </div>
                     </div>
-                    <div className='border'>
+                    <div className='border wow animate__animated animate__fadeInUp'>
                         <Image src={ToolScreenShot} alt="screen-shot" />
                     </div>
+                </div>
+                <div className='xl:hidden lg:hidden'>
+                    <AliceCarousel
+                        mouseTracking
+                        items={carouselContent}
+                        responsive={responsive}
+                        infinite
+                        disableButtonsControls={true}
+                    />
                 </div>
             </div>
         </div>

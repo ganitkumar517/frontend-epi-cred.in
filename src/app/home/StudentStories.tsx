@@ -1,55 +1,114 @@
 'use client'
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { Carousel, CarouselResponsiveOption } from 'primereact/carousel';
-import { Button } from 'primereact/button';
+import AliceCarousel from 'react-alice-carousel';
+import 'react-alice-carousel/lib/alice-carousel.css';
 import { studentReviews } from './constant';
-import PlayCircleIcon from '@mui/icons-material/PlayCircle';
-import StudentPic from '../../../public/image/student.png'
+import StudentPic from '../../../public/image/student.png';
 import StarIcon from '@mui/icons-material/Star';
-import HighLighter from '../../../public/vectors/StudentReviewHighlighter.svg'
 import Heading from './Heading';
-import PlayIcon from '../../../public/vectors/playIcon.svg'
-import DoubleCotIcon from '../../../public/vectors/doubleCotIcon.svg'
-import CircleHighlighter from '../../../public/vectors/Circles.svg'
+import PlayIcon from '../../../public/vectors/playIcon.svg';
+import DoubleCotIcon from '../../../public/vectors/doubleCotIcon.svg';
+import CircleHighlighter from '../../../public/vectors/Circles.svg';
+import { ArrowBackIos, ArrowForwardIos } from '@mui/icons-material';
 
-const responsiveOptions: CarouselResponsiveOption[] = [
-    {
-        breakpoint: '1400px',
-        numVisible: 2,
-        numScroll: 1
-    },
-    {
-        breakpoint: '1199px',
-        numVisible: 3,
-        numScroll: 1
-    },
-    {
-        breakpoint: '767px',
-        numVisible: 2,
-        numScroll: 1
-    },
-    {
-        breakpoint: '575px',
-        numVisible: 1,
-        numScroll: 1
-    }
-];
+const responsive = {
+    0: { items: 1 },
+    767: { items: 1 },
+    1024: { items: 2 },
+    1400: { items: 2 }
+};
 
-export default function OurTools() {
-    const carouselContent = (item: any) => (
-        <div key={item} className=' border-gradient h-[413px] mx-16 flex justify-between gap-6 items-center text-black p-3'>
-            <div className='h-full relative w-[300px] cursor-pointer'>
-                <Image src={StudentPic} alt={item.name} className='w-full h-full blur-[1px] rounded-lg' />
-                <Image src={PlayIcon} alt="play-icon" className='absolute inset-0 m-auto ' />
-                <div className='flex items-center text-base gap-1 absolute top-1 right-2'>
-                    <span>
-                        4.8
-                    </span>
-                    <StarIcon className='text-yellow-300' />
-                </div>
+const CustomLeftArrow: React.FC<{ onClick: () => void }> = ({ onClick }) => {
+    return (
+        <button onClick={onClick} className='custom-arrow left-arrow pl-3 ml-2 sm:ml-4 '>
+            <ArrowBackIos className='w-3 h-6 text-[#DA00FF]' />
+        </button>
+    );
+};
+
+const CustomRightArrow: React.FC<{ onClick: () => void }> = ({ onClick }) => {
+    return (
+        <button onClick={onClick} className='custom-arrow right-arrow mr-2 sm:mr-4 '>
+            <ArrowForwardIos className='w-3 h-6 text-[#DA00FF]' />
+        </button>
+    );
+};
+
+export default function StudentStories() {
+    const [playingVideoIndex, setPlayingVideoIndex] = useState<number | null>(null);
+    const [isFullScreen, setIsFullScreen] = useState(false);
+    const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
+    const [screenWidth, setScreenWidth] = useState(typeof window !== 'undefined' ? window.innerWidth : 0);
+
+    useEffect(() => {
+        const handleFullScreenChange = () => {
+            setIsFullScreen(!!document.fullscreenElement);
+        };
+
+        const handleResize = () => {
+            setScreenWidth(window.innerWidth);
+        };
+
+        document.addEventListener('fullscreenchange', handleFullScreenChange);
+        window.addEventListener('resize', handleResize);
+
+        return () => {
+            document.removeEventListener('fullscreenchange', handleFullScreenChange);
+            window.removeEventListener('resize', handleResize);
+        };
+    }, []);
+
+    const handleVideoPlay = (index: number) => {
+        if (playingVideoIndex !== null && playingVideoIndex !== index) {
+            const currentVideoElement = document.getElementById(`video-${playingVideoIndex}`) as HTMLVideoElement | null;
+            if (currentVideoElement) {
+                currentVideoElement.pause();
+            }
+        }
+        setPlayingVideoIndex(index);
+    };
+
+    const handleVideoPause = () => {
+        setPlayingVideoIndex(null);
+    };
+    const carouselContent = studentReviews.map((item, index) => (
+        <div key={index} className='border-gradient h-[413px] w-full max-w-[570px] flex justify-between gap-6 items-center text-black p-3 mx-auto wow animate__animated animate__fadeInUp mobile-carousel-item'>
+            <div className='h-full relative w-[300px] cursor-pointer border border-neutral-200 rounded-lg transition-all'>
+                <video
+                    ref={(el: any) => videoRefs.current[index] = el}
+                    id={`video-${index}`}
+                    src="/video/epicred-student-review.mp4"
+                    className={`w-full h-full ${playingVideoIndex === index ? '' : 'blur-[1px]'} ${!isFullScreen ? "object-cover" : ""} rounded-lg`}
+                    onPlay={() => handleVideoPlay(index)}
+                    onPause={handleVideoPause}
+                    controls={playingVideoIndex === index ? true : false}
+                />
+                {playingVideoIndex !== index && (
+                    <div>
+                        <Image
+                            src={PlayIcon}
+                            alt="play-icon"
+                            className='absolute inset-0 m-auto cursor-pointer'
+                            onClick={() => {
+                                const video = document.getElementById(`video-${index}`) as HTMLVideoElement;
+                                if (video.paused) {
+                                    handleVideoPlay(index);
+                                    video.play();
+                                } else {
+                                    handleVideoPause();
+                                    video.pause();
+                                }
+                            }}
+                        />
+                        <div className='flex items-center text-base gap-1 absolute top-1 right-2'>
+                            <span>4.8</span>
+                            <StarIcon className='text-yellow-300' />
+                        </div>
+                    </div>
+                )}
             </div>
-            <div className='flex flex-col gap-6 relative max-w-[222px] max-h-[264px]'>
+            <div className='flex flex-col gap-6 relative max-w-[180px] max-h-[264px]'>
                 <div className='flex flex-col gap-4 text-center text-black'>
                     <Image src={DoubleCotIcon} alt="cots" />
                     <p className='text-base text-start'>{item.description}</p>
@@ -70,15 +129,66 @@ export default function OurTools() {
                 <Image src={CircleHighlighter} alt='circle' className='absolute -bottom-10 -left-10' />
             </div>
         </div>
-    );
+    ));
+
     return (
-        <div className='pt-16 pb-32 px-20 mt-16'>
-            <div className='text-center mb-16 relative'>
+        <div className='pt-16 pb-10 px-4 sm:px-10 lg:px-20 mt-16 relative flex flex-col items-center'>
+            <div className='text-center mb-16 animate__animated animate__fadeInUp'>
                 <Heading startText={"Inspiring stories of our"} endText={"students"} />
             </div>
-            <div>
-                <Carousel value={studentReviews} numVisible={2} numScroll={1} responsiveOptions={responsiveOptions} className="custom-carousel" circular autoplayInterval={3000} itemTemplate={carouselContent} />
+            <div className='w-full max-w-[1440px] relative flex flex-col items-center'>
+                <div className='w-full max-w-[1216px]'>
+                    <AliceCarousel
+                        mouseTracking
+                        items={carouselContent}
+                        responsive={responsive}
+                        infinite
+                        disableButtonsControls={screenWidth < 768}
+                        renderPrevButton={({ onClick }: { onClick: () => void }) => <CustomLeftArrow onClick={onClick} />}
+                        renderNextButton={({ onClick }: { onClick: () => void }) => <CustomRightArrow onClick={onClick} />}
+                    />
+                </div>
             </div>
+            <style jsx global>{`
+            @media (max-width: 767px) {
+                    .mobile-carousel-item {
+                        width: calc(100% - 20px) !important;
+                    }
+
+                    .mobile-gap-carousel .alice-carousel__stage-item {
+                        padding: 0 10px;
+                    }
+                    
+                    .mobile-gap-carousel .alice-carousel__stage {
+                        padding: 0 10px;
+                    }
+                }
+                .custom-arrow {
+                    position: absolute;
+                    top: 42%;
+                    transform: translateY(-50%);
+                    border: 1px solid #DA00FF;
+                    border-radius: 50%;
+                    width: 48px;
+                    height: 48px;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    z-index: 10;
+                    background-color: white;
+                }
+
+                .left-arrow {
+                    left: 0;
+                }
+
+                .right-arrow {
+                    right: 0;
+                }
+               .alice-carousel{
+                   position: unset;
+               }
+            `}</style>
         </div>
     );
 }

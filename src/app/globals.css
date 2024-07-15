@@ -129,7 +129,7 @@ select {
 .MuiPaper-root.MuiAccordion-root::before{
   display: none;
 }
-.MuiPaper-root.MuiAccordion-root:first-of-type, .MuiPaper-root.MuiAccordion-root:last-of-type{
+.MuiPaper-root.MuiAccordion-root:first-of-type, .MuiPaper-root.MuiAccordion-root ,.MuiPaper-root.MuiAccordion-root:last-of-type{
   border-radius: 8px;
 }
 
@@ -137,4 +137,40 @@ select {
   transition-property: all ;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-duration: 300ms;
+}
+.shin {
+  position: relative;
+  overflow: hidden;
+}
+.shin:after{
+  content: '';
+  position: absolute;
+  top: -70%;
+  right: -70%;
+  bottom: -70%;
+  left: -70%;
+  background: linear-gradient(to bottom, rgba(229, 172, 142, 0), rgba(255,255,255,0.5) 50%, rgba(229, 172, 142, 0)); 
+  /* silver shin */
+  /* background: linear-gradient(to bottom, rgba(229, 172, 142, 0), rgba(255, 215, 0, 0.5) 50%, rgba(229, 172, 142, 0));   */
+ /* golden shin */
+  transform: rotateZ(145deg) translate(-5em, 7.5em);
+}
+.shin::after {
+  animation: sheen 4s infinite;
+}
+@keyframes sheen {
+  100% {
+    transform: rotateZ(145deg) translate(1em, -9em);
+  }
+}
+
+
+.progressBar > div {
+  top: unset !important;
+  background-image: linear-gradient(90deg, #DA00FF 0%, #4479CE 100%) !important;
+  box-shadow: 0px 1px 2px rgba(6, 1, 1,0.5) !important;
+  
+}
+.scroll-hide::-webkit-scrollbar { 
+  display: none;  
 }

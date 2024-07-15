@@ -1,18 +1,17 @@
 'use client'
-import React from 'react'
-import BannerImage from '../../../public/image/banner.svg'
-import Image from 'next/image'
+import React from 'react';
+import BannerImage from '../../../public/image/banner.svg';
+import Image from 'next/image';
 import { TypeAnimation } from 'react-type-animation';
 import { textSequenceLandingPage } from './constant';
 
 export default function LandingPage() {
   return (
-    <div className="h-[503px] pl-28 pr-14 flex justify-between items-center mt-16">
-      <div>
-        <div className='font-bold text-5xl text-[#091E42]'>
+    <div className="h-auto lg:h-[503px] px-8 lg:pl-28 lg:pr-14 md:px-6 flex flex-col lg:flex-row justify-between items-center lg:mt-16 mt-24">
+      <div className="lg:text-left mb-8 lg:mb-0">
+        <div className='font-bold text-2xl sm:text-2xl md:text-2xl xl:text-5xl lg:text-2xl text-[#091E42] wow animate__animated animate__fadeInUp'>
           Fund your study abroad dream {" "}
           <div>
-            <span className='mr-2.5'>with</span>
             <TypeAnimation
               sequence={textSequenceLandingPage}
               speed={80}
@@ -22,11 +21,20 @@ export default function LandingPage() {
             />
           </div>
         </div>
-        <button className="bg-custom-effect p-3 px-6 rounded-10 mt-32 text-[#FFCB45] font-bold">
-          Explore Best Loan Offers
-        </button>
+        <div className="hidden lg:block">
+          <button className="shin bg-custom-effect p-3 px-9 rounded-10 mt-32 text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom">
+            Explore Best Loan Offers
+          </button>
+        </div>
       </div>
-      <Image src={BannerImage} alt='banner' />
+      <div className="relative mt-11 lg:mt-0 flex flex-col items-center lg:items-end">
+        <Image src={BannerImage} alt='banner' className='wow animate__animated animate__fadeInUp' />
+        <div className="lg:hidden mt-20">
+          <button className="shin bg-custom-effect p-3 px-9 rounded-10  text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom">
+            Explore Best Loan Offers
+          </button>
+        </div>
+      </div>
     </div>
   );
 }

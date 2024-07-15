@@ -17,33 +17,40 @@ const FAQAccordion: React.FC<FAQAccordion> = ({ data }) => {
     (panel: string) => (event: React.SyntheticEvent, isExpanded: boolean) => {
       setExpanded(isExpanded ? panel : false);
     };
+
+  React.useEffect(() => {
+    setExpanded(false);
+  }, [data])
   return (
     <div className="flex flex-col gap-7">
       {data.map((item: any, index: number) => (
         <Accordion
           disableGutters
           elevation={0}
-          style={{ transition: "all 1000ms ease", width: "700px" }}
+          style={{ transition: "all 1000ms ease" }}
           key={index}
           expanded={expanded === `panel${index}`}
           onChange={handleChange(`panel${index}`)}
-          className={` rounded-lg py-[5.5px] border border-secondary-50`}
+          className={` rounded-lg py-[7px] border border-secondary-50 xl:w-[700px] lg:w-[700px] w-full`}
         >
           <AccordionSummary
             expandIcon={<ExpandMoreIcon />}
             aria-controls={`panel${index}bh-content`}
             id={`panel${index}bh-header`}
-
+            sx={{
+              borderBottom: expanded === `panel${index}` ? '1px solid #e6e6e6' : 'none'
+            }}
+            className=' wow animate__animated animate__fadeInUp'
           >
             <Typography
-              className={`${expanded === `panel${index}` ? "font-bold" : "font-normal"} text-[#3A3A3A] text-xl font-sarabun`}
+              className={`${expanded === `panel${index}` ? "!font-bold" : "font-normal"} text-[#3A3A3A] !font-sarabun `}
               sx={{ width: "100%", flexShrink: 0 }}
             >
               {item.title}
             </Typography>
           </AccordionSummary>
           <AccordionDetails >
-            <Typography className="text-[#3A3A3A] font-sarabun">{item.description}</Typography>
+            <Typography className="text-[#3A3A3A] !font-sarabun  wow animate__animated animate__fadeInUp  ">{item.description}</Typography>
           </AccordionDetails>
         </Accordion>
       ))}

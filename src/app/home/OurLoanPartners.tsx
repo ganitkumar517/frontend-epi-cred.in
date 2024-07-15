@@ -1,22 +1,24 @@
 import React from 'react';
 import Image from 'next/image';
 import { loanPartners } from './constant';
-import HighLighter from '../../../public/vectors/loanPartner.svg'
 import Heading from './Heading';
 import Marquee from "react-fast-marquee";
 export default function OurLoanPartners() {
   return (
-    <div className="flex justify-center flex-col text-center gap-16 py-20 w-full overflow-hidden" style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}>
+    <div className="flex justify-center flex-col text-center lg:gap-16 xl:gap-16 gap-5 lg:py-20 xl:py-20 py-10 w-full overflow-hidden" style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}>
       <Heading
         startText={"Our loan"}
         endText={"partners"}
       />
-      <div className="flex justify-evenly  ">
+      <div className="flex justify-evenly wow animate__animated animate__fadeInUp">
         <Marquee
-          speed={200}
+          speed={80}
+          pauseOnHover={true}
           gradient={true}
           gradientColor={"#F5F6F7"}
           gradientWidth={100}
+          style={{ transition: 'all 0.5s ease-in-out' }}
+
         >
           {[...loanPartners, ...loanPartners].map((partner, index) => (
             <Image
@@ -25,7 +27,7 @@ export default function OurLoanPartners() {
               alt={partner.name}
               width={170}
               height={60}
-              className="logo m-8"
+              className="logo m-8 wow animate__animated animate__fadeInUp"
             />
           ))}
         </Marquee>

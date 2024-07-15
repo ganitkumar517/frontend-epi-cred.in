@@ -117,7 +117,12 @@ select {
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
-
+.hover\:text-gradient:hover {
+  background: linear-gradient(90deg, #DA00FF 0%, #4479CE 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
 .border-gradient {
   border: double 2px transparent;
   border-radius: 8px;

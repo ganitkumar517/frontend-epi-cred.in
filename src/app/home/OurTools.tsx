@@ -84,22 +84,22 @@ const OurTools: React.FC = () => {
                             ))}
                         </div>
                     </div>
-                    <div className='relative bg-white w-full md:w-auto'>
-                        <div className={`rounded-[32px] border ${selectedToolData.id % 2 === 0 ? "border-[#4479CE]" : "border-[#DA00FF]"} w-full sm:w-[350px] h-[300px] sm:h-[400px] flex justify-between items-center flex-col text-center pt-16 sm:pt-32 pb-6 sm:pb-11`} >
-                            <div className='flex flex-col gap-4 sm:gap-6'>
-                                <h5 className='font-bold text-xl sm:text-2xl wow animate__animated animate__fadeInUp'>{selectedToolData.toolName || 'Tool Name'}</h5>
-                                <span className='text-sm sm:text-base mx-2 sm:mx-3 wow animate__animated animate__fadeInUp'>{selectedToolData.description || 'Description not available.'}</span>
+                    <div className='relative bg-white'>
+                        <div className={`rounded-[32px] border ${selectedToolData.id % 2 === 0 ? "border-[#4479CE]" : "border-[#DA00FF]"} w-[350px] h-[400px] flex justify-between items-center flex-col text-center pt-32 pb-11`} >
+                            <div className='flex flex-col gap-6'>
+                                <h5 className='font-bold text-2xl wow animate__animated animate__fadeInUp'>{selectedToolData.toolName || 'Tool Name'}</h5>
+                                <span className='text-base mx-3 wow animate__animated animate__fadeInUp'>{selectedToolData.description || 'Description not available.'}</span>
                             </div>
-                            <button className='bg-custom-effect hover:scale-105 transition-custom py-2 sm:py-3 px-4 sm:px-6 rounded-lg w-32 sm:w-44 z-50 wow animate__animated animate__fadeInUp text-white font-bold'>Calculate</button>
+                            <button className='bg-custom-effect hover:scale-105 transition-custom py-3 px-6 rounded-lg w-44 z-50 wow animate__animated animate__fadeInUp text-white font-bold'>Calculate</button>
                         </div>
-                        <div className='w-20 sm:w-36 h-20 sm:h-36 flex justify-center items-center bg-white border-gradient !rounded-full absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2'>
-                            <Image src={selectedToolData.icon} alt='icon' width={64} height={64} />
+                        <div className='w-36 h-36 flex justify-center items-center bg-white border-gradient !rounded-full absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2'>
+                            <Image src={selectedToolData.icon} alt='icon' width={86} height={100} />
                         </div>
-                        <div className='absolute bottom-0 overflow-hidden rounded-[20px] sm:rounded-[35px]'>
+                        <div className='absolute bottom-0 overflow-hidden rounded-[35px]'>
                             <Image src={selectedToolData.id % 2 === 0 ? BlueCircle : PinkCircle} alt='circle' />
                         </div>
                     </div>
-                    <div className='border w-full md:w-auto wow animate__animated animate__fadeInUp'>
+                    <div className='border wow animate__animated animate__fadeInUp'>
                         <Image src={ToolScreenShot} alt="screen-shot" />
                     </div>
                 </div>

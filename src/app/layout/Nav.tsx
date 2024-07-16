@@ -65,7 +65,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
         <ul className="list-none p-0 m-0 flex gap-6 flex-col">
             {menuItem.subItems.map((subItem, subIndex) => (
                 <li key={subIndex} className="cursor-pointer flex items-center gap-4">
-                    <Image src={'image.svg'} alt='icon' width={16} height={16} />
+                    <Image src={subItem.icon} alt='icon' width={16} height={16} />
                     <Typography sx={{ fontWeight: 'bold', color: "#111B29" }} className='!font-sarabun'>{subItem.name}</Typography>
                 </li>
             ))}
@@ -74,12 +74,12 @@ const Nav: React.FC<NavProps> = ({ children }) => {
 
     return (
         <div>
+            <div className={`${!open && open !== 0 ? "hidden" : ""} fixed top-16 left-0 right-0 bottom-0 z-50`} style={{ backgroundColor: "rgba(0, 0, 0, 0.5)" }}></div>
             <header id='nav' className={`sticky top-0 left-0 right-0 z-[50000] ${hasScrolled ? 'shadow-md' : ''} transition-all`}>
                 <div className='flex flex-wrap items-center justify-between lg:px-20 xl:px-20 px-6 md:px-12 h-[60px] bg-white'>
                     <a href="/" className="flex items-center space-x-3 rtl:space-x-reverse">
                         <Image src={Logo} alt="Logo" className="h-8" />
                     </a>
-                    {/* <div className={`${!open && open !== 0 ? "hidden" : ""} fixed top-16 left-0 right-0 bottom-0 z-0`} style={{ backgroundColor: "rgba(0, 0, 0, 0.5)" }}></div> */}
                     <div className='flex items-center gap-4 md:gap-16 lg:gap-16'>
                         <ul className="hidden font-bold xl:flex lg:flex p-4 md:p-0 mt-4 border border-gray-100 rounded-lg bg-gray-50 md:flex-row gap-10 md:mt-0 md:border-0 md:bg-white">
                             {navContent.map((menuItem, index) => (
@@ -94,7 +94,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                                 >
                                     <div className='hover:text-gradient cursor-pointer text-[#3A3A3A]'>{menuItem.name}</div>
                                     <Popper id={id} open={open === index} anchorEl={anchorEl} transition placement={"bottom"} className='z-50 ' sx={{
-                                        width: (menuItem.name === 'Resources' || menuItem.name === 'Contact') ? '295px' : '100%',
+                                        width: (menuItem.name === 'Resources' || menuItem.name === 'Contact') ? '295px' : '97.5%',
                                         p: '10px',
                                         pt: '5px',
                                         opacity: 1,
@@ -106,11 +106,11 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                                     }}>
                                         {({ TransitionProps }) => (
                                             <Fade {...TransitionProps} timeout={350}>
-                                                <Paper sx={{ width: (menuItem.name === 'Resources' || menuItem.name === 'Contact') ? '295px' : '1440px', borderRadius: '0px', mt: '10px', boxShadow: "0px 4px 38px 0px #4479CE40" }} className={`${menuItem.name === 'Resources' || menuItem.name === 'Contact' ? "p-9" : "py-9 px-40"}`}>
+                                                <Paper sx={{ width: (menuItem.name === 'Resources' || menuItem.name === 'Contact') ? '295px' : '1440px', borderRadius: '0px', mt: '10px', boxShadow: "0px 4px 38px 0px #4479CE40" }} className={`${menuItem.name === 'Resources' || menuItem.name === 'Contact' ? "p-9" : "py-9 px-40"} `}>
                                                     {menuItem.name === 'Resources' || menuItem.name === 'Contact' ? (
                                                         popperContent(menuItem)
                                                     ) : (
-                                                        <ul className="grid grid-cols-3 gap-x-44 gap-y-6 overflow-auto justify-center list-none p-0 m-0">
+                                                        <ul className={`grid grid-cols-3 gap-x-44 gap-y-6 overflow-auto justify-center list-none p-0 m-0 ${menuItem.name === 'Loans' ? "h-screen scroll-hide" : ""}`}>
                                                             {menuItem.categories ? (
                                                                 menuItem.categories.map((category, catIndex) => (
                                                                     <li key={catIndex} className="cursor-pointer">
@@ -118,7 +118,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                                                                         <ul className="list-none p-0 m-0 flex gap-6 flex-col">
                                                                             {category.subItems.map((subItem, subIndex) => (
                                                                                 <li key={subIndex} className="cursor-pointer flex items-center gap-4">
-                                                                                    <Image src={'image.svg'} alt='icon' width={16} height={16} />
+                                                                                    <Image src={subItem.icon} alt='icon' width={16} height={16} />
                                                                                     <Typography sx={{ fontWeight: 'bold', color: "#111B29" }} className='!font-sarabun'>{subItem.name}</Typography>
                                                                                 </li>
                                                                             ))}
@@ -128,7 +128,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                                                             ) : (
                                                                 menuItem.subItems.map((subItem, subIndex) => (
                                                                     <li key={subIndex} className="cursor-pointer font-bold flex items-center gap-4">
-                                                                        <Image src={'image.svg'} alt='icon' width={16} height={16} />
+                                                                        <Image src={subItem.icon} alt='icon' width={16} height={16} />
                                                                         <Typography sx={{ fontWeight: 'bold', color: "#111B29", width: "100%" }} className='!font-sarabun'>{subItem.name}</Typography>
                                                                     </li>
                                                                 ))
@@ -160,6 +160,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                                     open={drawerOpen}
                                     onClose={toggleDrawer(false)}
                                     onOpen={toggleDrawer(true)}
+                                    sx={{ width: "100%", zIndex: "500000" }}
                                 >
                                     <DrawerContent onClose={toggleDrawer(false)} />
                                 </SwipeableDrawer>

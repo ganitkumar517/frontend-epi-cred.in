@@ -138,6 +138,9 @@ select {
   border-radius: 8px;
 }
 
+.MuiPaper-root.MuiDrawer-paper{
+  width: 100% !important;
+}
 .transition-custom {
   transition-property: all ;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);

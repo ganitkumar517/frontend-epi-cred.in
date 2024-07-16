@@ -1,0 +1,103 @@
+import * as React from 'react';
+import Box from '@mui/material/Box';
+import List from '@mui/material/List';
+import Divider from '@mui/material/Divider';
+import ListItem from '@mui/material/ListItem';
+import ListItemButton from '@mui/material/ListItemButton';
+import ListItemIcon from '@mui/material/ListItemIcon';
+import ListItemText from '@mui/material/ListItemText';
+import Collapse from '@mui/material/Collapse';
+import Typography from '@mui/material/Typography';
+import Image from 'next/image';
+import Logo from '../../../public/image/Logo_&_Tagline.svg';
+import ExpandLess from '@mui/icons-material/ExpandLess';
+import ExpandMore from '@mui/icons-material/ExpandMore';
+import CloseIcon from '@mui/icons-material/Close';
+import { navContent } from './constant'; // Assuming this is where your navContent is imported from
+
+interface DrawerContentProps {
+    onClose: () => void;
+}
+
+const DrawerContent: React.FC<DrawerContentProps> = ({ onClose }) => {
+    const [openIndex, setOpenIndex] = React.useState<number | null>(null);
+
+    const handleItemClick = (index: number) => {
+        if (openIndex === index) {
+            setOpenIndex(null);
+        } else {
+            setOpenIndex(index);
+        }
+    };
+
+    return (
+        <Box
+            sx={{ width: "100%", position: "relative" }}
+            role="presentation"
+            // onClick={onClose}
+            onKeyDown={onClose}
+        >
+            <div className="py-12 px-14 flex justify-center items-center">
+                <Image src={Logo} alt="logo" />
+                <CloseIcon fontSize='large' className="text-[#091E42] w-8 h-8  absolute top-4 right-4" onClick={onClose} />
+            </div>
+            <hr></hr>
+            <div className="py-9 px-2.5 flex flex-col justify-between h-full">
+                <div>
+                    {navContent.map((menuItem, index) => (
+                        <React.Fragment key={index}>
+                            <ListItem disablePadding onClick={() => handleItemClick(index)} className={`${openIndex === index ? "border-secondary-50 border-b" : ""} p-2 pb-4 mb-6`}>
+                                <div className={`flex justify-between items-center w-full `}>
+                                    <div className='!font-sarabun text-2xl ' >{menuItem.name} </div>
+                                    {openIndex === index ? <ExpandLess fontSize='large' className='text-[#969696]' /> : <ExpandMore fontSize='large' className='text-[#969696]' />}
+                                </div>
+                            </ListItem>
+                            <Collapse in={openIndex === index} timeout="auto" unmountOnExit>
+                                <List component="div" disablePadding className='max-h-[400px] overflow-scroll'>
+                                    {menuItem.categories?.map((category, catIndex) => (
+                                        <div key={catIndex} className="px-4">
+                                            <ListItem disablePadding>
+                                                <ListItemButton>
+                                                    <Typography variant="subtitle1" sx={{ color: "#969696", fontSize: "20px !important", mb: "16px", fontFamily: 'Sarabun' }}>
+                                                        {category.name}
+                                                    </Typography>
+                                                </ListItemButton>
+                                            </ListItem>
+                                            {category.subItems.map((subItem, subIndex) => (
+                                                <ListItem key={subIndex} disablePadding>
+                                                    <ListItemButton className='flex items-center'>
+                                                        <ListItemIcon>
+                                                            <Image src={subItem.icon} alt="icon" width={20} height={20} />
+                                                        </ListItemIcon>
+                                                        <div className='!font-sarabun text-xl' >{subItem.name} </div>
+                                                    </ListItemButton>
+                                                </ListItem>
+                                            ))}
+                                        </div>
+                                    ))}
+                                    {!menuItem.categories && menuItem.subItems.map((subItem, subIndex) => (
+                                        <ListItem key={subIndex} disablePadding className="!px-4">
+                                            <ListItemButton className='flex items-center'>
+                                                <ListItemIcon>
+                                                    <Image src={subItem.icon} alt="icon" width={20} height={20} />
+                                                </ListItemIcon>
+                                                <div className='!font-sarabun text-xl' >{subItem.name} </div>
+                                            </ListItemButton>
+                                        </ListItem>
+                                    ))}
+                                </List>
+                            </Collapse>
+                        </React.Fragment>
+                    ))}
+                </div>
+                <div className='flex justify-center w-full'>
+                    <button className="shin bg-custom-effect hover:scale-105 transition-custom rounded-lg text-white text-base w-64 py-4 font-bold">
+                        Apply Now
+                    </button>
+                </div>
+            </div>
+        </Box>
+    );
+};
+
+export default DrawerContent;

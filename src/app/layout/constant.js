@@ -2,16 +2,16 @@ export const navContent = [
     {
         "name": "Our Services",
         "subItems": [
-            { "name": "Education Loan", "icon": "education_loan_icon" },
-            { "name": "Forex Card", "icon": "forex_card_icon" },
-            { "name": "Forex Transfers", "icon": "forex_transfers_icon" },
-            { "name": "Scholarships", "icon": "scholarships_icon" },
-            { "name": "Flight Tickets", "icon": "flight_tickets_icon" },
-            { "name": "Sim Card", "icon": "sim_card_icon" },
-            { "name": "Credit Card", "icon": "credit_card_icon" },
-            { "name": "Insurance", "icon": "insurance_icon" },
-            { "name": "Accommodation", "icon": "accommodation_icon" },
-            { "name": "GIC/Block Account/Bank Account", "icon": "gic_account_icon" },
+            { "name": "Education Loan", "icon": "/services/Education-icon.svg" },
+            { "name": "Forex Card", "icon": "/services/Forex-card-icon.svg" },
+            { "name": "Forex Transfers", "icon": "/services/Forex-transfer-icon.svg" },
+            { "name": "Scholarships", "icon": "/services/Scholarship-icon.svg" },
+            { "name": "Flight Tickets", "icon": "/services/Flight-tickets.svg" },
+            { "name": "Sim Card", "icon": "/services/Sim-card-icon.svg" },
+            { "name": "Credit Card", "icon": "/services/Credit-card-icon.svg" },
+            { "name": "Insurance", "icon": "/services/Insurance-icon.svg" },
+            { "name": "Accommodation", "icon": "/services/Accomdation.svg" },
+            { "name": "GIC/Block Account/Bank Account", "icon": "/services/GIC-icon.svg" },
 
         ]
     },
@@ -21,49 +21,49 @@ export const navContent = [
             {
                 "name": "ACADEMIC TOOLS",
                 "subItems": [
-                    { "name": "GPA Calculator", "icon": "gpa_calculator_icon" },
-                    { "name": "University Compare", "icon": "university_compare_icon" },
-                    { "name": "Admit Predictor", "icon": "admit_predictor_icon" },
-                    { "name": "Scholarship Predictor", "icon": "scholarship_predictor_icon" },
-                    { "name": "SOP Generator", "icon": "sop_generator_icon" },
-                    { "name": "SOP Reviewer", "icon": "sop_reviewer_icon" }
+                    { "name": "GPA Calculator", "icon": "/tools/our-tools/gpa-calculator.svg" },
+                    { "name": "University Compare", "icon": "/tools/our-tools/university-compare.svg" },
+                    { "name": "Admit Predictor", "icon": "/tools/our-tools/admit-predictor.svg" },
+                    { "name": "Scholarship Predictor", "icon": "/tools/our-tools/scholarship-predictor.svg" },
+                    { "name": "SOP Generator", "icon": "/tools/our-tools/sop-generator.svg" },
+                    { "name": "SOP Review", "icon": "/tools/our-tools/sop-review.svg" }
                 ]
             },
             {
                 "name": "TRAVEL & INSURANCE TOOLS",
                 "subItems": [
-                    { "name": "Student Packing List Generator", "icon": "packing_list_icon" },
-                    { "name": "Sim Card & Internet Rates", "icon": "sim_card_rates_icon" },
-                    { "name": "Study Visa Fees Calculator", "icon": "visa_fees_icon" },
-                    { "name": "Health Insurance Comparison", "icon": "insurance_comparison_icon" }
+                    { "name": "Student Packing List Generator", "icon": "/tools/our-tools/packing-list-generator.svg" },
+                    { "name": "International Sim Cards & Internet Rates", "icon": "/tools/our-tools/simcard.svg" },
+                    { "name": "Visa Fee Calculator", "icon": "/tools/our-tools/visa-fee-calculator.svg" },
+                    { "name": "Health Insurance Compare", "icon": "/tools/our-tools/health-insurance-compare.svg" }
                 ]
             },
             {
                 "name": "LOAN TOOLS",
                 "subItems": [
-                    { "name": "Check Loan Eligibility", "icon": "loan_eligibility_icon" },
-                    { "name": "EMI Calculator", "icon": "emi_calculator_icon" },
-                    { "name": "Interest Calculator", "icon": "interest_calculator_icon" },
-                    { "name": "Loan Repayment Calculator", "icon": "repayment_calculator_icon" },
-                    { "name": "Bank Comparison Tool", "icon": "bank_comparison_icon" },
-                    { "name": "Compare Loan Offers", "icon": "loan_offers_icon" }
+                    { "name": "Compare Loan Offers", "icon": "/tools/our-tools/compare-loan-offers.svg" },
+                    { "name": "Interest Calculator", "icon": "/tools/our-tools/interest-calculator.svg" },
+                    { "name": "Loan Repayment Calculator", "icon": "/tools/our-tools/loan-repayment-calculator.svg" },
+                    { "name": "Check Loan Eligibility", "icon": "/tools/our-tools/loan-eligibility.svg" },
+                    { "name": "EMI Calculator", "icon": "/tools/our-tools/emi-calculator.svg" },
+                    { "name": "Bank Comparison", "icon": "/tools/our-tools/bank-comparison.svg" }
                 ]
             },
             {
                 "name": "UTILITIES TOOLS",
                 "subItems": [
-                    { "name": "Currency Converter", "icon": "currency_converter_icon" },
-                    { "name": "Time Zone Converter", "icon": "time_zone_icon" },
-                    { "name": "Budget Planner", "icon": "budget_planner_icon" }
+                    { "name": "Time Zone Converter", "icon": "/tools/our-tools/time-zone.svg" },
+                    { "name": "Budget Calculator", "icon": "/tools/our-tools/budget-calculator.svg" },
+                    { "name": "Currency Converter", "icon": "/tools/our-tools/currency-converter.svg" }
                 ]
             },
             {
                 "name": "FINANCIAL PLANNING TOOLS",
                 "subItems": [
-                    { "name": "Cost of Studying Abroad", "icon": "cost_studying_icon" },
-                    { "name": "Future Earnings Calculator", "icon": "earnings_calculator_icon" },
-                    { "name": "ROI Calculator", "icon": "roi_calculator_icon" },
-                    { "name": "Cost of Living Calculator", "icon": "cost_living_icon" }
+                    { "name": "Cost of Study Abroad", "icon": "/tools/our-tools/study-abroad.svg" },
+                    { "name": "Cost of Living Abroad", "icon": "/tools/our-tools/living-abroad.svg" },
+                    { "name": "ROI Calculator", "icon": "/tools/our-tools/roi-calculator.svg" },
+                    { "name": "Future Earnings Calculator", "icon": "/tools/our-tools/future-earnings.svg" }
                 ]
             }
         ]
@@ -71,11 +71,11 @@ export const navContent = [
     {
         "name": "Resources",
         "subItems": [
-            { "name": "Blogs", "icon": "blogs_icon" },
-            { "name": "Webinars", "icon": "webinars_icon" },
-            { "name": "Offline Events", "icon": "offline_events_icon" },
-            { "name": "Forums", "icon": "forums_icon" },
-            { "name": "FAQs", "icon": "faqs_icon" }
+            { "name": "Blogs", "icon": "/vectors/blog-icon.svg" },
+            { "name": "Webinars", "icon": "/vectors/webinars-icon.svg" },
+            { "name": "Offline Events", "icon": "/vectors/offline-event-icon.svg" },
+            { "name": "Forums", "icon": "/vectors/forums-icon.svg" },
+            { "name": "FAQs", "icon": "/vectors/faq-icon.svg" }
         ]
     },
     {
@@ -84,52 +84,52 @@ export const navContent = [
             {
                 "name": "OUR LENDING PARTNERS",
                 "subItems": [
-                    { "name": "Abroad Education Loan", "icon": "abroad_loan_icon" },
-                    { "name": "Avanse Education Loan", "icon": "avanse_loan_icon" },
-                    { "name": "Incred Education Loan", "icon": "incred_loan_icon" },
-                    { "name": "HDFC Credila Education Loan", "icon": "hdfc_credila_icon" },
-                    { "name": "Axis Bank Education Loan", "icon": "axis_bank_icon" },
-                    { "name": "Auxilo Education Loan", "icon": "auxilo_loan_icon" },
-                    { "name": "Leap Finance Education Loan", "icon": "leap_finance_icon" },
-                    { "name": "ICICI Bank Study Abroad Loan", "icon": "icici_bank_icon" },
-                    { "name": "Bank Of Baroda Education Loan", "icon": "baroda_bank_icon" },
-                    { "name": "Prodigy Finance Education Loan", "icon": "prodigy_finance_icon" },
-                    { "name": "Mpower Education Loan", "icon": "mpower_loan_icon" },
-                    { "name": "CredenC Education Loan", "icon": "credenc_loan_icon" },
-                    { "name": "IDFC Education Loan", "icon": "idfc_loan_icon" },
-                    { "name": "J&K Bank Education Loan", "icon": "jk_bank_icon" },
-                    { "name": "Union Bank Of India Education Loan", "icon": "union_bank_icon" }
+                    { "name": "Abroad Education Loan", "icon": "/vectors/trending-icon.svg" },
+                    { "name": "Avanse Education Loan", "icon": "/vectors/trending-icon.svg" },
+                    { "name": "Incred Education Loan", "icon": "/vectors/trending-icon.svg" },
+                    { "name": "HDFC Credila Education Loan", "icon": "/vectors/trending-icon.svg" },
+                    { "name": "Axis Bank Education Loan", "icon": "/vectors/trending-icon.svg" },
+                    { "name": "Auxilo Education Loan", "icon": "/vectors/trending-icon.svg" },
+                    { "name": "Leap Finance Education Loan", "icon": "/vectors/trending-icon.svg" },
+                    { "name": "ICICI Bank Study Abroad Loan", "icon": "/vectors/trending-icon.svg" },
+                    { "name": "Bank Of Baroda Education Loan", "icon": "/vectors/trending-icon.svg" },
+                    { "name": "Prodigy Finance Education Loan", "icon": "/vectors/trending-icon.svg" },
+                    { "name": "Mpower Education Loan", "icon": "/vectors/trending-icon.svg" },
+                    { "name": "CredenC Education Loan", "icon": "/vectors/trending-icon.svg" },
+                    { "name": "IDFC Education Loan", "icon": "/vectors/trending-icon.svg" },
+                    { "name": "J&K Bank Education Loan", "icon": "/vectors/trending-icon.svg" },
+                    { "name": "Union Bank Of India Education Loan", "icon": "/vectors/trending-icon.svg" }
                 ]
             },
             {
                 "name": "TOP DREAM DESTINATION",
                 "subItems": [
-                    { "name": "US Student Loans", "icon": "us_student_loans_icon" },
-                    { "name": "Student Loan UK", "icon": "uk_student_loans_icon" },
-                    { "name": "Student Loan Germany", "icon": "germany_student_loans_icon" },
-                    { "name": "Student Loan Australia", "icon": "australia_student_loans_icon" },
-                    { "name": "Student Loan France", "icon": "france_student_loans_icon" },
-                    { "name": "Education Loan for Ireland", "icon": "ireland_student_loans_icon" },
-                    { "name": "Student Loan Canada", "icon": "canada_student_loans_icon" },
-                    { "name": "Education Loan New Zealand", "icon": "nz_student_loans_icon" }
+                    { "name": "US Student Loans", "icon": "/vectors/trending-icon.svg" },
+                    { "name": "Student Loan UK", "icon": "/vectors/trending-icon.svg" },
+                    { "name": "Student Loan Germany", "icon": "/vectors/trending-icon.svg" },
+                    { "name": "Student Loan Australia", "icon": "/vectors/trending-icon.svg" },
+                    { "name": "Student Loan France", "icon": "/vectors/trending-icon.svg" },
+                    { "name": "Education Loan for Ireland", "icon": "/vectors/trending-icon.svg" },
+                    { "name": "Student Loan Canada", "icon": "/vectors/trending-icon.svg" },
+                    { "name": "Education Loan New Zealand", "icon": "/vectors/trending-icon.svg" }
                 ]
             },
             {
                 "name": "EDUCATION LOAN FOR TOP COURSES",
                 "subItems": [
-                    { "name": "Education Loan for Pilot Training", "icon": "pilot_training_icon" },
-                    { "name": "Education Loan for BCA", "icon": "bca_icon" },
-                    { "name": "Education Loan for Hotel Management", "icon": "hotel_management_icon" },
-                    { "name": "Education Loan for BDS", "icon": "bds_icon" },
-                    { "name": "Education Loan for BDA", "icon": "bda_icon" },
-                    { "name": "Education Loan for MBBS", "icon": "mbbs_icon" },
-                    { "name": "Education Loan for MBA", "icon": "mba_icon" },
-                    { "name": "Education Loan for BTech", "icon": "btech_icon" },
-                    { "name": "Education Loan for BSc Nursing", "icon": "bsc_nursing_icon" },
-                    { "name": "Education Loan for CA", "icon": "ca_icon" },
-                    { "name": "Education Loan for UG/Masters/Diploma", "icon": "ug_masters_icon" },
-                    { "name": "Education Loan for PG/Masters/MBA", "icon": "pg_masters_icon" },
-                    { "name": "Education Loan for PG Diploma", "icon": "pg_diploma_icon" }
+                    { "name": "Education Loan for Pilot Training", "icon": "/vectors/trending-icon.svg" },
+                    { "name": "Education Loan for BCA", "icon": "/vectors/trending-icon.svg" },
+                    { "name": "Education Loan for Hotel Management", "icon": "/vectors/trending-icon.svg" },
+                    { "name": "Education Loan for BDS", "icon": "/vectors/trending-icon.svg" },
+                    { "name": "Education Loan for BDA", "icon": "/vectors/trending-icon.svg" },
+                    { "name": "Education Loan for MBBS", "icon": "/vectors/trending-icon.svg" },
+                    { "name": "Education Loan for MBA", "icon": "/vectors/trending-icon.svg" },
+                    { "name": "Education Loan for BTech", "icon": "/vectors/trending-icon.svg" },
+                    { "name": "Education Loan for BSc Nursing", "icon": "/vectors/trending-icon.svg" },
+                    { "name": "Education Loan for CA", "icon": "/vectors/trending-icon.svg" },
+                    { "name": "Education Loan for UG/Masters/Diploma", "icon": "/vectors/trending-icon.svg" },
+                    { "name": "Education Loan for PG/Masters/MBA", "icon": "/vectors/trending-icon.svg" },
+                    { "name": "Education Loan for PG Diploma", "icon": "/vectors/trending-icon.svg" }
                 ]
             }
         ]
@@ -137,9 +137,9 @@ export const navContent = [
     {
         "name": "Contact",
         "subItems": [
-            { "name": "WhatsApp", "icon": "whatsapp_icon" },
-            { "name": "+91 9877889609", "icon": "phone_icon" },
-            { "name": "info@epicred.in", "icon": "email_icon" }
+            { "name": "WhatsApp", "icon": "/vectors/whatsapp-icon.svg" },
+            { "name": "+91 9877889609", "icon": "/vectors/call-icon.svg" },
+            { "name": "info@epicred.in", "icon": "/vectors/mail-icon.svg" }
         ]
     }
 ]

@@ -62,7 +62,7 @@ const OurTools: React.FC = () => {
                     {toolCategories.map((category) => (
                         <div
                             key={category}
-                            className={`${selectedCategories === category ? " text-white" : 'border border-[#E6E6E6]'} py-2 sm:py-4 px-4 min-w-[218px] rounded-full bg-white text-center font-bold text-sm sm:text-base cursor-pointer`}
+                            className={`${selectedCategories === category ? " text-white font-bold" : 'border border-[#E6E6E6]'} py-2 sm:py-4 px-4 min-w-[218px] rounded-full bg-white text-center text-sm sm:text-base cursor-pointer`}
                             onClick={() => setSelectedCategories(category)}
                             style={{ background: selectedCategories === category ? "linear-gradient(180deg, #390342 0%, #021339 100%)" : "" }}
                         >

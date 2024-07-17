@@ -114,7 +114,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                                                             {menuItem.categories ? (
                                                                 menuItem.categories.map((category, catIndex) => (
                                                                     <li key={catIndex} className="cursor-pointer">
-                                                                        <Typography variant="subtitle1" sx={{ fontWeight: 'bold', color: "#97A3B7", fontSize: "12px", mb: "16px" }} className='!font-sarabun'>{category.name}</Typography>
+                                                                        <Typography variant="subtitle1" sx={{ color: "#97A3B7", fontSize: "12px", mb: "16px" }} className='!font-sarabun'>{category.name}</Typography>
                                                                         <ul className="list-none p-0 m-0 flex gap-6 flex-col">
                                                                             {category.subItems.map((subItem, subIndex) => (
                                                                                 <li key={subIndex} className="cursor-pointer flex items-center gap-4">

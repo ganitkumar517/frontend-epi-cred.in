@@ -434,7 +434,7 @@ const Footer = () => {
       <Grid container spacing={4}>
         {footerData.locations.map((location, index) => (
           <Grid item xs={12} sm={6} md={3} key={index} className=' wow animate__animated animate__fadeInUp'>
-            <Typography variant="h6" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
+            <Typography variant="h6" className="font-bold mb-2 !font-sarabun text-[#3A3A3A] flex items-center">
               <FmdGoodOutlinedIcon /> {location.city}
             </Typography>
             <Typography

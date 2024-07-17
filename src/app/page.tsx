@@ -26,8 +26,8 @@ export default function Home() {
     <div>
       <Nav>
         <LandingPage />
+        <Footer />
       </Nav>
-      <Footer />
     </div>
   );
 }

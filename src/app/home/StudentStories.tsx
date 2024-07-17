@@ -73,8 +73,8 @@ export default function StudentStories() {
         setPlayingVideoIndex(null);
     };
     const carouselContent = studentReviews.map((item, index) => (
-        <div key={index} className='border-gradient h-[413px] w-full max-w-[570px] flex justify-between gap-6 items-center text-black p-3 mx-auto wow animate__animated animate__fadeInUp mobile-carousel-item'>
-            <div className='h-full relative w-[300px] cursor-pointer border border-neutral-200 rounded-lg transition-all'>
+        <div key={index} className='overflow-hidden border-gradient h-[413px] w-full max-w-[570px] flex justify-between gap-6 items-center text-black p-3 mx-auto wow animate__animated animate__fadeInUp mobile-carousel-item'>
+            <div className='z-10 h-full relative w-[300px] cursor-pointer border border-neutral-200 rounded-lg transition-all'>
                 <video
                     ref={(el: any) => videoRefs.current[index] = el}
                     id={`video-${index}`}
@@ -108,14 +108,16 @@ export default function StudentStories() {
                     </div>
                 )}
             </div>
-            <div className='flex flex-col gap-6 relative max-w-[180px] max-h-[264px]'>
-                <div className='flex flex-col gap-4 text-center text-black'>
-                    <Image src={DoubleCotIcon} alt="cots" />
-                    <p className='text-base text-start'>{item.description}</p>
-                </div>
+            <div className='flex flex-col justify-between gap-6 max-w-[180px] h-full pb-3 pt-16'>
                 <div>
-                    <div className='text-base'>Loan amount</div>
-                    <div className='text-gradient font-bold text-base'>{item.amount}</div>
+                    <div className='flex flex-col gap-4 text-center text-black'>
+                        <Image src={DoubleCotIcon} alt="cots" />
+                        <p className='text-base text-start'>{item.description}</p>
+                    </div>
+                    <div>
+                        <div className='text-base'>Loan amount</div>
+                        <div className='text-gradient font-bold text-base'>{item.amount}</div>
+                    </div>
                 </div>
                 <div className='flex justify-between items-center gap-10'>
                     <div className='flex items-center gap-4'>
@@ -126,7 +128,7 @@ export default function StudentStories() {
                         </div>
                     </div>
                 </div>
-                <Image src={CircleHighlighter} alt='circle' className='absolute -bottom-10 -left-10' />
+                <Image src={CircleHighlighter} alt='circle' className='absolute -bottom-20 right-0 h-[396px] w-[301px]' />
             </div>
         </div>
     ));

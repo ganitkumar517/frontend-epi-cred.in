@@ -81,7 +81,7 @@ const HowItWorksDesktop: React.FC = () => {
               alt: "Loan Eligibility",
               description: "Check loan eligibility",
               divStyle: "-ml-7",
-              textGradient: "linear-gradient(90deg, #943DAB 2.31%, #4479CE 844.04%)",
+              textGradient: "linear-gradient(90deg, #DA00FF 50%, #4479CE 785.86%)",
             },
             {
               image: experts,

@@ -447,7 +447,7 @@ const Footer = () => {
         ))}
       </Grid>
       <hr className="bg-[#3A3A3A] my-12  wow animate__animated animate__fadeInUp"></hr>
-      <Grid item xs={12} sm={6} md={2} className="flex gap-6 text-[#02347D] pb">
+      <Grid item xs={12} sm={6} md={2} className="flex gap-6 text-[#02347D] justify-center">
         <Typography className="cursor-pointer hover:underline !font-sarabun  wow animate__animated animate__fadeInUp">
           Terms & Conditions
         </Typography>

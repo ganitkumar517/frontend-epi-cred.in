@@ -15,7 +15,7 @@ import { ArrowBackIos, ArrowForwardIos } from '@mui/icons-material';
 const responsive = {
     0: { items: 1 },
     767: { items: 1 },
-    1024: { items: 2 },
+    1024: { items: 1 },
     1400: { items: 2 }
 };
 

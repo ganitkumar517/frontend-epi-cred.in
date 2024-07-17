@@ -255,7 +255,7 @@ const Footer = () => {
               </span>
             </div>
           </div>
-          <Grid item xs={12} sm={6} md={8} container spacing={3} sx={{ rowGap: '64px' }}>
+          <Grid item xs={12} sm={6} md={8} container spacing={3}>
             <Grid item xs={12} className=' wow animate__animated animate__fadeInUp' sm={6} md={4} >
               <Typography variant="h6" className="font-bold mb-2 !font-sarabun text-[#3A3A3A] ">
                 Company

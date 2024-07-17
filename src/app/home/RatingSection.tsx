@@ -68,13 +68,13 @@ const RatingSection: React.FC<RatingSectionProps> = ({ number, numberText, descr
 
     return (
         <div>
-            <div className='font-bold xl:text-2xl lg:text-2xl text-xl'>
-                <div className='rating xl:text-4xl lg:text-4xl text-2xl'>
+            <div className='font-bold xl:text-2xl lg:text-2xl text-2xl'>
+                <div className='rating xl:text-4xl lg:text-4xl text-3xl'>
                     {calculation === "0" ? number : calculation}
                 </div>
                 <div>{numberText}</div>
             </div>
-            <span className='xl:text-base lg:text-base text-xs mt-5'>{description}</span>
+            <span className='xl:text-base lg:text-base text-base mt-5'>{description}</span>
         </div>
     );
 }

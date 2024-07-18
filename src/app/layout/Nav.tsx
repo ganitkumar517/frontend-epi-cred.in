@@ -61,9 +61,9 @@ const Nav: React.FC<NavProps> = ({ children }) => {
         setDrawerOpen(open);
     };
     const id = open !== null ? `spring-popper-${open}` : undefined;
-    const popperContent = (menuItem) => (
+    const popperContent = (menuItem: any) => (
         <ul className="list-none p-0 m-0 flex gap-6 flex-col">
-            {menuItem.subItems.map((subItem, subIndex) => (
+            {menuItem.subItems.map((subItem: any, subIndex: number) => (
                 <li key={subIndex} className="cursor-pointer flex items-center gap-4">
                     <Image src={subItem.icon} alt='icon' width={16} height={16} />
                     <Typography sx={{ fontWeight: 'bold', color: "#111B29" }} className='!font-sarabun'>{subItem.name}</Typography>

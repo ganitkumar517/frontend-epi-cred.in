@@ -16,7 +16,7 @@ import CloseIcon from '@mui/icons-material/Close';
 import { navContent } from './constant'; // Assuming this is where your navContent is imported from
 
 interface DrawerContentProps {
-    onClose: () => void;
+    onClose: (event: React.KeyboardEvent | React.MouseEvent) => void;
 }
 
 const DrawerContent: React.FC<DrawerContentProps> = ({ onClose }) => {

@@ -84,7 +84,7 @@ const Footer = () => {
             </div>
           </div>
         </Grid>
-        <Grid item xs={12} sm={6} md={8} container spacing={3} sx={{ rowGap: '64px' }}
+        <Grid item xs={12} sm={6} md={8} container spacing={3}
           sx={{
             display: {
               xs: 'none',

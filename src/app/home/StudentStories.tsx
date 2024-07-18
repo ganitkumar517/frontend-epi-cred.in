@@ -2,6 +2,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import AliceCarousel from 'react-alice-carousel';
+// import AliceCarousel, { RenderPrevButtonProps, RenderNextButtonProps } from 'react-alice-carousel';
 import 'react-alice-carousel/lib/alice-carousel.css';
 import { studentReviews } from './constant';
 import StudentPic from '../../../public/image/student.png';
@@ -18,23 +19,33 @@ const responsive = {
     1024: { items: 1 },
     1400: { items: 2 }
 };
-
-const CustomLeftArrow: React.FC<{ onClick: () => void }> = ({ onClick }) => {
+type ArrowProps = {
+    isDisabled?: boolean;
+    onClick?: () => void;
+};
+const CustomLeftArrow: React.FC<ArrowProps> = ({ isDisabled, onClick }) => {
     return (
-        <button onClick={onClick} className='custom-arrow left-arrow pl-3 ml-2 sm:ml-4 '>
+        <button
+            onClick={isDisabled ? undefined : onClick}
+            className='custom-arrow left-arrow pl-3 ml-2 sm:ml-4'
+            disabled={isDisabled}
+        >
             <ArrowBackIos className='w-3 h-6 text-[#DA00FF]' />
         </button>
     );
 };
 
-const CustomRightArrow: React.FC<{ onClick: () => void }> = ({ onClick }) => {
+const CustomRightArrow: React.FC<ArrowProps> = ({ isDisabled, onClick }) => {
     return (
-        <button onClick={onClick} className='custom-arrow right-arrow mr-2 sm:mr-4 '>
+        <button
+            onClick={isDisabled ? undefined : onClick}
+            className='custom-arrow right-arrow mr-2 sm:mr-4'
+            disabled={isDisabled}
+        >
             <ArrowForwardIos className='w-3 h-6 text-[#DA00FF]' />
         </button>
     );
 };
-
 export default function StudentStories() {
     const [playingVideoIndex, setPlayingVideoIndex] = useState<number | null>(null);
     const [isFullScreen, setIsFullScreen] = useState(false);
@@ -146,8 +157,12 @@ export default function StudentStories() {
                         responsive={responsive}
                         infinite
                         disableButtonsControls={screenWidth < 768}
-                        renderPrevButton={({ onClick }: { onClick: () => void }) => <CustomLeftArrow onClick={onClick} />}
-                        renderNextButton={({ onClick }: { onClick: () => void }) => <CustomRightArrow onClick={onClick} />}
+                        renderPrevButton={({ isDisabled }) => (
+                            <CustomLeftArrow isDisabled={isDisabled} onClick={() => { }} />
+                        )}
+                        renderNextButton={({ isDisabled }) => (
+                            <CustomRightArrow isDisabled={isDisabled} onClick={() => { }} />
+                        )}
                     />
                 </div>
             </div>

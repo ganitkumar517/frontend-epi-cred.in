@@ -5,7 +5,7 @@ interface RatingSectionProps {
     number: string;
     numberText: string;
     description: string;
-    sectionRef: {}[]
+    sectionRef: React.RefObject<HTMLDivElement>;
 }
 
 const RatingSection: React.FC<RatingSectionProps> = ({ number, numberText, description, sectionRef }) => {

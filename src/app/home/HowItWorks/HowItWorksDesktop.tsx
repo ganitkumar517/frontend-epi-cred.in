@@ -12,7 +12,6 @@ import greyCoin3 from "../../../../public/HowItWorks/greyCoin3.svg";
 import greyCoin4 from "../../../../public/HowItWorks/greyCoin4.svg";
 import greyCoin5 from "../../../../public/HowItWorks/greyCoin5.svg";
 import greenIcon from "../../../../public/HowItWorks/greenTick.svg";
-import Arrow from "../../../../public/HowItWorks/rightArrow.svg";
 
 interface CardProps {
   image: string;

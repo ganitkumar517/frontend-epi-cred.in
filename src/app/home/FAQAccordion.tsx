@@ -8,7 +8,7 @@ import Typography from '@mui/material/Typography';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 
 interface FAQAccordion {
-  data: {}[];
+  data: any;
 }
 const FAQAccordion: React.FC<FAQAccordion> = ({ data }) => {
   const [expanded, setExpanded] = React.useState<string | false>(false);

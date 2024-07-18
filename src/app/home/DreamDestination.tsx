@@ -7,7 +7,12 @@ import AliceCarousel from 'react-alice-carousel';
 import 'react-alice-carousel/lib/alice-carousel.css';
 
 export default function DreamDestination() {
-    const renderCountryCard = (country, index) => (
+    interface Country {
+        image: string;
+        name: string;
+    }
+
+    const renderCountryCard = (country: Country, index: number) => (
         <div key={index} className='relative hover:scale-105 transition-custom hover:shadow-large rounded-3xl overflow-hidden'>
             <Image
                 src={country.image}

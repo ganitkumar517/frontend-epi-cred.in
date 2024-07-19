@@ -1,0 +1,133 @@
+import React, { useState } from 'react';
+import { Formik, Form, Field } from 'formik';
+import * as Yup from 'yup';
+import {
+    TextField,
+    Button,
+    Checkbox,
+    FormControlLabel,
+    IconButton,
+    InputAdornment,
+    Box,
+    Typography,
+    Grid
+} from '@mui/material';
+import { Visibility, VisibilityOff } from '@mui/icons-material';
+import GoogleIcon from '../../../public/auth/googleLogo.svg'
+import Image from 'next/image';
+
+const SignupSchema = Yup.object().shape({
+    email: Yup.string().email('Invalid email').required('Required'),
+    password: Yup.string()
+        .min(8, 'Password must be at least 8 characters')
+        .required('Required'),
+    mobileNumber: Yup.string()
+        .matches(/^[0-9]{10}$/, 'Mobile number must be 10 digits')
+        .required('Required'),
+    rememberMe: Yup.boolean(),
+});
+
+function SignUpForm() {
+    const [showPassword, setShowPassword] = useState(false);
+
+    const handleSubmit = (values, { setSubmitting }) => {
+        alert(JSON.stringify(values, null, 2));
+        setSubmitting(false);
+    };
+
+
+    return (
+        <Box sx={{ maxWidth: 400, margin: 'auto', padding: 2 }}>
+            <Formik
+                initialValues={{
+                    email: '',
+                    password: '',
+                    mobileNumber: '',
+                    rememberMe: false,
+                }}
+                validationSchema={SignupSchema}
+                onSubmit={handleSubmit}
+            >
+                {({ errors, touched, isSubmitting }) => (
+                    <Form className="form-container sign-in-container">
+                        <div className='flex flex-col gap-6 w-[420px]'>
+                            <div className='flex flex-col gap-6'>
+                                <div className='text-[#525252] flex flex-col gap-3'>
+                                    <div className='font-bold text-4xl'>Welcome Back !</div>
+                                    <div>Enter your details to access your account </div>
+                                </div>
+                                <div className='flex flex-col gap-6'>
+                                    <button className='flex py-3 w-full justify-center items-center gap-3 border border-[#E8E8E8] rounded-md'>
+                                        <Image src={GoogleIcon} alt='googleIcon' />
+                                        Continue with Google
+                                    </button>
+                                    <div className='text-[#A1A1A1]'>------------- or Log in with Email -------------</div>
+                                </div>
+                            </div>
+                            <Grid item xs={12} className='w-full text-start h-20'>
+                                <label className='mb-1  wow animate__animated animate__fadeInUp text-[#828282]'>Name</label>
+                                <Field
+                                    as={TextField}
+                                    fullWidth
+                                    margin="normal"
+                                    name="email"
+                                    placeholder="mail@abc.com"
+                                    error={touched.email && errors.email}
+                                    helperText={touched.email && errors.email}
+                                />
+                            </Grid>
+                            <Grid item xs={12} className='w-full text-start h-20'>
+                                <label className='mb-1  wow animate__animated animate__fadeInUp text-[#828282]'>Password</label>
+                                <Field
+                                    as={TextField}
+                                    fullWidth
+                                    margin="normal"
+                                    name="password"
+                                    placeholder="Enter Your Password"
+                                    type={showPassword ? 'text' : 'password'}
+                                    error={touched.password && errors.password}
+                                    helperText={touched.password && errors.password}
+                                    InputProps={{
+                                        endAdornment: (
+                                            <InputAdornment position="end">
+                                                <IconButton
+                                                    onClick={() => setShowPassword(!showPassword)}
+                                                    edge="end"
+                                                >
+                                                    {showPassword ? <VisibilityOff /> : <Visibility />}
+                                                </IconButton>
+                                            </InputAdornment>
+                                        ),
+                                    }}
+                                />
+                            </Grid>
+                            <div className='w-full text-center flex justify-between text-[#828282] !text-xs'>
+                                <FormControlLabel
+                                    control={<Field as={Checkbox} name="rememberMe" color="primary" />}
+                                    label="Remember me"
+                                    className='scale-75 -ml-7'
+                                />
+                                <button className='text-[#4479CE] font-semibold'>Forgot Password?</button>
+                            </div>
+                            <button
+                                className='py-3 bg-custom-effect text-white w-full rounded-lg font-bold'
+                                type="submit"
+                                color="primary"
+                                disabled={isSubmitting}
+                            >
+                                Sign In
+                            </button>
+                        </div>
+                    </Form>
+                )}
+            </Formik>
+            <style>{`
+            .MuiFormControl-root.MuiTextField-root{
+            margin-top: 0px;
+            }
+            `}</style>
+        </Box>
+    );
+}
+
+export default SignUpForm;

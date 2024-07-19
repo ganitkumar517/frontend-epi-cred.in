@@ -3,18 +3,17 @@ import { Formik, Form, Field } from 'formik';
 import * as Yup from 'yup';
 import {
     TextField,
-    Button,
     Checkbox,
     FormControlLabel,
     IconButton,
     InputAdornment,
     Box,
-    Typography,
     Grid
 } from '@mui/material';
 import { Visibility, VisibilityOff } from '@mui/icons-material';
 import GoogleIcon from '../../../public/auth/googleLogo.svg'
 import Image from 'next/image';
+import ForgotPasswordForm from './ForgotPasswordForm'; // Import the new component
 
 const SignupSchema = Yup.object().shape({
     email: Yup.string().email('Invalid email').required('Required'),
@@ -26,12 +25,16 @@ const SignupSchema = Yup.object().shape({
 
 function SignUpForm() {
     const [showPassword, setShowPassword] = useState(false);
+    const [showForgotPassword, setShowForgotPassword] = useState(false);
 
     const handleSubmit = (values, { setSubmitting }) => {
         alert(JSON.stringify(values, null, 2));
         setSubmitting(false);
     };
 
+    if (showForgotPassword) {
+        return <ForgotPasswordForm onBack={() => setShowForgotPassword(false)} />;
+    }
 
     return (
         <Box sx={{ maxWidth: 400, margin: 'auto', padding: 2 }}>
@@ -61,7 +64,7 @@ function SignUpForm() {
                                 </div>
                             </div>
                             <Grid item xs={12} className='w-full text-start h-20'>
-                                <label className='mb-1  wow animate__animated animate__fadeInUp text-[#828282]'>Name</label>
+                                <label className='mb-1 wow animate__animated animate__fadeInUp text-[#828282]'>Email</label>
                                 <Field
                                     as={TextField}
                                     fullWidth
@@ -73,7 +76,7 @@ function SignUpForm() {
                                 />
                             </Grid>
                             <Grid item xs={12} className='w-full text-start h-20'>
-                                <label className='mb-1  wow animate__animated animate__fadeInUp text-[#828282]'>Password</label>
+                                <label className='mb-1 wow animate__animated animate__fadeInUp text-[#828282]'>Password</label>
                                 <Field
                                     as={TextField}
                                     fullWidth
@@ -103,7 +106,7 @@ function SignUpForm() {
                                     label="Remember me"
                                     className='scale-75 -ml-7'
                                 />
-                                <button className='text-[#4479CE] font-semibold'>Forgot Password?</button>
+                                <button type="button" onClick={() => setShowForgotPassword(true)} className='text-[#4479CE] font-semibold'>Forgot Password?</button>
                             </div>
                             <button
                                 className='py-3 bg-custom-effect text-white w-full rounded-lg font-bold'

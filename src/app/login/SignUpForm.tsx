@@ -72,7 +72,7 @@ function SignUpForm() {
                                     <div>Enter your details to start your dream journey </div>
                                 </div>
                                 <div className='flex flex-col gap-6'>
-                                    <button className='flex py-3 w-full justify-center items-center gap-3 border border-[#E8E8E8] rounded-md'>
+                                    <button type='button' className='flex py-3 w-full justify-center items-center gap-3 border border-[#E8E8E8] rounded-md'>
                                         <Image src={GoogleIcon} alt='googleIcon' />
                                         Continue with Google
                                     </button>

@@ -21,9 +21,6 @@ const SignupSchema = Yup.object().shape({
     password: Yup.string()
         .min(8, 'Password must be at least 8 characters')
         .required('Required'),
-    mobileNumber: Yup.string()
-        .matches(/^[0-9]{10}$/, 'Mobile number must be 10 digits')
-        .required('Required'),
     rememberMe: Yup.boolean(),
 });
 
@@ -42,7 +39,6 @@ function SignUpForm() {
                 initialValues={{
                     email: '',
                     password: '',
-                    mobileNumber: '',
                     rememberMe: false,
                 }}
                 validationSchema={SignupSchema}
@@ -57,7 +53,7 @@ function SignUpForm() {
                                     <div>Enter your details to access your account </div>
                                 </div>
                                 <div className='flex flex-col gap-6'>
-                                    <button className='flex py-3 w-full justify-center items-center gap-3 border border-[#E8E8E8] rounded-md'>
+                                    <button type='button' className='flex py-3 w-full justify-center items-center gap-3 border border-[#E8E8E8] rounded-md'>
                                         <Image src={GoogleIcon} alt='googleIcon' />
                                         Continue with Google
                                     </button>

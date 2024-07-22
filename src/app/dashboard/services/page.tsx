@@ -1,10 +1,16 @@
 import ValidationAndSuspense from '@/app/utils/ValidationAndSuspense'
 import React from 'react'
+import SideBarNav from '../layout/SideBarNav'
+import DashboardNav from '../layout/DashboardNav'
+import Services from './Services'
 
 export default function page() {
     return (
         <ValidationAndSuspense path="/dashboard/services">
-            <div>service</div>
+            <SideBarNav>
+                <DashboardNav />
+                <Services />
+            </SideBarNav>
         </ValidationAndSuspense>
     )
 }

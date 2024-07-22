@@ -5,13 +5,14 @@ import Image from 'next/image';
 import Logo from '../../../../public/dashboard/mobile-logo.svg'
 import LogoutIcon from '../../../../public/dashboard/logout.svg'
 import { useRouter } from 'next/navigation';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 export default function SideBarNav({ children }: { children: React.ReactNode }) {
     const [userRole, setUserRole] = useState('User');
     const router = useRouter()
     const location = useLocation();
-    console.log(router, "this is gamr")
+    const navigate = useNavigate();
+
     return (
         <div className='flex'>
             <div className="fixed top-6 bottom-6 w-56 flex flex-col justify-between items-center px-10 py-12 rounded-3xl text-[#FFFFFF80]" style={{ background: "linear-gradient(180deg, #390342 0%, #021339 100%)", marginLeft: "32px" }}>
@@ -27,8 +28,8 @@ export default function SideBarNav({ children }: { children: React.ReactNode }) 
                                     key={idx}
                                     className={`flex items-center gap-2 hover:text-white ${location.pathname === route.path ? 'text-white' : ''}`}
                                     onClick={() => {
-                                        router.push(route.path)
-                                        // location.reload()
+                                        navigate(route.path)
+                                        window.location.reload()
                                     }}
                                 >
                                     <Image src={route.icon} alt='icons' width={20} height={20} className='text-[#FFFFFF80]' />

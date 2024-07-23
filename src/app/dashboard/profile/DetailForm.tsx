@@ -2,8 +2,7 @@
 import React, { useState } from 'react';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
-import { Box, Tab, Tabs, TextField, Typography, Container, Paper, Button, Grid, FormControl, Select, MenuItem } from '@mui/material';
-import { styled } from '@mui/system';
+import { Box, Tab, Tabs, TextField, Grid, FormControl, Select, MenuItem } from '@mui/material';
 import EditIcon from '../../../../public/dashboard/lucide_edit.svg'
 import Image from 'next/image';
 
@@ -72,7 +71,7 @@ const DetailForm = () => {
             courseDuration: '2',
             courseName: 'Business & Management',
             aptitudeExam: 'Not taken',
-            languageExam: 'Not Taken',
+            languageExam: 'Not taken',
         },
         validationSchema: validationSchemaAcademic,
         onSubmit: (values) => {
@@ -92,35 +91,6 @@ const DetailForm = () => {
 
     );
 
-    const StyledForm = styled('form')({
-        '& label': {
-            color: '#969696',
-        },
-        '& .MuiOutlinedInput-root': {
-            '& .MuiOutlinedInput-notchedOutline': {
-                border: "none",
-                boxShadow: "2px 2px 2px 0px #DA00FF1A, -1px -1px 2px 0px #DA00FF33",
-                borderRadius: "8px",
-                color: "#4479ce",
-                fontFamily: "Sarabun, sans-serif !important",
-            },
-            '&:hover .MuiOutlinedInput-notchedOutline': {
-                border: editMode ? "1px solid #DA00FF" : "none",
-                boxShadow: "2px 2px 4px 0px #DA00FF1A, -1px -1px 4px 0px #DA00FF33",
-                borderRadius: "8px",
-                color: "#4479ce",
-                fontFamily: "Sarabun, sans-serif !important",
-            },
-            '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
-                border: editMode ? "1px solid #DA00FF" : "none",
-                boxShadow: "2px 2px 4px 0px #DA00FF1A, -1px -1px 4px 0px #DA00FF33",
-                borderRadius: "8px",
-                color: "#4479ce",
-                fontFamily: "Sarabun, sans-serif !important",
-
-            },
-        },
-    });
     return (
         <div className='mt-8'>
             <div>
@@ -137,10 +107,10 @@ const DetailForm = () => {
                     </div>
                 </div>
                 {tabValue === 0 && (
-                    <StyledForm component="form" className='detailForm' onSubmit={formikPersonal.handleSubmit} sx={{ mt: 3 }}>
+                    <Box component="form" className='detailForm' onSubmit={formikPersonal.handleSubmit} sx={{ mt: 3 }}>
                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px' }}>
                             <div style={{ flex: '0 0 calc(50% - 8px)', flexDirection: "row", display: "flex", gap: "12px" }}>
-                                <div>
+                                <div className='w-full'>
                                     <label htmlFor="firstName">First Name</label>
                                     <TextField
                                         disabled={!editMode}
@@ -153,7 +123,7 @@ const DetailForm = () => {
                                         helperText={formikPersonal.touched.firstName && formikPersonal.errors.firstName}
                                     />
                                 </div>
-                                <div>
+                                <div className='w-full'>
                                     <label htmlFor="surname">Surname</label>
                                     <TextField
                                         disabled={!editMode}
@@ -233,6 +203,7 @@ const DetailForm = () => {
                                     fullWidth
                                     id="dateOfBirth"
                                     name="dateOfBirth"
+                                    type="date"
                                     value={formikPersonal.values.dateOfBirth}
                                     onChange={formikPersonal.handleChange}
                                     error={formikPersonal.touched.dateOfBirth && Boolean(formikPersonal.errors.dateOfBirth)}
@@ -241,7 +212,7 @@ const DetailForm = () => {
                             </div>
                             <div style={{ flex: '0 0 calc(50% - 8px)' }}>
                                 <label htmlFor="gender">Gender</label>
-                                <TextField
+                                <Select
                                     disabled={!editMode}
                                     fullWidth
                                     id="gender"
@@ -250,24 +221,31 @@ const DetailForm = () => {
                                     onChange={formikPersonal.handleChange}
                                     error={formikPersonal.touched.gender && Boolean(formikPersonal.errors.gender)}
                                     helperText={formikPersonal.touched.gender && formikPersonal.errors.gender}
-                                />
+                                >
+                                    <MenuItem value={"Male"}>Male</MenuItem>
+                                    <MenuItem value={"Female"}>Female</MenuItem>
+                                </Select>
                             </div>
                             <div style={{ flex: '0 0 calc(50% - 8px)' }}>
                                 <label htmlFor="educationLevel">Education Level</label>
-                                <TextField
+                                <Select
                                     disabled={!editMode}
                                     fullWidth
                                     id="educationLevel"
                                     name="educationLevel"
                                     value={formikPersonal.values.educationLevel}
                                     onChange={formikPersonal.handleChange}
-                                    error={formikPersonal.touched.educationLevel && Boolean(formikPersonal.errors.educationLevel)}
                                     helperText={formikPersonal.touched.educationLevel && formikPersonal.errors.educationLevel}
-                                />
+                                    error={formikPersonal.touched.educationLevel && Boolean(formikPersonal.errors.educationLevel)}
+                                >
+                                    <MenuItem value={"Graduate"}>Graduate</MenuItem>
+                                    <MenuItem value={"Post Graduate/Masters"}>Post Graduate/Masters</MenuItem>
+                                    <MenuItem value={"PHD"}>PHD</MenuItem>
+                                </Select>
                             </div>
                             <div style={{ flex: '0 0 calc(50% - 8px)' }}>
                                 <label htmlFor="country">Country</label>
-                                <TextField
+                                <Select
                                     disabled={!editMode}
                                     fullWidth
                                     id="country"
@@ -276,17 +254,21 @@ const DetailForm = () => {
                                     onChange={formikPersonal.handleChange}
                                     error={formikPersonal.touched.country && Boolean(formikPersonal.errors.country)}
                                     helperText={formikPersonal.touched.country && formikPersonal.errors.country}
-                                />
+                                >
+                                    <MenuItem value={"India"}>India</MenuItem>
+                                    <MenuItem value={"USA"}>USA</MenuItem>
+                                    <MenuItem value={"UK"}>UK</MenuItem>
+                                </Select>
                             </div>
                         </div>
                         {editMode && (
                             <Box mt={4}>
                                 <button type="submit" className='bg-custom-effect text-white py-3 w-32 rounded-lg' onClick={() => setEditMode(!editMode)}>Submit</button>
                             </Box>)}
-                    </StyledForm>
+                    </Box>
                 )}
                 {tabValue === 1 && (
-                    <StyledForm component="form" className='detailForm' onSubmit={formikAcademic.handleSubmit} sx={{ mt: 3 }}>
+                    <Box component="form" className='detailForm' onSubmit={formikAcademic.handleSubmit} sx={{ mt: 3 }}>
                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px' }}>
                             <div style={{ flex: '0 0 calc(50% - 8px)' }}>
                                 <label htmlFor="admissionStatus">Admission Status</label>
@@ -368,7 +350,7 @@ const DetailForm = () => {
                             </div>
                             <div style={{ flex: '0 0 calc(50% - 8px)' }}>
                                 <label htmlFor="aptitudeExam">Aptitude Exam Taken</label>
-                                <TextField
+                                <Select
                                     disabled={!editMode}
                                     fullWidth
                                     id="aptitudeExam"
@@ -377,11 +359,16 @@ const DetailForm = () => {
                                     onChange={formikAcademic.handleChange}
                                     error={formikAcademic.touched.aptitudeExam && Boolean(formikAcademic.errors.aptitudeExam)}
                                     helperText={formikAcademic.touched.aptitudeExam && formikAcademic.errors.aptitudeExam}
-                                />
+                                >
+                                    <MenuItem value={"Not taken"}>Not taken</MenuItem>
+                                    <MenuItem value={"GRE"}>GRE</MenuItem>
+                                    <MenuItem value={"GMAT"}>GMAT</MenuItem>
+                                    <MenuItem value={"Both"}>Both</MenuItem>
+                                </Select>
                             </div>
                             <div style={{ flex: '0 0 calc(50% - 8px)' }}>
                                 <label htmlFor="languageExam">Language Exam Taken</label>
-                                <TextField
+                                <Select
                                     disabled={!editMode}
                                     fullWidth
                                     id="languageExam"
@@ -390,16 +377,52 @@ const DetailForm = () => {
                                     onChange={formikAcademic.handleChange}
                                     error={formikAcademic.touched.languageExam && Boolean(formikAcademic.errors.languageExam)}
                                     helperText={formikAcademic.touched.languageExam && formikAcademic.errors.languageExam}
-                                />
+                                >
+                                    <MenuItem value={"Not taken"}>Not taken</MenuItem>
+                                    <MenuItem value={"IELTS"}>IELTS</MenuItem>
+                                    <MenuItem value={"PTE"}>PTE</MenuItem>
+                                    <MenuItem value={"Both"}>Both</MenuItem>
+                                </Select>
                             </div>
                         </div>
                         {editMode && (
                             <Box mt={4}>
                                 <button type="submit" className='bg-custom-effect text-white py-3 w-32 rounded-lg' onClick={() => setEditMode(!editMode)}>Submit</button>
                             </Box>)}
-                    </StyledForm>
+                    </Box>
                 )}
             </div>
+            <style>{`
+                .detailForm label {
+                    color: #969696;
+              }
+
+                .detailForm .MuiOutlinedInput-root .MuiInputBase-input {
+                    color: #4479CE !important;
+              }
+
+                .detailForm .MuiOutlinedInput-root .MuiOutlinedInput-notchedOutline {
+                border: none;
+                box-shadow: 2px 2px 2px 0px #DA00FF1A, -1px -1px 2px 0px #DA00FF33;
+                border-radius: 8px;
+                font-family: Sarabun, sans-serif !important;
+               }
+
+                .detailForm .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+                border: ${editMode ? "1px solid #DA00FF" : "none"};
+                box-shadow: 2px 2px 4px 0px #DA00FF1A, -1px -1px 4px 0px #DA00FF33;
+                border-radius: 8px;
+                font-family: Sarabun, sans-serif !important;
+                }
+
+                .detailForm .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+                border: ${editMode ? "1px solid #DA00FF" : "none"};
+                box-shadow: 2px 2px 4px 0px #DA00FF1A, -1px -1px 4px 0px #DA00FF33;
+                border-radius: 8px;
+                font-family: Sarabun, sans-serif !important;
+               }
+
+            `}</style>
         </div>
     );
 };

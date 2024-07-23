@@ -1,0 +1,407 @@
+'use client'
+import React, { useState } from 'react';
+import { useFormik } from 'formik';
+import * as Yup from 'yup';
+import { Box, Tab, Tabs, TextField, Typography, Container, Paper, Button, Grid, FormControl, Select, MenuItem } from '@mui/material';
+import { styled } from '@mui/system';
+import EditIcon from '../../../../public/dashboard/lucide_edit.svg'
+import Image from 'next/image';
+
+
+const validationSchemaPersonal = Yup.object({
+    firstName: Yup.string().required('Required'),
+    surname: Yup.string().required('Required'),
+    email: Yup.string().email('Invalid email format').required('Required'),
+    pincode: Yup.string().required('Required'),
+    phoneNumber: Yup.string().required('Required'),
+    dateOfBirth: Yup.date().required('Required'),
+    gender: Yup.string().required('Required'),
+    educationLevel: Yup.string().required('Required'),
+    country: Yup.string().required('Required'),
+});
+
+const validationSchemaAcademic = Yup.object({
+    admissionStatus: Yup.string().required('Required'),
+    previousDegreeMarks: Yup.number().required('Required').min(0).max(100),
+    courseType: Yup.string().required('Required'),
+    university: Yup.string().required('Required'),
+    courseDuration: Yup.number().required('Required').min(1),
+    courseName: Yup.string().required('Required'),
+    aptitudeExam: Yup.string().required('Required'),
+    languageExam: Yup.string().required('Required'),
+});
+const currencies: Currency[] = [
+    { code: 'IN', countryCode: '+91' },
+    // Add more currencies as needed
+];
+
+
+const DetailForm = () => {
+    const [tabValue, setTabValue] = useState(0);
+    const [countryCode, setCountryCode] = React.useState<string>('IN');
+    const [editMode, setEditMode] = useState(false);
+
+    const handleTabChange = (event, newValue) => {
+        setTabValue(newValue);
+    };
+
+    const formikPersonal = useFormik({
+        initialValues: {
+            firstName: 'Rahul',
+            surname: 'Sharma',
+            email: 'rahulsharma12@gmail.com',
+            pincode: '123456, Gurugram, Haryana',
+            phoneNumber: '+91 8700021754',
+            dateOfBirth: '2001-07-14',
+            gender: 'Male',
+            educationLevel: 'Graduate',
+            country: 'India',
+        },
+        validationSchema: validationSchemaPersonal,
+        onSubmit: (values) => {
+            console.log(values);
+        },
+    });
+
+    const formikAcademic = useFormik({
+        initialValues: {
+            admissionStatus: 'Offer letter pending',
+            previousDegreeMarks: '72',
+            courseType: 'Management',
+            university: 'Harvard University',
+            courseDuration: '2',
+            courseName: 'Business & Management',
+            aptitudeExam: 'Not taken',
+            languageExam: 'Not Taken',
+        },
+        validationSchema: validationSchemaAcademic,
+        onSubmit: (values) => {
+            console.log(values);
+        },
+    });
+
+    const renderMenuItem = (currency: Currency) => (
+        <MenuItem key={currency.code} value={currency.code} className='flex'>
+            <img
+                src={`https://flagsapi.com/${currency.code.toUpperCase()}/flat/24.png`}
+                alt={`${currency.countryCode} flag`}
+                style={{ marginRight: "10px", width: "24px", height: "24px" }}
+            />
+            {currency.countryCode}
+        </MenuItem>
+
+    );
+
+    const StyledForm = styled('form')({
+        '& label': {
+            color: '#969696',
+        },
+        '& .MuiOutlinedInput-root': {
+            '& .MuiOutlinedInput-notchedOutline': {
+                border: "none",
+                boxShadow: "2px 2px 2px 0px #DA00FF1A, -1px -1px 2px 0px #DA00FF33",
+                borderRadius: "8px",
+                color: "#4479ce",
+                fontFamily: "Sarabun, sans-serif !important",
+            },
+            '&:hover .MuiOutlinedInput-notchedOutline': {
+                border: editMode ? "1px solid #DA00FF" : "none",
+                boxShadow: "2px 2px 4px 0px #DA00FF1A, -1px -1px 4px 0px #DA00FF33",
+                borderRadius: "8px",
+                color: "#4479ce",
+                fontFamily: "Sarabun, sans-serif !important",
+            },
+            '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
+                border: editMode ? "1px solid #DA00FF" : "none",
+                boxShadow: "2px 2px 4px 0px #DA00FF1A, -1px -1px 4px 0px #DA00FF33",
+                borderRadius: "8px",
+                color: "#4479ce",
+                fontFamily: "Sarabun, sans-serif !important",
+
+            },
+        },
+    });
+    return (
+        <div className='mt-8'>
+            <div>
+                <Tabs value={tabValue} onChange={handleTabChange} centered>
+                    <Tab label="Personal Details" />
+                    <Tab label="Academic Details" />
+                </Tabs>
+                <div className='flex w-full justify-between items-center py-4'>
+                    <div className='cursor-pointer' onClick={() => setEditMode(!editMode)}>
+                        <Image src={EditIcon} alt='editIcon' />
+                    </div>
+                    <div>
+                        <span className='text-[#E6E6E6] font-sarabun'>last updated: <span className='text-[#969696]'>29/04/24</span></span>
+                    </div>
+                </div>
+                {tabValue === 0 && (
+                    <StyledForm component="form" className='detailForm' onSubmit={formikPersonal.handleSubmit} sx={{ mt: 3 }}>
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px' }}>
+                            <div style={{ flex: '0 0 calc(50% - 8px)', flexDirection: "row", display: "flex", gap: "12px" }}>
+                                <div>
+                                    <label htmlFor="firstName">First Name</label>
+                                    <TextField
+                                        disabled={!editMode}
+                                        fullWidth
+                                        id="firstName"
+                                        name="firstName"
+                                        value={formikPersonal.values.firstName}
+                                        onChange={formikPersonal.handleChange}
+                                        error={formikPersonal.touched.firstName && Boolean(formikPersonal.errors.firstName)}
+                                        helperText={formikPersonal.touched.firstName && formikPersonal.errors.firstName}
+                                    />
+                                </div>
+                                <div>
+                                    <label htmlFor="surname">Surname</label>
+                                    <TextField
+                                        disabled={!editMode}
+                                        fullWidth
+                                        id="surname"
+                                        name="surname"
+                                        value={formikPersonal.values.surname}
+                                        onChange={formikPersonal.handleChange}
+                                        error={formikPersonal.touched.surname && Boolean(formikPersonal.errors.surname)}
+                                        helperText={formikPersonal.touched.surname && formikPersonal.errors.surname}
+                                    />
+                                </div>
+                            </div>
+
+                            <div style={{ flex: '0 0 calc(50% - 8px)' }}>
+                                <label htmlFor="email">Email</label>
+                                <TextField
+                                    disabled={!editMode}
+                                    fullWidth
+                                    id="email"
+                                    name="email"
+                                    value={formikPersonal.values.email}
+                                    onChange={formikPersonal.handleChange}
+                                    error={formikPersonal.touched.email && Boolean(formikPersonal.errors.email)}
+                                    helperText={formikPersonal.touched.email && formikPersonal.errors.email}
+                                />
+                            </div>
+                            <div style={{ flex: '0 0 calc(50% - 8px)' }}>
+                                <label htmlFor="pincode">Pincode</label>
+                                <TextField
+                                    disabled={!editMode}
+                                    fullWidth
+                                    id="pincode"
+                                    name="pincode"
+                                    value={formikPersonal.values.pincode}
+                                    onChange={formikPersonal.handleChange}
+                                    error={formikPersonal.touched.pincode && Boolean(formikPersonal.errors.pincode)}
+                                    helperText={formikPersonal.touched.pincode && formikPersonal.errors.pincode}
+                                />
+                            </div>
+                            <div style={{ flex: '0 0 calc(50% - 8px)' }}>
+                                <Grid item xs={10} className='text-start w-full'>
+                                    <label className='-mb-4'>Mobile number</label>
+                                </Grid>
+                                <div className='flex gap-2 w-full'>
+                                    <Grid item xs={4} className="!pt-0 w-40">
+                                        <FormControl fullWidth>
+                                            <Select
+                                                disabled={!editMode}
+                                                labelId="country-code-label"
+                                                id="outlined-select-currency"
+                                                value={countryCode}
+                                                onChange={(event) => setCountryCode(event.target.value as string)}
+                                            >
+                                                {currencies.map(renderMenuItem)}
+                                            </Select>
+                                        </FormControl>
+                                    </Grid>
+                                    <Grid item xs={12} className="!pt-0 w-full">
+                                        <TextField
+                                            disabled={!editMode}
+                                            fullWidth
+                                            id="phoneNumber"
+                                            name="phoneNumber"
+                                            value={formikPersonal.values.phoneNumber}
+                                            onChange={formikPersonal.handleChange}
+                                            error={formikPersonal.touched.phoneNumber && Boolean(formikPersonal.errors.phoneNumber)}
+                                            helperText={formikPersonal.touched.phoneNumber && formikPersonal.errors.phoneNumber}
+                                        />
+                                    </Grid>
+                                </div>
+                            </div>
+                            <div style={{ flex: '0 0 calc(50% - 8px)' }}>
+                                <label htmlFor="dateOfBirth">Date of Birth</label>
+                                <TextField
+                                    disabled={!editMode}
+                                    fullWidth
+                                    id="dateOfBirth"
+                                    name="dateOfBirth"
+                                    value={formikPersonal.values.dateOfBirth}
+                                    onChange={formikPersonal.handleChange}
+                                    error={formikPersonal.touched.dateOfBirth && Boolean(formikPersonal.errors.dateOfBirth)}
+                                    helperText={formikPersonal.touched.dateOfBirth && formikPersonal.errors.dateOfBirth}
+                                />
+                            </div>
+                            <div style={{ flex: '0 0 calc(50% - 8px)' }}>
+                                <label htmlFor="gender">Gender</label>
+                                <TextField
+                                    disabled={!editMode}
+                                    fullWidth
+                                    id="gender"
+                                    name="gender"
+                                    value={formikPersonal.values.gender}
+                                    onChange={formikPersonal.handleChange}
+                                    error={formikPersonal.touched.gender && Boolean(formikPersonal.errors.gender)}
+                                    helperText={formikPersonal.touched.gender && formikPersonal.errors.gender}
+                                />
+                            </div>
+                            <div style={{ flex: '0 0 calc(50% - 8px)' }}>
+                                <label htmlFor="educationLevel">Education Level</label>
+                                <TextField
+                                    disabled={!editMode}
+                                    fullWidth
+                                    id="educationLevel"
+                                    name="educationLevel"
+                                    value={formikPersonal.values.educationLevel}
+                                    onChange={formikPersonal.handleChange}
+                                    error={formikPersonal.touched.educationLevel && Boolean(formikPersonal.errors.educationLevel)}
+                                    helperText={formikPersonal.touched.educationLevel && formikPersonal.errors.educationLevel}
+                                />
+                            </div>
+                            <div style={{ flex: '0 0 calc(50% - 8px)' }}>
+                                <label htmlFor="country">Country</label>
+                                <TextField
+                                    disabled={!editMode}
+                                    fullWidth
+                                    id="country"
+                                    name="country"
+                                    value={formikPersonal.values.country}
+                                    onChange={formikPersonal.handleChange}
+                                    error={formikPersonal.touched.country && Boolean(formikPersonal.errors.country)}
+                                    helperText={formikPersonal.touched.country && formikPersonal.errors.country}
+                                />
+                            </div>
+                        </div>
+                        {editMode && (
+                            <Box mt={4}>
+                                <button type="submit" className='bg-custom-effect text-white py-3 w-32 rounded-lg' onClick={() => setEditMode(!editMode)}>Submit</button>
+                            </Box>)}
+                    </StyledForm>
+                )}
+                {tabValue === 1 && (
+                    <StyledForm component="form" className='detailForm' onSubmit={formikAcademic.handleSubmit} sx={{ mt: 3 }}>
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px' }}>
+                            <div style={{ flex: '0 0 calc(50% - 8px)' }}>
+                                <label htmlFor="admissionStatus">Admission Status</label>
+                                <TextField
+                                    disabled={!editMode}
+                                    fullWidth
+                                    id="admissionStatus"
+                                    name="admissionStatus"
+                                    value={formikAcademic.values.admissionStatus}
+                                    onChange={formikAcademic.handleChange}
+                                    error={formikAcademic.touched.admissionStatus && Boolean(formikAcademic.errors.admissionStatus)}
+                                    helperText={formikAcademic.touched.admissionStatus && formikAcademic.errors.admissionStatus}
+                                />
+                            </div>
+                            <div style={{ flex: '0 0 calc(50% - 8px)' }}>
+                                <label htmlFor="previousDegreeMarks">Previous Degree Marks (%)</label>
+                                <TextField
+                                    disabled={!editMode}
+                                    fullWidth
+                                    id="previousDegreeMarks"
+                                    name="previousDegreeMarks"
+                                    value={formikAcademic.values.previousDegreeMarks}
+                                    onChange={formikAcademic.handleChange}
+                                    error={formikAcademic.touched.previousDegreeMarks && Boolean(formikAcademic.errors.previousDegreeMarks)}
+                                    helperText={formikAcademic.touched.previousDegreeMarks && formikAcademic.errors.previousDegreeMarks}
+                                />
+                            </div>
+                            <div style={{ flex: '0 0 calc(50% - 8px)' }}>
+                                <label htmlFor="courseType">Course Type</label>
+                                <TextField
+                                    disabled={!editMode}
+                                    fullWidth
+                                    id="courseType"
+                                    name="courseType"
+                                    value={formikAcademic.values.courseType}
+                                    onChange={formikAcademic.handleChange}
+                                    error={formikAcademic.touched.courseType && Boolean(formikAcademic.errors.courseType)}
+                                    helperText={formikAcademic.touched.courseType && formikAcademic.errors.courseType}
+                                />
+                            </div>
+                            <div style={{ flex: '0 0 calc(50% - 8px)' }}>
+                                <label htmlFor="university">University you are planning to?</label>
+                                <TextField
+                                    disabled={!editMode}
+                                    fullWidth
+                                    id="university"
+                                    name="university"
+                                    value={formikAcademic.values.university}
+                                    onChange={formikAcademic.handleChange}
+                                    error={formikAcademic.touched.university && Boolean(formikAcademic.errors.university)}
+                                    helperText={formikAcademic.touched.university && formikAcademic.errors.university}
+                                />
+                            </div>
+                            <div style={{ flex: '0 0 calc(50% - 8px)' }}>
+                                <label htmlFor="courseDuration">Course Duration (in years)</label>
+                                <TextField
+                                    disabled={!editMode}
+                                    fullWidth
+                                    id="courseDuration"
+                                    name="courseDuration"
+                                    value={formikAcademic.values.courseDuration}
+                                    onChange={formikAcademic.handleChange}
+                                    error={formikAcademic.touched.courseDuration && Boolean(formikAcademic.errors.courseDuration)}
+                                    helperText={formikAcademic.touched.courseDuration && formikAcademic.errors.courseDuration}
+                                />
+                            </div>
+                            <div style={{ flex: '0 0 calc(50% - 8px)' }}>
+                                <label htmlFor="courseName">Course Name</label>
+                                <TextField
+                                    disabled={!editMode}
+                                    fullWidth
+                                    id="courseName"
+                                    name="courseName"
+                                    value={formikAcademic.values.courseName}
+                                    onChange={formikAcademic.handleChange}
+                                    error={formikAcademic.touched.courseName && Boolean(formikAcademic.errors.courseName)}
+                                    helperText={formikAcademic.touched.courseName && formikAcademic.errors.courseName}
+                                />
+                            </div>
+                            <div style={{ flex: '0 0 calc(50% - 8px)' }}>
+                                <label htmlFor="aptitudeExam">Aptitude Exam Taken</label>
+                                <TextField
+                                    disabled={!editMode}
+                                    fullWidth
+                                    id="aptitudeExam"
+                                    name="aptitudeExam"
+                                    value={formikAcademic.values.aptitudeExam}
+                                    onChange={formikAcademic.handleChange}
+                                    error={formikAcademic.touched.aptitudeExam && Boolean(formikAcademic.errors.aptitudeExam)}
+                                    helperText={formikAcademic.touched.aptitudeExam && formikAcademic.errors.aptitudeExam}
+                                />
+                            </div>
+                            <div style={{ flex: '0 0 calc(50% - 8px)' }}>
+                                <label htmlFor="languageExam">Language Exam Taken</label>
+                                <TextField
+                                    disabled={!editMode}
+                                    fullWidth
+                                    id="languageExam"
+                                    name="languageExam"
+                                    value={formikAcademic.values.languageExam}
+                                    onChange={formikAcademic.handleChange}
+                                    error={formikAcademic.touched.languageExam && Boolean(formikAcademic.errors.languageExam)}
+                                    helperText={formikAcademic.touched.languageExam && formikAcademic.errors.languageExam}
+                                />
+                            </div>
+                        </div>
+                        {editMode && (
+                            <Box mt={4}>
+                                <button type="submit" className='bg-custom-effect text-white py-3 w-32 rounded-lg' onClick={() => setEditMode(!editMode)}>Submit</button>
+                            </Box>)}
+                    </StyledForm>
+                )}
+            </div>
+        </div>
+    );
+};
+
+export default DetailForm;

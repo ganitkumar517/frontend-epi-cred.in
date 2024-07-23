@@ -108,7 +108,7 @@ button,
 div,
 span,
 select {
-  font-family: "Sarabun", sans-serif;
+  font-family: "Sarabun", sans-serif !important;
 }
 
 .text-gradient {

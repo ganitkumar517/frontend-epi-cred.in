@@ -1,4 +1,3 @@
-
 export const ServicesData = [
     {
         id: 1,
@@ -8,6 +7,7 @@ export const ServicesData = [
         icon: '/services/Education-icon.svg',
         label: 'Education Loan',
         arrowColor: 'text-white',
+        onclick: '/education-loan',
     },
     {
         id: 2,
@@ -17,6 +17,7 @@ export const ServicesData = [
         icon: '/services/Accomdation.svg',
         label: 'Accommodations',
         arrowColor: 'text-white',
+        onclick: '/accommodation',
     },
     {
         id: 3,
@@ -26,6 +27,7 @@ export const ServicesData = [
         icon: '/services/Block-acc-icon.svg',
         label: 'Block Account (Germany)',
         arrowColor: 'text-[#3A3A3A]',
+        onclick: '/block-account-germany',
     },
     {
         id: 4,
@@ -35,6 +37,7 @@ export const ServicesData = [
         icon: '/services/Bank-acc-icon.svg',
         label: 'Bank Account',
         arrowColor: 'text-[#3A3A3A]',
+        onclick: '/bank-account',
     },
     {
         id: 5,
@@ -44,6 +47,7 @@ export const ServicesData = [
         icon: '/services/GIC-icon.svg',
         label: 'GIC (Canada)',
         arrowColor: 'text-[#3A3A3A]',
+        onclick: '/gic-canada',
     },
     {
         id: 6,
@@ -53,6 +57,7 @@ export const ServicesData = [
         icon: '/services/Credit-card-icon.svg',
         label: 'Credit Card',
         arrowColor: 'text-[#3A3A3A]',
+        onclick: '/credit-card',
     },
     {
         id: 7,
@@ -62,6 +67,7 @@ export const ServicesData = [
         icon: '/services/Forex-card-icon.svg',
         label: 'Forex Card',
         arrowColor: 'text-[#3A3A3A]',
+        onclick: '/forex-card',
     },
     {
         id: 8,
@@ -71,6 +77,7 @@ export const ServicesData = [
         icon: '/services/Insurance-icon.svg',
         label: 'Insurance',
         arrowColor: 'text-[#3A3A3A]',
+        onclick: '/insurance',
     },
     {
         id: 9,
@@ -80,6 +87,7 @@ export const ServicesData = [
         icon: '/services/Sim-card-icon.svg',
         label: 'Sim Card',
         arrowColor: 'text-[#3A3A3A]',
+        onclick: '/sim-card',
     },
     {
         id: 10,
@@ -89,6 +97,7 @@ export const ServicesData = [
         icon: '/services/Forex-transfer-icon.svg',
         label: 'Forex Transfers',
         arrowColor: 'text-[#3A3A3A]',
+        onclick: '/forex-transfers',
     },
     // {
     //     id: 11,
@@ -98,6 +107,7 @@ export const ServicesData = [
     //     icon: '/services/Admission-icon.svg',
     //     label: 'Admission Abroad',
     //     arrowColor: 'text-white',
+    //     onclick: '/admission-abroad',
     // },
     // {
     //     id: 12,
@@ -107,6 +117,7 @@ export const ServicesData = [
     //     icon: '/services/Scholarship-icon.svg',
     //     label: 'Scholarships',
     //     arrowColor: 'text-white',
+    //     onclick: '/scholarships',
     // },
     {
         id: 13,
@@ -117,6 +128,7 @@ export const ServicesData = [
         label: 'Flight Tickets',
         arrowColor: 'text-[#3A3A3A]',
         fullWidth: true,
+        onclick: '/flight-tickets',
     },
     {
         id: 14,
@@ -127,6 +139,7 @@ export const ServicesData = [
         label: 'Admission Abroad',
         arrowColor: 'text-transparent',
         fullWidth: true,
+        onclick: '/admission-abroad',
     },
     {
         id: 15,
@@ -137,6 +150,6 @@ export const ServicesData = [
         label: 'Scholarships',
         arrowColor: 'text-transparent',
         fullWidth: true,
+        onclick: '/scholarships',
     },
-
 ];

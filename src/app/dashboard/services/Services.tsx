@@ -1,9 +1,13 @@
+'use client'
 import Image from 'next/image'
 import React from 'react'
 import ArrowOutwardIcon from '@mui/icons-material/ArrowOutward';
 import { ServicesData } from './constant';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 export default function Services() {
+    const location = useLocation()
+    const navigate = useNavigate()
     return (
         <div className='mt-6 pr-36 pb-6'>
             <div className='text-2xl font-bold'>Services offered by us</div>
@@ -11,8 +15,17 @@ export default function Services() {
                 {ServicesData.map(card => (
                     <div
                         key={card.id}
-                        className={`rounded-2xl cursor-default wow animate__animated animate__fadeInUp relative py-6 px-10 hover:scale-105 transition-custom hover:shadow-large w-[180px] h-[200px] scale-95`}
+                        className={`rounded-2xl cursor-pointer wow animate__animated animate__fadeInUp relative py-6 px-10 hover:scale-105 transition-custom hover:shadow-large w-[180px] h-[200px] scale-95`}
                         style={card.bgStyle}
+                        onClick={() => {
+                            if (card.label === "Accommodations" || card.label === "Education Loan") {
+                                navigate(location.pathname + card.onclick)
+                            } else {
+                                navigate(card.onclick)
+                            }
+                            window.location.reload();
+
+                        }}
                     >
                         <div className="flex flex-col justify-between h-full w-full">
                             <div className="flex justify-between items-center h-full flex-col gap-7">

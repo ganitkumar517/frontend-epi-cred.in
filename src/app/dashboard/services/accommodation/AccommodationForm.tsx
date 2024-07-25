@@ -352,6 +352,8 @@ const AccommodationForm = ({ setStepCount }: { setStepCount: any }) => {
 
                 .detailForm .MuiOutlinedInput-root .MuiInputBase-input {
                     color: #4479CE !important;
+                    height: 15px !important;
+                    min-height: 0px;
               }
                 .detailForm .MuiInputBase-input::placeholder {
                     color: #969696 !important;

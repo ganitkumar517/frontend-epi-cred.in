@@ -397,8 +397,10 @@ const DetailForm = () => {
                     color: #969696;
               }
 
-                .detailForm .MuiOutlinedInput-root .MuiInputBase-input {
+             .detailForm .MuiOutlinedInput-root .MuiInputBase-input {
                     color: #4479CE !important;
+                    height: 15px !important;
+                    min-height: 0px;
               }
 
                 .detailForm .MuiOutlinedInput-root .MuiOutlinedInput-notchedOutline {

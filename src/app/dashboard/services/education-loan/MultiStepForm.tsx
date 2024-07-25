@@ -1,6 +1,7 @@
 'use client'
 
-import React, { useState } from 'react';
+import React, { useEffect } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
 import AcademicDetailsStep from './AcademicDetailsStep';
@@ -60,8 +61,10 @@ const validationSchemaLoanPriority = Yup.object({
 });
 
 const MultiStepForm: React.FC = () => {
-    const [step, setStep] = useState(0);
-    const [loanType, setLoanType] = useState<string>('');
+    const navigate = useNavigate();
+    const [searchParams] = useSearchParams();
+    const step = searchParams.get('step') || '0';
+    const loanType = searchParams.get('loanType') || '';
 
     // Formik instances
     const formikAcademic = useFormik({
@@ -76,7 +79,7 @@ const MultiStepForm: React.FC = () => {
             courseDuration: '',
         },
         validationSchema: validationSchemaAcademic,
-        onSubmit: () => setStep(1),
+        onSubmit: () => navigate(`?step=1`),
     });
 
     const formikLoanType = useFormik({
@@ -86,8 +89,7 @@ const MultiStepForm: React.FC = () => {
         },
         validationSchema: validationSchemaLoanType,
         onSubmit: (values) => {
-            setLoanType(values.loanType);
-            setStep(2);
+            navigate(`?step=2&loanType=${values.loanType}`);
         },
     });
 
@@ -107,7 +109,7 @@ const MultiStepForm: React.FC = () => {
             coApplicantPincode: '',
         },
         validationSchema: validationSchemaCollateralLoanDetails,
-        onSubmit: () => setStep(3),
+        onSubmit: () => navigate(`?step=3&loanType=Collateral / Secured loan`),
     });
 
     const formikNonCollateralLoanDetails = useFormik({
@@ -122,7 +124,7 @@ const MultiStepForm: React.FC = () => {
             coApplicantPincode: '',
         },
         validationSchema: validationSchemaNonCollateralLoanDetails,
-        onSubmit: () => setStep(3),
+        onSubmit: () => navigate(`?step=3&loanType=Non-collateral / Unsecured loan`),
     });
 
     const formikLoanPriority = useFormik({
@@ -135,49 +137,64 @@ const MultiStepForm: React.FC = () => {
         validationSchema: validationSchemaLoanPriority,
         onSubmit: () => {
             // Handle final form submission
+            navigate(`?step=4`)
             console.log('Form submitted');
         },
     });
 
     const handleNext = () => {
-        if (step === 0 && formikAcademic.isValid) {
+        if (step === '0' && formikAcademic.isValid) {
             formikAcademic.submitForm();
         }
-        if (step === 1 && formikLoanType.isValid) {
+        if (step === '1' && formikLoanType.isValid) {
             formikLoanType.submitForm();
         }
-        if (step === 2 && loanType === 'Collateral / Secured loan' && formikCollateralLoanDetails.isValid) {
-            formikCollateralLoanDetails.submitForm();
+        if (step === '2' && loanType === 'Collateral / Secured loan') {
+            if (formikCollateralLoanDetails.isValid) {
+                formikCollateralLoanDetails.submitForm();
+            }
         }
-        if (step === 2 && loanType === 'Non-collateral / Unsecured loan' && formikNonCollateralLoanDetails.isValid) {
-            formikNonCollateralLoanDetails.submitForm();
+        if (step === '2' && loanType === 'Non-collateral / Unsecured loan') {
+            if (formikNonCollateralLoanDetails.isValid) {
+                formikNonCollateralLoanDetails.submitForm();
+            }
         }
-        if (step === 3 && formikLoanPriority.isValid) {
+        if (step === '3' && formikLoanPriority.isValid) {
             formikLoanPriority.submitForm();
         }
     };
 
     const handleBack = () => {
-        setStep(step - 1);
+        const previousStep = parseInt(step) - 1;
+        navigate(`?step=${previousStep.toString()}&loanType=${loanType}`);
     };
-
+    console.log(loanType, "this is data")
     return (
         <div className='detailForm'>
-            {step === 0 && <AcademicDetailsStep formik={formikAcademic} handleNext={handleNext} />}
-            {step === 1 && <LoanTypeStep formik={formikLoanType} handleNext={handleNext} handleBack={handleBack} />}
-            {step === 2 && loanType === 'Collateral / Secured loan' && (
+            <div className='py-16'>
+                <div>
+                    <span className='text-4xl font-bold text-[#3A3A3A] mr-8'>{step === "0" ? <>Academic Details</> : step === "1" ? <>Loan Types</> : step === '2' && loanType === 'Collateral / Secured loan' ? <>Collateral loan details</> : step === '2' && loanType === 'Non-collateral / Unsecured loan' ? <>Non-collateral loan details</> : step === '3' ? <>Your loan priority</> : <></>}</span>
+                    <span className='text-2xl text-secondary-50'><span className='text-secondary-75'>Step{+step + 1} </span> of {step === "0" || step === "1" ? <>Step2</> : <>Step4</>}</span>
+                </div>
+                <p className="text-secondary-75 mt-4">Fill the academic details to move to third step</p>
+            </div>
+
+            {step === '0' && <AcademicDetailsStep formik={formikAcademic} handleNext={handleNext} />}
+            {step === '1' && <LoanTypeStep formik={formikLoanType} handleNext={handleNext} handleBack={handleBack} />}
+            {step === '2' && loanType === 'Collateral / Secured loan' && (
                 <>
                     <CollateralLoanDetailsStep formik={formikCollateralLoanDetails} handleNext={handleNext} handleBack={handleBack} />
-                    <YourLoanPriorityStep formik={formikLoanPriority} handleBack={handleBack} />
                 </>
             )}
-            {step === 2 && loanType === 'Non-collateral / Unsecured loan' && (
+            {step === '2' && loanType === 'Non-collateral / Unsecured loan' && (
                 <>
                     <NonCollateralLoanDetailsStep formik={formikNonCollateralLoanDetails} handleNext={handleNext} handleBack={handleBack} />
-                    <YourLoanPriorityStep formik={formikLoanPriority} handleBack={handleBack} />
                 </>
             )}
-            {step === 2 && loanType === 'No collateral & Co-applicant' && (
+            {step === '3' && (
+                <YourLoanPriorityStep formik={formikLoanPriority} handleBack={handleBack} />
+            )}
+            {step === '4' || loanType === "No collateral" && (
                 <div>
                     <p>Application Submitted</p>
                 </div>
@@ -189,6 +206,8 @@ const MultiStepForm: React.FC = () => {
 
                 .detailForm .MuiOutlinedInput-root .MuiInputBase-input {
                     color: #4479CE !important;
+                    height: 15px !important;
+                    min-height: 0px;
               }
                 .detailForm .MuiInputBase-input::placeholder {
                     color: #969696 !important;

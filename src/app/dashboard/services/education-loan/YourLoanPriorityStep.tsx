@@ -9,7 +9,7 @@ interface YourLoanPriorityProps {
 
 const YourLoanPriorityStep: React.FC<YourLoanPriorityProps> = ({ formik, handleBack }) => {
     return (
-        <form className='detailForm'>
+        <form className='detailForm' onSubmit={formik.handleSubmit}>
             <div className="flex flex-col space-y-4">
                 <div className="flex flex-wrap gap-4">
                     <div className='w-full h-20'>

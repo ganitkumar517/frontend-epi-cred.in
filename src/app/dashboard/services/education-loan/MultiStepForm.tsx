@@ -12,14 +12,19 @@ import YourLoanPriorityStep from './YourLoanPriorityStep';
 
 // Validation schemas
 const validationSchemaAcademic = Yup.object({
-    previousDegreeMarks: Yup.number().required('Required'),
+    previousDegreeMarks: Yup.number()
+        .required('Required')
+        .min(0, 'Marks must be at least 0')
+        .max(100, 'Marks cannot exceed 100%'),
     courseType: Yup.string().required('Required'),
     university: Yup.string().required('Required'),
     courseSpecialization: Yup.string().required('Required'),
     languageExam: Yup.string().required('Required'),
     aptitudeExam: Yup.string().required('Required'),
     admissionStatus: Yup.string().required('Required'),
-    courseDuration: Yup.number().required('Required'),
+    courseDuration: Yup.number().required('Required')
+        .min(0, 'Marks must be at least 0 years')
+        .max(5, 'Marks cannot exceed 5 year'),
 });
 
 const validationSchemaLoanType = Yup.object({
@@ -30,7 +35,7 @@ const validationSchemaLoanType = Yup.object({
 const validationSchemaCollateralLoanDetails = Yup.object({
     collateralType: Yup.string().required('Required'),
     collateralValue: Yup.number().required('Required'),
-    collateralPincode: Yup.string().required('Required'),
+    collateralPincode: Yup.number().required('Required'),
     existingLoan: Yup.string().required('Required'),
     coApplicantName: Yup.string().required('Required'),
     coApplicantRelation: Yup.string().required('Required'),
@@ -39,7 +44,7 @@ const validationSchemaCollateralLoanDetails = Yup.object({
     coApplicantProfession: Yup.string().required('Required'),
     coApplicantPAN: Yup.string().required('Required'),
     coApplicantIncome: Yup.number().required('Required'),
-    coApplicantPincode: Yup.string().required('Required'),
+    coApplicantPincode: Yup.number().required('Required'),
 });
 
 const validationSchemaNonCollateralLoanDetails = Yup.object({
@@ -75,7 +80,7 @@ const MultiStepForm: React.FC = () => {
             courseSpecialization: '',
             languageExam: 'Not Taken',
             aptitudeExam: 'Not Taken',
-            admissionStatus: 'Waiting for the offer letter',
+            admissionStatus: 'Waiting for Admission Letter',
             courseDuration: '',
         },
         validationSchema: validationSchemaAcademic,
@@ -85,7 +90,7 @@ const MultiStepForm: React.FC = () => {
     const formikLoanType = useFormik({
         initialValues: {
             loanAmount: '',
-            loanType: '',
+            loanType: 'Collateral / Secured loan',
         },
         validationSchema: validationSchemaLoanType,
         onSubmit: (values) => {
@@ -98,7 +103,7 @@ const MultiStepForm: React.FC = () => {
             collateralType: '',
             collateralValue: '',
             collateralPincode: '',
-            existingLoan: '',
+            existingLoan: 'No',
             coApplicantName: '',
             coApplicantRelation: '',
             coApplicantEmployment: '',
@@ -171,14 +176,14 @@ const MultiStepForm: React.FC = () => {
     console.log(loanType, "this is data")
     return (
         <div className='detailForm'>
-            <div className='py-16'>
-                <div>
-                    <span className='text-4xl font-bold text-[#3A3A3A] mr-8'>{step === "0" ? <>Academic Details</> : step === "1" ? <>Loan Types</> : step === '2' && loanType === 'Collateral / Secured loan' ? <>Collateral loan details</> : step === '2' && loanType === 'Non-collateral / Unsecured loan' ? <>Non-collateral loan details</> : step === '3' ? <>Your loan priority</> : <></>}</span>
-                    <span className='text-2xl text-secondary-50'><span className='text-secondary-75'>Step{+step + 1} </span> of {step === "0" || step === "1" ? <>Step2</> : <>Step4</>}</span>
+            {step !== "4" &&
+                <div className='py-16'>
+                    <div>
+                        <span className=' text-4xl font-bold text-[#3A3A3A] mr-8'>{step === "0" ? <>Academic Details</> : step === "1" ? <>Loan Types</> : step === '2' && loanType === 'Collateral / Secured loan' ? <>Collateral loan details</> : step === '2' && loanType === 'Non-collateral / Unsecured loan' ? <>Non-collateral loan details</> : step === '3' ? <>Your loan priority</> : <></>}</span>
+                        <span className='text-2xl text-secondary-50'><span className='text-secondary-75'>Step{+step + 1} </span> of {step === "0" || step === "1" ? <>Step2</> : <>Step4</>}</span>
+                    </div>
                 </div>
-                <p className="text-secondary-75 mt-4">Fill the academic details to move to third step</p>
-            </div>
-
+            }
             {step === '0' && <AcademicDetailsStep formik={formikAcademic} handleNext={handleNext} />}
             {step === '1' && <LoanTypeStep formik={formikLoanType} handleNext={handleNext} handleBack={handleBack} />}
             {step === '2' && loanType === 'Collateral / Secured loan' && (
@@ -194,20 +199,26 @@ const MultiStepForm: React.FC = () => {
             {step === '3' && (
                 <YourLoanPriorityStep formik={formikLoanPriority} handleBack={handleBack} />
             )}
-            {step === '4' || loanType === "No collateral" && (
+            {step === '4' && (
                 <div>
                     <p>Application Submitted</p>
                 </div>
             )}
             <style>{`
+                .MuiButtonBase-root.MuiMenuItem-root {
+                    font-family: Sarabun, sans-serif !important;
+                }
                 .detailForm label {
                     color: #969696;
+                    font-weight: 600;
               }
 
                 .detailForm .MuiOutlinedInput-root .MuiInputBase-input {
                     color: #4479CE !important;
                     height: 15px !important;
                     min-height: 0px;
+                    display: flex;
+                    align-items: center;
               }
                 .detailForm .MuiInputBase-input::placeholder {
                     color: #969696 !important;

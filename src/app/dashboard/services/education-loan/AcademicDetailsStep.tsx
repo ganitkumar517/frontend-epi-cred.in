@@ -1,9 +1,7 @@
 // components/steps/AcademicDetailsStep.tsx
 'use client'
 import React from 'react';
-import { TextField, Button, MenuItem } from '@mui/material';
-import { useFormik } from 'formik';
-import * as Yup from 'yup';
+import { TextField, MenuItem } from '@mui/material';
 
 interface AcademicDetailsProps {
     formik: any;
@@ -11,6 +9,7 @@ interface AcademicDetailsProps {
 }
 
 const AcademicDetailsStep: React.FC<AcademicDetailsProps> = ({ formik, handleNext }) => {
+    console.log(formik.values, "this is value")
     return (
         <form className='detailForm' onSubmit={formik.handleSubmit}>
             <div className="flex flex-col space-y-4">
@@ -21,6 +20,7 @@ const AcademicDetailsStep: React.FC<AcademicDetailsProps> = ({ formik, handleNex
                             id="previousDegreeMarks"
                             name="previousDegreeMarks"
                             placeholder="Enter Marks"
+                            type='number'
                             fullWidth
                             value={formik.values.previousDegreeMarks}
                             onChange={formik.handleChange}
@@ -35,14 +35,19 @@ const AcademicDetailsStep: React.FC<AcademicDetailsProps> = ({ formik, handleNex
                             name="courseType"
                             fullWidth
                             select
-                            value={formik.values.courseType}
+                            value={formik.values.courseType || 'default'}
                             onChange={formik.handleChange}
                             error={formik.touched.courseType && Boolean(formik.errors.courseType)}
                             helperText={formik.touched.courseType && formik.errors.courseType}
                         >
+                            <MenuItem value='default' disabled >
+                                <div className='text-[#969696] opacity-30'>
+                                    Select Course Type
+                                </div>
+                            </MenuItem>
+                            <MenuItem value="STEM">STEM</MenuItem>
+                            <MenuItem value="NON-STEM">NON-STEM</MenuItem>
                             <MenuItem value="Management">Management</MenuItem>
-                            <MenuItem value="Engineering">Engineering</MenuItem>
-                            <MenuItem value="Arts">Arts</MenuItem>
                         </TextField>
                     </div>
                     <div className='w-full h-20'>
@@ -87,6 +92,7 @@ const AcademicDetailsStep: React.FC<AcademicDetailsProps> = ({ formik, handleNex
                             <MenuItem value="IELTS">IELTS</MenuItem>
                             <MenuItem value="TOEFL">TOEFL</MenuItem>
                             <MenuItem value="PTE">PTE</MenuItem>
+                            <MenuItem value="DET">DET</MenuItem>
                         </TextField>
                     </div>
                     <div className='w-full h-20'>
@@ -113,11 +119,20 @@ const AcademicDetailsStep: React.FC<AcademicDetailsProps> = ({ formik, handleNex
                             name="admissionStatus"
                             placeholder="Enter Status"
                             fullWidth
-                            value={formik.values.admissionStatus}
+                            select
+                            value={formik.values.admissionStatus || 'default'}
                             onChange={formik.handleChange}
                             error={formik.touched.admissionStatus && Boolean(formik.errors.admissionStatus)}
                             helperText={formik.touched.admissionStatus && formik.errors.admissionStatus}
-                        />
+                        >
+                            <MenuItem value='default' disabled >
+                                <div className='text-[#969696] opacity-30'>
+                                    Select Status
+                                </div>
+                            </MenuItem>
+                            <MenuItem value="Waiting for Admission Letter">Waiting for Admission Letter</MenuItem>
+                            <MenuItem value="Admission Letter Received">Admission Letter Received</MenuItem>
+                        </TextField>
                     </div>
                     <div className='w-full h-20'>
                         <label htmlFor="courseDuration">Course Duration (in years)</label>

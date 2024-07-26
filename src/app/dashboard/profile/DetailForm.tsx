@@ -393,14 +393,19 @@ const DetailForm = () => {
                 )}
             </div>
             <style>{`
+             .MuiButtonBase-root.MuiMenuItem-root {
+                    font-family: Sarabun, sans-serif !important;
+                }
                 .detailForm label {
                     color: #969696;
+                    font-weight: 600;
               }
-
              .detailForm .MuiOutlinedInput-root .MuiInputBase-input {
                     color: #4479CE !important;
                     height: 15px !important;
                     min-height: 0px;
+                    display: flex;
+                    align-items: center;
               }
 
                 .detailForm .MuiOutlinedInput-root .MuiOutlinedInput-notchedOutline {

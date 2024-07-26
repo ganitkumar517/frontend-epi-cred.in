@@ -19,6 +19,7 @@ const YourLoanPriorityStep: React.FC<YourLoanPriorityProps> = ({ formik, handleB
                             name="loanAmount"
                             placeholder="Enter Amount"
                             fullWidth
+                            type="number"
                             value={formik.values.loanAmount}
                             onChange={formik.handleChange}
                             error={formik.touched.loanAmount && Boolean(formik.errors.loanAmount)}
@@ -32,11 +33,16 @@ const YourLoanPriorityStep: React.FC<YourLoanPriorityProps> = ({ formik, handleB
                             name="approvalTime"
                             fullWidth
                             select
-                            value={formik.values.approvalTime}
+                            value={formik.values.approvalTime || 'default'}
                             onChange={formik.handleChange}
                             error={formik.touched.approvalTime && Boolean(formik.errors.approvalTime)}
                             helperText={formik.touched.approvalTime && formik.errors.approvalTime}
                         >
+                            <MenuItem value='default' disabled >
+                                <div className='text-[#969696] opacity-30'>
+                                    Select Time
+                                </div>
+                            </MenuItem>
                             <MenuItem value="1 Week">1 Week</MenuItem>
                             <MenuItem value="2 Weeks">2 Weeks</MenuItem>
                             <MenuItem value="1 Month">1 Month</MenuItem>
@@ -49,11 +55,16 @@ const YourLoanPriorityStep: React.FC<YourLoanPriorityProps> = ({ formik, handleB
                             name="loanTerm"
                             fullWidth
                             select
-                            value={formik.values.loanTerm}
+                            value={formik.values.loanTerm || 'default'}
                             onChange={formik.handleChange}
                             error={formik.touched.loanTerm && Boolean(formik.errors.loanTerm)}
                             helperText={formik.touched.loanTerm && formik.errors.loanTerm}
                         >
+                            <MenuItem value='default' disabled >
+                                <div className='text-[#969696] opacity-30'>
+                                    Select Loan Tenure
+                                </div>
+                            </MenuItem>
                             <MenuItem value="1 Year">1 Year</MenuItem>
                             <MenuItem value="2 Years">2 Years</MenuItem>
                             <MenuItem value="3 Years">3 Years</MenuItem>
@@ -66,11 +77,16 @@ const YourLoanPriorityStep: React.FC<YourLoanPriorityProps> = ({ formik, handleB
                             name="disbursementTime"
                             fullWidth
                             select
-                            value={formik.values.disbursementTime}
+                            value={formik.values.disbursementTime || 'default'}
                             onChange={formik.handleChange}
                             error={formik.touched.disbursementTime && Boolean(formik.errors.disbursementTime)}
                             helperText={formik.touched.disbursementTime && formik.errors.disbursementTime}
                         >
+                            <MenuItem value='default' disabled >
+                                <div className='text-[#969696] opacity-30'>
+                                    Select disbursement time
+                                </div>
+                            </MenuItem>
                             <MenuItem value="Immediately">Immediately</MenuItem>
                             <MenuItem value="Within 1 Week">Within 1 Week</MenuItem>
                             <MenuItem value="Within 2 Weeks">Within 2 Weeks</MenuItem>

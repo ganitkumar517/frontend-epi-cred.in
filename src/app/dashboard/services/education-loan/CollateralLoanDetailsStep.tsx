@@ -24,11 +24,23 @@ const CollateralLoanDetailsStep: React.FC<CollateralLoanDetailsProps> = ({ formi
                                 name="collateralType"
                                 placeholder="Select Collateral Type"
                                 fullWidth
-                                value={formik.values.collateralType}
+                                value={formik.values.collateralType || 'default'}
+                                select
                                 onChange={formik.handleChange}
                                 error={formik.touched.collateralType && Boolean(formik.errors.collateralType)}
                                 helperText={formik.touched.collateralType && formik.errors.collateralType}
-                            />
+                            >
+                                <MenuItem value='default' disabled >
+                                    <div className='text-[#969696] opacity-30'>
+                                        Select Collateral Type
+                                    </div>
+                                </MenuItem>
+                                <MenuItem value="Residential">Residential</MenuItem>
+                                <MenuItem value="Commercial">Commercial</MenuItem>
+                                <MenuItem value="Plot">Plot</MenuItem>
+                                <MenuItem value="Fixed Deposit">Fixed Deposit</MenuItem>
+                                <MenuItem value="Others">Others</MenuItem>
+                            </TextField>
                         </div>
                         <div className='w-full h-20'>
                             <label htmlFor="collateralValue">Collateral Value (in INR)</label>
@@ -37,6 +49,7 @@ const CollateralLoanDetailsStep: React.FC<CollateralLoanDetailsProps> = ({ formi
                                 name="collateralValue"
                                 placeholder="Enter Collateral Value"
                                 fullWidth
+                                type="number"
                                 value={formik.values.collateralValue}
                                 onChange={formik.handleChange}
                                 error={formik.touched.collateralValue && Boolean(formik.errors.collateralValue)}
@@ -50,6 +63,7 @@ const CollateralLoanDetailsStep: React.FC<CollateralLoanDetailsProps> = ({ formi
                                 name="collateralPincode"
                                 placeholder="Enter Pincode"
                                 fullWidth
+                                type="number"
                                 value={formik.values.collateralPincode}
                                 onChange={formik.handleChange}
                                 error={formik.touched.collateralPincode && Boolean(formik.errors.collateralPincode)}
@@ -92,11 +106,16 @@ const CollateralLoanDetailsStep: React.FC<CollateralLoanDetailsProps> = ({ formi
                                 name="coApplicantRelation"
                                 fullWidth
                                 select
-                                value={formik.values.coApplicantRelation}
+                                value={formik.values.coApplicantRelation || 'default'}
                                 onChange={formik.handleChange}
                                 error={formik.touched.coApplicantRelation && Boolean(formik.errors.coApplicantRelation)}
                                 helperText={formik.touched.coApplicantRelation && formik.errors.coApplicantRelation}
                             >
+                                <MenuItem value='default' disabled >
+                                    <div className='text-[#969696] opacity-30'>
+                                        Select Co-applicant Relation
+                                    </div>
+                                </MenuItem>
                                 <MenuItem value="Father">Father</MenuItem>
                                 <MenuItem value="Mother">Mother</MenuItem>
                                 <MenuItem value="Brother">Brother</MenuItem>
@@ -110,11 +129,16 @@ const CollateralLoanDetailsStep: React.FC<CollateralLoanDetailsProps> = ({ formi
                                 name="coApplicantEmployment"
                                 fullWidth
                                 select
-                                value={formik.values.coApplicantEmployment}
+                                value={formik.values.coApplicantEmployment || 'default'}
                                 onChange={formik.handleChange}
                                 error={formik.touched.coApplicantEmployment && Boolean(formik.errors.coApplicantEmployment)}
                                 helperText={formik.touched.coApplicantEmployment && formik.errors.coApplicantEmployment}
                             >
+                                <MenuItem value='default' disabled >
+                                    <div className='text-[#969696] opacity-30'>
+                                        Select Option
+                                    </div>
+                                </MenuItem>
                                 <MenuItem value="Salaried">Salaried</MenuItem>
                                 <MenuItem value="Self Employed">Self Employed</MenuItem>
                             </TextField>
@@ -126,6 +150,7 @@ const CollateralLoanDetailsStep: React.FC<CollateralLoanDetailsProps> = ({ formi
                                 name="coApplicantPhone"
                                 placeholder="Enter Phone Number"
                                 fullWidth
+                                type="number"
                                 value={formik.values.coApplicantPhone}
                                 onChange={formik.handleChange}
                                 error={formik.touched.coApplicantPhone && Boolean(formik.errors.coApplicantPhone)}
@@ -165,6 +190,7 @@ const CollateralLoanDetailsStep: React.FC<CollateralLoanDetailsProps> = ({ formi
                                 name="coApplicantIncome"
                                 placeholder="Enter Monthly Income"
                                 fullWidth
+                                type="number"
                                 value={formik.values.coApplicantIncome}
                                 onChange={formik.handleChange}
                                 error={formik.touched.coApplicantIncome && Boolean(formik.errors.coApplicantIncome)}
@@ -177,6 +203,7 @@ const CollateralLoanDetailsStep: React.FC<CollateralLoanDetailsProps> = ({ formi
                                 id="coApplicantPincode"
                                 name="coApplicantPincode"
                                 placeholder="Enter Pincode"
+                                type="number"
                                 fullWidth
                                 value={formik.values.coApplicantPincode}
                                 onChange={formik.handleChange}

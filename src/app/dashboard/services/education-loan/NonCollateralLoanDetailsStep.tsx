@@ -1,6 +1,6 @@
 import React from 'react';
 import { FormikProps } from 'formik';
-import { TextField, Button } from '@mui/material';
+import { TextField, Button, MenuItem } from '@mui/material';
 
 interface NonCollateralLoanDetailsStepProps {
     formik: FormikProps<any>;
@@ -11,7 +11,6 @@ interface NonCollateralLoanDetailsStepProps {
 const NonCollateralLoanDetailsStep: React.FC<NonCollateralLoanDetailsStepProps> = ({ formik, handleNext, handleBack }) => {
     return (
         <div>
-            <h2>Non-Collateral Loan Details</h2>
             <form onSubmit={formik.handleSubmit}>
                 <div className='grid grid-cols-2 gap-4'>
                     <div>
@@ -33,12 +32,23 @@ const NonCollateralLoanDetailsStep: React.FC<NonCollateralLoanDetailsStepProps> 
                             id="coApplicantRelation"
                             name="coApplicantRelation"
                             placeholder="Enter co-applicant relation"
-                            value={formik.values.coApplicantRelation}
+                            value={formik.values.coApplicantRelation || 'default'}
+                            select
                             onChange={formik.handleChange}
                             error={formik.touched.coApplicantRelation && Boolean(formik.errors.coApplicantRelation)}
                             helperText={formik.touched.coApplicantRelation && formik.errors.coApplicantRelation}
                             fullWidth
-                        />
+                        >
+                            <MenuItem value='default' disabled >
+                                <div className='text-[#969696] opacity-30'>
+                                    Select Co-applicant Relation
+                                </div>
+                            </MenuItem>
+                            <MenuItem value="Father">Father</MenuItem>
+                            <MenuItem value="Mother">Mother</MenuItem>
+                            <MenuItem value="Brother">Brother</MenuItem>
+                            <MenuItem value="Uncle">Uncle</MenuItem>
+                        </TextField>
                     </div>
                     <div>
                         <label htmlFor="coApplicantEmployment">Co-applicant Employment</label>
@@ -61,6 +71,7 @@ const NonCollateralLoanDetailsStep: React.FC<NonCollateralLoanDetailsStepProps> 
                             placeholder="Enter co-applicant phone number"
                             value={formik.values.coApplicantPhone}
                             onChange={formik.handleChange}
+                            type="number"
                             error={formik.touched.coApplicantPhone && Boolean(formik.errors.coApplicantPhone)}
                             helperText={formik.touched.coApplicantPhone && formik.errors.coApplicantPhone}
                             fullWidth
@@ -98,6 +109,7 @@ const NonCollateralLoanDetailsStep: React.FC<NonCollateralLoanDetailsStepProps> 
                             id="coApplicantIncome"
                             name="coApplicantIncome"
                             placeholder="Enter co-applicant monthly income"
+                            type="number"
                             value={formik.values.coApplicantIncome}
                             onChange={formik.handleChange}
                             error={formik.touched.coApplicantIncome && Boolean(formik.errors.coApplicantIncome)}
@@ -111,6 +123,7 @@ const NonCollateralLoanDetailsStep: React.FC<NonCollateralLoanDetailsStepProps> 
                             id="coApplicantPincode"
                             name="coApplicantPincode"
                             placeholder="Enter co-applicant pincode"
+                            type="number"
                             value={formik.values.coApplicantPincode}
                             onChange={formik.handleChange}
                             error={formik.touched.coApplicantPincode && Boolean(formik.errors.coApplicantPincode)}

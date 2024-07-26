@@ -79,7 +79,7 @@ const AccommodationForm = ({ setStepCount }: { setStepCount: any }) => {
     }, [step])
 
     return (
-        <div className="mt-16">
+        <div className="mt-10">
             <div className='py-6 text-xl text-[#3A3A3A]'>
                 {step === 1 ? <>Academic Details</> : step === 2 ? <>Accommodation Details</> : <>Personal Details</>}
             </div>
@@ -346,14 +346,20 @@ const AccommodationForm = ({ setStepCount }: { setStepCount: any }) => {
                     </form>
                 )}
                 <style>{`
+             .MuiButtonBase-root.MuiMenuItem-root {
+                    font-family: Sarabun, sans-serif !important;
+                }
                 .detailForm label {
                     color: #969696;
+                    font-weight: 600;
               }
 
                 .detailForm .MuiOutlinedInput-root .MuiInputBase-input {
                     color: #4479CE !important;
                     height: 15px !important;
                     min-height: 0px;
+                    display: flex;
+                    align-items: center;
               }
                 .detailForm .MuiInputBase-input::placeholder {
                     color: #969696 !important;

@@ -92,7 +92,7 @@ const DetailForm = () => {
     );
 
     return (
-        <div className='mt-8'>
+        <div className='my-8 mb-12'>
             <div>
                 <Tabs value={tabValue} onChange={handleTabChange} centered>
                     <Tab label="Personal Details" />

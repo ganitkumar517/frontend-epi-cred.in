@@ -22,24 +22,38 @@ export default function UniversityTab({
 }) {
   const { data: countries, isLoading: isCountriesLoading } =
     useStudyAbroadCountriesQuery<any>(null);
-  const [selectedCountry, setSelectedCountry] = useState(null);
-  const { data: universityList, isLoading: isUniversityLoading } =
+  const [selectedCountryId, setSelectedCountryId] = useState(null);
+  const [selectedUniversity, setSelectedUniversity] =
+    useState<UniversityType | null>(null);
+  const { data: universityList = [], isLoading: isUniversityLoading } =
     isCountriesLoading
       ? useStudyAbroadUniversityListQuery<any>({})
-      : useStudyAbroadUniversityListQuery<any>({ country: selectedCountry });
+      : useStudyAbroadUniversityListQuery<any>({
+          countryId: selectedCountryId,
+        });
 
   useEffect(() => {
     if (!isCountriesLoading && countries && countries.length > 0) {
-      setSelectedCountry(countries[0].name);
+      setSelectedCountryId(countries[0].countryId);
     }
   }, [isCountriesLoading, countries]);
 
   useEffect(() => {
     setProgramListPayload((prev: any) => ({
       ...prev,
-      countryName: selectedCountry,
+      countryId: selectedCountryId,
     }));
-  }, [selectedCountry]);
+    setSelectedUniversity(null);
+  }, [selectedCountryId]);
+
+  useEffect(() => {
+    if (selectedUniversity) {
+      setProgramListPayload((prev: any) => ({
+        ...prev,
+        universityName: selectedUniversity.universityName,
+      }));
+    }
+  }, [selectedUniversity]);
 
   if (isCountriesLoading) {
     return <div>loading...</div>;
@@ -55,11 +69,11 @@ export default function UniversityTab({
               <div
                 key={index}
                 className={`p-2 flex justify-start cursor-pointer`}
-                onClick={() => setSelectedCountry(country?.name)}
+                onClick={() => setSelectedCountryId(country?.countryId)}
               >
                 <div
                   className={`${
-                    selectedCountry === country?.name
+                    selectedCountryId === country?.countryId
                       ? "border-2 border-neutral-600 bg-green-100"
                       : "border-2 border-[#E34731]"
                   } rounded-[24px] overflow-hidden text-center mx-2 flex p-2 px-5 w-max`}
@@ -84,12 +98,11 @@ export default function UniversityTab({
               id="country-select-demo"
               options={universityList}
               autoHighlight
+              disableClearable={!selectedUniversity}
+              value={selectedUniversity}
               onChange={(event: any, newValue: UniversityType | null) => {
                 if (newValue) {
-                  setProgramListPayload((prev: any) => ({
-                    ...prev,
-                    universityName: newValue.universityName,
-                  }));
+                  setSelectedUniversity(newValue);
                 }
               }}
               getOptionLabel={(option: any) => option?.universityName}
@@ -107,6 +120,11 @@ export default function UniversityTab({
                   }}
                   {...props}
                 >
+                  <img
+                    src={option?.universitySymbol}
+                    alt={option?.universityName}
+                    className="w-[30px] h-auto mr-2"
+                  />
                   <div className="flex flex-col">
                     <div>{option?.universityName}</div>
                     <div className="text-neutral-400 text-xs">

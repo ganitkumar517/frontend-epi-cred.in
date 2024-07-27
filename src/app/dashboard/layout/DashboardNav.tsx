@@ -1,6 +1,7 @@
 import React from 'react'
 import BellIcon from '../../../../public/dashboard/bell-ringing.svg'
 import Image from 'next/image'
+import Notification from './Notification'
 export default function DashboardNav() {
     return (
         <div className='flex items-center justify-between pr-8'>
@@ -13,9 +14,9 @@ export default function DashboardNav() {
                         <p className='text-[#00000080] text-xs'>rahulsharma12@gmail.com</p>
                     </div>
                 </div>
-                <div>
+                <Notification>
                     <Image src={BellIcon} alt='icon' />
-                </div>
+                </Notification>
             </div>
         </div >
     )

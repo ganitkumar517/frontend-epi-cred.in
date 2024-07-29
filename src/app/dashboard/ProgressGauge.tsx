@@ -2,26 +2,46 @@
 import * as React from 'react';
 import { Gauge, gaugeClasses } from '@mui/x-charts/Gauge';
 
-const settings = {
-    width: 200,
-    height: 200,
-    value: 90, // Assuming this value is dynamic
-    minValue: 0,
-    maxValue: 100,
-};
+
 
 const segments = [
     { start: 0, end: 20, color: '#FF0000' }, // 0-20% Red
-    { start: 21, end: 40, color: '#FFA500' }, // 20-40% Orange
-    { start: 41, end: 60, color: '#FFFF00' }, // 40-60% Yellow
-    { start: 61, end: 80, color: '#00FF00' }, // 60-80% Green
+    { start: 21, end: 40, color: '#DA00FF' }, // 20-40% Orange
+    { start: 41, end: 60, color: '#00FF00' }, // 40-60% Yellow
+    { start: 61, end: 80, color: '#FFFF00' }, // 60-80% Green
     { start: 81, end: 99, color: '#0000FF' }, // 80-100% Blue
 ];
 
-export default function ArcDesign() {
+export default function ArcDesign({ value = 100 }: { value: number }) {
+    const [currentValue, setCurrentValue] = React.useState(0);
+
+    const settings = {
+        width: 200,
+        height: 200,
+        value: currentValue,
+        minValue: 0,
+        maxValue: 100,
+    };
+    React.useEffect(() => {
+        let startValue = 0;
+        const endValue = value;
+        const duration = 3000;
+        const increment = endValue / (duration / 10);
+
+        const timer = setInterval(() => {
+            startValue += increment;
+            if (startValue >= endValue) {
+                startValue = endValue;
+                clearInterval(timer);
+            }
+            setCurrentValue(Math.round(startValue));
+        }, 10);
+
+        return () => clearInterval(timer);
+    }, []);
+
     const circumference = 2 * Math.PI * 98;
     const progress = settings.value / settings.maxValue;
-    const dashoffset = circumference * (1 - progress);
 
     return (
         <div style={{ position: 'relative', width: 200, height: 200 }}>
@@ -62,7 +82,7 @@ export default function ArcDesign() {
                 // cornerRadius="50%"
                 className='gauge'
                 text={
-                    ({ value }) => `${value}%`
+                    ({ value }) => `${currentValue}%`
                 }
                 sx={(theme) => ({
                     [`& .${gaugeClasses.valueText}`]: {

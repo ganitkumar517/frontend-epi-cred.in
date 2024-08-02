@@ -3,10 +3,11 @@ import { recentBlogs } from './constant'
 import Image from 'next/image'
 import CallMadeIcon from '@mui/icons-material/CallMade';
 import { Chip, Stack } from '@mui/material';
+import { useRouter } from 'next/navigation';
 
 export default function RecentBlog() {
     const colors = ['primary', 'secondary', 'error', 'info', 'success', 'warning'];
-
+    const router = useRouter()
     return (
         <div className='flex justify-center items-center'>
             <div className='w-[1216px]'>
@@ -14,7 +15,7 @@ export default function RecentBlog() {
                 <div className="flex gap-x-4">
                     <div className="flex flex-col gap-8">
                         {recentBlogs.slice(0, 2).map((blog, index) => (
-                            <div key={index} className="p-4 space-y-3 border rounded-lg h-[432px] w-[592px]" >
+                            <div key={index} className="p-4 space-y-3 border rounded-lg h-[432px] w-[592px] cursor-pointer" onClick={() => router.push(`/blog?blogId=${blog.title}`)}>
                                 <Image src={blog.image} width={196} height={560} alt={blog.title} className='object-cover w-[560px] mb-5' />
                                 <p className="text-sm font-semibold text-[#6941C6]">{blog.author} • {blog.date}</p>
                                 <div className='flex justify-between items-center'>
@@ -34,7 +35,7 @@ export default function RecentBlog() {
                     </div>
                     <div className="flex flex-col gap-8">
                         {recentBlogs.slice(2, 6).map((blog, index) => (
-                            <div key={index} className="p-4 border rounded-lg flex w-[592px] h-[200px] gap-4 ">
+                            <div key={index} className="p-4 border rounded-lg flex w-[592px] h-[200px] gap-4 cursor-pointer " onClick={() => router.push(`/blog?blogId=${blog.title}`)}>
                                 <Image src={blog.image} width={320} height={200} alt={blog.title} className='object-cover w-[300px]' />
                                 <div className='flex-1 space-y-2'>
                                     <p className="text-sm font-semibold text-[#6941C6]">{blog.author} • {blog.date}</p>

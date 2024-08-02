@@ -103,3 +103,23 @@ export const studyAbroadTopics = [
     "Study Abroad Budgeting",
     "Cultural Immersion Tips"
 ];
+
+export const tableOfContents = [
+    { id: 'section1', text: 'Understanding The Importance Of Cost Of Living Index For Students' },
+    { id: 'section2', text: 'What Factors Contribute To The Cost Of Living Abroad?' },
+    { id: 'section2-1', text: 'Cost Of Accomodation' },
+    { id: 'section2-2', text: 'Food' },
+    { id: 'section2-3', text: 'Transport' },
+    { id: 'section2-4', text: 'Utilities' },
+    { id: 'section2-5', text: 'Entertainment' },
+    { id: 'section2-6', text: 'Health Insurance' },
+    { id: 'section2-7', text: 'Miscellaneous Cost' },
+    { id: 'section3', text: 'How Does A Cost Of Living Calculator Work?' },
+    { id: 'section4', text: 'Cost Of Living Based On Different Countries' },
+    { id: 'section5', text: 'What Costs Are Covered Under Education Loans?' },
+    { id: 'section5-1', text: 'Key Things To Remember When Applying For Education Loans' },
+    { id: 'section5-1-1', text: 'Loan Amount Limitation' },
+    { id: 'section5-1-2', text: 'Documentation Required' },
+    { id: 'section5-1-3', text: 'Disbursement Plan' },
+    { id: 'section6', text: 'Conclusion' }
+]

@@ -5,9 +5,11 @@ import Image from 'next/image';
 import CallMadeIcon from '@mui/icons-material/CallMade';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import { useRouter } from 'next/navigation';
 
 export default function AllBlogPosts({ selectedChips, setSelectedChips }) {
     const colors = ['primary', 'secondary', 'error', 'info', 'success', 'warning'];
+    const router = useRouter()
     const [currentPage, setCurrentPage] = useState(1);
     const blogsPerPage = 6;
 
@@ -47,7 +49,7 @@ export default function AllBlogPosts({ selectedChips, setSelectedChips }) {
                 )}
                 <div className='grid grid-cols-3 gap-10 pb-8'>
                     {paginatedBlogs.map((blog, index) => (
-                        <div key={index} className="p-4 space-y-3 border rounded-lg h-[444px] w-[384px]" >
+                        <div key={index} className="p-4 space-y-3 border rounded-lg h-[444px] w-[384px] cursor-pointer" onClick={() => router.push(`/blog?blogId=${blog.title}`)}>
                             <Image src={blog.image} width={384} height={240} alt={blog.title} className='object-cover w-[384px] h-[240px]' />
                             <p className="text-sm font-semibold text-[#6941C6]">{blog.author} • {blog.date}</p>
                             <div className='flex justify-between items-center'>

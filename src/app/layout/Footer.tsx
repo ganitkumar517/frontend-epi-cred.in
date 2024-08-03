@@ -9,11 +9,15 @@ import PhoneOutlinedIcon from '@mui/icons-material/PhoneOutlined';
 import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined';
 import FmdGoodOutlinedIcon from '@mui/icons-material/FmdGoodOutlined';
 import footerData from './footerContent.json';
+import { useRouter } from 'next/navigation';
 
 const Footer = () => {
-  const navigateTo = (path: string): void => {
-    console.log("hello");
+  const router = useRouter()
+  const navigateTo = (item: string): void => {
+    router.push(item.split(' ').join('-').toLowerCase());
   };
+
+
 
   return (
     <Box className="bg-[#F5F6F7] text-black py-20 xl:px-16 lg:px-16 px-8 mt-8 pb-10">
@@ -76,8 +80,11 @@ const Footer = () => {
                 Contact Us
               </Typography>
               <span className="flex items-center gap-2 text-[#A906C5]">
-                <EmailOutlinedIcon /> {footerData.contact.email}
-              </span>
+  <a href={`mailto:${footerData.contact.email}`} className="text-[#A906C5]">
+    <EmailOutlinedIcon /> {footerData.contact.email}
+  </a>
+</span>
+
               <span className="flex items-center gap-2 text-[#A906C5]">
                 <PhoneOutlinedIcon /> {footerData.contact.phone}
               </span>
@@ -101,7 +108,7 @@ const Footer = () => {
               <Typography
                 key={index}
                 className="cursor-pointer hover:underline text-[#02347D] !font-sarabun"
-                onClick={() => navigateTo("#")}
+                onClick={() => navigateTo(item)}
               >
                 {item}
               </Typography>
@@ -115,7 +122,7 @@ const Footer = () => {
               <Typography
                 key={index}
                 className="cursor-pointer hover:underline text-[#02347D] !font-sarabun"
-                onClick={() => navigateTo("#")}
+                onClick={() => navigateTo(item)}
               >
                 {item}
               </Typography>
@@ -129,7 +136,7 @@ const Footer = () => {
               <Typography
                 key={index}
                 className="cursor-pointer hover:underline text-[#02347D] !font-sarabun"
-                onClick={() => navigateTo("#")}
+                onClick={() => navigateTo(item)}
               >
                 {item}
               </Typography>
@@ -143,7 +150,7 @@ const Footer = () => {
               <Typography
                 key={index}
                 className="cursor-pointer hover:underline text-[#02347D] !font-sarabun"
-                onClick={() => navigateTo("#")}
+                onClick={() => navigateTo(item)}
               >
                 {item}
               </Typography>
@@ -157,7 +164,7 @@ const Footer = () => {
               <Typography
                 key={index}
                 className="cursor-pointer hover:underline text-[#02347D] !font-sarabun"
-                onClick={() => navigateTo("#")}
+                onClick={() => navigateTo(item)}
               >
                 {item}
               </Typography>
@@ -171,7 +178,7 @@ const Footer = () => {
               <Typography
                 key={index}
                 className="cursor-pointer hover:underline text-[#02347D] !font-sarabun"
-                onClick={() => navigateTo("#")}
+                onClick={() => navigateTo(item)}
               >
                 {item}
               </Typography>
@@ -185,7 +192,7 @@ const Footer = () => {
               <Typography
                 key={index}
                 className="cursor-pointer hover:underline text-[#02347D] !font-sarabun"
-                onClick={() => navigateTo("#")}
+                onClick={() => navigateTo(item)}
               >
                 {item}
               </Typography>
@@ -199,7 +206,7 @@ const Footer = () => {
               <Typography
                 key={index}
                 className="cursor-pointer hover:underline text-[#02347D] !font-sarabun"
-                onClick={() => navigateTo("#")}
+                onClick={() => navigateTo(item)}
               >
                 {item}
               </Typography>
@@ -248,8 +255,11 @@ const Footer = () => {
                 Contact Us
               </Typography>
               <span className="flex items-center gap-2 text-[#A906C5]">
-                <EmailOutlinedIcon /> {footerData.contact.email}
-              </span>
+  <a href={`mailto:${footerData.contact.email}`} className="text-[#A906C5]">
+    <EmailOutlinedIcon /> {footerData.contact.email}
+  </a>
+</span>
+
               <span className="flex items-center gap-2 text-[#A906C5]">
                 <PhoneOutlinedIcon /> {footerData.contact.phone}
               </span>
@@ -264,7 +274,7 @@ const Footer = () => {
                 <Typography
                   key={index}
                   className="cursor-pointer hover:underline text-[#02347D] !font-sarabun"
-                  onClick={() => navigateTo("#")}
+                  onClick={() => navigateTo(item)}
                 >
                   {item}
                 </Typography>
@@ -278,7 +288,7 @@ const Footer = () => {
                 <Typography
                   key={index}
                   className="cursor-pointer hover:underline text-[#02347D] !font-sarabun"
-                  onClick={() => navigateTo("#")}
+                  onClick={() => navigateTo(item)}
                 >
                   {item}
                 </Typography>
@@ -292,7 +302,7 @@ const Footer = () => {
                 <Typography
                   key={index}
                   className="cursor-pointer hover:underline text-[#02347D] !font-sarabun"
-                  onClick={() => navigateTo("#")}
+                  onClick={() => navigateTo(item)}
                 >
                   {item}
                 </Typography>
@@ -306,7 +316,7 @@ const Footer = () => {
                 <Typography
                   key={index}
                   className="cursor-pointer hover:underline text-[#02347D] !font-sarabun"
-                  onClick={() => navigateTo("#")}
+                  onClick={() => navigateTo(item)}
                 >
                   {item}
                 </Typography>
@@ -320,7 +330,7 @@ const Footer = () => {
                 <Typography
                   key={index}
                   className="cursor-pointer hover:underline text-[#02347D] !font-sarabun"
-                  onClick={() => navigateTo("#")}
+                  onClick={() => navigateTo(item)}
                 >
                   {item}
                 </Typography>
@@ -334,7 +344,7 @@ const Footer = () => {
                 <Typography
                   key={index}
                   className="cursor-pointer hover:underline text-[#02347D] !font-sarabun"
-                  onClick={() => navigateTo("#")}
+                  onClick={() => navigateTo(item)}
                 >
                   {item}
                 </Typography>
@@ -348,7 +358,7 @@ const Footer = () => {
                 <Typography
                   key={index}
                   className="cursor-pointer hover:underline text-[#02347D] !font-sarabun"
-                  onClick={() => navigateTo("#")}
+                  onClick={() => navigateTo(item)}
                 >
                   {item}
                 </Typography>
@@ -362,7 +372,7 @@ const Footer = () => {
                 <Typography
                   key={index}
                   className="cursor-pointer hover:underline text-[#02347D] !font-sarabun"
-                  onClick={() => navigateTo("#")}
+                  onClick={() => navigateTo(item)}
                 >
                   {item}
                 </Typography>
@@ -381,7 +391,7 @@ const Footer = () => {
             <Typography
               key={index}
               className="cursor-pointer hover:underline text-[#02347D] !font-sarabun"
-              onClick={() => navigateTo("#")}
+              onClick={() => navigateTo(item)}
             >
               {item}
             </Typography>
@@ -395,7 +405,7 @@ const Footer = () => {
             <Typography
               key={index}
               className="cursor-pointer hover:underline text-[#02347D] !font-sarabun"
-              onClick={() => navigateTo("#")}
+              onClick={() => navigateTo(item)}
             >
               {item}
             </Typography>
@@ -409,7 +419,7 @@ const Footer = () => {
             <Typography
               key={index}
               className="cursor-pointer hover:underline text-[#02347D] !font-sarabun"
-              onClick={() => navigateTo("#")}
+              onClick={() => navigateTo(item)}
             >
               {item}
             </Typography>
@@ -423,7 +433,7 @@ const Footer = () => {
             <Typography
               key={index}
               className="cursor-pointer hover:underline text-[#02347D] !font-sarabun"
-              onClick={() => navigateTo("#")}
+              onClick={() => navigateTo(item)}
             >
               {item}
             </Typography>

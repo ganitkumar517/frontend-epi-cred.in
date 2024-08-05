@@ -15,7 +15,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [screenSize, setScreenSize] = useState(100);
+  const [screenSize, setScreenSize] = useState(125);
 
   useEffect(() => {
     function getZoomLevel() {

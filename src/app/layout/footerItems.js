@@ -1,6 +1,5 @@
 
 const footerItems = [
-  "Home",
   "About Us",
   "Refer & Earn",
   "Testimonials",

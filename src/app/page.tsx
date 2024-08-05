@@ -1,6 +1,6 @@
 'use client'
 import Nav from "./layout/Nav";
-import LandingPage from '../app/home/page'
+import LandingPage from './home/homePage'
 import Footer from "./layout/Footer";
 import 'animate.css/animate.min.css';
 import { useEffect, useLayoutEffect } from "react";

@@ -5,6 +5,8 @@ import './globals.css';
 import { Provider } from 'react-redux';
 import { store } from './store/Store';
 import { useEffect, useState } from 'react';
+import ValidateRoute from './validateRoute';
+import { BrowserRouter } from 'react-router-dom';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -44,7 +46,11 @@ export default function RootLayout({
       </head>
       <body className={inter.className}>
         <Provider store={store}>
+        <BrowserRouter>
+          <ValidateRoute>
           {children}
+          </ValidateRoute>
+          </BrowserRouter>
         </Provider>
       </body>
     </html>

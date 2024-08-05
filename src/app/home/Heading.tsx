@@ -8,10 +8,10 @@ interface HeadingProps {
 
 const Heading: React.FC<HeadingProps> = ({ startText, endText, HighLighterComponent }) => {
     return (
-        <div className='text-center'>
-            <span className='font-bold text-4xl relative'>
+        <div className='text-center wow animate__animated animate__fadeInUp'>
+            <span className='text-[#3A3A3A] font-bold lg:text-4xl xl:text-4xl text-2xl relative'>
                 {startText}
-                <span className='text-primary-300 ml-2'>{endText}</span>
+                <span className='text-gradient ml-2'>{endText}</span>
                 {HighLighterComponent}
             </span>
         </div>

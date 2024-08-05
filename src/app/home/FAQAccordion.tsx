@@ -7,66 +7,54 @@ import AccordionSummary from '@mui/material/AccordionSummary';
 import Typography from '@mui/material/Typography';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 
-const accordionData = [
-    {
-        title: 'General settings',
-        description: 'Nulla facilisi. Phasellus sollicitudin nulla et quam mattis feugiat. Aliquam eget maximus est, id dignissim quam.',
-    },
-    {
-        title: 'Users',
-        description: 'Donec placerat, lectus sed mattis semper, neque lectus feugiat lectus, varius pulvinar diam eros in elit. Pellentesque convallis laoreet laoreet.',
-    },
-    {
-        title: 'Advanced settings',
-        description: 'Nunc vitae orci ultricies, auctor nunc in, volutpat nisl. Integer sit amet egestas eros, vitae egestas augue. Duis vel est augue.',
-    },
-    {
-        title: 'Personal data',
-        description: 'Nunc vitae orci ultricies, auctor nunc in, volutpat nisl. Integer sit amet egestas eros, vitae egestas augue. Duis vel est augue.',
-    },
-    {
-        title: 'Security',
-        description: 'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam.',
-    },
-];
-
-export default function FAQAccordion() {
-    const [expanded, setExpanded] = React.useState<string | false>(false);
-
-    const handleChange =
-        (panel: string) => (event: React.SyntheticEvent, isExpanded: boolean) => {
-            setExpanded(isExpanded ? panel : false);
-        };
-
-    return (
-      <div className="flex flex-col">
-        {accordionData.map((item, index) => (
-          <Accordion
-            disableGutters
-            elevation={0}
-            style={{transition : "all 1000ms ease"}}
-            key={index}
-            expanded={expanded === `panel${index}`}
-            onChange={handleChange(`panel${index}`)}
-            className="p-2 border-y rounded-10 shadow-faq bg-[#FFFFFF]"
-          >
-            <AccordionSummary
-              expandIcon={<ExpandMoreIcon />}
-              aria-controls={`panel${index}bh-content`}
-              id={`panel${index}bh-header`}
-            >
-              <Typography
-                className="text-black font-bold"
-                sx={{ width: "33%", flexShrink: 0 }}
-              >
-                {item.title}
-              </Typography>
-            </AccordionSummary>
-            <AccordionDetails>
-              <Typography className="font-thin">{item.description}</Typography>
-            </AccordionDetails>
-          </Accordion>
-        ))}
-      </div>
-    );
+interface FAQAccordion {
+  data: any;
 }
+const FAQAccordion: React.FC<FAQAccordion> = ({ data }) => {
+  const [expanded, setExpanded] = React.useState<string | false>(false);
+
+  const handleChange =
+    (panel: string) => (event: React.SyntheticEvent, isExpanded: boolean) => {
+      setExpanded(isExpanded ? panel : false);
+    };
+
+  React.useEffect(() => {
+    setExpanded(false);
+  }, [data])
+  return (
+    <div className="flex flex-col gap-7">
+      {data.map((item: any, index: number) => (
+        <Accordion
+          disableGutters
+          elevation={0}
+          style={{ transition: "all 1000ms ease" }}
+          key={index}
+          expanded={expanded === `panel${index}`}
+          onChange={handleChange(`panel${index}`)}
+          className={` rounded-lg py-[7px] border border-secondary-50 xl:w-[700px] lg:w-[700px] w-full`}
+        >
+          <AccordionSummary
+            expandIcon={<ExpandMoreIcon />}
+            aria-controls={`panel${index}bh-content`}
+            id={`panel${index}bh-header`}
+            sx={{
+              borderBottom: expanded === `panel${index}` ? '1px solid #e6e6e6' : 'none'
+            }}
+            className=' wow animate__animated animate__fadeInUp'
+          >
+            <Typography
+              className={`${expanded === `panel${index}` ? "!font-bold" : "font-normal"} text-[#3A3A3A] !font-sarabun `}
+              sx={{ width: "100%", flexShrink: 0 }}
+            >
+              {item.title}
+            </Typography>
+          </AccordionSummary>
+          <AccordionDetails >
+            <Typography className="text-[#3A3A3A] !font-sarabun  wow animate__animated animate__fadeInUp  ">{item.description}</Typography>
+          </AccordionDetails>
+        </Accordion>
+      ))}
+    </div>
+  );
+}
+export default FAQAccordion;

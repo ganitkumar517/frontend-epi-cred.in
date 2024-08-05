@@ -5,13 +5,13 @@ interface RatingSectionProps {
     number: string;
     numberText: string;
     description: string;
+    sectionRef: React.RefObject<HTMLDivElement>;
 }
 
-const RatingSection: React.FC<RatingSectionProps> = ({ number, numberText, description }) => {
+const RatingSection: React.FC<RatingSectionProps> = ({ number, numberText, description, sectionRef }) => {
     const [currentNumber, setCurrentNumber] = useState<number>(0);
     const [symbol, setSymbol] = useState<string>('');
     const [isVisible, setIsVisible] = useState<boolean>(false);
-    const sectionRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         const observer = new IntersectionObserver(
@@ -67,14 +67,14 @@ const RatingSection: React.FC<RatingSectionProps> = ({ number, numberText, descr
         : Math.floor(currentNumber) + (symbol.match(/[^\d]/) ? symbol : '');
 
     return (
-        <div ref={sectionRef}>
-            <div className='font-bold text-4xl'>
-                <div className='rating'>
+        <div>
+            <div className='font-bold xl:text-2xl lg:text-2xl text-2xl'>
+                <div className='rating xl:text-4xl lg:text-4xl text-3xl'>
                     {calculation === "0" ? number : calculation}
                 </div>
                 <div>{numberText}</div>
             </div>
-            <p className='text-xl mt-5'>{description}</p>
+            <span className='xl:text-base lg:text-base text-base mt-5'>{description}</span>
         </div>
     );
 }

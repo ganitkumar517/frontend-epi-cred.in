@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react'
 import LandingPage from './LandingPage'
 import TagNav from './TagNav'
@@ -10,27 +12,22 @@ import BookSession from './BookSession'
 import OurTools from './OurTools'
 import StudentStories from './StudentStories'
 import HowItWorks from './HowItWorks'
+import ReferPage from './ReferPage'
 
 export default function page() {
     return (
         <div>
             <LandingPage />
-            <div className='py-16 px-10 flex gap-6 justify-evenly'>
-                <TagNav startedText={"Zero"} endText={"hidden charges"} />
-                <TagNav startedText={"Best interest"} endText={"upto 9.2 %"} />
-                <TagNav startedText={"Without"} endText={"collateral"} />
-                <TagNav startedText={"Same day"} endText={"disbursement"} />
-                <TagNav startedText={"99.9 %"} endText={"success rate"} />
-            </div>
-            <OurLoanPartners />
-            <DreamDestination />
             <HowItWorks />
+            <DreamDestination />
+            <OurLoanPartners />
             <ImpactNumbers />
             <OurTools />
             <StudentStories />
             <Services />
             <FAQ />
             <BookSession />
+            <ReferPage />
         </div>
     )
 }

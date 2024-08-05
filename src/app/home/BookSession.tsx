@@ -1,30 +1,17 @@
 import React from 'react'
-import Heading from './Heading'
 import SessionForm from './SessionForm'
-import ExpertIcon from '../../../public/image/Expert-icon.svg'
+import FormBanner from '../../../public/image/session-form-banner.svg'
 import Image from 'next/image'
-import HighLighter from '../../../public/vectors/BookSessionHighlighter.svg'
+
 export default function BookSession() {
   return (
-    <div
-      className="py-16 bg-primary-75 flex flex-col items-center"
-      style={{
-        backgroundImage: "linear-gradient(120deg, #f093fb 0%, #f5576c 100%)",
-      }}
-    >
-      <div className="bg-[#FFFFFF]  pl-20 pr-5 py-10 rounded-10 w-[980px]">
-        <Heading
-          startText={"Book a live counselling session, For "}
-          endText={"Free !"}
-          HighLighterComponent={
-            <Image src={HighLighter} alt='highlighter' className="absolute right-0 -top-2" />
-          }
-        />
-        <div className="mt-14">
-          <div className="flex items-center justify-between gap-20">
-            <SessionForm />
-            <Image src={ExpertIcon} alt='expertIcon' />
-          </div>
+    <div className="py-0 lg:py-20 xl:py-20 xl:px-10 lg:px-10 flex flex-col items-center bg-none lg:bg-[url('/image/HowItWorkBackground.svg')] xl:bg-[url('/image/HowItWorkBackground.svg')] bg-cover bg-no-repeat">
+      <div className='flex flex-col lg:flex-row items-center gap-24 wow animate__animated animate__fadeInUp'>
+        <div className='hidden lg:block wow animate__animated animate__fadeInUp'>
+          <Image src={FormBanner} alt='banner' />
+        </div>
+        <div className='w-full lg:w-auto'>
+          <SessionForm />
         </div>
       </div>
     </div>

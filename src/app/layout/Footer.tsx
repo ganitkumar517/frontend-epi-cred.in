@@ -12,12 +12,11 @@ import footerData from './footerContent.json';
 import { useRouter } from 'next/navigation';
 
 const Footer = () => {
-  const router = useRouter()
+  const router = useRouter();
+  
   const navigateTo = (item: string): void => {
     router.push(item.split(' ').join('-').toLowerCase());
   };
-
-
 
   return (
     <Box className="bg-[#F5F6F7] text-black py-20 xl:px-16 lg:px-16 px-8 mt-8 pb-10">

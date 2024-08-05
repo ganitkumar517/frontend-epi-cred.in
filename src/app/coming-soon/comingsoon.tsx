@@ -1,23 +1,35 @@
-import React from 'react'
-import Coming from '../../../public/services/coming.svg'
-import Image from 'next/image'
+'use client';
 
+import React from 'react';
+import Coming from '../../../public/services/coming.svg';
+import Image from 'next/image';
+import Nav from '../layout/Nav';
 
 const ComingSoon = () => {
+  
+
   return (
+    <Nav>
     <div
-      className="bg-white flex flex-col gap-20 py-10 relative h-screen"
+      className="flex flex-col gap-20 fixed top-10 left-0 right-0 bottom-0"
       style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}
     >
-      <div className='flex flex-col justify-center items-center '>
-      <Image src={Coming} alt='banner' height={360} width={630} />
-      <button className="shin bg-custom-effect p-3 px-9 rounded-10 mt-16 text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom">
-            Go Back
-          </button>
+      <div className='flex flex-col justify-center items-center h-full'>
+        <Image src={Coming} alt='banner' height={360} width={500} className='scale-90 flex justify-center place-items-center ' />
+        <button 
+          className="shin bg-custom-effect p-2 w-[180px] rounded-10 mt-16 mr-8 text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom"
+          
+        >
+          Go Back
+        </button>
       </div>
-      <p className='flex justify-end px-2 py-2'>Powered by  < span className='text-blue-400 px-2 font-semibold'>Edutech EpiScholar</span></p>
+      <p className='flex justify-end px-2 py-2 text-gray-400'>
+        Powered by
+        <span className='text-blue-400 px-2 font-sarabun'> EpiScholar Edtech</span>
+      </p>
     </div>
-  )
-}
+    </Nav>
+  );
+};
 
-export default ComingSoon
+export default ComingSoon;

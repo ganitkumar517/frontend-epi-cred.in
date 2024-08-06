@@ -4,6 +4,7 @@ import './globals.css';
 import { Provider } from 'react-redux';
 import { store } from '../store/Store';
 import { useEffect, useState } from 'react';
+import ValidateRoute from '@/components/common/ValidateRoute';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -27,7 +28,7 @@ export default function RootLayout({
   }, []);
 
   return (
-    <html lang="en" style={{ zoom: screenSize >= 125 ? '80%' : '100%' }}>
+    <html lang="en" style={{ zoom: screenSize >= 125 ? '80%' : '' }}>
       <head>
         <meta charSet="UTF-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
@@ -43,7 +44,9 @@ export default function RootLayout({
       </head>
       <body className={inter.className}>
         <Provider store={store}>
-          {children}
+          <ValidateRoute>
+            {children}
+          </ValidateRoute>
         </Provider>
       </body>
     </html>

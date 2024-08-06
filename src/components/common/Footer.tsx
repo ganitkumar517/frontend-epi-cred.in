@@ -13,7 +13,6 @@ import { useRouter } from 'next/navigation';
 
 const Footer = () => {
   const router = useRouter();
-
   const navigateTo = (item: string): void => {
     router.push(item.split(' ').join('-').toLowerCase());
   };

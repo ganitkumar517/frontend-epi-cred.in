@@ -1,7 +1,7 @@
 'use client'
 import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
-import { loanPartners } from './constant';
+import { loanPartners } from '../../constants/homeConstant';
 import Heading from './Heading';
 import Marquee from "react-fast-marquee";
 export default function OurLoanPartners() {

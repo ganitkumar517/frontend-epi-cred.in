@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import Heading from './Heading';
 import FAQAccordion from './FAQAccordion';
-import { FaqData } from './constant';
+import { FaqData } from '../../constants/homeConstant';
 
 interface FAQItem {
     title: string;

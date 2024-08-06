@@ -1,12 +1,10 @@
 'use client';
-
 import { Inter } from 'next/font/google';
 import './globals.css';
 import { Provider } from 'react-redux';
-import { store } from './store/Store';
+import { store } from '../store/Store';
 import { useEffect, useState } from 'react';
-import ValidateRoute from './validateRoute';
-import { BrowserRouter } from 'react-router-dom';
+import ValidateRoute from '@/components/common/ValidateRoute';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -15,7 +13,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [screenSize, setScreenSize] = useState(125);
+  const [screenSize, setScreenSize] = useState(100);
 
   useEffect(() => {
     function getZoomLevel() {
@@ -30,7 +28,7 @@ export default function RootLayout({
   }, []);
 
   return (
-    <html lang="en" style={{ zoom: screenSize >= 125 ? '80%' : '100%' }}>
+    <html lang="en" style={{ zoom: screenSize >= 125 ? '80%' : '' }}>
       <head>
         <meta charSet="UTF-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
@@ -46,13 +44,11 @@ export default function RootLayout({
       </head>
       <body className={inter.className}>
         <Provider store={store}>
-        <BrowserRouter>
           <ValidateRoute>
-          {children}
+            {children}
           </ValidateRoute>
-          </BrowserRouter>
         </Provider>
       </body>
     </html>
   );
-}
+} 

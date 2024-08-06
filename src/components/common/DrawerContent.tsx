@@ -13,7 +13,7 @@ import Logo from '../../../public/image/Logo_&_Tagline.svg';
 import ExpandLess from '@mui/icons-material/ExpandLess';
 import ExpandMore from '@mui/icons-material/ExpandMore';
 import CloseIcon from '@mui/icons-material/Close';
-import { navContent } from './constant'; // Assuming this is where your navContent is imported from
+import { navContent } from '../../constants/navConstant'; // Assuming this is where your navContent is imported from
 
 interface DrawerContentProps {
     onClose: (event: React.KeyboardEvent | React.MouseEvent) => void;

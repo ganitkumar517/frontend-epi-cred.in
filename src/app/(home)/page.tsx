@@ -1,5 +1,4 @@
 'use client'
-
 import Footer from '@/components/common/Footer'
 import Nav from '@/components/common/Nav'
 import BookSession from '@/components/home/BookSession'
@@ -21,20 +20,20 @@ import  {WOW}  from 'wowjs'
 
 export default function page() {
 
-    useLayoutEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
+//       useLayoutEffect(() => {
+//       window.scrollTo(0, 0);
+//   }, []);
 
-  useEffect(() => {
-    const wow = new WOW({
-      boxClass: 'wow',
-      animateClass: 'animated',
-      offset: 0,
-      mobile: true,
-      live: true
-    });
-    wow.init();
-  }, []);
+//   useEffect(() => {
+//     const wow = new WOW({
+//       boxClass: 'wow',
+//       animateClass: 'animated',
+//       offset: 0,
+//       mobile: true,
+//       live: true
+//     });
+//     wow.init();
+//   }, []);
 
     return (
       <div>
@@ -51,7 +50,7 @@ export default function page() {
             <BookSession />
             <ReferPage />
         <Footer />
-      </Nav>
+      </Nav>  
       </div>
         
     )

@@ -1,7 +1,7 @@
 import React from 'react';
 import Image from 'next/image';
 import Heading from './Heading';
-import { countries } from './constant';
+import { countries } from '../../constants/homeConstant';
 import HighlighterPlan from '../../../public/vectors/destinationPlane.svg';
 import AliceCarousel from 'react-alice-carousel';
 import 'react-alice-carousel/lib/alice-carousel.css';

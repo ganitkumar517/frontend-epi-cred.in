@@ -9,7 +9,7 @@ import Paper from '@mui/material/Paper';
 import { Popper } from '@mui/material';
 import SwipeableDrawer from '@mui/material/SwipeableDrawer';
 import HamburgerIcon from '../../../public/image/hamburgerIcon.svg';
-import { navContent } from './constant';
+import { navContent } from '../../constants/navConstant';
 import DrawerContent from './DrawerContent';
 
 interface NavProps {

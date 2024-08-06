@@ -1,9 +1,17 @@
+'use client'
 import React from 'react';
-import ErrorScreen from '../../public/services/errorscreen.svg'
+import ErrorScreen from '../../public/image/error-not-found.svg';
 import Image from 'next/image';
-import Nav from './layout/Nav';
+import Nav from '../components/common/Nav';
+import { useRouter } from 'next/navigation';
 
 const NotFound = () => {
+  const router = useRouter();
+
+  const handleGoBack = () => {
+    router.back();
+  };
+
   return (
     <Nav>
       <div
@@ -11,12 +19,12 @@ const NotFound = () => {
         style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}
       >
         <div className="flex flex-col justify-center items-center h-full">
-          <Image src={ErrorScreen} alt="banner" height={250} width={320} className="scale-75" />
+          <Image src={ErrorScreen} alt="Error Screen" height={250} width={320} className="scale-75" />
           <p className="font-semibold text-2xl py-2">Something went wrong.</p>
           <p className="text-[#6B6B6B] py-2 text-[14px]">Sorry, we cannot find the page that you are looking for.</p>
           <button
+            onClick={handleGoBack}
             className="shin bg-custom-effect p-2 w-[180px] rounded-10 mt-6 text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom"
-           
           >
             Go Back
           </button>

@@ -4,7 +4,7 @@ import Image from 'next/image';
 import AliceCarousel from 'react-alice-carousel';
 // import AliceCarousel, { RenderPrevButtonProps, RenderNextButtonProps } from 'react-alice-carousel';
 import 'react-alice-carousel/lib/alice-carousel.css';
-import { studentReviews } from './constant';
+import { studentReviews } from '../../constants/homeConstant';
 import StudentPic from '../../../public/image/student.png';
 import StarIcon from '@mui/icons-material/Star';
 import Heading from './Heading';

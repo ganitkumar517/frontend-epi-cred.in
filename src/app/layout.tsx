@@ -1,9 +1,8 @@
 'use client';
-
 import { Inter } from 'next/font/google';
 import './globals.css';
 import { Provider } from 'react-redux';
-import { store } from './store/Store';
+import { store } from '../store/Store';
 import { useEffect, useState } from 'react';
 
 const inter = Inter({ subsets: ['latin'] });

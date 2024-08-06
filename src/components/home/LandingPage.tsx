@@ -3,7 +3,7 @@ import React from 'react';
 import BannerImage from '../../../public/image/banner.svg';
 import Image from 'next/image';
 import { TypeAnimation } from 'react-type-animation';
-import { textSequenceLandingPage } from './constant';
+import { textSequenceLandingPage } from '../../constants/homeConstant';
 
 export default function LandingPage() {
   return (

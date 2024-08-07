@@ -8,6 +8,12 @@
   padding: 4rem;
   text-align: center;
 }
+
+.home-page{
+  max-width: 1680px;
+  margin: 0 auto;
+}
+
 html {
   /* font-size: 60%;  */
   /* zoom: 75%; */

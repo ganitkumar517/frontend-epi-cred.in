@@ -1,4 +1,4 @@
-import { Chip, Stack, Pagination } from '@mui/material';
+import { Chip, Stack, Pagination, ChipProps } from '@mui/material';
 import React, { useState } from 'react';
 import { recentBlogs } from './constant';
 import Image from 'next/image';
@@ -7,17 +7,18 @@ import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import { useRouter } from 'next/navigation';
 
-export default function AllBlogPosts({ selectedChips, setSelectedChips }) {
-    const colors = ['primary', 'secondary', 'error', 'info', 'success', 'warning'];
-    const router = useRouter()
+export default function AllBlogPosts({ selectedChips, setSelectedChips }: any) {
+    // Type the colors array to match the ChipProps color prop type
+    const colors: Array<ChipProps['color']> = ['primary', 'secondary', 'error', 'info', 'success', 'warning'];
+    const router = useRouter();
     const [currentPage, setCurrentPage] = useState(1);
     const blogsPerPage = 6;
 
-    const handleDelete = (chipToDelete) => {
-        setSelectedChips((chips) => chips.filter((chip) => chip.tag !== chipToDelete));
+    const handleDelete = (chipToDelete: string) => {
+        setSelectedChips((chips: any[]) => chips.filter((chip: any) => chip.tag !== chipToDelete));
     };
 
-    const handleChangePage = (event, value) => {
+    const handleChangePage = (event: React.ChangeEvent<unknown>, value: number) => {
         if (value <= 0 || value > Math.ceil(recentBlogs.length / blogsPerPage)) {
             return;
         }
@@ -34,7 +35,7 @@ export default function AllBlogPosts({ selectedChips, setSelectedChips }) {
                     <div>
                         <h4 className='font-semibold text-[#1A1A1A] mb-2'>Filter</h4>
                         <div className='flex gap-2 flex-wrap'>
-                            {selectedChips.map((item, tagIndex) => (
+                            {selectedChips.map((item: any, tagIndex: number) => (
                                 <Chip
                                     key={tagIndex}
                                     label={item.tag}
@@ -53,7 +54,7 @@ export default function AllBlogPosts({ selectedChips, setSelectedChips }) {
                             <Image src={blog.image} width={384} height={240} alt={blog.title} className='object-cover w-[384px] h-[240px]' />
                             <p className="text-sm font-semibold text-[#6941C6]">{blog.author} • {blog.date}</p>
                             <div className='flex justify-between items-center'>
-                                <h3 className="text-2xl font-semibold">{blog.title}</h3>
+                                <h3 className="text-2xl font-semibold text-[#3A3A3A]">{blog.title}</h3>
                                 <CallMadeIcon />
                             </div>
                             <p className="text-[#667085] h-12 text-ellipsis overflow-hidden">{blog.description}</p>
@@ -67,8 +68,8 @@ export default function AllBlogPosts({ selectedChips, setSelectedChips }) {
                         </div>
                     ))}
                 </div>
-                <div className='flex justify-between py-6 blog '>
-                    <button disabled={currentPage === 1} onClick={(e) => handleChangePage(e, currentPage - 1)} className={`flex items-center gap-2 text-[#667085] ${currentPage === 1 ? "cursor-not-allowed" : ""}`}>
+                <div className='flex justify-between py-6 blog'>
+                    <button disabled={currentPage === 1} onClick={(e) => handleChangePage(e as any, currentPage - 1)} className={`flex items-center gap-2 text-[#667085] ${currentPage === 1 ? "cursor-not-allowed" : ""}`}>
                         <ArrowBackIcon fontSize='small' />
                         Prev
                     </button>
@@ -79,7 +80,7 @@ export default function AllBlogPosts({ selectedChips, setSelectedChips }) {
                         color="primary"
                         shape="rounded"
                     />
-                    <button disabled={currentPage === Math.ceil(recentBlogs.length / blogsPerPage)} onClick={(e) => handleChangePage(e, currentPage + 1)} className={`flex items-center gap-2 text-[#667085] ${currentPage === Math.ceil(recentBlogs.length / blogsPerPage) ? "cursor-not-allowed" : ""}`}>
+                    <button disabled={currentPage === Math.ceil(recentBlogs.length / blogsPerPage)} onClick={(e) => handleChangePage(e as any, currentPage + 1)} className={`flex items-center gap-2 text-[#667085] ${currentPage === Math.ceil(recentBlogs.length / blogsPerPage) ? "cursor-not-allowed" : ""}`}>
                         Next
                         <ArrowForwardIcon fontSize='small' />
                     </button>

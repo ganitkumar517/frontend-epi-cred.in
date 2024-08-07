@@ -1,11 +1,25 @@
-'use client'
-import React, { useState } from 'react'
-import NavBreadcrumbs from './NavBreadCrumbs'
-import SessionForm from '../home/SessionForm'
+'use client';
+import React, { useState, useEffect, useRef } from 'react';
+import NavBreadcrumbs from './NavBreadCrumbs';
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
+import { LinkedIn, Twitter, YouTube, Instagram, Facebook } from '@mui/icons-material';
 import Heading from '../home/Heading';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import RemoveCircleOutlineIcon from '@mui/icons-material/RemoveCircleOutline';
+import {
+    Box,
+    Button,
+    MenuItem,
+    TextField,
+    Typography,
+    Select,
+    FormControl,
+    InputLabel,
+    Grid,
+} from '@mui/material';
+import RelatedBlog from './RelatedBlog';
+
+
 // Static Table of Contents
 const tableOfContents = [
     { id: 'section1', text: '1. Understanding The Importance Of Cost Of Living Index For Students' },
@@ -29,7 +43,7 @@ const tableOfContents = [
 
 // Static Blog Content
 const blogContent = [
-    { id: 'section1', title: '1. Understanding The Importance Of Cost Of Living Index For Students', content: 'Content for section 1...' },
+    { id: 'section1', title: '1. Understanding The Importance Of Cost Of Living Index For Students', content: 'Traveling abroad to study can be a tedious. It involves a million nitty gritties, from understanding the application process to smoothing out the financial details and then further understanding the prospects of your course. Added to this is the stress of managing your living expenses and deciphering how much you need to save to study abroad. All of this combined can be overwhelming for a student.Estimating how much you need to save to get your graduate or masters degree can be a humongous task, especially when the country you are traveling to has different culture, prices, and cost of living. However, we at Epicred have come up with a simple solution: all you need to do is fix a few parameters and we come up with the estimated budget for your living expenses, with our Cost Of Living Calculator. This blog will tell you everything that you need to know about the Cost Of Living Calculator and how to manage the cost of living when living abroad.' },
     { id: 'section2', title: '2. What Factors Contribute To The Cost Of Living Abroad?', content: 'Content for section 2...' },
     { id: 'section2-1', title: '2.1. Cost Of Accomodation', content: 'Content for section 2-1...' },
     { id: 'section2-2', title: '2.2. Food', content: 'Content for section 2-2...' },
@@ -47,6 +61,7 @@ const blogContent = [
     { id: 'section5-1-3', title: '5.1.3 Disbursement Plan', content: 'Content for section 5-1-3...' },
     { id: 'section6', title: '6. Conclusion', content: 'Content for section 6...' }
 ]
+
 const tools = [
     'Cost of living abroad',
     'SOP Generator',
@@ -65,30 +80,70 @@ const BlogData = () => {
     const toolsToShow = showMore ? tools : tools.slice(0, 4)
 
     const [selectedContent, setSelectedContent] = useState("section1");
-    const scrollToSection = (id) => {
+    const observer = useRef<IntersectionObserver | null>(null);
+
+    const scrollToSection = (id: string) => {
         setSelectedContent(id);
-        document.getElementById(id).scrollIntoView({ behavior: 'smooth' })
+        const element = document.getElementById(id);
+        if (element) {
+            element.scrollIntoView({ behavior: 'smooth' });
+        }
     }
 
+    useEffect(() => {
+        const handleIntersection = (entries: IntersectionObserverEntry[]) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    setSelectedContent(entry.target.id);
+                }
+            });
+        };
+
+        observer.current = new IntersectionObserver(handleIntersection, {
+            root: null,
+            rootMargin: '0px',
+            threshold: 1
+        });
+
+        const elements = blogContent.map(section => document.getElementById(section.id));
+        elements.forEach(el => {
+            if (el) {
+                observer.current?.observe(el);
+            }
+        });
+
+        return () => {
+            elements.forEach(el => {
+                if (el) {
+                    observer.current?.unobserve(el);
+                }
+            });
+        };
+    }, []);
+
     return (
-        <div >
-            <div className='p-9'>
+        <div className='mx-6'>
+            <div className='py-5 px-3'>
                 <NavBreadcrumbs />
             </div>
-            <div className="flex ">
-                <div className="w-64 p-4 h-screen sticky top-10">
-                    <div>
+            <div className="flex justify-between sticky ">
+<div className='flex w-3/4'>
+                <div className="max-w-64 p-4 h-screen sticky overflow-y-scroll top-14">
+                    <div className='flex gap-2 '>
                         Share
+                        <Twitter style={{ color: "#1da1f2" }} width={24} height={24}/>
+                        <YouTube color="inherit" width={24} height={24} />
+                        <Facebook style={{ color: "#3b5998" }} width={24} height={24} />
+                        <Instagram style={{ color: "#bc2a8d" }} width={24} height={24} />
                         <div>
-
                         </div>
                     </div>
-                    <h2 className="text-xl font-bold">TABLE OF CONTENT</h2>
-                    <ul className="mt-4 space-y-2 overflow-y-auto h-screen">
+                    <h2 className="text-[20px] font-bold">TABLE OF CONTENT</h2>
+                    <ul className="mt-4 space-y-2  top-0 text-[16px]">
                         {tableOfContents.map((item) => (
                             <li
                                 key={item.id}
-                                className={`cursor-pointer hover:underline ${selectedContent === item.id ? "font-bold" : ""}`}
+                                className={`cursor-pointer hover:underline text-[#3A3A3A] hover:text-black ${selectedContent === item.id ? "font-bold" : ""}`}
                                 onClick={() => scrollToSection(item.id)}
                             >
                                 {item.text}
@@ -96,29 +151,131 @@ const BlogData = () => {
                         ))}
                     </ul>
                 </div>
-                <div className=" p-8 ">
-                    <h1 className="text-3xl font-bold mb-4">My Blog Post Title</h1>
+                <div className="p-4 w-full ">
+                    <h1 className="text-3xl font-bold ">My Blog Post Title</h1>
                     {blogContent.map((section) => (
-                        <div key={section.id} id={section.id} className="mb-8">
-                            <h2 className={section.id.startsWith('section5') ? 'text-xl font-bold' : 'text-2xl font-bold'}>
-                                {section.title}
-                            </h2>
+                        <div key={section.id} id={section.id} className="py-8  space-y-2 h-auto ">
+                            <h2 className={section.id.startsWith('section5') ? 'text-xl font-bold' : 'text-2xl font-bold'}>{section.title}</h2>
                             <p>{section.content}</p>
                         </div>
                     ))}
                 </div>
-                <div className='sticky top-0 h-screen overflow-y-scroll flex flex-col items-center'>
-                    <div className='scale-50'>
-                        <SessionForm />
+
+</div>
+                <div className="max-w-xs p-4 h-screen sticky overflow-y-scroll top-14  w-1/4">
+                   <div className='py-3'>
+
+                   <div className="border bg-white rounded-lg ">
+    <div className="p-3 w-full ">
+        <span className="font-bold">
+            Book a live counselling session, For
+            <span className="text-gradient ml-2">Free !</span>
+        </span>
+    </div>
+    <div className="p-3">
+        <Box component="form" onSubmit={(event) => event.preventDefault()} sx={{ mt: 1 }}>
+            <Grid container spacing={2}>
+                <Grid item xs={12}>
+                    <label className="mb-1 text-xs wow animate__animated animate__fadeInUp">Name</label>
+                    <TextField
+                        required
+                        fullWidth
+                        id="name"
+                        name="name"
+                        autoComplete="name"
+                        placeholder="Enter your Name"
+                        InputProps={{ sx: { height: '30px' } }}
+    inputProps={{ style: { fontSize: '12px', padding: '6px 8px' } }}
+                    />
+                </Grid>
+                <Grid item xs={12}>
+                    <label className="mb-1 text-xs wow animate__animated animate__fadeInUp">Email</label>
+                    <TextField
+                        required
+                        fullWidth
+                        id="email"
+                        name="email"
+                        autoComplete="email"
+                        placeholder="Enter your Email"
+                        InputProps={{ sx: { height: '30px' } }}
+    inputProps={{ style: { fontSize: '12px', padding: '6px 8px' } }}
+                    />
+                </Grid>
+                <Grid item xs={10}>
+                    <label className="wow animate__animated animate__fadeInUp -mb-4 text-xs">Mobile number</label>
+                </Grid>
+                <Grid item xs={4}  className="!pt-0 ">
+                    <FormControl fullWidth>
+                        <Select
+                            labelId="country-code-label"
+                            id="outlined-select-currency"
+                            value="IN"
+                            onChange={() => { }}
+                            sx={{height: "30px", fontSize:'12px', width: "85px"}}
+                            // inputProps={{ style: { height: '30px', padding: '6px 8px', fontSize: '2px' } }}
+                                
+                            
+                        >
+                            {[
+                                { code: 'IN', countryCode: '+91' }
+                            ].map((currency) => (
+                                <MenuItem key={currency.code} value={currency.code} className="flex ">
+                                    <img
+                                        src={`https://flagsapi.com/${currency.code.toUpperCase()}/flat/24.png`}
+                                        alt={`${currency.countryCode} flag`}
+                                        style={{ marginRight: "1px", width: "24px", height: "24px" }}
+                                    />
+                                    {currency.countryCode}
+                                </MenuItem>
+                            ))}
+                        </Select>
+                    </FormControl>
+                </Grid>
+                <Grid item xs={8} className="!pt-0">
+                    <TextField
+                        required
+                        fullWidth
+                        id="mobile"
+                        name="mobile"
+                        autoComplete="tel"
+                        placeholder=" Mobile Number"
+                        InputProps={{ 
+                            sx: { height: '30px',fontSize: '12px', padding: '6px 8px' },
+                     }}
+                    />
+                </Grid>
+            </Grid>
+            <div className="mt-2 text-[11px] font-sarabun">
+                An OTP will be sent to this number for verification.
+            </div>
+            <Box className="mt-4 ">
+                <div className="text-[11px] font-sarabun text-center">
+                    By continuing, I have read Epicred’s <span className="text-[#3A71FF]">terms</span> and <span className="text-[#3A71FF]">privacy policy.</span>
+                </div>
+                <Box className="flex gap-4 justify-center mt-2 wow animate__animated animate__fadeInUp">
+                    <button type="submit" className="bg-custom-effect hover:scale-105 transition-custom py-3 text-xs px-5 w-60 rounded-lg text-white my-2 font-bold">
+                        Continue Booking
+                    </button>
+                </Box>
+                <Box className="mt-4 wow animate__animated animate__fadeInUp">
+                    <div className=" text-[11px] font-sarabun text-center">
+                        Already have an account? <span className="text-[#0099FF]">Click here</span>
                     </div>
-                    <div className="border bg-white w-[210px] rounded-lg">
+                </Box>
+            </Box>
+        </Box>
+    </div>
+</div>
+
+                   </div>
+            <div className="border bg-white rounded-lg ">
                         <div className='p-3 w-full border-b'>
                             <span className="font-bold">Our <span className='text-gradient'>Tools</span></span>
                         </div>
                         <div className="flex flex-col px-2">
                             {toolsToShow.map((tool, index) => (
-                                <div className='flex items-center justify-between py-4 border-b'>
-                                    <h3 className="text-xs">{tool}</h3>
+                                <div key={index} className='flex items-center justify-between py-4 border-b'>
+                                    <h3 className="text-sm">{tool}</h3>
                                     <ArrowForwardIosIcon fontSize='small' className='text-[#140503] w-3' />
                                 </div>
                             ))}
@@ -131,9 +288,13 @@ const BlogData = () => {
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
-    )
-}
+                </div>
+                <div className='mt-10'>
 
-export default BlogData
+               <RelatedBlog/>
+                </div>
+                </div>
+    );
+};
+
+export default BlogData;

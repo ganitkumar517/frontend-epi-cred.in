@@ -1,13 +1,12 @@
 'use client'
 import React, { useState } from 'react';
 import { studyAbroadTopics } from './constant';
-import { Chip } from '@mui/material';
+import { Chip, ChipProps } from '@mui/material';
 import CheckIcon from '@mui/icons-material/Check';
 
-export default function Topics({ setSelectedChips, selectedChips }) {
-    const colors = ['primary', 'secondary', 'error', 'info', 'success', 'warning'];
-
-    const handleChipClick = (tag: string, color: string) => {
+export default function Topics({ setSelectedChips, selectedChips }: any) {
+    const colors: Array<Exclude<ChipProps['color'], undefined>> = ['primary', 'secondary', 'error', 'info', 'success', 'warning'];
+    const handleChipClick = (tag: string, color: Exclude<ChipProps['color'], undefined>) => {
         setSelectedChips((prev: any[]) => {
             const exists = prev.some((item) => item.tag === tag);
             if (exists) {
@@ -26,7 +25,7 @@ export default function Topics({ setSelectedChips, selectedChips }) {
                     <div className='grid-cols-4 grid gap-6'>
                         {studyAbroadTopics.map((tag, tagIndex) => {
                             const color = colors[tagIndex % colors.length];
-                            const isSelected = selectedChips.some((item) => item.tag === tag);
+                            const isSelected = selectedChips.some(({ tag: selectedTag }: any) => selectedTag === tag);
 
                             return (
                                 <Chip

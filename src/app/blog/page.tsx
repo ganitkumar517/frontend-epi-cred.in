@@ -10,7 +10,7 @@ export default function page() {
     const searchParams = useSearchParams()
     const search = searchParams.get('blogId')
     return (
-        <div>
+        <div className='h-auto'>
             <Nav>
                 {search == null ?
                     < BlogLandingPage /> :

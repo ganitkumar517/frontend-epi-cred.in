@@ -70,6 +70,10 @@ function SignUpForm({showForgotPassword, setShowForgotPassword}) {
     return <ForgotPasswordForm onBack={toggolForgotPassword} />;
   }
 
+  const handleGoogleLogin = ()=>{
+      window.location.href = 'http://localhost:5000/auth/google';
+  }
+
   return (
     <Box sx={{ maxWidth: 400, margin: "auto", padding: 2 }}>
       <Formik
@@ -91,6 +95,7 @@ function SignUpForm({showForgotPassword, setShowForgotPassword}) {
                 </div>
                 <div className="flex flex-col gap-6">
                   <button
+                  onClick={handleGoogleLogin}
                     type="button"
                     className="flex py-3 w-full justify-center items-center gap-3 border border-[#E8E8E8] rounded-md"
                   >

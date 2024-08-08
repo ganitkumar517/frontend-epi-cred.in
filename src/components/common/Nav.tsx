@@ -55,7 +55,6 @@ const Nav: React.FC<NavProps> = ({ children }) => {
     }
 
     const handleContactToggle = (index: number) => {
-        console.log(index, "thsi is ")
         if (index === 0) {
             const whatsappMessage = `https://wa.me/919877889609`;
             window.location.href = whatsappMessage;

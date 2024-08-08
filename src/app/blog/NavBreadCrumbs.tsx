@@ -34,7 +34,7 @@ export default function NavBreadcrumbs() {
             </Link>
           )))}
         {breadcrumbsData.length > 0 && (
-          <Typography color="text.primary">
+          <Typography color="text.primary " className='font-sarabun text-[#4479CE]'>
             {capitalize(breadcrumbsData[breadcrumbsData.length - 1].text)}
           </Typography>
         )}

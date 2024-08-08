@@ -90,6 +90,12 @@ const BlogData = () => {
         }
     }
 
+    const handleCopyClick = () => {
+        navigator.clipboard.writeText(window.location.href)
+            .then(() => alert('Link copied to clipboard!'))
+            .catch((err) => console.error('Error copying text: ', err));
+    };
+
     useEffect(() => {
         const handleIntersection = (entries: IntersectionObserverEntry[]) => {
             entries.forEach(entry => {
@@ -132,12 +138,12 @@ const BlogData = () => {
                         <Facebook style={{ color: "#1877F2" }} width={24} height={24}/>
                         <WhatsApp style={{ color: "#1FAF38" }} width={24} height={24}/>
                         <YouTube style={{ color: "#FF0000" }} width={24} height={24}/>
-                        <ContentCopy  width={24} height={24}/>
+                        <ContentCopy  width={24} height={24} className='cursor-pointer' onClick={handleCopyClick}/>
                     </div>
             <div className="flex justify-between sticky ">
 <div className='flex w-3/4'>
                 <div className="max-w-64 p-4 pb-14 h-screen sticky overflow-y-scroll top-14">
-                    <h2 className="text-[20px] font-bold">TABLE OF CONTENT</h2>
+                    <h2 className="text-[20px]  text-[#3A3A3A]">TABLE OF CONTENT</h2>
                     <ul className="mt-4 space-y-3 py-2 top-0 text-[16px]">
                         {tableOfContents.map((item) => (
                             <li
@@ -150,15 +156,22 @@ const BlogData = () => {
                         ))}
                     </ul>
                 </div>
-                <div className="p-4 w-full ">
-                    <h1 className="text-3xl font-bold ">My Blog Post Title</h1>
-                    {blogContent.map((section) => (
-                        <div key={section.id} id={section.id} className="py-8  space-y-2 h-auto ">
-                            <h2 className={section.id.startsWith('section5') ? 'text-xl font-bold' : 'text-2xl font-bold'}>{section.title}</h2>
-                            <p>{section.content}</p>
-                        </div>
-                    ))}
-                </div>
+                <div className="p-4 w-full">
+    <h1 className="text-3xl font-bold text-[#3A3A3A]">My Blog Post Title</h1>
+    {blogContent.map((section) => (
+        <div key={section.id} id={section.id} className="py-8 space-y-2 h-auto text-[#3A3A3A] text-justify">
+            <h2 className={
+                section.id.startsWith('section2-') || section.id.startsWith('section5-1') 
+                ? 'text-xl font-bold' 
+                : 'text-2xl font-bold'
+            }>
+                {section.title}
+            </h2>
+            <p>{section.content}</p>
+        </div>
+    ))}
+</div>
+
 
 </div>
                 <div className="max-w-xs p-4 h-screen sticky overflow-y-scroll top-14 pb-14  w-1/4">

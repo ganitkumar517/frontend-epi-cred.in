@@ -1,10 +1,10 @@
 "use client";
-
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { Provider } from "react-redux";
-import { store } from "./store/Store";
+import { store } from "../store/Store";
 import { useEffect, useState } from "react";
+import ValidateRoute from "@/components/common/ValidateRoute";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -30,7 +30,7 @@ export default function RootLayout({
   }, []);
 
   return (
-    <html lang="en" style={{ zoom: screenSize >= 125 ? "80%" : "100%" }}>
+    <html lang="en" style={{ zoom: screenSize >= 125 ? "80%" : "" }}>
       <head>
         <meta charSet="UTF-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
@@ -43,7 +43,9 @@ export default function RootLayout({
         <link rel="icon" href="/image/titleLogo.svg" type="image/x-icon" />
       </head>
       <body className={inter.className}>
-        <Provider store={store}>{children}</Provider>
+        <Provider store={store}>
+          <ValidateRoute>{children}</ValidateRoute>
+        </Provider>
       </body>
     </html>
   );

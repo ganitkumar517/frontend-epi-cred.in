@@ -2,7 +2,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import NavBreadcrumbs from './NavBreadCrumbs';
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
-import { LinkedIn, Twitter, YouTube, Instagram, Facebook } from '@mui/icons-material';
 import Heading from '../home/Heading';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import RemoveCircleOutlineIcon from '@mui/icons-material/RemoveCircleOutline';
@@ -18,6 +17,7 @@ import {
     Grid,
 } from '@mui/material';
 import RelatedBlog from './RelatedBlog';
+import { ContentCopy, Facebook, LinkedIn, WhatsApp, YouTube } from '@mui/icons-material';
 
 
 // Static Table of Contents
@@ -126,20 +126,19 @@ const BlogData = () => {
             <div className='py-5 px-3'>
                 <NavBreadcrumbs />
             </div>
+                    <div className='flex justify-start items-center gap-4 py-2 px-2 border-b w-[250px] '>
+                       <p className='text-[20px]'>Share</p>
+                        <LinkedIn style={{ color: "#1da1f2" }} width={24} height={24}/>
+                        <Facebook style={{ color: "#1877F2" }} width={24} height={24}/>
+                        <WhatsApp style={{ color: "#1FAF38" }} width={24} height={24}/>
+                        <YouTube style={{ color: "#FF0000" }} width={24} height={24}/>
+                        <ContentCopy  width={24} height={24}/>
+                    </div>
             <div className="flex justify-between sticky ">
 <div className='flex w-3/4'>
-                <div className="max-w-64 p-4 h-screen sticky overflow-y-scroll top-14">
-                    <div className='flex gap-2 '>
-                        Share
-                        <Twitter style={{ color: "#1da1f2" }} width={24} height={24}/>
-                        <YouTube color="inherit" width={24} height={24} />
-                        <Facebook style={{ color: "#3b5998" }} width={24} height={24} />
-                        <Instagram style={{ color: "#bc2a8d" }} width={24} height={24} />
-                        <div>
-                        </div>
-                    </div>
+                <div className="max-w-64 p-4 pb-14 h-screen sticky overflow-y-scroll top-14">
                     <h2 className="text-[20px] font-bold">TABLE OF CONTENT</h2>
-                    <ul className="mt-4 space-y-2  top-0 text-[16px]">
+                    <ul className="mt-4 space-y-3 py-2 top-0 text-[16px]">
                         {tableOfContents.map((item) => (
                             <li
                                 key={item.id}
@@ -162,7 +161,7 @@ const BlogData = () => {
                 </div>
 
 </div>
-                <div className="max-w-xs p-4 h-screen sticky overflow-y-scroll top-14  w-1/4">
+                <div className="max-w-xs p-4 h-screen sticky overflow-y-scroll top-14 pb-14  w-1/4">
                    <div className='py-3'>
 
                    <div className="border bg-white rounded-lg ">

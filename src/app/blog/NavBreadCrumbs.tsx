@@ -20,7 +20,7 @@ export default function NavBreadcrumbs() {
 
   return (
     <div role="presentation" onClick={handleClick}>
-      <Breadcrumbs aria-label="breadcrumb" separator={<ChevronRightIcon fontSize='small' className='text-[#667085]' />}>
+      <Breadcrumbs aria-label="breadcrumb" separator={<ChevronRightIcon fontSize='small' className='text-[#4479CE]' />}>
         {breadcrumbsData.map((breadcrumb, index) => (
           index !== (breadcrumbsData.length - 1) && (
             <Link
@@ -28,6 +28,7 @@ export default function NavBreadcrumbs() {
               underline="hover"
               color="inherit"
               href={breadcrumb.href}
+              className='text-[#4479CE] font-sarabun'
             >
               {capitalize(breadcrumb.text)}
             </Link>

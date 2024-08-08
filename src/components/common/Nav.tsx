@@ -62,7 +62,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
     };
     const id = open !== null ? `spring-popper-${open}` : undefined;
     const popperContent = (menuItem: any) => (
-        <ul className="list-none p-0 m-0 flex gap-6 flex-col">
+        <ul className="list-none p-0 m-0 flex gap-4 py-2 flex-col">
             {menuItem.subItems.map((subItem: any, subIndex: number) => (
                 <li key={subIndex} className="cursor-pointer flex items-center gap-4">
                     <Image src={subItem.icon} alt='icon' width={16} height={16} />
@@ -129,7 +129,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                                                                 ))
                                                             ) : (
                                                                 menuItem.subItems.map((subItem, subIndex) => (
-                                                                    <li key={subIndex} className="cursor-pointer font-bold flex items-center gap-4 justify-center px-4 max-w-64">
+                                                                    <li key={subIndex} className="cursor-pointer font-bold flex items-center gap-3 justify-center px-4 py-2 max-w-64">
                                                                         <Image src={subItem.icon} alt='icon' width={16} height={16} />
                                                                         <Typography sx={{ fontWeight: 'bold', color: "#111B29", width: "100%" }} className='!font-sarabun'>{subItem.name}</Typography>
                                                                     </li>

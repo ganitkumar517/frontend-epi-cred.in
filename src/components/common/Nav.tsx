@@ -11,6 +11,7 @@ import SwipeableDrawer from '@mui/material/SwipeableDrawer';
 import HamburgerIcon from '../../../public/image/hamburgerIcon.svg';
 import { navContent } from '../../constants/navConstant';
 import DrawerContent from './DrawerContent';
+import { useRouter } from 'next/navigation';
 
 interface NavProps {
     children: ReactNode;
@@ -21,7 +22,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
     const [open, setOpen] = useState<number | null>(null);
     const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
     const [drawerOpen, setDrawerOpen] = useState(false);
-
+    const router = useRouter();
     useEffect(() => {
         const handleScroll = () => {
             const scrollPosition = window.scrollY;
@@ -48,6 +49,23 @@ const Nav: React.FC<NavProps> = ({ children }) => {
         setAnchorEl(null);
     };
 
+    const handleOnClickToggle = (name: string) => {
+        const route = name.split(" ").join("-").toLowerCase();
+        router.push(`/${route}`)
+    }
+
+    const handleContactToggle = (index: number) => {
+        console.log(index, "thsi is ")
+        if (index === 0) {
+            const whatsappMessage = `https://wa.me/919877889609`;
+            window.location.href = whatsappMessage;
+        } else if (index === 1) {
+            window.location.href = "tel:919877889609"
+        } else if (index === 2) {
+            window.location.href = "mailto:info@epicred.in"
+        }
+    }
+
     const toggleDrawer = (open: boolean) => (event: React.KeyboardEvent | React.MouseEvent) => {
         if (
             event &&
@@ -64,7 +82,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
     const popperContent = (menuItem: any) => (
         <ul className="list-none p-0 m-0 flex gap-4 py-2 flex-col">
             {menuItem.subItems.map((subItem: any, subIndex: number) => (
-                <li key={subIndex} className="cursor-pointer flex items-center gap-4">
+                <li key={subIndex} className="cursor-pointer flex items-center gap-4" onClick={() => menuItem.name === "Contact" ? handleContactToggle(subIndex) : handleOnClickToggle(subItem.name)}>
                     <Image src={subItem.icon} alt='icon' width={16} height={16} />
                     <Typography sx={{ fontWeight: 'bold', color: "#111B29" }} className='!font-sarabun'>{subItem.name}</Typography>
                 </li>
@@ -119,7 +137,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                                                                         <Typography variant="subtitle1" sx={{ color: "#97A3B7", fontSize: "12px", mb: "16px" }} className='!font-sarabun'>{category.name}</Typography>
                                                                         <ul className="list-none p-0 m-0 flex gap-4 flex-col">
                                                                             {category.subItems.map((subItem, subIndex) => (
-                                                                                <li key={subIndex} className="cursor-pointer flex items-center gap-4">
+                                                                                <li key={subIndex} className="cursor-pointer flex items-center gap-4" onClick={() => menuItem.name === "Loans" ? handleOnClickToggle(category.name === "OUR LENDING PARTNERS" ? `Bank/${subItem.name}` : `Country Page/${subItem.name}`) : handleOnClickToggle(subItem.name)}>
                                                                                     <Image src={subItem.icon} alt='icon' width={16} height={16} />
                                                                                     <Typography sx={{ fontWeight: 'bold', color: "#111B29" }} className='!font-sarabun'>{subItem.name}</Typography>
                                                                                 </li>
@@ -129,7 +147,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                                                                 ))
                                                             ) : (
                                                                 menuItem.subItems.map((subItem, subIndex) => (
-                                                                    <li key={subIndex} className="cursor-pointer font-bold flex items-center gap-3 justify-center px-4 py-2 max-w-64">
+                                                                    <li key={subIndex} className="cursor-pointer font-bold flex items-center gap-3 justify-center pl-10 max-w-60" onClick={() => handleOnClickToggle(subItem.name)}>
                                                                         <Image src={subItem.icon} alt='icon' width={16} height={16} />
                                                                         <Typography sx={{ fontWeight: 'bold', color: "#111B29", width: "100%" }} className='!font-sarabun'>{subItem.name}</Typography>
                                                                     </li>

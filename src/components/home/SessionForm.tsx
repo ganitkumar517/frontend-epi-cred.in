@@ -1,17 +1,13 @@
 'use client';
-import React from 'react';
+import React, { useState } from 'react';
 import {
     Box,
-    Button,
     MenuItem,
     TextField,
-    Typography,
     Select,
     FormControl,
-    InputLabel,
-    Grid,
+    Grid
 } from '@mui/material';
-import PeopleAltIcon from '@mui/icons-material/PeopleAlt';
 
 interface Currency {
     code: string;
@@ -24,10 +20,27 @@ const currencies: Currency[] = [
 ];
 
 const SessionForm: React.FC = () => {
-    const [countryCode, setCountryCode] = React.useState<string>('IN');
+    const [formData, setFormData] = useState({
+        name: '',
+        email: '',
+        countryCode: 'IN',
+        mobile: ''
+    });
+
+    const handleChange = (event: React.ChangeEvent<HTMLInputElement | { name: string; value: unknown }>) => {
+        const { name, value } = event.target;
+        setFormData({
+            ...formData,
+            [name]: value
+        });
+    };
 
     const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
+
+        const whatsappMessage = `https://wa.me/919417515331?text=Name:%20${encodeURIComponent(formData.name)}%0AEmail:%20${encodeURIComponent(formData.email)}%0AMobile:%20${encodeURIComponent(formData.countryCode + "-" + formData.mobile)}`;
+
+        window.location.href = whatsappMessage;
     };
 
     const renderMenuItem = (currency: Currency) => (
@@ -43,7 +56,7 @@ const SessionForm: React.FC = () => {
 
     return (
         <div className='w-[514px] p-10 bg-white lg:rounded-xl lg:shadow-lg xl:rounded-xl xl:shadow-lg xl:border xl:border-[#E6E6E6] lg:border lg:border-[#E6E6E6] lg:style-[box-shadow: 0px 4px 16px 0px #0000001F;] xl:style-[box-shadow: 0px 4px 16px 0px #0000001F;]'>
-            <div className='text-center text-3xl  wow animate__animated animate__fadeInUp'>
+            <div className='text-center text-3xl wow animate__animated animate__fadeInUp'>
                 <span className='font-bold text-4xl relative text-[#3A3A3A]'>
                     Book a live counselling session, For
                     <span className='text-gradient ml-2'>Free !</span>
@@ -52,7 +65,7 @@ const SessionForm: React.FC = () => {
             <Box component="form" onSubmit={handleSubmit} sx={{ mt: 3 }}>
                 <Grid container spacing={2}>
                     <Grid item xs={12}>
-                        <label className='mb-1  wow animate__animated animate__fadeInUp'>Name</label>
+                        <label className='mb-1 wow animate__animated animate__fadeInUp'>Name</label>
                         <TextField
                             required
                             fullWidth
@@ -60,10 +73,12 @@ const SessionForm: React.FC = () => {
                             name="name"
                             autoComplete="name"
                             placeholder='Enter your Name'
+                            value={formData.name}
+                            onChange={(e: any) => handleChange(e)}
                         />
                     </Grid>
                     <Grid item xs={12}>
-                        <label className='mb-1  wow animate__animated animate__fadeInUp'>Email</label>
+                        <label className='mb-1 wow animate__animated animate__fadeInUp'>Email</label>
                         <TextField
                             required
                             fullWidth
@@ -71,6 +86,8 @@ const SessionForm: React.FC = () => {
                             name="email"
                             autoComplete="email"
                             placeholder='Enter your Email'
+                            value={formData.email}
+                            onChange={(e: any) => handleChange(e)}
                         />
                     </Grid>
                     <Grid item xs={10}>
@@ -81,8 +98,9 @@ const SessionForm: React.FC = () => {
                             <Select
                                 labelId="country-code-label"
                                 id="outlined-select-currency"
-                                value={countryCode}
-                                onChange={(event) => setCountryCode(event.target.value as string)}
+                                name="countryCode"
+                                value={formData.countryCode}
+                                onChange={(e: any) => handleChange(e)}
                             >
                                 {currencies.map(renderMenuItem)}
                             </Select>
@@ -96,6 +114,8 @@ const SessionForm: React.FC = () => {
                             name="mobile"
                             autoComplete="tel"
                             placeholder='Enter your Mobile Number'
+                            value={formData.mobile}
+                            onChange={(e: any) => handleChange(e)}
                         />
                     </Grid>
                 </Grid>
@@ -106,7 +126,7 @@ const SessionForm: React.FC = () => {
                     <div className="text-xs font-sarabun">
                         By continuing, I have read Epicred’s <span className="text-[#3A71FF]">terms</span> and <span className='text-[#3A71FF]'>privacy policy.</span>
                     </div>
-                    <Box className='flex gap-4 justify-center  wow animate__animated animate__fadeInUp'>
+                    <Box className='flex gap-4 justify-center wow animate__animated animate__fadeInUp'>
                         <button type="submit" className="bg-custom-effect hover:scale-105 transition-custom py-3 px-8 w-60 rounded-lg text-white my-2 font-bold">
                             Continue Booking
                         </button>

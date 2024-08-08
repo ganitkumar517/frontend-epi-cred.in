@@ -4,24 +4,23 @@ import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 export const EpiCred = createApi({
     reducerPath: "EpiCred",
     baseQuery: fetchBaseQuery({
-        baseUrl: "http://localhost:5000/",
+        baseUrl: "http://localhost:4000/api/v1",
     }),
     endpoints: (builder) => ({
         // for login
         login: builder.mutation({
             query: (body) => ({
                 method: "post",
-                url: "/user/login",
+                url: "/auth/login",
                 body,
             }),
-            transformResponse: (res) => res.data
         }),
 
         // for signup
         signup: builder.mutation({
             query: (body) => ({
                 method: "post",
-                url: "/user/signup",
+                url: "/auth/signup",
                 body,
             }),
         }),

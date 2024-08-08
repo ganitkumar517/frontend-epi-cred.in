@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from "react";
 import { Formik, Form, Field } from "formik";
 import * as Yup from "yup";
@@ -26,27 +25,27 @@ const SignupSchema = Yup.object().shape({
   rememberMe: Yup.boolean(),
 });
 
-function SignUpForm({showForgotPassword, setShowForgotPassword}) {
+function SignUpForm({ showForgotPassword, setShowForgotPassword }) {
   const [showPassword, setShowPassword] = useState(false);
   const [login, isLoading] = useLoginMutation();
 
   const router = useRouter();
   useEffect(() => {
-    if(typeof window !==   "undefined"){
+    if (typeof window !== "undefined") {
       const params = new URLSearchParams(window.location.search);
       const forgot = params.get("forgot");
-      setShowForgotPassword(forgot ==="true")
+      setShowForgotPassword(forgot === "true");
     }
   }, []);
 
   const handleSubmit = (values, { setSubmitting }) => {
     login({ email: values.email, password: values.password })
       .then((res) => {
-        console.log(res)
-        if(res?.data?.token){
-        localStorage.setItem("token", res?.data?.token);
-        router.push("/dashboard");
-      }
+        console.log(res);
+        if (res?.data?.token) {
+          localStorage.setItem("token", res?.data?.token);
+          router.push("/dashboard");
+        }
       })
       .catch((error) => console.log(error));
     setSubmitting(false);
@@ -55,24 +54,24 @@ function SignUpForm({showForgotPassword, setShowForgotPassword}) {
   const toggolForgotPassword = () => {
     setShowForgotPassword((prev) => !prev);
 
-      if (typeof window !== "undefined") {
-        const params = new URLSearchParams(window.location.search);
-        params.set("forgot", !showForgotPassword ? "true" : "false");
-        window.history.pushState(
-          null,
-          "",
-          `${window.location.pathname}?${params.toString()}`
-        );
-  }
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      params.set("forgot", !showForgotPassword ? "true" : "false");
+      window.history.pushState(
+        null,
+        "",
+        `${window.location.pathname}?${params.toString()}`
+      );
+    }
   };
 
   if (showForgotPassword) {
     return <ForgotPasswordForm onBack={toggolForgotPassword} />;
   }
 
-  const handleGoogleLogin = ()=>{
-      window.location.href = 'http://localhost:5000/auth/google';
-  }
+  const handleGoogleLogin = () => {
+    window.location.href = "http://localhost:4000/api/v1/auth/google";
+  };
 
   return (
     <Box sx={{ maxWidth: 400, margin: "auto", padding: 2 }}>
@@ -80,7 +79,7 @@ function SignUpForm({showForgotPassword, setShowForgotPassword}) {
         initialValues={{
           email: "",
           password: "",
-          rememberMe: false,
+          rememberMe: true,
         }}
         validationSchema={SignupSchema}
         onSubmit={handleSubmit}
@@ -95,7 +94,7 @@ function SignUpForm({showForgotPassword, setShowForgotPassword}) {
                 </div>
                 <div className="flex flex-col gap-6">
                   <button
-                  onClick={handleGoogleLogin}
+                    onClick={handleGoogleLogin}
                     type="button"
                     className="flex py-3 w-full justify-center items-center gap-3 border border-[#E8E8E8] rounded-md"
                   >

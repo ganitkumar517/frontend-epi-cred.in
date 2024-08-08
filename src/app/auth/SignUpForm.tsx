@@ -44,7 +44,7 @@ function SignUpForm({ setType }) {
       name: "",
       email: "",
       password: "",
-      phoneNumber: "",  
+      phoneNumber: "",
     },
     validationSchema: SignupSchema,
     onSubmit: (values, { setSubmitting, resetForm }) => {
@@ -52,17 +52,17 @@ function SignUpForm({ setType }) {
         .then((res) => {
           console.log(res);
           setType("signIn");
-           // Update the URL params
+          // Update the URL params
 
-           if(typeof window !== "undefined"){
-              const params = new URLSearchParams(window.location.search);
-              params.set("login", "true");
-              window.history.pushState(
-                null,
-                "",
-                `${window.location.pathname}?${params.toString()}`
-              );
-            }
+          if (typeof window !== "undefined") {
+            const params = new URLSearchParams(window.location.search);
+            params.set("login", "true");
+            window.history.pushState(
+              null,
+              "",
+              `${window.location.pathname}?${params.toString()}`
+            );
+          }
         })
         .catch((error) => console.log(error));
       setSubmitting(false);
@@ -80,6 +80,10 @@ function SignUpForm({ setType }) {
       {currency.countryCode}
     </MenuItem>
   );
+
+  const handleGoogleSignup = () => {
+    window.location.href = "http://localhost:4000/api/v1/auth/google/callback";
+  };
 
   return (
     <Box
@@ -102,6 +106,7 @@ function SignUpForm({ setType }) {
             </div>
             <div className="flex flex-col gap-6">
               <button
+                onClick={handleGoogleSignup}
                 type="button"
                 className="flex py-3 w-full justify-center items-center gap-3 border border-[#E8E8E8] rounded-md"
               >

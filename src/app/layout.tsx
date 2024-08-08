@@ -5,7 +5,6 @@ import "./globals.css";
 import { Provider } from "react-redux";
 import { store } from "./store/Store";
 import { useEffect, useState } from "react";
-import { BrowserRouter } from "react-router-dom";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -44,9 +43,7 @@ export default function RootLayout({
         <link rel="icon" href="/image/titleLogo.svg" type="image/x-icon" />
       </head>
       <body className={inter.className}>
-        <Provider store={store}>
-          <BrowserRouter>{children}</BrowserRouter>
-        </Provider>
+        <Provider store={store}>{children}</Provider>
       </body>
     </html>
   );

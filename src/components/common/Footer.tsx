@@ -29,7 +29,7 @@ const Footer = () => {
               <p className="text-xs !font-sarabun">
                 Know more about our loan options. Book a free counselling session
               </p>
-              <button className="bg-custom-effect p-2 rounded-full max-w-44 text-xs text-white !font-sarabun">
+              <button className="bg-custom-effect p-2 rounded-full max-w-44 text-xs text-white !font-sarabun" onClick={() => router.push('/contact-form')}>
                 Speak to an expert
               </button>
             </div>
@@ -84,7 +84,9 @@ const Footer = () => {
               </span>
 
               <span className="flex items-center gap-2 text-[#A906C5]">
-                <PhoneOutlinedIcon /> {footerData.contact.phone}
+                <a href={`tel:+91${footerData.contact.phone}`} className="text-[#A906C5]">
+                  <PhoneOutlinedIcon /> +91 {footerData.contact.phone}
+                </a>
               </span>
             </div>
           </div>
@@ -259,7 +261,9 @@ const Footer = () => {
               </span>
 
               <span className="flex items-center gap-2 text-[#A906C5]">
-                <PhoneOutlinedIcon /> {footerData.contact.phone}
+                <a href={`tel:91${footerData.contact.phone}`} className="text-[#A906C5]">
+                  <PhoneOutlinedIcon /> +91 {footerData.contact.phone}
+                </a>
               </span>
             </div>
           </div>

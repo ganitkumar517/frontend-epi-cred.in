@@ -55,13 +55,15 @@ const Nav: React.FC<NavProps> = ({ children }) => {
     }
 
     const handleContactToggle = (index: number) => {
-        if (index === 0) {
-            const whatsappMessage = `https://wa.me/919877889609`;
-            window.location.href = whatsappMessage;
-        } else if (index === 1) {
-            window.location.href = "tel:919877889609"
-        } else if (index === 2) {
-            window.location.href = "mailto:info@epicred.in"
+        if (typeof window !== "undefined") {
+            if (index === 0) {
+                const whatsappMessage = `https://wa.me/919877889609`;
+                window.location.href = whatsappMessage;
+            } else if (index === 1) {
+                window.location.href = "tel:919877889609"
+            } else if (index === 2) {
+                window.location.href = "mailto:info@epicred.in"
+            }
         }
     }
 
@@ -162,7 +164,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                             ))}
                         </ul>
                         <div className='flex items-center gap-4 md:gap-16 lg:gap-16'>
-                            <button className="shin bg-custom-effect hover:scale-105 transition-custom rounded-lg text-white text-base h-10 w-36 font-bold">
+                            <button className="shin bg-custom-effect hover:scale-105 transition-custom rounded-lg text-white text-base h-10 w-36 font-bold" onClick={() => router.push('/contact-form')}>
                                 Apply Now
                             </button>
                             <div className='relative lg:hidden xl:hidden'>

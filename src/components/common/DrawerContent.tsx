@@ -38,13 +38,15 @@ const DrawerContent: React.FC<DrawerContentProps> = ({ onClose }) => {
     }
 
     const handleContactToggle = (index: number) => {
-        if (index === 0) {
-            const whatsappMessage = `https://wa.me/919877889609`;
-            window.location.href = whatsappMessage;
-        } else if (index === 1) {
-            window.location.href = "tel:919877889609"
-        } else if (index === 2) {
-            window.location.href = "mailto:info@epicred.in"
+        if (typeof window !== "undefined") {
+            if (index === 0) {
+                const whatsappMessage = `https://wa.me/919877889609`;
+                window.location.href = whatsappMessage;
+            } else if (index === 1) {
+                window.location.href = "tel:919877889609"
+            } else if (index === 2) {
+                window.location.href = "mailto:info@epicred.in"
+            }
         }
     }
     return (

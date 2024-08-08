@@ -41,6 +41,9 @@ const Nav: React.FC<NavProps> = ({ children }) => {
     };
 
     const handleClose = () => {
+        document.body.style.position = 'static';
+        document.body.style.paddingRight = "0px"
+        document.body.style.overflowY = 'scroll';
         setOpen(null);
         setAnchorEl(null);
     };
@@ -82,6 +85,9 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                                 <li
                                     key={index}
                                     onMouseEnter={(e) => {
+                                        document.body.style.position = 'static';
+                                        document.body.style.paddingRight = "5px"
+                                        document.body.style.overflow = 'hidden';
                                         handleHover(e, index)
                                     }}
                                     onMouseLeave={handleClose}
@@ -102,16 +108,16 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                                     }}>
                                         {({ TransitionProps }) => (
                                             <Fade {...TransitionProps} timeout={350}>
-                                                <Paper sx={{ borderRadius: '16px', boxShadow: "rgba(0, 0, 0, 0.2) 0px 5px 5px -3px, rgba(0, 0, 0, 0.14) 0px 8px 10px 1px, rgba(0, 0, 0, 0.12) 0px 3px 14px 2px", px: "36px", py: '10px' }} >
+                                                <Paper sx={{ borderRadius: '8px', boxShadow: "0px 4px 32px 0px #4479CE40", px: "36px", py: '10px' }} >
                                                     {menuItem.name === 'Resources' || menuItem.name === 'Contact' ? (
                                                         popperContent(menuItem)
                                                     ) : (
-                                                        <ul className={`grid grid-cols-3 gap-y-4 gap-x-10 overflow-auto justify-center list-none ${menuItem.name === 'Loans' ? "h-screen overflow-auto pb-24" : ""}`}>
+                                                        <ul className={`grid gap-y-4 gap-x-10 overflow-auto justify-center list-none p-6 max-h-[500px] overflow-y-auto  ${menuItem.name === 'Loans' ? " grid-cols-2" : "grid-cols-3"}`}>
                                                             {menuItem.categories ? (
                                                                 menuItem.categories.map((category, catIndex) => (
                                                                     <li key={catIndex} className="cursor-pointer max-w-64">
                                                                         <Typography variant="subtitle1" sx={{ color: "#97A3B7", fontSize: "12px", mb: "16px" }} className='!font-sarabun'>{category.name}</Typography>
-                                                                        <ul className="list-none p-0 m-0 flex gap-4 flex-col ">
+                                                                        <ul className="list-none p-0 m-0 flex gap-4 flex-col">
                                                                             {category.subItems.map((subItem, subIndex) => (
                                                                                 <li key={subIndex} className="cursor-pointer flex items-center gap-4">
                                                                                     <Image src={subItem.icon} alt='icon' width={16} height={16} />
@@ -123,7 +129,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                                                                 ))
                                                             ) : (
                                                                 menuItem.subItems.map((subItem, subIndex) => (
-                                                                    <li key={subIndex} className="cursor-pointer font-bold flex items-center gap-4 justify-center pl-4">
+                                                                    <li key={subIndex} className="cursor-pointer font-bold flex items-center gap-4 justify-center px-4 max-w-64">
                                                                         <Image src={subItem.icon} alt='icon' width={16} height={16} />
                                                                         <Typography sx={{ fontWeight: 'bold', color: "#111B29", width: "100%" }} className='!font-sarabun'>{subItem.name}</Typography>
                                                                     </li>

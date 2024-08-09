@@ -24,7 +24,6 @@ export const validateRoutes = [
     "SOP Generator",
     "SOP Review",
     "Check Loan Eligibility",
-    "EMI Calculator",
     "Interest Calculator",
     "Loan Repayment Calculator",
     "Bank Comparison Tool",

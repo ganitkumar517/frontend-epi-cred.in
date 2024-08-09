@@ -48,12 +48,11 @@ export const Loan_Comparison: React.FC = () => {
     }, [])
     return (
         <div id='root'>
-            <h1 className='text-start font-bold text-3xl mb-4'>Loan Comparison</h1>
-            <div className='flex flex-col xl:flex-row'>
+            <div className='flex flex-col xl:flex-row gap-12 mx-8'>
                 <MultiSelectBar data={banksInIndia} title={'Banks'} setData={setSelectedBanks} />
-                <MultiSelectBar data={bankFeatures} title={'Features'} setData={setSelectedFeatures} />
+                {/* <MultiSelectBar data={bankFeatures} title={'Features'} setData={setSelectedFeatures} /> */}
             </div>
-            <div>
+            <div className='mt-6'>
                 <BankListTable headers={headers} data={filteredTableData || TableData} />
             </div>
         </div>

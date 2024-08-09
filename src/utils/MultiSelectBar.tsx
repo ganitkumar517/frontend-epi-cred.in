@@ -1,4 +1,4 @@
-'use client'
+'use client';
 import React, { useEffect, useState } from 'react';
 import OutlinedInput from '@mui/material/OutlinedInput';
 import InputLabel from '@mui/material/InputLabel';
@@ -22,7 +22,7 @@ const MenuProps = {
 interface MultiSelectBarProps {
     data: string[];
     title: string;
-    setData: () => void;
+    setData: React.Dispatch<React.SetStateAction<string[]>>; // Updated type
 }
 
 const MultiSelectBar: React.FC<MultiSelectBarProps> = ({ data, title, setData }) => {
@@ -38,20 +38,20 @@ const MultiSelectBar: React.FC<MultiSelectBarProps> = ({ data, title, setData })
     };
 
     useEffect(() => {
-        setData(personName)
-    }, [personName])
-    console.log(personName, "this")
+        setData(personName);
+    }, [personName]);
+
     return (
         <div>
-            <FormControl sx={{ m: 1, width: 300, marginLeft: 0 }}>
-                <InputLabel id="demo-multiple-checkbox-label">{title}</InputLabel>
+            <FormControl sx={{ m: 1, width: 300, marginLeft: 0,  }}>
+                <InputLabel id="demo-multiple-checkbox-label" className='font-semibold text-black'>{title}</InputLabel>
                 <Select
                     labelId="demo-multiple-checkbox-label"
                     id="demo-multiple-checkbox"
                     multiple
                     value={personName}
                     onChange={handleChange}
-                    input={<OutlinedInput label={title} />}
+                    input={<OutlinedInput label={title} sx={{ height: '48px' }}/>}
                     renderValue={(selected) => selected.join(', ')}
                     MenuProps={MenuProps}
                 >

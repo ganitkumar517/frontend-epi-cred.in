@@ -12,6 +12,7 @@ import HamburgerIcon from '../../../public/image/hamburgerIcon.svg';
 import { navContent } from '../../constants/navConstant';
 import DrawerContent from './DrawerContent';
 import { useRouter } from 'next/navigation';
+import ContactFormDialog from './ContactFormDialog';
 
 interface NavProps {
     children: ReactNode;
@@ -164,9 +165,11 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                             ))}
                         </ul>
                         <div className='flex items-center gap-4 md:gap-16 lg:gap-16'>
-                            <button className="shin bg-custom-effect hover:scale-105 transition-custom rounded-lg text-white text-base h-10 w-36 font-bold" onClick={() => router.push('/contact-form')}>
-                                Apply Now
-                            </button>
+                            <ContactFormDialog>
+                                <button className="shin bg-custom-effect hover:scale-105 transition-custom rounded-lg text-white text-base h-10 w-36 font-bold">
+                                    Apply Now
+                                </button>
+                            </ContactFormDialog>
                             <div className='relative lg:hidden xl:hidden'>
                                 <button
                                     type="button"

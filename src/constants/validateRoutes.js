@@ -89,7 +89,6 @@ export const validateRoutes = [
     "Education Loan for PG Diploma",
     "Terms & Conditions",
     " Privacy Policy",
-    "Contact form",
     "Refer&earn"
 ];
 

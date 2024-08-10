@@ -13,6 +13,7 @@ import greyCoin4 from "../../../../public/HowItWorks/greyCoin4.svg";
 import greyCoin5 from "../../../../public/HowItWorks/greyCoin5.svg";
 import greenIcon from "../../../../public/HowItWorks/greenTick.svg";
 import { useRouter } from "next/navigation";
+import ContactFormDialog from "@/components/common/ContactFormDialog";
 
 interface CardProps {
     image: string;
@@ -180,9 +181,11 @@ const HowItWorksDesktop: React.FC = () => {
                 </div>
             </div>
             <div className="flex justify-center w-full mt-8 md:mt-16">
-                <button className="bg-custom-effect p-3 px-6 w-44 rounded-10 text-white font-bold" onClick={() => router.push('/contact-form')}>
-                    Apply Now
-                </button>
+                <ContactFormDialog>
+                    <button className="bg-custom-effect p-3 px-6 w-44 rounded-10 text-white font-bold" >
+                        Apply Now
+                    </button>
+                </ContactFormDialog>
             </div>
         </div>
     );

@@ -1,4 +1,4 @@
-name: Deploy Next.js application
+name: Deploy Epicred-Frontend-nextjs
 
 on:
   push:
@@ -26,7 +26,7 @@ jobs:
       - name: Upload build artifacts
         uses: actions/upload-artifact@v3
         with:
-          name: next-app
+          name: Epicred-Frontend-nextjs
           path: .
 
   deploy:
@@ -36,13 +36,37 @@ jobs:
       - name: Download build artifacts
         uses: actions/download-artifact@v3
         with:
-          name: next-app
-          path: .
-        
-      - name: Install production dependencies
-        run: npm ci --only=production
-      
-      - name: Start application
+          name: Epicred-Frontend-nextjs
+          path: ./Epicred-Frontend-nextjs
+
+      - name: Debug environment
         run: |
-          pm2 stop next-app || true
-          pm2 start npm --name "next-app" -- start
+          echo "Current directory: $(pwd)"
+          echo "Directory contents: $(ls -la)"
+          echo "Epicred-Frontend-nextjs contents: $(ls -la Epicred-Frontend-nextjs)"
+          echo "Node version: $(node --version)"
+          echo "NPM version: $(npm --version)"
+          echo "PATH: $PATH"
+          which npm
+
+      - name: Setup Node.js environment
+        run: |
+          . ~/.nvm/nvm.sh
+          nvm use 18.17.0 || nvm install 18.17.0
+
+      - name: Install production dependencies
+        working-directory: ./Epicred-Frontend-nextjs
+        run: |
+          npm ci --only=production
+        
+      - name: Start application
+        working-directory: ./Epicred-Frontend-nextjs
+        run: |
+          npm start &
+          disown
+
+      - name: Verify application start
+        run: |
+          echo "Waiting for application to start..."
+          sleep 10
+          curl http://localhost:3000 || echo "Failed to connect to application"

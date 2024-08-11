@@ -47,4 +47,4 @@ jobs:
         run: npm install --production
       
       - name: Start application
-        run: npm run start
+        run: npm run dev

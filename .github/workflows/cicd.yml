@@ -42,9 +42,15 @@ jobs:
         uses: actions/download-artifact@v3
         with:
           name: next-app
-        
+
+      - name: Verify Build Directory
+        run: ls -al .next
+
+      - name: Verify package.json
+        run: cat package.json
+
       - name: Install production dependencies
-        run: npm install
+        run: npm install --production
       
       - name: Start application
         run: npm run start

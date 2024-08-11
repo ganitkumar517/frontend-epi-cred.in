@@ -8,10 +8,10 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    steps: 
+    steps:
       - name: Checkout Source
         uses: actions/checkout@v4
-        
+
       - name: Install Node.js
         uses: actions/setup-node@v3
         with:
@@ -28,7 +28,7 @@ jobs:
         with:
           name: next-app
           path: .next
-      
+
   deploy:
     needs: build
     runs-on: self-hosted
@@ -43,8 +43,11 @@ jobs:
         with:
           name: next-app
         
-      - name: Install dependencies
-        run: npm install --production
+      - name: Install production dependencies
+        run: npm install
       
+      - name: Verify Build Directory
+        run: ls -al .next
+
       - name: Start application
-        run: npm run dev
+        run: npm run start

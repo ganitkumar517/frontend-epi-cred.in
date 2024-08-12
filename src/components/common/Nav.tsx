@@ -11,6 +11,7 @@ import SwipeableDrawer from '@mui/material/SwipeableDrawer';
 import HamburgerIcon from '../../../public/image/hamburgerIcon.svg';
 import { navContent } from '../../constants/navConstant';
 import DrawerContent from './DrawerContent';
+import { useRouter } from 'next/navigation';
 
 interface NavProps {
     children: ReactNode;
@@ -21,7 +22,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
     const [open, setOpen] = useState<number | null>(null);
     const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
     const [drawerOpen, setDrawerOpen] = useState(false);
-
+    const router = useRouter();
     useEffect(() => {
         const handleScroll = () => {
             const scrollPosition = window.scrollY;
@@ -48,6 +49,24 @@ const Nav: React.FC<NavProps> = ({ children }) => {
         setAnchorEl(null);
     };
 
+    const handleOnClickToggle = (name: string) => {
+        const route = name.split(" ").join("-").toLowerCase();
+        router.push(`/${route}`)
+    }
+
+    const handleContactToggle = (index: number) => {
+        if (typeof window !== "undefined") {
+            if (index === 0) {
+                const whatsappMessage = `https://wa.me/919877889609`;
+                window.location.href = whatsappMessage;
+            } else if (index === 1) {
+                window.location.href = "tel:919877889609"
+            } else if (index === 2) {
+                window.location.href = "mailto:info@epicred.in"
+            }
+        }
+    }
+
     const toggleDrawer = (open: boolean) => (event: React.KeyboardEvent | React.MouseEvent) => {
         if (
             event &&
@@ -62,9 +81,9 @@ const Nav: React.FC<NavProps> = ({ children }) => {
     };
     const id = open !== null ? `spring-popper-${open}` : undefined;
     const popperContent = (menuItem: any) => (
-        <ul className="list-none p-0 m-0 flex gap-6 flex-col">
+        <ul className="list-none p-0 m-0 flex gap-4 py-2 flex-col">
             {menuItem.subItems.map((subItem: any, subIndex: number) => (
-                <li key={subIndex} className="cursor-pointer flex items-center gap-4">
+                <li key={subIndex} className="cursor-pointer flex items-center gap-4" onClick={() => menuItem.name === "Contact" ? handleContactToggle(subIndex) : handleOnClickToggle(subItem.name)}>
                     <Image src={subItem.icon} alt='icon' width={16} height={16} />
                     <Typography sx={{ fontWeight: 'bold', color: "#111B29" }} className='!font-sarabun'>{subItem.name}</Typography>
                 </li>
@@ -74,7 +93,6 @@ const Nav: React.FC<NavProps> = ({ children }) => {
 
     return (
         <div>
-            <div className={`${!open && open !== 0 ? "hidden" : ""} fixed top-16 left-0 right-0 bottom-0 z-50`} style={{ backgroundColor: "rgba(0, 0, 0, 0.5)" }}></div>
             <header id='nav' className={`sticky top-0 left-0 right-0 z-[50000] ${hasScrolled ? 'shadow-md' : ''} transition-all`}>
                 <div className='flex flex-wrap items-center justify-between lg:px-20 xl:px-20 px-6 md:px-12 h-[60px] bg-white'>
                     <a href="/" className="flex items-center space-x-3 rtl:space-x-reverse">
@@ -86,38 +104,41 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                                 <li
                                     key={index}
                                     onMouseEnter={(e) => {
-                                        document.body.style.paddingRight = "17px"
+                                        document.body.style.position = 'static';
+                                        document.body.style.paddingRight = "5px"
                                         document.body.style.overflow = 'hidden';
                                         handleHover(e, index)
                                     }}
                                     onMouseLeave={handleClose}
                                 >
-                                    <div className='hover:text-gradient cursor-pointer text-[#3A3A3A]'>{menuItem.name}</div>
+                                    <div className='hover:text-gradient cursor-pointer text-[#3A3A3A] p-4 bg-transparent'>{menuItem.name}</div>
                                     <Popper id={id} open={open === index} anchorEl={anchorEl} transition placement={"bottom"} className='z-50 ' sx={{
-                                        width: (menuItem.name === 'Resources' || menuItem.name === 'Contact') ? '295px' : '97.5%',
-                                        p: '10px',
-                                        pt: '5px',
+                                        pr: '10px',
+                                        pt: "10px",
                                         opacity: 1,
                                         transform: 'none',
                                         transition: 'opacity 393ms cubic-bezier(0.4, 0, 0.2, 1) 0ms, transform 262ms cubic-bezier(0.4, 0, 0.2, 1) 0ms',
-                                        top: '48px',
-                                        left: '138px',
+                                        top: '18px',
                                         transformOrigin: '514px 0px',
+                                        borderRadius: "24px",
+                                        display: "flex",
+                                        justifyContent: "center",
+                                        alignItems: "center"
                                     }}>
                                         {({ TransitionProps }) => (
                                             <Fade {...TransitionProps} timeout={350}>
-                                                <Paper sx={{ width: (menuItem.name === 'Resources' || menuItem.name === 'Contact') ? '295px' : '1440px', borderRadius: '0px', mt: '10px', boxShadow: "0px 4px 38px 0px #4479CE40" }} className={`${menuItem.name === 'Resources' || menuItem.name === 'Contact' ? "p-9" : "py-9 px-40"} `}>
+                                                <Paper sx={{ borderRadius: '8px', boxShadow: "0px 4px 32px 0px #4479CE40", px: "36px", py: '10px' }} >
                                                     {menuItem.name === 'Resources' || menuItem.name === 'Contact' ? (
                                                         popperContent(menuItem)
                                                     ) : (
-                                                        <ul className={`grid grid-cols-3 gap-x-44 gap-y-6 overflow-auto justify-center list-none p-0 m-0 ${menuItem.name === 'Loans' ? "h-screen scroll-hide" : ""}`}>
+                                                        <ul className={`grid gap-y-4 gap-x-10 overflow-auto justify-center list-none p-6 max-h-[500px] overflow-y-auto  ${menuItem.name === 'Loans' ? " grid-cols-2" : "grid-cols-3"}`}>
                                                             {menuItem.categories ? (
                                                                 menuItem.categories.map((category, catIndex) => (
-                                                                    <li key={catIndex} className="cursor-pointer">
+                                                                    <li key={catIndex} className="cursor-pointer max-w-64">
                                                                         <Typography variant="subtitle1" sx={{ color: "#97A3B7", fontSize: "12px", mb: "16px" }} className='!font-sarabun'>{category.name}</Typography>
-                                                                        <ul className="list-none p-0 m-0 flex gap-6 flex-col">
+                                                                        <ul className="list-none p-0 m-0 flex gap-4 flex-col">
                                                                             {category.subItems.map((subItem, subIndex) => (
-                                                                                <li key={subIndex} className="cursor-pointer flex items-center gap-4">
+                                                                                <li key={subIndex} className="cursor-pointer flex items-center gap-4" onClick={() => menuItem.name === "Loans" ? handleOnClickToggle(category.name === "OUR LENDING PARTNERS" ? `Bank/${subItem.name}` : `Country Page/${subItem.name}`) : handleOnClickToggle(subItem.name)}>
                                                                                     <Image src={subItem.icon} alt='icon' width={16} height={16} />
                                                                                     <Typography sx={{ fontWeight: 'bold', color: "#111B29" }} className='!font-sarabun'>{subItem.name}</Typography>
                                                                                 </li>
@@ -127,7 +148,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                                                                 ))
                                                             ) : (
                                                                 menuItem.subItems.map((subItem, subIndex) => (
-                                                                    <li key={subIndex} className="cursor-pointer font-bold flex items-center gap-4">
+                                                                    <li key={subIndex} className="cursor-pointer font-bold flex items-center gap-3 justify-center pl-10 max-w-60" onClick={() => handleOnClickToggle(subItem.name)}>
                                                                         <Image src={subItem.icon} alt='icon' width={16} height={16} />
                                                                         <Typography sx={{ fontWeight: 'bold', color: "#111B29", width: "100%" }} className='!font-sarabun'>{subItem.name}</Typography>
                                                                     </li>
@@ -143,7 +164,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                             ))}
                         </ul>
                         <div className='flex items-center gap-4 md:gap-16 lg:gap-16'>
-                            <button className="shin bg-custom-effect hover:scale-105 transition-custom rounded-lg text-white text-base h-10 w-36 font-bold">
+                            <button className="shin bg-custom-effect hover:scale-105 transition-custom rounded-lg text-white text-base h-10 w-36 font-bold" onClick={() => router.push('/contact-form')}>
                                 Apply Now
                             </button>
                             <div className='relative lg:hidden xl:hidden'>

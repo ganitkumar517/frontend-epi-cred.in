@@ -4,8 +4,11 @@ import BannerImage from '../../../public/image/banner.svg';
 import Image from 'next/image';
 import { TypeAnimation } from 'react-type-animation';
 import { textSequenceLandingPage } from '../../constants/homeConstant';
+import { useRouter } from 'next/navigation';
 
 export default function LandingPage() {
+  const router = useRouter();
+
   return (
     <div className="h-auto lg:h-[503px] px-8 lg:pl-28 lg:pr-14 md:px-6 flex flex-col lg:flex-row justify-between items-center lg:mt-16 mt-24">
       <div className="lg:text-left mb-8 lg:mb-0">
@@ -22,7 +25,7 @@ export default function LandingPage() {
           </div>
         </div>
         <div className="hidden lg:block">
-          <button className="shin bg-custom-effect p-3 px-9 rounded-10 mt-32 text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom">
+          <button className="shin bg-custom-effect p-3 px-9 rounded-10 mt-32 text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom" onClick={() => router.push('/contact-form')}>
             Explore Best Loan Offers
           </button>
         </div>
@@ -30,7 +33,7 @@ export default function LandingPage() {
       <div className="relative mt-11 lg:mt-0 flex flex-col items-center lg:items-end">
         <Image src={BannerImage} alt='banner' className='wow animate__animated animate__fadeInUp' />
         <div className="lg:hidden mt-20">
-          <button className="shin bg-custom-effect p-3 px-9 rounded-10  text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom">
+          <button className="shin bg-custom-effect p-3 px-9 rounded-10  text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom" onClick={() => router.push('/contact-form')}>
             Explore Best Loan Offers
           </button>
         </div>

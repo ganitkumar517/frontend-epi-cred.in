@@ -9,9 +9,10 @@ interface ResultsProps {
      totalInterest: number;
      totalPayment: number;
    };
+   type: 'emi' | 'interest';
  }
 
-const Results: React.FC<ResultsProps> = ({ emiResult }) => {
+const Results: React.FC<ResultsProps> = ({ emiResult, type }) => {
   useEffect(() => {
     // Initialize the chart
     var chartDom = document.getElementById('main')!;
@@ -20,7 +21,7 @@ const Results: React.FC<ResultsProps> = ({ emiResult }) => {
 
     option = {
       tooltip: {
-        trigger: 'item'
+        trigger: 'item',
       },
       series: [ {
          type: 'pie',
@@ -49,6 +50,7 @@ const Results: React.FC<ResultsProps> = ({ emiResult }) => {
           // adjust the start and end angle
           startAngle: 0,
           endAngle: 360,
+          
           data: [
             { value:  emiResult.totalPayment - emiResult.totalInterest, name: `Principal Amount-${emiResult.totalPayment - emiResult.totalInterest}`, itemStyle: { color: new echarts.graphic.LinearGradient(
                0, 0, 1, 0, // 90deg gradient
@@ -71,7 +73,7 @@ const Results: React.FC<ResultsProps> = ({ emiResult }) => {
     return () => {
       myChart.dispose();
     };
-  }, [ [emiResult]]);
+  }, [emiResult]);
 
   return (
     <div className='h-[720px] bg-cover bg-no-repeat' style={{ backgroundImage: "url('/image/ResultsBackground.svg')" }}>
@@ -80,25 +82,32 @@ const Results: React.FC<ResultsProps> = ({ emiResult }) => {
         <div className='flex justify-center items-center'>
           <div className='text-center space-y-8'>
             <div className=' space-y-2'>
-              <h1 className='text-3xl font-bold'>{`RS. ${emiResult.totalPayment - emiResult.totalInterest}`}</h1>
+              <h1 className='text-3xl font-bold'>{`RS. ${Math.round(emiResult.totalPayment - emiResult.totalInterest)}`}</h1>
               <p className='text-[20px]'>Principal Amount</p>
             </div>
             <div className=' space-y-2'>
-              <h1 className='text-3xl font-bold'>{`RS. ${emiResult.totalPayment}`}</h1>
+              <h1 className='text-3xl font-bold'>{`RS. ${Math.round(emiResult.totalPayment)}`}</h1>
               <p className='text-[20px]'>Total Payable (Principle + Interest)</p>
             </div>
             <div className=' space-y-2'>
-              <h1 className='text-3xl font-bold'>{`RS. ${emiResult.totalInterest}`}</h1>
+              <h1 className='text-3xl font-bold'>{`RS. ${Math.round(emiResult.totalInterest)}`}</h1>
               <p className='text-[20px]'>Total Interest Payable</p>
             </div>
           </div>
           <div className='text-center'>
           <div id='main' style={{ width: '600px', height: '400px', marginLeft: '30px' }}></div>
-          <div className='space-y-2 text-center'>
-          <h1 className='font-bold text-3xl text-[#DA00FF] '>{`₹${emiResult.emi.toFixed(2)}`}</h1>
-          <p className='text-[20px] text-[#DA00FF] '>EMI Monthly</p>
-
-          </div>
+          {type === 'emi' && (
+              <div className='space-y-2 text-center'>
+                <h1 className='font-bold text-3xl text-[#DA00FF]'>{`₹${Math.round(emiResult.emi)}`}</h1>
+                <p className='text-[20px] text-[#DA00FF]'>EMI Monthly</p>
+              </div>
+            )}
+            {type === 'interest' && (
+              <div className='space-y-2 text-center'>
+                <h1 className='font-bold text-3xl text-[#DA00FF]'>{`₹${Math.round(emiResult.totalInterest)}`}</h1>
+                <p className='text-[20px] text-[#DA00FF]'>Total Interest</p>
+              </div>
+            )}
           </div>
         </div>
       </div>

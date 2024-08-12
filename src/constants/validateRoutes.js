@@ -24,8 +24,6 @@ export const validateRoutes = [
     "SOP Generator",
     "SOP Review",
     "Check Loan Eligibility",
-    "Interest Calculator",
-    "Loan Repayment Calculator",
     "Bank Comparison Tool",
     "Compare Loan Offers",
     "Student Packing List",

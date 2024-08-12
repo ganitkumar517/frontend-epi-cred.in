@@ -11,7 +11,6 @@ import { createTheme, ThemeProvider } from '@mui/material/styles';
 
 
 
-
 const theme = createTheme({
   components: {
     MuiOutlinedInput: {
@@ -29,7 +28,14 @@ const theme = createTheme({
   },
 });
 
-export default function LoanTenureSlider({ setEmiResult }: { setEmiResult: (result: { emi: number; totalInterest: number; totalPayment: number }) => void }) {
+interface LoanTenureSliderProps {
+  setEmiResult: (result: { emi: number; totalInterest: number; totalPayment: number }) => void;
+  buttonLabel: string;
+}
+
+
+
+export default function LoanTenureSlider({ setEmiResult , buttonLabel}: LoanTenureSliderProps) {
   const [amount, setAmount] = React.useState<number>(100000);
   const [rate, setRate] = React.useState<number>(8);
   const [tenure, setTenure] = React.useState<number>(6);
@@ -271,7 +277,7 @@ export default function LoanTenureSlider({ setEmiResult }: { setEmiResult: (resu
             onClick={calculateEMI}
             className="shin  bg-custom-effect p-2  w-[300px]  rounded-10  text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom"
           >
-           Calculate EMI
+        {buttonLabel}
           </button>
 
     </div> 

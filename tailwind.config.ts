@@ -11,87 +11,87 @@ const config: Config = {
       fontSize: {
         "xs-regular": [
           "10px",
-          { lineHeight: "120%", fontWeight: "400", fontFamily: "Montserrat" },
+          { lineHeight: "120%", fontWeight: "400" },
         ],
         "xs-bold": [
           "10px",
-          { lineHeight: "120%", fontWeight: "700", fontFamily: "Montserrat" },
+          { lineHeight: "120%", fontWeight: "700" },
         ],
         "sm-regular": [
           "13px",
-          { lineHeight: "120%", fontWeight: "400", fontFamily: "Montserrat" },
+          { lineHeight: "120%", fontWeight: "400" },
         ],
         "sm-bold": [
           "13px",
-          { lineHeight: "120%", fontWeight: "700", fontFamily: "Montserrat" },
+          { lineHeight: "120%", fontWeight: "700" },
         ],
         "base-regular": [
           "16px",
-          { lineHeight: "120%", fontWeight: "400", fontFamily: "Montserrat" },
+          { lineHeight: "120%", fontWeight: "400" },
         ],
         "base-bold": [
           "16px",
-          { lineHeight: "120%", fontWeight: "700", fontFamily: "Montserrat" },
+          { lineHeight: "120%", fontWeight: "700" },
         ],
         "lg-regular": [
           "20px",
-          { lineHeight: "120%", fontWeight: "400", fontFamily: "Montserrat" },
+          { lineHeight: "120%", fontWeight: "400" },
         ],
         "lg-bold": [
           "20px",
-          { lineHeight: "120%", fontWeight: "700", fontFamily: "Montserrat" },
+          { lineHeight: "120%", fontWeight: "700" },
         ],
         "h6-regular": [
           "25px",
-          { lineHeight: "120%", fontWeight: "400", fontFamily: "Montserrat" },
+          { lineHeight: "120%", fontWeight: "400" },
         ],
         "h6-bold": [
           "25px",
-          { lineHeight: "120%", fontWeight: "700", fontFamily: "Montserrat" },
+          { lineHeight: "120%", fontWeight: "700" },
         ],
         "h5-regular": [
           "31px",
-          { lineHeight: "120%", fontWeight: "400", fontFamily: "Montserrat" },
+          { lineHeight: "120%", fontWeight: "400" },
         ],
         "h5-bold": [
           "31px",
-          { lineHeight: "120%", fontWeight: "700", fontFamily: "Montserrat" },
+          { lineHeight: "120%", fontWeight: "700" },
         ],
         "h4-regular": [
           "39px",
-          { lineHeight: "120%", fontWeight: "400", fontFamily: "Montserrat" },
+          { lineHeight: "120%", fontWeight: "400" },
         ],
         "h4-bold": [
           "39px",
-          { lineHeight: "120%", fontWeight: "700", fontFamily: "Montserrat" },
+          { lineHeight: "120%", fontWeight: "700" },
         ],
         "h3-regular": [
           "49px",
-          { lineHeight: "120%", fontWeight: "400", fontFamily: "Montserrat" },
+          { lineHeight: "120%", fontWeight: "400" },
         ],
         "h3-bold": [
           "49px",
-          { lineHeight: "120%", fontWeight: "700", fontFamily: "Montserrat" },
+          { lineHeight: "120%", fontWeight: "700" },
         ],
         "h2-regular": [
           "61px",
-          { lineHeight: "120%", fontWeight: "400", fontFamily: "Montserrat" },
+          { lineHeight: "120%", fontWeight: "400" },
         ],
         "h2-bold": [
           "61px",
-          { lineHeight: "120%", fontWeight: "700", fontFamily: "Montserrat" },
+          { lineHeight: "120%", fontWeight: "700" },
         ],
         "h1-regular": [
           "76px",
-          { lineHeight: "120%", fontWeight: "400", fontFamily: "Montserrat" },
+          { lineHeight: "120%", fontWeight: "400" },
         ],
         "h1-bold": [
           "76px",
-          { lineHeight: "120%", fontWeight: "700", fontFamily: "Inter" },
+          { lineHeight: "120%", fontWeight: "700" },
         ],
       },
       fontFamily: {
-        montserrat: ['Montserrat'],
+        sarabun:  ['Sarabun', 'sans-serif'],
       },
       colors: {
         primary: {
@@ -164,7 +164,17 @@ const config: Config = {
       borderRadius: {
         10: "10px",
       },
-      
+      boxShadow: {
+        'custom': '0px 8px 48px 0px rgba(227, 71, 49, 0.16)',
+        'faq': '0px 20px 50px 0px rgba(227, 71, 49, 0.08)',
+        'large': '0 10px 15px rgba(0, 0, 0, 0.5), 0 4px 6px rgba(0, 0, 0, 0.3)',
+      },
+      backgroundImage: {
+        'custom-gradient': 'linear-gradient(180deg, rgba(227, 71, 49, 0.05) 0%, rgba(18, 20, 29, 0.05) 100%)',
+        'custom-effect': `linear-gradient(90deg, #DA00FF 0%, #4479CE 100%)`,
+        'custom-blur': 'linear-gradient(0deg, rgba(6, 6, 6, 0.5) 0%, rgba(255, 255, 255, 0.5) 100%)',
+
+      },
     },
   },
   plugins: [],

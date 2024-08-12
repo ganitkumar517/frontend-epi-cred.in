@@ -470,9 +470,14 @@ const Footer = () => {
           Privacy Policy
         </Typography>
       </Grid>
-      <div className='text-[#3A3A3A] text-center mt-20 text-base'>
-        <span>Made with ♡ from <span className='font-bold'>EpiCred</span></span>
-        <p>©2024, All Rights Reserved</p>
+      <div className='text-[#3A3A3A] text-center mt-10 text-base'>
+        <div className="flex justify-center items-center gap-4">
+          <span>Made with <span className="heart-gradient cursor-pointer">♡</span> from <span className='font-bold'>EpiCred</span></span>
+          <p>©2024, All Rights Reserved</p>
+        </div>
+        <div className='my-2'>
+          <span className='text-secondary-75'>Powered by <span className='text-[#4479CEE5]'>Epischolar Edtech</span></span>
+        </div>
       </div>
     </Box >
   );

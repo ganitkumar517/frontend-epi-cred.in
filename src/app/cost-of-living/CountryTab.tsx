@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import { useState } from "react";
-import { useGetCitiesQuery, useGetCountryQuery } from "../store/Api";
+import { useGetCitiesQuery, useGetCountryQuery } from "../../store/Api";
 
 // Interfaces for Country and cities
 interface Country {

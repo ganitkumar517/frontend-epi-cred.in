@@ -20,7 +20,7 @@ import FoodTab from "./FoodTab";
 import TransportationTab from "./TransportationTab";
 import MiscellaneousTab from "./MiscellaneousTab";
 import FinalTab from "./FinalTab";
-import { useCalculateCostMutation } from "../store/Api";
+import { useCalculateCostMutation } from "../../store/Api";
 
 const ColorlibConnector = styled(StepConnector)(({ theme }) => ({
   [`&.${stepConnectorClasses.alternativeLabel}`]: {
@@ -138,8 +138,8 @@ export default function Wizard() {
   React.useEffect(() => {
     if (payload && payload !== null) {
       calculateCost({ ...location, ...payload })
-        .then((res) => setCostData(res))
-        .catch((err) => console.log(err));
+        .then(({res}:any) => setCostData(res))
+        .catch(({err}:any) => console.log(err));
       console.log(payload);
     }
   }, [payload, location]);

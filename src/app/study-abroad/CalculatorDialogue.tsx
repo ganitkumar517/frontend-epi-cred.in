@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { countryImage, currenciesList } from "./constant";
-import { useConvertCurrencyQuery } from "../store/Api";
+import { useConvertCurrencyQuery } from "../../store/Api";
 import { MenuItem, Select } from "@mui/material";
 import Image from "next/image";
 import ShareDialogueBox from "./ShareDialogue";

@@ -7,7 +7,7 @@ import Autocomplete from "@mui/material/Autocomplete";
 // image imports
 import BookSupply from "../../../public/study-abroad/Others/bookSupply.svg";
 import Insurance from "../../../public/study-abroad/Others/Insurance.svg";
-import { useStudyAbroadExaminationQuery } from "../store/Api";
+import { useStudyAbroadExaminationQuery } from "../../store/Api";
 
 // Array for options of others options
 const othersOptions = [

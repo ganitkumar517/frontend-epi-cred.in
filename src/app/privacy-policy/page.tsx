@@ -1,7 +1,7 @@
 import React from 'react'
-import PrivacyPolicy from './PrivacyPolicy'
 import Nav from '@/components/common/Nav'
 import Footer from '@/components/common/Footer'
+import PrivacyPolicy from '@/components/privacy-policy/PrivacyPolicy'
 
 export default function page() {
     return (

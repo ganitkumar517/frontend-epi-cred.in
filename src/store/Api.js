@@ -24,7 +24,14 @@ export const EpiCred = createApi({
                 body,
             }),
         }),
+        contactForm: builder.mutation({
+            query: (body) => ({
+                method: "post",
+                url: "/form/contact-form/",
+                body,
+            })
+        })
     }),
 });
 
-export const { useLoginMutation, useSignupMutation } = EpiCred;
+export const { useLoginMutation, useSignupMutation, useContactFormMutation } = EpiCred;

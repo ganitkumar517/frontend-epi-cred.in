@@ -10,6 +10,7 @@ import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined';
 import FmdGoodOutlinedIcon from '@mui/icons-material/FmdGoodOutlined';
 import footerData from './footerContent.json';
 import { useRouter } from 'next/navigation';
+import ContactFormDialog from './ContactFormDialog';
 
 const Footer = () => {
   const router = useRouter();
@@ -29,9 +30,11 @@ const Footer = () => {
               <p className="text-xs !font-sarabun">
                 Know more about our loan options. Book a free counselling session
               </p>
-              <button className="bg-custom-effect p-2 rounded-full max-w-44 text-xs text-white !font-sarabun" onClick={() => router.push('/contact-form')}>
-                Speak to an expert
-              </button>
+              <ContactFormDialog>
+                <button className="bg-custom-effect p-2 rounded-full max-w-44 text-xs text-white !font-sarabun">
+                  Speak to an expert
+                </button>
+              </ContactFormDialog>
             </div>
             <div className="flex justify-center items-center ml-4">
               <Image src={ExpertLogo} alt="Expert Logo" />

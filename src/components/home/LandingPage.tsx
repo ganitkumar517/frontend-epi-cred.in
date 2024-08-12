@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { TypeAnimation } from 'react-type-animation';
 import { textSequenceLandingPage } from '../../constants/homeConstant';
 import { useRouter } from 'next/navigation';
+import ContactFormDialog from '../common/ContactFormDialog';
 
 export default function LandingPage() {
   const router = useRouter();
@@ -25,17 +26,21 @@ export default function LandingPage() {
           </div>
         </div>
         <div className="hidden lg:block">
-          <button className="shin bg-custom-effect p-3 px-9 rounded-10 mt-32 text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom" onClick={() => router.push('/contact-form')}>
-            Explore Best Loan Offers
-          </button>
+          <ContactFormDialog>
+            <button className="shin bg-custom-effect p-3 px-9 rounded-10 mt-32 text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom" >
+              Explore Best Loan Offers
+            </button>
+          </ContactFormDialog>
         </div>
       </div>
       <div className="relative mt-11 lg:mt-0 flex flex-col items-center lg:items-end">
         <Image src={BannerImage} alt='banner' className='wow animate__animated animate__fadeInUp' />
         <div className="lg:hidden mt-20">
-          <button className="shin bg-custom-effect p-3 px-9 rounded-10  text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom" onClick={() => router.push('/contact-form')}>
-            Explore Best Loan Offers
-          </button>
+          <ContactFormDialog>
+            <button className="shin bg-custom-effect p-3 px-9 rounded-10  text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom" >
+              Explore Best Loan Offers
+            </button>
+          </ContactFormDialog>
         </div>
       </div>
     </div>

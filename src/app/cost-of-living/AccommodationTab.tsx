@@ -1,16 +1,21 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import LocationIcon from "@mui/icons-material/FmdGood";
 import DistanceIcon from "../../../public/coast-of-living/distance-Icon.svg";
 import ShoePrint from "../../../public/coast-of-living/shoe-print.svg";
 import Image, { StaticImageData } from "next/image";
+
+// import images
 import OnCampusImage from "../../../public/coast-of-living/accommodation/on-campus.svg";
 import sharedApartmentImage from "../../../public/coast-of-living/accommodation/shared-apartment.svg";
 import privateApartmentImage from "../../../public/coast-of-living/accommodation/private-apartment.svg";
 import othersImage from "../../../public/coast-of-living/accommodation/others.svg";
-import OnCampusIcon from "../../../public/coast-of-living/on-campus-Icon.svg";
-import SharedApartmentIcon from "../../../public/coast-of-living/shared-apartment-Icon.svg";
-import PrivateApartmentIcon from "../../../public/coast-of-living/private-apartment-icon.svg";
-import OtherApartmentIcon from "../../../public/coast-of-living/other-icon.svg";
+
+// import icons
+import OnCampusIcon from "../../../public/coast-of-living/accommodation/fa_university.svg";
+import SharedApartmentIcon from "../../../public/coast-of-living/accommodation/ic_baseline-people.svg";
+import PrivateApartmentIcon from "../../../public/coast-of-living/accommodation/material-symbols_apartment.svg";
+import OtherApartmentIcon from "../../../public/coast-of-living/accommodation/ri_community-fill.svg";
+
 import CalculatorDialogue from "./CalculatorDialogue";
 
 // Interface for accomodation card component
@@ -35,8 +40,8 @@ const AccommodationCard: React.FC<AccommodationCardProps> = ({
 }) => (
   <div
     className={`border ${
-      selected ? "border-primary-500" : "border-secondary-50"
-    } rounded-10 p-2 w-44 text-center flex justify-between flex-col shrink-0 relative cursor-pointer overflow-hidden`}
+      selected ? "grad-border" : "border-[#E6E6E6]"
+    } rounded-10 p-2 w-52 text-center flex justify-between flex-col shrink-0 relative cursor-pointer overflow-hidden`}
     onClick={
       title === "Shared Apartments" || title === "Private Apartments"
         ? () => {}
@@ -48,12 +53,12 @@ const AccommodationCard: React.FC<AccommodationCardProps> = ({
       alt={title}
       className="rounded-10 h-[160px] w-[202px]"
     />
-    <span className="font-bold flex gap-2 items-center text-[13px]">
+    <span className="font-bold flex gap-2 items-center text-[13px] my-2 text-[#02347D]">
       <Image src={iconSrc} alt={`${title} icon`} /> {title}
     </span>
     <div className="text-[10px] mb-16 text-start">{details}</div>
     <div className="bg-primary-50 absolute bottom-0 left-0 right-0 text-[10px] p-2">
-      <span>
+      <span className="text-[#4479CE]">
         Around <span className="font-bold">{priceRange}</span> /month
       </span>
     </div>
@@ -78,12 +83,12 @@ const LocationOption: React.FC<LocationOptionProps> = ({
 }) => (
   <div
     className={`border ${
-      selected ? "border-primary-500" : "border-secondary-50"
+      selected ? "grad-border" : "border-[#E6E6E6]"
     } rounded-10 p-4 w-[350px] text-center flex flex-col gap-2 cursor-pointer`}
     onClick={onClick}
   >
-    <span className="text-base">
-      <LocationIcon /> {title}
+    <span className="text-base text-[#02347D]">
+      <LocationIcon className="text-[#4479CE]" /> {title}
     </span>
     <hr />
     <div className="text-start flex flex-col gap-4 justify-evenly">
@@ -98,14 +103,26 @@ const LocationOption: React.FC<LocationOptionProps> = ({
 );
 
 // Accomodation Tab component (parent component)
-const AccommodationTab: React.FC = () => {
+const AccommodationTab: React.FC<{ setPayload: React.Dispatch<React.SetStateAction<any>>, costData: any }> = ({ setPayload, costData }) => {
   // State management for accomodatioType and distance and time
   const [accommodationType, setAccommodationType] = useState<{
     name: string;
     value: string;
-  }>({ name: "", value: "" });
-  const [distance, setDistance] = useState<number | string>(0);
+  }>({ name: "onCampus", value: "none" });
+  const [distance, setDistance] = useState<number | string>(3);
   const [time, setTime] = useState<number | string>(0);
+
+
+  useEffect(() => {
+    setPayload((prev: any) => ({
+      ...prev,
+      accommodationType: {
+        [accommodationType.name]: accommodationType.value,
+      },
+      distance : distance,
+      time : time
+    }));
+  }, [accommodationType, distance, time])
 
   // 5 functions to handle accomodationType, time and distance changes
   const handleAccommodationChange = (name: string, value: string) => {
@@ -114,6 +131,10 @@ const AccommodationTab: React.FC = () => {
 
   const handleDistanceChange = (value: number | string) => {
     setDistance(value);
+    setPayload((prev: any) => ({
+      ...prev,
+      distance: value,
+    }));
   };
   const handleCustomDistanceChange = (
     e: React.ChangeEvent<HTMLInputElement>
@@ -132,9 +153,9 @@ const AccommodationTab: React.FC = () => {
     <div className="font-montserrat">
       <h5 className="text-3xl font-bold mb-12">Accommodation</h5>
       <div className="flex flex-col gap-12">
-        <CalculatorDialogue />
+        <CalculatorDialogue step={0} costData={costData?.data} />
         <div className="flex flex-col gap-6">
-          <p className="font-bold text-xl">Accommodation Type</p>
+          <p className="font-bold text-xl text-[#02347D]">Accommodation Type</p>
           <div className="flex flex-nowrap gap-10 overflow-x-auto">
             <AccommodationCard
               imageSrc={OnCampusImage}
@@ -170,11 +191,14 @@ const AccommodationTab: React.FC = () => {
                         name="roommates"
                         value="1"
                         onChange={() =>
-                          handleAccommodationChange("sharedApartments", "1")
+                          handleAccommodationChange(
+                            "sharedApartments",
+                            "sharingWith1"
+                          )
                         }
                         checked={
                           accommodationType.name === "sharedApartments" &&
-                          accommodationType.value === "1"
+                          accommodationType.value === "sharingWith1"
                         }
                       />{" "}
                       1 Roommate
@@ -185,11 +209,14 @@ const AccommodationTab: React.FC = () => {
                         name="roommates"
                         value="2"
                         onChange={() =>
-                          handleAccommodationChange("sharedApartments", "2")
+                          handleAccommodationChange(
+                            "sharedApartments",
+                            "sharingWith2"
+                          )
                         }
                         checked={
                           accommodationType.name === "sharedApartments" &&
-                          accommodationType.value === "2"
+                          accommodationType.value === "sharingWith2"
                         }
                       />{" "}
                       2 Roommates
@@ -200,11 +227,14 @@ const AccommodationTab: React.FC = () => {
                         name="roommates"
                         value="3"
                         onChange={() =>
-                          handleAccommodationChange("sharedApartments", "3")
+                          handleAccommodationChange(
+                            "sharedApartments",
+                            "sharingWith3"
+                          )
                         }
                         checked={
                           accommodationType.name === "sharedApartments" &&
-                          accommodationType.value === "3"
+                          accommodationType.value === "sharingWith3"
                         }
                       />{" "}
                       3 Roommates
@@ -215,11 +245,14 @@ const AccommodationTab: React.FC = () => {
                         name="roommates"
                         value="4"
                         onChange={() =>
-                          handleAccommodationChange("sharedApartments", "4")
+                          handleAccommodationChange(
+                            "sharedApartments",
+                            "sharingWith4"
+                          )
                         }
                         checked={
                           accommodationType.name === "sharedApartments" &&
-                          accommodationType.value === "4"
+                          accommodationType.value === "sharingWith4"
                         }
                       />{" "}
                       4 Roommates
@@ -299,16 +332,13 @@ const AccommodationTab: React.FC = () => {
                       <input
                         type="radio"
                         name="apartmentType"
-                        value="3BHK+"
+                        value="3BHK"
                         onChange={() =>
-                          handleAccommodationChange(
-                            "privateApartments",
-                            "3BHK+"
-                          )
+                          handleAccommodationChange("privateApartments", "3BHK")
                         }
                         checked={
                           accommodationType.name === "privateApartments" &&
-                          accommodationType.value === "3BHK+"
+                          accommodationType.value === "3BHK"
                         }
                       />{" "}
                       3 BHK
@@ -345,7 +375,9 @@ const AccommodationTab: React.FC = () => {
           </div>
         </div>
         <div className="flex flex-col gap-6">
-          <p className="font-bold text-xl">Where would you like to live?</p>
+          <p className="font-bold text-xl text-[#02347D]">
+            Where would you like to live?
+          </p>
           <div className="flex flex-nowrap gap-10 overflow-x-scroll no-scrollbar">
             <LocationOption
               title="Within City Center"
@@ -373,7 +405,7 @@ const AccommodationTab: React.FC = () => {
                   placeholder="Enter approx. distance(in miles)"
                   className="w-full bg-transparent outline-none"
                   value={`${distance}`}
-                  onChange={handleCustomDistanceChange}
+                  onChange={(e) => handleDistanceChange(e.target.value)}
                 />
               }
               time={

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import Image from "next/image";
+import Image, { StaticImageData } from "next/image";
 
 // image imports
 import walkingImage from "../../../public/coast-of-living/TransportationTab/walkingImage.svg";
@@ -8,65 +8,117 @@ import publicTransportImage from "../../../public/coast-of-living/Transportation
 import uberTaxiImage from "../../../public/coast-of-living/TransportationTab/uberTaxiImage.svg";
 import CalculatorDialogue from "./CalculatorDialogue";
 
+// icon imports
+import walkIcon from "../../../public/coast-of-living/TransportationTab/mdi_walking.svg";
+import cycleIcon from "../../../public/coast-of-living/TransportationTab/ph_bicycle-fill.svg";
+import busIcon from "../../../public/coast-of-living/TransportationTab/mdi_train.svg";
+import taxiIcon from "../../../public/coast-of-living/TransportationTab/mdi_hail-taxi.svg";
+
+// Define types for transportation options and selections
+interface TransportationOption {
+  label: string;
+  image: StaticImageData;
+  value: string;
+  icon: string;
+}
+
+interface Selections {
+  [key: string]: string;
+}
+
 // Array for options of transportations
-const transportationOptions = [
-  { label: "Walking", image: walkingImage },
-  { label: "Bicycling", image: bycycleImage },
-  { label: "Public Transportation", image: publicTransportImage },
-  { label: "Uber / Taxi services", image: uberTaxiImage },
+const transportationOptions: TransportationOption[] = [
+  { label: "Walking", image: walkingImage, value: "walking", icon: walkIcon },
+  {
+    label: "Bicycling",
+    image: bycycleImage,
+    value: "bicycle",
+    icon: cycleIcon,
+  },
+  {
+    label: "Public Transportation",
+    image: publicTransportImage,
+    value: "publicTransport",
+    icon: busIcon,
+  },
+  {
+    label: "Uber / Taxi services",
+    image: uberTaxiImage,
+    value: "uberTaxiServices",
+    icon: taxiIcon,
+  },
 ];
+
 // Array for sub options in each option
-const frequencyOptions = ["Never", "Rarely", "Sometimes", "Often"];
+const frequencyOptions = ["never", "rarely", "sometimes", "often"];
 
-const TransportationTab: React.FC = () => {
+// Function to capitalize the first letter of a frequencies in display
+const capitalizeFirstLetter = (string: string) =>
+  string.charAt(0).toUpperCase() + string.slice(1).toLowerCase();
+
+const TransportationTab: React.FC<{
+  setPayload: React.Dispatch<React.SetStateAction<any>>;
+  costData: any;
+}> = ({ setPayload, costData }) => {
   // State management of selected option and sub options for transportations
-  const [selectedOption, setSelectedOption] = useState<string | null>(null);
-  const [selectedFrequency, setSelectedFrequency] = useState<string | null>(
-    null
-  );
+  const [selections, setSelections] = useState<Selections>({
+    walking: "never",
+    bicycle: "never",
+    publicTransport: "never",
+    uberTaxiServices: "never",
+  });
 
-  // Function for click handlers on every sub option
-  const handleFrequencyClick = (optionLabel: string, frequency: string) => {
-    setSelectedOption(optionLabel);
-    setSelectedFrequency(frequency);
+  // Function for click handlers on every sub option to fire payload
+  const handleFrequencyClick = (value: string, frequency: string) => {
+    const updatedSelections: Selections = { ...selections, [value]: frequency };
+    setSelections(updatedSelections);
+
+    setPayload((prev: any) => ({
+      ...prev,
+      transportationType: updatedSelections,
+    }));
   };
 
   return (
     <div className="font-montserrat">
       <h5 className="text-3xl font-bold mb-12">Transportation</h5>
       <div className="flex flex-col gap-12">
-        <CalculatorDialogue />
+        <CalculatorDialogue step={0} costData={costData?.data} />
         <div className="flex flex-col gap-6">
-          <p className="font-bold text-xl">
+          <p className="font-bold text-xl text-[#02347D]">
             What would be your regular modes of commute to your University?
           </p>
           <div className="grid grid-cols-2 gap-4 max-w-[1000px]">
             {/* rendering every option for transportation here */}
             {transportationOptions.map((option, index) => (
-              <div key={index} className="p-4 rounded-lg">
+              <div key={index} className="p-10 rounded-lg">
                 <Image
                   src={option.image}
                   alt={`image-${option.label.toLowerCase()}`}
                   className="w-full h-[208px] rounded-md mb-2"
                 />
-                <p className="font-montserrat text-base font-normal leading-[30px] text-center mb-2">
-                  {option.label}
+                <p className="font-montserrat text-base font-bold leading-[30px] pl-1 mb-2 text-[#02347D] flex">
+                  {option.label}{" "}
+                  <Image
+                    className="ml-3"
+                    src={option.icon}
+                    alt={option.label}
+                  />
                 </p>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-2 gap-2 text-[#4479CE]">
                   {frequencyOptions.map((frequency, idx) => (
                     <div
                       key={idx}
                       onClick={() =>
-                        handleFrequencyClick(option.label, frequency)
+                        handleFrequencyClick(option.value, frequency)
                       }
                       className={`cursor-pointer ${
-                        selectedOption === option.label &&
-                        selectedFrequency === frequency
-                          ? "border-[#2B2B2B] border-2"
-                          : "border-gray-400"
-                      } text-center p-2 rounded-lg border border-gray-500`}
+                        selections[option.value] === frequency
+                          ? "grad-border border-2"
+                          : "border-[#e6e6e6] border"
+                      } text-center p-2 rounded-lg`}
                     >
-                      {frequency}
+                      {capitalizeFirstLetter(frequency)}
                     </div>
                   ))}
                 </div>

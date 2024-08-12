@@ -55,6 +55,26 @@ export const EpiCred = createApi({
                 url: "/study-abroad-examination",
             }),
         }),
+        getCountry: builder.query({
+            query: (body) => ({
+                method: 'get',
+                url: '/cost-of-living-countries',
+            }),
+        }),
+        getCities: builder.query({
+            query: (params) => ({
+                method: 'get',
+                url: '/cost-of-living-cities',
+                params,
+            }),
+        }),
+        calculateCost: builder.mutation({
+            query: (body) => ({
+                method: 'post',
+                url: '/cost-of-living-calculator',
+                body,
+            }),
+        }),
     }),
 });
 
@@ -66,4 +86,7 @@ export const {
     useConvertCurrencyQuery,
     useStudyAbroadCalculatorMutation,
     useStudyAbroadExaminationQuery,
+    useGetCountryQuery,
+    useGetCitiesQuery,
+    useCalculateCostMutation,
 } = EpiCred;

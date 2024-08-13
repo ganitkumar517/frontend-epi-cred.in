@@ -7,6 +7,7 @@ import { TextField, MenuItem, Button, Container, Box, Select } from '@mui/materi
 import { currencies } from './constant';
 import InfoIcon from '@mui/icons-material/Info';
 import ExchangeIcon from '../../../public/Exchange.svg'
+import Banner from './Banner';
 
 const BASE_URL = "http://localhost:5000/currency-converter";
 
@@ -22,7 +23,7 @@ export default function CurrencyConverter() {
         setSelectedCurrency(temp);
     }
 
-    const handleConvert = async (event) => {
+    const handleConvert = async (event: any) => { // Corrected destructuring
         event.preventDefault();
         if (!currentCurrency || !selectedCurrency || !amount) return;
 
@@ -43,7 +44,7 @@ export default function CurrencyConverter() {
         }
     };
 
-    const renderMenuItem = (currency) => (
+    const renderMenuItem = (currency: any) => ( // Adjusted function parameter
         <MenuItem key={currency.code} value={currency.code} className='flex'>
             <img
                 src={`https://flagsapi.com/${currency.code
@@ -57,17 +58,10 @@ export default function CurrencyConverter() {
     );
 
     return (
-        <div className='relative'>
-            <div className='bg-[#E34731] flex items-center text-white justify-between py-20 px-14 '>
-                <Image src={LeftBanner} alt="Left Banner" />
-                <div className='flex flex-col gap-4'>
-                    <h1 className='font-bold text-5xl'>Currency Converter</h1>
-                    <p className='text-xl'>Convert your currency into another with live exchange rates.</p>
-                </div>
-                <Image src={RightBanner} alt="Right Banner" />
-            </div>
-            <div className='px-20 absolute -bottom-80 left-0 right-0 '>
-                <div className=' py-20 px-7  bg-[#F5F5F5] rounded-xl' style={{ boxShadow: '0px 24px 48px 0px #E347311F' }}>
+        <div className='mt-8'>
+            
+            <div className='px-20   '>
+                <div className=' py-20 px-7  bg-[#FFFFFF] rounded-xl shadow-current' >
                     <form onSubmit={handleConvert}>
                         <div className='flex justify-between items-center gap-10'>
                             <div className='w-full text-start'>
@@ -78,7 +72,7 @@ export default function CurrencyConverter() {
                                     onChange={(e) => setCurrentCurrency(e.target.value)}
                                     fullWidth
                                     variant="outlined"
-                                    sx={{ border: 'solid red 1px', outline: 'none', borderRadius: '10px' }}
+                                    sx={{ border: 'solid #4479CE 1px', outline: 'none', borderRadius: '10px' }}
                                 >
                                     {currencies.map(renderMenuItem)}
                                 </Select>
@@ -96,7 +90,7 @@ export default function CurrencyConverter() {
                                     onChange={(e) => setSelectedCurrency(e.target.value)}
                                     fullWidth
                                     variant="outlined"
-                                    sx={{ border: 'solid red 1px', outline: 'none', borderRadius: '10px' }}
+                                    sx={{ border: 'solid #4479CE 1px', outline: 'none', borderRadius: '10px' }}
                                 >
                                     {currencies.map(renderMenuItem)}
                                 </Select>
@@ -110,7 +104,7 @@ export default function CurrencyConverter() {
                                     variant="outlined"
                                     type="number"
                                     placeholder='Enter amount'
-                                    sx={{ border: 'solid red 1px', outline: 'none', borderRadius: '10px' }}
+                                    sx={{ border: 'solid #4479CE 1px', outline: 'none', borderRadius: '10px' }}
                                 />
                             </div>
                         </div>
@@ -120,11 +114,11 @@ export default function CurrencyConverter() {
                         <div className='flex justify-between text-sm mt-4'>
                             <div>
                                 <div className='flex items-center gap-2'>
-                                    <InfoIcon className='text-primary-300' />
+                                    <InfoIcon className='text-[#4479CE]' />
                                     <span>We use live exchange rates for conversion. These rates may change from time to time.</span>
                                 </div>
                             </div>
-                            <Button type="submit" variant="contained" color="primary" className='bg-primary-300 py-2 px-6'>
+                            <Button type="submit" variant="contained" color="primary" className='shin bg-custom-effect p-2 w-[180px] rounded-10  text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom'>
                                 Convert Value
                             </Button>
                         </div>

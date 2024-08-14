@@ -13,7 +13,7 @@ export default function DreamDestination() {
     }
 
     const renderCountryCard = (country: Country, index: number) => (
-        <div key={index} className='relative hover:scale-100 xl:hover:scale-105 lg:hover:scale-105 transition-custom hover:shadow-large rounded-3xl overflow-hidden'>
+        <div key={index} className='relative hover:scale-100 xl:hover:scale-105 lg:hover:scale-105 transition-custom lg:hover:shadow-large rounded-3xl overflow-hidden'>
             <Image
                 src={country.image}
                 alt={country.name}

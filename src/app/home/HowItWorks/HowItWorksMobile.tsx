@@ -42,7 +42,7 @@ const HowItWorksMobile: React.FC = () => {
                 const offsetTop = rect.top + windowScroll / 2;
                 const windowBottom = windowScroll + window.innerHeight / 2;
                 const scrolled = ((windowBottom - offsetTop) / totalHeight) * 100;
-                console.log(scrolled, "this is scrol")
+
                 if (scrolled <= 102) {
                     setScrollPercentage(scrolled);
                 } else if (scrolled > 102) {

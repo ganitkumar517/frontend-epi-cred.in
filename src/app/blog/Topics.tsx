@@ -1,10 +1,14 @@
 'use client'
-import React, { useState } from 'react';
-import { studyAbroadTopics } from './constant';
+import React, { useEffect, useState } from 'react';
 import { Chip, ChipProps } from '@mui/material';
 import CheckIcon from '@mui/icons-material/Check';
+import { useGetAllTopicQuery } from '../store/Api';
 
 export default function Topics({ setSelectedChips, selectedChips }: any) {
+
+    const { data: studyAbroadTopics, isLoading } = useGetAllTopicQuery(null);
+
+
     const colors: Array<Exclude<ChipProps['color'], undefined>> = ['primary', 'secondary', 'error', 'info', 'success', 'warning'];
     const handleChipClick = (tag: string, color: Exclude<ChipProps['color'], undefined>) => {
         setSelectedChips((prev: any[]) => {
@@ -23,23 +27,23 @@ export default function Topics({ setSelectedChips, selectedChips }: any) {
                 <h2 className='font-bold text-3xl py-9'>Topics to Explore</h2>
                 <div>
                     <div className='grid-cols-4 grid gap-6'>
-                        {studyAbroadTopics.map((tag, tagIndex) => {
+                        {studyAbroadTopics?.data?.map((tag: { topic: string }, tagIndex: number) => {
                             const color = colors[tagIndex % colors.length];
-                            const isSelected = selectedChips.some(({ tag: selectedTag }: any) => selectedTag === tag);
+                            const isSelected = selectedChips.some(({ tag: selectedTag }: any) => selectedTag === tag.topic);
 
                             return (
                                 <Chip
                                     key={tagIndex}
                                     label={
                                         <div className={`flex items-center justify-between text-center`}>
-                                            <span className='w-[220px] overflow-hidden text-ellipsis whitespace-nowrap '>{tag}</span>
+                                            <span className='w-[220px] overflow-hidden text-ellipsis whitespace-nowrap '>{tag.topic}</span>
                                             {isSelected && <CheckIcon className="ml-1" />}
                                         </div>
                                     }
                                     color={color}
                                     variant="outlined"
                                     className="mr-1 text-xs"
-                                    onClick={() => handleChipClick(tag, color)}
+                                    onClick={() => handleChipClick(tag.topic, color)}
                                 />
                             );
                         })}

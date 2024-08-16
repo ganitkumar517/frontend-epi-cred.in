@@ -1,13 +1,27 @@
 import { Chip, Stack, Pagination, ChipProps } from '@mui/material';
 import React, { useState } from 'react';
-import { recentBlogs } from './constant';
+
 import Image from 'next/image';
 import CallMadeIcon from '@mui/icons-material/CallMade';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import { useRouter } from 'next/navigation';
+import { useGetAllBlogQuery } from '../store/Api';
+import { formatDate } from '@/utils/formatDate';
+
+type blog = {
+    _id: any
+    title: string,
+    thumbnail_url: string,
+    userName: string,
+    summary: string,
+    createdAt: any,
+    topic: any
+
+}
 
 export default function AllBlogPosts({ selectedChips, setSelectedChips }: any) {
+    const { data: allBlogs, isLoading } = useGetAllBlogQuery(null);
     // Type the colors array to match the ChipProps color prop type
     const colors: Array<ChipProps['color']> = ['primary', 'secondary', 'error', 'info', 'success', 'warning'];
     const router = useRouter();
@@ -19,13 +33,13 @@ export default function AllBlogPosts({ selectedChips, setSelectedChips }: any) {
     };
 
     const handleChangePage = (event: React.ChangeEvent<unknown>, value: number) => {
-        if (value <= 0 || value > Math.ceil(recentBlogs.length / blogsPerPage)) {
+        if (value <= 0 || value > Math.ceil(allBlogs?.data?.length / blogsPerPage)) {
             return;
         }
         setCurrentPage(value);
     };
 
-    const paginatedBlogs = recentBlogs.slice((currentPage - 1) * blogsPerPage, currentPage * blogsPerPage);
+    const paginatedBlogs = allBlogs?.data?.slice((currentPage - 1) * blogsPerPage, currentPage * blogsPerPage);
 
     return (
         <div className='flex justify-center items-center'>
@@ -49,19 +63,19 @@ export default function AllBlogPosts({ selectedChips, setSelectedChips }: any) {
                     </div>
                 )}
                 <div className='grid grid-cols-3 gap-10 pb-8'>
-                    {paginatedBlogs.map((blog, index) => (
-                        <div key={index} className="p-4 space-y-3 border rounded-lg h-[444px] w-[384px] cursor-pointer" onClick={() => router.push(`/blog?blogId=${blog.title}`)}>
-                            <Image src={blog.image} width={384} height={240} alt={blog.title} className='object-cover w-[384px] h-[240px]' />
-                            <p className="text-sm font-semibold text-[#6941C6]">{blog.author} • {blog.date}</p>
+                    {paginatedBlogs?.map((blog: blog, index: number) => (
+                        <div key={index} className="p-4 space-y-3 border rounded-lg h-[444px] w-[384px] cursor-pointer" onClick={() => router.push(`/blog/${blog._id}`)}>
+                            <Image src={blog.thumbnail_url} width={384} height={240} alt={blog.title} className='object-cover w-[384px] h-[240px]' />
+                            <p className="text-sm font-semibold text-[#6941C6]">{blog.userName} • {formatDate(blog.createdAt)}</p>
                             <div className='flex justify-between items-center'>
                                 <h3 className="text-2xl font-semibold text-[#3A3A3A]">{blog.title}</h3>
                                 <CallMadeIcon />
                             </div>
-                            <p className="text-[#667085] h-12 text-ellipsis overflow-hidden">{blog.description}</p>
+                            <p className="text-[#667085] h-12 text-ellipsis overflow-hidden">{blog.summary}</p>
                             <div>
                                 <div className='w-full overflow-scroll scroll-hide flex gap-2 cursor-default'>
-                                    {blog.tags.map((tag, tagIndex) => (
-                                        <Chip key={tagIndex} label={tag} color={colors[tagIndex % colors.length]} variant="outlined" className="mr-1 text-xs !h-6" />
+                                    {blog?.topic?.map((tag: { topic: string }, tagIndex: number) => (
+                                        <Chip key={tagIndex} label={tag.topic} color={colors[tagIndex % colors.length]} variant="outlined" className="mr-1 text-xs !h-6" />
                                     ))}
                                 </div>
                             </div>
@@ -74,13 +88,13 @@ export default function AllBlogPosts({ selectedChips, setSelectedChips }: any) {
                         Prev
                     </button>
                     <Pagination
-                        count={Math.ceil(recentBlogs.length / blogsPerPage)}
+                        count={Math.ceil(allBlogs?.data?.length / blogsPerPage)}
                         page={currentPage}
                         onChange={handleChangePage}
                         color="primary"
                         shape="rounded"
                     />
-                    <button disabled={currentPage === Math.ceil(recentBlogs.length / blogsPerPage)} onClick={(e) => handleChangePage(e as any, currentPage + 1)} className={`flex items-center gap-2 text-[#667085] ${currentPage === Math.ceil(recentBlogs.length / blogsPerPage) ? "cursor-not-allowed" : ""}`}>
+                    <button disabled={currentPage === Math.ceil(allBlogs?.data?.length / blogsPerPage)} onClick={(e) => handleChangePage(e as any, currentPage + 1)} className={`flex items-center gap-2 text-[#667085] ${currentPage === Math.ceil(allBlogs?.data?.length / blogsPerPage) ? "cursor-not-allowed" : ""}`}>
                         Next
                         <ArrowForwardIcon fontSize='small' />
                     </button>

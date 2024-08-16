@@ -1,0 +1,307 @@
+'use client'
+import { useCreateBlogMutation, useGetAllTopicQuery } from '@/app/store/Api';
+import Image from 'next/image';
+import { useRouter } from 'next/navigation';
+import React from 'react'
+import blogImage from "/public/blog/create-blog-image.svg"
+import { Formik, Form, Field } from 'formik';
+import ReactQuill from 'react-quill';
+import "react-quill/dist/quill.snow.css";
+import { Chip, FormControl, InputLabel, MenuItem, OutlinedInput, Select, TextField } from '@mui/material';
+import * as Yup from 'yup';
+import 'quill-paste-smart';
+
+const modules = {
+    toolbar: [
+        [{ header: [1, 2, false] }],
+        ["bold", "italic", "underline", "strike", "blockquote"],
+        [
+            { list: "ordered" },
+            { list: "bullet" },
+            { indent: "-1" },
+            { indent: "+1" },
+        ],
+        ["link"],
+        ["clean"],
+    ],
+};
+
+const formats = [
+    "header",
+    "bold",
+    "italic",
+    "underline",
+    "strike",
+    "blockquote",
+    "list",
+    "bullet",
+    "indent",
+    "link",
+];
+
+const validationSchema = Yup.object().shape({
+    blogTitle: Yup.string().required('Title is required'),
+    blogContent: Yup.string().required('Content is required'),
+    desc: Yup.string().required('Subtitle is required'),
+    thumbnail: Yup.mixed().required('Thumbnail is required'),
+    name: Yup.string().required('Name is required'),
+    email: Yup.string().email('Invalid email').required('Email is required'),
+    mobile: Yup.string().required('Mobile number is required'),
+    topics: Yup.array().min(1, 'At least one topic is required').required('Topics are required'),
+    readTime: Yup.string().required("Read Duration is required")
+});
+
+type blogForm = {
+    blogTitle: string,
+    blogContent: string,
+    desc: string,
+    thumbnail: FileList,
+    name: string,
+    email: string,
+    mobile: string
+    topics: string[],
+    readTime: string
+}
+
+const CreateBlog = () => {
+    const router = useRouter();
+    const [createBlog, { isLoading }] = useCreateBlogMutation();
+    const { data: topics } = useGetAllTopicQuery(null);
+
+    const initialValues = {
+        blogTitle: '',
+        blogContent: '',
+        desc: '',
+        thumbnail: null,
+        name: '',
+        email: '',
+        mobile: '',
+        topics: [],
+        readTime: ''
+    };
+
+    const onSubmit = async (values: blogForm) => {
+        if (values.blogContent === "<p><br></p>") {
+            return;
+        } else {
+            const formData = new FormData();
+            formData.append("title", values.blogTitle);
+            formData.append("content", values.blogContent);
+            formData.append("summary", values.desc);
+            formData.append("thumbnailImage", values.thumbnail[0]);
+            formData.append("userName", values.name);
+            formData.append("email", values.email);
+            formData.append("phoneNumber", values.mobile);
+            values.topics.forEach((topic) => {
+                formData.append("blogTopic", topic);
+            });
+            formData.append("readTime", values.readTime)
+
+            const res = await createBlog(formData);
+
+
+        }
+    };
+
+    return (
+        <div>
+            <div style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }} className='flex justify-between flex-col md:flex-row'>
+                <div className='flex flex-col gap-14 justify-center mx-32'>
+                    <h2 className='text-4xl font-bold'>EpiCred Blogs</h2>
+                    <p className='text-xl text-[#3A3A3A]'>Write engaging blogs for us and earn many exciting rewards. Earn special rewards for a trending blog.</p>
+                </div>
+                <div className='mr-10'>
+                    <Image src={blogImage} alt="Create Blog" />
+                </div>
+            </div>
+            <div className='flex flex-col md:mx-auto md:w-2/3 mx-5'>
+                <p className='text-2xl text-[#3A3A3A] my-10'>Fill the details for get your blog verify.</p>
+                <Formik
+                    initialValues={initialValues}
+                    validationSchema={validationSchema}
+                    onSubmit={onSubmit}
+                >
+                    {({ setFieldValue, values, errors, touched }) => (
+                        <Form>
+                            <div className='flex flex-col gap-10'>
+                                <div className='rounded-2xl p-8 flex flex-col' style={{ boxShadow: "0px 4px 32px 0px #4479CE29" }}>
+                                    <label className='text-[#02347D] font-bold mb-7'>Blog Title</label>
+                                    <Field
+                                        as={TextField}
+                                        required
+                                        fullWidth
+                                        id="title"
+                                        name="blogTitle"
+                                        sx={{ borderRadius: "16px" }}
+                                        placeholder='Blog Title Here'
+                                        error={touched.blogTitle && Boolean(errors.blogTitle)}
+                                        helperText={touched.blogTitle && errors.blogTitle}
+                                    />
+                                </div>
+                                <div className='rounded-2xl p-8 flex flex-col' style={{ boxShadow: "0px 4px 32px 0px #4479CE29" }}>
+                                    <label className='text-[#02347D] font-bold mb-7'>Blog Subtitle</label>
+                                    <Field
+                                        as={TextField}
+                                        required
+                                        fullWidth
+                                        id="summary"
+                                        name="desc"
+                                        sx={{ borderRadius: "16px" }}
+                                        placeholder='Blog Subtitle Here'
+                                        error={touched.desc && Boolean(errors.desc)}
+                                        helperText={touched.desc && errors.desc}
+                                    />
+                                </div>
+
+                                <div className='rounded-2xl p-8' style={{ boxShadow: "0px 4px 32px 0px #4479CE29" }}>
+                                    <label className='text-[#02347D] font-bold mb-7'>Blog Thumbnail</label>
+                                    <input
+                                        type="file"
+                                        name="thumbnail"
+                                        onChange={(event) => {
+                                            setFieldValue("thumbnail", event.currentTarget.files);
+                                        }}
+                                        accept="image/*"
+                                    />
+                                    {touched.thumbnail && errors.thumbnail && (
+                                        <span className="ml-2 text-sm text-red-500">{errors.thumbnail}</span>
+                                    )}
+                                </div>
+
+                                <div className='rounded-2xl p-8 flex flex-col' style={{ boxShadow: "0px 4px 32px 0px #4479CE29" }}>
+                                    <label className='text-[#02347D] font-bold mb-7'>Blog Topics</label>
+                                    <FormControl fullWidth>
+                                        <InputLabel id="multiple-topic-label">Select Topics</InputLabel>
+                                        <Select
+                                            labelId="multiple-topic-label"
+                                            id="outlined-multiple-topic"
+                                            multiple
+                                            value={values.topics}
+                                            onChange={(event) => {
+                                                setFieldValue('topics', event.target.value);
+                                            }}
+                                            input={<OutlinedInput id="select-multiple-chip" label="Select Topics" />}
+                                            renderValue={(selected) => (
+                                                <div style={{ display: 'flex', flexWrap: 'wrap' }}>
+                                                    {selected.map((value) => {
+                                                        const topic = topics?.data.find((t: { _id: string; topic: string }) => t._id === value);
+                                                        return topic ? <Chip key={value} label={topic.topic} style={{ margin: 2 }} /> : null;
+                                                    })}
+                                                </div>
+                                            )}
+                                        >
+                                            {topics?.data && topics.data.map((topic: { _id: string, topic: string }) => (
+                                                <MenuItem key={topic._id} value={topic._id}>
+                                                    {topic.topic}
+                                                </MenuItem>
+                                            ))}
+                                        </Select>
+                                    </FormControl>
+                                    {touched.topics && errors.topics && (
+                                        <span className="ml-2 text-sm text-red-500">{errors.topics}</span>
+                                    )}
+                                </div>
+
+
+                                <div className='rounded-2xl p-8' style={{ boxShadow: "0px 4px 32px 0px #4479CE29" }}>
+                                    <label className='text-[#02347D] font-bold'>Blog Content</label>
+                                    <div className='mt-7'>
+                                        <Field name="blogContent">
+                                            {({ field }) => (
+                                                <ReactQuill
+                                                    {...field}
+                                                    placeholder='Eg. I am applying to a Masters in Computer Science in Stanford....'
+                                                    modules={modules}
+                                                    formats={formats}
+                                                    onChange={(content) => {
+                                                        setFieldValue("blogContent", content);
+                                                    }}
+                                                />
+                                            )}
+                                        </Field>
+                                        {(errors.blogContent || values.blogContent === "<p><br></p>") && (
+                                            <span className="ml-2 text-sm text-red-500">Content is required</span>
+                                        )}
+                                    </div>
+                                </div>
+
+                                <div className='rounded-2xl p-8 flex flex-col' style={{ boxShadow: "0px 4px 32px 0px #4479CE29" }}>
+                                    <label className='text-[#02347D] font-bold mb-7'>Blog Read Time</label>
+                                    <Field
+                                        as={TextField}
+                                        required
+                                        fullWidth
+                                        id="readTime"
+                                        name="readTime"
+                                        sx={{ borderRadius: "16px" }}
+                                        placeholder='Enter Blog read time in min'
+                                        error={touched.readTime && Boolean(errors.readTime)}
+                                        helperText={touched.readTime && errors.readTime}
+                                    />
+                                </div>
+
+                                <div className='rounded-xl flex flex-col gap-5 p-8' style={{ boxShadow: "0px 4px 32px 0px #4479CE29" }}>
+                                    <div className=' flex flex-col gap-7'>
+                                        <label className='text-[#02347D] font-bold'>Your Name</label>
+                                        <Field
+                                            as={TextField}
+                                            required
+                                            fullWidth
+                                            id="name"
+                                            name="name"
+                                            sx={{ borderRadius: "16px" }}
+                                            placeholder='Your name here'
+                                            error={touched.name && Boolean(errors.name)}
+                                            helperText={touched.name && errors.name}
+                                        />
+                                    </div>
+
+                                    <div className=' flex flex-col gap-7'>
+                                        <label className='text-[#02347D] font-bold'>Your Email</label>
+                                        <Field
+                                            as={TextField}
+                                            required
+                                            fullWidth
+                                            id="email"
+                                            name="email"
+                                            sx={{ borderRadius: "16px" }}
+                                            placeholder='Your email here'
+                                            error={touched.email && Boolean(errors.email)}
+                                            helperText={touched.email && errors.email}
+                                        />
+                                    </div>
+
+                                    <div className=' flex flex-col gap-7'>
+                                        <label className='text-[#02347D] font-bold '>Your Mobile Number</label>
+                                        <Field
+                                            as={TextField}
+                                            required
+                                            fullWidth
+                                            id="mobile"
+                                            name="mobile"
+                                            sx={{ borderRadius: "16px" }}
+                                            placeholder='Your mobile number here'
+                                            error={touched.mobile && Boolean(errors.mobile)}
+                                            helperText={touched.mobile && errors.mobile}
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className='flex justify-between my-10'>
+                                <button type='button'>
+                                    Back
+                                </button>
+                                <button type='submit' disabled={isLoading}>
+                                    Submit
+                                </button>
+                            </div>
+                        </Form>
+                    )}
+                </Formik>
+            </div >
+        </div >
+    )
+}
+
+export default CreateBlog;

@@ -147,7 +147,7 @@ export default function StudentStories() {
     return (
         <div className='pt-16 pb-10 px-4 sm:px-10 lg:px-20 mt-16 relative flex flex-col items-center'>
             <div className='text-center mb-16 animate__animated animate__fadeInUp'>
-                <Heading startText={"Inspiring stories of our"} endText={"students"} />
+                <Heading startText={"Inspiring Stories of our"} endText={"Students"} />
             </div>
             <div className='w-full max-w-[1440px] relative flex flex-col items-center'>
                 <div className='w-full max-w-[1216px]'>

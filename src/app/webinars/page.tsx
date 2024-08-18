@@ -18,8 +18,8 @@ const page = () => {
         <JoinUs />
         <ContactUs />
         <Invite />
-        <Footer />
       </div>
+      <Footer />
     </Nav>
   )
 }

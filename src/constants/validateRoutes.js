@@ -14,7 +14,6 @@ export const validateRoutes = [
     "Accommodations",
     "GIC/Block Account/Bank Account",
     "Blogs",
-    "Webinars",
     "Offline Events",
     "Forums",
     "GPA Calculator",

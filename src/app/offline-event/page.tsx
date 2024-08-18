@@ -1,8 +1,7 @@
-import Footer from '@/components/common/Footer'
 import AboutConference from '@/components/offline-event/AboutConference'
 import ConferenceSchedule from '@/components/offline-event/ConferenceSchedule'
 import ContactUs from '@/components/offline-event/ContactUs'
-import Foot from '@/components/offline-event/Foot'
+import Footer from '@/components/offline-event/Footer'
 import NavBar from '@/components/offline-event/NavBar'
 import OfflineEvent from '@/components/offline-event/OfflineEvent'
 import Speakers from '@/components/offline-event/Speakers'
@@ -14,13 +13,12 @@ export default function page() {
             <NavBar>
                 <div className='home-page'>
                     <OfflineEvent />
+                    <AboutConference />
+                    <Speakers />
+                    <ConferenceSchedule />
+                    <ContactUs />
                 </div>
-                <AboutConference/>
-                <Speakers/>
-                <ConferenceSchedule/>
-                <ContactUs/>
-                <Foot/>
-
+                <Footer />
             </NavBar>
         </div>
     )

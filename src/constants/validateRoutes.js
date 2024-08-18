@@ -1,6 +1,5 @@
 export const validateRoutes = [
     "About Us",
-    "Refer & Earn",
     "Testimonials",
     "FAQs",
     "Education Loan",
@@ -14,7 +13,6 @@ export const validateRoutes = [
     "Accommodations",
     "GIC/Block Account/Bank Account",
     "Blogs",
-    "Offline Events",
     "Forums",
     "GPA Calculator",
     "University Compare Tool",
@@ -87,6 +85,5 @@ export const validateRoutes = [
     "Education Loan for PG/Masters/MBA",
     "Education Loan for PG Diploma",
     "Terms & Conditions",
-    "Refer&earn"
 ];
 

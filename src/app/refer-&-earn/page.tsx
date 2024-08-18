@@ -9,14 +9,15 @@ import ReferLink from '@/components/refer-earn/ReferLink'
 
 const page = () => {
   return (
-   <Nav>
-    <ReferBanner/>
-    <ReferLink/>
-   
-   <HowItWork/>
-   <TermsCondition/>
-  <Footer/>
-   </Nav>
+    <Nav>
+      <div className='home-page'>
+        <ReferBanner />
+        <ReferLink />
+        <HowItWork />
+        <TermsCondition />
+      </div>
+      <Footer />
+    </Nav>
   )
 }
 

@@ -1,6 +1,12 @@
-import React from 'react'
+import React, { ReactNode } from 'react';
 
-export default function Heading({ startText, endText, HighLighterComponent }) {
+interface HeadingProps {
+    startText: string;
+    endText: string;
+    HighLighterComponent?: ReactNode;
+}
+
+const Heading: React.FC<HeadingProps> = ({ startText, endText, HighLighterComponent }) => {
     return (
         <div className='text-center'>
             <span className='font-bold text-4xl relative'>
@@ -9,5 +15,7 @@ export default function Heading({ startText, endText, HighLighterComponent }) {
                 {HighLighterComponent}
             </span>
         </div>
-    )
+    );
 }
+
+export default Heading;

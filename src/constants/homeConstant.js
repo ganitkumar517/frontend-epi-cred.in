@@ -264,70 +264,72 @@ export const HowItWorksCards = [
     }
 ]
 
-export const FaqData = {
-    "General": [
-        {
-            "title": "General settings",
-            "description": "Nulla facilisi. Phasellus sollicitudin nulla et quam mattis feugiat. Aliquam eget maximus est, id dignissim quam."
-        },
-        {
-            "title": "Users",
-            "description": "Donec placerat, lectus sed mattis semper, neque lectus feugiat lectus, varius pulvinar diam eros in elit. Pellentesque convallis laoreet laoreet."
-        },
-        {
-            "title": "Advanced settings",
-            "description": "Nunc vitae orci ultricies, auctor nunc in, volutpat nisl. Integer sit amet egestas eros, vitae egestas augue. Duis vel est augue."
-        },
-        {
-            "title": "Personal data",
-            "description": "Nunc vitae orci ultricies, auctor nunc in, volutpat nisl. Integer sit amet egestas eros, vitae egestas augue. Duis vel est augue."
-        },
-        {
-            "title": "Security",
-            "description": "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam."
-        }
-    ],
-    "Student": [
-        {
-            "title": "Enrollment",
-            "description": "Information about student enrollment procedures and requirements."
-        },
-        {
-            "title": "Financial Aid",
-            "description": "Details on scholarships, grants, and other financial aid options available to students."
-        }
-    ],
-    "Loan": [
-        {
-            "title": "Loan Application",
-            "description": "Steps and requirements for applying for a student loan."
-        },
-        {
-            "title": "Repayment Plans",
-            "description": "Information on different repayment plans available for student loans."
-        }
-    ],
-    "Service": [
-        {
-            "title": "Customer Support",
-            "description": "How to contact customer support and what services are available."
-        },
-        {
-            "title": "Technical Support",
-            "description": "Help with technical issues and troubleshooting."
-        }
-    ],
-    "Other": [
-        {
-            "title": "Feedback",
-            "description": "How to provide feedback and suggestions."
-        },
-        {
-            "title": "Policies",
-            "description": "Overview of company policies and procedures."
-        }
-    ]
-};
+// export const FaqData = {
+//     "General": [
+//         {
+//             "title": "General settings",
+//             "description": "Nulla facilisi. Phasellus sollicitudin nulla et quam mattis feugiat. Aliquam eget maximus est, id dignissim quam."
+//         },
+//         {
+//             "title": "Users",
+//             "description": "Donec placerat, lectus sed mattis semper, neque lectus feugiat lectus, varius pulvinar diam eros in elit. Pellentesque convallis laoreet laoreet."
+//         },
+//         {
+//             "title": "Advanced settings",
+//             "description": "Nunc vitae orci ultricies, auctor nunc in, volutpat nisl. Integer sit amet egestas eros, vitae egestas augue. Duis vel est augue."
+//         },
+//         {
+//             "title": "Personal data",
+//             "description": "Nunc vitae orci ultricies, auctor nunc in, volutpat nisl. Integer sit amet egestas eros, vitae egestas augue. Duis vel est augue."
+//         },
+//         {
+//             "title": "Security",
+//             "description": "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam."
+//         }
+//     ],
+//     "Student": [
+//         {
+//             "title": "Enrollment",
+//             "description": "Information about student enrollment procedures and requirements."
+//         },
+//         {
+//             "title": "Financial Aid",
+//             "description": "Details on scholarships, grants, and other financial aid options available to students."
+//         }
+//     ],
+//     "Loan": [
+//         {
+//             "title": "Loan Application",
+//             "description": "Steps and requirements for applying for a student loan."
+//         },
+//         {
+//             "title": "Repayment Plans",
+//             "description": "Information on different repayment plans available for student loans."
+//         }
+//     ],
+//     "Service": [
+//         {
+//             "title": "Customer Support",
+//             "description": "How to contact customer support and what services are available."
+//         },
+//         {
+//             "title": "Technical Support",
+//             "description": "Help with technical issues and troubleshooting."
+//         }
+//     ],
+//     "Other": [
+//         {
+//             "title": "Feedback",
+//             "description": "How to provide feedback and suggestions."
+//         },
+//         {
+//             "title": "Policies",
+//             "description": "Overview of company policies and procedures."
+//         }
+//     ]
+// };
+
+export const faqCategory = ["General", "Student", "Loan", "Service", "Other"];
 
 export const toolCategory = {
     "Academic Tools": {

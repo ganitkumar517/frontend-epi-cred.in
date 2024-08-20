@@ -4,7 +4,6 @@ import Image from 'next/image';
 import AliceCarousel from 'react-alice-carousel';
 // import AliceCarousel, { RenderPrevButtonProps, RenderNextButtonProps } from 'react-alice-carousel';
 import 'react-alice-carousel/lib/alice-carousel.css';
-import { studentReviews } from '../../constants/homeConstant';
 import StudentPic from '../../../public/image/student.png';
 import StarIcon from '@mui/icons-material/Star';
 import Heading from './Heading';
@@ -12,6 +11,17 @@ import PlayIcon from '../../../public/vectors/playIcon.svg';
 import DoubleCotIcon from '../../../public/vectors/doubleCotIcon.svg';
 import CircleHighlighter from '../../../public/vectors/Circles.svg';
 import { ArrowBackIos, ArrowForwardIos } from '@mui/icons-material';
+import { useGetAllTestimonialsQuery } from '@/store/Api';
+
+interface review {
+    studentName: string,
+    desc: string,
+    studentPicUrl: string,
+    amount: string,
+    country: string,
+    currentStudy: string,
+    videoUrl: string,
+}
 
 const responsive = {
     0: { items: 1 },
@@ -47,6 +57,8 @@ const CustomRightArrow: React.FC<ArrowProps> = ({ isDisabled, onClick }) => {
     );
 };
 export default function StudentStories() {
+    const { data: studentReviews, isLoading } = useGetAllTestimonialsQuery(null)
+    console.log(studentReviews)
     const [playingVideoIndex, setPlayingVideoIndex] = useState<number | null>(null);
     const [isFullScreen, setIsFullScreen] = useState(false);
     const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
@@ -83,13 +95,13 @@ export default function StudentStories() {
     const handleVideoPause = () => {
         setPlayingVideoIndex(null);
     };
-    const carouselContent = studentReviews.map((item, index) => (
+    const carouselContent = studentReviews?.data?.map((item: review, index: number) => (
         <div key={index} className='overflow-hidden border-gradient h-[413px] w-full max-w-[570px] flex justify-between gap-6 items-center text-black p-3 mx-auto wow animate__animated animate__fadeInUp mobile-carousel-item'>
             <div className='z-10 h-full relative w-[300px] cursor-pointer border border-neutral-200 rounded-lg transition-all'>
                 <video
                     ref={(el: any) => videoRefs.current[index] = el}
                     id={`video-${index}`}
-                    src="/video/epicred-student-review.mp4"
+                    src={item.videoUrl}
                     className={`w-full h-full ${playingVideoIndex === index ? '' : 'blur-[1px]'} ${!isFullScreen ? "object-cover" : ""} rounded-lg`}
                     onPlay={() => handleVideoPlay(index)}
                     onPause={handleVideoPause}
@@ -120,10 +132,10 @@ export default function StudentStories() {
                 )}
             </div>
             <div className='flex flex-col justify-between gap-6 max-w-[180px] h-full pb-3 pt-16'>
-                <div>
+                <div className='flex flex-col gap-5'>
                     <div className='flex flex-col gap-4 text-center text-black'>
                         <Image src={DoubleCotIcon} alt="cots" />
-                        <p className='text-base text-start'>{item.description}</p>
+                        <p className='text-base text-start'>{item.desc}</p>
                     </div>
                     <div>
                         <div className='text-base'>Loan amount</div>
@@ -132,9 +144,9 @@ export default function StudentStories() {
                 </div>
                 <div className='flex justify-between items-center gap-10'>
                     <div className='flex items-center gap-4'>
-                        <Image src={StudentPic} alt='pic' className='rounded-full w-10 h-10 object-fill' />
+                        <Image width={1} height={1} src={item.studentPicUrl} alt='pic' className='rounded-full w-10 h-10 object-fill' />
                         <div className='flex flex-col'>
-                            <p className='font-bold text-xs'>{item.name}</p>
+                            <p className='font-bold text-xs'>{item.studentName}</p>
                             <span className='text-[10px]'>Pursuing {item.currentStudy} from <span className='font-bold'>{item.country}</span></span>
                         </div>
                     </div>

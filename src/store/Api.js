@@ -2,29 +2,51 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
 export const EpiCred = createApi({
-    reducerPath: "EpiCred",
-    baseQuery: fetchBaseQuery({
-        baseUrl: "http://localhost:4000/api/v1",
+  reducerPath: "EpiCred",
+  baseQuery: fetchBaseQuery({
+    baseUrl: "http://localhost:4000/api/v1",
+  }),
+  endpoints: (builder) => ({
+    // for login
+    login: builder.mutation({
+      query: (body) => ({
+        method: "post",
+        url: "/auth/login",
+        body,
+      }),
     }),
-    endpoints: (builder) => ({
-        // for login
-        login: builder.mutation({
-            query: (body) => ({
-                method: "post",
-                url: "/auth/login",
-                body,
-            }),
-        }),
 
-        // for signup
-        signup: builder.mutation({
-            query: (body) => ({
-                method: "post",
-                url: "/auth/signup",
-                body,
-            }),
-        }),
+    // for signup
+    signup: builder.mutation({
+      query: (body) => ({
+        method: "post",
+        url: "/auth/signup",
+        body,
+      }),
     }),
+
+    // for testimonials
+    getAllTestimonials: builder.query({
+      query: () => ({
+        method: "get",
+        url: "/testimonial/get-all-testimonail",
+      }),
+    }),
+
+    // for signup
+    getFaqs: builder.mutation({
+      query: (body) => ({
+        method: "post",
+        url: "/faq/get-faq",
+        body,
+      }),
+    }),
+  }),
 });
 
-export const { useLoginMutation, useSignupMutation } = EpiCred;
+export const {
+  useLoginMutation,
+  useSignupMutation,
+  useGetAllTestimonialsQuery,
+  useGetFaqsMutation,
+} = EpiCred;

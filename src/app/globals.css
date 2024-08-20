@@ -8,15 +8,21 @@
   padding: 4rem;
   text-align: center;
 }
+
+.home-page{
+  max-width: 1680px;
+  margin: 0 auto;
+}
+
 html {
   /* font-size: 60%;  */
   /* zoom: 75%; */
 }
-@media (max-width: 768px) {
+/* @media (max-width: 768px) {
   html {
     zoom: 75%;
   }
-}
+} */
 .rating {
   background: -webkit-linear-gradient(90deg, #034aff 0%, #0ac7e1 100%);
   -webkit-background-clip: text;
@@ -178,11 +184,47 @@ select {
 
 
 .progressBar > div {
-  top: unset !important;
+  position: fixed !important;
+  top: 60px !important;
   background-image: linear-gradient(90deg, #DA00FF 0%, #4479CE 100%) !important;
   box-shadow: 0px 1px 2px rgba(6, 1, 1,0.5) !important;
   
 }
 .scroll-hide::-webkit-scrollbar { 
   display: none;  
+}
+
+/* ===== Scrollbar CSS ===== */
+/* Firefox */
+* {
+  scrollbar-width: auto;
+  scrollbar-color: #afb2bf;
+}
+
+/* Chrome, Edge, and Safari */
+*::-webkit-scrollbar {
+  width: 5px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #000814;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #afb2bf;
+  border-radius: 10px;
+  opacity: 0.5;
+}
+
+*:hover::-webkit-scrollbar-thumb {
+  opacity: 1;
+}
+
+/* ========================= */
+
+.heart-gradient {
+  background: red;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }

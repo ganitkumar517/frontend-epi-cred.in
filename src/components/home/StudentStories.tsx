@@ -37,10 +37,10 @@ const CustomLeftArrow: React.FC<ArrowProps> = ({ isDisabled, onClick }) => {
     return (
         <button
             onClick={isDisabled ? undefined : onClick}
-            className='custom-arrow left-arrow pl-3 ml-2 sm:ml-4'
+            className='custom-arrow left-arrow  ml-2 sm:ml-4'
             disabled={isDisabled}
         >
-            <ArrowBackIos className='w-3 h-6 text-[#DA00FF]' />
+            <ArrowBackIos className='w-6 h-6 ml-2  text-[#DA00FF]' />
         </button>
     );
 };
@@ -52,7 +52,7 @@ const CustomRightArrow: React.FC<ArrowProps> = ({ isDisabled, onClick }) => {
             className='custom-arrow right-arrow mr-2 sm:mr-4'
             disabled={isDisabled}
         >
-            <ArrowForwardIos className='w-3 h-6 text-[#DA00FF]' />
+            <ArrowForwardIos className='w-6 h-6 text-[#DA00FF]' />
         </button>
     );
 };
@@ -96,7 +96,7 @@ export default function StudentStories() {
         setPlayingVideoIndex(null);
     };
     const carouselContent = studentReviews?.data?.map((item: review, index: number) => (
-        <div key={index} className='overflow-hidden border-gradient h-[413px] w-full max-w-[570px] flex justify-between gap-6 items-center text-black p-3 mx-auto wow animate__animated animate__fadeInUp mobile-carousel-item'>
+        <div key={index} className='relative overflow-hidden border-gradient h-[413px] w-full max-w-[570px] flex justify-between gap-6 items-center text-black p-3 mx-auto wow animate__animated animate__fadeInUp mobile-carousel-item'>
             <div className='z-10 h-full relative w-[300px] cursor-pointer border border-neutral-200 rounded-lg transition-all'>
                 <video
                     ref={(el: any) => videoRefs.current[index] = el}
@@ -159,7 +159,7 @@ export default function StudentStories() {
     return (
         <div className='pt-16 pb-10 px-4 sm:px-10 lg:px-20 mt-16 relative flex flex-col items-center'>
             <div className='text-center mb-16 animate__animated animate__fadeInUp'>
-                <Heading startText={"Inspiring stories of our"} endText={"students"} />
+                <Heading startText={"Inspiring Stories of our"} endText={"Students"} />
             </div>
             <div className='w-full max-w-[1440px] relative flex flex-col items-center'>
                 <div className='w-full max-w-[1216px]'>

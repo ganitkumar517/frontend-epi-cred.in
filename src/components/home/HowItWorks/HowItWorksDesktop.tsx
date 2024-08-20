@@ -12,6 +12,8 @@ import greyCoin3 from "../../../../public/HowItWorks/greyCoin3.svg";
 import greyCoin4 from "../../../../public/HowItWorks/greyCoin4.svg";
 import greyCoin5 from "../../../../public/HowItWorks/greyCoin5.svg";
 import greenIcon from "../../../../public/HowItWorks/greenTick.svg";
+import { useRouter } from "next/navigation";
+import ContactFormDialog from "@/components/common/ContactFormDialog";
 
 interface CardProps {
   image: string;
@@ -20,6 +22,7 @@ interface CardProps {
 }
 
 const HowItWorksDesktop: React.FC = () => {
+  const router = useRouter()
   const componentRef = useRef<HTMLDivElement>(null);
   const [activeStep, setActiveStep] = useState(0);
   const [scrollPercentage, setScrollPercentage] = useState(0);
@@ -69,7 +72,7 @@ const HowItWorksDesktop: React.FC = () => {
       <div className="text-center wow animate__animated animate__fadeInUp">
         <span className="font-bold text-4xl text-black">
           {"How it"}
-          <span className="text-gradient ml-2 text-gradient">{"works ?"}</span>
+          <span className="text-gradient ml-2 text-gradient">{"Works ?"}</span>
         </span>
       </div>
       <div className="flex flex-col items-center justify-evenly px-24">
@@ -163,9 +166,11 @@ const HowItWorksDesktop: React.FC = () => {
       </div>
       {/* // apply now button // */}
       <div className="flex justify-center w-full">
-        <button className=" bg-custom-effect p-3 px-6 w-44 rounded-10 text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom">
-          Apply Now
-        </button>
+        <ContactFormDialog>
+          <button className=" bg-custom-effect p-3 px-6 w-44 rounded-10 text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom" >
+            Apply Now
+          </button>
+        </ContactFormDialog>
       </div>
     </div>
   );

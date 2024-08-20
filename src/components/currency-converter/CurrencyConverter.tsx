@@ -1,15 +1,13 @@
 'use client'
 import Image from 'next/image'
 import React, { useState, useEffect } from 'react';
-import LeftBanner from '../../../public/currency-converter-left-icon.svg'
-import RightBanner from '../../../public/currency-converter-right-icon.svg'
 import { TextField, MenuItem, Button, Container, Box, Select } from '@mui/material';
 import { currencies } from './constant';
 import InfoIcon from '@mui/icons-material/Info';
 import ExchangeIcon from '../../../public/Exchange.svg'
 import Banner from './Banner';
 
-const BASE_URL = "http://localhost:5000/currency-converter";
+const BASE_URL = "http://api.epicred.in:4000/currency-converter";
 
 export default function CurrencyConverter() {
     const [currentCurrency, setCurrentCurrency] = useState('INR');
@@ -59,7 +57,7 @@ export default function CurrencyConverter() {
 
     return (
         <div className='mt-8'>
-            
+
             <div className='px-20   '>
                 <div className=' py-20 px-7  bg-[#FFFFFF] rounded-xl shadow-current' >
                     <form onSubmit={handleConvert}>
@@ -69,10 +67,10 @@ export default function CurrencyConverter() {
                                 <Select
                                     id="outlined-select-currency"
                                     value={currentCurrency}
-                                    onChange={(e) => setCurrentCurrency(e.target.value)}
+                                    onChange={(e: any) => setCurrentCurrency(e.target.value)}
                                     fullWidth
                                     variant="outlined"
-                                    sx={{ border: 'solid #4479CE 1px', outline: 'none', borderRadius: '10px' }}
+                                    sx={{ borderRadius: '10px' }}
                                 >
                                     {currencies.map(renderMenuItem)}
                                 </Select>
@@ -87,10 +85,9 @@ export default function CurrencyConverter() {
                                 <Select
                                     id="outlined-select-currency"
                                     value={selectedCurrency}
-                                    onChange={(e) => setSelectedCurrency(e.target.value)}
+                                    onChange={(e: any) => setSelectedCurrency(e.target.value)}
                                     fullWidth
-                                    variant="outlined"
-                                    sx={{ border: 'solid #4479CE 1px', outline: 'none', borderRadius: '10px' }}
+                                    sx={{ borderRadius: '10px' }}
                                 >
                                     {currencies.map(renderMenuItem)}
                                 </Select>
@@ -99,12 +96,12 @@ export default function CurrencyConverter() {
                                 <label>Amount</label>
                                 <TextField
                                     value={amount}
-                                    onChange={(e) => setAmount(e.target.value)}
+                                    onChange={(e: any) => setAmount(e.target.value)}
                                     fullWidth
                                     variant="outlined"
                                     type="number"
                                     placeholder='Enter amount'
-                                    sx={{ border: 'solid #4479CE 1px', outline: 'none', borderRadius: '10px' }}
+                                    sx={{ borderRadius: '10px !important' }}
                                 />
                             </div>
                         </div>

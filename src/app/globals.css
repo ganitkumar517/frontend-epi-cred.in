@@ -18,11 +18,11 @@ html {
   /* font-size: 60%;  */
   /* zoom: 75%; */
 }
-@media (max-width: 768px) {
+/* @media (max-width: 768px) {
   html {
     zoom: 75%;
   }
-}
+} */
 .rating {
   background: -webkit-linear-gradient(90deg, #034aff 0%, #0ac7e1 100%);
   -webkit-background-clip: text;
@@ -221,3 +221,10 @@ select {
 }
 
 /* ========================= */
+
+.heart-gradient {
+  background: red;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

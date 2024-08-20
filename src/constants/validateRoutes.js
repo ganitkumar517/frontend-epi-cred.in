@@ -13,7 +13,7 @@ export const validateRoutes = [
     "GIC/Block Account/Bank Account",
     "Blogs",
     "Forums",
-    "GPA Calculator",
+    
     "University Compare Tool",
     "Admit Predictor",
     "Scholarship Predictor",
@@ -33,7 +33,7 @@ export const validateRoutes = [
     "Living Calculator",
     "ROI Calculator",
     "Estimate Future Earnings",
-    "Currency Converter",
+    
     "Time Zone Converter",
     "Budget Planner",
     "Abroad Education Loan",

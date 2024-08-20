@@ -1,5 +1,4 @@
 export const validateRoutes = [
-    "About Us",
     "Testimonials",
     "FAQs",
     "Education Loan",

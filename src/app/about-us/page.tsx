@@ -1,5 +1,5 @@
+import AboutUs from '@/components/about-us/AboutUs'
 import React from 'react'
-import AboutUs from './AboutUs'
 
 export default function page() {
     return (

@@ -50,19 +50,19 @@ const FoodTab: React.FC<FoodTabProps> = ({ setPayload, costData }) => {
       <div className="flex flex-col gap-12">
         <CalculatorDialogue step={0} costData={costData?.data} />
         <div className="flex flex-col gap-6">
-          <p className="font-bold text-xl">
+          <p className="font-bold text-xl text-[#02347D]">
             How often do you eat out each week?
           </p>
           {/* rendering all days in form of clickable buttons */}
-          <div className="flex flex-nowrap gap-10 overflow-x-scroll no-scrollbar justify-evenly">
+          <div className="flex flex-nowrap gap-10 py-3 overflow-x-scroll no-scrollbar justify-evenly max-w-[1000px] text-[#4479CE]">
             {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(
               (day, index) => (
                 <div
                   key={index}
                   onClick={() => handleDayClick(day)}
                   className={`border-2 rounded-lg px-6 py-2 text-base max-w-[100px] max-h-[50px] cursor-pointer ${isDaySelected(day)
-                    ? "border-[#2B2B2B] border-2"
-                    : "border-gray-400"
+                    ? "border-gradient border-2"
+                    : "border-[#E6E6E6]"
                     }`}
                 >
                   {day}
@@ -72,11 +72,11 @@ const FoodTab: React.FC<FoodTabProps> = ({ setPayload, costData }) => {
           </div>
         </div>
         <div className="flex flex-col gap-6">
-          <p className="font-bold text-xl">
+          <p className="font-bold text-xl text-[#02347D]">
             What type of restaurants do you usually visit?
           </p>
           {/* rendering all food outlets as selectable cards */}
-          <div className="flex flex-nowrap gap-10 overflow-x-scroll no-scrollbar">
+          <div className="flex flex-nowrap gap-10  py-3 overflow-x-scroll no-scrollbar">
             {[
               { type: "Budget", image: budgetFood, label: "Budget-$" },
               { type: "Moderate", image: moderateFood, label: "Moderate-$$" },
@@ -87,7 +87,7 @@ const FoodTab: React.FC<FoodTabProps> = ({ setPayload, costData }) => {
                 key={index}
                 onClick={() => handleFoodTypeClick(foodType.type)}
                 className={`p-2.5 border-[1px] rounded-xl cursor-pointer ${selectedFoodType === foodType.type
-                  ? "border-[#2B2B2B] border-2"
+                  ? "border-gradient border-2"
                   : ""
                   }`}
               >
@@ -96,7 +96,7 @@ const FoodTab: React.FC<FoodTabProps> = ({ setPayload, costData }) => {
                   alt={`${foodType.label.toLowerCase()}-food-image`}
                   className="h-[140px] w-[202px] rounded-md"
                 />
-                <p className="font-montserrat text-base font-normal leading-7 text-center mt-1.5">
+                <p className="font-montserrat text-base font-normal leading-7 text-center mt-1.5 text-[#4479CE]">
                   {foodType.label}
                 </p>
               </div>

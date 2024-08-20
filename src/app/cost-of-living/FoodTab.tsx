@@ -55,7 +55,7 @@ const FoodTab: React.FC<{ setPayload: React.Dispatch<React.SetStateAction<any>>,
                   onClick={() => handleDayClick(day)}
                   className={`border-2 rounded-lg px-6 py-2 text-base max-w-[100px] max-h-[50px] cursor-pointer ${
                     isDaySelected(day)
-                      ? "grad-border border-2"
+                      ? "border-gradient border-2"
                       : "border-[#E6E6E6]"
                   }`}
                 >
@@ -82,7 +82,7 @@ const FoodTab: React.FC<{ setPayload: React.Dispatch<React.SetStateAction<any>>,
                 onClick={() => handleFoodTypeClick(foodType.type)}
                 className={`p-2.5 border-[1px] rounded-xl cursor-pointer ${
                   selectedFoodType === foodType.type
-                    ? "grad-border border-2"
+                    ? "border-gradient border-2"
                     : ""
                 }`}
               >

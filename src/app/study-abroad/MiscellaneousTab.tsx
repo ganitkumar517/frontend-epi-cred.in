@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import Image from "../../../node_modules/next/image";
+import Image, { StaticImageData } from "next/image";
 
 // image imports
 import entertainmentImage from "../../../public/coast-of-living/Miscellaneous/entertainmentImage.svg";
@@ -8,51 +8,60 @@ import mobInternetImage from "../../../public/coast-of-living/Miscellaneous/mobI
 import fitnessImage from "../../../public/coast-of-living/Miscellaneous/fitnessImage.svg";
 import CalculatorDialogue from "./CalculatorDialogue";
 
+// icons import
+import entertainmentIcon from "../../../public/coast-of-living/Miscellaneous/heroicons_tv.svg";
+import clothingIcon from "../../../public/coast-of-living/Miscellaneous/mdi_shopping-outline.svg";
+import mobilePlanIcon from "../../../public/coast-of-living/Miscellaneous/streamline_cellular-network-5g.svg";
+import fitnessIcon from "../../../public/coast-of-living/Miscellaneous/iconoir_gym.svg";
+
+
+// Define types for transportation options and selections
+interface MiscellaneousOption {
+  label: string;
+  image: StaticImageData;
+  value: string;
+  icon : string
+}
+
+interface Selections {
+  [key: string]: string;
+}
+
 // Array for options of miscallenios services
-const categoryOptions = [
-  { label: "Entertainment", image: entertainmentImage, value: "entertainment" },
-  { label: "Clothing", image: clothingImage, value: "clothing" },
+const categoryOptions : MiscellaneousOption[] = [
+  { label: "Entertainment", image: entertainmentImage, value: "entertainment", icon : entertainmentIcon },
+  { label: "Clothing", image: clothingImage, value: "clothing", icon : clothingIcon },
   {
     label: "Mobile plans / Internet",
     image: mobInternetImage,
     value: "mobileInternetPlan",
+    icon : mobilePlanIcon
   },
-  { label: "Fitness", image: fitnessImage, value: "fitness" },
+  { label: "Fitness", image: fitnessImage, value: "fitness", icon : fitnessIcon },
 ];
 
 // Array for sub options in each option
-const frequencyOptions = ["Never", "Rarely", "Sometimes", "Often"];
+const frequencyOptions = ["never", "rarely", "sometimes", "often"];
 
-// Interface for Miscellaneoustab component
-interface MiscellaneousTabProps {
-  setPayload: (payload: any) => void;
-  costData: { data: number } | null;
-}
+// Function to capitalize the first letter of a frequencies in display
+const capitalizeFirstLetter = (string: string) =>
+  string.charAt(0).toUpperCase() + string.slice(1).toLowerCase();
 
-// Type for the selections state
-interface Selection {
-  entertainment: string;
-  clothing: string;
-  mobileInternetPlan: string;
-  fitness: string;
-  [key: string]: string;
-}
-
-const MiscellaneousTab: React.FC<MiscellaneousTabProps> = ({ setPayload, costData }) => {
+const MiscellaneousTab: React.FC<{
+  setPayload: React.Dispatch<React.SetStateAction<any>>;
+  costData: any;
+}> = ({ setPayload, costData }) => {
   // State management of selected option and sub options for miscellaneous services
-  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
-  const [selectedFrequency, setSelectedFrequency] = useState<string | null>(
-    null
-  );
-  const [selections, setSelections] = useState<Selection>({
+  const [selections, setSelections] = useState<Selections>({
     entertainment: "never",
     clothing: "never",
     mobileInternetPlan: "never",
     fitness: "never",
   });
-  // Function for click handlers on every sub option
+
+  // Function for click handlers on every sub option to fire payload
   const handleFrequencyClick = (value: string, frequency: string) => {
-    const updatedSelections: Selection = { ...selections, [value]: frequency };
+    const updatedSelections: Selections = { ...selections, [value]: frequency };
     setSelections(updatedSelections);
 
     setPayload((prev: any) => ({
@@ -67,33 +76,39 @@ const MiscellaneousTab: React.FC<MiscellaneousTabProps> = ({ setPayload, costDat
       <div className="flex flex-col gap-12">
         <CalculatorDialogue step={0} costData={costData?.data} />
         <div className="flex flex-col gap-6 max-w-[1000px]">
-          <p className="font-bold text-xl">
-            What would be your regular modes of commute to your University?
+          <p className="font-bold text-xl text-[#02347D]">
+          What would be your regular modes of commute to your University?
           </p>
           <div className="grid grid-cols-2 gap-4">
             {categoryOptions.map((option, index) => (
-              <div key={index} className="p-4 rounded-lg">
+              <div key={index} className="p-10 rounded-lg">
                 <Image
                   src={option.image}
                   alt={`image-${option.label.toLowerCase()}`}
                   className="w-full h-[208px] rounded-md mb-2"
                 />
-                <p className="font-montserrat text-base font-normal leading-[30px] text-center mb-2">
-                  {option.label}
+                <p className="font-montserrat text-base font-semibold leading-[30px] mb-3 align-middle flex text-[#02347D]">
+                  {option.label}{" "}
+                  <Image
+                    className="ml-3"
+                    src={option.icon}
+                    alt={option.label}
+                  />text-[#4479CE]
                 </p>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-2 gap-2 ">
                   {frequencyOptions.map((frequency, idx) => (
                     <div
                       key={idx}
                       onClick={() =>
                         handleFrequencyClick(option.value, frequency)
                       }
-                      className={`cursor-pointer text-center p-2 rounded-lg border ${selections[option.value] === frequency
-                        ? "border-[#2B2B2B] border-2"
-                        : "border-gray-400"
-                        }`}
+                      className={`cursor-pointer ${
+                        selections[option.value] === frequency
+                          ? "border-gradient border-2"
+                          : "border-[e6e6e6] border"
+                      } text-center p-2 rounded-lg`}
                     >
-                      {frequency}
+                      {capitalizeFirstLetter(frequency)}
                     </div>
                   ))}
                 </div>

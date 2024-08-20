@@ -81,8 +81,8 @@ const OthersTab: React.FC<OthersTabProps> = ({ setPayload, costData }) => {
       <h5 className="text-3xl font-bold mb-12">Others</h5>
       <div className="flex flex-col gap-12">
         <CalculatorDialogue step={0} costData={costData?.data} />
-        <div className="flex flex-col gap-6">
-          <p className="font-bold text-xl">
+        <div className="flex flex-col gap-6 max-w-[1000px]">
+          <p className="font-bold text-xl text-[#02347D]">
             What will be expense ranges in these categories?
           </p>
           <div className="grid grid-cols-2 gap-4 max-w-[1000px]">
@@ -94,19 +94,19 @@ const OthersTab: React.FC<OthersTabProps> = ({ setPayload, costData }) => {
                   alt={`image-${option.label.toLowerCase()}`}
                   className="w-full h-[208px] rounded-md mb-2"
                 />
-                <p className="font-montserrat text-base font-normal leading-[30px] text-center mb-2">
+                <p className="font-montserrat text-base font-normal leading-[30px] text-center mb-3 text-[#4479CE]">
                   {option.label}
                 </p>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-2 gap-2 text-[#4479CE]">
                   {moneyOptions.map((money, idx) => (
                     <div
                       key={idx}
                       onClick={() => handleMoneyClick(option.value, money)}
                       className={`cursor-pointer ${
                         selections[option.value] === money
-                          ? "border-[#2B2B2B] border-2"
-                          : "border-gray-400"
-                      } text-center p-2 rounded-lg border border-gray-500`}
+                          ? "border-gradient border-2"
+                          : "border-[e6e6e6] border"
+                      } text-center p-2 rounded-lg `}
                     >
                       {money}
                     </div>
@@ -120,7 +120,7 @@ const OthersTab: React.FC<OthersTabProps> = ({ setPayload, costData }) => {
           <div className="grid grid-cols-2 gap-4 max-w-[1000px]">
             {/* rendering every option for visa and insurance amount here */}
             <div className="p-3">
-              <p className="font-bold text-xl mb-4">Visa Fees</p>
+              <p className="font-bold text-xl mb-4 text-[#02347D]">Visa Fees</p>
               {/* <Autocomplete
                 className="rounded-10"
                 value={visaFee}
@@ -147,7 +147,7 @@ const OthersTab: React.FC<OthersTabProps> = ({ setPayload, costData }) => {
               />
             </div>
             <div className="p-3">
-              <p className="font-bold text-xl mb-4">Qualification Exam</p>
+              <p className="font-bold text-xl mb-4 text-[#02347D]">Qualification Exam</p>
               <Autocomplete
                 className="rounded-10"
                 disablePortal

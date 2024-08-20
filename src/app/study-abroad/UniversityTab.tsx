@@ -8,7 +8,7 @@ import Image from "next/image";
 import {
   useStudyAbroadCountriesQuery,
   useStudyAbroadUniversityListQuery,
-} from "../store/Api";
+} from "../../store/Api";
 
 interface UniversityType {
   universityName: string;

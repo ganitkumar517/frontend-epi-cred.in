@@ -5,7 +5,7 @@ import CalculatorDialogue from "./CalculatorDialogue";
 // image imports
 import UG from "../../../public/study-abroad/ProgramDetails/UG.svg";
 import PG from "../../../public/study-abroad/ProgramDetails/PG.svg";
-import { useStudyAbroadProgramListMutation } from "../store/Api";
+import { useStudyAbroadProgramListMutation } from "../../store/Api";
 import { Autocomplete, TextField } from "@mui/material";
 
 interface ProgramDetailsTabProps {
@@ -88,11 +88,11 @@ const ProgramDetailsTab: React.FC<ProgramDetailsTabProps> = ({
       <div className="flex flex-col gap-12">
         <CalculatorDialogue step={0} costData={costData?.data} />
         <div className="flex flex-col gap-6">
-          <p className="font-bold text-xl">Select your program level</p>
+          <p className="font-bold text-xl text-[#02347D]">Select your program level</p>
           <div className="flex justify-start">
             <div
               className={`border rounded-10 p-2 w-52 h-52 text-center flex justify-between flex-col shrink-0 cursor-pointer hover:border-[#2B2B2B] mr-16 ${
-                programLevel === "UG" ? "border-[#2B2B2B]" : ""
+                programLevel === "UG" ? "border-gradient" : ""
               }`}
               onClick={() => handleSelectBranch("UG")}
             >
@@ -123,10 +123,10 @@ const ProgramDetailsTab: React.FC<ProgramDetailsTabProps> = ({
           </div>
         </div>
         <div className="flex flex-col gap-6">
-          <p className="font-bold text-xl">Name and Duration</p>
+          <p className="font-bold text-xl text-[#02347D]">Name and Duration</p>
           <div className="flex justify-start">
             <div className="mr-16">
-              <p className="font-bold text-md mb-3 text-[#E34731]">
+              <p className="font-bold text-md mb-3 text-[#4479CE]">
                 Program Name
               </p>
               {/* <input
@@ -151,7 +151,7 @@ const ProgramDetailsTab: React.FC<ProgramDetailsTabProps> = ({
               />
             </div>
             <div>
-              <p className="font-bold text-md mb-3 text-[#E34731]">
+              <p className="font-bold text-md mb-3 text-[#4479CE]">
                 Program Duration
               </p>
               <Autocomplete
@@ -177,7 +177,7 @@ const ProgramDetailsTab: React.FC<ProgramDetailsTabProps> = ({
           </div>
         </div>
         <div className="flex flex-col gap-6">
-          <p className="font-bold text-xl">Tuition Fee</p>
+          <p className="font-bold text-xl text-[#4479CE]">Tuition Fee</p>
           <input
             type="text"
             value={programFee}

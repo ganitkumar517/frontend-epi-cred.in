@@ -58,7 +58,7 @@ const CalculatorDialogue: React.FC<CalculatorDialogueProps> = ({
         <ShareDialogueBox open={dialogueState} onClose={setDialogueState} />
       ) : (
         <div
-          className={`w-[240px] p-4 rounded-[12px] shadow-md border-[#E34731] border-2 font-montserrat ${customStyle} absolute right-14 top-[97%]`}
+          className={`w-[240px] p-4 rounded-[12px] shadow-md border-gradient border-2 font-montserrat ${customStyle} absolute right-14 top-[97%]`}
         >
           <h3 className="text-md font-light mb-4 text-[#3A3A3A]">
             Monthly Total
@@ -93,11 +93,7 @@ const CalculatorDialogue: React.FC<CalculatorDialogueProps> = ({
               onChange={(e) => setSelectedCountryCode(e.target.value)}
               fullWidth
               variant="outlined"
-              sx={{
-                border: "solid red 1px",
-                outline: "none",
-                borderRadius: "10px",
-              }}
+             
             >
               {currenciesList.map(renderMenuItem)}
             </Select>

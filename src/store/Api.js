@@ -15,6 +15,13 @@ export const EpiCred = createApi({
                 body,
             }),
         }),
+        studyAbroadProgramList: builder.mutation({
+            query: (body) => ({
+                method: 'post',
+                url: '/study-abroad-programs',
+                body,
+            })
+        }),
         studyAbroadCountries: builder.query({
             query: (params) => ({
                 method: 'get',
@@ -73,6 +80,33 @@ export const EpiCred = createApi({
                 params,
             }),
         }),
+        studyAbroadExamination: builder.query({
+            query: () => ({
+                method: 'get',
+                url: "/study-abroad-examination",
+            }),
+        }),
+        studyAbroadCountries: builder.query({
+            query: (params) => ({
+                method: 'get',
+                url: 'study-abroad-countries',
+                params,
+            })
+        }),
+        studyAbroadUniversityList: builder.query({
+            query: (params) => ({
+                method: 'get',
+                url: '/study-abroad-universities',
+                params,
+            })
+        }),
+        studyAbroadCalculator: builder.mutation({
+            query: (body) => ({
+                method: 'post',
+                url: '/study-abroad-calculator',
+                body,
+            })
+        }),
         contactForm: builder.mutation({
             query: (body) => ({
                 method: "post",
@@ -83,4 +117,4 @@ export const EpiCred = createApi({
     }),
 });
 
-export const { useLoginMutation, useSignupMutation, useContactFormMutation, useCalculateCostMutation, useConvertCurrencyQuery, useGetCitiesQuery, useGetCountryQuery, useStudyAbroadExaminationQuery } = EpiCred;
+export const { useLoginMutation,useStudyAbroadCalculatorMutation, useStudyAbroadCountriesQuery, useStudyAbroadUniversityListQuery, useSignupMutation, useContactFormMutation, useCalculateCostMutation, useConvertCurrencyQuery, useGetCitiesQuery, useGetCountryQuery, useStudyAbroadProgramListMutation, useStudyAbroadExaminationQuery } = EpiCred;

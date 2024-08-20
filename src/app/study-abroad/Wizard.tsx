@@ -22,7 +22,7 @@ import FinalTab from "./FinalTab";
 import UniversityTab from "./UniversityTab";
 import ProgramDetailsTab from "./ProgramDetailsTab";
 import OthersTab from "./OthersTab";
-import { useStudyAbroadCalculatorMutation } from "../store/Api";
+import { useStudyAbroadCalculatorMutation } from "../../store/Api";
 
 const ColorlibConnector = styled(StepConnector)(({ theme }) => ({
   [`&.${stepConnectorClasses.alternativeLabel}`]: {
@@ -172,8 +172,8 @@ export default function Wizard() {
         countryName: programListPayload.countryName,
         ...payload,
       })
-        .then((res) => setCostData(res))
-        .catch((err) => console.log(err));
+        .then(({res}:any) => setCostData(res))
+        .catch(({err}:any) => console.log(err));
       console.log(payload);
     }
   }, [payload, programListPayload.branchName, programListPayload.programFee]);
@@ -237,7 +237,7 @@ export default function Wizard() {
             color="inherit"
             onClick={handleBack}
             variant="outlined"
-            className={`border border-primary-300 rounded-10 text-primary-300 ${
+            className={`border border-gradient rounded-10 text-gradient text-gradieent ${
               activeStep === 0 ? "hidden" : ""
             }`}
           >
@@ -248,7 +248,7 @@ export default function Wizard() {
             color="primary"
             onClick={handleNext}
             // disabled={activeStep === steps.length - 1}
-            className="bg-primary-300 rounded-10 flex items-center gap-2 py-2 px-5"
+            className="shin bg-custom-effect  rounded-10 flex items-center gap-2 py-2 px-5"
           >
             {activeStep === steps.length - 1 ? "Apply For Loan " : "Next"}
             <ArrowRightIcon />

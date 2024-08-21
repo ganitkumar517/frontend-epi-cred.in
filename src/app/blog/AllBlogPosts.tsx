@@ -62,9 +62,9 @@ export default function AllBlogPosts({ selectedChips, setSelectedChips }: any) {
                         </div>
                     </div>
                 )}
-                <div className='grid grid-cols-3 gap-10 pb-8'>
+                <div className='grid grid-cols-3 gap-10 pb-10'>
                     {paginatedBlogs?.map((blog: blog, index: number) => (
-                        <div key={index} className="p-4 space-y-3 border rounded-lg h-[444px] w-[384px] cursor-pointer" onClick={() => router.push(`/blog/${blog._id}`)}>
+                        <div key={index} className="p-5 space-y-3 border  rounded-lg h-[480px] w-[384px] cursor-pointer" onClick={() => router.push(`/blog/${blog._id}`)}>
                             <Image src={blog.thumbnail_url} width={384} height={240} alt={blog.title} className='object-cover w-[384px] h-[240px]' />
                             <p className="text-sm font-semibold text-[#6941C6]">{blog.userName} • {formatDate(blog.createdAt)}</p>
                             <div className='flex justify-between items-center'>

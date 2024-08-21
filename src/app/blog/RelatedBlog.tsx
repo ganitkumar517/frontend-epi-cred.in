@@ -66,7 +66,7 @@ const RelatedBlog = ({ blogTopic }: { blogTopic: Array<topic> }) => {
                 <div className='grid grid-cols-3 gap-10 pb-8'>
 
                     {relatedBlogs && paginatedBlogs.map((blog) => (
-                        <div key={blog._id} className="p-4 space-y-3 border rounded-lg h-[444px] w-[384px] cursor-pointer shadow-2xl" onClick={() => router.push(`/blog/${blog._id}`)}>
+                        <div key={blog._id} className="p-4 space-y-3 border rounded-lg h-[480px] w-[384px] cursor-pointer shadow-2xl" onClick={() => router.push(`/blog/${blog._id}`)}>
                             <Image src={blog.thumbnail_url} width={384} height={240} alt={blog.title} className='object-cover w-[384px] h-[240px]' />
                             <p className="text-sm font-semibold text-[#6941C6]">{blog.userName} • {formatDate(blog.createdAt)}</p>
                             <div className='flex justify-between items-center'>

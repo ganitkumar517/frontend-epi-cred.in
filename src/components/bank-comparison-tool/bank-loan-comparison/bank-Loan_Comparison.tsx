@@ -1,9 +1,9 @@
 'use client';
 import React, { useEffect, useState } from 'react';
-import MultiSelectBar from '../../utils/MultiSelectBar';
 import { bankFeatures, headers, TableData } from './constant';
 import BankListTable from './BankListTable';
 import { useGetBankComparisonMutation, useGetBankListQuery } from '@/store/Api';
+import MultiSelectBar from '@/utils/MultiSelectBar';
 
 export const Loan_Comparison: React.FC = () => {
     const [selectedBanks, setSelectedBanks] = useState<string[]>([]);

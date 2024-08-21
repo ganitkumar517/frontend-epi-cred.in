@@ -1,10 +1,12 @@
 "use client";
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
+const baseURl = process.env.NEXT_PUBLIC_BASE_URL;
+
 export const EpiCred = createApi({
     reducerPath: "EpiCred",
     baseQuery: fetchBaseQuery({
-        baseUrl: "http://localhost:4000/api/v1",
+        baseUrl: baseURl,
     }),
     endpoints: (builder) => ({
         // for login
@@ -24,6 +26,14 @@ export const EpiCred = createApi({
                 body,
             }),
         }),
+
+        contactForm: builder.mutation({
+            query: (body) => ({
+                method: "post",
+                url: "/form/contact-form",
+                body,
+            }),
+        }),
         getBankList: builder.query({
             query: () => ({
                 method: 'get',
@@ -40,4 +50,4 @@ export const EpiCred = createApi({
     }),
 });
 
-export const { useLoginMutation, useSignupMutation, useGetBankListQuery, useGetBankComparisonMutation } = EpiCred;
+export const { useLoginMutation, useSignupMutation, useGetBankListQuery, useGetBankComparisonMutation, useContactFormMutation } = EpiCred;

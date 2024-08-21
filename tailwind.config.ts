@@ -166,6 +166,7 @@ const config: Config = {
       },
       boxShadow: {
         'custom': '0px 8px 48px 0px rgba(227, 71, 49, 0.16)',
+        'current': '0px 8px 15px 0px rgba(227, 71, 49, 0.16)',
         'faq': '0px 20px 50px 0px rgba(227, 71, 49, 0.08)',
         'large': '0 10px 15px rgba(0, 0, 0, 0.5), 0 4px 6px rgba(0, 0, 0, 0.3)',
       },

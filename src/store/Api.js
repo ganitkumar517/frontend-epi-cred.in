@@ -24,7 +24,20 @@ export const EpiCred = createApi({
                 body,
             }),
         }),
+        getBankList: builder.query({
+            query: () => ({
+                method: 'get',
+                url: '/tools/bank-list',
+            })
+        }),
+        getBankComparison: builder.mutation({
+            query: (body) => ({
+                method: 'post',
+                url: "/tools/bank-loan-comparison",
+                body,
+            }),
+        }),
     }),
 });
 
-export const { useLoginMutation, useSignupMutation } = EpiCred;
+export const { useLoginMutation, useSignupMutation, useGetBankListQuery, useGetBankComparisonMutation } = EpiCred;

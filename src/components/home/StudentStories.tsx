@@ -58,7 +58,6 @@ const CustomRightArrow: React.FC<ArrowProps> = ({ isDisabled, onClick }) => {
 };
 export default function StudentStories() {
     const { data: studentReviews, isLoading } = useGetAllTestimonialsQuery(null)
-    console.log(studentReviews)
     const [playingVideoIndex, setPlayingVideoIndex] = useState<number | null>(null);
     const [isFullScreen, setIsFullScreen] = useState(false);
     const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
@@ -167,7 +166,7 @@ export default function StudentStories() {
                         mouseTracking
                         items={carouselContent}
                         responsive={responsive}
-                        infinite
+                        // infinite
                         disableButtonsControls={screenWidth < 768}
                         renderPrevButton={({ isDisabled }) => (
                             <CustomLeftArrow isDisabled={isDisabled} onClick={() => { }} />

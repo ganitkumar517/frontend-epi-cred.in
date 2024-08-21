@@ -1,5 +1,4 @@
 export const validateRoutes = [
-    "About Us",
     "Testimonials",
     "FAQs",
     "Education Loan",
@@ -14,7 +13,7 @@ export const validateRoutes = [
     "GIC/Block Account/Bank Account",
     "Blogs",
     "Forums",
-    "GPA Calculator",
+
     "University Compare Tool",
     "Admit Predictor",
     "Scholarship Predictor",
@@ -24,7 +23,6 @@ export const validateRoutes = [
     "EMI Calculator",
     "Interest Calculator",
     "Loan Repayment Calculator",
-    "Bank Comparison Tool",
     "Compare Loan Offers",
     "Student Packing List",
     "International Sim Card & Internet Rates",
@@ -34,7 +32,7 @@ export const validateRoutes = [
     "Living Calculator",
     "ROI Calculator",
     "Estimate Future Earnings",
-    "Currency Converter",
+
     "Time Zone Converter",
     "Budget Planner",
     "Abroad Education Loan",

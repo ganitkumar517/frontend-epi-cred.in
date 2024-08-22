@@ -1,5 +1,5 @@
 'use client'
-import { useCreateBlogMutation, useGetAllTopicQuery } from '@/app/store/Api';
+import { useCreateBlogMutation, useGetAllTopicQuery } from '@/store/Api';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import React from 'react'

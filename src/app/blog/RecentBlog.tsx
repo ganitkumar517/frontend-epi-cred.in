@@ -3,7 +3,7 @@ import Image from 'next/image';
 import CallMadeIcon from '@mui/icons-material/CallMade';
 import { Chip, Stack, ChipProps } from '@mui/material';
 import { useRouter } from 'next/navigation';
-import { useGetAllBlogQuery } from '../store/Api';
+import { useGetAllBlogQuery } from "@/store/Api";
 import { formatDate } from '@/utils/formatDate';
 
 

@@ -2,21 +2,27 @@
 import React, { useEffect, useState } from 'react';
 import { Chip, ChipProps } from '@mui/material';
 import CheckIcon from '@mui/icons-material/Check';
-import { useGetAllTopicQuery } from '../store/Api';
+import { useGetAllTopicQuery } from "@/store/Api";
 
-export default function Topics({ setSelectedChips, selectedChips }: any) {
+interface ISelectedChips {
+    id: string,
+    color: string,
+    name: string
+}
+
+export default function Topics({ selectedChips, setSelectedChips }: { selectedChips: ISelectedChips[], setSelectedChips: any }) {
 
     const { data: studyAbroadTopics, isLoading } = useGetAllTopicQuery(null);
 
 
     const colors: Array<Exclude<ChipProps['color'], undefined>> = ['primary', 'secondary', 'error', 'info', 'success', 'warning'];
-    const handleChipClick = (tag: string, color: Exclude<ChipProps['color'], undefined>) => {
+    const handleChipClick = (id: string, color: Exclude<ChipProps['color'], undefined>, name: string) => {
         setSelectedChips((prev: any[]) => {
-            const exists = prev.some((item) => item.tag === tag);
+            const exists = prev.some((item) => item.id === id);
             if (exists) {
-                return prev.filter((item) => item.tag !== tag);
+                return prev.filter((item) => item.id !== id);
             } else {
-                return [...prev, { tag, color }];
+                return [...prev, { id, color, name }];
             }
         });
     };
@@ -27,9 +33,9 @@ export default function Topics({ setSelectedChips, selectedChips }: any) {
                 <h2 className='font-bold text-3xl py-9'>Topics to Explore</h2>
                 <div>
                     <div className='grid-cols-4 grid gap-6'>
-                        {studyAbroadTopics?.data?.map((tag: { topic: string }, tagIndex: number) => {
+                        {studyAbroadTopics?.data?.map((tag: { topic: string, _id: string, }, tagIndex: number) => {
                             const color = colors[tagIndex % colors.length];
-                            const isSelected = selectedChips.some(({ tag: selectedTag }: any) => selectedTag === tag.topic);
+                            const isSelected = selectedChips.some((selectedTag) => selectedTag.id === tag._id);
 
                             return (
                                 <Chip
@@ -43,7 +49,7 @@ export default function Topics({ setSelectedChips, selectedChips }: any) {
                                     color={color}
                                     variant="outlined"
                                     className="mr-1 text-xs"
-                                    onClick={() => handleChipClick(tag.topic, color)}
+                                    onClick={() => handleChipClick(tag._id, color, tag.topic)}
                                 />
                             );
                         })}

@@ -1,8 +1,8 @@
 'use client'
 import React from 'react'
 import BlogLandingPage from './BlogLandingPage'
-import Nav from '../layout/Nav'
-import Footer from '../layout/Footer'
+import Nav from "@/components/common/Nav"
+import Footer from "@/components/common/Footer"
 
 
 export default function page() {

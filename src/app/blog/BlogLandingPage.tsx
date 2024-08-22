@@ -6,8 +6,15 @@ import NavBreadcrumbs from './NavBreadCrumbs'
 import RecentBlog from './RecentBlog'
 import Topics from './Topics'
 import AllBlogPosts from './AllBlogPosts'
+
+
+interface ISelectedChips {
+    id: string,
+    color: string,
+    name: string
+}
 export default function BlogHomePage() {
-    const [selectedChips, setSelectedChips] = useState([]);
+    const [selectedChips, setSelectedChips] = useState<ISelectedChips[]>([]);
 
     return (
         <div className='flex flex-col gap-20'>

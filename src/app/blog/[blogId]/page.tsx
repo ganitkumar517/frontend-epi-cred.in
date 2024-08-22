@@ -6,7 +6,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { tableOfContents } from '../constant'
 import NavBreadcrumbs from '../NavBreadCrumbs'
 import RelatedBlog from '../RelatedBlog'
-import { useGetBlogByIdMutation } from '@/app/store/Api'
+import { useGetBlogByIdMutation } from '@/store/Api'
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import RemoveCircleOutlineIcon from '@mui/icons-material/RemoveCircleOutline';
@@ -112,21 +112,21 @@ const ViewBlog = () => {
                 <div className='py-5 px-3'>
                     <NavBreadcrumbs />
                 </div>
-               
+
                 <div className="flex justify-between sticky ">
                     <div className='flex w-3/4'>
-                    
+
 
 
                         <div className="max-w-64 p-4 pb-14  sticky h-screen top-14">
-                        <div className='flex justify-start items-center gap-4 py-3 px-1 border-b w-[250px] '>
-                    <p className='text-[20px]'>Share</p>
-                    <LinkedIn style={{ color: "#1da1f2" }} width={24} height={24} />
-                    <Facebook style={{ color: "#1877F2" }} width={24} height={24} />
-                    <WhatsApp style={{ color: "#1FAF38" }} width={24} height={24} />
-                    <YouTube style={{ color: "#FF0000" }} width={24} height={24} />
-                    <ContentCopy width={24} height={24} className='cursor-pointer' onClick={handleCopyClick} />
-                </div>
+                            <div className='flex justify-start items-center gap-4 py-3 px-1 border-b w-[250px] '>
+                                <p className='text-[20px]'>Share</p>
+                                <LinkedIn style={{ color: "#1da1f2" }} width={24} height={24} />
+                                <Facebook style={{ color: "#1877F2" }} width={24} height={24} />
+                                <WhatsApp style={{ color: "#1FAF38" }} width={24} height={24} />
+                                <YouTube style={{ color: "#FF0000" }} width={24} height={24} />
+                                <ContentCopy width={24} height={24} className='cursor-pointer' onClick={handleCopyClick} />
+                            </div>
                             <h2 className=" text-[#3A3A3A] font-bold text-2xl mb-7">TABLE OF CONTENT</h2>
                             <div className="toc"></div> {/* TOC will be generated here */}
 

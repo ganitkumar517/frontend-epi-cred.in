@@ -6,7 +6,8 @@ const baseURl = process.env.NEXT_PUBLIC_BASE_URL;
 export const EpiCred = createApi({
   reducerPath: "EpiCred",
   baseQuery: fetchBaseQuery({
-    baseUrl: baseURl,
+    // baseUrl: baseURl,
+    baseUrl: "http://api.epicred.in:4000/api/v1",
   }),
   endpoints: (builder) => ({
     // for login

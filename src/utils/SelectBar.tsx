@@ -75,6 +75,7 @@ const SelectBar: React.FC<SelectBarProps> = ({ disabled, title }) => {
                             key={name}
                             value={name}
                             style={getStyles(name, personName, theme)}
+                            className='!font-sarabun'
                         >
                             {name}
                         </MenuItem>

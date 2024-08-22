@@ -89,7 +89,7 @@ const GradeTable: React.FC<GradeTableProps> = ({ headers, initialData, onTableDa
                         <tr>
                             {headers.map((header, index) => (
                                 <th key={index} className="px-1">
-                                    <div className=" text-white bg-[#4479CE] rounded-[5px] p-1.5 py-3">
+                                    <div className=" text-white bg-[#4479CE] rounded-[5px] p-1.5 py-3 !font-sarabun">
                                         {header.label}
                                     </div>
                                 </th>
@@ -101,7 +101,7 @@ const GradeTable: React.FC<GradeTableProps> = ({ headers, initialData, onTableDa
                             <tr key={rowIndex} className="border-b">
                                 {headers.map((header, headerIndex) => (
                                     <td key={headerIndex} className="p-1">
-                                        <div className={`rounded-[5px] border-[#4479CE] p-1.5 text-center py-3 border ${headerIndex === 0 ? 'bg-[#4479CE] text-white' : ''}`}>
+                                        <div className={`!font-sarabun rounded-[5px] border-[#4479CE] p-1.5 text-center py-3 border ${headerIndex === 0 ? 'bg-[#4479CE] text-white' : ''}`}>
                                             {headerIndex === 0 ? (
                                                 rowIndex + 1
                                             ) : headerIndex !== 3 && headerIndex !== 0 ? (
@@ -120,7 +120,7 @@ const GradeTable: React.FC<GradeTableProps> = ({ headers, initialData, onTableDa
                                                     onFocus={(e) => (e.currentTarget.style.borderColor = 'white')}
                                                 >
                                                     {gradingOptions.map(option => (
-                                                        <option key={option.label} value={option.label}>
+                                                        <option key={option.label} value={option.label} className='!font-sarabun'>
                                                             {option.label}
                                                         </option>
                                                     ))}

@@ -141,7 +141,7 @@ const Eaccordion: React.FC<EaccordionProps> = ({ title, children, index }) => {
                         id={`panel${idx + 1}bh-header`}
                         sx={{ backgroundColor: '#FFFFFF', borderRadius: '10px' }}
                     >
-                        <Typography sx={{ flexShrink: 0, fontWeight: 700 }} className='font-extrabold'>
+                        <Typography sx={{ flexShrink: 0, fontWeight: 700 }} className='font-extrabold !font-sarabun'>
                             {`Semester ${idx + 1}`}
                         </Typography>
                         <div
@@ -155,7 +155,7 @@ const Eaccordion: React.FC<EaccordionProps> = ({ title, children, index }) => {
                         </div>
                     </AccordionSummary>
                     <AccordionDetails>
-                        <Typography className='w-[720px]'>
+                        <Typography className='w-[720px] '>
                             <GradeTable
                                 headers={headers}
                                 initialData={semester.data.map(course => ({ credits: course.credits, grade: course.grade }))}

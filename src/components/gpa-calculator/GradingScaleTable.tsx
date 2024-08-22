@@ -37,6 +37,7 @@ const GradingScaleTable: React.FC<{ data: any }> = ({ data }) => {
                         {data?.headers?.map((header: any, index: number) => (
                             <StyledTableCell
                                 key={index}
+                                className='!font-sarabun'
                                 align={header?.align === 'right' ? 'right' : 'left'}>
                                 {header?.label || 'N/A'}
                             </StyledTableCell>
@@ -46,11 +47,11 @@ const GradingScaleTable: React.FC<{ data: any }> = ({ data }) => {
                 <TableBody>
                     {data?.data?.map((row: any, index: number) => (
                         <StyledTableRow key={index}>
-                            <StyledTableCell component="th" scope="row">
+                            <StyledTableCell component="th" scope="row" className='!font-sarabun'>
                                 {row.grade || 'N/A'}
                             </StyledTableCell>
-                            <StyledTableCell align="right">{row.scale || 'N/A'}</StyledTableCell>
-                            <StyledTableCell align="right">{row.description || 'N/A'}</StyledTableCell>
+                            <StyledTableCell align="right" className='!font-sarabun'>{row.scale || 'N/A'}</StyledTableCell>
+                            <StyledTableCell align="right" className='!font-sarabun'>{row.description || 'N/A'}</StyledTableCell>
                         </StyledTableRow>
                     ))}
                 </TableBody>

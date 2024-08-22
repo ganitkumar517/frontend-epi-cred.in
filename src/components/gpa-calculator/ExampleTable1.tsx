@@ -44,19 +44,19 @@ const ExampleTable1: React.FC<ExampleTable1Props> = ({ rows }) => {
             <Table sx={{ minWidth: 600 }} aria-label="customized table">
                 <TableHead>
                     <TableRow>
-                        <StyledTableCell>Code Number & Subject</StyledTableCell>
-                        <StyledTableCell align="right">Credits</StyledTableCell>
-                        <StyledTableCell align="right">Grade</StyledTableCell>
+                        <StyledTableCell className='!font-sarabun'>Code Number & Subject</StyledTableCell>
+                        <StyledTableCell align="right" className='!font-sarabun'>Credits</StyledTableCell>
+                        <StyledTableCell align="right" className='!font-sarabun'>Grade</StyledTableCell>
                     </TableRow>
                 </TableHead>
                 <TableBody>
                     {rows.map((row, index) => (
                         <StyledTableRow key={index}>
-                            <StyledTableCell component="th" scope="row">
+                            <StyledTableCell component="th" scope="row" className='!font-sarabun'>
                                 {row.subject}
                             </StyledTableCell>
-                            <StyledTableCell align="right">{row.credits}</StyledTableCell>
-                            <StyledTableCell align="right">{row.grade}</StyledTableCell>
+                            <StyledTableCell align="right" className='!font-sarabun'>{row.credits}</StyledTableCell>
+                            <StyledTableCell align="right" className='!font-sarabun'>{row.grade}</StyledTableCell>
                         </StyledTableRow>
                     ))}
                 </TableBody>

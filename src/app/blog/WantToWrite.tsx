@@ -1,0 +1,19 @@
+import Image from 'next/image'
+import React from 'react'
+import WriteBlogIcon from '../../../public/image/write-blog-icon.svg'
+import { useRouter } from 'next/navigation'
+export default function WantToWrite() {
+    const router = useRouter()
+    return (
+        <div className='bg-[#FCECFF] py-16 flex justify-between items-center flex-col gap-20 -mb-10'>
+            <h2 className='font-bold text-3xl text-[#3A3A3A]'>Want to write for us?</h2>
+            <div>
+                <Image src={WriteBlogIcon} alt='blog-write' />
+            </div>
+            <div className='flex flex-col items-center gap-4'>
+                <button className='py-4 rounded-xl font-bold w-56 text-white bg-[#02347D]' onClick={() => router.push('/blog/create')}>Write Blog</button>
+                <p className='text-xl text-[#3A3A3A]'>Fill out this form to get approval</p>
+            </div>
+        </div>
+    )
+}

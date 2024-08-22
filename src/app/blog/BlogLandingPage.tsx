@@ -6,6 +6,7 @@ import NavBreadcrumbs from './NavBreadCrumbs'
 import RecentBlog from './RecentBlog'
 import Topics from './Topics'
 import AllBlogPosts from './AllBlogPosts'
+import WantToWrite from './WantToWrite'
 
 
 interface ISelectedChips {
@@ -50,6 +51,9 @@ export default function BlogHomePage() {
             </div>
             <div>
                 <AllBlogPosts selectedChips={selectedChips} setSelectedChips={setSelectedChips} />
+            </div>
+            <div>
+                <WantToWrite />
             </div>
         </div>
     )

@@ -1,10 +1,21 @@
-import React from 'react'
+'use client';
+
+import { Add } from '@mui/icons-material'
+import React,  { useState } from 'react'
+import DatePicker from 'react-datepicker';
+import 'react-datepicker/dist/react-datepicker.css';
 
 const ContactUs = () => {
+    const [isOpen, setIsOpen] = useState(false);
+    const [selectedDate, setSelectedDate] = useState<Date | null>(null);
+
+  const toggleCalendar = () => {
+    setIsOpen(!isOpen);
+  };
     return (
         <div className='py-10 relative flex flex-col items-center my-36'>
             <div className='px-10 absolute -top-16'>
-                <div className='bg-white rounded-lg pb-10 w-full flex justify-center items-center p-3 gap-12 mt-8'>
+                <div className='bg-white px-8 rounded-xl pb-10 w-full flex justify-center items-center p-3 gap-12 mt-8'>
                     <p className='text-[30px]'>Contact us today to schedule a session and<br /> start living the life you want.</p>
                     <div className='flex gap-3'>
                         <form className="max-w-sm mx-auto ">
@@ -28,7 +39,7 @@ const ContactUs = () => {
                                 </div>
                                 <label className="mb-2 text-sm font-medium text-gray-900 sr-only dark:text-white">Phone number:</label>
                                 <div className="relative w-full">
-                                    <input type="phone" id="phone-input" className="block p-2.5 w-full z-20 text-sm text-gray-900 bg-gray-50 rounded-e-full border-s-0 border border-gray-300 " required />
+                                    <input type="phone" id="phone-input" className="block p-2.5 w-full z-20 text-sm text-gray-900 bg-gray-50 rounded-e-full border-s-0 border border-gray-300 outline-none" required />
                                 </div>
                             </div>
                         </form>
@@ -45,15 +56,33 @@ const ContactUs = () => {
                 </div>
             </div>
             <div className='bg-[#02347D] w-full pt-10'>
-                <div className='flex justify-center items-center align-baseline gap-10 p-10 mt-6'>
-                    <div className='text-white'>
+                <div className='flex justify-center items-center align-baseline gap-10 p-10 my-6 mt-4'>
+                    <div className='text-white '>
                         <h1 className='text-[64px]'>Friday, 19th March</h1>
-                        <p>5:00 PM (IST)</p>
-                        <p className='text-white bg-[#02347D] border border-white p-1 text-center rounded-full w-[150px]'>Add Calendar</p>
+                        <p className='font-semibold pb-2 px-1'>5:00 PM (IST)</p>
+                        <div className="relative inline-block">
+      <button 
+        className='flex gap-1 text-white bg-[#02347D] border border-white p-1 text-center rounded-full w-[150px]'
+        onClick={toggleCalendar}
+      >
+        <Add/>                                                                                    
+        <p>Add Calendar</p> 
+      </button>
+
+      {isOpen && (
+        <div className="absolute mt-2 z-10">
+          <DatePicker
+            selected={selectedDate}
+            onChange={(date) => setSelectedDate(date)}
+            inline
+          />
+        </div>
+      )}
+    </div>
                     </div>
                     <div className='text-white pb-8'>
                         <h1 className='text-[64px]'>Online on Zoom</h1>
-                        <p>Link will be shared before the event</p>
+                        <p className=''>Link will be shared before the event</p>
                     </div>
                 </div>
             </div>

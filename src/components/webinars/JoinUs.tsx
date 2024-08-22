@@ -59,7 +59,7 @@ const JoinUs = () => {
   return (
     <div className='flex flex-col justify-center items-center mt-16'>
         <h1 className='text-[32px]'>Why Join Us?</h1>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-10 px-20">
       {cardData.map((card) => (
         <div key={card.id} className="bg-white flex flex-col justify-center items-center text-center align-middle">
           {card.icon}

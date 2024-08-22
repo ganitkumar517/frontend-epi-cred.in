@@ -11,10 +11,11 @@ export default function Banner() {
     ];
     return (
         <div>
-            <section className="py-3 px-24 flex justify-between items-center bg-primary-300">
+            <section className="py-3 px-24 flex justify-between items-center bg-white " style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}>
+            
                 <div>
-                    <h1 className="text-4xl font-bold text-white mb-4">Your Trusted Partner In</h1>
-                    <span className='text-warning-300 text-6xl font-bold leading-[58px]'>Educational Finance</span>
+                    <h1 className="text-3xl font-bold  mb-4 text-[#02347D]">Your Trusted Partner In</h1>
+                    <span className='text-gradient  text-[76px] font-bold leading-[58px]'>Educational <br/>Finance</span>
                 </div>
                 <div className="flex items-center gap-4 mt-8 w-[500px] ">
                     <div className={`${imagesData[0].className}`}>
@@ -36,7 +37,7 @@ export default function Banner() {
                             <Image src={imagesData[4].src} alt={`Banner Image`} width={120} height={120} className='absolute bottom-0' />
                         </div>
                     </div>
-                    <div className={`${imagesData[5].className}`} style={{ background: 'linear-gradient(180deg, #FFFFFF 0%, #999999 100%)' }}>
+                    <div className={`${imagesData[5].className}`} style={{ background: 'linear-gradient(180deg, #000000 10%, #999999 100%)' }}>
                         <Image src={imagesData[5].src} alt={`Banner Image`} width={120} height={120} className='absolute bottom-0' />
                     </div>
                 </div>

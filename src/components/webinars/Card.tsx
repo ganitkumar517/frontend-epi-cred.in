@@ -5,8 +5,8 @@ import CardPic from '../../../public/webinar/Card-pic.svg';
 
 const Card = () => {
   return (
-    <div className='flex justify-center gap-28'>
-        <div className='mt-20 flex flex-col justify-center text-center items-center'>
+    <div className='flex justify-between px-20'>
+        <div className='mt-20 pl-12 flex flex-col justify-center text-center items-center space-y-5'>
         <p className=' bg-[#E6E6E6] p-1 rounded-full w-[100px]  text-center'>Presenter</p>
         <h1 className='text-[44px] '>Meet <span className='text-gradient'>Simran</span></h1>
         <p className=''>Co-Founder of <strong>EpiCred</strong></p>

@@ -9,7 +9,7 @@ export default function OurVision() {
     return (
         <section className="px-44 py-24 flex flex-col items-center">
             <div className='mb-28'>
-                <Heading startText={"Our"} endText={"Vision & Mission"} HighLighterComponent={<><Image src={Highlighter} className='absolute right-0' alt='highlighter' /><Image src={HighlighterBoard} className='absolute -right-10 top-1' alt='highlighter' /></>} />
+                <Heading startText={"Our "} endText={"Vision & Mission"} HighLighterComponent={<><Image src={HighlighterBoard} className='absolute -right-10 top-1' alt='highlighter' /></>} />
             </div>
             <div className='flex gap-12'>
                 <div className='flex flex-col gap-2 items-center bg-[#FCF3DB] border border-[#8C7B39] rounded-3xl p-9 w-[527px] '>
@@ -18,7 +18,7 @@ export default function OurVision() {
                 </div>
                 <div className='flex flex-col gap-2 items-center bg-[#F0DFF3] border border-[#D171E1] rounded-3xl p-9 w-[527px] '>
                     <Image src={MilestoneSvg} alt='milestone.svg' />
-                    <span className='text-xl'><span className='text-primary-300 font-bold'>EpiCred</span> is committed to making education financing accessible to all, ensuring that every student can pursue their academic dreams without financial barriers.</span>
+                    <span className='text-xl'><span className='text-gradient font-bold'>EpiCred</span> is committed to making education financing accessible to all, ensuring that every student can pursue their academic dreams without financial barriers.</span>
                 </div>
             </div>
         </section>

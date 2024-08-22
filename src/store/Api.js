@@ -71,6 +71,13 @@ export const EpiCred = createApi({
         body,
       }),
     }),
+    convertCurrency: builder.query({
+      query: ({ from, to, amount }) => ({
+        url: '/tools/currency-converter',
+        method: 'GET',
+        params: { from, to, amount },
+      }),
+    }),
   }),
 });
 
@@ -81,5 +88,7 @@ export const {
   useGetFaqsMutation,
   useContactFormMutation,
   useGetBankListQuery,
-  useGetBankComparisonMutation
+  useGetBankComparisonMutation,
+  useConvertCurrencyQuery,
+  useLazyConvertCurrencyQuery
 } = EpiCred;

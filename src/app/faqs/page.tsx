@@ -22,6 +22,7 @@ const page = () => {
 
     return (
         <Nav>
+
             <div className='home-page'>
                 <div
                     className="bg-white flex flex-col gap-12 py-20 items-center"

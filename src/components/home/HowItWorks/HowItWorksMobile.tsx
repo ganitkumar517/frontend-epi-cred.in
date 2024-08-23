@@ -13,6 +13,7 @@ import greyCoin4 from "../../../../public/HowItWorks/greyCoin4.svg";
 import greyCoin5 from "../../../../public/HowItWorks/greyCoin5.svg";
 import greenIcon from "../../../../public/HowItWorks/greenTick.svg";
 import { useRouter } from "next/navigation";
+import ContactFormDialog from "@/components/common/ContactFormDialog";
 
 interface CardProps {
     image: string;
@@ -44,7 +45,7 @@ const HowItWorksMobile: React.FC = () => {
                 const offsetTop = rect.top + windowScroll / 2;
                 const windowBottom = windowScroll + window.innerHeight / 2;
                 const scrolled = ((windowBottom - offsetTop) / totalHeight) * 100;
-                console.log(scrolled, "this is scrol")
+
                 if (scrolled <= 102) {
                     setScrollPercentage(scrolled);
                 } else if (scrolled > 102) {
@@ -80,7 +81,7 @@ const HowItWorksMobile: React.FC = () => {
             <div className="text-center mb-20">
                 <span className="font-bold text-3xl text-black">
                     {"How it"}
-                    <span className="text-gradient ml-2 text-gradient">{"works ?"}</span>
+                    <span className="text-gradient ml-2 text-gradient">{"Works ?"}</span>
                 </span>
             </div>
             <div className="relative">
@@ -184,9 +185,11 @@ const HowItWorksMobile: React.FC = () => {
                 </div>
             </div>
             <div className="flex justify-center w-full mt-8 md:mt-16">
-                <button className="bg-custom-effect p-3 px-6 w-44 rounded-10 text-white font-bold" onClick={() => router.push('/contact-form')}>
-                    Apply Now
-                </button>
+                <ContactFormDialog>
+                    <button className="bg-custom-effect p-3 px-6 w-44 rounded-10 text-white font-bold" >
+                        Apply Now
+                    </button>
+                </ContactFormDialog>
             </div>
         </div>
     );

@@ -9,7 +9,7 @@
   text-align: center;
 }
 
-.home-page{
+.home-page {
   max-width: 1680px;
   margin: 0 auto;
 }
@@ -18,11 +18,11 @@ html {
   /* font-size: 60%;  */
   /* zoom: 75%; */
 }
-@media (max-width: 768px) {
+/* @media (max-width: 768px) {
   html {
     zoom: 75%;
   }
-}
+} */
 .rating {
   background: -webkit-linear-gradient(90deg, #034aff 0%, #0ac7e1 100%);
   -webkit-background-clip: text;
@@ -81,7 +81,7 @@ html {
 .p-carousel-next,
 .p-carousel-prev {
   /* background-color: #f51616; */
-  border: #DA00FF 1px solid;
+  border: #da00ff 1px solid;
   color: white;
   border-radius: 50%;
   width: 48px;
@@ -99,7 +99,7 @@ html {
 .p-carousel-prev-icon {
   width: 20px;
   height: 20px;
-  color: #DA00FF;
+  color: #da00ff;
 }
 
 body {
@@ -122,13 +122,13 @@ select {
 }
 
 .text-gradient {
-  background: linear-gradient(90deg, #DA00FF 0%, #4479CE 100%);
+  background: linear-gradient(90deg, #da00ff 0%, #4479ce 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 .hover\:text-gradient:hover {
-  background: linear-gradient(90deg, #DA00FF 0%, #4479CE 100%);
+  background: linear-gradient(90deg, #da00ff 0%, #4479ce 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -136,23 +136,26 @@ select {
 .border-gradient {
   border: double 2px transparent;
   border-radius: 8px;
-  background-image: linear-gradient(white, white), linear-gradient(90deg, #DA00FF 0%, #4479CE 100%);
+  background-image: linear-gradient(white, white),
+    linear-gradient(90deg, #da00ff 0%, #4479ce 100%);
   background-origin: border-box;
   background-clip: padding-box, border-box;
 }
 
-.MuiPaper-root.MuiAccordion-root::before{
+.MuiPaper-root.MuiAccordion-root::before {
   display: none;
 }
-.MuiPaper-root.MuiAccordion-root:first-of-type, .MuiPaper-root.MuiAccordion-root ,.MuiPaper-root.MuiAccordion-root:last-of-type{
+.MuiPaper-root.MuiAccordion-root:first-of-type,
+.MuiPaper-root.MuiAccordion-root,
+.MuiPaper-root.MuiAccordion-root:last-of-type {
   border-radius: 8px;
 }
 
-.MuiPaper-root.MuiDrawer-paper{
+.MuiPaper-root.MuiDrawer-paper {
   width: 100% !important;
 }
 .transition-custom {
-  transition-property: all ;
+  transition-property: all;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-duration: 300ms;
 }
@@ -160,17 +163,22 @@ select {
   position: relative;
   overflow: hidden;
 }
-.shin:after{
-  content: '';
+.shin:after {
+  content: "";
   position: absolute;
   top: -70%;
   right: -70%;
   bottom: -70%;
   left: -70%;
-  background: linear-gradient(to bottom, rgba(229, 172, 142, 0), rgba(255,255,255,0.5) 50%, rgba(229, 172, 142, 0)); 
+  background: linear-gradient(
+    to bottom,
+    rgba(229, 172, 142, 0),
+    rgba(255, 255, 255, 0.5) 50%,
+    rgba(229, 172, 142, 0)
+  );
   /* silver shin */
   /* background: linear-gradient(to bottom, rgba(229, 172, 142, 0), rgba(255, 215, 0, 0.5) 50%, rgba(229, 172, 142, 0));   */
- /* golden shin */
+  /* golden shin */
   transform: rotateZ(145deg) translate(-5em, 7.5em);
 }
 .shin::after {
@@ -182,32 +190,31 @@ select {
   }
 }
 
-
 .progressBar > div {
   position: fixed !important;
   top: 60px !important;
-  background-image: linear-gradient(90deg, #DA00FF 0%, #4479CE 100%) !important;
-  box-shadow: 0px 1px 2px rgba(6, 1, 1,0.5) !important;
-  
+  background-image: linear-gradient(90deg, #da00ff 0%, #4479ce 100%) !important;
+  box-shadow: 0px 1px 2px rgba(6, 1, 1, 0.5) !important;
 }
-.scroll-hide::-webkit-scrollbar { 
-  display: none;  
+.scroll-hide::-webkit-scrollbar {
+  display: none;
 }
 
 /* ===== Scrollbar CSS ===== */
 /* Firefox */
 * {
   scrollbar-width: auto;
-  scrollbar-color: #afb2bf;
+  scrollbar-color: #d0d2db00;
 }
 
 /* Chrome, Edge, and Safari */
 *::-webkit-scrollbar {
   width: 5px;
+  height: 3px;
 }
 
 *::-webkit-scrollbar-track {
-  background: #000814;
+  /* background: #000814; */
 }
 
 *::-webkit-scrollbar-thumb {
@@ -219,5 +226,67 @@ select {
 *:hover::-webkit-scrollbar-thumb {
   opacity: 1;
 }
+/* ========================= */
+
+/* =========Table of contant blog========== */
+.toc {
+  overflow-y: auto;
+}
+.toc > .toc-list {
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+.toc > .toc-list li {
+  list-style: none;
+}
+.toc-list {
+  margin: 0;
+  padding-left: 10px;
+}
+a.toc-link {
+  color: currentColor;
+  height: 100%;
+}
+.is-collapsible {
+  max-height: 1000px;
+  overflow: hidden;
+  transition: all 300ms ease-in-out;
+}
+.is-collapsed {
+  max-height: 0;
+}
+.is-position-fixed {
+  position: fixed !important;
+  top: 0;
+}
+.is-active-link {
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+.toc-link::before {
+  background-color: #eee;
+  content: " ";
+  display: inline-block;
+  height: inherit;
+  left: 0;
+  margin-top: -1px;
+  position: absolute;
+  width: 2px;
+}
+.is-active-link::before {
+  background-color: #c900d0;
+} /*# sourceMappingURL=tocbot.css.map */
+
+/* =================================== */
 
 /* ========================= */
+
+.heart-gradient {
+  background: red;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

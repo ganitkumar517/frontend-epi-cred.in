@@ -9,7 +9,7 @@ import React from 'react'
 
 export default function page() {
     return (
-        <div>
+        <div style={{ backgroundImage: "url('/image/offline-event-background.svg')" }}>
             <NavBar>
                 <div className='home-page'>
                     <OfflineEvent />

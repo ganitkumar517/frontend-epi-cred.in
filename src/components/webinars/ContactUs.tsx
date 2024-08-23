@@ -56,9 +56,9 @@ const ContactUs = () => {
                 </div>
             </div>
             <div className='bg-[#02347D] w-full pt-10'>
-                <div className='flex justify-center items-center align-baseline gap-10 p-10 my-6 mt-4'>
+                <div className='flex justify-center py-20 gap-14 mt-8 '>
                     <div className='text-white '>
-                        <h1 className='text-[64px]'>Friday, 19th March</h1>
+                        <h1 className='text-[60px]'>Friday, 19th March</h1>
                         <p className='font-semibold pb-2 px-1'>5:00 PM (IST)</p>
                         <div className="relative inline-block">
       <button 
@@ -80,7 +80,7 @@ const ContactUs = () => {
       )}
     </div>
                     </div>
-                    <div className='text-white pb-8'>
+                    <div className='text-white '>
                         <h1 className='text-[64px]'>Online on Zoom</h1>
                         <p className=''>Link will be shared before the event</p>
                     </div>

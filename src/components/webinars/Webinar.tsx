@@ -6,9 +6,9 @@ const Webinar = () => {
   return (
     <div className='flex flex-col justify-center items-center py-10'>
         <div className='flex flex-col justify-center items-center'>
-      <p className='text-white bg-[#02347D] p-1 rounded-full w-[100px] flex justify-center items-center text-center'>free Webinar!</p>
+      <p className='text-white bg-[#02347D] p-1 rounded-full w-[120px] flex justify-center items-center whitespace-nowrap text-center'>Free Webinar!</p>
       <h1 className='text-[72px] '>Empower Your Future with Our<br/> Educational Loans <span className='text-gradient'>Webinar</span></h1>
-      <p className='font-semibold'>Discover How to Fund Your Dreams Without the Financial Stress</p>
+      <p className='text-[24px] text-[#969696]'>Discover How to Fund Your Dreams Without the Financial Stress</p>
       <div className='flex gap-2 mt-6'>
       <button
             className="shin bg-white border-gradient p-2 w-[180px] rounded-10  text-linear-gradient font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom"

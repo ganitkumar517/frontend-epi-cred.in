@@ -170,7 +170,7 @@ const Eaccordion: React.FC<EaccordionProps> = ({ title, children, index }) => {
             <button
                 onClick={addSemester}
                 disabled={semesters.length >= 12}
-                className={`flex justify-center items-center border border-gradient w-full p-3 rounded-[5px]${semesters.length >= 12 ? 'bg-gray-400 cursor-not-allowed' : ' '
+                className={`flex justify-center items-center border  w-full p-3 rounded-[5px]${semesters.length >= 12 ? 'bg-gray-400 cursor-not-allowed' : ' '
                     } mt-4 font-semibold text-[#3A3A3A]`}
             >
                 <AddIcon /> Add Semester

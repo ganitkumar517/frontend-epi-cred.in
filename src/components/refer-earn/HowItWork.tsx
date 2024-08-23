@@ -56,15 +56,15 @@ const HowItWork = () => {
       <div className='mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 py-6'>
         {steps.map((step) => (
           <div key={step.id} className="flex flex-col bg-white border shadow-lg rounded-xl p-3 w-[300px]">
-            <h3 className="text-[20px] text-gray-800">
+            <h3 className="text-[16px] text-gray-400">
               {step.step}
             </h3>
             <div className='flex flex-col justify-center items-center text-center'>
               <Image src={step.image} alt={step.title} height={140} width={140} />
-              <p className="mt-1 text-[28px] font-bold">
+              <p className="mt-1 text-[24px] font-bold">
                 {step.title}
               </p>
-              <p className="mt-2 text-[18px] text-[#02347D]">
+              <p className="mt-2 text-[16px] text-[#02347D]">
                 {step.description}
               </p>
             </div>

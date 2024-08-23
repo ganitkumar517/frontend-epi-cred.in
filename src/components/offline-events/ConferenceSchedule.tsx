@@ -27,17 +27,17 @@ const ConferenceSchedule = () => {
 
   return (
     <div className='flex flex-col justify-center items-center mt-16' >
-        <h1 className='text-gradient text-[60px]'>Conference Schedule</h1>
+        <h1 className='text-gradient font-bold text-[48px]'>Conference Schedule</h1>
         <p className='text-[18px]'>There is no entry after 11:30 AM so, make sure to be on time.</p>
         <div className='flex flex-col justify-center items-center text-center py-8'>
           <p className='text-[28px] text-gradient text-gradient'>Friday, 10 August 2024</p>
           </div>
-          <div className='flex flex-col gap-5'>
+          <div className='flex flex-col gap-5 '>
       {eventDetails.map((event, index) => (
-        <div key={index} className='bg-[#02347D] w-[750px] flex gap-5 text-white px-4 py-7'>
+        <div key={index} className='bg-[#02347D] w-[750px] flex gap-5 text-white px-4 py-7 rounded-lg '>
           <p className='whitespace-nowrap font-semibold mt-4'>{event.time}</p>
           <div className='px-5'>
-            <p className='font-semibold'>{event.title}</p>
+            <p className='font-bold'>{event.title}</p>
             <p className='text-[12px]'>{event.description}</p>
           </div>
         </div>

@@ -196,7 +196,10 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                     <ProgressBar height="2" bgcolor="#2196f3" duration="0.2" />
                 </div>
             </header>
+            <div className=''>
+
             {children}
+            </div>
         </div>
     );
 };

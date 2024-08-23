@@ -7,10 +7,10 @@ export const EpiCred = createApi({
   reducerPath: "EpiCred",
   baseQuery: fetchBaseQuery({
     // baseUrl: baseURl,
-    baseUrl: "http://api.epicred.in:4000/api/v1",
+    baseUrl: "https://api.epicred.in/api/v1",
   }),
   endpoints: (builder) => ({
-    // for login
+    // auth endpoints
     login: builder.mutation({
       query: (body) => ({
         method: "post",
@@ -18,8 +18,6 @@ export const EpiCred = createApi({
         body,
       }),
     }),
-
-    // for signup
     signup: builder.mutation({
       query: (body) => ({
         method: "post",
@@ -28,6 +26,7 @@ export const EpiCred = createApi({
       }),
     }),
 
+    // contanct form endpoints
     contactForm: builder.mutation({
       query: (body) => ({
         method: "post",
@@ -35,27 +34,56 @@ export const EpiCred = createApi({
         body,
       }),
     }),
+
+    // tools endpoints
     getBankList: builder.query({
       query: () => ({
-        method: 'get',
-        url: '/tools/bank-list',
-      })
+        method: "get",
+        url: "/tools/bank-list",
+      }),
     }),
     getBankComparison: builder.mutation({
       query: (body) => ({
-        method: 'post',
+        method: "post",
         url: "/tools/bank-loan-comparison",
         body,
       }),
     }),
-    contactForm: builder.mutation({
+
+    // blog endpoints
+    createBlog: builder.mutation({
       query: (body) => ({
         method: "post",
-        url: "/form/contact-form/",
+        url: "/blog/create-blog",
         body,
-      })
+      }),
     }),
-
+    getAllBlog: builder.query({
+      query: () => ({
+        method: "get",
+        url: "/blog/get-all-blogs",
+      }),
+    }),
+    getBlogById: builder.mutation({
+      query: (body) => ({
+        method: "post",
+        url: "/blog/get-blog-id",
+        body,
+      }),
+    }),
+    getBlogByTopic: builder.mutation({
+      query: (body) => ({
+        method: "post",
+        url: "/blog/get-by-topic",
+        body,
+      }),
+    }),
+    getAllTopic: builder.query({
+      query: () => ({
+        method: "get",
+        url: "/blog/get-all-topic",
+      }),
+    }),
     // for testimonials
     getAllTestimonials: builder.query({
       query: () => ({
@@ -64,7 +92,6 @@ export const EpiCred = createApi({
       }),
     }),
 
-    // for signup
     getFaqs: builder.mutation({
       query: (body) => ({
         method: "post",
@@ -80,16 +107,21 @@ export const EpiCred = createApi({
       }),
     }),
   }),
-});
+})
 
 export const {
   useLoginMutation,
   useSignupMutation,
-  useGetAllTestimonialsQuery,
-  useGetFaqsMutation,
-  useContactFormMutation,
   useGetBankListQuery,
   useGetBankComparisonMutation,
+  useContactFormMutation,
+  useCreateBlogMutation,
+  useGetAllBlogQuery,
+  useGetBlogByIdMutation,
+  useGetBlogByTopicMutation,
+  useGetAllTopicQuery,
   useConvertCurrencyQuery,
+  useGetFaqsMutation,
+  useGetAllTestimonialsQuery,
   useLazyConvertCurrencyQuery
 } = EpiCred;

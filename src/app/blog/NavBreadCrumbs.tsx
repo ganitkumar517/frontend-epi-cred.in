@@ -7,7 +7,7 @@ import { capitalize } from '@mui/material/utils';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 // Static JSON data for breadcrumbs
 const breadcrumbsData = [
-  { text: 'Home', href: '/Home' },
+  { text: 'Home', href: '/' },
   { text: 'Blog', href: '/blog' },
   { text: 'My Blog Post', href: '/blog/my-blog-post' }
 ];

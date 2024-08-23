@@ -10,6 +10,9 @@ import "react-quill/dist/quill.snow.css";
 import { Chip, FormControl, InputLabel, MenuItem, OutlinedInput, Select, TextField } from '@mui/material';
 import * as Yup from 'yup';
 import 'quill-paste-smart';
+import DragAndDropFileUpload from '@/utils/DragAndDropFileUpload';
+import CloseIcon from '@mui/icons-material/Close';
+
 
 const modules = {
     toolbar: [
@@ -163,18 +166,21 @@ const CreateBlog = () => {
 
                                 <div className='rounded-2xl p-8' style={{ boxShadow: "0px 4px 32px 0px #4479CE29" }}>
                                     <label className='text-[#02347D] font-bold mb-1'>Blog Thumbnail</label>
-                                    <input
-                                        type="file"
-                                        name="thumbnail"
-                                        onChange={(event) => {
-                                            const file = event.currentTarget.files?.[0] || null;
-                                            setFieldValue("thumbnail", file);
-                                        }}
-                                        accept="image/*"
-                                    />
-                                    {touched.thumbnail && errors.thumbnail && (
-                                        <span className="ml-2 text-sm text-red-500">{errors.thumbnail as string}</span>
-                                    )}
+                                    {!values.thumbnail ?
+                                        <div>
+                                            <DragAndDropFileUpload onChange={(e: any) => setFieldValue("thumbnail", e.target.files[0])} type={"image/*"} name="thumbnail" />
+                                            {touched.thumbnail && errors.thumbnail && (
+                                                <span className="ml-2 text-sm text-red-500">{errors.thumbnail as string}</span>
+                                            )}
+                                        </div>
+                                        : <div className='h-16 w-full rounded-xl border border-neutral-200 mb-6 flex items-center justify-between px-4 text-[#3A3A3A]'>
+                                            {values.thumbnail.name}
+
+                                            <div onClick={() => setFieldValue("thumbnail", '')}>
+                                                <CloseIcon className='cursor-pointer' />
+                                            </div>
+                                        </div>
+                                    }
                                 </div>
 
                                 <div className='rounded-2xl p-8 flex flex-col' style={{ boxShadow: "0px 4px 32px 0px #4479CE29" }}>

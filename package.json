@@ -16,14 +16,22 @@
     "@reduxjs/toolkit": "^2.2.5",
     "formik": "^2.4.6",
     "next": "14.2.3",
+    "quill": "^2.0.2",
+    "quill-paste-smart": "^2.0.0",
     "react": "^18",
     "react-alice-carousel": "^2.9.1",
     "react-confetti": "^6.1.0",
     "react-dom": "^18",
     "react-fast-marquee": "^1.6.4",
+    "react-hook-form": "^7.52.2",
+    "react-quill": "^2.0.0",
     "react-redux": "^9.1.2",
     "react-scroll-progress-bar": "^2.0.3",
     "react-type-animation": "^3.2.0",
+    "tocbot": "^4.29.0",
+    "uuid": "^10.0.0",
+    "uuidv4": "^6.2.13",
+    
     "yup": "^1.4.0"
   },
   "devDependencies": {

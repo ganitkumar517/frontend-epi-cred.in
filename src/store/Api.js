@@ -7,7 +7,7 @@ export const EpiCred = createApi({
   reducerPath: "EpiCred",
   baseQuery: fetchBaseQuery({
     // baseUrl: baseURl,
-    baseUrl: "http://api.epicred.in:4000/api/v1",
+    baseUrl: "https://api.epicred.in/api/v1",
   }),
   endpoints: (builder) => ({
     // for login

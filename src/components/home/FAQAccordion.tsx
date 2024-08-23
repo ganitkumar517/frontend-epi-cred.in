@@ -7,6 +7,11 @@ import AccordionSummary from '@mui/material/AccordionSummary';
 import Typography from '@mui/material/Typography';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 
+interface Faq {
+  question: string,
+  answer: string,
+}
+
 interface FAQAccordion {
   data: any;
 }
@@ -23,7 +28,7 @@ const FAQAccordion: React.FC<FAQAccordion> = ({ data }) => {
   }, [data])
   return (
     <div className="flex flex-col gap-7">
-      {data.map((item: any, index: number) => (
+      {data?.map((item: Faq, index: number) => (
         <Accordion
           disableGutters
           elevation={0}
@@ -46,11 +51,11 @@ const FAQAccordion: React.FC<FAQAccordion> = ({ data }) => {
               className={`${expanded === `panel${index}` ? "!font-bold" : "font-normal"} text-[#3A3A3A] !font-sarabun `}
               sx={{ width: "100%", flexShrink: 0 }}
             >
-              {item.title}
+              {item.question}
             </Typography>
           </AccordionSummary>
           <AccordionDetails >
-            <Typography className="text-[#3A3A3A] !font-sarabun  wow animate__animated animate__fadeInUp  ">{item.description}</Typography>
+            <Typography className="text-[#3A3A3A] !font-sarabun  wow animate__animated animate__fadeInUp  ">{item.answer}</Typography>
           </AccordionDetails>
         </Accordion>
       ))}

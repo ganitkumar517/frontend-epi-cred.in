@@ -5,15 +5,15 @@ import { TextField, MenuItem, Button, Container, Box, Select } from '@mui/materi
 import { currencies } from './constant';
 import InfoIcon from '@mui/icons-material/Info';
 import ExchangeIcon from '../../../public/Exchange.svg'
-import Banner from './Banner';
+import { useLazyConvertCurrencyQuery } from '@/store/Api';
 
-const BASE_URL = "http://api.epicred.in:4000/currency-converter";
 
 export default function CurrencyConverter() {
     const [currentCurrency, setCurrentCurrency] = useState('INR');
     const [selectedCurrency, setSelectedCurrency] = useState('USD');
     const [amount, setAmount] = useState(1);
-    const [conversionResult, setConversionResult] = useState('');
+    // const [conversionResult, setConversionResult] = useState('');
+    const [fetchConversionResult, { data: conversionResult, error, isLoading }] = useLazyConvertCurrencyQuery();
 
     const changeCurrencyHandle = () => {
         const temp = currentCurrency;
@@ -24,22 +24,11 @@ export default function CurrencyConverter() {
     const handleConvert = async (event: any) => { // Corrected destructuring
         event.preventDefault();
         if (!currentCurrency || !selectedCurrency || !amount) return;
-
-        const URL = `${BASE_URL}?from=${currentCurrency}&to=${selectedCurrency}&amount=${amount}`;
-
-        try {
-            let response = await fetch(URL);
-            if (response.ok) {
-                let data = await response.json();
-                let finalAmount = data.convertedAmount;
-                setConversionResult(`${amount} ${currentCurrency} = ${finalAmount} ${selectedCurrency}`);
-            } else {
-                setConversionResult('Error fetching exchange rate');
-            }
-        } catch (error) {
-            console.error("Error fetching exchange rate:", error);
-            setConversionResult('Error fetching exchange rate');
-        }
+        fetchConversionResult({
+            from: currentCurrency,
+            to: selectedCurrency,
+            amount: amount,
+        });
     };
 
     const renderMenuItem = (currency: any) => ( // Adjusted function parameter
@@ -54,6 +43,7 @@ export default function CurrencyConverter() {
             {currency.name}
         </MenuItem>
     );
+
 
     return (
         <div className='mt-8'>
@@ -106,7 +96,7 @@ export default function CurrencyConverter() {
                             </div>
                         </div>
                         <div className='text-base text-start mb-2 h-20 flex items-center'>
-                            {conversionResult && <div className='text-lg font-bold'>{conversionResult}</div>}
+                            {conversionResult && <div className='text-lg font-bold'>{conversionResult?.convertedAmount + " " + conversionResult?.to}</div>}
                         </div>
                         <div className='flex justify-between text-sm mt-4'>
                             <div>

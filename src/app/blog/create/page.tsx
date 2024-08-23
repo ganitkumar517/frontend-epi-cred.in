@@ -1,18 +1,35 @@
 'use client'
+
 import { useCreateBlogMutation, useGetAllTopicQuery } from '@/store/Api';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import React from 'react'
+import React, { useState } from 'react'
 import blogImage from "/public/blog/create-blog-image.svg"
-import { Formik, Form, Field } from 'formik';
-import ReactQuill from 'react-quill';
+import { Formik, Form, Field, FormikHelpers } from 'formik';
 import "react-quill/dist/quill.snow.css";
-import { Chip, FormControl, InputLabel, MenuItem, OutlinedInput, Select, TextField } from '@mui/material';
+import { Chip, FormControl, MenuItem, OutlinedInput, Select, TextField } from '@mui/material';
 import * as Yup from 'yup';
-import 'quill-paste-smart';
-import DragAndDropFileUpload from '@/utils/DragAndDropFileUpload';
+import dynamic from 'next/dynamic';
 import CloseIcon from '@mui/icons-material/Close';
 
+const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
+const DragAndDropFileUpload = dynamic(() => import('@/utils/DragAndDropFileUpload'), { ssr: false });
+
+interface Topic {
+    _id: string;
+    topic: string;
+}
+
+interface FormValues {
+    blogTitle: string;
+    desc: string;
+    thumbnail: File | null;
+    name: string;
+    email: string;
+    mobile: string;
+    topics: string[];
+    readTime: string;
+}
 
 const modules = {
     toolbar: [
@@ -44,7 +61,6 @@ const formats = [
 
 const validationSchema = Yup.object().shape({
     blogTitle: Yup.string().required('Title is required'),
-    blogContent: Yup.string().required('Content is required'),
     desc: Yup.string().required('Subtitle is required'),
     thumbnail: Yup.mixed().required('Thumbnail is required').nullable(),
     name: Yup.string().required('Name is required'),
@@ -54,26 +70,14 @@ const validationSchema = Yup.object().shape({
     readTime: Yup.string().required("Read Duration is required")
 });
 
-interface InitialValues {
-    blogTitle: string;
-    blogContent: string;
-    desc: string;
-    thumbnail: File | null;
-    name: string;
-    email: string;
-    mobile: string;
-    topics: string[];
-    readTime: string;
-}
-
-const CreateBlog = () => {
+const CreateBlog: React.FC = () => {
     const router = useRouter();
     const [createBlog, { isLoading }] = useCreateBlogMutation();
     const { data: topics } = useGetAllTopicQuery(null);
+    const [blogContent, setBlogContent] = useState<string>('');
 
-    const initialValues: InitialValues = {
+    const initialValues: FormValues = {
         blogTitle: '',
-        blogContent: '',
         desc: '',
         thumbnail: null,
         name: '',
@@ -83,13 +87,14 @@ const CreateBlog = () => {
         readTime: ''
     };
 
-    const onSubmit = async (values: InitialValues) => {
-        if (values.blogContent === "<p><br></p>") {
+    const onSubmit = async (values: FormValues, { setSubmitting }: FormikHelpers<FormValues>) => {
+        if (blogContent === "<p><br></p>") {
+            setSubmitting(false);
             return;
         } else {
             const formData = new FormData();
             formData.append("title", values.blogTitle);
-            formData.append("content", values.blogContent);
+            formData.append("content", blogContent);
             formData.append("summary", values.desc);
             if (values.thumbnail) {
                 formData.append("thumbnailImage", values.thumbnail);
@@ -102,7 +107,16 @@ const CreateBlog = () => {
             });
             formData.append("readTime", values.readTime)
 
-            const res = await createBlog(formData);
+            try {
+                await createBlog(formData).unwrap();
+                // Handle success (e.g., show a success message, redirect)
+                router.push('/blog');
+            } catch (error) {
+                // Handle error (e.g., show an error message)
+                console.error('Failed to create blog:', error);
+            } finally {
+                setSubmitting(false);
+            }
         }
     };
 
@@ -124,7 +138,7 @@ const CreateBlog = () => {
                     validationSchema={validationSchema}
                     onSubmit={onSubmit}
                 >
-                    {({ setFieldValue, values, errors, touched }) => (
+                    {({ setFieldValue, values, errors, touched, isSubmitting }) => (
                         <Form>
                             <div className='flex flex-col gap-10'>
                                 <div className='rounded-2xl p-8 flex flex-col' style={{ boxShadow: "0px 4px 32px 0px #4479CE29" }}>
@@ -168,15 +182,18 @@ const CreateBlog = () => {
                                     <label className='text-[#02347D] font-bold mb-1'>Blog Thumbnail</label>
                                     {!values.thumbnail ?
                                         <div>
-                                            <DragAndDropFileUpload onChange={(e: any) => setFieldValue("thumbnail", e.target.files[0])} type={"image/*"} name="thumbnail" />
+                                            <DragAndDropFileUpload onChange={(e: any) => {
+                                                if (e.target.files) {
+                                                    setFieldValue("thumbnail", e.target.files[0]);
+                                                }
+                                            }} type={"image/*"} name="thumbnail" />
                                             {touched.thumbnail && errors.thumbnail && (
                                                 <span className="ml-2 text-sm text-red-500">{errors.thumbnail as string}</span>
                                             )}
                                         </div>
                                         : <div className='h-16 w-full rounded-xl border border-neutral-200 mb-6 flex items-center justify-between px-4 text-[#3A3A3A]'>
                                             {values.thumbnail.name}
-
-                                            <div onClick={() => setFieldValue("thumbnail", '')}>
+                                            <div onClick={() => setFieldValue("thumbnail", null)}>
                                                 <CloseIcon className='cursor-pointer' />
                                             </div>
                                         </div>
@@ -208,14 +225,14 @@ const CreateBlog = () => {
                                                 return (
                                                     <div style={{ display: 'flex', flexWrap: 'wrap' }}>
                                                         {selected.map((value) => {
-                                                            const topic = topics?.data.find((t: { _id: string; topic: string }) => t._id === value);
+                                                            const topic = topics?.data.find((t: Topic) => t._id === value);
                                                             return topic ? <Chip key={value} label={topic.topic} style={{ margin: 2 }} /> : null;
                                                         })}
                                                     </div>
                                                 );
                                             }}
                                         >
-                                            {topics?.data && topics.data.map((topic: { _id: string, topic: string }) => (
+                                            {topics?.data && topics.data.map((topic: Topic) => (
                                                 <MenuItem key={topic._id} value={topic._id}>
                                                     {topic.topic}
                                                 </MenuItem>
@@ -230,21 +247,15 @@ const CreateBlog = () => {
                                 <div className='rounded-2xl p-8 h-[400px]' style={{ boxShadow: "0px 4px 32px 0px #4479CE29" }}>
                                     <label className='text-[#02347D] font-bold'>Blog Content</label>
                                     <div className='mt-1'>
-                                        <Field name="blogContent">
-                                            {({ field }: { field: any }) => (
-                                                <ReactQuill
-                                                    {...field}
-                                                    placeholder='Eg. I am applying to a Masters in Computer Science in Stanford....'
-                                                    modules={modules}
-                                                    formats={formats}
-                                                    className='h-60 '
-                                                    onChange={(content) => {
-                                                        setFieldValue("blogContent", content);
-                                                    }}
-                                                />
-                                            )}
-                                        </Field>
-                                        {(errors.blogContent || values.blogContent === "<p><br></p>") && (
+                                        <ReactQuill
+                                            value={blogContent}
+                                            onChange={setBlogContent}
+                                            placeholder='Eg. I am applying to a Masters in Computer Science in Stanford....'
+                                            modules={modules}
+                                            formats={formats}
+                                            className='h-60'
+                                        />
+                                        {blogContent === "<p><br></p>" && (
                                             <span className="ml-2 text-sm text-red-500">Content is required</span>
                                         )}
                                     </div>
@@ -339,7 +350,7 @@ const CreateBlog = () => {
                                         Back
                                     </div>
                                 </button>
-                                <button type='submit' className='py-2 rounded-xl font-bold w-40 text-white bg-custom-effect' disabled={isLoading}>
+                                <button type='submit' className='py-2 rounded-xl font-bold w-40 text-white bg-custom-effect' disabled={isLoading || isSubmitting}>
                                     Submit
                                 </button>
                             </div>

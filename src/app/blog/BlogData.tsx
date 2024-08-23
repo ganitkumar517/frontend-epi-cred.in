@@ -140,9 +140,7 @@ const BlogData = () => {
                 <YouTube style={{ color: "#FF0000" }} width={24} height={24} />
                 <ContentCopy width={24} height={24} className='cursor-pointer' onClick={handleCopyClick} />
             </div>
-           
             <div className="flex justify-between sticky ">
-                   
                 <div className='flex w-3/4'>
                     <div className="max-w-64 p-4 pb-14 h-screen sticky overflow-y-scroll top-14">
                         <h2 className="text-[20px]  text-[#3A3A3A]">TABLE OF CONTENT</h2>
@@ -172,7 +170,6 @@ const BlogData = () => {
                                 <p>{section.content}</p>
                             </div>
                         ))}
-                         
                     </div>
 
 
@@ -306,7 +303,7 @@ const BlogData = () => {
             </div>
             <div className='mt-10'>
 
-                <RelatedBlog />
+                <RelatedBlog blogTopic={[]} />
             </div>
         </div>
     );

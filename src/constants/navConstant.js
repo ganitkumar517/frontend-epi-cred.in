@@ -71,7 +71,7 @@ export const navContent = [
     {
         "name": "Resources",
         "subItems": [
-            { "name": "Blogs", "icon": "/vectors/blog-icon.svg" },
+            { "name": "Blog", "icon": "/vectors/blog-icon.svg" },
             { "name": "Webinars", "icon": "/vectors/webinars-icon.svg" },
             { "name": "Offline Events", "icon": "/vectors/offline-event-icon.svg" },
             { "name": "Forums", "icon": "/vectors/forums-icon.svg" },

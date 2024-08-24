@@ -10,7 +10,6 @@ export const validateRoutes = [
     "Sim Card",
     "Accommodations",
     "GIC/Block Account/Bank Account",
-    "Blogs",
     "Forums",
 
     "University Compare Tool",

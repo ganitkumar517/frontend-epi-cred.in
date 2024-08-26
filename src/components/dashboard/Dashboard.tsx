@@ -81,7 +81,7 @@ export default function Dashboard() {
                     ))}
                 </div>
                 <div className='flex flex-col gap-9 items-center'>
-                    <ProgressGauge />
+                    <ProgressGauge value={100} />
                     <button className='font-bold py-2  bg-custom-effect text-white w-56 text-xl rounded-full'>Upload Documents</button>
                 </div>
             </div>

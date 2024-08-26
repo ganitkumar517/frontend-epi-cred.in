@@ -1,4 +1,4 @@
-import { toolCategory } from '@/app/home/constant'
+import { toolCategory } from '@/constants/homeConstant'
 import Image from 'next/image'
 import React from 'react'
 

@@ -1,16 +1,10 @@
-import ValidationAndSuspense from '@/app/utils/ValidationAndSuspense'
+import EducationLoanForm from '@/components/dashboard/services/education-loan/page'
 import React from 'react'
-import SideBarNav from '../../layout/SideBarNav'
-import DashboardNav from '../../layout/DashboardNav'
-import EducationLoanForm from './EducationLoanForm'
 
 export default function page() {
     return (
-        <ValidationAndSuspense path="/dashboard/services/education-loan">
-            <SideBarNav>
-                <DashboardNav />
-                <EducationLoanForm />
-            </SideBarNav>
-        </ValidationAndSuspense>
+        <div>
+            <EducationLoanForm />
+        </div>
     )
 }

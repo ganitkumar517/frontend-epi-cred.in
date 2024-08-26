@@ -6,12 +6,14 @@ import Autocomplete from "@mui/material/Autocomplete";
 import flightImage from "../../../public/study-abroad/flight-image.svg";
 import Image from "next/image";
 import {
+  useLazyStudyAbroadUniversityListQuery,
   useStudyAbroadCountriesQuery,
   useStudyAbroadUniversityListQuery,
 } from "../../store/Api";
 
 interface UniversityType {
   universityName: string;
+  _id: string
   location: string;
 }
 
@@ -25,12 +27,20 @@ export default function UniversityTab({
   const [selectedCountryId, setSelectedCountryId] = useState(null);
   const [selectedUniversity, setSelectedUniversity] =
     useState<UniversityType | null>(null);
-  const { data: universityList = [], isLoading: isUniversityLoading } =
-    isCountriesLoading
-      ? useStudyAbroadUniversityListQuery<any>({})
-      : useStudyAbroadUniversityListQuery<any>({
-          countryId: selectedCountryId,
-        });
+  // const { data: universityList = [], isLoading: isUniversityLoading } =
+  //   isCountriesLoading
+  //     ? useStudyAbroadUniversityListQuery<any>({})
+  //     : useStudyAbroadUniversityListQuery<any>({
+  //       countryId: selectedCountryId,
+  //     });
+  const [getUniversityList, { data: universityList = [], isLoading: isUniversityLoading }] = useLazyStudyAbroadUniversityListQuery()
+  useEffect(() => {
+    if (selectedCountryId) {
+      getUniversityList({
+        countryId: selectedCountryId,
+      })
+    }
+  }, [selectedCountryId])
 
   useEffect(() => {
     if (!isCountriesLoading && countries && countries.length > 0) {
@@ -44,15 +54,17 @@ export default function UniversityTab({
       countryId: selectedCountryId,
     }));
     setSelectedUniversity(null);
+    console.log(selectedCountryId)
   }, [selectedCountryId]);
 
   useEffect(() => {
     if (selectedUniversity) {
       setProgramListPayload((prev: any) => ({
         ...prev,
-        universityName: selectedUniversity.universityName,
+        universityId: selectedUniversity._id,
       }));
     }
+    console.log(selectedUniversity)
   }, [selectedUniversity]);
 
   if (isCountriesLoading) {
@@ -72,11 +84,10 @@ export default function UniversityTab({
                 onClick={() => setSelectedCountryId(country?.countryId)}
               >
                 <div
-                  className={`${
-                    selectedCountryId === country?.countryId
-                      ? "border-2 border-neutral-600 bg-green-100"
-                      : "border-2 border-[#E34731]"
-                  } rounded-[24px] overflow-hidden text-center mx-2 flex p-2 px-5 w-max`}
+                  className={`${selectedCountryId === country?.countryId
+                    ? "border-2 border-neutral-600 bg-green-100"
+                    : "border-2 border-[#E34731]"
+                    } rounded-[24px] overflow-hidden text-center mx-2 flex p-2 px-5 w-max`}
                 >
                   <p className="m-2">{country?.name}</p>
                   <img
@@ -96,7 +107,7 @@ export default function UniversityTab({
           <div className="flex flex-row align-top overflow-visible">
             <Autocomplete
               id="country-select-demo"
-              options={universityList}
+              options={universityList?.data}
               autoHighlight
               disableClearable={!selectedUniversity}
               value={selectedUniversity}

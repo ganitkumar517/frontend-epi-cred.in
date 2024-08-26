@@ -14,16 +14,24 @@ interface ProgramDetailsTabProps {
   costData: { data: number } | null;
 }
 
-interface ProgramList {
-  data: {
-    [programName: string]: {
-      [durationIndex: number]: {
-        fee: number;
-        duration: string;
-      };
-    };
-  };
+interface IAllProgram {
+  universityId: string,
+  _id: string,
+  PG: [IProgram]
+  UG: [IProgram]
 }
+
+interface IProgram {
+  _id: string,
+  programDetails: {
+    programName: string,
+    programDuration: string,
+    programFee: number,
+    subject: string,
+    eligibility: string
+  }
+}
+
 
 interface Program {
   [key: string]: { [key: number]: { fee: number; duration: string } };
@@ -35,34 +43,54 @@ const ProgramDetailsTab: React.FC<ProgramDetailsTabProps> = ({
   costData,
 }) => {
   const [programLevel, setProgramLevel] = useState("UG");
+  const [allPrograms, setAllPrograms] = useState<IAllProgram>()
   const [programName, setProgramName] = useState<string>("");
   const [postProgram, { isLoading }] = useStudyAbroadProgramListMutation();
-  const [programList, setProgramList] = useState<ProgramList>({ data: {} });
+  const [programList, setProgramList] = useState<IProgram[]>();
   const [selectedDurationIndex, setSelectedDurationIndex] = useState<number>(0);
   const [programFee, setProgramFee] = useState<number>(0);
-  const [programDuration, setProgramDuration] = useState("");
+  const [programDuration, setProgramDuration] = useState<string>('0');
 
   useEffect(() => {
     postProgram({ branchName: programLevel, ...programListPayload })
-      .then((res: any) => setProgramList(res))
+      .then((res: any) => {
+        setAllPrograms(res?.data?.data[0])
+      })
       .catch((err: any) => console.log(err));
-  }, [programLevel]);
+  }, [programListPayload]);
 
   useEffect(() => {
-    if (programList?.data && programName && selectedDurationIndex !== null) {
-      const programData = programList.data[programName];
-      if (programData) {
-        const selectedProgram =
-          Object.values(programData)[selectedDurationIndex];
-        if (selectedProgram) {
-          setProgramFee(selectedProgram.fee);
-          setProgramDuration(selectedProgram.duration);
-        }
+    console.log(programLevel)
+    console.log(allPrograms)
+    if (programLevel === "UG") {
+
+      setProgramList(allPrograms?.UG)
+    } else {
+      setProgramList(allPrograms?.PG)
+    }
+
+    console.log("programList", programList)
+  }, [programLevel, allPrograms])
+
+  useEffect(() => {
+    if (programList && programName !== "") {
+      const programData = programList.filter(
+        (program) => program.programDetails.programName === programName
+      );
+      if (programData.length && selectedDurationIndex > -1) {
+        console.log(selectedDurationIndex)
+        setProgramFee(programData[selectedDurationIndex].programDetails.programFee);
+        setProgramDuration(programData[selectedDurationIndex].programDetails.programDuration);
+
       }
     }
-  }, [programList, programName, selectedDurationIndex]);
+  }, [programList, selectedDurationIndex, programName]);
 
   useEffect(() => {
+    console.log("prograFee", programFee)
+    console.log("programDuration", programDuration)
+    console.log("programName", programName)
+    console.log("programLevel", programLevel)
     setProgramListPayload((prev: any) => ({
       ...prev,
       branchName: programLevel,
@@ -74,14 +102,16 @@ const ProgramDetailsTab: React.FC<ProgramDetailsTabProps> = ({
   const handleSelectBranch = (value: string) => {
     setProgramLevel(value);
   };
+
   const getDurationOptions = () => {
-    if (programList?.data && programList?.data[programName]) {
-      return Object.keys(programList.data[programName]).map(
-        (key) => programList.data[programName][parseInt(key)]?.duration
-      );
+    if (programList && programName) {
+      const list = programList.filter((program) => program.programDetails.programName === programName).map(e => e.programDetails.programDuration)
+      console.log("durationlist", list)
+      return list
     }
     return [];
   };
+
   return (
     <div className="font-montserrat">
       <h5 className="text-3xl font-bold mb-12">Program Details</h5>
@@ -91,9 +121,8 @@ const ProgramDetailsTab: React.FC<ProgramDetailsTabProps> = ({
           <p className="font-bold text-xl text-[#02347D]">Select your program level</p>
           <div className="flex justify-start">
             <div
-              className={`border rounded-10 p-2 w-52 h-52 text-center flex justify-between flex-col shrink-0 cursor-pointer hover:border-[#2B2B2B] mr-16 ${
-                programLevel === "UG" ? "border-gradient" : ""
-              }`}
+              className={`border rounded-10 p-2 w-52 h-52 text-center flex justify-between flex-col shrink-0 cursor-pointer hover:border-[#2B2B2B] mr-16 ${programLevel === "UG" ? "border-gradient" : ""
+                }`}
               onClick={() => handleSelectBranch("UG")}
             >
               <Image
@@ -106,9 +135,8 @@ const ProgramDetailsTab: React.FC<ProgramDetailsTabProps> = ({
               <span className="font-semibold">UG</span>
             </div>
             <div
-              className={`border rounded-10 p-2 w-52 h-52 text-center flex justify-between flex-col shrink-0 cursor-pointer hover:border-[#2B2B2B] ${
-                programLevel === "PG" ? "border-[#2B2B2B]" : ""
-              }`}
+              className={`border rounded-10 p-2 w-52 h-52 text-center flex justify-between flex-col shrink-0 cursor-pointer hover:border-[#2B2B2B] ${programLevel === "PG" ? "border-[#2B2B2B]" : ""
+                }`}
               onClick={() => handleSelectBranch("PG")}
             >
               <Image
@@ -141,12 +169,14 @@ const ProgramDetailsTab: React.FC<ProgramDetailsTabProps> = ({
                 inputValue={programName}
                 onInputChange={(event, newInputValue) => {
                   setProgramName(newInputValue);
+                  setProgramDuration('0')
+                  setProgramFee(0)
                 }}
                 id="controllable-states-demo"
-                options={programList.data ? Object.keys(programList.data) : []}
+                options={programList ? [...programList?.map((program) => program?.programDetails?.programName)] : []}
                 sx={{ width: 300, borderRadius: "10px" }}
                 renderInput={(params) => (
-                  <TextField {...params} label="Select Program Name" />
+                  <TextField {...params} />
                 )}
               />
             </div>
@@ -154,23 +184,28 @@ const ProgramDetailsTab: React.FC<ProgramDetailsTabProps> = ({
               <p className="font-bold text-md mb-3 text-[#4479CE]">
                 Program Duration
               </p>
+
+
               <Autocomplete
                 value={programDuration}
                 inputValue={programDuration}
-                onChange={(event, newValue, reason, details) => {
-                  const selectedIndex = details?.option
-                    ? getDurationOptions().indexOf(newValue || "")
+                onChange={(event, details) => {
+                  const selectedIndex = details
+                    ? getDurationOptions().indexOf(details)
                     : -1;
+                  console.log(selectedIndex, "thhthtthh")
+
                   setSelectedDurationIndex(selectedIndex);
                 }}
                 onInputChange={(event, newInputValue) => {
+                  console.log(newInputValue, "newINputr")
                   setProgramDuration(newInputValue);
                 }}
                 id="controllable-states-demo"
                 options={getDurationOptions()}
                 sx={{ width: 300, borderRadius: "10px" }}
                 renderInput={(params) => (
-                  <TextField {...params} label="Select Program Duration" />
+                  <TextField  {...params} />
                 )}
               />
             </div>
@@ -179,9 +214,10 @@ const ProgramDetailsTab: React.FC<ProgramDetailsTabProps> = ({
         <div className="flex flex-col gap-6">
           <p className="font-bold text-xl text-[#4479CE]">Tuition Fee</p>
           <input
-            type="text"
+            type="number"
             value={programFee}
             placeholder="$ 1200"
+            min={0}
             onChange={(e) => setProgramFee(parseInt(e.target.value))}
             className="w-[350px] p-3 border-2 rounded-2xl border-[#E6E6E6]"
           />

@@ -168,12 +168,12 @@ export default function Wizard() {
       !!programListPayload.branchName
     ) {
       calculateCost({
-        programDetail: programListPayload,
+        ...programListPayload,
         countryName: programListPayload.countryName,
         ...payload,
       })
-        .then(({res}:any) => setCostData(res))
-        .catch(({err}:any) => console.log(err));
+        .then(({ res }: any) => setCostData(res))
+        .catch(({ err }: any) => console.log(err));
       console.log(payload);
     }
   }, [payload, programListPayload.branchName, programListPayload.programFee]);
@@ -237,9 +237,8 @@ export default function Wizard() {
             color="inherit"
             onClick={handleBack}
             variant="outlined"
-            className={`border border-gradient rounded-10 text-gradient text-gradieent ${
-              activeStep === 0 ? "hidden" : ""
-            }`}
+            className={`border border-gradient rounded-10 text-gradient text-gradieent ${activeStep === 0 ? "hidden" : ""
+              }`}
           >
             <ArrowLeftIcon />
           </Button>

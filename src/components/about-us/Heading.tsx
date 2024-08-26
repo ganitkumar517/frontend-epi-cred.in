@@ -11,7 +11,7 @@ const Heading: React.FC<HeadingProps> = ({ startText, endText, HighLighterCompon
         <div className='text-center'>
             <span className='font-bold text-4xl relative'>
                 {startText}
-                <span className='text-primary-300 ml-2'>{endText}</span>
+                <span className='text-gradient ml-2'>{endText}</span>
                 {HighLighterComponent}
             </span>
         </div>

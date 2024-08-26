@@ -58,7 +58,7 @@ export default function WhyEpiCred() {
     return (
         <section className='flex flex-col items-center py-28 '>
             <div className='mb-24'>
-                <Heading startText={"Why"} endText={"EpiCred?"} HighLighterComponent={<Image src={Highlighter} alt='highlighter' className='absolute right-0' />} />
+                <Heading startText={"Why"} endText={"EpiCred?"} HighLighterComponent={""} />
             </div>
             <div className='grid grid-cols-4 gap-20 w-[1096px] '>
                 {data.map((item) => (

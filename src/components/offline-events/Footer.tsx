@@ -4,7 +4,7 @@ import { LinkedIn, Twitter, YouTube, Instagram, Facebook } from '@mui/icons-mate
 
 const Footer = () => {
   return (
-    <div className='mt-24 pb-3'>
+    <div className='mt-32 pb-3'>
       <div className='flex justify-center items-center border-b-2 mx-8'>
         <h1 className='text-[20px] font-semibold pb-4'>More About <span className='text-gradient text-gradient'>Epicred</span></h1>
       </div>

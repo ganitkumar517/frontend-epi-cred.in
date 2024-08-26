@@ -46,8 +46,9 @@ const CheckoutResources = () => {
             <Image
               src={card.imageSrc}
               alt={card.altText}
-             
-              className=""
+             width={330}
+             height={220}
+              className="w-[330px] h-[220px]  object-cover"
             />
             <a href={card.link}>
               <h5 className="text-2xl font-bold tracking-tight text-[#3A3A3A]">{card.title}</h5>

@@ -137,9 +137,14 @@ export default function Wizard() {
 
   React.useEffect(() => {
     if (payload && payload !== null) {
+      console.log("location", location)
+      console.log("payload", payload)
       calculateCost({ ...location, ...payload })
-        .then(({res}:any) => setCostData(res))
-        .catch(({err}:any) => console.log(err));
+        .then((res: any) => {
+          setCostData(res?.data);
+          console.log("res", res?.data)
+        })
+        .catch(({ err }: any) => console.log(err));
       console.log(payload);
     }
   }, [payload, location]);
@@ -203,9 +208,8 @@ export default function Wizard() {
             color="inherit"
             onClick={handleBack}
             variant="outlined"
-            className={`border text-white rounded-10 btn-grad ${
-              activeStep === 0 ? "hidden" : ""
-            }`}
+            className={`border text-white rounded-10 btn-grad ${activeStep === 0 ? "hidden" : ""
+              }`}
           >
             <ArrowLeftIcon />
           </Button>

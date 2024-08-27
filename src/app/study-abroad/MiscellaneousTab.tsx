@@ -20,7 +20,7 @@ interface MiscellaneousOption {
   label: string;
   image: StaticImageData;
   value: string;
-  icon : string
+  icon: string
 }
 
 interface Selections {
@@ -28,16 +28,16 @@ interface Selections {
 }
 
 // Array for options of miscallenios services
-const categoryOptions : MiscellaneousOption[] = [
-  { label: "Entertainment", image: entertainmentImage, value: "entertainment", icon : entertainmentIcon },
-  { label: "Clothing", image: clothingImage, value: "clothing", icon : clothingIcon },
+const categoryOptions: MiscellaneousOption[] = [
+  { label: "Entertainment", image: entertainmentImage, value: "entertainment", icon: entertainmentIcon },
+  { label: "Clothing", image: clothingImage, value: "clothing", icon: clothingIcon },
   {
     label: "Mobile plans / Internet",
     image: mobInternetImage,
     value: "mobileInternetPlan",
-    icon : mobilePlanIcon
+    icon: mobilePlanIcon
   },
-  { label: "Fitness", image: fitnessImage, value: "fitness", icon : fitnessIcon },
+  { label: "Fitness", image: fitnessImage, value: "fitness", icon: fitnessIcon },
 ];
 
 // Array for sub options in each option
@@ -77,7 +77,7 @@ const MiscellaneousTab: React.FC<{
         <CalculatorDialogue step={0} costData={costData?.data} />
         <div className="flex flex-col gap-6 max-w-[1000px]">
           <p className="font-bold text-xl text-[#02347D]">
-          What would be your regular modes of commute to your University?
+            What would be your regular modes of commute to your University?
           </p>
           <div className="grid grid-cols-2 gap-4">
             {categoryOptions.map((option, index) => (
@@ -102,11 +102,10 @@ const MiscellaneousTab: React.FC<{
                       onClick={() =>
                         handleFrequencyClick(option.value, frequency)
                       }
-                      className={`cursor-pointer ${
-                        selections[option.value] === frequency
+                      className={`cursor-pointer ${selections[option.value] === frequency
                           ? "border-gradient border-2"
                           : "border-[e6e6e6] border"
-                      } text-center p-2 rounded-lg`}
+                        } text-center p-2 rounded-lg`}
                     >
                       {capitalizeFirstLetter(frequency)}
                     </div>

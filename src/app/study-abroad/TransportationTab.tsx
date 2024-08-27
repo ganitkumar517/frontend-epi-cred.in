@@ -112,11 +112,10 @@ const TransportationTab: React.FC<{
                       onClick={() =>
                         handleFrequencyClick(option.value, frequency)
                       }
-                      className={`cursor-pointer ${
-                        selections[option.value] === frequency
+                      className={`cursor-pointer ${selections[option.value] === frequency
                           ? "border-gradient border-2"
                           : "border-[#e6e6e6] border"
-                      } text-center p-2 rounded-lg`}
+                        } text-center p-2 rounded-lg`}
                     >
                       {capitalizeFirstLetter(frequency)}
                     </div>

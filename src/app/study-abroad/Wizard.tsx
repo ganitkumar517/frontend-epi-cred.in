@@ -167,13 +167,14 @@ export default function Wizard() {
       (payload && payload.other !== null) ||
       !!programListPayload.branchName
     ) {
+
       calculateCost({
         ...programListPayload,
         countryName: programListPayload.countryName,
         ...payload,
       })
-        .then(({ res }: any) => setCostData(res))
-        .catch(({ err }: any) => console.log(err));
+        .then((res: any) => setCostData(res?.data))
+        .catch((err: any) => console.log(err));
       console.log(payload);
     }
   }, [payload, programListPayload.branchName, programListPayload.programFee]);

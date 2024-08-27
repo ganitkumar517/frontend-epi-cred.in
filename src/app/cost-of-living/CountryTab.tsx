@@ -26,8 +26,8 @@ const CountryTab: React.FC<{
     isLoading: isCitiesLoading,
     refetch: refetchCities,
   } = isCountryLoading
-    ? useGetCitiesQuery({})
-    : useGetCitiesQuery({ country: selectedCountry });
+      ? useGetCitiesQuery({})
+      : useGetCitiesQuery({ country: selectedCountry });
   const [selectedCity, setSelectedCity] = useState<string>("");
 
   useEffect(() => {
@@ -50,23 +50,23 @@ const CountryTab: React.FC<{
     }
   }, [isCitiesLoading, cities, setLocation]);
 
-  const handleCountryClick = (countryId: string, countryName : string) => {
+  const handleCountryClick = (countryId: string, countryName: string) => {
     setSelectedCountry(countryName);
     setLocation((prev: any) => ({
       ...prev,
       countryId: countryId,
-      countryName : countryName,
+      countryName: countryName,
       cityName: "",
-      cityId : ""
+      cityId: ""
     }));
     refetchCities();
   };
-  const handleCityClick = (cityId: string, cityName : string) => {
+  const handleCityClick = (cityId: string, cityName: string) => {
     setSelectedCity(cityName);
     setLocation((prev: any) => ({
       ...prev,
       cityId: cityId,
-      cityName : cityName
+      cityName: cityName
     }));
   };
 
@@ -90,11 +90,10 @@ const CountryTab: React.FC<{
                 onClick={() =>
                   handleCountryClick(country?.countryId, country?.name)
                 }
-                className={`border ${
-                  selectedCountry === country?.name
+                className={`border ${selectedCountry === country?.name
                     ? "grad-border"
                     : "border-[#E6E6E6]"
-                } rounded-10 p-2 w-52 h-52 text-center flex justify-between flex-col shrink-0 cursor-pointer hover:grad-border`}
+                  } rounded-10 p-2 w-52 h-52 text-center flex justify-between flex-col shrink-0 cursor-pointer hover:grad-border`}
               >
                 <img
                   src={country.flag}
@@ -120,11 +119,10 @@ const CountryTab: React.FC<{
               <div
                 key={index}
                 onClick={() => handleCityClick(city?.cityId, city?.name)}
-                className={`border ${
-                  selectedCity === city?.name
+                className={`border ${selectedCity === city?.name
                     ? "grad-border"
                     : "border-[#E6E6E6]"
-                } rounded-10 p-2 w-52 h-52 text-center flex justify-between flex-col shrink-0 cursor-pointer hover:grad-border`}
+                  } rounded-10 p-2 w-52 h-52 text-center flex justify-between flex-col shrink-0 cursor-pointer hover:grad-border`}
               >
                 <img
                   src={city?.image}

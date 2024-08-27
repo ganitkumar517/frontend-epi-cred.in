@@ -46,8 +46,8 @@ const OthersTab: React.FC<OthersTabProps> = ({ setPayload, costData }) => {
     ) {
       const selectedExam = selectedExamination
         ? examinationList?.examinations?.find(
-            (e: any) => e?.name === selectedExamination
-          ).fee.amount
+          (e: any) => e?.name === selectedExamination
+        ).fee.amount
         : 0;
       console.log("fee");
       setPayload((prev: any) => ({
@@ -102,11 +102,10 @@ const OthersTab: React.FC<OthersTabProps> = ({ setPayload, costData }) => {
                     <div
                       key={idx}
                       onClick={() => handleMoneyClick(option.value, money)}
-                      className={`cursor-pointer ${
-                        selections[option.value] === money
+                      className={`cursor-pointer ${selections[option.value] === money
                           ? "border-gradient border-2"
                           : "border-[e6e6e6] border"
-                      } text-center p-2 rounded-lg `}
+                        } text-center p-2 rounded-lg `}
                     >
                       {money}
                     </div>
@@ -159,9 +158,9 @@ const OthersTab: React.FC<OthersTabProps> = ({ setPayload, costData }) => {
                 options={
                   examinationList?.examinations
                     ? examinationList?.examinations?.map((ele: any) => ({
-                        label: ele?.name,
-                        fee: ele?.fee?.amount,
-                      }))
+                      label: ele?.name,
+                      fee: ele?.fee?.amount,
+                    }))
                     : []
                 }
                 sx={{ width: 300 }}

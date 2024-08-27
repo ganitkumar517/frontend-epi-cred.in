@@ -20,7 +20,7 @@ interface MiscellaneousOption {
   label: string;
   image: StaticImageData;
   value: string;
-  icon : string
+  icon: string
 }
 
 interface Selections {
@@ -28,16 +28,16 @@ interface Selections {
 }
 
 // Array for options of miscallenios services
-const categoryOptions : MiscellaneousOption[] = [
-  { label: "Entertainment", image: entertainmentImage, value: "entertainment", icon : entertainmentIcon },
-  { label: "Clothing", image: clothingImage, value: "clothing", icon : clothingIcon },
+const categoryOptions: MiscellaneousOption[] = [
+  { label: "Entertainment", image: entertainmentImage, value: "entertainment", icon: entertainmentIcon },
+  { label: "Clothing", image: clothingImage, value: "clothing", icon: clothingIcon },
   {
     label: "Mobile plans / Internet",
     image: mobInternetImage,
     value: "mobileInternetPlan",
-    icon : mobilePlanIcon
+    icon: mobilePlanIcon
   },
-  { label: "Fitness", image: fitnessImage, value: "fitness", icon : fitnessIcon },
+  { label: "Fitness", image: fitnessImage, value: "fitness", icon: fitnessIcon },
 ];
 
 // Array for sub options in each option
@@ -102,11 +102,10 @@ const MiscellaneousTab: React.FC<{
                       onClick={() =>
                         handleFrequencyClick(option.value, frequency)
                       }
-                      className={`cursor-pointer ${
-                        selections[option.value] === frequency
+                      className={`cursor-pointer ${selections[option.value] === frequency
                           ? "grad-border border-2"
                           : "border-[e6e6e6] border"
-                      } text-center p-2 rounded-lg`}
+                        } text-center p-2 rounded-lg`}
                     >
                       {capitalizeFirstLetter(frequency)}
                     </div>

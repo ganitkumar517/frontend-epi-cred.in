@@ -104,10 +104,10 @@ const CalculatorDialogue: React.FC<CalculatorDialogueProps> = ({
               {isLoadingConversion || isFetching
                 ? "Loading..."
                 : (convertedValue?.convertedAmount || costData?.totalCost) +
-                  " " +
-                  currenciesList.find(
-                    (currency) => currency.code === selectedCountryCode
-                  )?.symbol}
+                " " +
+                currenciesList.find(
+                  (currency) => currency.code === selectedCountryCode
+                )?.symbol}
             </span>
           </div>
 

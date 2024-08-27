@@ -39,12 +39,11 @@ const AccommodationCard: React.FC<AccommodationCardProps> = ({
   onClick,
 }) => (
   <div
-    className={`border ${
-      selected ? "grad-border" : "border-[#E6E6E6]"
-    } rounded-10 p-2 w-52 text-center flex justify-between flex-col shrink-0 relative cursor-pointer overflow-hidden`}
+    className={`border ${selected ? "grad-border" : "border-[#E6E6E6]"
+      } rounded-10 p-2 w-52 text-center flex justify-between flex-col shrink-0 relative cursor-pointer overflow-hidden`}
     onClick={
       title === "Shared Apartments" || title === "Private Apartments"
-        ? () => {}
+        ? () => { }
         : onClick
     }
   >
@@ -82,9 +81,8 @@ const LocationOption: React.FC<LocationOptionProps> = ({
   onClick,
 }) => (
   <div
-    className={`border ${
-      selected ? "grad-border" : "border-[#E6E6E6]"
-    } rounded-10 p-4 w-[350px] text-center flex flex-col gap-2 cursor-pointer`}
+    className={`border ${selected ? "grad-border" : "border-[#E6E6E6]"
+      } rounded-10 p-4 w-[350px] text-center flex flex-col gap-2 cursor-pointer`}
     onClick={onClick}
   >
     <span className="text-base text-[#02347D]">
@@ -119,8 +117,8 @@ const AccommodationTab: React.FC<{ setPayload: React.Dispatch<React.SetStateActi
       accommodationType: {
         [accommodationType.name]: accommodationType.value,
       },
-      distance : distance,
-      time : time
+      distance: distance,
+      time: time
     }));
   }, [accommodationType, distance, time])
 
@@ -418,7 +416,7 @@ const AccommodationTab: React.FC<{ setPayload: React.Dispatch<React.SetStateActi
                 />
               }
               selected={distance === null}
-              onClick={() => {}}
+              onClick={() => { }}
             />
           </div>
         </div>

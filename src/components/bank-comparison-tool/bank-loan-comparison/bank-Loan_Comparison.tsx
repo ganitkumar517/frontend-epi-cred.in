@@ -2,8 +2,8 @@
 import React, { useEffect, useState } from 'react';
 import { bankFeatures, headers, TableData } from './constant';
 import BankListTable from './BankListTable';
-import { useGetBankComparisonMutation, useGetBankListQuery } from '@/store/Api';
 import MultiSelectBar from '@/utils/MultiSelectBar';
+import { useGetBankComparisonMutation, useGetBankListQuery } from '@/store/api/toolsApi';
 
 export const Loan_Comparison: React.FC = () => {
     const [selectedBanks, setSelectedBanks] = useState<string[]>([]);

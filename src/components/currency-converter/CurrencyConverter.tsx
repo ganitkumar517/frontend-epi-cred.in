@@ -5,7 +5,7 @@ import { TextField, MenuItem, Button, Container, Box, Select } from '@mui/materi
 import { currencies } from './constant';
 import InfoIcon from '@mui/icons-material/Info';
 import ExchangeIcon from '../../../public/Exchange.svg'
-import { useLazyConvertCurrencyQuery } from '@/store/Api';
+import { useLazyConvertCurrencyQuery } from '@/store/api/toolsApi';
 
 
 export default function CurrencyConverter() {

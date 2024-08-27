@@ -6,7 +6,6 @@ import React, { useEffect, useRef, useState } from 'react'
 import { tableOfContents } from '../constant'
 import NavBreadcrumbs from '../NavBreadCrumbs'
 import RelatedBlog from '../RelatedBlog'
-import { useGetBlogByIdMutation } from '@/store/Api'
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import RemoveCircleOutlineIcon from '@mui/icons-material/RemoveCircleOutline';
@@ -14,6 +13,7 @@ import { generateUniqueIdsForHeadings } from '@/utils/blogContentHealper'
 import * as tocbot from 'tocbot';
 import { setTimeout } from 'timers'
 import Image from 'next/image'
+import { useGetBlogByIdMutation } from '@/store/api/blogApi'
 
 
 

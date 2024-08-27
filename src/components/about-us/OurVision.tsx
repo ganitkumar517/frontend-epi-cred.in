@@ -7,7 +7,7 @@ import MilestoneSvg from '../../../public/about/milestones-of-business.svg'
 import Image from 'next/image'
 export default function OurVision() {
     return (
-        <section className="px-44 py-24 flex flex-col items-center">
+        <section className="px-44 py-24 flex flex-col items-center" style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}>
             <div className='mb-28'>
                 <Heading startText={"Our "} endText={"Vision & Mission"} HighLighterComponent={<><Image src={HighlighterBoard} className='absolute -right-10 top-1' alt='highlighter' /></>} />
             </div>

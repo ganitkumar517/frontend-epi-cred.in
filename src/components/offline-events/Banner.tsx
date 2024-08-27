@@ -34,19 +34,19 @@ export default function Banner() {
 
     return (
         <div className='flex items-center justify-evenly'>
-            <div className='w-[450px] flex gap-4 flex-col'>
-                <h1 className='text-gradient text-[60px] font-bold'>Students Conference 2024</h1>
+            <div className='w-1/2 flex  flex-col'>
+                <h1 className='text-gradient text-[65px] font-bold'>Students<br/> <span className='whitespace-nowrap'>Conference 2024</span></h1>
                 <div className='flex items-center gap-4 font-bold'>
-                    <span className='flex flex-col items-center text-5xl text-[#02347D]'>{timeLeft.days}<span className='text-xl'>Days</span></span>
-                    <span className='text-5xl text-[#02347D]'>:</span>
-                    <span className='flex flex-col items-center text-5xl text-[#02347D]'>  {timeLeft.hours} <span className='text-xl'>Hours</span></span>
-                    <span className='text-5xl text-[#02347D]'>:</span>
-                    <span className='flex flex-col items-center text-5xl text-[#02347D]'>  {timeLeft.minutes}<span className='text-xl'>Mins</span></span>
-                    <span className='text-5xl text-[#02347D]'>:</span>
-                    <span className='flex flex-col items-center text-5xl text-[#02347D]'>  {timeLeft.seconds}<span className='text-xl'>Secs</span></span>
+                    <span className='flex flex-col items-center mt-7 text-6xl text-[#02347D]'>{timeLeft.days}<span className='text-xl'>Days</span></span>
+                    <span className='text-6xl text-[#02347D]'>:</span>
+                    <span className='flex flex-col items-center text-6xl mt-7 text-[#02347D]'>  {timeLeft.hours} <span className='text-xl'>Hours</span></span>
+                    <span className='text-6xl text-[#02347D]'>:</span>
+                    <span className='flex flex-col items-center text-6xl mt-7 text-[#02347D]'>  {timeLeft.minutes}<span className='text-xl'>Mins</span></span>
+                    <span className='text-6xl text-[#02347D]'>:</span>
+                    <span className='flex flex-col items-center text-6xl mt-7 text-[#02347D]'>  {timeLeft.seconds}<span className='text-xl'>Secs</span></span>
                 </div>
             </div>
-            <div className='relative'>
+            <div className='relative pr-12'>
                 <div className='w-[374px] h-[473px] border-2 border-red-700'></div>
                 <Image src={BannerImage} alt='offline-event-image' className='w-[374px] h-[473px] absolute top-10 left-10' />
             </div>

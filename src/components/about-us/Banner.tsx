@@ -11,11 +11,11 @@ export default function Banner() {
     ];
     return (
         <div>
-            <section className="py-3 px-24 flex justify-between items-center bg-white " style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}>
+            <section className="py-2 px-24 flex justify-between items-center bg-white " style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}>
             
-                <div>
-                    <h1 className="text-3xl font-bold  mb-4 text-[#02347D]">Your Trusted Partner In</h1>
-                    <span className='text-gradient  text-[76px] font-bold leading-[58px]'>Educational <br/>Finance</span>
+                <div className=' '>
+                    <h1 className="text-3xl font-bold  mb-3 text-[#02347D]">Your Trusted Partner In</h1>
+                    <p className='text-gradient text-gradient  text-[74px] font-bold leading-[66px]'>Educational <br/>Finance</p>
                 </div>
                 <div className="flex items-center gap-4 mt-8 w-[500px] ">
                     <div className={`${imagesData[0].className}`}>
@@ -33,7 +33,7 @@ export default function Banner() {
                         <div className={`${imagesData[3].className}`}>
                             <Image src={imagesData[3].src} alt={`Banner Image`} width={120} height={120} className='absolute bottom-0' />
                         </div>
-                        <div className={`${imagesData[4].className}`}>
+                        <div className={`${imagesData[4].className}`} style={{ background: 'linear-gradient(180deg, #4074D8 100%, #4074D8 10%)' }}>
                             <Image src={imagesData[4].src} alt={`Banner Image`} width={120} height={120} className='absolute bottom-0' />
                         </div>
                     </div>

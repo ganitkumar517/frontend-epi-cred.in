@@ -2,8 +2,6 @@
 
 import React from 'react';
 import { TextField, RadioGroup, FormControlLabel, Radio, FormControl, FormLabel } from '@mui/material';
-import { useFormik } from 'formik';
-import * as Yup from 'yup';
 
 interface LoanTypeProps {
     formik: any;

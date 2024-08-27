@@ -29,6 +29,12 @@ const validationSchemaAcademic = Yup.object({
     aptitudeExam: Yup.string().required('Required'),
     languageExam: Yup.string().required('Required'),
 });
+
+interface Currency {
+    code: string;
+    countryCode: string;
+}
+
 const currencies: Currency[] = [
     { code: 'IN', countryCode: '+91' },
     // Add more currencies as needed
@@ -40,7 +46,7 @@ const DetailForm = () => {
     const [countryCode, setCountryCode] = React.useState<string>('IN');
     const [editMode, setEditMode] = useState(false);
 
-    const handleTabChange = (event, newValue) => {
+    const handleTabChange = (event: React.SyntheticEvent, newValue: number) => {
         setTabValue(newValue);
     };
 
@@ -220,7 +226,7 @@ const DetailForm = () => {
                                     value={formikPersonal.values.gender}
                                     onChange={formikPersonal.handleChange}
                                     error={formikPersonal.touched.gender && Boolean(formikPersonal.errors.gender)}
-                                    helperText={formikPersonal.touched.gender && formikPersonal.errors.gender}
+                                // helperText={formikPersonal.touched.gender && formikPersonal.errors.gender}
                                 >
                                     <MenuItem value={"Male"}>Male</MenuItem>
                                     <MenuItem value={"Female"}>Female</MenuItem>
@@ -235,7 +241,7 @@ const DetailForm = () => {
                                     name="educationLevel"
                                     value={formikPersonal.values.educationLevel}
                                     onChange={formikPersonal.handleChange}
-                                    helperText={formikPersonal.touched.educationLevel && formikPersonal.errors.educationLevel}
+                                    // helperText={formikPersonal.touched.educationLevel && formikPersonal.errors.educationLevel}
                                     error={formikPersonal.touched.educationLevel && Boolean(formikPersonal.errors.educationLevel)}
                                 >
                                     <MenuItem value={"Graduate"}>Graduate</MenuItem>
@@ -253,7 +259,7 @@ const DetailForm = () => {
                                     value={formikPersonal.values.country}
                                     onChange={formikPersonal.handleChange}
                                     error={formikPersonal.touched.country && Boolean(formikPersonal.errors.country)}
-                                    helperText={formikPersonal.touched.country && formikPersonal.errors.country}
+                                // helperText={formikPersonal.touched.country && formikPersonal.errors.country}
                                 >
                                     <MenuItem value={"India"}>India</MenuItem>
                                     <MenuItem value={"USA"}>USA</MenuItem>
@@ -358,7 +364,7 @@ const DetailForm = () => {
                                     value={formikAcademic.values.aptitudeExam}
                                     onChange={formikAcademic.handleChange}
                                     error={formikAcademic.touched.aptitudeExam && Boolean(formikAcademic.errors.aptitudeExam)}
-                                    helperText={formikAcademic.touched.aptitudeExam && formikAcademic.errors.aptitudeExam}
+                                // helperText={formikAcademic.touched.aptitudeExam && formikAcademic.errors.aptitudeExam}
                                 >
                                     <MenuItem value={"Not taken"}>Not taken</MenuItem>
                                     <MenuItem value={"GRE"}>GRE</MenuItem>
@@ -376,7 +382,7 @@ const DetailForm = () => {
                                     value={formikAcademic.values.languageExam}
                                     onChange={formikAcademic.handleChange}
                                     error={formikAcademic.touched.languageExam && Boolean(formikAcademic.errors.languageExam)}
-                                    helperText={formikAcademic.touched.languageExam && formikAcademic.errors.languageExam}
+                                // helperText={formikAcademic.touched.languageExam && formikAcademic.errors.languageExam}
                                 >
                                     <MenuItem value={"Not taken"}>Not taken</MenuItem>
                                     <MenuItem value={"IELTS"}>IELTS</MenuItem>

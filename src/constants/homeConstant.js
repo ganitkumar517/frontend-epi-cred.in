@@ -332,62 +332,7 @@ export const HowItWorksCards = [
 export const faqCategory = ["General", "Student", "Loan", "Service", "Other"];
 
 export const toolCategory = {
-    "Academic Tools": {
-        "GPA Calculator": {
-            "id": 1,
-            "toolName": "GPA Calculator",
-            "screenshotImage": "gpa_calculator_screenshot.png",
-            "styleClassName": "gpa-calculator",
-            "icon": "/tools/our-tools/gpa-calculator.svg",
-            "description": "Calculate your GPA with ease using our GPA Calculator.",
-            "navigate": "/gpa-calculator"
-        },
-        "University Compare Tool": {
-            "id": 2,
-            "toolName": "University Compare",
-            "screenshotImage": "university_compare_screenshot.png",
-            "styleClassName": "university-compare",
-            "icon": "/tools/our-tools/university-compare.svg",
-            "description": "Compare university with easy steps. ",
-            "navigate": "/university-compare"
-        },
-        "Admit Predictor": {
-            "id": 3,
-            "toolName": "Admit Predictor",
-            "screenshotImage": "admit_predictor_screenshot.png",
-            "styleClassName": "admit-predictor",
-            "icon": "/tools/our-tools/admit-predictor.svg",
-            "description": "Predict your chances of admission to various universities.",
-            "navigate": "/admit-predictor"
-        },
-        "Scholarship Predictor": {
-            "id": 4,
-            "toolName": "Scholarship Predictor",
-            "screenshotImage": "scholarship_predictor_screenshot.png",
-            "styleClassName": "scholarship-predictor",
-            "icon": "/tools/our-tools/scholarship-predictor.svg",
-            "description": "Estimate your eligibility for various scholarships.",
-            "navigate": "/scholarship-predictor"
-        },
-        "SOP Generator": {
-            "id": 5,
-            "toolName": "SOP Generator",
-            "screenshotImage": "sop_generator_screenshot.png",
-            "styleClassName": "sop-generator",
-            "icon": "/tools/our-tools/sop-generator.svg",
-            "description": "Generate your SOP with easy steps. ",
-            "navigate": "/sop-generator"
-        },
-        "SOP Review": {
-            "id": 6,
-            "toolName": "SOP Review",
-            "screenshotImage": "sop_review_screenshot.png",
-            "styleClassName": "sop-review",
-            "icon": "/tools/our-tools/sop-review.svg",
-            "description": "Get your Statement of Purpose reviewed by experts.",
-            "navigate": "/sop-review"
-        }
-    },
+    
     "Loan Tools": {
         "Compare Loan Offers": {
             "id": 1,
@@ -444,42 +389,60 @@ export const toolCategory = {
             "navigate": "/bank-comparison"
         }
     },
-    "Travel & Insurance Tools": {
-        "Student Packing List Generator": {
+    "Academic Tools": {
+        "GPA Calculator": {
             "id": 1,
-            "toolName": "Student Packing List Generator",
-            "screenshotImage": "student_packing_list_generator_screenshot.png",
-            "styleClassName": "student-packing-list-generator",
-            "icon": "/tools/our-tools/packing-list-generator.svg",
-            "description": "Generate a packing list for students traveling abroad.",
-            "navigate": "/student-packing-list-generator"
+            "toolName": "GPA Calculator",
+            "screenshotImage": "gpa_calculator_screenshot.png",
+            "styleClassName": "gpa-calculator",
+            "icon": "/tools/our-tools/gpa-calculator.svg",
+            "description": "Calculate your GPA with ease using our GPA Calculator.",
+            "navigate": "/gpa-calculator"
         },
-        "International Sim Cards & Internet Rates": {
+        "University Compare Tool": {
             "id": 2,
-            "toolName": "International Sim Cards & Internet Rates",
-            "screenshotImage": "international_sim_cards_screenshot.png",
-            "styleClassName": "international-sim-cards",
-            "icon": "/tools/our-tools/simcard.svg",
-            "description": "Compare international SIM cards and internet rates.",
-            "navigate": "/international-sim-cards"
+            "toolName": "University Compare",
+            "screenshotImage": "university_compare_screenshot.png",
+            "styleClassName": "university-compare",
+            "icon": "/tools/our-tools/university-compare.svg",
+            "description": "Compare university with easy steps. ",
+            "navigate": "/university-compare"
         },
-        "Visa Fee Calculator": {
+        "Admit Predictor": {
             "id": 3,
-            "toolName": "Visa Fee Calculator",
-            "screenshotImage": "visa_fee_calculator_screenshot.png",
-            "styleClassName": "visa-fee-calculator",
-            "icon": "/tools/our-tools/visa-fee-calculator.svg",
-            "description": "Calculate visa fees for different countries.",
-            "navigate": "/visa-fee-calculator"
+            "toolName": "Admit Predictor",
+            "screenshotImage": "admit_predictor_screenshot.png",
+            "styleClassName": "admit-predictor",
+            "icon": "/tools/our-tools/admit-predictor.svg",
+            "description": "Predict your chances of admission to various universities.",
+            "navigate": "/admit-predictor"
         },
-        "Health Insurance Compare": {
+        "Scholarship Predictor": {
             "id": 4,
-            "toolName": "Health Insurance Compare",
-            "screenshotImage": "health_insurance_compare_screenshot.png",
-            "styleClassName": "health-insurance-compare",
-            "icon": "/tools/our-tools/health-insurance-compare.svg",
-            "description": "Compare health insurance plans.",
-            "navigate": "/health-insurance-compare"
+            "toolName": "Scholarship Predictor",
+            "screenshotImage": "scholarship_predictor_screenshot.png",
+            "styleClassName": "scholarship-predictor",
+            "icon": "/tools/our-tools/scholarship-predictor.svg",
+            "description": "Estimate your eligibility for various scholarships.",
+            "navigate": "/scholarship-predictor"
+        },
+        "SOP Generator": {
+            "id": 5,
+            "toolName": "SOP Generator",
+            "screenshotImage": "sop_generator_screenshot.png",
+            "styleClassName": "sop-generator",
+            "icon": "/tools/our-tools/sop-generator.svg",
+            "description": "Generate your SOP with easy steps. ",
+            "navigate": "/sop-generator"
+        },
+        "SOP Review": {
+            "id": 6,
+            "toolName": "SOP Review",
+            "screenshotImage": "sop_review_screenshot.png",
+            "styleClassName": "sop-review",
+            "icon": "/tools/our-tools/sop-review.svg",
+            "description": "Get your Statement of Purpose reviewed by experts.",
+            "navigate": "/sop-review"
         }
     },
     "Financial Planning Tools": {
@@ -519,6 +482,44 @@ export const toolCategory = {
             "description": "Estimate your future earnings potential based on your education.",
             "navigate": "/future-earnings-calculator"
         },
+    },
+    "Travel & Insurance Tools": {
+        "Student Packing List Generator": {
+            "id": 1,
+            "toolName": "Student Packing List Generator",
+            "screenshotImage": "student_packing_list_generator_screenshot.png",
+            "styleClassName": "student-packing-list-generator",
+            "icon": "/tools/our-tools/packing-list-generator.svg",
+            "description": "Generate a packing list for students traveling abroad.",
+            "navigate": "/student-packing-list-generator"
+        },
+        "International Sim Cards & Internet Rates": {
+            "id": 2,
+            "toolName": "International Sim Cards & Internet Rates",
+            "screenshotImage": "international_sim_cards_screenshot.png",
+            "styleClassName": "international-sim-cards",
+            "icon": "/tools/our-tools/simcard.svg",
+            "description": "Compare international SIM cards and internet rates.",
+            "navigate": "/international-sim-cards"
+        },
+        "Visa Fee Calculator": {
+            "id": 3,
+            "toolName": "Visa Fee Calculator",
+            "screenshotImage": "visa_fee_calculator_screenshot.png",
+            "styleClassName": "visa-fee-calculator",
+            "icon": "/tools/our-tools/visa-fee-calculator.svg",
+            "description": "Calculate visa fees for different countries.",
+            "navigate": "/visa-fee-calculator"
+        },
+        "Health Insurance Compare": {
+            "id": 4,
+            "toolName": "Health Insurance Compare",
+            "screenshotImage": "health_insurance_compare_screenshot.png",
+            "styleClassName": "health-insurance-compare",
+            "icon": "/tools/our-tools/health-insurance-compare.svg",
+            "description": "Compare health insurance plans.",
+            "navigate": "/health-insurance-compare"
+        }
     },
     "Utilities Tools": {
         "Time Zone Converter": {

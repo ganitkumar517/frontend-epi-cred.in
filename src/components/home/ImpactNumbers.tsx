@@ -8,22 +8,22 @@ import HighLighter from '../../../public/vectors/ImpactCrown.svg';
 
 const impactData = [
     {
-        number: "350+",
+        number: "100+",
         numberText: "crore",
         description: "total loan amount disbursed"
     },
     {
-        number: "99.9%",
-        numberText: "success rate",
+        number: "600+",
+        numberText: "success stories",
         description: "to get a successful loan"
     },
     {
-        number: "4.8+",
+        number: "5*",
         numberText: "rating",
         description: "on Google by our students"
     },
     {
-        number: "12+",
+        number: "35+",
         numberText: "countries",
         description: "where our students are studying"
     }

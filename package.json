@@ -16,6 +16,7 @@
     "@mui/x-charts": "^7.11.0",
     "@reduxjs/toolkit": "^2.2.5",
     "formik": "^2.4.6",
+    "jwt-decode": "^4.0.0",
     "next": "14.2.3",
     "quill": "^2.0.2",
     "quill-paste-smart": "^2.0.0",

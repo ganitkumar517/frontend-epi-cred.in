@@ -1,5 +1,5 @@
 // documentData.js
-export const documentData = {
+export const documentData: { [category: string]: string[] } = {
     "Academic": [
         "10th Certificate",
         "12th Certificate",

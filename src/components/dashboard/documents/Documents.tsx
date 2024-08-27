@@ -3,14 +3,14 @@ import * as React from 'react';
 import DocumentsTabs from './DocumentTabs'; // Adjust path as necessary
 import { Box, FormControlLabel, Radio, RadioGroup, Button, Typography } from '@mui/material';
 import { documentData } from './constant'
-import DragAndDropFileUpload from '@/app/utils/DragAndDropFileUpload';
 import CloseIcon from '@mui/icons-material/Close';
+import DragAndDropFileUpload from '@/utils/DragAndDropFileUpload';
 
 const Documents = () => {
     const categories = Object.keys(documentData)
     const [selectedCategory, setSelectedCategory] = React.useState<string>(categories[0]);
-    const [selectedOption, setSelectedOption] = React.useState(documentData[selectedCategory][0]);
-    const [file, setFile] = React.useState();
+    const [selectedOption, setSelectedOption] = React.useState<string>(documentData[selectedCategory][0]);
+    const [file, setFile] = React.useState<any>();
     const handleFileUpload = (e: any) => {
         setFile(e.target.files[0]);
     }
@@ -34,11 +34,11 @@ const Documents = () => {
                     </Box>
                     <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'flex-center', width: "590px" }}>
                         {!file ?
-                            <DragAndDropFileUpload onChange={handleFileUpload} type={".xlsx"} />
+                            <DragAndDropFileUpload onChange={handleFileUpload} type={".xlsx"} name='document' />
                             : <div className='h-16 w-[590px] rounded-xl border border-neutral-200 mb-6 flex items-center justify-between px-4 text-[#3A3A3A]'>
                                 {file.name}
 
-                                <div onClick={() => setFile()}>
+                                <div onClick={() => setFile(null)}>
                                     <CloseIcon className='cursor-pointer' />
                                 </div>
                             </div>

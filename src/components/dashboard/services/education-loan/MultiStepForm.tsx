@@ -1,7 +1,6 @@
 'use client'
 
 import React, { useEffect } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
 import AcademicDetailsStep from './AcademicDetailsStep';
@@ -9,6 +8,7 @@ import LoanTypeStep from './LoanTypeStep';
 import CollateralLoanDetailsStep from './CollateralLoanDetailsStep';
 import NonCollateralLoanDetailsStep from './NonCollateralLoanDetailsStep';
 import YourLoanPriorityStep from './YourLoanPriorityStep';
+import { useRouter, useSearchParams } from 'next/navigation';
 
 // Validation schemas
 const validationSchemaAcademic = Yup.object({
@@ -66,8 +66,8 @@ const validationSchemaLoanPriority = Yup.object({
 });
 
 const MultiStepForm: React.FC = () => {
-    const navigate = useNavigate();
-    const [searchParams] = useSearchParams();
+    const navigate = useRouter();
+    const searchParams = useSearchParams();
     const step = searchParams.get('step') || '0';
     const loanType = searchParams.get('loanType') || '';
 
@@ -84,7 +84,7 @@ const MultiStepForm: React.FC = () => {
             courseDuration: '',
         },
         validationSchema: validationSchemaAcademic,
-        onSubmit: () => navigate(`?step=1`),
+        onSubmit: () => navigate.push(`?step=1`),
     });
 
     const formikLoanType = useFormik({
@@ -94,7 +94,7 @@ const MultiStepForm: React.FC = () => {
         },
         validationSchema: validationSchemaLoanType,
         onSubmit: (values) => {
-            navigate(`?step=2&loanType=${values.loanType}`);
+            navigate.push(`?step=2&loanType=${values.loanType}`);
         },
     });
 
@@ -114,7 +114,7 @@ const MultiStepForm: React.FC = () => {
             coApplicantPincode: '',
         },
         validationSchema: validationSchemaCollateralLoanDetails,
-        onSubmit: () => navigate(`?step=3&loanType=Collateral / Secured loan`),
+        onSubmit: () => navigate.push(`?step=3&loanType=Collateral / Secured loan`),
     });
 
     const formikNonCollateralLoanDetails = useFormik({
@@ -129,7 +129,7 @@ const MultiStepForm: React.FC = () => {
             coApplicantPincode: '',
         },
         validationSchema: validationSchemaNonCollateralLoanDetails,
-        onSubmit: () => navigate(`?step=3&loanType=Non-collateral / Unsecured loan`),
+        onSubmit: () => navigate.push(`?step=3&loanType=Non-collateral / Unsecured loan`),
     });
 
     const formikLoanPriority = useFormik({
@@ -142,7 +142,7 @@ const MultiStepForm: React.FC = () => {
         validationSchema: validationSchemaLoanPriority,
         onSubmit: () => {
             // Handle final form submission
-            navigate(`?step=4`)
+            navigate.push(`?step=4`)
             console.log('Form submitted');
         },
     });
@@ -171,7 +171,7 @@ const MultiStepForm: React.FC = () => {
 
     const handleBack = () => {
         const previousStep = parseInt(step) - 1;
-        navigate(`?step=${previousStep.toString()}&loanType=${loanType}`);
+        navigate.push(`?step=${previousStep.toString()}&loanType=${loanType}`);
     };
     console.log(loanType, "this is data")
     return (

@@ -4,14 +4,12 @@ import { sideBarRoute } from './sidebarRoute';
 import Image from 'next/image';
 import Logo from '../../../../public/dashboard/mobile-logo.svg'
 import LogoutIcon from '../../../../public/dashboard/logout.svg'
-import { useRouter } from 'next/navigation';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { usePathname, useRouter } from 'next/navigation';
 
 export default function SideBarNav({ children }: { children: React.ReactNode }) {
     const [userRole, setUserRole] = useState('User');
     const router = useRouter()
-    const location = useLocation();
-    const navigate = useNavigate();
+    const pathName = usePathname()
 
     return (
         <div className='flex'>
@@ -26,10 +24,9 @@ export default function SideBarNav({ children }: { children: React.ReactNode }) 
                             .map((route, idx) => (
                                 <button
                                     key={idx}
-                                    className={`flex items-center gap-2 hover:text-white ${location.pathname === route.path ? 'text-white' : ''}`}
+                                    className={`flex items-center gap-2 hover:text-white ${pathName === route.path ? 'text-white' : ''}`}
                                     onClick={() => {
-                                        navigate(route.path)
-                                        window.location.reload()
+                                        router.push(route.path)
                                     }}
                                 >
                                     <Image src={route.icon} alt='icons' width={20} height={20} className='text-[#FFFFFF80]' />

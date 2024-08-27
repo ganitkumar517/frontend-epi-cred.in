@@ -3,11 +3,11 @@ import Image from 'next/image'
 import React from 'react'
 import ArrowOutwardIcon from '@mui/icons-material/ArrowOutward';
 import { ServicesData } from './constant';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { usePathname, useRouter } from 'next/navigation';
 
 export default function Services() {
-    const location = useLocation()
-    const navigate = useNavigate()
+    const location = usePathname()
+    const navigate = useRouter()
     return (
         <div className='mt-6 pr-36 pb-6'>
             <div className='text-2xl font-bold'>Services offered by us</div>
@@ -19,9 +19,9 @@ export default function Services() {
                         style={card.bgStyle}
                         onClick={() => {
                             if (card.label === "Accommodations" || card.label === "Education Loan") {
-                                navigate(location.pathname + card.onclick)
+                                navigate.push(location + card.onclick)
                             } else {
-                                navigate(card.onclick)
+                                navigate.push(card.onclick)
                             }
                             window.location.reload();
 

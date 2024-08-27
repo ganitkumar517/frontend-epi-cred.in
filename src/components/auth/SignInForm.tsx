@@ -14,7 +14,7 @@ import { Visibility, VisibilityOff } from "@mui/icons-material";
 import GoogleIcon from "../../../public/auth/googleLogo.svg";
 import Image from "next/image";
 import ForgotPasswordForm from "./ForgotPasswordForm"; // Import the new component
-import { useLoginMutation } from "../../store/Api";
+import { useLoginMutation } from "../../store/api/authApi";
 import { useRouter } from "next/navigation";
 
 const SignupSchema = Yup.object().shape({

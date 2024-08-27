@@ -15,7 +15,7 @@ import {
 import { Visibility, VisibilityOff } from "@mui/icons-material";
 import GoogleIcon from "../../../public/auth/googleLogo.svg";
 import Image from "next/image";
-import { useSignupMutation } from "../../store/Api";
+import { useSignupMutation } from "../../store/api/authApi";
 import { useRouter } from "next/navigation";
 
 const SignupSchema = Yup.object().shape({

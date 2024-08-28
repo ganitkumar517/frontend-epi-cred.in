@@ -51,6 +51,10 @@ const Nav: React.FC<NavProps> = ({ children }) => {
     };
 
     const handleOnClickToggle = (name: string) => {
+        document.body.style.position = 'static';
+        document.body.style.paddingRight = "0px"
+        document.body.style.overflowY = 'scroll';
+        setDrawerOpen(false)
         const route = name.split(" ").join("-").toLowerCase();
         router.push(`/${route}`)
     }

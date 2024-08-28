@@ -7,6 +7,7 @@ import PinkCircle from '../../../public/tools/Background-circles-pink.svg'
 import BlueCircle from '../../../public/tools/Background-circle-blue.svg'
 import Image from 'next/image';
 import AliceCarousel from 'react-alice-carousel';
+import { useRouter } from 'next/navigation';
 
 type Tool = {
     id: number;
@@ -38,6 +39,11 @@ const OurTools: React.FC = () => {
     const [selectedCategory, setSelectedCategory] = useState<string>(toolCategories[0]);
     const [selectedTool, setSelectedTool] = useState<string>('');
 
+    const router = useRouter();
+  const navigateTo = (toolName: string): void => {
+    router.push(toolName.split(' ').join('-').toLowerCase());
+  };
+
     useEffect(() => {
         const toolsInCategory = Object.keys(typedToolCategory[selectedCategory]);
         if (toolsInCategory.length > 0) {
@@ -64,7 +70,7 @@ const OurTools: React.FC = () => {
                         <h5 className='font-bold text-base sm:text-xl lg:text-2xl wow animate__animated animate__fadeInUp'>{item.toolName || 'Tool Name'}</h5>
                         <span className='text-xs sm:text-sm lg:text-base mx-2 sm:mx-3 wow animate__animated animate__fadeInUp'>{item.description || 'Description not available.'}</span>
                     </div>
-                    <button className='bg-custom-effect hover:scale-105 transition-custom py-2 sm:py-3 px-4 sm:px-6 rounded-lg w-32 sm:w-44 z-50 wow animate__animated animate__fadeInUp text-white font-bold text-xs sm:text-sm lg:text-base'>Use Tool</button>
+                    <button  className='bg-custom-effect hover:scale-105 transition-custom py-2 sm:py-3 px-4 sm:px-6 rounded-lg w-32 sm:w-44 z-50 wow animate__animated animate__fadeInUp text-white font-bold text-xs sm:text-sm lg:text-base'>Use Tool</button>
                 </div>
                 <div className='w-36 h-36 p-2 flex justify-center items-center bg-white border-gradient !rounded-full absolute top-1 left-1/2 transform -translate-x-1/2 -translate-y-1/2'>
                     <Image src={item.icon} alt='icon' width={88} height={88} />
@@ -112,7 +118,7 @@ const OurTools: React.FC = () => {
                                 <h5 className='font-bold text-2xl wow animate__animated animate__fadeInUp'>{selectedToolData.toolName || 'Tool Name'}</h5>
                                 <span className='text-base mx-3 wow animate__animated animate__fadeInUp'>{selectedToolData.description || 'Description not available.'}</span>
                             </div>
-                            <button className='bg-custom-effect hover:scale-105 transition-custom py-3 px-6 rounded-lg w-44 z-50 wow animate__animated animate__fadeInUp text-white font-bold'>Use Tool</button>
+                            <button onClick={() => navigateTo(selectedToolData.toolName)} className='bg-custom-effect hover:scale-105 transition-custom py-3 px-6 rounded-lg w-44 z-50 wow animate__animated animate__fadeInUp text-white font-bold'>Use Tool</button>
                         </div>
                         <div className='w-36 h-36 flex justify-center items-center bg-white border-gradient !rounded-full absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2'>
                             <Image src={selectedToolData.icon} alt='icon' width={86} height={100} />

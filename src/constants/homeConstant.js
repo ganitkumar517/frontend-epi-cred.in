@@ -379,9 +379,9 @@ export const toolCategory = {
             "description": "Calculate your EMI (Equated Monthly Installment).",
             "navigate": "/emi-calculator"
         },
-        "Bank Comparison": {
+        "Bank Comparison Tool": {
             "id": 6,
-            "toolName": "Bank Comparison",
+            "toolName": "Bank Comparison Tool",
             "screenshotImage": "bank_comparison_screenshot.png",
             "styleClassName": "bank-comparison",
             "icon": "/tools/our-tools/bank-comparison.svg",

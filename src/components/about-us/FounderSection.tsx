@@ -1,5 +1,7 @@
 import React from 'react'
 import Heading from './Heading'
+import Founder from '../../../public/country-image/Founder.svg'
+import Founders from '../../../public/country-image/Founders.svg'
 import Highlighter from '../../../public/about/vector/founder-section-highlighter.svg'
 import Image from 'next/image'
 export default function FounderSection() {
@@ -9,10 +11,9 @@ export default function FounderSection() {
                 <Heading startText={"Meet Our"} endText={"Founders"} HighLighterComponent={""} />
             </div>
             <div className='flex gap-12'>
-                <div className=' bg-primary-50 rounded-3xl w-[450px] h-[400px]'>
-                </div>
-                <div className=' bg-primary-50 rounded-3xl w-[450px] h-[400px]'>
-                </div>
+            <Image src={Founders} alt="founders" className='object-fill'/>
+               <Image src={Founder} alt="founder"/>
+                
             </div>
         </section>
     )

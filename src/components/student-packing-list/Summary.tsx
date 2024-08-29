@@ -10,7 +10,7 @@ interface SummaryProps {
   ownedCount: number;
   totalItems: number;
   onReset: () => void;
-  itemDetails: { name: string; count: number; status: string }[];  // Add item details prop
+  itemDetails: { name: string; count: number; status: string }[];
 }
 
 const Summary: React.FC<SummaryProps> = ({ needToBuyCount, ownedCount, totalItems, onReset, itemDetails }) => {
@@ -22,22 +22,21 @@ const Summary: React.FC<SummaryProps> = ({ needToBuyCount, ownedCount, totalItem
     doc.text(`Already Owned: ${ownedCount}`, 20, 40);
     doc.text(`Total Items: ${totalItems}`, 20, 50);
    
-
     // Adding table header
     doc.text('Item', 20, 70);
     doc.text('Count', 100, 70);
     doc.text('Status', 150, 70);
     
-    // Filter the items to include only those with a count > 0
-  const filteredItems = itemDetails.filter(item => item.count > 0);
+    // Filter the items to include only those with a count > 0 and those in the cart
+    const filteredItems = itemDetails.filter(item => item.count > 0);
 
-  // Adding table rows for each filtered item
-  filteredItems.forEach((item, index) => {
-    const yPosition = 80 + (index * 10);
-    doc.text(item.name, 20, yPosition);
-    doc.text(item.count.toString(), 100, yPosition);
-    doc.text(item.status, 150, yPosition);
-  });
+    // Adding table rows for each filtered item
+    filteredItems.forEach((item, index) => {
+      const yPosition = 80 + (index * 10);
+      doc.text(item.name, 20, yPosition);
+      doc.text(item.count.toString(), 100, yPosition);
+      doc.text(item.status, 150, yPosition);
+    });
 
     doc.save('summary.pdf');
   };

@@ -9,6 +9,9 @@ export const dashboardApi = createApi({
         baseUrl: baseURl || "https://api.epicred.in/api/v1",
         prepareHeaders: prepareAuthHeaders,
     }),
+    tagTypes: [
+        'userData',
+    ],
     endpoints: (builder) => ({
         login: builder.mutation({
             query: (body) => ({
@@ -18,12 +21,38 @@ export const dashboardApi = createApi({
             }),
         }),
         getUserProfileDetail: builder.query({
-            query:()=>({
+            query: () => ({
                 method: "get",
                 url: '/user/get-user-data'
             }),
+            transformResponse: (res: any) => res.data,
+            providesTags: ['userData'],
+        }),
+        createPersonalDetail: builder.mutation({
+            query: (body) => ({
+                method: 'post',
+                url: '/user/create-personal-details',
+                body,
+            }),
+            invalidatesTags: ['userData'],
+        }),
+        editProfilePic: builder.mutation({
+            query: (body) => ({
+                method: 'post',
+                url: '/user/update-profile-pic',
+                body,
+            }),
+            invalidatesTags: ['userData'],
+        }),
+        createAcademicDetail: builder.mutation({
+            query: (body) => ({
+                method: 'post',
+                url: '/user/create-acadmic-details',
+                body,
+            }),
+            invalidatesTags: ['userData'],
         })
     }),
 });
 
-export const { useLoginMutation, useGetUserProfileDetailQuery } = dashboardApi;
+export const { useLoginMutation, useGetUserProfileDetailQuery, useCreatePersonalDetailMutation, useEditProfilePicMutation, useCreateAcademicDetailMutation } = dashboardApi;

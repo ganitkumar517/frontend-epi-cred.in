@@ -1,15 +1,16 @@
 'use client'
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
 import { Box, Tab, Tabs, TextField, Grid, FormControl, Select, MenuItem } from '@mui/material';
 import EditIcon from '../../../../public/dashboard/lucide_edit.svg'
 import Image from 'next/image';
+import dayjs from 'dayjs';
+import { useCreateAcademicDetailMutation, useCreatePersonalDetailMutation } from '@/store/api/dashboardApi';
 
 
 const validationSchemaPersonal = Yup.object({
-    firstName: Yup.string().required('Required'),
-    surname: Yup.string().required('Required'),
+    name: Yup.string().required('Required'),
     email: Yup.string().email('Invalid email format').required('Required'),
     pincode: Yup.string().required('Required'),
     phoneNumber: Yup.string().required('Required'),
@@ -22,6 +23,7 @@ const validationSchemaPersonal = Yup.object({
 const validationSchemaAcademic = Yup.object({
     admissionStatus: Yup.string().required('Required'),
     previousDegreeMarks: Yup.number().required('Required').min(0).max(100),
+    previousDegreeName: Yup.string().required('Required'),
     courseType: Yup.string().required('Required'),
     university: Yup.string().required('Required'),
     courseDuration: Yup.number().required('Required').min(1),
@@ -40,48 +42,95 @@ const currencies: Currency[] = [
     // Add more currencies as needed
 ];
 
+interface PersonalFormValues {
+    name: string;
+    email: string;
+    pincode: string;
+    phoneNumber: string;
+    dateOfBirth: string;
+    gender: string;
+    educationLevel: string;
+    country: string;
+}
 
-const DetailForm = () => {
+interface AcademicFormValues {
+    admissionStatus: string;
+    previousDegreeMarks: string;
+    previousDegreeName: string;
+    courseType: string;
+    university: string;
+    courseDuration: string;
+    courseName: string;
+    aptitudeExam: string;
+    languageExam: string;
+}
+
+interface ProfileFormProps {
+    personalInitialData?: PersonalFormValues;
+    academicInitialData?: AcademicFormValues;
+    profileData: any;
+}
+
+const DetailForm = ({ personalInitialData, academicInitialData, profileData }: ProfileFormProps) => {
     const [tabValue, setTabValue] = useState(0);
     const [countryCode, setCountryCode] = React.useState<string>('IN');
     const [editMode, setEditMode] = useState(false);
-
+    const [editPersonalDetails, { isLoading: profileDetailsLoading }] = useCreatePersonalDetailMutation();
+    const [editAcademicDetails, { isLoading: academicDetailsLoading }] = useCreateAcademicDetailMutation();
     const handleTabChange = (event: React.SyntheticEvent, newValue: number) => {
         setTabValue(newValue);
     };
 
-    const formikPersonal = useFormik({
-        initialValues: {
-            firstName: 'Rahul',
-            surname: 'Sharma',
-            email: 'rahulsharma12@gmail.com',
-            pincode: '123456, Gurugram, Haryana',
-            phoneNumber: '+91 8700021754',
-            dateOfBirth: '2001-07-14',
+    const personalInitialValues = useMemo(() => {
+        const defaultPersonalValues = {
+            name: '',
+            email: '',
+            pincode: '',
+            phoneNumber: '',
+            dateOfBirth: '',
             gender: 'Male',
             educationLevel: 'Graduate',
             country: 'India',
-        },
+        };
+        return personalInitialData ? personalInitialData : defaultPersonalValues;
+    }, [personalInitialData]);
+
+    // Memoize initial values for academic form
+    const academicInitialValues = useMemo(() => {
+        const defaultAcademicValues = {
+            admissionStatus: 'Offer letter pending',
+            previousDegreeMarks: '',
+            previousDegreeName: '',
+            courseType: '',
+            university: '',
+            courseDuration: '',
+            courseName: '',
+            aptitudeExam: 'Not taken',
+            languageExam: 'Not taken',
+        };
+        return academicInitialData ? academicInitialData : defaultAcademicValues;
+    }, [academicInitialData]);
+
+
+    const formikPersonal = useFormik({
+        initialValues: personalInitialValues,
         validationSchema: validationSchemaPersonal,
         onSubmit: (values) => {
             console.log(values);
+            editPersonalDetails(values)
+                .then((res) => console.log(res))
+                .catch((err) => console.log(err))
         },
     });
 
     const formikAcademic = useFormik({
-        initialValues: {
-            admissionStatus: 'Offer letter pending',
-            previousDegreeMarks: '72',
-            courseType: 'Management',
-            university: 'Harvard University',
-            courseDuration: '2',
-            courseName: 'Business & Management',
-            aptitudeExam: 'Not taken',
-            languageExam: 'Not taken',
-        },
+        initialValues: academicInitialValues,
         validationSchema: validationSchemaAcademic,
         onSubmit: (values) => {
             console.log(values);
+            editAcademicDetails(values)
+                .then((res) => console.log(res))
+                .catch((err) => console.log(err))
         },
     });
 
@@ -96,7 +145,6 @@ const DetailForm = () => {
         </MenuItem>
 
     );
-
     return (
         <div className='my-8 mb-12'>
             <div>
@@ -109,45 +157,29 @@ const DetailForm = () => {
                         <Image src={EditIcon} alt='editIcon' />
                     </div>
                     <div>
-                        <span className='text-[#E6E6E6] font-sarabun'>last updated: <span className='text-[#969696]'>29/04/24</span></span>
+                        <span className='text-[#E6E6E6] font-sarabun'>last updated: <span className='text-[#969696]'>{dayjs(profileData?.updatedAt).format('DD/MM/YY')}</span></span>
                     </div>
                 </div>
                 {tabValue === 0 && (
                     <Box component="form" className='detailForm' onSubmit={formikPersonal.handleSubmit} sx={{ mt: 3 }}>
                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px' }}>
-                            <div style={{ flex: '0 0 calc(50% - 8px)', flexDirection: "row", display: "flex", gap: "12px" }}>
-                                <div className='w-full'>
-                                    <label htmlFor="firstName">First Name</label>
-                                    <TextField
-                                        disabled={!editMode}
-                                        fullWidth
-                                        id="firstName"
-                                        name="firstName"
-                                        value={formikPersonal.values.firstName}
-                                        onChange={formikPersonal.handleChange}
-                                        error={formikPersonal.touched.firstName && Boolean(formikPersonal.errors.firstName)}
-                                        helperText={formikPersonal.touched.firstName && formikPersonal.errors.firstName}
-                                    />
-                                </div>
-                                <div className='w-full'>
-                                    <label htmlFor="surname">Surname</label>
-                                    <TextField
-                                        disabled={!editMode}
-                                        fullWidth
-                                        id="surname"
-                                        name="surname"
-                                        value={formikPersonal.values.surname}
-                                        onChange={formikPersonal.handleChange}
-                                        error={formikPersonal.touched.surname && Boolean(formikPersonal.errors.surname)}
-                                        helperText={formikPersonal.touched.surname && formikPersonal.errors.surname}
-                                    />
-                                </div>
+                            <div style={{ flex: '0 0 calc(50% - 8px)' }}>
+                                <label htmlFor="name">Full Name</label>
+                                <TextField
+                                    disabled={!editMode}
+                                    fullWidth
+                                    id="name"
+                                    name="name"
+                                    value={formikPersonal.values.name}
+                                    onChange={formikPersonal.handleChange}
+                                    error={formikPersonal.touched.name && Boolean(formikPersonal.errors.name)}
+                                    helperText={formikPersonal.touched.name && formikPersonal.errors.name}
+                                />
                             </div>
-
                             <div style={{ flex: '0 0 calc(50% - 8px)' }}>
                                 <label htmlFor="email">Email</label>
                                 <TextField
-                                    disabled={!editMode}
+                                    disabled={true}
                                     fullWidth
                                     id="email"
                                     name="email"
@@ -202,6 +234,7 @@ const DetailForm = () => {
                                     </Grid>
                                 </div>
                             </div>
+
                             <div style={{ flex: '0 0 calc(50% - 8px)' }}>
                                 <label htmlFor="dateOfBirth">Date of Birth</label>
                                 <TextField
@@ -276,19 +309,8 @@ const DetailForm = () => {
                 {tabValue === 1 && (
                     <Box component="form" className='detailForm' onSubmit={formikAcademic.handleSubmit} sx={{ mt: 3 }}>
                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px' }}>
-                            <div style={{ flex: '0 0 calc(50% - 8px)' }}>
-                                <label htmlFor="admissionStatus">Admission Status</label>
-                                <TextField
-                                    disabled={!editMode}
-                                    fullWidth
-                                    id="admissionStatus"
-                                    name="admissionStatus"
-                                    value={formikAcademic.values.admissionStatus}
-                                    onChange={formikAcademic.handleChange}
-                                    error={formikAcademic.touched.admissionStatus && Boolean(formikAcademic.errors.admissionStatus)}
-                                    helperText={formikAcademic.touched.admissionStatus && formikAcademic.errors.admissionStatus}
-                                />
-                            </div>
+
+
                             <div style={{ flex: '0 0 calc(50% - 8px)' }}>
                                 <label htmlFor="previousDegreeMarks">Previous Degree Marks (%)</label>
                                 <TextField
@@ -302,6 +324,39 @@ const DetailForm = () => {
                                     helperText={formikAcademic.touched.previousDegreeMarks && formikAcademic.errors.previousDegreeMarks}
                                 />
                             </div>
+
+                            <div style={{ flex: '0 0 calc(50% - 8px)' }}>
+                                <label htmlFor="previousDegreeMarks">Previous Degree Name</label>
+                                <TextField
+                                    disabled={!editMode}
+                                    fullWidth
+                                    id="previousDegreeName"
+                                    name="previousDegreeName"
+                                    value={formikAcademic.values.previousDegreeName}
+                                    onChange={formikAcademic.handleChange}
+                                    error={formikAcademic.touched.previousDegreeName && Boolean(formikAcademic.errors.previousDegreeName)}
+                                    helperText={formikAcademic.touched.previousDegreeName && formikAcademic.errors.previousDegreeName}
+                                />
+                            </div>
+
+                            <div style={{ flex: '0 0 calc(50% - 8px)' }}>
+                                <label htmlFor="admissionStatus">Admission Status</label>
+                                <TextField
+                                    disabled={!editMode}
+                                    fullWidth
+                                    select
+                                    id="admissionStatus"
+                                    name="admissionStatus"
+                                    value={formikAcademic.values.admissionStatus || "Waiting for the offer letter"}
+                                    onChange={formikAcademic.handleChange}
+                                    error={formikAcademic.touched.admissionStatus && Boolean(formikAcademic.errors.admissionStatus)}
+                                    helperText={formikAcademic.touched.admissionStatus && formikAcademic.errors.admissionStatus}
+                                >
+                                    <MenuItem value="Waiting for the offer letter">Waiting for the offer letter</MenuItem>
+                                    <MenuItem value="offer letter Approve">offer letter Approve</MenuItem>
+                                </TextField>
+                            </div>
+
                             <div style={{ flex: '0 0 calc(50% - 8px)' }}>
                                 <label htmlFor="courseType">Course Type</label>
                                 <TextField

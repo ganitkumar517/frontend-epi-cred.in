@@ -38,7 +38,7 @@ const CheckoutResources = () => {
 
   return (
     <div className='flex flex-col justify-center items-center mt-16'>
-        <h1 className='text-[36px] text-[#3A3A3A]'>Checkout Free Resources</h1>
+        <h1 className='text-[36px] text-[#3A3A3A] font-bold'>Checkout <span className='text-gradient'>Free Resources</span></h1>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-2 mt-10">
       {cardData.map((card) => (
         <div key={card.id} className="bg-white  ">

@@ -58,7 +58,7 @@ const JoinUs = () => {
 
   return (
     <div className='flex flex-col justify-center items-center mt-20'>
-        <h1 className='text-[36px] text-[#3A3A3A]'>Why Join Us?</h1>
+        <h1 className='text-[36px] text-[#3A3A3A] font-bold'>Why <span className='text-gradient'>Join Us?</span> </h1>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-10 px-20">
       {cardData.map((card) => (
         <div key={card.id} className="bg-white flex flex-col justify-center items-center text-center align-middle">

@@ -15,7 +15,7 @@ export default function Banner() {
             
                 <div className=' '>
                     <h1 className="text-3xl font-bold  mb-3 text-[#02347D]">Your Trusted Partner In</h1>
-                    <p className='text-gradient text-gradient  text-[74px] font-bold leading-[66px]'>Educational <br/>Finance</p>
+                    <p className='text-gradient text-gradient  text-7xl font-bold leading-[66px]'>Educational <br/>Finance</p>
                 </div>
                 <div className="flex items-center gap-4 mt-8 w-[500px] ">
                     <div className={`${imagesData[0].className}`}>

@@ -3,7 +3,7 @@ import React, { useState } from 'react'
 import { sideBarRoute } from './sidebarRoute';
 import Image from 'next/image';
 import Logo from '../../../../public/dashboard/mobile-logo.svg'
-import LogoutIcon from '../../../../public/dashboard/logout.svg'
+import GlobeIcon from '../../../../public/dashboard/golder-world-icon.svg'
 import { usePathname, useRouter } from 'next/navigation';
 
 export default function SideBarNav({ children }: { children: React.ReactNode }) {
@@ -35,9 +35,9 @@ export default function SideBarNav({ children }: { children: React.ReactNode }) 
                             ))}
                     </div>
                 </div>
-                <div className='flex justify-start w-full text-[#FFFFFF80] gap-2 pl-2'>
-                    <Image src={LogoutIcon} alt='icons' width={20} height={20} className='text-[#FFFFFF80]' />
-                    Logout
+                <div className='flex justify-start item-center gap-2 text-sm font-bold community-gradient whitespace-nowrap w-52 absolute bottom-10 pl-6 cursor-pointer' >
+                    <Image src={GlobeIcon} alt='icons' width={20} height={20} className='' />
+                    Explore Community
                 </div>
             </div>
             <div className='flex-grow ml-80 mt-6'>

@@ -61,7 +61,13 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
         console.log(res);
         if (res?.data?.token) {
           localStorage.setItem("token", res?.data?.token);
-          router.push("/dashboard");
+          localStorage.setItem('userImage', res?.data?.user?.profilePicUrl)
+          localStorage.setItem('user', JSON.stringify(res?.data))
+          if (!res?.data?.user?.personalDetails && !res?.data?.user?.acadmicDetails) {
+            router.push('/dashboard/profile')
+          } else {
+            router.push("/dashboard");
+          }
         }
       })
       .catch((error) => console.log(error));

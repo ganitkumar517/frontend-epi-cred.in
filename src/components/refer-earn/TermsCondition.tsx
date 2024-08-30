@@ -3,7 +3,7 @@ import React from 'react'
 const TermsAndConditions = () => {
   return (
     <div className='flex flex-col justify-center items-center mt-20'>
-     <h1 className='text-[36px] font-bold text-[#02347D]'>Terms and Conditions</h1>
+     <h1 className='text-4xl font-bold text-[#02347D]'>Terms and Conditions</h1>
      <div className='flex flex-col  mx-28'>
       <ul className=" list-disc space-y-4 text-gray-800 mt-10">
         <li className='list-inside list-none  '></li>

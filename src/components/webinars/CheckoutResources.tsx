@@ -14,7 +14,7 @@ const CheckoutResources = () => {
           title: 'Watch',
           description: 'Watch our Youtube channel to see how we help students to get educational loans very easily.',
           link: '#',
-          readText: 'view Youtube',
+          readText: 'View Youtube',
         },
         {
           id: 2,
@@ -23,7 +23,7 @@ const CheckoutResources = () => {
           title: 'Read',
           description: 'Join our webinars to learn about the best practices for securing educational loans.',
           link: '#',
-          readText: 'read Blogs',
+          readText: 'Read Blogs',
         },
         {
           id: 3,
@@ -32,13 +32,13 @@ const CheckoutResources = () => {
           title: 'Use',
           description: 'Explore various loan options tailored to your needs and find the best one.',
           link: '#',
-          readText: 'use tools',
+          readText: 'Use tools',
         },
       ];  
 
   return (
     <div className='flex flex-col justify-center items-center mt-16'>
-        <h1 className='text-[32px]'>Checkout Free Resources</h1>
+        <h1 className='text-4xl text-[#3A3A3A] font-bold'>Checkout <span className='text-gradient'>Free Resources</span></h1>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-2 mt-10">
       {cardData.map((card) => (
         <div key={card.id} className="bg-white  ">
@@ -51,9 +51,9 @@ const CheckoutResources = () => {
               className="w-[330px] h-[220px]  object-cover"
             />
             <a href={card.link}>
-              <h5 className="text-2xl font-bold tracking-tight text-[#3A3A3A]">{card.title}</h5>
+              <h5 className="text-3xl font-bold tracking-tight text-[#3A3A3A]">{card.title}</h5>
             </a>
-            <p className="px-20 font-normal text-xs text-center text-[#3A3A3A]">
+            <p className="px-16 font-normal text-sm text-center text-[#3A3A3A]">
               {card.description}
             </p>
             <a

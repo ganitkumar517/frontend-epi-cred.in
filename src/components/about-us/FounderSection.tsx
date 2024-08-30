@@ -17,8 +17,8 @@ export default function FounderSection() {
                  <Image src={Founder} alt="founder" width={320} height={350}/>
                  <div className='flex justify-between px-3 pt-3'>
                     <div>
-                    <p className='text-[#02347D] text-[24px] font-bold'>Prabhnoor Singh</p>
-                    <p className='text-[#3A3A3A] text-[20px]'>Founder & CEO</p>
+                    <p className='text-[#02347D] text-2xl font-bold'>Prabhnoor Singh</p>
+                    <p className='text-[#3A3A3A] text-xl'>Founder & CEO</p>
                     <p></p>
                     </div>
                    <LinkedIn className='text-[#0077B5] w-[28px] h-[28px] mt-4'/>
@@ -36,8 +36,8 @@ Epicred is set to revolutionize the way students secure education loans, offerin
                  <Image src={Founders} alt="founder" width={315} height={345} className='px-3'/>
                  <div className='flex justify-between px-3 pt-2'>
                     <div>
-                    <p className='text-[#02347D] text-[24px] font-bold'>Simran Jakhar</p>
-                    <p className='text-[#3A3A3A] text-[20px]'>Co-Founder</p>
+                    <p className='text-[#02347D] text-2xl font-bold'>Simran Jakhar</p>
+                    <p className='text-[#3A3A3A] text-xl'>Co-Founder</p>
                     <p></p>
                     </div>
                    <LinkedIn className='text-[#0077B5] w-[28px] h-[28px] mt-4'/>

@@ -35,7 +35,7 @@ export default function Banner() {
     return (
         <div className='flex items-center justify-evenly'>
             <div className='w-1/2 flex  flex-col'>
-                <h1 className='text-gradient text-[65px] font-bold'>Students<br/> <span className='whitespace-nowrap'>Conference 2024</span></h1>
+                <h1 className='text-gradient text-6xl font-bold'>Students<br/> <span className='whitespace-nowrap'>Conference 2024</span></h1>
                 <div className='flex items-center gap-4 font-bold'>
                     <span className='flex flex-col items-center mt-7 text-6xl text-[#02347D]'>{timeLeft.days}<span className='text-xl'>Days</span></span>
                     <span className='text-6xl text-[#02347D]'>:</span>

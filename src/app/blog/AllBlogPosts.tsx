@@ -6,8 +6,8 @@ import CallMadeIcon from '@mui/icons-material/CallMade';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import { useRouter } from 'next/navigation';
-import { useGetAllBlogQuery } from '@/store/Api';
 import { formatDate } from '@/utils/formatDate';
+import { useGetAllBlogQuery } from '@/store/api/blogApi';
 
 interface ISelectedChips {
     id: string,

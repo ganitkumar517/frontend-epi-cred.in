@@ -14,7 +14,7 @@ import {
     IconButton
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
-import { useContactFormMutation } from '@/store/Api';
+import { useContactFormMutation } from '@/store/api/homeApi';
 
 // Mocked currencies data
 const currencies = [

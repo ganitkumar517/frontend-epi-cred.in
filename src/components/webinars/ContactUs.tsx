@@ -16,7 +16,7 @@ const ContactUs = () => {
         <div className='py-10 relative flex flex-col items-center my-36'>
             <div className=' absolute -top-16'>
                 <div className='bg-white px-14 rounded-xl pb-10 w-full flex justify-center items-center p-3 gap-12 mt-8'>
-                    <p className='text-[30px] text-[#101828]'>Contact us today to schedule a session and<br /> start living the life you want.</p>
+                    <p className='text-3xl text-[#101828]'>Contact us today to schedule a session and<br /> start living the life you want.</p>
                     <div className='flex gap-3'>
                         <form className="max-w-sm mx-auto ">
                             <p>Mobile Number </p>
@@ -99,7 +99,7 @@ const ContactUs = () => {
                                         </li>
                                     </ul>
                                 </div>
-                                <label className="mb-2 text-sm font-medium text-gray-900 sr-only dark:text-white">Phone number:</label>
+                                <label className="mb-2 text-sm font-medium text-gray-900 sr-only ">Phone number:</label>
                                 <div className="relative w-full">
                                     <input type="phone" id="phone-input" className="block p-2.5 w-full z-20 text-sm text-gray-900 bg-gray-50 rounded-e-full border-s-0 border border-gray-300 outline-none" required />
                                 </div>
@@ -120,7 +120,7 @@ const ContactUs = () => {
             <div className='bg-[#02347D] w-full pt-10'>
                 <div className='flex justify-between py-20 px-36 mt-8 '>
                     <div className='text-white '>
-                        <h1 className='text-[60px]'>Friday, 19th March</h1>
+                        <h1 className='text-6xl'>Friday, 19th March</h1>
                         <p className='font-semibold pb-2 px-1'>5:00 PM (IST)</p>
                         <div className="relative inline-block">
       <button 
@@ -143,7 +143,7 @@ const ContactUs = () => {
     </div>
                     </div>
                     <div className='text-white '>
-                        <h1 className='text-[64px]'>Online on Zoom</h1>
+                        <h1 className='text-6xl'>Online on Zoom</h1>
                         <p className=''>Link will be shared before the event</p>
                     </div>
                 </div>

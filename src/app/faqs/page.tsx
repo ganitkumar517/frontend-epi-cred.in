@@ -3,8 +3,8 @@ import Footer from '@/components/common/Footer'
 import React, { useEffect, useState } from 'react'
 import { faqCategory } from '../../constants/homeConstant';
 import FAQAccordions from './FAQAccordians';
-import { useGetFaqsMutation } from '@/store/Api';
 import Nav from '@/components/common/Nav';
+import { useGetFaqsMutation } from '@/store/api/homeApi';
 
 
 const page = () => {

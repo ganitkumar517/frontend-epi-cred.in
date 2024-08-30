@@ -1,14 +1,13 @@
-"use client";
 import { configureStore } from "@reduxjs/toolkit";
 import { setupListeners } from "@reduxjs/toolkit/query";
-import { EpiCred } from "./Api";
+import { apiReducers, apiMiddleware } from "./api";
 
 export const store = configureStore({
   reducer: {
-    [EpiCred.reducerPath]: EpiCred.reducer,
+    ...apiReducers,
   },
   middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware().concat(EpiCred.middleware),
+    getDefaultMiddleware().concat(...apiMiddleware),
 });
 
 setupListeners(store.dispatch);

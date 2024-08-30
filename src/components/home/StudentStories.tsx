@@ -11,7 +11,7 @@ import PlayIcon from '../../../public/vectors/playIcon.svg';
 import DoubleCotIcon from '../../../public/vectors/doubleCotIcon.svg';
 import CircleHighlighter from '../../../public/vectors/Circles.svg';
 import { ArrowBackIos, ArrowForwardIos } from '@mui/icons-material';
-import { useGetAllTestimonialsQuery } from '@/store/Api';
+import { useGetAllTestimonialsQuery } from '@/store/api/homeApi';
 
 interface review {
     studentName: string,

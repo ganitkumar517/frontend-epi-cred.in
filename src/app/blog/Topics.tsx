@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from 'react';
 import { Chip, ChipProps } from '@mui/material';
 import CheckIcon from '@mui/icons-material/Check';
-import { useGetAllTopicQuery } from "@/store/Api";
+import { useGetAllTopicQuery } from '@/store/api/blogApi';
 
 interface ISelectedChips {
     id: string,

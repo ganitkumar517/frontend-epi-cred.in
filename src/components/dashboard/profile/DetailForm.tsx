@@ -64,11 +64,16 @@ interface AcademicFormValues {
     aptitudeExam: string;
     languageExam: string;
 }
-
+interface ProfileDetail {
+    name: string,
+    email: string,
+    phoneNumber: string,
+    updatedAt: string,
+}
 interface ProfileFormProps {
     personalInitialData?: PersonalFormValues;
     academicInitialData?: AcademicFormValues;
-    profileData: any;
+    profileData?: ProfileDetail;
 }
 
 const DetailForm = ({ personalInitialData, academicInitialData, profileData }: ProfileFormProps) => {
@@ -83,10 +88,10 @@ const DetailForm = ({ personalInitialData, academicInitialData, profileData }: P
 
     const personalInitialValues = useMemo(() => {
         const defaultPersonalValues = {
-            name: '',
-            email: '',
+            name: profileData?.name || '',
+            email: profileData?.email || '',
             pincode: '',
-            phoneNumber: '',
+            phoneNumber: profileData?.phoneNumber || '',
             dateOfBirth: '',
             gender: 'Male',
             educationLevel: 'Graduate',

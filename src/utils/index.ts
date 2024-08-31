@@ -35,7 +35,7 @@ const logOut = (): void => {
         localStorage.removeItem("token");
         localStorage.removeItem("userImage");
         localStorage.removeItem("user");
-        window.location.reload();
+        window.location.href = "/auth"
     }
 };
 

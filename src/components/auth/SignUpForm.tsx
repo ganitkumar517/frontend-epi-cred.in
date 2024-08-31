@@ -85,7 +85,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ setType }) => {
   );
 
   const handleGoogleSignup = () => {
-    window.location.href = "http://localhost:4000/api/v1/auth/google/callback";
+    window.location.href = `${process.env.NEXT_PUBLIC_BASE_URL}/auth/google/callback`;
   };
 
   return (

@@ -93,7 +93,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
   }
 
   const handleGoogleLogin = () => {
-    window.location.href = "http://localhost:4000/api/v1/auth/google";
+    window.location.href = `${process.env.NEXT_PUBLIC_BASE_URL}/auth/google`;
   };
 
   return (

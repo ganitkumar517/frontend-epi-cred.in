@@ -11,7 +11,7 @@ import { useCreateAcademicDetailMutation, useCreatePersonalDetailMutation } from
 
 const validationSchemaPersonal = Yup.object({
     name: Yup.string().required('Required'),
-    email: Yup.string().email('Invalid email format').required('Required'),
+    email: Yup.string().email('Invalid email format'),
     pincode: Yup.string().required('Required'),
     phoneNumber: Yup.string().required('Required'),
     dateOfBirth: Yup.date().required('Required'),
@@ -87,18 +87,28 @@ const DetailForm = ({ personalInitialData, academicInitialData, profileData }: P
     };
 
     const personalInitialValues = useMemo(() => {
+        console.log(profileData, "this is data")
         const defaultPersonalValues = {
             name: profileData?.name || '',
             email: profileData?.email || '',
             pincode: '',
             phoneNumber: profileData?.phoneNumber || '',
             dateOfBirth: '',
-            gender: 'Male',
+            gender: 'male',
             educationLevel: 'Graduate',
             country: 'India',
         };
-        return personalInitialData ? personalInitialData : defaultPersonalValues;
-    }, [personalInitialData]);
+        if (personalInitialData && typeof personalInitialData === 'object') {
+            return {
+                ...personalInitialData,  // Merge the personalInitialData fields
+                name: profileData?.name || '',
+                email: profileData?.email || '',
+                phoneNumber: profileData?.phoneNumber || '',
+            };
+        }
+
+        return defaultPersonalValues;
+    }, [personalInitialData, profileData]);
 
     // Memoize initial values for academic form
     const academicInitialValues = useMemo(() => {
@@ -120,10 +130,14 @@ const DetailForm = ({ personalInitialData, academicInitialData, profileData }: P
     const formikPersonal = useFormik({
         initialValues: personalInitialValues,
         validationSchema: validationSchemaPersonal,
+        enableReinitialize: true,
         onSubmit: (values) => {
             console.log(values);
             editPersonalDetails(values)
-                .then((res) => console.log(res))
+                .then((res) => {
+                    console.log(res)
+                    setEditMode(!editMode)
+                })
                 .catch((err) => console.log(err))
         },
     });
@@ -131,10 +145,14 @@ const DetailForm = ({ personalInitialData, academicInitialData, profileData }: P
     const formikAcademic = useFormik({
         initialValues: academicInitialValues,
         validationSchema: validationSchemaAcademic,
+        enableReinitialize: true,
         onSubmit: (values) => {
             console.log(values);
             editAcademicDetails(values)
-                .then((res) => console.log(res))
+                .then((res) => {
+                    console.log(res)
+                    setEditMode(!editMode)
+                })
                 .catch((err) => console.log(err))
         },
     });
@@ -248,7 +266,7 @@ const DetailForm = ({ personalInitialData, academicInitialData, profileData }: P
                                     id="dateOfBirth"
                                     name="dateOfBirth"
                                     type="date"
-                                    value={formikPersonal.values.dateOfBirth}
+                                    value={formikPersonal.values.dateOfBirth ? dayjs(formikPersonal.values.dateOfBirth).format('YYYY-MM-DD') : ''}
                                     onChange={formikPersonal.handleChange}
                                     error={formikPersonal.touched.dateOfBirth && Boolean(formikPersonal.errors.dateOfBirth)}
                                     helperText={formikPersonal.touched.dateOfBirth && formikPersonal.errors.dateOfBirth}
@@ -266,8 +284,9 @@ const DetailForm = ({ personalInitialData, academicInitialData, profileData }: P
                                     error={formikPersonal.touched.gender && Boolean(formikPersonal.errors.gender)}
                                 // helperText={formikPersonal.touched.gender && formikPersonal.errors.gender}
                                 >
-                                    <MenuItem value={"Male"}>Male</MenuItem>
-                                    <MenuItem value={"Female"}>Female</MenuItem>
+                                    <MenuItem value={"male"}>male</MenuItem>
+                                    <MenuItem value={"female"}>female</MenuItem>
+                                    <MenuItem value={"other"}>other</MenuItem>
                                 </Select>
                             </div>
                             <div style={{ flex: '0 0 calc(50% - 8px)' }}>
@@ -307,7 +326,7 @@ const DetailForm = ({ personalInitialData, academicInitialData, profileData }: P
                         </div>
                         {editMode && (
                             <Box mt={4}>
-                                <button type="submit" className='bg-custom-effect text-white py-3 w-32 rounded-lg' onClick={() => setEditMode(!editMode)}>Submit</button>
+                                <button type="submit" className='bg-custom-effect text-white py-3 w-32 rounded-lg'>Submit</button>
                             </Box>)}
                     </Box>
                 )}
@@ -453,7 +472,7 @@ const DetailForm = ({ personalInitialData, academicInitialData, profileData }: P
                         </div>
                         {editMode && (
                             <Box mt={4}>
-                                <button type="submit" className='bg-custom-effect text-white py-3 w-32 rounded-lg' onClick={() => setEditMode(!editMode)}>Submit</button>
+                                <button type="submit" className='bg-custom-effect text-white py-3 w-32 rounded-lg'>Submit</button>
                             </Box>)}
                     </Box>
                 )}

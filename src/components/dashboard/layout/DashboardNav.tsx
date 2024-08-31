@@ -9,7 +9,6 @@ import { getAccessToken, getProfilePic, logOut } from '@/utils'
 import ProfilePic from '../../../../public/dashboard/profile-pic.jpeg';
 import Popper from '@mui/material/Popper';
 import Fade from '@mui/material/Fade';
-import Button from '@mui/material/Button';
 import { Box } from '@mui/material'
 
 interface JwtPayload {

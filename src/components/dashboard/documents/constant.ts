@@ -1,6 +1,6 @@
 // documentData.js
 export const documentData: { [category: string]: string[] } = {
-    "Academic": [
+    "academic": [
         "10th Certificate",
         "12th Certificate",
         "GRE/GMAT/SAT/ACT Score Card",
@@ -10,19 +10,19 @@ export const documentData: { [category: string]: string[] } = {
         "Graduation Certificate (optional)",
         "Bachelor’s Transcript (optional)"
     ],
-    "Student KYC": [
+    "student Kyc": [
         "PAN Card",
         "Aadhar Card (Front & Back)",
         "Passport Size Photo",
         "Passport (Front & Back)"
     ],
-    "Co-Applicant KYC": [
+    "co-Applicant Kyc": [
         "PAN Card",
         "Aadhar Card (Front & Back)",
         "Passport Size Photo",
         "Passport (Front & Back)"
     ],
-    "Financial": [
+    "financial": [
         "Six Months Bank Statement",
         "3 Years ITRs",
         "Salary Slips",

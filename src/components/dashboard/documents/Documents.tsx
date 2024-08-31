@@ -1,23 +1,45 @@
-'use client'
+'use client';
 import * as React from 'react';
 import DocumentsTabs from './DocumentTabs'; // Adjust path as necessary
 import { Box, FormControlLabel, Radio, RadioGroup, Button, Typography } from '@mui/material';
-import { documentData } from './constant'
+import { documentData } from './constant';
 import CloseIcon from '@mui/icons-material/Close';
 import DragAndDropFileUpload from '@/utils/DragAndDropFileUpload';
+import { useGetAllDocumentQuery, useUploadDocumentMutation } from '@/store/api/dashboardApi';
 
 const Documents = () => {
-    const categories = Object.keys(documentData)
+    const categories = Object.keys(documentData);
     const [selectedCategory, setSelectedCategory] = React.useState<string>(categories[0]);
     const [selectedOption, setSelectedOption] = React.useState<string>(documentData[selectedCategory][0]);
+    const [uploadFile, { isLoading: uploadLoading }] = useUploadDocumentMutation();
+    const { data, isLoading } = useGetAllDocumentQuery(null);
     const [file, setFile] = React.useState<any>();
+
     const handleFileUpload = (e: any) => {
         setFile(e.target.files[0]);
-    }
+        const formData = new FormData();
+        formData.append('file', e.target.files[0]);
+        formData.append('category', selectedCategory.split(' ').join(''));
+        formData.append('documentName', selectedOption);
 
-    console.log(file, "this is file")
+        uploadFile(formData)
+            .then((res) => {
+                console.log(res);
+                // Optionally refetch the document list after upload
+            })
+            .catch((err) => console.log(err));
+    };
+
+    React.useEffect(() => {
+        const selectedCategoryData = data?.data[selectedCategory] || [];
+        const foundDocument = selectedCategoryData.find(
+            (ele: any) => ele?.documentName === selectedOption
+        );
+        setFile(foundDocument); // Set the file if the document is found
+    }, [selectedCategory, selectedOption, JSON.stringify(data)]);
+
     return (
-        <Box sx={{ width: '100%', py: "44px", pr: "32px" }}>
+        <Box sx={{ width: '100%', py: '44px', pr: '32px' }}>
             <DocumentsTabs
                 categories={categories}
                 onChangeTab={(index) => setSelectedCategory(categories[index])}
@@ -26,25 +48,39 @@ const Documents = () => {
                 <div className='!font-sarabun font-bold text-xl'>Select and upload document</div>
                 <Box sx={{ display: 'flex', mt: 2 }}>
                     <Box sx={{ flex: 1 }}>
-                        <RadioGroup onChange={(e: any) => setSelectedOption(e.target.value)} value={selectedOption}>
+                        <RadioGroup
+                            onChange={(e: any) => setSelectedOption(e.target.value)}
+                            value={selectedOption}
+                        >
                             {documentData[selectedCategory].map((doc, index) => (
-                                <FormControlLabel key={index} value={doc} className='!font-sarabun' control={<Radio />} label={doc} />
+                                <FormControlLabel
+                                    key={index}
+                                    value={doc}
+                                    className='!font-sarabun'
+                                    control={<Radio />}
+                                    label={doc}
+                                />
                             ))}
                         </RadioGroup>
                     </Box>
-                    <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'flex-center', width: "590px" }}>
-                        {!file ?
+                    <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'flex-center', width: '590px' }}>
+                        {/* If the file exists, show it, otherwise show the uploader */}
+                        {!file ? (
                             <DragAndDropFileUpload onChange={handleFileUpload} type={".xlsx"} name='document' />
-                            : <div className='h-16 w-[590px] rounded-xl border border-neutral-200 mb-6 flex items-center justify-between px-4 text-[#3A3A3A]'>
-                                {file.name}
-
+                        ) : (
+                            <div className='h-16 w-[590px] rounded-xl border border-neutral-200 mb-6 flex items-center justify-between px-4 text-[#3A3A3A]'>
+                                <a href={file.documentUrl} target="_blank" rel="noopener noreferrer">
+                                    {file.name || file.documentName}
+                                </a>
                                 <div onClick={() => setFile(null)}>
                                     <CloseIcon className='cursor-pointer' />
                                 </div>
                             </div>
-                        }
+                        )}
                         <Typography variant="body2" color="text.secondary" className='!font-sarabun'>
-                            {selectedOption && selectedOption.includes("Photo") ? <>Supported file format: JPG, PNG, JPEG (file size less than 2 mb)</> : <>Supported file format: PDF, Doc (file size less than 2 mb)</>}
+                            {selectedOption && selectedOption.includes('Photo')
+                                ? <>Supported file format: JPG, PNG, JPEG (file size less than 2 mb)</>
+                                : <>Supported file format: PDF, Doc (file size less than 2 mb)</>}
                         </Typography>
                     </Box>
                 </Box>
@@ -53,7 +89,7 @@ const Documents = () => {
             .MuiTypography-root{
                 font-family: Sarabun, sans-serif !important;
             }
-            `}</style>
+        `}</style>
         </Box>
     );
 };

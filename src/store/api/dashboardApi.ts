@@ -11,6 +11,7 @@ export const dashboardApi = createApi({
     }),
     tagTypes: [
         'userData',
+        'document'
     ],
     endpoints: (builder) => ({
         login: builder.mutation({
@@ -51,8 +52,23 @@ export const dashboardApi = createApi({
                 body,
             }),
             invalidatesTags: ['userData'],
+        }),
+        getAllDocument: builder.query({
+            query: () => ({
+                method: 'get',
+                url: '/user/get-kyc-document'
+            }),
+            providesTags: ['document'],
+        }),
+        uploadDocument: builder.mutation({
+            query: (body) => ({
+                method: 'post',
+                url: '/user/upload-kyc-document',
+                body,
+            }),
+            invalidatesTags: ['document'],
         })
     }),
 });
 
-export const { useLoginMutation, useGetUserProfileDetailQuery, useCreatePersonalDetailMutation, useEditProfilePicMutation, useCreateAcademicDetailMutation } = dashboardApi;
+export const { useLoginMutation, useGetUserProfileDetailQuery, useCreatePersonalDetailMutation, useEditProfilePicMutation, useCreateAcademicDetailMutation, useGetAllDocumentQuery, useUploadDocumentMutation } = dashboardApi;

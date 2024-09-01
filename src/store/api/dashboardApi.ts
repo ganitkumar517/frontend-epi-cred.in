@@ -11,7 +11,8 @@ export const dashboardApi = createApi({
     }),
     tagTypes: [
         'userData',
-        'document'
+        'document',
+        'loan'
     ],
     endpoints: (builder) => ({
         login: builder.mutation({
@@ -67,8 +68,51 @@ export const dashboardApi = createApi({
                 body,
             }),
             invalidatesTags: ['document'],
+        }),
+        getAllLoanData: builder.query({
+            query: () => ({
+                method: 'get',
+                url: '/loan/get-loan-application-data'
+            }),
+            transformResponse: (res: any) => res?.data,
+            providesTags: ["loan"],
+        }),
+        setLoanApplicationType: builder.mutation({
+            query: (body) => ({
+                method: 'post',
+                url: '/loan/save-loan-application-data',
+                body,
+            }),
+            invalidatesTags: ["loan"],
+        }),
+        setNonCollateralData: builder.mutation({
+            query: (body) => ({
+                method: 'post',
+                url: "/loan/save-non-collateral-data",
+                body,
+            }),
+            invalidatesTags: ["loan"],
+        }),
+        setCollateralData: builder.mutation({
+            query: (body) => ({
+                method: 'post',
+                url: '/loan/save-collateral-data',
+                body,
+            }),
+            invalidatesTags: ["loan"],
         })
     }),
 });
 
-export const { useLoginMutation, useGetUserProfileDetailQuery, useCreatePersonalDetailMutation, useEditProfilePicMutation, useCreateAcademicDetailMutation, useGetAllDocumentQuery, useUploadDocumentMutation } = dashboardApi;
+export const { useLoginMutation,
+    useGetUserProfileDetailQuery,
+    useCreatePersonalDetailMutation,
+    useEditProfilePicMutation,
+    useCreateAcademicDetailMutation,
+    useGetAllDocumentQuery,
+    useUploadDocumentMutation,
+    useGetAllLoanDataQuery,
+    useSetLoanApplicationTypeMutation,
+    useSetNonCollateralDataMutation,
+    useSetCollateralDataMutation,
+} = dashboardApi;

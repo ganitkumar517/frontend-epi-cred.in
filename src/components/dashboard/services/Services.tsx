@@ -23,7 +23,7 @@ export default function Services() {
                             } else {
                                 navigate.push(card.onclick)
                             }
-                            window.location.reload();
+                            // window.location.reload();
 
                         }}
                     >

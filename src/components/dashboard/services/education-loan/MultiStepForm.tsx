@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
 import AcademicDetailsStep from './AcademicDetailsStep';
@@ -9,6 +9,7 @@ import CollateralLoanDetailsStep from './CollateralLoanDetailsStep';
 import NonCollateralLoanDetailsStep from './NonCollateralLoanDetailsStep';
 import YourLoanPriorityStep from './YourLoanPriorityStep';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { useCreateAcademicDetailMutation, useGetAllLoanDataQuery, useSetCollateralDataMutation, useSetLoanApplicationTypeMutation, useSetNonCollateralDataMutation } from '@/store/api/dashboardApi';
 
 // Validation schemas
 const validationSchemaAcademic = Yup.object({
@@ -18,7 +19,7 @@ const validationSchemaAcademic = Yup.object({
         .max(100, 'Marks cannot exceed 100%'),
     courseType: Yup.string().required('Required'),
     university: Yup.string().required('Required'),
-    courseSpecialization: Yup.string().required('Required'),
+    courseName: Yup.string().required('Required'),
     languageExam: Yup.string().required('Required'),
     aptitudeExam: Yup.string().required('Required'),
     admissionStatus: Yup.string().required('Required'),
@@ -66,40 +67,73 @@ const validationSchemaLoanPriority = Yup.object({
 });
 
 const MultiStepForm: React.FC = () => {
+    const { data, isLoading } = useGetAllLoanDataQuery(null);
+    const { acadmicDetails, collateralData, loanData, nonCollateralData } = data || {};
     const navigate = useRouter();
     const searchParams = useSearchParams();
     const step = searchParams.get('step') || '0';
     const loanType = searchParams.get('loanType') || '';
-
+    const [editAcademicDetails, { isLoading: academicDetailsLoading }] = useCreateAcademicDetailMutation();
+    const [setLoanType, { isLoading: setLoanTypeLoading }] = useSetLoanApplicationTypeMutation()
+    const [setNonCollateralData, { isLoading: setNonCollateralDataLoading }] = useSetNonCollateralDataMutation()
+    const [setCollateralData, { isLoading: setCollateralDataLoading }] = useSetCollateralDataMutation()
     // Formik instances
-    const formikAcademic = useFormik({
-        initialValues: {
+    const academicInitialValues = useMemo(() => {
+        const defaultAcademicValues = {
+            admissionStatus: 'Waiting for Admission Letter',
             previousDegreeMarks: '',
+            previousDegreeName: '',
             courseType: '',
             university: '',
-            courseSpecialization: '',
-            languageExam: 'Not Taken',
-            aptitudeExam: 'Not Taken',
-            admissionStatus: 'Waiting for Admission Letter',
             courseDuration: '',
-        },
+            courseName: '',
+            aptitudeExam: 'Not Taken',
+            languageExam: 'Not Taken',
+        };
+        return acadmicDetails ? acadmicDetails : defaultAcademicValues;
+    }, [acadmicDetails]);
+
+    const formikAcademic = useFormik({
+        initialValues: academicInitialValues,
         validationSchema: validationSchemaAcademic,
-        onSubmit: () => navigate.push(`?step=1`),
+        enableReinitialize: true,
+        onSubmit: (values) => {
+            editAcademicDetails(values)
+                .then((res) => {
+                    console.log(res)
+                    navigate.push(`?step=1`)
+                })
+                .catch((err) => console.log(err))
+        },
     });
 
-    const formikLoanType = useFormik({
-        initialValues: {
+    // Loan Type Initial Values
+    const loanTypeInitialValues = useMemo(() => {
+        const defaultLoanTypeValues = {
             loanAmount: '',
             loanType: 'Collateral / Secured loan',
-        },
+        };
+        return loanData ? loanData : defaultLoanTypeValues;
+    }, [loanData]);
+
+    const formikLoanType = useFormik({
+        initialValues: loanTypeInitialValues,
         validationSchema: validationSchemaLoanType,
+        enableReinitialize: true,
         onSubmit: (values) => {
-            navigate.push(`?step=2&loanType=${values.loanType}`);
+            const type = values.loanType == "Collateral / Secured loan" ? 'collateral' : values.loanType == "Non-collateral / Unsecured loan" ? "nonCollateral" : values.loanType == "No collateral & Co-applicant" ? "" : ""
+            setLoanType({ loanAmount: values.loanAmount, loanType: type })
+                .then((res) => {
+                    console.log(res)
+                    navigate.push(`?step=2&loanType=${values.loanType}`);
+                })
+                .catch((err) => console.log(err))
         },
     });
 
-    const formikCollateralLoanDetails = useFormik({
-        initialValues: {
+    // Collateral Loan Details Initial Values
+    const collateralLoanInitialValues = useMemo(() => {
+        const defaultCollateralValues = {
             collateralType: '',
             collateralValue: '',
             collateralPincode: '',
@@ -112,13 +146,27 @@ const MultiStepForm: React.FC = () => {
             coApplicantPAN: '',
             coApplicantIncome: '',
             coApplicantPincode: '',
-        },
+        };
+        return collateralData ? collateralData : defaultCollateralValues;
+    }, [collateralData]);
+
+    const formikCollateralLoanDetails = useFormik({
+        initialValues: collateralLoanInitialValues,
         validationSchema: validationSchemaCollateralLoanDetails,
-        onSubmit: () => navigate.push(`?step=3&loanType=Collateral / Secured loan`),
+        enableReinitialize: true,
+        onSubmit: (values) => {
+            setCollateralData(values)
+                .then((res) => {
+                    console.log(res)
+                    navigate.push(`?step=3&loanType=Collateral / Secured loan`)
+                })
+                .catch((err) => console.log(err))
+        },
     });
 
-    const formikNonCollateralLoanDetails = useFormik({
-        initialValues: {
+    // Non-Collateral Loan Details Initial Values
+    const nonCollateralLoanInitialValues = useMemo(() => {
+        const defaultNonCollateralValues = {
             coApplicantName: '',
             coApplicantRelation: '',
             coApplicantEmployment: '',
@@ -127,25 +175,45 @@ const MultiStepForm: React.FC = () => {
             coApplicantPAN: '',
             coApplicantIncome: '',
             coApplicantPincode: '',
-        },
+        };
+        return nonCollateralData ? nonCollateralData : defaultNonCollateralValues;
+    }, [nonCollateralData]);
+
+    const formikNonCollateralLoanDetails = useFormik({
+        initialValues: nonCollateralLoanInitialValues,
         validationSchema: validationSchemaNonCollateralLoanDetails,
-        onSubmit: () => navigate.push(`?step=3&loanType=Non-collateral / Unsecured loan`),
+        enableReinitialize: true,
+        onSubmit: (values) => {
+            setNonCollateralData(values)
+                .then((res) => {
+                    console.log(res)
+                    navigate.push(`?step=3&loanType=Non-collateral / Unsecured loan`)
+                })
+                .catch((err) => console.log(err))
+        },
     });
 
-    const formikLoanPriority = useFormik({
-        initialValues: {
+    // Loan Priority Initial Values
+    const loanPriorityInitialValues = useMemo(() => {
+        const defaultLoanPriorityValues = {
             loanAmount: '',
             approvalTime: '',
             loanTerm: '',
             disbursementTime: '',
-        },
+        };
+        return loanData ? loanData : defaultLoanPriorityValues;
+    }, [loanData]);
+
+    const formikLoanPriority = useFormik({
+        initialValues: loanPriorityInitialValues,
         validationSchema: validationSchemaLoanPriority,
+        enableReinitialize: true,
         onSubmit: () => {
-            // Handle final form submission
-            navigate.push(`?step=4`)
+            navigate.push(`?step=4`);
             console.log('Form submitted');
         },
     });
+
 
     const handleNext = () => {
         if (step === '0' && formikAcademic.isValid) {
@@ -173,7 +241,6 @@ const MultiStepForm: React.FC = () => {
         const previousStep = parseInt(step) - 1;
         navigate.push(`?step=${previousStep.toString()}&loanType=${loanType}`);
     };
-    console.log(loanType, "this is data")
     return (
         <div className='detailForm'>
             {step !== "4" &&

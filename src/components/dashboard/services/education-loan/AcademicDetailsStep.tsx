@@ -9,7 +9,7 @@ interface AcademicDetailsProps {
 }
 
 const AcademicDetailsStep: React.FC<AcademicDetailsProps> = ({ formik, handleNext }) => {
-    console.log(formik.values, "this is value")
+
     return (
         <form className='detailForm' onSubmit={formik.handleSubmit}>
             <div className="flex flex-col space-y-4">
@@ -67,13 +67,13 @@ const AcademicDetailsStep: React.FC<AcademicDetailsProps> = ({ formik, handleNex
                         <label htmlFor="courseSpecialization">Course Specialization</label>
                         <TextField
                             id="courseSpecialization"
-                            name="courseSpecialization"
+                            name="courseName"
                             placeholder="Enter Specialization"
                             fullWidth
-                            value={formik.values.courseSpecialization}
+                            value={formik.values.courseName}
                             onChange={formik.handleChange}
-                            error={formik.touched.courseSpecialization && Boolean(formik.errors.courseSpecialization)}
-                            helperText={formik.touched.courseSpecialization && formik.errors.courseSpecialization}
+                            error={formik.touched.courseName && Boolean(formik.errors.courseName)}
+                            helperText={formik.touched.courseName && formik.errors.courseName}
                         />
                     </div>
                     <div className='w-full h-20'>

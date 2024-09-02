@@ -56,12 +56,18 @@ const NonCollateralLoanDetailsStep: React.FC<NonCollateralLoanDetailsStepProps> 
                             id="coApplicantEmployment"
                             name="coApplicantEmployment"
                             placeholder="Enter co-applicant employment"
-                            value={formik.values.coApplicantEmployment}
-                            onChange={formik.handleChange}
+                            value={String(formik.values.coApplicantEmployment)}
+                            select
+                            onChange={(e) => {
+                                formik.setFieldValue("coApplicantEmployment", e.target.value === "true");
+                            }}
                             error={formik.touched.coApplicantEmployment && Boolean(formik.errors.coApplicantEmployment)}
                             helperText={formik.touched.coApplicantEmployment && formik.errors.coApplicantEmployment as string}
                             fullWidth
-                        />
+                        >
+                            <MenuItem value="true">Salaried</MenuItem>
+                            <MenuItem value="false">Self Employed</MenuItem>
+                        </TextField>
                     </div>
                     <div>
                         <label htmlFor="coApplicantPhone">Co-applicant Phone Number</label>
@@ -71,7 +77,7 @@ const NonCollateralLoanDetailsStep: React.FC<NonCollateralLoanDetailsStepProps> 
                             placeholder="Enter co-applicant phone number"
                             value={formik.values.coApplicantPhone}
                             onChange={formik.handleChange}
-                            type="number"
+                            type="text"
                             error={formik.touched.coApplicantPhone && Boolean(formik.errors.coApplicantPhone)}
                             helperText={formik.touched.coApplicantPhone && formik.errors.coApplicantPhone as string}
                             fullWidth
@@ -109,7 +115,7 @@ const NonCollateralLoanDetailsStep: React.FC<NonCollateralLoanDetailsStepProps> 
                             id="coApplicantIncome"
                             name="coApplicantIncome"
                             placeholder="Enter co-applicant monthly income"
-                            type="number"
+                            type="text"
                             value={formik.values.coApplicantIncome}
                             onChange={formik.handleChange}
                             error={formik.touched.coApplicantIncome && Boolean(formik.errors.coApplicantIncome)}
@@ -123,7 +129,7 @@ const NonCollateralLoanDetailsStep: React.FC<NonCollateralLoanDetailsStepProps> 
                             id="coApplicantPincode"
                             name="coApplicantPincode"
                             placeholder="Enter co-applicant pincode"
-                            type="number"
+                            type="text"
                             value={formik.values.coApplicantPincode}
                             onChange={formik.handleChange}
                             error={formik.touched.coApplicantPincode && Boolean(formik.errors.coApplicantPincode)}

@@ -40,22 +40,22 @@ const validationSchemaCollateralLoanDetails = Yup.object({
     existingLoan: Yup.string().required('Required'),
     coApplicantName: Yup.string().required('Required'),
     coApplicantRelation: Yup.string().required('Required'),
-    coApplicantEmployment: Yup.string().required('Required'),
+    coApplicantEmployment: Yup.boolean().required('Required'),
     coApplicantPhone: Yup.string().required('Required'),
     coApplicantProfession: Yup.string().required('Required'),
     coApplicantPAN: Yup.string().required('Required'),
-    coApplicantIncome: Yup.number().required('Required'),
-    coApplicantPincode: Yup.number().required('Required'),
+    coApplicantIncome: Yup.string().required('Required'),
+    coApplicantPincode: Yup.string().required('Required'),
 });
 
 const validationSchemaNonCollateralLoanDetails = Yup.object({
     coApplicantName: Yup.string().required('Required'),
     coApplicantRelation: Yup.string().required('Required'),
-    coApplicantEmployment: Yup.string().required('Required'),
+    coApplicantEmployment: Yup.boolean().required('Required'),
     coApplicantPhone: Yup.string().required('Required'),
     coApplicantProfession: Yup.string().required('Required'),
     coApplicantPAN: Yup.string().required('Required'),
-    coApplicantIncome: Yup.number().required('Required'),
+    coApplicantIncome: Yup.string().required('Required'),
     coApplicantPincode: Yup.string().required('Required'),
 });
 
@@ -65,6 +65,8 @@ const validationSchemaLoanPriority = Yup.object({
     loanTerm: Yup.string().required('Required'),
     disbursementTime: Yup.string().required('Required'),
 });
+
+
 
 const MultiStepForm: React.FC = () => {
     const { data, isLoading } = useGetAllLoanDataQuery(null);
@@ -140,7 +142,7 @@ const MultiStepForm: React.FC = () => {
             existingLoan: 'No',
             coApplicantName: '',
             coApplicantRelation: '',
-            coApplicantEmployment: '',
+            coApplicantEmployment: true,
             coApplicantPhone: '',
             coApplicantProfession: '',
             coApplicantPAN: '',
@@ -169,7 +171,7 @@ const MultiStepForm: React.FC = () => {
         const defaultNonCollateralValues = {
             coApplicantName: '',
             coApplicantRelation: '',
-            coApplicantEmployment: '',
+            coApplicantEmployment: true,
             coApplicantPhone: '',
             coApplicantProfession: '',
             coApplicantPAN: '',

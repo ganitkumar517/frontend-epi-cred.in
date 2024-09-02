@@ -128,9 +128,11 @@ const CollateralLoanDetailsStep: React.FC<CollateralLoanDetailsProps> = ({ formi
                                 id="coApplicantEmployment"
                                 name="coApplicantEmployment"
                                 fullWidth
+                                value={String(formik.values.coApplicantEmployment)}
                                 select
-                                value={formik.values.coApplicantEmployment || 'default'}
-                                onChange={formik.handleChange}
+                                onChange={(e) => {
+                                    formik.setFieldValue("coApplicantEmployment", e.target.value === "true");
+                                }}
                                 error={formik.touched.coApplicantEmployment && Boolean(formik.errors.coApplicantEmployment)}
                                 helperText={formik.touched.coApplicantEmployment && formik.errors.coApplicantEmployment}
                             >
@@ -139,8 +141,8 @@ const CollateralLoanDetailsStep: React.FC<CollateralLoanDetailsProps> = ({ formi
                                         Select Option
                                     </div>
                                 </MenuItem>
-                                <MenuItem value="Salaried">Salaried</MenuItem>
-                                <MenuItem value="Self Employed">Self Employed</MenuItem>
+                                <MenuItem value="true">Salaried</MenuItem>
+                                <MenuItem value="false">Self Employed</MenuItem>
                             </TextField>
                         </div>
                         <div className='w-full h-20'>
@@ -150,7 +152,7 @@ const CollateralLoanDetailsStep: React.FC<CollateralLoanDetailsProps> = ({ formi
                                 name="coApplicantPhone"
                                 placeholder="Enter Phone Number"
                                 fullWidth
-                                type="number"
+                                type="text"
                                 value={formik.values.coApplicantPhone}
                                 onChange={formik.handleChange}
                                 error={formik.touched.coApplicantPhone && Boolean(formik.errors.coApplicantPhone)}

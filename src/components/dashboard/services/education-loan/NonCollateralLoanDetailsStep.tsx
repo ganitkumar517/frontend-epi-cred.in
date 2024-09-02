@@ -140,7 +140,7 @@ const NonCollateralLoanDetailsStep: React.FC<NonCollateralLoanDetailsStepProps> 
                 </div>
 
                 <div className="flex justify-end space-x-4 mt-6">
-                    <button type="submit" className='border-gradient py-3 w-32 rounded-lg' onClick={handleBack}>
+                    <button type="button" className='border-gradient py-3 w-32 rounded-lg' onClick={handleBack}>
                         <div className='text-gradient font-bold'>
                             Back
                         </div>

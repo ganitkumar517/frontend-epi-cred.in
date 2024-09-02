@@ -10,6 +10,7 @@ import NonCollateralLoanDetailsStep from './NonCollateralLoanDetailsStep';
 import YourLoanPriorityStep from './YourLoanPriorityStep';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useCreateAcademicDetailMutation, useGetAllLoanDataQuery, useSetCollateralDataMutation, useSetLoanApplicationTypeMutation, useSetNonCollateralDataMutation } from '@/store/api/dashboardApi';
+import { ElectricBikeTwoTone } from '@mui/icons-material';
 
 // Validation schemas
 const validationSchemaAcademic = Yup.object({
@@ -115,7 +116,18 @@ const MultiStepForm: React.FC = () => {
             loanAmount: '',
             loanType: 'Collateral / Secured loan',
         };
-        return loanData ? loanData : defaultLoanTypeValues;
+        return loanData
+            ? {
+                loanAmount: loanData?.loanAmount || '',
+                loanType: loanData?.loanType === 'collateral'
+                    ? 'Collateral / Secured loan'
+                    : loanData?.loanType === 'nonCollateral'
+                        ? "Non-collateral / Unsecured loan"
+                        : loanData?.loanType === 'unSecured'
+                            ? 'No collateral & Co-applicant'
+                            : '',
+            }
+            : defaultLoanTypeValues;
     }, [loanData]);
 
     const formikLoanType = useFormik({
@@ -123,7 +135,7 @@ const MultiStepForm: React.FC = () => {
         validationSchema: validationSchemaLoanType,
         enableReinitialize: true,
         onSubmit: (values) => {
-            const type = values.loanType == "Collateral / Secured loan" ? 'collateral' : values.loanType == "Non-collateral / Unsecured loan" ? "nonCollateral" : values.loanType == "No collateral & Co-applicant" ? "" : ""
+            const type = values.loanType == "Collateral / Secured loan" ? 'collateral' : values.loanType == "Non-collateral / Unsecured loan" ? "nonCollateral" : values.loanType == 'No collateral & Co-applicant' ? "unSecured" : ""
             setLoanType({ loanAmount: values.loanAmount, loanType: type })
                 .then((res) => {
                     console.log(res)
@@ -149,7 +161,22 @@ const MultiStepForm: React.FC = () => {
             coApplicantIncome: '',
             coApplicantPincode: '',
         };
-        return collateralData ? collateralData : defaultCollateralValues;
+        return collateralData
+            ? {
+                collateralType: collateralData.colatralType || '',
+                collateralValue: collateralData.value?.toString() || '',
+                collateralPincode: collateralData.propertyPincode || '',
+                existingLoan: collateralData.existingCollateral ? 'Yes' : 'No',
+                coApplicantName: collateralData.name || '',
+                coApplicantRelation: collateralData.relation || '',
+                coApplicantEmployment: collateralData.isSalaried || false,
+                coApplicantPhone: collateralData.phoneNumber || '',
+                coApplicantProfession: collateralData.profession || '',
+                coApplicantPAN: collateralData.panNumber || '',
+                coApplicantIncome: collateralData.income?.toString() || '',
+                coApplicantPincode: collateralData.pincode || '',
+            }
+            : defaultCollateralValues;
     }, [collateralData]);
 
     const formikCollateralLoanDetails = useFormik({
@@ -157,7 +184,21 @@ const MultiStepForm: React.FC = () => {
         validationSchema: validationSchemaCollateralLoanDetails,
         enableReinitialize: true,
         onSubmit: (values) => {
-            setCollateralData(values)
+            setCollateralData({
+                colatralType: values.collateralType,
+                value: values.collateralValue,
+                propertyPincode: values.collateralPincode,
+                existingCollateral: values.existingLoan === "true",
+                name: values.coApplicantName,
+                relation: values.coApplicantRelation,
+                isSalaried: values.coApplicantEmployment,
+                phoneNumber: values.coApplicantPhone,
+                profession: values.coApplicantProfession,
+                panNumber: values.coApplicantPAN,
+                income: values.coApplicantIncome,
+                pincode: values.coApplicantPincode
+
+            })
                 .then((res) => {
                     console.log(res)
                     navigate.push(`?step=3&loanType=Collateral / Secured loan`)
@@ -178,7 +219,18 @@ const MultiStepForm: React.FC = () => {
             coApplicantIncome: '',
             coApplicantPincode: '',
         };
-        return nonCollateralData ? nonCollateralData : defaultNonCollateralValues;
+        return nonCollateralData
+            ? {
+                coApplicantName: nonCollateralData.name || '',
+                coApplicantRelation: nonCollateralData.relation || '',
+                coApplicantEmployment: nonCollateralData.isSalaried || true,
+                coApplicantPhone: nonCollateralData.phoneNumber || '',
+                coApplicantProfession: nonCollateralData.profession || '',
+                coApplicantPAN: nonCollateralData.panNumber || '',
+                coApplicantIncome: nonCollateralData.income || '',
+                coApplicantPincode: nonCollateralData.pincode || '',
+            }
+            : defaultNonCollateralValues;
     }, [nonCollateralData]);
 
     const formikNonCollateralLoanDetails = useFormik({
@@ -186,7 +238,16 @@ const MultiStepForm: React.FC = () => {
         validationSchema: validationSchemaNonCollateralLoanDetails,
         enableReinitialize: true,
         onSubmit: (values) => {
-            setNonCollateralData(values)
+            setNonCollateralData({
+                name: values.coApplicantName,
+                relation: values.coApplicantRelation,
+                isSalaried: values.coApplicantEmployment,
+                phoneNumber: values.coApplicantPhone,
+                profession: values.coApplicantProfession,
+                panNumber: values.coApplicantPAN,
+                income: values.coApplicantIncome,
+                pincode: values.coApplicantPincode,
+            })
                 .then((res) => {
                     console.log(res)
                     navigate.push(`?step=3&loanType=Non-collateral / Unsecured loan`)
@@ -234,9 +295,6 @@ const MultiStepForm: React.FC = () => {
                 formikNonCollateralLoanDetails.submitForm();
             }
         }
-        if (step === '3' && formikLoanPriority.isValid) {
-            formikLoanPriority.submitForm();
-        }
     };
 
     const handleBack = () => {
@@ -266,9 +324,6 @@ const MultiStepForm: React.FC = () => {
                 </>
             )}
             {step === '3' && (
-                <YourLoanPriorityStep formik={formikLoanPriority} handleBack={handleBack} />
-            )}
-            {step === '4' && (
                 <div>
                     <p>Application Submitted</p>
                 </div>

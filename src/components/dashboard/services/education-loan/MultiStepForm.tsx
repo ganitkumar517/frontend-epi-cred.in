@@ -1,16 +1,15 @@
 'use client'
 
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
 import AcademicDetailsStep from './AcademicDetailsStep';
 import LoanTypeStep from './LoanTypeStep';
 import CollateralLoanDetailsStep from './CollateralLoanDetailsStep';
 import NonCollateralLoanDetailsStep from './NonCollateralLoanDetailsStep';
-import YourLoanPriorityStep from './YourLoanPriorityStep';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useCreateAcademicDetailMutation, useGetAllLoanDataQuery, useSetCollateralDataMutation, useSetLoanApplicationTypeMutation, useSetNonCollateralDataMutation } from '@/store/api/dashboardApi';
-import { ElectricBikeTwoTone } from '@mui/icons-material';
+import ConfirmDialog from './ConfirmDialog';
 
 // Validation schemas
 const validationSchemaAcademic = Yup.object({
@@ -60,13 +59,6 @@ const validationSchemaNonCollateralLoanDetails = Yup.object({
     coApplicantPincode: Yup.string().required('Required'),
 });
 
-const validationSchemaLoanPriority = Yup.object({
-    loanAmount: Yup.number().required('Required'),
-    approvalTime: Yup.string().required('Required'),
-    loanTerm: Yup.string().required('Required'),
-    disbursementTime: Yup.string().required('Required'),
-});
-
 
 
 const MultiStepForm: React.FC = () => {
@@ -76,6 +68,7 @@ const MultiStepForm: React.FC = () => {
     const searchParams = useSearchParams();
     const step = searchParams.get('step') || '0';
     const loanType = searchParams.get('loanType') || '';
+    const [confirmDialogOpen, setConfirmDialogOpen] = useState(false);
     const [editAcademicDetails, { isLoading: academicDetailsLoading }] = useCreateAcademicDetailMutation();
     const [setLoanType, { isLoading: setLoanTypeLoading }] = useSetLoanApplicationTypeMutation()
     const [setNonCollateralData, { isLoading: setNonCollateralDataLoading }] = useSetNonCollateralDataMutation()
@@ -201,7 +194,8 @@ const MultiStepForm: React.FC = () => {
             })
                 .then((res) => {
                     console.log(res)
-                    navigate.push(`?step=3&loanType=Collateral / Secured loan`)
+                    setConfirmDialogOpen(true)
+                    // navigate.push(`?step=3&loanType=Collateral / Secured loan`)
                 })
                 .catch((err) => console.log(err))
         },
@@ -250,30 +244,10 @@ const MultiStepForm: React.FC = () => {
             })
                 .then((res) => {
                     console.log(res)
-                    navigate.push(`?step=3&loanType=Non-collateral / Unsecured loan`)
+                    setConfirmDialogOpen(true)
+                    // navigate.push(`?step=3&loanType=Non-collateral / Unsecured loan`)
                 })
                 .catch((err) => console.log(err))
-        },
-    });
-
-    // Loan Priority Initial Values
-    const loanPriorityInitialValues = useMemo(() => {
-        const defaultLoanPriorityValues = {
-            loanAmount: '',
-            approvalTime: '',
-            loanTerm: '',
-            disbursementTime: '',
-        };
-        return loanData ? loanData : defaultLoanPriorityValues;
-    }, [loanData]);
-
-    const formikLoanPriority = useFormik({
-        initialValues: loanPriorityInitialValues,
-        validationSchema: validationSchemaLoanPriority,
-        enableReinitialize: true,
-        onSubmit: () => {
-            navigate.push(`?step=4`);
-            console.log('Form submitted');
         },
     });
 
@@ -301,13 +275,17 @@ const MultiStepForm: React.FC = () => {
         const previousStep = parseInt(step) - 1;
         navigate.push(`?step=${previousStep.toString()}&loanType=${loanType}`);
     };
+
+    if (data?.status === "Submitted") {
+        navigate.push(`?step=submitted`)
+    }
     return (
         <div className='detailForm'>
-            {step !== "4" &&
+            {step !== "submitted" &&
                 <div className='py-16'>
                     <div>
-                        <span className=' text-4xl font-bold text-[#3A3A3A] mr-8'>{step === "0" ? <>Academic Details</> : step === "1" ? <>Loan Types</> : step === '2' && loanType === 'Collateral / Secured loan' ? <>Collateral loan details</> : step === '2' && loanType === 'Non-collateral / Unsecured loan' ? <>Non-collateral loan details</> : step === '3' ? <>Your loan priority</> : <></>}</span>
-                        <span className='text-2xl text-secondary-50'><span className='text-secondary-75'>Step{+step + 1} </span> of {step === "0" || step === "1" ? <>Step2</> : <>Step4</>}</span>
+                        <span className=' text-4xl font-bold text-[#3A3A3A] mr-8'>{step === "0" ? <>Academic Details</> : step === "1" ? <>Loan Types</> : step === '2' && loanType === 'Collateral / Secured loan' ? <>Collateral loan details</> : step === '2' && loanType === 'Non-collateral / Unsecured loan' ? <>Non-collateral loan details</> : <></>}</span>
+                        <span className='text-2xl text-secondary-50'><span className='text-secondary-75'>Step{+step + 1} </span> of {step === "0" || step === "1" ? <>Step2</> : <>Step3</>}</span>
                     </div>
                 </div>
             }
@@ -323,7 +301,12 @@ const MultiStepForm: React.FC = () => {
                     <NonCollateralLoanDetailsStep formik={formikNonCollateralLoanDetails} handleNext={handleNext} handleBack={handleBack} />
                 </>
             )}
-            {step === '3' && (
+            {confirmDialogOpen && (
+                <div>
+                    <ConfirmDialog isOpen={confirmDialogOpen} />
+                </div>
+            )}
+            {step === 'submitted' && (
                 <div>
                     <p>Application Submitted</p>
                 </div>

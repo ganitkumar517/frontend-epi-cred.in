@@ -100,6 +100,13 @@ export const dashboardApi = createApi({
                 body,
             }),
             invalidatesTags: ["loan"],
+        }),
+        submitLoanApplication: builder.mutation({
+            query: (body) => ({
+                method: 'put',
+                url: '/loan/submit-loan-application',
+                body,
+            }),
         })
     }),
 });
@@ -115,4 +122,5 @@ export const { useLoginMutation,
     useSetLoanApplicationTypeMutation,
     useSetNonCollateralDataMutation,
     useSetCollateralDataMutation,
+    useSubmitLoanApplicationMutation,
 } = dashboardApi;

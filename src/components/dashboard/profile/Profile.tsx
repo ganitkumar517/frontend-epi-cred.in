@@ -7,6 +7,7 @@ import PhotoCameraIcon from '@mui/icons-material/PhotoCamera';
 import ProfileBanner from '../../../../public/dashboard/profile-banner.svg';
 import DetailForm from './DetailForm';
 import { useGetUserProfileDetailQuery, useEditProfilePicMutation } from '@/store/api/dashboardApi';
+import { updateProfilePic } from '@/utils';
 
 export default function Profile() {
     const { data: profileData, isLoading } = useGetUserProfileDetailQuery(null);
@@ -22,8 +23,9 @@ export default function Profile() {
 
             updateProfile(formData)
                 .unwrap()
-                .then(() => {
-                    console.log('Profile updated successfully');
+                .then((res) => {
+                    updateProfilePic(res?.data?.profilePicUrl)
+                    console.log('Profile updated successfully', res);
                 })
                 .catch((error) => {
                     console.error('Error updating profile:', error);

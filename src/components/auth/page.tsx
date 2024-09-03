@@ -27,7 +27,7 @@ export default function Page() {
   // const containerClass =
   //   "container " + (type === "signUp" ? "right-panel-active" : "");
   return (
-    <div className="App">
+    <div className="auth-container">
       <div className={`container ${type === "signUp" ? "right-panel-active" : ""}`} id="container">
         <SignInForm showForgotPassword={showForgotPassword} setShowForgotPassword={setForgotPassword} />
         <SignUpForm setType={setType} />

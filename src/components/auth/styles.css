@@ -3,13 +3,12 @@
     text-align: center;
   }
   
-  @import url("https://fonts.googleapis.com/css?family=Montserrat:400,800");
   
   * {
     box-sizing: border-box;
   }
   
-  body {
+  .auth-container {
     background: #f6f5f7;
     display: flex;
     justify-content: center;
@@ -20,16 +19,16 @@
     /* margin: -20px 0 50px; */
   }
   
-  h1 {
+  .auth-container h1 {
     font-weight: bold;
     margin: 0;
   }
   
-  h2 {
+  .auth-container h2 {
     text-align: center;
   }
   
-  p {
+  .auth-container p {
     font-size: 14px;
     font-weight: 100;
     line-height: 20px;
@@ -37,11 +36,11 @@
     margin: 20px 0 30px;
   }
   
-  span {
+  .auth-container span {
     font-size: 12px;
   }
   
-  a {
+  .auth-container a {
     color: #333;
     font-size: 14px;
     text-decoration: none;
@@ -69,9 +68,11 @@
   }
   
   .container {
-    background-color: #fff;
+    /* background-color: #fff; */
     border-radius: 10px;
-    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22);
+    /* box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22); */
+    height: 100%;
+    width: 100%;
   }
   
   .form-container {

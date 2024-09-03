@@ -41,7 +41,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
   setShowForgotPassword,
 }) => {
   const [showPassword, setShowPassword] = useState(false);
-  const [login, isLoading] = useLoginMutation();
+  const [login, { isLoading }] = useLoginMutation();
 
   const router = useRouter();
   useEffect(() => {
@@ -59,6 +59,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
     login({ email: values.email, password: values.password })
       .then((res) => {
         console.log(res);
+
         if (res?.data?.token) {
           localStorage.setItem("token", res?.data?.token);
           localStorage.setItem('userImage', res?.data?.user?.profilePicUrl)
@@ -69,6 +70,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
             router.push("/dashboard");
           }
         }
+
       })
       .catch((error) => console.log(error));
     setSubmitting(false);
@@ -190,9 +192,9 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
                 className="py-3 bg-custom-effect text-white w-full rounded-lg font-bold"
                 type="submit"
                 color="primary"
-                disabled={isSubmitting}
+                disabled={isLoading}
               >
-                SIGN IN
+                {isLoading ? <>Loading...</> : <>SIGN IN</>}
               </button>
             </div>
           </Form>

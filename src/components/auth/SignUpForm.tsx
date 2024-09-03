@@ -245,9 +245,9 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ setType }) => {
             className="py-3 bg-custom-effect text-white w-full rounded-lg font-bold"
             type="submit"
             color="primary"
-            disabled={formik.isSubmitting}
+            disabled={isLoading}
           >
-            SIGN UP
+            {isLoading ? <>Loading...</> : <>SIGN UP</>}
           </button>
         </div>
       </form>

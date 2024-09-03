@@ -6,7 +6,7 @@ import Notification from './Notification'
 import { jwtDecode } from "jwt-decode";
 import { useRouter } from 'next/navigation'
 import { getAccessToken, getProfilePic, logOut } from '@/utils'
-import ProfilePic from '../../../../public/dashboard/profile-pic.jpeg';
+import ProfilePic from '../../../../public/dashboard/profile-pic.svg';
 import Popper from '@mui/material/Popper';
 import Fade from '@mui/material/Fade';
 import { Box } from '@mui/material'
@@ -62,8 +62,8 @@ export default function DashboardNav() {
                     onMouseEnter={handleProfileMouseEnter}
                     onMouseLeave={handleProfileMouseLeave}
                 >
-                    <div className='overflow-hidden w-10 h-10 rounded-full border-4 border-[#02347D]' style={{ boxShadow: "8px 8px 48px 8px #0000003D" }}>
-                        <Image src={profilePic || ProfilePic} alt='profile' width={40} height={40} className='object-covers' />
+                    <div className='overflow-hidden w-10 h-10 rounded-full border-4 border-[#02347D] flex justify-center items-center' style={{ boxShadow: "8px 8px 48px 8px #0000003D" }}>
+                        <Image src={profilePic || ProfilePic} alt='profile' width={40} height={40} />
                     </div>
                     <div>
                         <p className='font-bold'>{profile?.name}</p>
@@ -97,9 +97,9 @@ export default function DashboardNav() {
                         )}
                     </Popper>
                 </div>
-                <Notification>
+                {/* <Notification>
                     <Image src={BellIcon} alt='icon' />
-                </Notification>
+                </Notification> */}
             </div>
         </div >
     )

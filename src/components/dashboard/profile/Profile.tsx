@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import React, { useState } from 'react';
-import ProfilePic from '../../../../public/dashboard/profile-pic.jpeg';
+import ProfilePic from '../../../../public/dashboard/profile-pic.svg';
 import PhotoCameraIcon from '@mui/icons-material/PhotoCamera';
 import ProfileBanner from '../../../../public/dashboard/profile-banner.svg';
 import DetailForm from './DetailForm';
@@ -25,7 +25,7 @@ export default function Profile() {
                 .unwrap()
                 .then((res) => {
                     updateProfilePic(res?.data?.profilePicUrl)
-                    console.log('Profile updated successfully', res);
+                    console.log('Profile updated successfully');
                 })
                 .catch((error) => {
                     console.error('Error updating profile:', error);
@@ -42,16 +42,16 @@ export default function Profile() {
             <div className="relative h-72 flex items-end">
                 <div className='flex items-end gap-10 pl-20'>
                     <div className='text-center'>
-                        <div className='relative'>
+                        <div className='relative '  >
                             {/* Display selected image or fallback to default profile image */}
-                            <Image
-                                src={profileData?.profilePicUrl || ProfilePic}
-                                alt='profile-pic'
-                                width={180}
-                                height={180}
-                                className='rounded-full'
-                                style={{ border: '8px solid #02347D' }}
-                            />
+                            <div className='rounded-full w-[180px] h-[180px] flex justify-center items-center overflow-hidden  bg-white' style={{ border: '8px solid #02347D' }}>
+                                <Image
+                                    src={profileData?.profilePicUrl || ProfilePic}
+                                    alt='profile-pic'
+                                    width={180}
+                                    height={180}
+                                />
+                            </div>
                             <div
                                 className='bg-blue-500 h-10 w-10 rounded-full flex justify-center items-center absolute bottom-4 right-0 cursor-pointer'
                                 onClick={handleIconClick}

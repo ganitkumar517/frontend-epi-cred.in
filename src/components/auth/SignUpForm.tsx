@@ -15,7 +15,7 @@ import {
 import { Visibility, VisibilityOff } from "@mui/icons-material";
 import GoogleIcon from "../../../public/auth/googleLogo.svg";
 import Image from "next/image";
-import { useSignupMutation } from "../../store/api/authApi";
+import { useReferUserMutation, useSignupMutation } from "../../store/api/authApi";
 import { useRouter } from "next/navigation";
 
 const SignupSchema = Yup.object().shape({
@@ -29,6 +29,7 @@ const SignupSchema = Yup.object().shape({
   phoneNumber: Yup.string()
     .matches(/^[0-9]{10}$/, "Mobile number must be 10 digits")
     .required("Required"),
+  referCode: Yup.string(),
 });
 
 const currencies = [{ code: "IN", countryCode: "+91" }];
@@ -39,7 +40,8 @@ interface SignUpFormProps {
 const SignUpForm: React.FC<SignUpFormProps> = ({ setType }) => {
   const [showPassword, setShowPassword] = useState(false);
   const [countryCode, setCountryCode] = useState("IN");
-  const [signup, isLoading] = useSignupMutation();
+  const [signup, { isLoading }] = useSignupMutation();
+  const [postRefer] = useReferUserMutation()
   const router = useRouter();
 
   const formik = useFormik({
@@ -48,6 +50,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ setType }) => {
       email: "",
       password: "",
       phoneNumber: "",
+      referCode: "",
     },
     validationSchema: SignupSchema,
     onSubmit: (values, { setSubmitting, resetForm }) => {
@@ -56,7 +59,11 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ setType }) => {
           console.log(res);
           setType("signIn");
           // Update the URL params
-
+          if (values.referCode) {
+            postRefer({ userId: res.data.user._id, referCode: values.referCode })
+              .then((res) => console.log(res))
+              .catch((err) => console.log(err))
+          }
           if (typeof window !== "undefined") {
             const params = new URLSearchParams(window.location.search);
             params.set("login", "true");
@@ -216,14 +223,32 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ setType }) => {
               </Grid>
             </div>
           </div>
-          <Button
+          <Grid item xs={12} className="!pt-0 w-full">
+            <TextField
+              fullWidth
+              id="referCode"
+              name="referCode"
+              placeholder="Enter your refer code"
+              value={formik.values.referCode}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+              error={
+                formik.touched.referCode &&
+                Boolean(formik.errors.referCode)
+              }
+              helperText={
+                formik.touched.referCode && formik.errors.referCode
+              }
+            />
+          </Grid>
+          <button
             className="py-3 bg-custom-effect text-white w-full rounded-lg font-bold"
             type="submit"
             color="primary"
             disabled={formik.isSubmitting}
           >
-            Sign Up
-          </Button>
+            SIGN UP
+          </button>
         </div>
       </form>
     </Box>

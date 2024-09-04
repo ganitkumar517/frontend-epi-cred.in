@@ -111,7 +111,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
       >
         {({ errors, touched, isSubmitting }) => (
           <Form className="form-container sign-in-container">
-            <div className="flex flex-col gap-6 w-[420px]">
+            <div className="flex flex-col gap-6 w-[420px] scale-[80%]">
               <div className="flex flex-col gap-6">
                 <div className="text-[#525252] flex flex-col gap-3">
                   <div className="font-bold text-4xl">Welcome Back !</div>

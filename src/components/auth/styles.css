@@ -37,9 +37,9 @@
     margin: 20px 0 30px;
   }
   
-  .auth-container span {
+  /* .auth-container span {
     font-size: 12px;
-  }
+  } */
   
   .auth-container a {
     color: #333;
@@ -49,7 +49,7 @@
   }
   
   
-  form {
+  .auth-container form {
     background-color: #F5F9FF;
     display: flex;
     align-items: center;
@@ -204,7 +204,7 @@
     width: 40px;
   }
   
-  footer {
+  .auth-container footer {
     background-color: #222;
     color: #fff;
     font-size: 14px;
@@ -216,15 +216,15 @@
     z-index: 999;
   }
   
-  footer p {
+  .auth-container footer p {
     margin: 10px 0;
   }
   
-  footer i {
+  .auth-container footer i {
     color: red;
   }
   
-  footer a {
+  .auth-container footer a {
     color: #3c97bf;
     text-decoration: none;
   }

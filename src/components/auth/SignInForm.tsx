@@ -178,7 +178,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
                     <Field as={Checkbox} name="rememberMe" color="primary" />
                   }
                   label="Remember me"
-                  className="scale-75 -ml-7"
+                  className=" -ml-7"
                 />
                 <button
                   type="button"

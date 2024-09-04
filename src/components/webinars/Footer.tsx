@@ -1,12 +1,16 @@
+'use client';
+
 import React from 'react'
 import { Typography } from '@mui/material';
+
 import { LinkedIn, Twitter, YouTube, Instagram, Facebook } from '@mui/icons-material';
 
 const Footer = () => {
+ 
   return (
     <div className='mt-16 pb-3'>
       <div className='flex justify-center items-center border-b-2 mx-8'>
-        <h1 className='text-[20px] font-semibold pb-4'>More About <span className='text-gradient text-gradient'>Epicred</span></h1>
+        <h1 className='text-xl font-semibold pb-4'>More About <span  className='text-gradient text-gradient cursor-pointer'>Epicred</span></h1>
       </div>
       <div className='flex justify-between mx-8'>
         <p className='mt-4'>© 2024 . All rights reserved.</p>

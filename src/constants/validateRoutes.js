@@ -22,7 +22,6 @@ export const validateRoutes = [
     "Interest Calculator",
     "Loan Repayment Calculator",
     "Compare Loan Offers",
-    "Student Packing List",
     "International Sim Card & Internet Rates",
     "Study Visa Fee Calculator",
     "Health Insurance Comparison",

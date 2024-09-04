@@ -141,5 +141,12 @@ export const navContent = [
             { "name": "+91 9877889609", "icon": "/vectors/call-icon.svg" },
             { "name": "info@epicred.in", "icon": "/vectors/mail-icon.svg" }
         ]
+    },
+    {
+        "name": "Dashboard",
+        "subItems": [
+            { "name": "Login as Agent", "icon": "/image/agent-icon.svg" }
+
+        ]
     }
 ]

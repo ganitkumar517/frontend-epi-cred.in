@@ -8,6 +8,7 @@ import ProfileBanner from '../../../../public/dashboard/profile-banner.svg';
 import DetailForm from './DetailForm';
 import { useGetUserProfileDetailQuery, useEditProfilePicMutation } from '@/store/api/dashboardApi';
 import { updateProfilePic } from '@/utils';
+import toast from 'react-hot-toast';
 
 export default function Profile() {
     const { data: profileData, isLoading } = useGetUserProfileDetailQuery(null);
@@ -25,10 +26,11 @@ export default function Profile() {
                 .unwrap()
                 .then((res) => {
                     updateProfilePic(res?.data?.profilePicUrl)
-                    console.log('Profile updated successfully');
+                    toast.success('Profile updated successfully');
                 })
                 .catch((error) => {
                     console.error('Error updating profile:', error);
+                    toast.error('failed')
                 });
         }
     };

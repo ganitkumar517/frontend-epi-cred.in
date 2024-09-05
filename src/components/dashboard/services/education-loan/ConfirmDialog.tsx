@@ -13,6 +13,7 @@ import {
 import CloseIcon from '@mui/icons-material/Close';
 import { useSubmitLoanApplicationMutation } from '@/store/api/dashboardApi';
 import { useRouter } from 'next/navigation';
+import toast from 'react-hot-toast';
 
 
 
@@ -25,9 +26,12 @@ const ConfirmDialog = ({ isOpen }: { isOpen: boolean }) => {
             .then((res) => {
                 console.log(res)
                 navigate.push(`?step=submitted`)
+                toast.success("education loan apply successfully")
                 handleClose()
             })
-            .catch((err) => console.log(err));
+            .catch((err) => {
+                toast.error("education loan apply failed")
+            });
     };
 
     const handleClose = () => {

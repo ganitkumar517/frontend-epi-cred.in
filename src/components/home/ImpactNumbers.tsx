@@ -18,7 +18,7 @@ const impactData = [
         description: "to get a successful loan"
     },
     {
-        number: "5*",
+        number: "5★",
         numberText: "rating",
         description: "on Google by our students"
     },

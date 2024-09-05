@@ -16,6 +16,7 @@ import Image from "next/image";
 import ForgotPasswordForm from "./ForgotPasswordForm"; // Import the new component
 import { useLoginMutation } from "../../store/api/authApi";
 import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
 
 const SignupSchema = Yup.object().shape({
   email: Yup.string().email("Invalid email").required("Required"),
@@ -59,6 +60,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
     login({ email: values.email, password: values.password })
       .then((res) => {
         console.log(res);
+        toast.success('Login Successfully')
 
         if (res?.data?.token) {
           localStorage.setItem("token", res?.data?.token);
@@ -72,7 +74,11 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
         }
 
       })
-      .catch((error) => console.log(error));
+      .catch((error) => {
+        console.log(error)
+        toast.error(error?.data?.message);
+
+      });
     setSubmitting(false);
   };
 

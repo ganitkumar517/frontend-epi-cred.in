@@ -17,6 +17,7 @@ import GoogleIcon from "../../../public/auth/googleLogo.svg";
 import Image from "next/image";
 import { useReferUserMutation, useSignupMutation } from "../../store/api/authApi";
 import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
 
 const SignupSchema = Yup.object().shape({
   name: Yup.string()
@@ -56,6 +57,8 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ setType }) => {
     onSubmit: (values, { setSubmitting, resetForm }) => {
       signup(values)
         .then((res) => {
+          toast.success('SignUp Successfully')
+
           console.log(res);
           setType("signIn");
           // Update the URL params
@@ -74,7 +77,10 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ setType }) => {
             );
           }
         })
-        .catch((error) => console.log(error));
+        .catch((error) => {
+          console.log(error)
+          toast.error(error?.data?.message);
+        });
       setSubmitting(false);
       resetForm();
     },

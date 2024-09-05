@@ -7,6 +7,7 @@ import EditIcon from '../../../../public/dashboard/lucide_edit.svg'
 import Image from 'next/image';
 import dayjs from 'dayjs';
 import { useCreateAcademicDetailMutation, useCreatePersonalDetailMutation } from '@/store/api/dashboardApi';
+import toast from 'react-hot-toast';
 
 
 const validationSchemaPersonal = Yup.object({
@@ -136,9 +137,12 @@ const DetailForm = ({ personalInitialData, academicInitialData, profileData }: P
             editPersonalDetails(values)
                 .then((res) => {
                     console.log(res)
+                    toast.success('Personal Details Updated successfully')
                     setEditMode(!editMode)
                 })
-                .catch((err) => console.log(err))
+                .catch((err) => {
+                    toast.error('Personal Details Update failed')
+                })
         },
     });
 
@@ -151,9 +155,12 @@ const DetailForm = ({ personalInitialData, academicInitialData, profileData }: P
             editAcademicDetails(values)
                 .then((res) => {
                     console.log(res)
+                    toast.success('Academic Details Updated successfully')
                     setEditMode(!editMode)
                 })
-                .catch((err) => console.log(err))
+                .catch((err) => {
+                    toast.error('Academic Details Update failed')
+                })
         },
     });
 

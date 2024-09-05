@@ -6,6 +6,7 @@ import { documentData } from './constant';
 import CloseIcon from '@mui/icons-material/Close';
 import DragAndDropFileUpload from '@/utils/DragAndDropFileUpload';
 import { useGetAllDocumentQuery, useUploadDocumentMutation } from '@/store/api/dashboardApi';
+import toast from 'react-hot-toast';
 
 const Documents = () => {
     const categories = Object.keys(documentData);
@@ -22,21 +23,29 @@ const Documents = () => {
         formData.append('category', selectedCategory.split(' ').join(''));
         formData.append('documentName', selectedOption);
 
-        uploadFile(formData)
+        uploadFile(formData).unwrap()
             .then((res) => {
-                console.log(res);
+                toast.success('file upload successfully')
                 // Optionally refetch the document list after upload
             })
-            .catch((err) => console.log(err));
+            .catch((err) => {
+                toast.error('file upload failed')
+            });
     };
+    React.useEffect(() => {
+        setSelectedOption(documentData[selectedCategory][0])
+    }, [selectedCategory])
+
 
     React.useEffect(() => {
-        const selectedCategoryData = data?.data[selectedCategory] || [];
+        if (!data || !data.data) return;
+
+        const selectedCategoryData = data?.data[selectedCategory.split(' ').join('')] || [];
         const foundDocument = selectedCategoryData.find(
             (ele: any) => ele?.documentName === selectedOption
         );
-        setFile(foundDocument); // Set the file if the document is found
-    }, [selectedCategory, selectedOption, JSON.stringify(data)]);
+        setFile(foundDocument || null);
+    }, [selectedCategory, selectedOption, data]);
 
     return (
         <Box sx={{ width: '100%', py: '44px', pr: '32px' }}>
@@ -66,7 +75,13 @@ const Documents = () => {
                     <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'flex-center', width: '590px' }}>
                         {/* If the file exists, show it, otherwise show the uploader */}
                         {!file ? (
-                            <DragAndDropFileUpload onChange={handleFileUpload} type={".xlsx"} name='document' />
+                            <DragAndDropFileUpload onChange={handleFileUpload}
+                                type={
+                                    selectedOption && selectedOption.includes('Photo')
+                                        ? ".jpg,.jpeg,.png"
+                                        : ".pdf,.doc,.docx"
+                                }
+                                name='document' />
                         ) : (
                             <div className='h-16 w-[590px] rounded-xl border border-neutral-200 mb-6 flex items-center justify-between px-4 text-[#3A3A3A]'>
                                 <a href={file.documentUrl} target="_blank" rel="noopener noreferrer">

@@ -16,7 +16,7 @@ export const documentData: { [category: string]: string[] } = {
         "Passport Size Photo",
         "Passport (Front & Back)"
     ],
-    "co-Applicant Kyc": [
+    "coApplicant Kyc": [
         "PAN Card",
         "Aadhar Card (Front & Back)",
         "Passport Size Photo",

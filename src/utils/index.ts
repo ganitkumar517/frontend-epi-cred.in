@@ -1,4 +1,5 @@
 import { jwtDecode } from "jwt-decode";
+import toast from "react-hot-toast";
 
 // Check if running in the browser
 const isBrowser = typeof window !== "undefined";
@@ -35,6 +36,7 @@ const logOut = (): void => {
         localStorage.removeItem("token");
         localStorage.removeItem("userImage");
         localStorage.removeItem("user");
+        toast.success('Logout successfully')
         window.location.href = "/auth"
     }
 };

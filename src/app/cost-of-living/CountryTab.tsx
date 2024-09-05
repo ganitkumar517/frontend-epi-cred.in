@@ -1,6 +1,6 @@
-import React, { useEffect } from "react";
-import { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useGetCitiesQuery, useGetCountryQuery } from "../../store/Api";
+import AddIcon from "@mui/icons-material/Add";
 
 // Interfaces for Country and cities
 interface Country {
@@ -20,6 +20,7 @@ const CountryTab: React.FC<{
     useGetCountryQuery<any>(null);
 
   const [selectedCountry, setSelectedCountry] = useState<string>("");
+  const [showCities, setShowCities] = useState(false); // Toggle for showing cities
 
   const {
     data: cities,
@@ -28,6 +29,7 @@ const CountryTab: React.FC<{
   } = isCountryLoading
       ? useGetCitiesQuery({})
       : useGetCitiesQuery({ country: selectedCountry });
+
   const [selectedCity, setSelectedCity] = useState<string>("");
 
   useEffect(() => {
@@ -61,6 +63,7 @@ const CountryTab: React.FC<{
     }));
     refetchCities();
   };
+
   const handleCityClick = (cityId: string, cityName: string) => {
     setSelectedCity(cityName);
     setLocation((prev: any) => ({
@@ -68,12 +71,13 @@ const CountryTab: React.FC<{
       cityId: cityId,
       cityName: cityName
     }));
+    setShowCities(false); // Hide the cities list after selection
   };
 
   if (isCountryLoading || isCitiesLoading) {
     return <div>Loading...</div>;
   }
-  console.log(countries, cities)
+
   return (
     <div className="font-montserrat">
       <h5 className="text-3xl font-bold mb-12">Country</h5>
@@ -82,61 +86,78 @@ const CountryTab: React.FC<{
           <p className="font-bold text-xl text-[#02347D]">
             Select a country of your choice
           </p>
-          {/* component to render all countries  */}
-          <div className="flex flex-nowrap gap-10 overflow-x-scroll no-scrollbar">
+          {/* component to render all countries */}
+          <div className="flex flex-wrap max-w-full">
             {countries?.map((country: any, index: number) => (
               <div
                 key={index}
+                className={`p-2 flex justify-start cursor-pointer`}
                 onClick={() =>
                   handleCountryClick(country?.countryId, country?.name)
                 }
-                className={`border ${selectedCountry === country?.name
-                    ? "grad-border"
-                    : "border-[#E6E6E6]"
-                  } rounded-10 p-2 w-52 h-52 text-center flex justify-between flex-col shrink-0 cursor-pointer hover:grad-border`}
               >
-                <img
-                  src={country.flag}
-                  alt={country.name}
-                  width={202}
-                  height={202}
-                  className="rounded-10 h-[160px] w-[202px]"
-                />
-                <span className="font-normal text-[#4479CE]">
-                  {country?.name}
-                </span>
+                <div
+                  className={`${
+                    selectedCountry === country?.name
+                      ? "border-2 border-neutral-600 bg-green-100"
+                      : "border-2 border-[#E34731]"
+                  } rounded-[24px] overflow-hidden text-center mx-2 flex p-2 px-5 w-max`}
+                >
+                  <p className="m-2">{country?.name}</p>
+                  <img
+                    src={country.flag}
+                    alt={country.name}
+                    className="w-[30px] h-auto"
+                  />
+                </div>
               </div>
             ))}
           </div>
         </div>
+
+        {/* Button to show cities */}
         <div className="flex flex-col gap-6">
           <p className="font-bold text-xl text-[#02347D]">
             Select a city of your choice (Optional)
           </p>
-          {/* component to render all cities  */}
-          <div className="flex flex-nowrap gap-10 overflow-x-scroll overflow-y-hidden no-scrollbar">
-            {cities?.map((city: any, index: number) => (
-              <div
-                key={index}
-                onClick={() => handleCityClick(city?.cityId, city?.name)}
-                className={`border ${selectedCity === city?.name
-                    ? "grad-border"
-                    : "border-[#E6E6E6]"
-                  } rounded-10 p-2 w-52 h-52 text-center flex justify-between flex-col shrink-0 cursor-pointer hover:grad-border`}
-              >
-                <img
-                  src={city?.image}
-                  alt={city?.name}
-                  width={202}
-                  height={202}
-                  className="rounded-10 h-[160px] w-[202px]"
-                />
-                <span className="font-normal text-[#4479CE]">
-                  {city?.name}
-                </span>
-              </div>
-            ))}
-          </div>
+         <div className="flex justify-center items-center">
+
+           <button
+        onClick={() => setShowCities(!showCities)}
+className="shin bg-white border-gradient p-2 w-[700px] rounded-10   font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom"
+
+><div className='text-black'>  <AddIcon className="mr-2 text-blue-600 mb-1" /> Select City/State</div>
+
+</button>
+         </div>
+
+          {/* Conditionally render city selection */}
+          {showCities && (
+            <div className="flex flex-wrap max-w-full overflow-y-scroll h-[150px]">
+              {cities?.map((city: any, index: number) => (
+                <div
+                  key={index}
+                  onClick={() => handleCityClick(city?.cityId, city?.name)}
+                  className={`p-2 flex justify-start cursor-pointer `}
+                >
+                  <div
+                    className={`${
+                      selectedCity === city?.name
+                        ? "border-2 border-neutral-600 bg-green-100"
+                        : "border-2 border-[#E34731]"
+                    } rounded-[24px] overflow-hidden text-center mx-2 flex p-2 px-5 w-max`}
+                  >
+                    <p className="m-2">{city?.name}</p>
+                    <img
+                      src={city?.image}
+                      alt={city?.name}
+                      className="w-[30px] h-auto"
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </div>

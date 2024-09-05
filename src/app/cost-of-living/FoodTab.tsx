@@ -47,7 +47,7 @@ const FoodTab: React.FC<{ setPayload: React.Dispatch<React.SetStateAction<any>>,
             How often do you eat out each week?
           </p>
           {/* rendering all days in form of clickable buttons */}
-          <div className="flex flex-nowrap gap-10 overflow-x-scroll no-scrollbar justify-evenly max-w-[1000px] text-[#4479CE]">
+          <div className="flex flex-nowrap gap-8  justify-evenly max-w-[1000px] text-[#4479CE] py-2">
             {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(
               (day, index) => (
                 <div
@@ -69,7 +69,7 @@ const FoodTab: React.FC<{ setPayload: React.Dispatch<React.SetStateAction<any>>,
             What type of restaurants do you usually visit?
           </p>
           {/* rendering all food outlets as selectable cards */}
-          <div className="flex flex-nowrap gap-10 overflow-x-scroll no-scrollbar">
+          <div className="flex flex-nowrap gap-10 ">
             {[
               { type: "Budget", image: budgetFood, label: "Budget-$" },
               { type: "Moderate", image: moderateFood, label: "Moderate-$$" },

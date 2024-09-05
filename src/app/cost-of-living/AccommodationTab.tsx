@@ -39,8 +39,8 @@ const AccommodationCard: React.FC<AccommodationCardProps> = ({
   onClick,
 }) => (
   <div
-    className={`border ${selected ? "grad-border" : "border-[#E6E6E6]"
-      } rounded-10 p-2 w-52 text-center flex justify-between flex-col shrink-0 relative cursor-pointer overflow-hidden`}
+    className={`border ${selected ? "border-gradient" : "border-[#E6E6E6]"
+      } rounded-10 p-2 w-52 text-center flex justify-between flex-col shrink-0 py-3 relative cursor-pointer overflow-hidden`}
     onClick={
       title === "Shared Apartments" || title === "Private Apartments"
         ? () => { }
@@ -81,7 +81,7 @@ const LocationOption: React.FC<LocationOptionProps> = ({
   onClick,
 }) => (
   <div
-    className={`border ${selected ? "grad-border" : "border-[#E6E6E6]"
+    className={`border ${selected ? "border-gradient" : "border-[#E6E6E6]"
       } rounded-10 p-4 w-[350px] text-center flex flex-col gap-2 cursor-pointer`}
     onClick={onClick}
   >
@@ -150,11 +150,11 @@ const AccommodationTab: React.FC<{ setPayload: React.Dispatch<React.SetStateActi
   return (
     <div className="font-montserrat">
       <h5 className="text-3xl font-bold mb-12">Accommodation</h5>
-      <div className="flex flex-col gap-12">
+      <div className="flex flex-col gap-10">
         <CalculatorDialogue step={0} costData={costData?.data} />
         <div className="flex flex-col gap-6">
           <p className="font-bold text-xl text-[#02347D]">Accommodation Type</p>
-          <div className="flex flex-nowrap gap-10 overflow-x-auto">
+          <div className="flex flex-nowrap gap-8 py-4 overflow-x-auto">
             <AccommodationCard
               imageSrc={OnCampusImage}
               iconSrc={OnCampusIcon}
@@ -376,7 +376,7 @@ const AccommodationTab: React.FC<{ setPayload: React.Dispatch<React.SetStateActi
           <p className="font-bold text-xl text-[#02347D]">
             Where would you like to live?
           </p>
-          <div className="flex flex-nowrap gap-10 overflow-x-scroll no-scrollbar">
+          <div className="flex  gap-10 ">
             <LocationOption
               title="Within City Center"
               distance="Under 3 miles"

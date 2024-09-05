@@ -95,7 +95,7 @@ export default function UniversityTab({
                     alt={country?.name}
                     className="w-[30px] h-auto"
                   />
-                </div>
+               </div>
               </div>
             ))}
           </div>

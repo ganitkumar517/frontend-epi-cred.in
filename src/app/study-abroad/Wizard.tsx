@@ -200,7 +200,7 @@ export default function Wizard() {
     }
   };
   return (
-    <div className="bg-[#FAFBFB] py-14 px-40 ml-28 mr-12">
+    <div className="bg-white py-14 pr-40 ml-28 mr-12">
       <Stack sx={{ width: "100%" }} spacing={4}>
         <Stepper
           alternativeLabel
@@ -238,7 +238,7 @@ export default function Wizard() {
             color="inherit"
             onClick={handleBack}
             variant="outlined"
-            className={`border border-gradient rounded-10 text-gradient text-gradieent ${activeStep === 0 ? "hidden" : ""
+            className={`border border-gradient rounded-10 text-gradient text-gradient ${activeStep === 0 ? "hidden" : ""
               }`}
           >
             <ArrowLeftIcon />

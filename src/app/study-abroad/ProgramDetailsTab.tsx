@@ -121,7 +121,7 @@ const ProgramDetailsTab: React.FC<ProgramDetailsTabProps> = ({
           <p className="font-bold text-xl text-[#02347D]">Select your program level</p>
           <div className="flex justify-start">
             <div
-              className={`border rounded-10 p-2 w-52 h-52 text-center flex justify-between flex-col shrink-0 cursor-pointer hover:border-[#2B2B2B] mr-16 ${programLevel === "UG" ? "border-gradient" : ""
+              className={`border rounded-10 p-2 w-52 h-52 text-center flex justify-between flex-col shrink-0 cursor-pointer  mr-16 ${programLevel === "UG" ? "border-gradient" : "border-[e6e6e6]"
                 }`}
               onClick={() => handleSelectBranch("UG")}
             >
@@ -135,7 +135,7 @@ const ProgramDetailsTab: React.FC<ProgramDetailsTabProps> = ({
               <span className="font-semibold">UG</span>
             </div>
             <div
-              className={`border rounded-10 p-2 w-52 h-52 text-center flex justify-between flex-col shrink-0 cursor-pointer hover:border-[#2B2B2B] ${programLevel === "PG" ? "border-[#2B2B2B]" : ""
+              className={`border rounded-10 p-2 w-52 h-52 text-center flex justify-between flex-col shrink-0 cursor-pointer  ${programLevel === "PG" ? "border-gradient" : "border-[e6e6e6]"
                 }`}
               onClick={() => handleSelectBranch("PG")}
             >

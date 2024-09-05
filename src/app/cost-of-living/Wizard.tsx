@@ -208,7 +208,7 @@ export default function Wizard() {
             color="inherit"
             onClick={handleBack}
             variant="outlined"
-            className={`border text-white rounded-10 btn-grad ${activeStep === 0 ? "hidden" : ""
+            className={`border border-gradient rounded-10 text-gradient text-gradieent ${activeStep === 0 ? "hidden" : ""
               }`}
           >
             <ArrowLeftIcon />

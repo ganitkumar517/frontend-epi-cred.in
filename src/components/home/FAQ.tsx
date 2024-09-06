@@ -1,23 +1,21 @@
 'use client'
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Heading from './Heading';
 import FAQAccordion from './FAQAccordion';
-import { FaqData } from '../../constants/homeConstant';
-
-interface FAQItem {
-    title: string;
-    description: string;
-}
-
-interface FaqDataType {
-    [category: string]: FAQItem[];
-}
-
-const typedFaqData: FaqDataType = FaqData;
+import { faqCategory } from '../../constants/homeConstant';
+import { useGetFaqsMutation } from '@/store/api/homeApi';
 
 export default function FAQ() {
-    const FaqCategories: string[] = Object.keys(typedFaqData);
-    const [selectFaqCategories, setSelectFaqCategories] = useState<string>(FaqCategories[0]);
+    const [getFaqs, isLoading] = useGetFaqsMutation()
+    const [selectFaqCategories, setSelectFaqCategories] = useState<string>(faqCategory[0]);
+    const [faqs, setFaqs] = useState([])
+
+    useEffect(() => {
+        (async () => {
+            const res = await getFaqs({ category: selectFaqCategories })
+            setFaqs(res?.data?.data)
+        })()
+    }, [selectFaqCategories])
 
     return (
         <div className="mt-36 mb-28">
@@ -26,9 +24,9 @@ export default function FAQ() {
             </div>
             <div className="xl:px-20 lg:px-20 px-2.5 xl:text-xl lg:text-xl text-base flex flex-col xl:flex-row lg:flex-row gap-10 justify-center  wow animate__animated animate__fadeInUp">
                 <div className="flex lg:flex-col xl:flex-col lg:justify-normal justify-between md:justify-evenly gap-7 overflow-auto xl:overflow-hidden lg:overflow-hidden xl:max-w-[500px] lg:max-w-[500px] scroll-hide">
-                {FaqCategories.map((ele) => (
+                    {faqCategory.map((ele, index) => (
                         <div
-                            key={ele}
+                            key={index}
                             className={`${selectFaqCategories === ele
                                 ? 'border-gradient font-bold'
                                 : 'border border-secondary-50'
@@ -39,7 +37,7 @@ export default function FAQ() {
                         </div>
                     ))}
                 </div>
-                <FAQAccordion data={typedFaqData[selectFaqCategories]} />
+                <FAQAccordion data={faqs} />
             </div>
         </div>
     );

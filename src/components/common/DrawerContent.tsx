@@ -14,6 +14,7 @@ import ExpandLess from '@mui/icons-material/ExpandLess';
 import ExpandMore from '@mui/icons-material/ExpandMore';
 import CloseIcon from '@mui/icons-material/Close';
 import { navContent } from '../../constants/navConstant'; // Assuming this is where your navContent is imported from
+import { useRouter } from 'next/navigation';
 
 interface DrawerContentProps {
     onClose: (event: React.KeyboardEvent | React.MouseEvent) => void;
@@ -21,6 +22,7 @@ interface DrawerContentProps {
 
 const DrawerContent: React.FC<DrawerContentProps> = ({ onClose }) => {
     const [openIndex, setOpenIndex] = React.useState<number | null>(null);
+    const router = useRouter();
 
     const handleItemClick = (index: number) => {
         if (openIndex === index) {
@@ -30,6 +32,23 @@ const DrawerContent: React.FC<DrawerContentProps> = ({ onClose }) => {
         }
     };
 
+    const handleOnClickToggle = (name: string) => {
+        const route = name.split(" ").join("-").toLowerCase();
+        router.push(`/${route}`)
+    }
+
+    const handleContactToggle = (index: number) => {
+        if (typeof window !== "undefined") {
+            if (index === 0) {
+                const whatsappMessage = `https://wa.me/919877889609`;
+                window.location.href = whatsappMessage;
+            } else if (index === 1) {
+                window.location.href = "tel:919877889609"
+            } else if (index === 2) {
+                window.location.href = "mailto:info@epicred.in"
+            }
+        }
+    }
     return (
         <Box
             sx={{ width: "100%", position: "relative" }}
@@ -53,7 +72,7 @@ const DrawerContent: React.FC<DrawerContentProps> = ({ onClose }) => {
                                 </div>
                             </ListItem>
                             <Collapse in={openIndex === index} timeout="auto" unmountOnExit>
-                                <List component="div" disablePadding className='max-h-[400px] overflow-scroll'>
+                                <List component="div" disablePadding className='max-h-[400px] overflow-y-scroll'>
                                     {menuItem.categories?.map((category, catIndex) => (
                                         <div key={catIndex} className="px-4">
                                             <ListItem disablePadding>
@@ -64,7 +83,7 @@ const DrawerContent: React.FC<DrawerContentProps> = ({ onClose }) => {
                                                 </ListItemButton>
                                             </ListItem>
                                             {category.subItems.map((subItem, subIndex) => (
-                                                <ListItem key={subIndex} disablePadding>
+                                                <ListItem key={subIndex} disablePadding onClick={() => menuItem.name === "Loans" ? handleOnClickToggle(category.name === "OUR LENDING PARTNERS" ? `Bank/${subItem.name}` : `Country Page/${subItem.name}`) : handleOnClickToggle(subItem.name)}>
                                                     <ListItemButton className='flex items-center'>
                                                         <ListItemIcon>
                                                             <Image src={subItem.icon} alt="icon" width={20} height={20} />
@@ -76,7 +95,7 @@ const DrawerContent: React.FC<DrawerContentProps> = ({ onClose }) => {
                                         </div>
                                     ))}
                                     {!menuItem.categories && menuItem.subItems.map((subItem, subIndex) => (
-                                        <ListItem key={subIndex} disablePadding className="!px-4">
+                                        <ListItem key={subIndex} disablePadding className="!px-4" onClick={() => menuItem.name === "Contact" ? handleContactToggle(subIndex) : handleOnClickToggle(subItem.name)}>
                                             <ListItemButton className='flex items-center'>
                                                 <ListItemIcon>
                                                     <Image src={subItem.icon} alt="icon" width={20} height={20} />

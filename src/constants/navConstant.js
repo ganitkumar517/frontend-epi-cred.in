@@ -30,15 +30,6 @@ export const navContent = [
                 ]
             },
             {
-                "name": "TRAVEL & INSURANCE TOOLS",
-                "subItems": [
-                    { "name": "Student Packing List Generator", "icon": "/tools/our-tools/packing-list-generator.svg" },
-                    { "name": "International Sim Cards & Internet Rates", "icon": "/tools/our-tools/simcard.svg" },
-                    { "name": "Visa Fee Calculator", "icon": "/tools/our-tools/visa-fee-calculator.svg" },
-                    { "name": "Health Insurance Compare", "icon": "/tools/our-tools/health-insurance-compare.svg" }
-                ]
-            },
-            {
                 "name": "LOAN TOOLS",
                 "subItems": [
                     { "name": "Compare Loan Offers", "icon": "/tools/our-tools/compare-loan-offers.svg" },
@@ -47,6 +38,15 @@ export const navContent = [
                     { "name": "Check Loan Eligibility", "icon": "/tools/our-tools/loan-eligibility.svg" },
                     { "name": "EMI Calculator", "icon": "/tools/our-tools/emi-calculator.svg" },
                     { "name": "Bank Comparison", "icon": "/tools/our-tools/bank-comparison.svg" }
+                ]
+            },
+            {
+                "name": "TRAVEL & INSURANCE TOOLS",
+                "subItems": [
+                    { "name": "Student Packing List Generator", "icon": "/tools/our-tools/packing-list-generator.svg" },
+                    { "name": "International Sim Cards & Internet Rates", "icon": "/tools/our-tools/simcard.svg" },
+                    { "name": "Visa Fee Calculator", "icon": "/tools/our-tools/visa-fee-calculator.svg" },
+                    { "name": "Health Insurance Compare", "icon": "/tools/our-tools/health-insurance-compare.svg" }
                 ]
             },
             {
@@ -71,7 +71,7 @@ export const navContent = [
     {
         "name": "Resources",
         "subItems": [
-            { "name": "Blogs", "icon": "/vectors/blog-icon.svg" },
+            { "name": "Blog", "icon": "/vectors/blog-icon.svg" },
             { "name": "Webinars", "icon": "/vectors/webinars-icon.svg" },
             { "name": "Offline Events", "icon": "/vectors/offline-event-icon.svg" },
             { "name": "Forums", "icon": "/vectors/forums-icon.svg" },
@@ -114,24 +114,24 @@ export const navContent = [
                     { "name": "Education Loan New Zealand", "icon": "/vectors/trending-icon.svg" }
                 ]
             },
-            {
-                "name": "EDUCATION LOAN FOR TOP COURSES",
-                "subItems": [
-                    { "name": "Education Loan for Pilot Training", "icon": "/vectors/trending-icon.svg" },
-                    { "name": "Education Loan for BCA", "icon": "/vectors/trending-icon.svg" },
-                    { "name": "Education Loan for Hotel Management", "icon": "/vectors/trending-icon.svg" },
-                    { "name": "Education Loan for BDS", "icon": "/vectors/trending-icon.svg" },
-                    { "name": "Education Loan for BDA", "icon": "/vectors/trending-icon.svg" },
-                    { "name": "Education Loan for MBBS", "icon": "/vectors/trending-icon.svg" },
-                    { "name": "Education Loan for MBA", "icon": "/vectors/trending-icon.svg" },
-                    { "name": "Education Loan for BTech", "icon": "/vectors/trending-icon.svg" },
-                    { "name": "Education Loan for BSc Nursing", "icon": "/vectors/trending-icon.svg" },
-                    { "name": "Education Loan for CA", "icon": "/vectors/trending-icon.svg" },
-                    { "name": "Education Loan for UG/Masters/Diploma", "icon": "/vectors/trending-icon.svg" },
-                    { "name": "Education Loan for PG/Masters/MBA", "icon": "/vectors/trending-icon.svg" },
-                    { "name": "Education Loan for PG Diploma", "icon": "/vectors/trending-icon.svg" }
-                ]
-            }
+            // {
+            //     "name": "EDUCATION LOAN FOR TOP COURSES",
+            //     "subItems": [
+            //         { "name": "Education Loan for Pilot Training", "icon": "/vectors/trending-icon.svg" },
+            //         { "name": "Education Loan for BCA", "icon": "/vectors/trending-icon.svg" },
+            //         { "name": "Education Loan for Hotel Management", "icon": "/vectors/trending-icon.svg" },
+            //         { "name": "Education Loan for BDS", "icon": "/vectors/trending-icon.svg" },
+            //         { "name": "Education Loan for BDA", "icon": "/vectors/trending-icon.svg" },
+            //         { "name": "Education Loan for MBBS", "icon": "/vectors/trending-icon.svg" },
+            //         { "name": "Education Loan for MBA", "icon": "/vectors/trending-icon.svg" },
+            //         { "name": "Education Loan for BTech", "icon": "/vectors/trending-icon.svg" },
+            //         { "name": "Education Loan for BSc Nursing", "icon": "/vectors/trending-icon.svg" },
+            //         { "name": "Education Loan for CA", "icon": "/vectors/trending-icon.svg" },
+            //         { "name": "Education Loan for UG/Masters/Diploma", "icon": "/vectors/trending-icon.svg" },
+            //         { "name": "Education Loan for PG/Masters/MBA", "icon": "/vectors/trending-icon.svg" },
+            //         { "name": "Education Loan for PG Diploma", "icon": "/vectors/trending-icon.svg" }
+            //     ]
+            // }
         ]
     },
     {
@@ -140,6 +140,13 @@ export const navContent = [
             { "name": "WhatsApp", "icon": "/vectors/whatsapp-icon.svg" },
             { "name": "+91 9877889609", "icon": "/vectors/call-icon.svg" },
             { "name": "info@epicred.in", "icon": "/vectors/mail-icon.svg" }
+        ]
+    },
+    {
+        "name": "Dashboard",
+        "subItems": [
+            { "name": "Login as Agent", "icon": "/image/agent-icon.svg" }
+
         ]
     }
 ]

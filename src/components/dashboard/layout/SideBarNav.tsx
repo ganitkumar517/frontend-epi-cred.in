@@ -40,8 +40,11 @@ export default function SideBarNav({ children }: { children: React.ReactNode }) 
                     Explore Community
                 </div>
             </div>
-            <div className='flex-grow ml-80 mt-6'>
+            <div className='flex-grow ml-80 mt-6 relative'>
                 {children}
+                <div className='fixed bottom-4 right-10'>
+                    <span className='text-secondary-75'>Powered by <span className='text-[#4479CE]'>Epischolar Edtech</span></span>
+                </div>
             </div>
         </div>
     )

@@ -72,6 +72,12 @@ const Nav: React.FC<NavProps> = ({ children }) => {
         }
     }
 
+    const handleDashboardToggle = (name: string) => {
+        if (name === 'Login as Agent') {
+            router.push('https://agent.epicred.in/')
+        }
+    }
+
     const toggleDrawer = (open: boolean) => (event: React.KeyboardEvent | React.MouseEvent) => {
         if (
             event &&
@@ -88,7 +94,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
     const popperContent = (menuItem: any) => (
         <ul className="list-none p-0 m-0 flex gap-x-2 py-2 flex-col">
             {menuItem.subItems.map((subItem: any, subIndex: number) => (
-                <li key={subIndex} className="hover:bg-[#EDF3FD] rounded-[4px] py-2 px-4 cursor-pointer flex items-center gap-4" onClick={() => menuItem.name === "Contact" ? handleContactToggle(subIndex) : menuItem.name === 'Login as Agent' ? router.push('https://www.epicred.in/') : handleOnClickToggle(subItem.name)}>
+                <li key={subIndex} className="hover:bg-[#EDF3FD] rounded-[4px] py-2 px-4 cursor-pointer flex items-center gap-4" onClick={() => menuItem.name === "Contact" ? handleContactToggle(subIndex) : menuItem.name === "Dashboard" ? handleDashboardToggle(subItem.name) : handleOnClickToggle(subItem.name)}>
                     <Image src={subItem.icon} alt='icon' width={16} height={16} />
                     <Typography sx={{ fontWeight: 'bold', color: "#111B29" }} className='!font-sarabun'>{subItem.name}</Typography>
                 </li>

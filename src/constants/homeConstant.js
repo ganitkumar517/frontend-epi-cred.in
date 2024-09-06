@@ -332,7 +332,7 @@ export const HowItWorksCards = [
 export const faqCategory = ["General", "Student", "Loan", "Service", "Other"];
 
 export const toolCategory = {
-    
+
     "Loan Tools": {
         "Compare Loan Offers": {
             "id": 1,
@@ -557,12 +557,10 @@ export const textSequenceLandingPage = [
     1000,
     'with zero hidden charges',
     1000,
-    'with best interest upto 9.2%',
+    'with best interest upto 9.75%',
     1000,
     'without collateral',
     1000,
     'with same day disbursement',
-    1000,
-    'with 99.9% success rate',
-    1000,
+    1000
 ];

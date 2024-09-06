@@ -57,16 +57,16 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
     values: FormValues,
     { setSubmitting }: FormikHelpers<FormValues>
   ) => {
-    login({ email: values.email, password: values.password })
+    login({ email: values.email, password: values.password }).unwrap()
       .then((res) => {
         console.log(res);
         toast.success('Login Successfully')
 
-        if (res?.data?.token) {
-          localStorage.setItem("token", res?.data?.token);
-          localStorage.setItem('userImage', res?.data?.user?.profilePicUrl)
-          localStorage.setItem('user', JSON.stringify(res?.data))
-          if (!res?.data?.user?.personalDetails && !res?.data?.user?.acadmicDetails) {
+        if (res?.token) {
+          localStorage.setItem("token", res?.token);
+          localStorage.setItem('userImage', res?.user?.profilePicUrl)
+          localStorage.setItem('user', JSON.stringify(res))
+          if (!res?.user?.personalDetails && !res?.user?.acadmicDetails) {
             router.push('/dashboard/profile')
           } else {
             router.push("/dashboard");

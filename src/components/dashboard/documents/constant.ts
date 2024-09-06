@@ -24,9 +24,8 @@ export const documentData: { [category: string]: string[] } = {
     ],
     "financial": [
         "Six Months Bank Statement",
-        "3 Years ITRs",
-        "Salary Slips",
-        "Income Proof",
+        "ITRs",
+        "Salary Slips/Business Proof",
         "Registry/Collateral"
     ]
 };

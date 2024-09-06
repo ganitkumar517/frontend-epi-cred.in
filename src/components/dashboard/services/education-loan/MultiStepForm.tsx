@@ -17,6 +17,7 @@ const validationSchemaAcademic = Yup.object({
         .required('Required')
         .min(0, 'Marks must be at least 0')
         .max(100, 'Marks cannot exceed 100%'),
+    previousDegreeName: Yup.string().required('Required'),
     courseType: Yup.string().required('Required'),
     university: Yup.string().required('Required'),
     courseName: Yup.string().required('Required'),
@@ -94,7 +95,7 @@ const MultiStepForm: React.FC = () => {
         validationSchema: validationSchemaAcademic,
         enableReinitialize: true,
         onSubmit: (values) => {
-            editAcademicDetails(values)
+            editAcademicDetails(values).unwrap()
                 .then((res) => {
                     console.log(res)
                     navigate.push(`?step=1`)
@@ -132,7 +133,11 @@ const MultiStepForm: React.FC = () => {
             setLoanType({ loanAmount: values.loanAmount, loanType: type })
                 .then((res) => {
                     console.log(res)
-                    navigate.push(`?step=2&loanType=${values.loanType}`);
+                    if (values.loanType == 'No collateral & Co-applicant') {
+                        setConfirmDialogOpen(true)
+                    } else {
+                        navigate.push(`?step=2&loanType=${values.loanType}`);
+                    }
                 })
                 .catch((err) => console.log(err))
         },
@@ -241,7 +246,7 @@ const MultiStepForm: React.FC = () => {
                 panNumber: values.coApplicantPAN,
                 income: values.coApplicantIncome,
                 pincode: values.coApplicantPincode,
-            })
+            }).unwrap()
                 .then((res) => {
                     console.log(res)
                     setConfirmDialogOpen(true)
@@ -303,7 +308,7 @@ const MultiStepForm: React.FC = () => {
             )}
             {confirmDialogOpen && (
                 <div>
-                    <ConfirmDialog isOpen={confirmDialogOpen} />
+                    <ConfirmDialog isOpen={confirmDialogOpen} setConfirmDialogOpen={setConfirmDialogOpen} />
                 </div>
             )}
             {step === 'submitted' && (

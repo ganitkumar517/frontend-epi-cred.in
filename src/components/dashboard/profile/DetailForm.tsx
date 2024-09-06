@@ -114,15 +114,15 @@ const DetailForm = ({ personalInitialData, academicInitialData, profileData }: P
     // Memoize initial values for academic form
     const academicInitialValues = useMemo(() => {
         const defaultAcademicValues = {
-            admissionStatus: 'Offer letter pending',
+            admissionStatus: 'Waiting for Admission Letter',
             previousDegreeMarks: '',
             previousDegreeName: '',
             courseType: '',
             university: '',
             courseDuration: '',
             courseName: '',
-            aptitudeExam: 'Not taken',
-            languageExam: 'Not taken',
+            aptitudeExam: 'Not Taken',
+            languageExam: 'Not Taken',
         };
         return academicInitialData ? academicInitialData : defaultAcademicValues;
     }, [academicInitialData]);
@@ -291,9 +291,9 @@ const DetailForm = ({ personalInitialData, academicInitialData, profileData }: P
                                     error={formikPersonal.touched.gender && Boolean(formikPersonal.errors.gender)}
                                 // helperText={formikPersonal.touched.gender && formikPersonal.errors.gender}
                                 >
-                                    <MenuItem value={"male"}>male</MenuItem>
-                                    <MenuItem value={"female"}>female</MenuItem>
-                                    <MenuItem value={"other"}>other</MenuItem>
+                                    <MenuItem value={"male"}>Male</MenuItem>
+                                    <MenuItem value={"female"}>Female</MenuItem>
+                                    <MenuItem value={"other"}>Other</MenuItem>
                                 </Select>
                             </div>
                             <div style={{ flex: '0 0 calc(50% - 8px)' }}>
@@ -378,13 +378,13 @@ const DetailForm = ({ personalInitialData, academicInitialData, profileData }: P
                                     select
                                     id="admissionStatus"
                                     name="admissionStatus"
-                                    value={formikAcademic.values.admissionStatus || "Waiting for the offer letter"}
+                                    value={formikAcademic.values.admissionStatus || "Waiting for Admission Letter"}
                                     onChange={formikAcademic.handleChange}
                                     error={formikAcademic.touched.admissionStatus && Boolean(formikAcademic.errors.admissionStatus)}
                                     helperText={formikAcademic.touched.admissionStatus && formikAcademic.errors.admissionStatus}
                                 >
-                                    <MenuItem value="Waiting for the offer letter">Waiting for the offer letter</MenuItem>
-                                    <MenuItem value="offer letter Approve">offer letter Approve</MenuItem>
+                                    <MenuItem value="Waiting for Admission Letter">Waiting for Admission Letter</MenuItem>
+                                    <MenuItem value="Offer letter received">Offer letter received</MenuItem>
                                 </TextField>
                             </div>
 
@@ -452,7 +452,7 @@ const DetailForm = ({ personalInitialData, academicInitialData, profileData }: P
                                     error={formikAcademic.touched.aptitudeExam && Boolean(formikAcademic.errors.aptitudeExam)}
                                 // helperText={formikAcademic.touched.aptitudeExam && formikAcademic.errors.aptitudeExam}
                                 >
-                                    <MenuItem value={"Not taken"}>Not taken</MenuItem>
+                                    <MenuItem value={"Not Taken"}>Not Taken</MenuItem>
                                     <MenuItem value={"GRE"}>GRE</MenuItem>
                                     <MenuItem value={"GMAT"}>GMAT</MenuItem>
                                     <MenuItem value={"Both"}>Both</MenuItem>
@@ -470,7 +470,7 @@ const DetailForm = ({ personalInitialData, academicInitialData, profileData }: P
                                     error={formikAcademic.touched.languageExam && Boolean(formikAcademic.errors.languageExam)}
                                 // helperText={formikAcademic.touched.languageExam && formikAcademic.errors.languageExam}
                                 >
-                                    <MenuItem value={"Not taken"}>Not taken</MenuItem>
+                                    <MenuItem value={"Not Taken"}>Not Taken</MenuItem>
                                     <MenuItem value={"IELTS"}>IELTS</MenuItem>
                                     <MenuItem value={"PTE"}>PTE</MenuItem>
                                     <MenuItem value={"Both"}>Both</MenuItem>

@@ -15,6 +15,20 @@ const AcademicDetailsStep: React.FC<AcademicDetailsProps> = ({ formik, handleNex
             <div className="flex flex-col space-y-4">
                 <div className="grid grid-cols-2 gap-4">
                     <div className='w-full h-20'>
+                        <label htmlFor="previousDegreeName">Previous Degree Name</label>
+                        <TextField
+                            id="previousDegreeName"
+                            name="previousDegreeName"
+                            placeholder="Enter Previous Degree Name"
+                            type='text'
+                            fullWidth
+                            value={formik.values.previousDegreeName}
+                            onChange={formik.handleChange}
+                            error={formik.touched.previousDegreeName && Boolean(formik.errors.previousDegreeName)}
+                            helperText={formik.touched.previousDegreeName && formik.errors.previousDegreeName}
+                        />
+                    </div>
+                    <div className='w-full h-20'>
                         <label htmlFor="previousDegreeMarks">Previous Degree Marks (%)</label>
                         <TextField
                             id="previousDegreeMarks"
@@ -151,7 +165,7 @@ const AcademicDetailsStep: React.FC<AcademicDetailsProps> = ({ formik, handleNex
                 </div>
                 <div className='flex justify-end mt-6'>
                     <button type="submit" className='bg-custom-effect text-white py-3 w-32 rounded-lg font-bold' color="primary" onClick={handleNext}>
-                        Submit
+                        Next
                     </button>
                 </div>
             </div>

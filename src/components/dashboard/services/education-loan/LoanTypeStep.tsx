@@ -93,7 +93,7 @@ const LoanTypeStep: React.FC<LoanTypeProps> = ({ formik, handleNext, handleBack 
                         </div>
                     </button>
                     <button type="submit" className='bg-custom-effect text-white py-3 w-32 rounded-lg font-bold' color="primary" onClick={handleNext}>
-                        Submit
+                        Next
                     </button>
                 </div>
             </div>

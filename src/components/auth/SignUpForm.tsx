@@ -55,7 +55,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ setType }) => {
     },
     validationSchema: SignupSchema,
     onSubmit: (values, { setSubmitting, resetForm }) => {
-      signup(values)
+      signup(values).unwrap()
         .then((res) => {
           toast.success('SignUp Successfully')
 
@@ -63,7 +63,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ setType }) => {
           setType("signIn");
           // Update the URL params
           if (values.referCode) {
-            postRefer({ userId: res.data.user._id, referCode: values.referCode })
+            postRefer({ userId: res.user._id, referCode: values.referCode })
               .then((res) => console.log(res))
               .catch((err) => console.log(err))
           }

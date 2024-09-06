@@ -1,12 +1,45 @@
-import React from 'react'
+'use client'
+import React, { useEffect, useState } from 'react'
 import BoyIcon from '../../../public/dashboard/boy-vector.svg'
 import GlobeWithPlan from '../../../public/dashboard/globeWithPlan.svg'
 import SubmitNowIcon from '../../../public/dashboard/submit-now-icon.svg'
 import Image from 'next/image'
 import ProgressWizard from './ProgressWizard'
 import ProgressGauge from './ProgressGauge'
+import { getAccessToken, getProfilePic } from '@/utils'
+import { jwtDecode } from 'jwt-decode'
+import { useRouter } from 'next/navigation'
+
+
+interface JwtPayload {
+    sub: string;
+    name: string;
+    email: string;
+}
 
 export default function Dashboard() {
+    const [profile, setProfile] = useState<JwtPayload | null>(null);
+    const router = useRouter();
+    const currentDate = new Date();
+
+    const formattedDate = currentDate.toLocaleDateString('en-GB', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+    });
+
+    useEffect(() => {
+        const storedProfile = getAccessToken();
+        if (storedProfile) {
+            try {
+                const decoded: JwtPayload = jwtDecode(storedProfile);
+                setProfile(decoded);
+            } catch (error) {
+                router.push('/')
+                console.error('Error decoding JWT:', error);
+            }
+        }
+    }, []);
     const steps = [
         {
             label: 'Education Loan',
@@ -41,13 +74,18 @@ export default function Dashboard() {
             buttonColor: "bg-[#C63673]",
         },
     ];
+    const formatName = (name: string | undefined) => {
+        if (!name) return '';
+        const [firstName] = name.split(' ');
+        return firstName.charAt(0).toUpperCase() + firstName.slice(1).toLowerCase();
+    };
     return (
         <div className='mt-12 pr-8 pb-12'>
             <div className='h-64 flex px-14 justify-between rounded-[32px] pt-7 ' style={{ border: "1px solid #DA00FF", backgroundImage: "url('/image/HowItWorkBackground.svg')" }}>
                 <div className='text-[#02347D] flex flex-col justify-evenly'>
-                    <p>10 July, 2024</p>
+                    <p>{formattedDate}</p>
                     <div>
-                        <p className='font-semibold text-4xl'>Welcome back, Rahul !</p>
+                        <p className='font-semibold text-4xl'>Welcome back, {formatName(profile?.name)} !</p>
                         <p>Always stay updated in your student portal</p>
                     </div>
                 </div>

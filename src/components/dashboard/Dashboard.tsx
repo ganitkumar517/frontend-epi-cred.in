@@ -9,6 +9,7 @@ import ProgressGauge from './ProgressGauge'
 import { getAccessToken, getProfilePic } from '@/utils'
 import { jwtDecode } from 'jwt-decode'
 import { useRouter } from 'next/navigation'
+import ContactFormDialog from '../common/ContactFormDialog'
 
 
 interface JwtPayload {
@@ -113,14 +114,16 @@ export default function Dashboard() {
                                 <p className='text-secondary-75 text-xs'>{ele.description}</p>
                             </div>
                             <div>
-                                <button className={`py-4 ${ele.buttonColor} text-white w-28 rounded-xl font-bold`} style={{ boxShadow: ele.buttonStyle }}>Apply Now</button>
+                                <ContactFormDialog>
+                                    <button className={`py-4 ${ele.buttonColor} text-white w-28 rounded-xl font-bold`} style={{ boxShadow: ele.buttonStyle }}>Apply Now</button>
+                                </ContactFormDialog>
                             </div>
                         </div>
                     ))}
                 </div>
                 <div className='flex flex-col gap-9 items-center'>
                     <ProgressGauge value={100} />
-                    <button className='font-bold py-2  bg-custom-effect text-white w-56 text-xl rounded-full'>Upload Documents</button>
+                    <button className='font-bold py-2  bg-custom-effect text-white w-56 text-xl rounded-full' onClick={() => router.push('/dashboard/documents')}>Upload Documents</button>
                 </div>
             </div>
         </div>

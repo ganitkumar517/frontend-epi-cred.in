@@ -12,7 +12,6 @@ export default function Tools() {
     };
     return (
         <div className='mt-6 pr-36 pb-6'>
-            <div className='text-2xl font-bold'>Services offered by us</div>
             <div className="container mx-auto px-4 py-8">
                 {Object.entries(toolCategory).map(([categoryName, tools]) => (
                     <div key={categoryName} className="mb-9">

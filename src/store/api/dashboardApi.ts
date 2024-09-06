@@ -52,7 +52,7 @@ export const dashboardApi = createApi({
                 url: '/user/create-acadmic-details',
                 body,
             }),
-            invalidatesTags: ['userData'],
+            invalidatesTags: ['userData', 'loan'],
         }),
         getAllDocument: builder.query({
             query: () => ({
@@ -107,6 +107,7 @@ export const dashboardApi = createApi({
                 url: '/loan/submit-loan-application',
                 body,
             }),
+            invalidatesTags: ["loan"],
         })
     }),
 });

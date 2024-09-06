@@ -17,8 +17,7 @@ import toast from 'react-hot-toast';
 
 
 
-const ConfirmDialog = ({ isOpen }: { isOpen: boolean }) => {
-    const [open, setOpen] = useState(isOpen || false);
+const ConfirmDialog = ({ isOpen, setConfirmDialogOpen }: { isOpen: boolean, setConfirmDialogOpen: any }) => {
     const [submitForm, { isLoading }] = useSubmitLoanApplicationMutation()
     const navigate = useRouter();
     const handleClickOpen = () => {
@@ -35,12 +34,12 @@ const ConfirmDialog = ({ isOpen }: { isOpen: boolean }) => {
     };
 
     const handleClose = () => {
-        setOpen(false);
+        setConfirmDialogOpen(false);
     };
 
     return (
         <div>
-            <Dialog open={open} onClose={handleClose} fullWidth maxWidth="sm">
+            <Dialog open={isOpen} onClose={handleClose} fullWidth maxWidth="sm">
                 <DialogTitle>
                     <div className="flex justify-between items-center">
                         <span className="text-lg font-semibold">Are you sure want to submit loan application?</span>

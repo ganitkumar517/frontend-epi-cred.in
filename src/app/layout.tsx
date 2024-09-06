@@ -5,6 +5,7 @@ import { Provider } from "react-redux";
 import { store } from "../store/Store";
 import { useEffect, useState } from "react";
 import ValidateRoute from "@/components/common/ValidateRoute";
+import { Toaster } from 'react-hot-toast';
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -43,6 +44,7 @@ export default function RootLayout({
         <link rel="icon" href="/image/titleLogo.png" type="image/x-icon" />
       </head>
       <body className={inter.className}>
+        <Toaster position="top-right" />
         <Provider store={store}>
           <ValidateRoute>{children}</ValidateRoute>
         </Provider>

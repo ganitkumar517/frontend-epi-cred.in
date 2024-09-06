@@ -3,9 +3,9 @@ import { Chip, ChipProps } from '@mui/material';
 import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
 import CallMadeIcon from '@mui/icons-material/CallMade';
-import { useGetBlogByTopicMutation } from '@/store/Api';
 import { formatDate } from '@/utils/formatDate';
 import { useRouter } from 'next/navigation';
+import { useGetBlogByTopicMutation } from '@/store/api/blogApi';
 
 // Define the type for the blog object
 interface Blog {

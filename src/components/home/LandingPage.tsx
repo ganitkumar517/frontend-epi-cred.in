@@ -27,7 +27,7 @@ export default function LandingPage() {
         </div>
         <div className="hidden lg:block">
           <ContactFormDialog>
-            <button className="shin bg-custom-effect p-3 px-9 rounded-10 mt-32 text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom" >
+            <button className="shin bg-custom-effect p-3 px-9 rounded-10 mt-24 text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom" >
               Explore Best Loan Offers
             </button>
           </ContactFormDialog>

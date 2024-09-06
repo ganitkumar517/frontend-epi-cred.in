@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import Heading from './Heading';
 import FAQAccordion from './FAQAccordion';
 import { faqCategory } from '../../constants/homeConstant';
-import { useGetFaqsMutation } from '@/store/Api';
+import { useGetFaqsMutation } from '@/store/api/homeApi';
 
 export default function FAQ() {
     const [getFaqs, isLoading] = useGetFaqsMutation()

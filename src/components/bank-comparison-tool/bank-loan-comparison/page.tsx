@@ -8,10 +8,12 @@ export default function page() {
     return (
         <div>
             <Nav>
-            <Banner/>
-            <Loan_Comparison/>
-            <Footer/>
+                <div className='home-page'>
+                    <Banner />
+                    <Loan_Comparison />
+                </div>
+                <Footer />
             </Nav>
-           </div>
+        </div>
     )
 }

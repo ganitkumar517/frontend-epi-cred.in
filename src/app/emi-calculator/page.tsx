@@ -8,30 +8,32 @@ import Results from './Results';
 import Footer from '@/components/common/Footer';
 
 const Page = () => {
-  
+
   const [emiResult, setEmiResult] = useState<{
     emi: number;
     totalInterest: number;
     totalPayment: number;
   } | null>(null);
 
- 
+
 
   return (
     <div>
       <Nav>
-      <Banner title={<>EMI Calculator</>}
-      description={<>This is an EMI Calculator for the easy calculation of monthly EMIs.</>}
-      width="330px"  // Adjust width
-      height="330px" // Adjust height
-      imageSrc="/calculator/Person.svg"
-    />
-        <div className="flex flex-col justify-center items-center py-18 pb-32">
-          <SliderForms setEmiResult={setEmiResult} buttonLabel="Calculate EMI" />
-        </div>
-        <div >
+        <div className='home-page'>
+          <Banner title={<>EMI Calculator</>}
+            description={<>This is an EMI Calculator for the easy calculation of monthly EMIs.</>}
+            width="330px"  // Adjust width
+            height="330px" // Adjust height
+            imageSrc="/calculator/person.svg"
+          />
+          <div className="flex flex-col justify-center items-center py-18 pb-32">
+            <SliderForms setEmiResult={setEmiResult} buttonLabel="Calculate EMI" />
+          </div>
+          <div >
 
-        {emiResult && <Results type="emi" emiResult={emiResult} />}
+            {emiResult && <Results type="emi" emiResult={emiResult} />}
+          </div>
         </div>
         <Footer />
       </Nav>

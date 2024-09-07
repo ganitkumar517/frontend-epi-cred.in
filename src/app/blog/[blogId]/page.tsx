@@ -14,6 +14,8 @@ import * as tocbot from 'tocbot';
 import { setTimeout } from 'timers'
 import Image from 'next/image'
 import { useGetBlogByIdMutation } from '@/store/api/blogApi'
+import Nav from '@/components/common/Nav'
+import Footer from '@/components/common/Footer'
 
 
 
@@ -94,191 +96,194 @@ const ViewBlog = () => {
 
 
     return (
-        <div>
-            <div className={`${loading ? "block" : "hidden"}`}>
-                <div className="absolute top-1/2 left-1/2">
-                    <div
-                        className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-current border-r-transparent align-[-0.125em] motion-reduce:animate-[spin_1.5s_linear_infinite]"
-                        role="status"
-                    >
-                        <span className="!absolute !-m-px !h-px !w-px !overflow-hidden !whitespace-nowrap !border-0 !p-0 ![clip:rect(0,0,0,0)]">
-                            Loading...
-                        </span>
+        <Nav>
+            <div className='home-page'>
+                <div className={`${loading ? "block" : "hidden"}`}>
+                    <div className="absolute top-1/2 left-1/2">
+                        <div
+                            className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-current border-r-transparent align-[-0.125em] motion-reduce:animate-[spin_1.5s_linear_infinite]"
+                            role="status"
+                        >
+                            <span className="!absolute !-m-px !h-px !w-px !overflow-hidden !whitespace-nowrap !border-0 !p-0 ![clip:rect(0,0,0,0)]">
+                                Loading...
+                            </span>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <div className={`mx-6 `}>
-                <div className='py-5 px-3'>
-                    <NavBreadcrumbs />
-                </div>
-
-                <div className="flex justify-between sticky ">
-                    <div className='flex w-3/4'>
-
-
-
-                        <div className="max-w-64 p-4 pb-14  sticky h-screen top-14">
-                            <div className='flex justify-start items-center gap-4 py-3 px-1 border-b w-[250px] '>
-                                <p className='text-[20px]'>Share</p>
-                                <LinkedIn style={{ color: "#1da1f2" }} width={24} height={24} />
-                                <Facebook style={{ color: "#1877F2" }} width={24} height={24} />
-                                <WhatsApp style={{ color: "#1FAF38" }} width={24} height={24} />
-                                <YouTube style={{ color: "#FF0000" }} width={24} height={24} />
-                                <ContentCopy width={24} height={24} className='cursor-pointer' onClick={handleCopyClick} />
-                            </div>
-                            <h2 className=" text-[#3A3A3A] font-bold text-2xl mb-7">TABLE OF CONTENT</h2>
-                            <div className="toc"></div> {/* TOC will be generated here */}
-
-                        </div>
-                        <div className="p-4 w-full">
-
-                            <Image alt='BLog Thumbnail' src={blog?.thumbnail_url} width={800} height={500} className='object-cover' />
-
-                            <h1 className="text-3xl my-5 font-bold text-[#3A3A3A]">{blog?.title}</h1>
-                            {contentWithIds &&
-                                <div
-                                    className="blog-content"
-                                    dangerouslySetInnerHTML={{ __html: contentWithIds }}
-                                />
-                            }
-                        </div>
-
-
+                <div className={`mx-6 `}>
+                    <div className='py-5 px-3'>
+                        <NavBreadcrumbs />
                     </div>
-                    <div className="max-w-xs p-4 h-screen sticky overflow-y-scroll top-14 pb-14  w-1/4">
-                        <div className='py-3'>
 
-                            <div className="border bg-white rounded-lg ">
-                                <div className="p-3 w-full ">
-                                    <span className="font-bold">
-                                        Book a live counselling session, For
-                                        <span className="text-gradient ml-2">Free !</span>
-                                    </span>
+                    <div className="flex justify-between sticky ">
+                        <div className='flex w-3/4'>
+
+
+
+                            <div className="max-w-64 p-4 pb-14  sticky h-screen top-14">
+                                <div className='flex justify-start items-center gap-4 py-3 px-1 border-b w-[250px] '>
+                                    <p className='text-[20px]'>Share</p>
+                                    <LinkedIn style={{ color: "#1da1f2" }} width={24} height={24} />
+                                    <Facebook style={{ color: "#1877F2" }} width={24} height={24} />
+                                    <WhatsApp style={{ color: "#1FAF38" }} width={24} height={24} />
+                                    <YouTube style={{ color: "#FF0000" }} width={24} height={24} />
+                                    <ContentCopy width={24} height={24} className='cursor-pointer' onClick={handleCopyClick} />
                                 </div>
-                                <div className="p-3">
-                                    <Box component="form" onSubmit={(event) => event.preventDefault()} sx={{ mt: 1 }}>
-                                        <Grid container spacing={2}>
-                                            <Grid item xs={12}>
-                                                <label className="mb-1 text-xs wow animate__animated animate__fadeInUp">Name</label>
-                                                <TextField
-                                                    required
-                                                    fullWidth
-                                                    id="name"
-                                                    name="name"
-                                                    autoComplete="name"
-                                                    placeholder="Enter your Name"
-                                                    InputProps={{ sx: { height: '30px' } }}
-                                                    inputProps={{ style: { fontSize: '12px', padding: '6px 8px' } }}
-                                                />
-                                            </Grid>
-                                            <Grid item xs={12}>
-                                                <label className="mb-1 text-xs wow animate__animated animate__fadeInUp">Email</label>
-                                                <TextField
-                                                    required
-                                                    fullWidth
-                                                    id="email"
-                                                    name="email"
-                                                    autoComplete="email"
-                                                    placeholder="Enter your Email"
-                                                    InputProps={{ sx: { height: '30px' } }}
-                                                    inputProps={{ style: { fontSize: '12px', padding: '6px 8px' } }}
-                                                />
-                                            </Grid>
-                                            <Grid item xs={10}>
-                                                <label className="wow animate__animated animate__fadeInUp -mb-4 text-xs">Mobile number</label>
-                                            </Grid>
-                                            <Grid item xs={4} className="!pt-0 ">
-                                                <FormControl fullWidth>
-                                                    <Select
-                                                        labelId="country-code-label"
-                                                        id="outlined-select-currency"
-                                                        value="IN"
-                                                        onChange={() => { }}
-                                                        sx={{ height: "30px", fontSize: '12px', width: "85px" }}
-                                                    // inputProps={{ style: { height: '30px', padding: '6px 8px', fontSize: '2px' } }}
+                                <h2 className=" text-[#3A3A3A] font-bold text-2xl mb-7">TABLE OF CONTENT</h2>
+                                <div className="toc"></div> {/* TOC will be generated here */}
+
+                            </div>
+                            <div className="p-4 w-full">
+
+                                <Image alt='BLog Thumbnail' src={blog?.thumbnail_url} width={800} height={500} className='object-cover' />
+
+                                <h1 className="text-3xl my-5 font-bold text-[#3A3A3A]">{blog?.title}</h1>
+                                {contentWithIds &&
+                                    <div
+                                        className="blog-content"
+                                        dangerouslySetInnerHTML={{ __html: contentWithIds }}
+                                    />
+                                }
+                            </div>
 
 
-                                                    >
-                                                        {[
-                                                            { code: 'IN', countryCode: '+91' }
-                                                        ].map((currency) => (
-                                                            <MenuItem key={currency.code} value={currency.code} className="flex ">
-                                                                <img
-                                                                    src={`https://flagsapi.com/${currency.code.toUpperCase()}/flat/24.png`}
-                                                                    alt={`${currency.countryCode} flag`}
-                                                                    style={{ marginRight: "1px", width: "24px", height: "24px" }}
-                                                                />
-                                                                {currency.countryCode}
-                                                            </MenuItem>
-                                                        ))}
-                                                    </Select>
-                                                </FormControl>
+                        </div>
+                        <div className="max-w-xs p-4 h-screen sticky overflow-y-scroll top-14 pb-14  w-1/4">
+                            <div className='py-3'>
+
+                                <div className="border bg-white rounded-lg ">
+                                    <div className="p-3 w-full ">
+                                        <span className="font-bold">
+                                            Book a live counselling session, For
+                                            <span className="text-gradient ml-2">Free !</span>
+                                        </span>
+                                    </div>
+                                    <div className="p-3">
+                                        <Box component="form" onSubmit={(event) => event.preventDefault()} sx={{ mt: 1 }}>
+                                            <Grid container spacing={2}>
+                                                <Grid item xs={12}>
+                                                    <label className="mb-1 text-xs wow animate__animated animate__fadeInUp">Name</label>
+                                                    <TextField
+                                                        required
+                                                        fullWidth
+                                                        id="name"
+                                                        name="name"
+                                                        autoComplete="name"
+                                                        placeholder="Enter your Name"
+                                                        InputProps={{ sx: { height: '30px' } }}
+                                                        inputProps={{ style: { fontSize: '12px', padding: '6px 8px' } }}
+                                                    />
+                                                </Grid>
+                                                <Grid item xs={12}>
+                                                    <label className="mb-1 text-xs wow animate__animated animate__fadeInUp">Email</label>
+                                                    <TextField
+                                                        required
+                                                        fullWidth
+                                                        id="email"
+                                                        name="email"
+                                                        autoComplete="email"
+                                                        placeholder="Enter your Email"
+                                                        InputProps={{ sx: { height: '30px' } }}
+                                                        inputProps={{ style: { fontSize: '12px', padding: '6px 8px' } }}
+                                                    />
+                                                </Grid>
+                                                <Grid item xs={10}>
+                                                    <label className="wow animate__animated animate__fadeInUp -mb-4 text-xs">Mobile number</label>
+                                                </Grid>
+                                                <Grid item xs={4} className="!pt-0 ">
+                                                    <FormControl fullWidth>
+                                                        <Select
+                                                            labelId="country-code-label"
+                                                            id="outlined-select-currency"
+                                                            value="IN"
+                                                            onChange={() => { }}
+                                                            sx={{ height: "30px", fontSize: '12px', width: "85px" }}
+                                                        // inputProps={{ style: { height: '30px', padding: '6px 8px', fontSize: '2px' } }}
+
+
+                                                        >
+                                                            {[
+                                                                { code: 'IN', countryCode: '+91' }
+                                                            ].map((currency) => (
+                                                                <MenuItem key={currency.code} value={currency.code} className="flex ">
+                                                                    <img
+                                                                        src={`https://flagsapi.com/${currency.code.toUpperCase()}/flat/24.png`}
+                                                                        alt={`${currency.countryCode} flag`}
+                                                                        style={{ marginRight: "1px", width: "24px", height: "24px" }}
+                                                                    />
+                                                                    {currency.countryCode}
+                                                                </MenuItem>
+                                                            ))}
+                                                        </Select>
+                                                    </FormControl>
+                                                </Grid>
+                                                <Grid item xs={8} className="!pt-0">
+                                                    <TextField
+                                                        required
+                                                        fullWidth
+                                                        id="mobile"
+                                                        name="mobile"
+                                                        autoComplete="tel"
+                                                        placeholder=" Mobile Number"
+                                                        InputProps={{
+                                                            sx: { height: '30px', fontSize: '12px', padding: '6px 8px' },
+                                                        }}
+                                                    />
+                                                </Grid>
                                             </Grid>
-                                            <Grid item xs={8} className="!pt-0">
-                                                <TextField
-                                                    required
-                                                    fullWidth
-                                                    id="mobile"
-                                                    name="mobile"
-                                                    autoComplete="tel"
-                                                    placeholder=" Mobile Number"
-                                                    InputProps={{
-                                                        sx: { height: '30px', fontSize: '12px', padding: '6px 8px' },
-                                                    }}
-                                                />
-                                            </Grid>
-                                        </Grid>
-                                        <div className="mt-2 text-[11px] font-sarabun">
-                                            An OTP will be sent to this number for verification.
-                                        </div>
-                                        <Box className="mt-4 ">
-                                            <div className="text-[11px] font-sarabun text-center">
-                                                By continuing, I have read Epicred’s <span className="text-[#3A71FF]">terms</span> and <span className="text-[#3A71FF]">privacy policy.</span>
+                                            <div className="mt-2 text-[11px] font-sarabun">
+                                                An OTP will be sent to this number for verification.
                                             </div>
-                                            <Box className="flex gap-4 justify-center mt-2 wow animate__animated animate__fadeInUp">
-                                                <button type="submit" className="bg-custom-effect hover:scale-105 transition-custom py-3 text-xs px-5 w-60 rounded-lg text-white my-2 font-bold">
-                                                    Continue Booking
-                                                </button>
-                                            </Box>
-                                            <Box className="mt-4 wow animate__animated animate__fadeInUp">
-                                                <div className=" text-[11px] font-sarabun text-center">
-                                                    Already have an account? <span className="text-[#0099FF]">Click here</span>
+                                            <Box className="mt-4 ">
+                                                <div className="text-[11px] font-sarabun text-center">
+                                                    By continuing, I have read Epicred’s <span className="text-[#3A71FF]">terms</span> and <span className="text-[#3A71FF]">privacy policy.</span>
                                                 </div>
+                                                <Box className="flex gap-4 justify-center mt-2 wow animate__animated animate__fadeInUp">
+                                                    <button type="submit" className="bg-custom-effect hover:scale-105 transition-custom py-3 text-xs px-5 w-60 rounded-lg text-white my-2 font-bold">
+                                                        Continue Booking
+                                                    </button>
+                                                </Box>
+                                                <Box className="mt-4 wow animate__animated animate__fadeInUp">
+                                                    <div className=" text-[11px] font-sarabun text-center">
+                                                        Already have an account? <span className="text-[#0099FF]">Click here</span>
+                                                    </div>
+                                                </Box>
                                             </Box>
                                         </Box>
-                                    </Box>
-                                </div>
-                            </div>
-
-                        </div>
-                        <div className="border bg-white rounded-lg ">
-                            <div className='p-3 w-full border-b'>
-                                <span className="font-bold">Our <span className='text-gradient'>Tools</span></span>
-                            </div>
-                            <div className="flex flex-col px-2">
-                                {toolsToShow.map((tool, index) => (
-                                    <div key={index} className='flex items-center justify-between py-4 border-b'>
-                                        <h3 className="text-sm">{tool}</h3>
-                                        <ArrowForwardIosIcon fontSize='small' className='text-[#140503] w-3' />
                                     </div>
-                                ))}
-                                <div
-                                    className="py-4 text-[#4479CE] cursor-pointer text-xs"
-                                    onClick={() => setShowMore(!showMore)}
-                                >
-                                    {showMore ? <div className='flex items-center gap-2'><RemoveCircleOutlineIcon fontSize='small' />Show less tools</div> : <div className='flex items-center gap-2'><AddCircleOutlineIcon fontSize='small' />Show more tools</div>}
+                                </div>
+
+                            </div>
+                            <div className="border bg-white rounded-lg ">
+                                <div className='p-3 w-full border-b'>
+                                    <span className="font-bold">Our <span className='text-gradient'>Tools</span></span>
+                                </div>
+                                <div className="flex flex-col px-2">
+                                    {toolsToShow.map((tool, index) => (
+                                        <div key={index} className='flex items-center justify-between py-4 border-b'>
+                                            <h3 className="text-sm">{tool}</h3>
+                                            <ArrowForwardIosIcon fontSize='small' className='text-[#140503] w-3' />
+                                        </div>
+                                    ))}
+                                    <div
+                                        className="py-4 text-[#4479CE] cursor-pointer text-xs"
+                                        onClick={() => setShowMore(!showMore)}
+                                    >
+                                        {showMore ? <div className='flex items-center gap-2'><RemoveCircleOutlineIcon fontSize='small' />Show less tools</div> : <div className='flex items-center gap-2'><AddCircleOutlineIcon fontSize='small' />Show more tools</div>}
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
-                <div className='mt-10'>
+                    <div className='mt-10'>
 
-                    <RelatedBlog blogTopic={blog?.topic} />
+                        <RelatedBlog blogTopic={blog?.topic} />
+                    </div>
                 </div>
             </div>
-        </div>
+            <Footer />
+        </Nav>
     );
 }
 

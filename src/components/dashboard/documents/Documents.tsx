@@ -29,6 +29,7 @@ const Documents = () => {
                 // Optionally refetch the document list after upload
             })
             .catch((err) => {
+                setFile(null)
                 toast.error('file upload failed')
             });
     };

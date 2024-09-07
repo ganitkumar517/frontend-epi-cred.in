@@ -98,7 +98,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ setType }) => {
   );
 
   const handleGoogleSignup = () => {
-    window.location.href = `${process.env.NEXT_PUBLIC_BASE_URL}/auth/google/callback`;
+    window.location.href = `https://api.epicred.in/api/v1/auth/google/callback`;
   };
 
   return (

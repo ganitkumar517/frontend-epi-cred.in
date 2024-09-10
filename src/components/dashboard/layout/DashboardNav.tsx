@@ -54,7 +54,7 @@ export default function DashboardNav() {
     const id = open !== null ? `spring-popper-${open}` : undefined;
 
     return (
-        <div className='flex items-center justify-between pr-8'>
+        <div className='lg:flex items-center justify-between pr-8 hidden '>
             <input type='text' className='w-[400px] bg-white rounded-3xl p-2 px-4' placeholder='Search' style={{ boxShadow: "8px 8px 48px 8px #00000014" }}></input>
             <div className='flex gap-6 items-center'>
                 <div

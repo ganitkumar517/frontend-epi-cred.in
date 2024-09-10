@@ -1,0 +1,142 @@
+[
+    {
+      "subject": "Bank of America",
+      "loanAmount": "$100,000",
+      "interestRate": "5.5%",
+      "processingTime": "7 days",
+      "processingFee": "$500"
+    },
+    {
+      "subject": "Wells Fargo",
+      "loanAmount": "$150,000",
+      "interestRate": "4.9%",
+      "processingTime": "5 days",
+      "processingFee": "$450"
+    },
+    {
+      "subject": "Chase Bank",
+      "loanAmount": "$200,000",
+      "interestRate": "6.0%",
+      "processingTime": "10 days",
+      "processingFee": "$600"
+    },
+    {
+      "subject": "Chase Bank",
+      "loanAmount": "$200,000",
+      "interestRate": "6.0%",
+      "processingTime": "10 days",
+      "processingFee": "$600"
+    },
+    {
+      "subject": "Chase Bank",
+      "loanAmount": "$200,000",
+      "interestRate": "6.0%",
+      "processingTime": "10 days",
+      "processingFee": "$600"
+    },
+    {
+      "subject": "Chase Bank",
+      "loanAmount": "$200,000",
+      "interestRate": "6.0%",
+      "processingTime": "10 days",
+      "processingFee": "$600"
+    },
+    {
+      "subject": "Chase Bank",
+      "loanAmount": "$200,000",
+      "interestRate": "6.0%",
+      "processingTime": "10 days",
+      "processingFee": "$600"
+    },
+    {
+      "subject": "Chase Bank",
+      "loanAmount": "$200,000",
+      "interestRate": "6.0%",
+      "processingTime": "10 days",
+      "processingFee": "$600"
+    },
+    {
+      "subject": "Chase Bank",
+      "loanAmount": "$200,000",
+      "interestRate": "6.0%",
+      "processingTime": "10 days",
+      "processingFee": "$600"
+    },
+    {
+      "subject": "Chase Bank",
+      "loanAmount": "$200,000",
+      "interestRate": "6.0%",
+      "processingTime": "10 days",
+      "processingFee": "$600"
+    },
+    {
+      "subject": "Chase Bank",
+      "loanAmount": "$200,000",
+      "interestRate": "6.0%",
+      "processingTime": "10 days",
+      "processingFee": "$600"
+    },
+    {
+      "subject": "Chase Bank",
+      "loanAmount": "$200,000",
+      "interestRate": "6.0%",
+      "processingTime": "10 days",
+      "processingFee": "$600"
+    },
+    {
+      "subject": "Chase Bank",
+      "loanAmount": "$200,000",
+      "interestRate": "6.0%",
+      "processingTime": "10 days",
+      "processingFee": "$600"
+    },
+    {
+      "subject": "Chase Bank",
+      "loanAmount": "$200,000",
+      "interestRate": "6.0%",
+      "processingTime": "10 days",
+      "processingFee": "$600"
+    },
+    {
+      "subject": "Chase Bank",
+      "loanAmount": "$200,000",
+      "interestRate": "6.0%",
+      "processingTime": "10 days",
+      "processingFee": "$600"
+    },
+    {
+      "subject": "Chase Bank",
+      "loanAmount": "$200,000",
+      "interestRate": "6.0%",
+      "processingTime": "10 days",
+      "processingFee": "$600"
+    },
+    {
+      "subject": "Chase Bank",
+      "loanAmount": "$200,000",
+      "interestRate": "6.0%",
+      "processingTime": "10 days",
+      "processingFee": "$600"
+    },
+    {
+      "subject": "Chase Bank",
+      "loanAmount": "$200,000",
+      "interestRate": "6.0%",
+      "processingTime": "10 days",
+      "processingFee": "$600"
+    },
+    {
+      "subject": "Chase Bank",
+      "loanAmount": "$200,000",
+      "interestRate": "6.0%",
+      "processingTime": "10 days",
+      "processingFee": "$600"
+    },
+    {
+      "subject": "Chase Bank",
+      "loanAmount": "$200,000",
+      "interestRate": "6.0%",
+      "processingTime": "10 days",
+      "processingFee": "$600"
+    }
+  ]

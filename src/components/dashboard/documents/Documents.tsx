@@ -2,11 +2,12 @@
 import * as React from 'react';
 import DocumentsTabs from './DocumentTabs'; // Adjust path as necessary
 import { Box, FormControlLabel, Radio, RadioGroup, Button, Typography } from '@mui/material';
-import { documentData } from './constant';
+import { documentData, documentExample } from './constant';
 import CloseIcon from '@mui/icons-material/Close';
 import DragAndDropFileUpload from '@/utils/DragAndDropFileUpload';
 import { useGetAllDocumentQuery, useUploadDocumentMutation } from '@/store/api/dashboardApi';
 import toast from 'react-hot-toast';
+import Image from 'next/image';
 
 const Documents = () => {
     const categories = Object.keys(documentData);
@@ -26,16 +27,16 @@ const Documents = () => {
         uploadFile(formData).unwrap()
             .then((res) => {
                 toast.success('file upload successfully')
-                // Optionally refetch the document list after upload
             })
             .catch((err) => {
-                toast.error('file upload failed')
+                setFile(null);
+                toast.error('file upload failed');
             });
     };
-    React.useEffect(() => {
-        setSelectedOption(documentData[selectedCategory][0])
-    }, [selectedCategory])
 
+    React.useEffect(() => {
+        setSelectedOption(documentData[selectedCategory][0]);
+    }, [selectedCategory]);
 
     React.useEffect(() => {
         if (!data || !data.data) return;
@@ -48,15 +49,18 @@ const Documents = () => {
     }, [selectedCategory, selectedOption, data]);
 
     return (
-        <Box sx={{ width: '100%', py: '44px', pr: '32px' }}>
+        <Box sx={{ width: '100%' }} className="py-11 lg:pr-8">
             <DocumentsTabs
                 categories={categories}
                 onChangeTab={(index) => setSelectedCategory(categories[index])}
             />
-            <Box sx={{ mt: 3 }}>
-                <div className='!font-sarabun font-bold text-xl'>Select and upload document</div>
-                <Box sx={{ display: 'flex', mt: 2 }}>
-                    <Box sx={{ flex: 1 }}>
+            <Box sx={{ mt: 3, px: 2 }}>
+                <Typography variant="h6" className="!font-sarabun font-bold text-xl">
+                    Select and upload document
+                </Typography>
+                <Box sx={{ display: 'flex', flexDirection: { xs: 'column', lg: 'row' }, mt: 2 }}>
+                    {/* Radio Buttons for Document Options */}
+                    <Box sx={{ flex: 1, mb: { xs: 2, lg: 0 } }}>
                         <RadioGroup
                             onChange={(e: any) => setSelectedOption(e.target.value)}
                             value={selectedOption}
@@ -72,18 +76,17 @@ const Documents = () => {
                             ))}
                         </RadioGroup>
                     </Box>
-                    <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'flex-center', width: '590px' }}>
-                        {/* If the file exists, show it, otherwise show the uploader */}
+
+                    {/* File Upload or Uploaded File Preview */}
+                    <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', width: { xs: '100%', lg: '590px' } }}>
                         {!file ? (
-                            <DragAndDropFileUpload onChange={handleFileUpload}
-                                type={
-                                    selectedOption && selectedOption.includes('Photo')
-                                        ? ".jpg,.jpeg,.png"
-                                        : ".pdf,.doc,.docx"
-                                }
-                                name='document' />
+                            <DragAndDropFileUpload
+                                onChange={handleFileUpload}
+                                type={selectedOption && selectedOption.includes('Photo') ? ".jpg,.jpeg,.png" : ".pdf,.doc,.docx"}
+                                name='document'
+                            />
                         ) : (
-                            <div className='h-16 w-[590px] rounded-xl border border-neutral-200 mb-6 flex items-center justify-between px-4 text-[#3A3A3A]'>
+                            <div className='h-16 w-full lg:w-[590px] rounded-xl border border-neutral-200 mb-6 flex items-center justify-between px-4 text-[#3A3A3A]'>
                                 <a href={file.documentUrl} target="_blank" rel="noopener noreferrer">
                                     {file.name || file.documentName}
                                 </a>
@@ -97,14 +100,26 @@ const Documents = () => {
                                 ? <>Supported file format: JPG, PNG, JPEG (file size less than 2 mb)</>
                                 : <>Supported file format: PDF, Doc (file size less than 2 mb)</>}
                         </Typography>
+
+                        <div className='py-10 text-center flex flex-col gap-4'>
+                            <div className='font-bold'>Sample Document</div>
+                            <div>
+                                <Image
+                                    src={documentExample[selectedOption]}
+                                    alt={documentExample[selectedOption]}
+                                    width={200}
+                                    height={280}
+                                />
+                            </div>
+                        </div>
                     </Box>
                 </Box>
             </Box>
             <style>{`
-            .MuiTypography-root{
-                font-family: Sarabun, sans-serif !important;
-            }
-        `}</style>
+                .MuiTypography-root{
+                    font-family: Sarabun, sans-serif !important;
+                }
+            `}</style>
         </Box>
     );
 };

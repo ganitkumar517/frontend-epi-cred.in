@@ -2,8 +2,6 @@
 import * as React from 'react';
 import { Gauge, gaugeClasses } from '@mui/x-charts/Gauge';
 
-
-
 const segments = [
     { start: 0, end: 20, color: '#FF0000' }, // 0-20% Red
     { start: 21, end: 40, color: '#DA00FF' }, // 20-40% Orange
@@ -22,6 +20,7 @@ export default function ArcDesign({ value = 100 }: { value: number }) {
         minValue: 0,
         maxValue: 100,
     };
+
     React.useEffect(() => {
         let startValue = 0;
         const endValue = value;
@@ -38,29 +37,29 @@ export default function ArcDesign({ value = 100 }: { value: number }) {
         }, 10);
 
         return () => clearInterval(timer);
-    }, []);
+    }, [value]);
 
     const circumference = 2 * Math.PI * 98;
     const progress = settings.value / settings.maxValue;
 
+    // Generate a unique ID for the gradient
+    const gradientId = React.useId();
+
     return (
         <div style={{ position: 'relative', width: 200, height: 200 }}>
-            <svg width="0" height="0" style={{ position: 'absolute' }}>
+            <svg width="200" height="200" style={{ position: 'absolute', top: 0, left: 0 }}>
                 <defs>
-                    <linearGradient id="valueArcGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <linearGradient id={gradientId} x1="0%" y1="0%" x2="0%" y2="100%">
                         <stop offset="0%" stopColor="#943DAB" />
                         <stop offset="100%" stopColor="#4479CE" />
                     </linearGradient>
                 </defs>
-            </svg>
-            <svg
-                width="200"
-                height="200"
-                style={{ position: 'absolute', top: 0, left: 0 }}
-            >
                 {segments.map((segment, index) => {
-                    const segmentLength = (segment.end - segment.start) / 100 * circumference;
-                    const segmentProgress = Math.min(Math.max(progress * 100 - segment.start, 0), segment.end - segment.start) / 100 * circumference;
+                    const segmentLength = ((segment.end - segment.start) / 100) * circumference;
+                    const segmentProgress = Math.min(
+                        Math.max(progress * 100 - segment.start, 0),
+                        segment.end - segment.start
+                    ) / 100 * circumference;
                     return (
                         <circle
                             key={index}
@@ -79,11 +78,8 @@ export default function ArcDesign({ value = 100 }: { value: number }) {
             </svg>
             <Gauge
                 {...settings}
-                // cornerRadius="50%"
                 className='gauge'
-                text={
-                    ({ value }) => `${currentValue}%`
-                }
+                text={({ value }) => `${currentValue}%`}
                 sx={(theme) => ({
                     [`& .${gaugeClasses.valueText}`]: {
                         fontSize: 40,
@@ -93,14 +89,12 @@ export default function ArcDesign({ value = 100 }: { value: number }) {
                         fontWeight: "700",
                     },
                     [`& .${gaugeClasses.valueArc}`]: {
-                        fill: 'url(#valueArcGradient)',
+                        fill: `url(#${gradientId})`,
                     },
                     [`& .${gaugeClasses.referenceArc}`]: {
-                        // fill: theme.palette.text.disabled,
                         fill: "#ffffff"
                     },
                 })}
-
             />
         </div>
     );

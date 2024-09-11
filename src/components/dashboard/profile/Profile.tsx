@@ -40,9 +40,9 @@ export default function Profile() {
     };
 
     return (
-        <div className='mt-6 pr-8 pb-6'>
+        <div className='md:mt-6 mt-28 lg:pr-8 pb-6'>
             <div className="relative h-72 flex items-end">
-                <div className='flex items-end gap-10 pl-20'>
+                <div className='flex items-center justify-end md:justify-start text-center md:text-start w-full md:items-end flex-col md:flex-row gap-10 pl-0 md:pl-20'>
                     <div className='text-center'>
                         <div className='relative '  >
                             {/* Display selected image or fallback to default profile image */}
@@ -78,7 +78,7 @@ export default function Profile() {
                         <p className='text-secondary-75'>{profileData?.email}</p>
                     </div>
                 </div>
-                <Image src={ProfileBanner} alt="banner-image" className="absolute top-0 -z-50 right-0 left-0 w-full" />
+                <Image src={ProfileBanner} alt="banner-image" className="absolute top-0 -z-50 right-0 left-0 w-full hidden md:block" />
             </div>
             <div>
                 <DetailForm profileData={profileData} personalInitialData={profileData?.personalDetails} academicInitialData={profileData?.acadmicDetails} />

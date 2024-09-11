@@ -11,12 +11,12 @@ export default function Tools() {
         router.push(`/${toolName.split(' ').join('-').toLowerCase()}`);
     };
     return (
-        <div className='mt-6 pr-36 pb-6'>
-            <div className="container mx-auto px-4 py-8">
+        <div className='mt-6 lg:pr-36 pb-6 '>
+            <div className="container mx-auto px-4 py-8 lg:block flex justify-center items-center flex-col">
                 {Object.entries(toolCategory).map(([categoryName, tools]) => (
                     <div key={categoryName} className="mb-9">
                         <h2 className="text-2xl font-bold mb-6">{categoryName}</h2>
-                        <div className="grid grid-cols-5 gap-4">
+                        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
                             {Object.values(tools).map(tool => (
                                 <div
                                     key={tool.id}

@@ -12,7 +12,7 @@ const NonCollateralLoanDetailsStep: React.FC<NonCollateralLoanDetailsStepProps> 
     return (
         <div>
             <form onSubmit={formik.handleSubmit}>
-                <div className='grid grid-cols-2 gap-4'>
+                <div className='grid lg:grid-cols-2 gap-4'>
                     <div>
                         <label htmlFor="coApplicantName">Co-applicant Name</label>
                         <TextField
@@ -139,7 +139,7 @@ const NonCollateralLoanDetailsStep: React.FC<NonCollateralLoanDetailsStepProps> 
                     </div>
                 </div>
 
-                <div className="flex justify-end space-x-4 mt-6">
+                <div className="flex justify-between lg:justify-end space-x-4 mt-6 py-10">
                     <button type="button" className='border-gradient py-3 w-32 rounded-lg' onClick={handleBack}>
                         <div className='text-gradient font-bold'>
                             Back

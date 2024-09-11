@@ -51,7 +51,9 @@ export default function SideBarNav({ children }: { children: React.ReactNode }) 
                         onKeyDown={() => toggleDrawer(false)}
                     >
                         <Box sx={{ display: 'flex', justifyContent: 'center', py: 4 }}>
-                            <Image src={Logo} alt="logo" width={100} height={100} />
+                            <div className='w-32 h-32 rounded-[32px] bg-white flex justify-center items-center'>
+                                <Image src={Logo} alt='logo' width={64} height={64} />
+                            </div>
                         </Box>
                         <List>
                             {sideBarRoute
@@ -68,9 +70,9 @@ export default function SideBarNav({ children }: { children: React.ReactNode }) 
                                     </ListItem>
                                 ))}
                         </List>
-                        <Box sx={{ display: 'flex', alignItems: 'center', p: 2, cursor: 'pointer', mt: 'auto' }}>
+                        <Box sx={{ display: 'flex', alignItems: 'center', p: 2, pl: '36px', cursor: 'pointer', mt: 'auto', position: 'absolute', bottom: '40px' }}>
                             <Image src={GlobeIcon} alt='icons' width={20} height={20} />
-                            <span className='ml-2 font-bold'>Explore Community</span>
+                            <span className='ml-2 font-bold community-gradient'>Explore Community</span>
                         </Box>
                     </Box>
                 </Drawer>

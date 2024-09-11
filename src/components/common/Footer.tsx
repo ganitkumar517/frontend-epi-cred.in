@@ -19,7 +19,7 @@ const Footer = () => {
   };
 
   return (
-    <Box className="bg-[#F5F6F7] text-black py-20 xl:px-16 lg:px-16 px-8 mt-8 pb-10">
+    <Box className="bg-[#F5F6F7] text-black py-20 xl:px-16 lg:px-16 px-8 mt-8 pb-6 lg:pb-10 -mb-10">
       <Grid container spacing={3}>
         <Grid item xs={12} sm={6} md={4} className="p-4 !pr-0">
           <div className="flex justify-center md:justify-start mb-6">
@@ -471,7 +471,7 @@ const Footer = () => {
         </Typography>
       </Grid>
       <div className='text-[#3A3A3A] text-center mt-10 text-base'>
-        <div className="flex justify-center items-center gap-4">
+        <div className="flex justify-center items-center gap-4 text-xs lg:text-base">
           <span>Made with <span className="heart-gradient cursor-pointer">♡</span> from <span className='font-bold'>EpiCred</span></span>
           <p>©2024, All Rights Reserved</p>
         </div>

@@ -105,7 +105,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
     return (
         <div>
             <header id='nav' className={`sticky top-0 left-0 right-0 z-[50000] ${hasScrolled ? 'shadow-md' : ''} transition-all`}>
-                <div className='flex flex-wrap items-center justify-between lg:px-20 xl:px-20 px-6 md:px-12 h-[60px] bg-white'>
+                <div className='flex flex-wrap items-center justify-between lg:px-20 xl:px-20 px-4 md:px-12 h-[60px] bg-white'>
                     <a href="/" className="flex items-center space-x-3 rtl:space-x-reverse">
                         <Image src={Logo} alt="Logo" className="h-8" />
                     </a>
@@ -175,7 +175,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                             ))}
                         </ul>
                         <div className='flex items-center gap-4 md:gap-16 lg:gap-16'>
-                            <button className="shin bg-custom-effect hover:scale-105 transition-custom rounded-lg text-white text-base h-10 w-36 font-bold" onClick={() => router.push('/auth')}>
+                            <button className="shin bg-custom-effect hover:scale-105 transition-custom rounded-lg text-white text-base h-10 w-28 lg:w-36 font-bold" onClick={() => router.push('/auth')}>
                                 Apply Now
                             </button>
                             <div className='relative lg:hidden xl:hidden'>
@@ -204,8 +204,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                     <ProgressBar height="2" bgcolor="#2196f3" duration="0.2" />
                 </div>
             </header>
-            <div className=''>
-
+            <div className='mb-10'>
                 {children}
             </div>
         </div>

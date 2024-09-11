@@ -130,15 +130,15 @@ export default function StudentStories() {
                     </div>
                 )}
             </div>
-            <div className='flex flex-col justify-between gap-6 max-w-[180px] h-full pb-3 pt-16'>
+            <div className='flex flex-col justify-between gap-6 lg:max-w-[180px] max-w-[120px] h-full pb-3 pt-10 lg:pt-16'>
                 <div className='flex flex-col gap-5'>
                     <div className='flex flex-col gap-4 text-center text-black'>
                         <Image src={DoubleCotIcon} alt="cots" />
-                        <p className='text-base text-start'>{item.desc}</p>
+                        <p className='text-sm lg:text-base text-start'>{item.desc}</p>
                     </div>
                     <div>
-                        <div className='text-base'>Loan amount</div>
-                        <div className='text-gradient font-bold text-base'>{item.amount}</div>
+                        <div className='text-sm lg:text-base'>Loan amount</div>
+                        <div className='text-gradient font-bold text-sm lg:text-base'>{item.amount}</div>
                     </div>
                 </div>
                 <div className='flex justify-between items-center gap-10'>

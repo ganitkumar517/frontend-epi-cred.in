@@ -12,7 +12,7 @@ const NonCollateralLoanDetailsStep: React.FC<NonCollateralLoanDetailsStepProps> 
     return (
         <div>
             <form onSubmit={formik.handleSubmit}>
-                <div className='grid lg:grid-cols-2 gap-4'>
+                <div className='grid md:grid-cols-2 gap-4'>
                     <div>
                         <label htmlFor="coApplicantName">Co-applicant Name</label>
                         <TextField

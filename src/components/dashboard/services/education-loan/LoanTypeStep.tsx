@@ -37,7 +37,7 @@ const LoanTypeStep: React.FC<LoanTypeProps> = ({ formik, handleNext, handleBack 
                                 value={formik.values.loanType}
                                 onChange={formik.handleChange}
                             >
-                                <div className='grid lg:grid-cols-2 gap-10 gap-x-20'>
+                                <div className='grid md:grid-cols-2 gap-10 gap-x-20'>
                                     <FormControlLabel
                                         value="Collateral / Secured loan"
                                         control={<Radio />}

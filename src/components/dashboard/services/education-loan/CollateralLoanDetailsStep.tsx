@@ -16,7 +16,7 @@ const CollateralLoanDetailsStep: React.FC<CollateralLoanDetailsProps> = ({ formi
         <form className='detailForm ' onSubmit={formik.handleSubmit}>
             <div className="flex flex-col space-y-4">
                 <div className="flex flex-wrap gap-4">
-                    <div className='grid lg:grid-cols-2 gap-4'>
+                    <div className='grid md:grid-cols-2 gap-4'>
                         <div className='w-full h-20'>
                             <label htmlFor="collateralType">Collateral Type</label>
                             <TextField

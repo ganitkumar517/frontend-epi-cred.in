@@ -13,7 +13,7 @@ import {
 import { Visibility, VisibilityOff } from "@mui/icons-material";
 import GoogleIcon from "../../../../public/auth/googleLogo.svg";
 import Image from "next/image";
-import ForgotPasswordForm from "../ForgotPasswordForm"; // Import the new component
+import ForgotPasswordForm from "../ForgotPasswordForm";
 import { useLoginMutation } from "../../../store/api/authApi";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
@@ -43,13 +43,26 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
 }) => {
     const [showPassword, setShowPassword] = useState(false);
     const [login, { isLoading }] = useLoginMutation();
+    const [initialValues, setInitialValues] = useState<FormValues>({
+        email: "",
+        password: "",
+        rememberMe: false,
+    });
 
     const router = useRouter();
+
     useEffect(() => {
         if (typeof window !== "undefined") {
             const params = new URLSearchParams(window.location.search);
             const forgot = params.get("forgot");
             setShowForgotPassword(forgot === "true");
+
+            // Pre-fill email from localStorage
+            const savedCredentials = localStorage.getItem("rememberedCredentials");
+            if (savedCredentials) {
+                const { email, password } = JSON.parse(savedCredentials);
+                setInitialValues((prev) => ({ ...prev, email, password }));
+            }
         }
     }, []);
 
@@ -60,24 +73,34 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
         login({ email: values.email, password: values.password }).unwrap()
             .then((res) => {
                 console.log(res);
-                toast.success('Login Successfully')
+                toast.success('Login Successfully');
 
                 if (res?.token) {
                     localStorage.setItem("token", res?.token);
-                    localStorage.setItem('userImage', res?.user?.profilePicUrl)
-                    localStorage.setItem('user', JSON.stringify(res))
+                    localStorage.setItem('userImage', res?.user?.profilePicUrl);
+                    localStorage.setItem('user', JSON.stringify(res));
+
+                    // Handle Remember Me
+                    if (values.rememberMe) {
+                        const credentials = JSON.stringify({
+                            email: values.email,
+                            password: values.password,
+                        });
+                        localStorage.setItem('rememberedCredentials', credentials);
+                    } else {
+                        localStorage.removeItem('rememberedCredentials');
+                    }
+
                     if (!res?.user?.personalDetails && !res?.user?.acadmicDetails) {
-                        router.push('/dashboard/profile')
+                        router.push('/dashboard/profile');
                     } else {
                         router.push("/dashboard");
                     }
                 }
-
             })
             .catch((error) => {
-                console.log(error)
+                console.log(error);
                 toast.error(error?.data?.message);
-
             });
         setSubmitting(false);
     };
@@ -107,17 +130,14 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
     return (
         <div>
             <Formik
-                initialValues={{
-                    email: "",
-                    password: "",
-                    rememberMe: true,
-                }}
+                initialValues={initialValues}
+                enableReinitialize
                 validationSchema={SignupSchema}
                 onSubmit={handleSubmit}
             >
                 {({ errors, touched, isSubmitting }) => (
                     <Form className="">
-                        <div className="flex flex-col gap-6 w-[420px] scale-75">
+                        <div className="flex flex-col gap-6 w-[390px] scale-75">
                             <div className="flex flex-col gap-6 text-center">
                                 <div className="text-[#525252] flex flex-col gap-3">
                                     <div className="font-bold text-4xl">Welcome Back !</div>
@@ -138,9 +158,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
                                 </div>
                             </div>
                             <Grid item xs={12} className="w-full text-start h-20">
-                                <label className="mb-1 wow animate__animated animate__fadeInUp text-[#828282]">
-                                    Email
-                                </label>
+                                <label className="mb-1 text-[#828282]">Email</label>
                                 <Field
                                     as={TextField}
                                     fullWidth
@@ -152,9 +170,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
                                 />
                             </Grid>
                             <Grid item xs={12} className="w-full text-start h-20">
-                                <label className="mb-1 wow animate__animated animate__fadeInUp text-[#828282]">
-                                    Password
-                                </label>
+                                <label className="mb-1 text-[#828282]">Password</label>
                                 <Field
                                     as={TextField}
                                     fullWidth
@@ -213,6 +229,6 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
             `}</style>
         </div>
     );
-}
+};
 
 export default SignUpForm;

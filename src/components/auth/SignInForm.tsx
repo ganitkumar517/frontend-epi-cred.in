@@ -18,6 +18,7 @@ import { useLoginMutation } from "../../store/api/authApi";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 
+// Form validation schema
 const SignupSchema = Yup.object().shape({
   email: Yup.string().email("Invalid email").required("Required"),
   password: Yup.string()
@@ -43,45 +44,73 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
 }) => {
   const [showPassword, setShowPassword] = useState(false);
   const [login, { isLoading }] = useLoginMutation();
-
   const router = useRouter();
+  const [initialValues, setInitialValues] = useState<FormValues>({
+    email: "",
+    password: "",
+    rememberMe: false,
+  });
+
+  // Pre-fill saved credentials from localStorage on page load
   useEffect(() => {
     if (typeof window !== "undefined") {
       const params = new URLSearchParams(window.location.search);
       const forgot = params.get("forgot");
       setShowForgotPassword(forgot === "true");
+
+      // Pre-fill email and password from localStorage
+      const savedCredentials = localStorage.getItem("rememberedCredentials");
+      if (savedCredentials) {
+        const { email, password, rememberMe } = JSON.parse(savedCredentials);
+        setInitialValues((prev) => ({ ...prev, email, password, rememberMe }));
+      }
     }
   }, []);
 
+  // Form submission logic
   const handleSubmit = (
     values: FormValues,
     { setSubmitting }: FormikHelpers<FormValues>
   ) => {
-    login({ email: values.email, password: values.password }).unwrap()
+    login({ email: values.email, password: values.password })
+      .unwrap()
       .then((res) => {
-        console.log(res);
-        toast.success('Login Successfully')
+        toast.success("Login Successfully");
 
         if (res?.token) {
           localStorage.setItem("token", res?.token);
-          localStorage.setItem('userImage', res?.user?.profilePicUrl)
-          localStorage.setItem('user', JSON.stringify(res))
+          localStorage.setItem("userImage", res?.user?.profilePicUrl);
+          localStorage.setItem("user", JSON.stringify(res));
+
+          // Handle Remember Me - store both email and password
+          if (values.rememberMe) {
+            const credentials = JSON.stringify({
+              email: values.email,
+              password: values.password,
+              rememberMe: values.rememberMe
+            });
+            localStorage.setItem("rememberedCredentials", credentials);
+          } else {
+            localStorage.removeItem("rememberedCredentials");
+          }
+
+          // Redirect logic
           if (!res?.user?.personalDetails && !res?.user?.acadmicDetails) {
-            router.push('/dashboard/profile')
+            router.push("/dashboard/profile");
           } else {
             router.push("/dashboard");
           }
         }
-
       })
       .catch((error) => {
-        console.log(error)
+        console.log(error);
         toast.error(error?.data?.message);
-
       });
+
     setSubmitting(false);
   };
 
+  // Toggle Forgot Password form visibility
   const toggolForgotPassword = () => {
     setShowForgotPassword((prev: any) => !prev);
 
@@ -96,23 +125,22 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
     }
   };
 
-  if (showForgotPassword) {
-    return <ForgotPasswordForm onBack={toggolForgotPassword} />;
-  }
-
+  // Handle Google Login redirection
   const handleGoogleLogin = () => {
     window.location.href = `https://api.epicred.in/api/v1/auth/google`;
   };
 
+  // Render Forgot Password form if the flag is set
+  if (showForgotPassword) {
+    return <ForgotPasswordForm onBack={toggolForgotPassword} />;
+  }
+
   return (
     <Box sx={{ maxWidth: 400, margin: "auto", padding: 2 }}>
       <Formik
-        initialValues={{
-          email: "",
-          password: "",
-          rememberMe: true,
-        }}
+        initialValues={initialValues}
         validationSchema={SignupSchema}
+        enableReinitialize
         onSubmit={handleSubmit}
       >
         {({ errors, touched, isSubmitting }) => (
@@ -121,7 +149,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
               <div className="flex flex-col gap-6">
                 <div className="text-[#525252] flex flex-col gap-3">
                   <div className="font-bold text-4xl">Welcome Back !</div>
-                  <div>Enter your details to access your account </div>
+                  <div>Enter your details to access your account</div>
                 </div>
                 <div className="flex flex-col gap-6">
                   <button
@@ -138,23 +166,19 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
                 </div>
               </div>
               <Grid item xs={12} className="w-full text-start h-20">
-                <label className="mb-1 wow animate__animated animate__fadeInUp text-[#828282]">
-                  Email
-                </label>
+                <label className="mb-1 text-[#828282]">Email</label>
                 <Field
                   as={TextField}
                   fullWidth
                   margin="normal"
                   name="email"
                   placeholder="mail@abc.com"
-                  error={touched.email && errors.email}
+                  error={touched.email && !!errors.email}
                   helperText={touched.email && errors.email}
                 />
               </Grid>
               <Grid item xs={12} className="w-full text-start h-20">
-                <label className="mb-1 wow animate__animated animate__fadeInUp text-[#828282]">
-                  Password
-                </label>
+                <label className="mb-1 text-[#828282]">Password</label>
                 <Field
                   as={TextField}
                   fullWidth
@@ -162,7 +186,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
                   name="password"
                   placeholder="Enter Your Password"
                   type={showPassword ? "text" : "password"}
-                  error={touched.password && errors.password}
+                  error={touched.password && !!errors.password}
                   helperText={touched.password && errors.password}
                   InputProps={{
                     endAdornment: (
@@ -184,7 +208,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
                     <Field as={Checkbox} name="rememberMe" color="primary" />
                   }
                   label="Remember me"
-                  className=" -ml-7"
+                  className="-ml-7"
                 />
                 <button
                   type="button"
@@ -197,7 +221,6 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
               <button
                 className="py-3 bg-custom-effect text-white w-full rounded-lg font-bold"
                 type="submit"
-                color="primary"
                 disabled={isLoading}
               >
                 {isLoading ? <>Loading...</> : <>SIGN IN</>}
@@ -207,12 +230,12 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
         )}
       </Formik>
       <style>{`
-            .MuiFormControl-root.MuiTextField-root{
-            margin-top: 0px;
-            }
-            `}</style>
+        .MuiFormControl-root.MuiTextField-root {
+          margin-top: 0px;
+        }
+      `}</style>
     </Box>
   );
-}
+};
 
 export default SignUpForm;

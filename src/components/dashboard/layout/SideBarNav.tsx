@@ -7,6 +7,7 @@ import GlobeIcon from '../../../../public/dashboard/golder-world-icon.svg'
 import { usePathname, useRouter } from 'next/navigation';
 import { AppBar, Toolbar, IconButton, Drawer, List, ListItem, ListItemIcon, ListItemText, Box } from '@mui/material';
 import MenuIcon from '@mui/icons-material/Menu'; // MUI menu icon
+import { logOut } from '@/utils';
 
 export default function SideBarNav({ children }: { children: React.ReactNode }) {
     const [userRole, setUserRole] = useState('User');
@@ -60,7 +61,11 @@ export default function SideBarNav({ children }: { children: React.ReactNode }) 
                                 .filter(({ roles }) => roles.includes(userRole))
                                 .map((route, idx) => (
                                     <ListItem button key={idx} onClick={() => {
-                                        router.push(route.path);
+                                        if (route.name === "Log Out") {
+                                            logOut()
+                                        } else {
+                                            router.push(route.path);
+                                        }
                                         toggleDrawer(false);
                                     }}>
                                         <ListItemIcon>
@@ -70,7 +75,7 @@ export default function SideBarNav({ children }: { children: React.ReactNode }) 
                                     </ListItem>
                                 ))}
                         </List>
-                        <Box sx={{ display: 'flex', alignItems: 'center', p: 2, pl: '36px', cursor: 'pointer', mt: 'auto', position: 'absolute', bottom: '40px' }}>
+                        <Box sx={{ display: 'flex', alignItems: 'center', p: 2, cursor: 'pointer', mt: 'auto', position: 'absolute', bottom: '20px' }}>
                             <Image src={GlobeIcon} alt='icons' width={20} height={20} />
                             <span className='ml-2 font-bold community-gradient'>Explore Community</span>
                         </Box>

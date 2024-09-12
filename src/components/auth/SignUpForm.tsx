@@ -114,7 +114,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ setType }) => {
         onSubmit={formik.handleSubmit}
         className="form-container sign-up-container scale-75"
       >
-        <div className="flex flex-col gap-6 w-[420px] scale-[80%]">
+        <div className="flex flex-col gap-6 w-[420px] h-full scale-[80%]">
           <div className="flex flex-col gap-6">
             <div className="text-[#525252] flex flex-col gap-3">
               <div className="font-bold text-4xl">Sign up to get started</div>

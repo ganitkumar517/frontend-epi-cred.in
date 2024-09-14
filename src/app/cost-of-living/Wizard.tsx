@@ -208,7 +208,7 @@ export default function Wizard() {
             color="inherit"
             onClick={handleBack}
             variant="outlined"
-            className={`border border-gradient rounded-10 text-gradient text-gradieent ${activeStep === 0 ? "hidden" : ""
+            className={`border border-gradient rounded-10 text-gradient text-gradient ${activeStep === 0 ? "hidden" : ""
               }`}
           >
             <ArrowLeftIcon />
@@ -218,7 +218,7 @@ export default function Wizard() {
             color="primary"
             onClick={handleNext}
             // disabled={activeStep === steps.length - 1}
-            className="btn-grad rounded-10 flex items-center gap-5 py-3 px-8"
+            className="shin bg-custom-effect  rounded-10 flex items-center gap-2 py-2 px-5"
           >
             {activeStep === steps.length - 1 ? "Apply For Loan " : "Next"}
             <ArrowRightIcon />

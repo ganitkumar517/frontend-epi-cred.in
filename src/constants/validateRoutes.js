@@ -1,8 +1,5 @@
 export const validateRoutes = [
-    "About Us",
-    "Refer & Earn",
     "Testimonials",
-    "FAQs",
     "Education Loan",
     "Scholarships",
     "Credit Card",
@@ -13,23 +10,16 @@ export const validateRoutes = [
     "Sim Card",
     "Accommodations",
     "GIC/Block Account/Bank Account",
-    "Blogs",
-    "Webinars",
-    "Offline Events",
     "Forums",
-    "GPA Calculator",
+
     "University Compare Tool",
     "Admit Predictor",
     "Scholarship Predictor",
     "SOP Generator",
     "SOP Review",
     "Check Loan Eligibility",
-    "EMI Calculator",
-    "Interest Calculator",
-    "Loan Repayment Calculator",
-    "Bank Comparison Tool",
+
     "Compare Loan Offers",
-    "Student Packing List",
     "International Sim Card & Internet Rates",
     "Study Visa Fee Calculator",
     "Health Insurance Comparison",
@@ -37,7 +27,7 @@ export const validateRoutes = [
     "Living Calculator",
     "ROI Calculator",
     "Estimate Future Earnings",
-    "Currency Converter",
+
     "Time Zone Converter",
     "Budget Planner",
     "Abroad Education Loan",
@@ -88,6 +78,5 @@ export const validateRoutes = [
     "Education Loan for PG/Masters/MBA",
     "Education Loan for PG Diploma",
     "Terms & Conditions",
-    "Refer&earn"
 ];
 

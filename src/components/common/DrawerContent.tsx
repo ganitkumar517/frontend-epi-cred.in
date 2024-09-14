@@ -49,6 +49,11 @@ const DrawerContent: React.FC<DrawerContentProps> = ({ onClose }) => {
             }
         }
     }
+    const handleDashboardToggle = (name: string) => {
+        if (name === 'Login as Agent') {
+            router.push('https://agent.epicred.in/')
+        }
+    }
     return (
         <Box
             sx={{ width: "100%", position: "relative" }}
@@ -57,17 +62,17 @@ const DrawerContent: React.FC<DrawerContentProps> = ({ onClose }) => {
             onKeyDown={onClose}
         >
             <div className="py-12 px-14 flex justify-center items-center">
-                <Image src={Logo} alt="logo" />
-                <CloseIcon fontSize='large' className="text-[#091E42] w-8 h-8  absolute top-4 right-4" onClick={onClose} />
+                <Image src={Logo} alt="logo" className='h-24 w-48' />
+                <CloseIcon fontSize='large' className="text-neutral-400 w-6 h-6 border border-neutral-400 rounded-lg  absolute top-4 right-4" onClick={onClose} />
             </div>
             <hr></hr>
             <div className="py-9 px-2.5 flex flex-col justify-between h-full">
                 <div>
                     {navContent.map((menuItem, index) => (
                         <React.Fragment key={index}>
-                            <ListItem disablePadding onClick={() => handleItemClick(index)} className={`${openIndex === index ? "border-secondary-50 border-b" : ""} p-2 pb-4 mb-6`}>
+                            <ListItem disablePadding onClick={() => handleItemClick(index)} className={`${openIndex === index ? "border-secondary-50 border-b" : ""} p-2 mb-2`}>
                                 <div className={`flex justify-between items-center w-full `}>
-                                    <div className='!font-sarabun text-2xl ' >{menuItem.name} </div>
+                                    <div className='!font-sarabun text-xl ' >{menuItem.name} </div>
                                     {openIndex === index ? <ExpandLess fontSize='large' className='text-[#969696]' /> : <ExpandMore fontSize='large' className='text-[#969696]' />}
                                 </div>
                             </ListItem>
@@ -77,7 +82,7 @@ const DrawerContent: React.FC<DrawerContentProps> = ({ onClose }) => {
                                         <div key={catIndex} className="px-4">
                                             <ListItem disablePadding>
                                                 <ListItemButton>
-                                                    <Typography variant="subtitle1" sx={{ color: "#969696", fontSize: "20px !important", mb: "16px", fontFamily: 'Sarabun' }}>
+                                                    <Typography variant="subtitle1" sx={{ color: "#969696", fontSize: "16px !important", mb: "16px", fontFamily: 'Sarabun' }}>
                                                         {category.name}
                                                     </Typography>
                                                 </ListItemButton>
@@ -88,19 +93,19 @@ const DrawerContent: React.FC<DrawerContentProps> = ({ onClose }) => {
                                                         <ListItemIcon>
                                                             <Image src={subItem.icon} alt="icon" width={20} height={20} />
                                                         </ListItemIcon>
-                                                        <div className='!font-sarabun text-xl' >{subItem.name} </div>
+                                                        <div className='!font-sarabun ' >{subItem.name}</div>
                                                     </ListItemButton>
                                                 </ListItem>
                                             ))}
                                         </div>
                                     ))}
                                     {!menuItem.categories && menuItem.subItems.map((subItem, subIndex) => (
-                                        <ListItem key={subIndex} disablePadding className="!px-4" onClick={() => menuItem.name === "Contact" ? handleContactToggle(subIndex) : handleOnClickToggle(subItem.name)}>
+                                        <ListItem key={subIndex} disablePadding className="!px-4" onClick={() => menuItem.name === "Contact" ? handleContactToggle(subIndex) : menuItem.name === "Dashboard" ? handleDashboardToggle(subItem.name) : handleOnClickToggle(subItem.name)}>
                                             <ListItemButton className='flex items-center'>
                                                 <ListItemIcon>
                                                     <Image src={subItem.icon} alt="icon" width={20} height={20} />
                                                 </ListItemIcon>
-                                                <div className='!font-sarabun text-xl' >{subItem.name} </div>
+                                                <div className='!font-sarabun' >{subItem.name} </div>
                                             </ListItemButton>
                                         </ListItem>
                                     ))}

@@ -7,7 +7,7 @@ import Autocomplete from "@mui/material/Autocomplete";
 // image imports
 import BookSupply from "../../../public/study-abroad/Others/bookSupply.svg";
 import Insurance from "../../../public/study-abroad/Others/Insurance.svg";
-import { useStudyAbroadExaminationQuery } from "../../store/Api";
+import { useStudyAbroadExaminationQuery } from "@/store/api/toolsApi";
 
 // Array for options of others options
 const othersOptions = [
@@ -103,8 +103,8 @@ const OthersTab: React.FC<OthersTabProps> = ({ setPayload, costData }) => {
                       key={idx}
                       onClick={() => handleMoneyClick(option.value, money)}
                       className={`cursor-pointer ${selections[option.value] === money
-                          ? "border-gradient border-2"
-                          : "border-[e6e6e6] border"
+                        ? "border-gradient border-2"
+                        : "border-[e6e6e6] border"
                         } text-center p-2 rounded-lg `}
                     >
                       {money}

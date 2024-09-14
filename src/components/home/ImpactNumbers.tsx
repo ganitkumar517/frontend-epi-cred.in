@@ -8,22 +8,22 @@ import HighLighter from '../../../public/vectors/ImpactCrown.svg';
 
 const impactData = [
     {
-        number: "350+",
+        number: "100+",
         numberText: "crore",
         description: "total loan amount disbursed"
     },
     {
-        number: "99.9%",
-        numberText: "success rate",
+        number: "600+",
+        numberText: "success stories",
         description: "to get a successful loan"
     },
     {
-        number: "4.8+",
+        number: "5★",
         numberText: "rating",
         description: "on Google by our students"
     },
     {
-        number: "12+",
+        number: "35+",
         numberText: "countries",
         description: "where our students are studying"
     }
@@ -34,10 +34,10 @@ export default function ImpactNumbers() {
     const sectionRefMobile = useRef<HTMLDivElement>(null);
 
     return (
-        <div className='py-20 lg:px-20 xl:px-20 px-9 flex flex-col justify-center items-center'>
+        <div className='py-20 lg:px-20 xl:px-20 px-2 flex flex-col justify-center items-center'>
             <div className='text-center mb-28'>
-                <Heading startText={"Impactful numbers of"} endText={"EpiCred"} HighLighterComponent={<Image src={HighLighter} className='absolute lg:-right-6 -right-2 -top-14 lg:-top-20 h-24 w-24 lg:h-auto lg:w-auto' alt='highlighter' />} />
-                <p className='text-xl mt-4 wow animate__animated animate__fadeInUp'>Turning your study abroad dream into reality </p>
+                <Heading startText={"Impactful Numbers of"} endText={"EpiCred"} HighLighterComponent={<Image src={HighLighter} className='absolute lg:-right-6 -right-2 -top-14 lg:-top-20 h-24 w-24 lg:h-auto lg:w-auto' alt='highlighter' />} />
+                <p className='text-base lg:text-xl mt-4 wow animate__animated animate__fadeInUp'>Turning your study abroad dream into reality </p>
             </div>
             <div className='hidden xl:flex lg:flex justify-center flex-col items-center text-center' ref={sectionRef}>
                 <div className='flex w-full justify-evenly items-center -ml-[60px] wow animate__animated animate__fadeInUp'>
@@ -88,7 +88,7 @@ export default function ImpactNumbers() {
                     />
                 </div>
                 <div>
-                    <Image src={VectorImage} alt='globIcon' />
+                    <Image src={VectorImage} alt='globIcon' className='w-[300px] h-[320px]' />
                 </div>
                 <div className='flex justify-between w-full items-center wow animate__animated animate__fadeInUp'>
                     <RatingSection

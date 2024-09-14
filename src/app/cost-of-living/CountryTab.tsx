@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { useGetCitiesQuery, useGetCountryQuery } from "../../store/Api";
 import AddIcon from "@mui/icons-material/Add";
+import { useGetCitiesQuery, useGetCountryQuery } from "@/store/api/toolsApi";
 
 // Interfaces for Country and cities
 interface Country {
@@ -97,11 +97,10 @@ const CountryTab: React.FC<{
                 }
               >
                 <div
-                  className={`${
-                    selectedCountry === country?.name
+                  className={`${selectedCountry === country?.name
                       ? "border-2 border-neutral-600 bg-green-100"
                       : "border-2 border-[#E34731]"
-                  } rounded-[24px] overflow-hidden text-center mx-2 flex p-2 px-5 w-max`}
+                    } rounded-[24px] overflow-hidden text-center mx-2 flex p-2 px-5 w-max`}
                 >
                   <p className="m-2">{country?.name}</p>
                   <img
@@ -120,16 +119,16 @@ const CountryTab: React.FC<{
           <p className="font-bold text-xl text-[#02347D]">
             Select a city of your choice (Optional)
           </p>
-         <div className="flex justify-center items-center">
+          <div className="flex justify-center items-center">
 
-           <button
-        onClick={() => setShowCities(!showCities)}
-className="shin bg-white border-gradient p-2 w-[700px] rounded-10   font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom"
+            <button
+              onClick={() => setShowCities(!showCities)}
+              className="shin bg-white border-gradient p-2 w-[700px] rounded-10   font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom"
 
-><div className='text-black'>  <AddIcon className="mr-2 text-blue-600 mb-1" /> Select City/State</div>
+            ><div className='text-black'>  <AddIcon className="mr-2 text-blue-600 mb-1" /> Select City/State</div>
 
-</button>
-         </div>
+            </button>
+          </div>
 
           {/* Conditionally render city selection */}
           {showCities && (
@@ -141,11 +140,10 @@ className="shin bg-white border-gradient p-2 w-[700px] rounded-10   font-bold wo
                   className={`p-2 flex justify-start cursor-pointer `}
                 >
                   <div
-                    className={`${
-                      selectedCity === city?.name
+                    className={`${selectedCity === city?.name
                         ? "border-2 border-neutral-600 bg-green-100"
                         : "border-2 border-[#E34731]"
-                    } rounded-[24px] overflow-hidden text-center mx-2 flex p-2 px-5 w-max`}
+                      } rounded-[24px] overflow-hidden text-center mx-2 flex p-2 px-5 w-max`}
                   >
                     <p className="m-2">{city?.name}</p>
                     <img

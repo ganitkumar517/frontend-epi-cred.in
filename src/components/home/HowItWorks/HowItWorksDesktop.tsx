@@ -72,7 +72,7 @@ const HowItWorksDesktop: React.FC = () => {
       <div className="text-center wow animate__animated animate__fadeInUp">
         <span className="font-bold text-4xl text-black">
           {"How it"}
-          <span className="text-gradient ml-2 text-gradient">{"works ?"}</span>
+          <span className="text-gradient ml-2 text-gradient">{"Works ?"}</span>
         </span>
       </div>
       <div className="flex flex-col items-center justify-evenly px-24">

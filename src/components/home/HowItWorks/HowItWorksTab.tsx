@@ -79,9 +79,9 @@ const HowItWorksDesktop: React.FC = () => {
             style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}
         >
             <div className="text-center mb-16">
-                <span className="font-bold text-3xl text-black">
+                <span className="font-bold text-2xl text-black">
                     {"How it"}
-                    <span className="text-gradient ml-2 text-gradient">{"works ?"}</span>
+                    <span className="text-gradient ml-2 text-gradient">{"Works ?"}</span>
                 </span>
             </div>
             <div className="relative">

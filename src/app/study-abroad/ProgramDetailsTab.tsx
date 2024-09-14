@@ -5,8 +5,8 @@ import CalculatorDialogue from "./CalculatorDialogue";
 // image imports
 import UG from "../../../public/study-abroad/ProgramDetails/UG.svg";
 import PG from "../../../public/study-abroad/ProgramDetails/PG.svg";
-import { useStudyAbroadProgramListMutation } from "../../store/Api";
 import { Autocomplete, TextField } from "@mui/material";
+import { useStudyAbroadProgramListMutation } from "@/store/api/toolsApi";
 
 interface ProgramDetailsTabProps {
   programListPayload: any;

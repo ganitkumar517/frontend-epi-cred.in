@@ -1,0 +1,35 @@
+import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+
+const baseURl = process.env.NEXT_PUBLIC_BASE_URL;
+
+
+export const homeApi = createApi({
+    reducerPath: "homeApi",
+    baseQuery: fetchBaseQuery({
+        baseUrl: baseURl || "https://api.epicred.in/api/v1",
+    }),
+    endpoints: (builder) => ({
+        getAllTestimonials: builder.query({
+            query: () => ({
+                method: "get",
+                url: "/testimonial/get-all-testimonail",
+            }),
+        }),
+        contactForm: builder.mutation({
+            query: (body) => ({
+              method: "post",
+              url: "/form/contact-form",
+              body,
+            }),
+          }),  
+          getFaqs: builder.mutation({
+            query: (body) => ({
+              method: "post",
+              url: "/faq/get-faq",
+              body,
+            }),
+          }),    
+    }),
+});
+
+export const { useGetAllTestimonialsQuery,useContactFormMutation, useGetFaqsMutation } = homeApi;

@@ -5,11 +5,8 @@ import Autocomplete from "@mui/material/Autocomplete";
 
 import flightImage from "../../../public/study-abroad/flight-image.svg";
 import Image from "next/image";
-import {
-  useLazyStudyAbroadUniversityListQuery,
-  useStudyAbroadCountriesQuery,
-  useStudyAbroadUniversityListQuery,
-} from "../../store/Api";
+import { useLazyStudyAbroadUniversityListQuery, useStudyAbroadCountriesQuery, useStudyAbroadUniversityListQuery } from "@/store/api/toolsApi";
+
 
 interface UniversityType {
   universityName: string;
@@ -95,7 +92,7 @@ export default function UniversityTab({
                     alt={country?.name}
                     className="w-[30px] h-auto"
                   />
-               </div>
+                </div>
               </div>
             ))}
           </div>

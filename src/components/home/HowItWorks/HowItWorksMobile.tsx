@@ -45,7 +45,7 @@ const HowItWorksMobile: React.FC = () => {
                 const offsetTop = rect.top + windowScroll / 2;
                 const windowBottom = windowScroll + window.innerHeight / 2;
                 const scrolled = ((windowBottom - offsetTop) / totalHeight) * 100;
-                console.log(scrolled, "this is scrol")
+
                 if (scrolled <= 102) {
                     setScrollPercentage(scrolled);
                 } else if (scrolled > 102) {
@@ -79,9 +79,9 @@ const HowItWorksMobile: React.FC = () => {
             style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}
         >
             <div className="text-center mb-20">
-                <span className="font-bold text-3xl text-black">
+                <span className="font-bold text-2xl text-black">
                     {"How it"}
-                    <span className="text-gradient ml-2 text-gradient">{"works ?"}</span>
+                    <span className="text-gradient ml-2 text-gradient">{"Works ?"}</span>
                 </span>
             </div>
             <div className="relative">

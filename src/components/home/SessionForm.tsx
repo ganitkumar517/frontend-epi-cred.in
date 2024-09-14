@@ -48,7 +48,8 @@ const SessionForm: React.FC = () => {
             <img
                 src={`https://flagsapi.com/${currency.code.toUpperCase()}/flat/24.png`}
                 alt={`${currency.countryCode} flag`}
-                style={{ marginRight: "10px", width: "24px", height: "24px" }}
+                className='lg:mr-2.5 mr-1'
+                style={{ width: "24px", height: "24px" }}
             />
             {currency.countryCode}
         </MenuItem>
@@ -57,8 +58,8 @@ const SessionForm: React.FC = () => {
     return (
         <div className='max-w-[514px] p-10 bg-white lg:rounded-xl lg:shadow-lg xl:rounded-xl xl:shadow-lg xl:border xl:border-[#E6E6E6] lg:border lg:border-[#E6E6E6] lg:style-[box-shadow: 0px 4px 16px 0px #0000001F;] xl:style-[box-shadow: 0px 4px 16px 0px #0000001F;]'>
             <div className='text-center text-3xl  wow animate__animated animate__fadeInUp'>
-                <span className='font-bold text-4xl relative text-[#3A3A3A]'>
-                    Book a live counselling session, For
+                <span className='font-bold text-2xl lg:text-4xl relative text-[#3A3A3A]'>
+                    Book a live counselling session, for
                     <span className='text-gradient ml-2'>Free !</span>
                 </span>
             </div>

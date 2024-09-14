@@ -13,7 +13,7 @@ export default function DreamDestination() {
     }
 
     const renderCountryCard = (country: Country, index: number) => (
-        <div key={index} className='relative hover:scale-105 transition-custom hover:shadow-large rounded-3xl overflow-hidden'>
+        <div key={index} className='relative hover:scale-100 xl:hover:scale-105 lg:hover:scale-105 transition-custom lg:hover:shadow-large rounded-3xl overflow-hidden'>
             <Image
                 src={country.image}
                 alt={country.name}
@@ -21,7 +21,7 @@ export default function DreamDestination() {
                 height={500}
                 layout='responsive'
             />
-            <span className='h-10 bg-custom-blur absolute bottom-0 w-full rounded-b-[29px] lg:rounded-b-3xl xl:rounded-b-3xl text-center text-white py-2 animate__animated animate__fadeInUp'>{country.name}</span>
+            <span className='h-12 bg-custom-blur absolute bottom-0 w-full rounded-b-[29px] lg:rounded-b-3xl xl:rounded-b-3xl text-center text-gray-300 py-2 pb-3 animate__animated animate__fadeInUp text-2xl lg:text-lg'>{country.name}</span>
         </div>
     );
 
@@ -42,10 +42,10 @@ export default function DreamDestination() {
             <div className='lg:mb-28 xl:mb-28 mb-10 text-center flex justify-center flex-col items-center wow animate__animated animate__fadeInUp'>
                 <div className='text-[#3A3A3A] font-bold lg:text-4xl xl:text-4xl md:text-4xl text-2xl relative '>
                     Loan for your
-                    <div className='text-gradient ml-2 lg:inline xl:inline md:inline'>dream destination</div>
-                    <Image src={HighlighterPlan} className='absolute lg:-right-36 lg:-top-14 xl:-right-36 xl:-top-14 md:-top-14 md:-right-36 -right-12 -top-10 h-24 w-24 xl:h-auto lg:w-auto' alt='highlighter' />
+                    <div className='text-gradient ml-2 lg:inline xl:inline md:inline'>Dream Destination</div>
+                    <Image src={HighlighterPlan} className='absolute lg:-right-20 lg:-top-4 xl:-right-20 xl:-top-4 md:-top-14 md:-right-36 -right-12 -top-10 h-24 w-24 xl:h-auto lg:w-auto' alt='highlighter' />
                 </div>
-                <p className='text-xl mt-6 wow animate__animated animate__fadeInUp'>You can choose from top countries for your dream</p>
+                <p className='lg:text-xl mt-6 wow animate__animated animate__fadeInUp text-base'>You can choose from top countries for your dream</p>
             </div>
             <div className='block lg:hidden w-full px-4'>
                 <AliceCarousel

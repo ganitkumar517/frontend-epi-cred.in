@@ -1,27 +1,31 @@
-"use client";
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
-export const EpiCred = createApi({
-    reducerPath: "EpiCred",
+const baseURl = process.env.NEXT_PUBLIC_BASE_URL;
+
+export const toolsApi = createApi({
+    reducerPath: "toolsApi",
     baseQuery: fetchBaseQuery({
-        baseUrl: "http://api.epicred.in:4000/api/v1",
+        baseUrl: baseURl || "https://api.epicred.in/api/v1",
     }),
     endpoints: (builder) => ({
-        // for login
-        login: builder.mutation({
+        getBankList: builder.query({
+            query: () => ({
+                method: "get",
+                url: "/tools/bank-list",
+            }),
+        }),
+        getBankComparison: builder.mutation({
             query: (body) => ({
                 method: "post",
-                url: "/auth/login",
+                url: "/tools/bank-loan-comparison",
                 body,
             }),
         }),
-
-        // for signup
-        signup: builder.mutation({
-            query: (body) => ({
-                method: "post",
-                url: "/auth/signup",
-                body,
+        convertCurrency: builder.query({
+            query: ({ from, to, amount }) => ({
+                url: "/tools/currency-converter",
+                method: "GET",
+                params: { from, to, amount },
             }),
         }),
         calculateCost: builder.mutation({
@@ -31,15 +35,6 @@ export const EpiCred = createApi({
                 body,
             }),
         }),
-
-        convertCurrency: builder.query({
-            query: (params) => ({
-                method: "get",
-                url: "/tools/currency-converter",
-                params,
-            }),
-        }),
-
         getCountry: builder.query({
             query: (body) => ({
                 method: "get",
@@ -87,28 +82,21 @@ export const EpiCred = createApi({
             }),
         }),
 
-        contactForm: builder.mutation({
-            query: (body) => ({
-                method: "post",
-                url: "/form/contact-form/",
-                body,
-            }),
-        }),
     }),
 });
 
 export const {
-    useLoginMutation,
+    useGetBankListQuery,
+    useGetBankComparisonMutation,
+    useConvertCurrencyQuery,
+    useLazyConvertCurrencyQuery,
     useStudyAbroadCalculatorMutation,
     useStudyAbroadCountriesQuery,
     useStudyAbroadUniversityListQuery,
     useLazyStudyAbroadUniversityListQuery,
-    useSignupMutation,
-    useContactFormMutation,
     useCalculateCostMutation,
-    useConvertCurrencyQuery,
     useGetCitiesQuery,
     useGetCountryQuery,
     useStudyAbroadProgramListMutation,
     useStudyAbroadExaminationQuery,
-} = EpiCred;
+} = toolsApi;

@@ -1,11 +1,11 @@
 {
-  "company": ["Home", "About Us", "Refer & Earn", "Testimonials", "FAQs"],
+  "company": ["Home", "About Us", "Refer & Earn", "Testimonials"],
   "services": [
     "Education Loan", "Scholarships", "Credit Card", "Forex Card", "Flight Tickets", 
     "Insurance", "Forex Transfers", "Sim Card", "Accommodations", 
     "GIC/Block Account/Bank Account"
   ],
-  "resources":["Blogs", "Webinars", "Offline Events", "Forums", "FAQs"],
+  "resources":["Blog", "Webinars", "Offline Events", "Forums", "FAQs"],
   "academicTools": [
     "GPA Calculator", "University Compare Tool", "Admit Predictor", 
     "Scholarship Predictor", "SOP Generator", "SOP Review"

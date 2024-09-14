@@ -1,11 +1,11 @@
 import React, { useState } from "react";
 import { countryImage, currenciesList } from "./constant";
-import { useConvertCurrencyQuery } from "../../store/Api";
 import { MenuItem, Select } from "@mui/material";
 import Image from "next/image";
 import ShareDialogueBox from "./ShareDialogue";
 
 import shareIcon from "../../../public/coast-of-living/share-icon.svg";
+import { useConvertCurrencyQuery } from "@/store/api/toolsApi";
 
 interface CalculatorDialogueProps {
   customStyle?: string;

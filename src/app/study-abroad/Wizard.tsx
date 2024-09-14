@@ -22,7 +22,7 @@ import FinalTab from "./FinalTab";
 import UniversityTab from "./UniversityTab";
 import ProgramDetailsTab from "./ProgramDetailsTab";
 import OthersTab from "./OthersTab";
-import { useStudyAbroadCalculatorMutation } from "../../store/Api";
+import { useStudyAbroadCalculatorMutation } from "@/store/api/toolsApi";
 
 const ColorlibConnector = styled(StepConnector)(({ theme }) => ({
   [`&.${stepConnectorClasses.alternativeLabel}`]: {

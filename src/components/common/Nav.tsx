@@ -51,6 +51,10 @@ const Nav: React.FC<NavProps> = ({ children }) => {
     };
 
     const handleOnClickToggle = (name: string) => {
+        document.body.style.position = 'static';
+        document.body.style.paddingRight = "0px"
+        document.body.style.overflowY = 'scroll';
+        setDrawerOpen(false)
         const route = name.split(" ").join("-").toLowerCase();
         router.push(`/${route}`)
     }
@@ -68,6 +72,12 @@ const Nav: React.FC<NavProps> = ({ children }) => {
         }
     }
 
+    const handleDashboardToggle = (name: string) => {
+        if (name === 'Login as Agent') {
+            router.push('https://agent.epicred.in/')
+        }
+    }
+
     const toggleDrawer = (open: boolean) => (event: React.KeyboardEvent | React.MouseEvent) => {
         if (
             event &&
@@ -82,9 +92,9 @@ const Nav: React.FC<NavProps> = ({ children }) => {
     };
     const id = open !== null ? `spring-popper-${open}` : undefined;
     const popperContent = (menuItem: any) => (
-        <ul className="list-none p-0 m-0 flex gap-4 py-2 flex-col">
+        <ul className="list-none p-0 m-0 flex gap-x-2 py-2 flex-col">
             {menuItem.subItems.map((subItem: any, subIndex: number) => (
-                <li key={subIndex} className="cursor-pointer flex items-center gap-4" onClick={() => menuItem.name === "Contact" ? handleContactToggle(subIndex) : handleOnClickToggle(subItem.name)}>
+                <li key={subIndex} className="hover:bg-[#EDF3FD] rounded-[4px] py-2 px-4 cursor-pointer flex items-center gap-4" onClick={() => menuItem.name === "Contact" ? handleContactToggle(subIndex) : menuItem.name === "Dashboard" ? handleDashboardToggle(subItem.name) : handleOnClickToggle(subItem.name)}>
                     <Image src={subItem.icon} alt='icon' width={16} height={16} />
                     <Typography sx={{ fontWeight: 'bold', color: "#111B29" }} className='!font-sarabun'>{subItem.name}</Typography>
                 </li>
@@ -95,7 +105,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
     return (
         <div>
             <header id='nav' className={`sticky top-0 left-0 right-0 z-[50000] ${hasScrolled ? 'shadow-md' : ''} transition-all`}>
-                <div className='flex flex-wrap items-center justify-between lg:px-20 xl:px-20 px-6 md:px-12 h-[60px] bg-white'>
+                <div className='flex flex-wrap items-center justify-between lg:px-20 xl:px-20 px-4 md:px-12 h-[60px] bg-white'>
                     <a href="/" className="flex items-center space-x-3 rtl:space-x-reverse">
                         <Image src={Logo} alt="Logo" className="h-8" />
                     </a>
@@ -106,13 +116,13 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                                     key={index}
                                     onMouseEnter={(e) => {
                                         document.body.style.position = 'static';
-                                        document.body.style.paddingRight = "5px"
+                                        document.body.style.paddingRight = "4.5px"
                                         document.body.style.overflow = 'hidden';
                                         handleHover(e, index)
                                     }}
                                     onMouseLeave={handleClose}
                                 >
-                                    <div className='hover:text-gradient cursor-pointer text-[#3A3A3A] p-4 bg-transparent'>{menuItem.name}</div>
+                                    <div className={`${open === index ? "text-gradient" : ""} hover:text-gradient cursor-pointer text-[#3A3A3A] p-4 bg-transparent`}>{menuItem.name}</div>
                                     <Popper id={id} open={open === index} anchorEl={anchorEl} transition placement={"bottom"} className='z-50 ' sx={{
                                         pr: '10px',
                                         pt: "10px",
@@ -129,17 +139,17 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                                         {({ TransitionProps }) => (
                                             <Fade {...TransitionProps} timeout={350}>
                                                 <Paper sx={{ borderRadius: '8px', boxShadow: "0px 4px 32px 0px #4479CE40", px: "36px", py: '10px' }} >
-                                                    {menuItem.name === 'Resources' || menuItem.name === 'Contact' ? (
+                                                    {menuItem.name === 'Resources' || menuItem.name === 'Contact' || menuItem.name === 'Dashboard' ? (
                                                         popperContent(menuItem)
                                                     ) : (
-                                                        <ul className={`grid gap-y-4 gap-x-10 overflow-auto justify-center list-none p-6 max-h-[500px] overflow-y-auto  ${menuItem.name === 'Loans' ? " grid-cols-2" : "grid-cols-3"}`}>
+                                                        <ul className={`grid  gap-x-6 overflow-auto justify-center list-none p-6 max-h-[500px] overflow-y-auto  ${menuItem.name === 'Loans' ? " grid-cols-2" : "grid-cols-3"}`}>
                                                             {menuItem.categories ? (
                                                                 menuItem.categories.map((category, catIndex) => (
                                                                     <li key={catIndex} className="cursor-pointer max-w-64">
                                                                         <Typography variant="subtitle1" sx={{ color: "#97A3B7", fontSize: "12px", mb: "16px" }} className='!font-sarabun'>{category.name}</Typography>
-                                                                        <ul className="list-none p-0 m-0 flex gap-4 flex-col">
+                                                                        <ul className="list-none p-0 m-0 flex gap-x-2 flex-col">
                                                                             {category.subItems.map((subItem, subIndex) => (
-                                                                                <li key={subIndex} className="cursor-pointer flex items-center gap-4" onClick={() => menuItem.name === "Loans" ? handleOnClickToggle(category.name === "OUR LENDING PARTNERS" ? `Bank/${subItem.name}` : `Country Page/${subItem.name}`) : handleOnClickToggle(subItem.name)}>
+                                                                                <li key={subIndex} className="cursor-pointer flex items-center gap-4 hover:bg-[#EDF3FD] rounded-[4px] py-2 px-4" onClick={() => menuItem.name === "Loans" ? handleOnClickToggle(category.name === "OUR LENDING PARTNERS" ? `Bank/${subItem.name}` : `Country Page/${subItem.name}`) : handleOnClickToggle(subItem.name)}>
                                                                                     <Image src={subItem.icon} alt='icon' width={16} height={16} />
                                                                                     <Typography sx={{ fontWeight: 'bold', color: "#111B29" }} className='!font-sarabun'>{subItem.name}</Typography>
                                                                                 </li>
@@ -149,7 +159,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                                                                 ))
                                                             ) : (
                                                                 menuItem.subItems.map((subItem, subIndex) => (
-                                                                    <li key={subIndex} className="cursor-pointer font-bold flex items-center gap-3 justify-center pl-10 max-w-60" onClick={() => handleOnClickToggle(subItem.name)}>
+                                                                    <li key={subIndex} className=" hover:bg-[#EDF3FD] rounded-[4px] py-2 px-2 cursor-pointer font-bold flex items-center gap-3 justify-center pl-10 max-w-72" onClick={() => handleOnClickToggle(subItem.name)}>
                                                                         <Image src={subItem.icon} alt='icon' width={16} height={16} />
                                                                         <Typography sx={{ fontWeight: 'bold', color: "#111B29", width: "100%" }} className='!font-sarabun'>{subItem.name}</Typography>
                                                                     </li>
@@ -165,11 +175,9 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                             ))}
                         </ul>
                         <div className='flex items-center gap-4 md:gap-16 lg:gap-16'>
-                            <ContactFormDialog>
-                                <button className="shin bg-custom-effect hover:scale-105 transition-custom rounded-lg text-white text-base h-10 w-36 font-bold">
-                                    Apply Now
-                                </button>
-                            </ContactFormDialog>
+                            <button className="shin bg-custom-effect hover:scale-105 transition-custom rounded-lg text-white text-base h-10 w-28 lg:w-36 font-bold" onClick={() => router.push('/auth')}>
+                                Apply Now
+                            </button>
                             <div className='relative lg:hidden xl:hidden'>
                                 <button
                                     type="button"
@@ -196,7 +204,9 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                     <ProgressBar height="2" bgcolor="#2196f3" duration="0.2" />
                 </div>
             </header>
-            {children}
+            <div className='mb-10'>
+                {children}
+            </div>
         </div>
     );
 };

@@ -38,6 +38,7 @@ const CountryTab: React.FC<{
       setLocation((prev: any) => ({
         ...prev,
         countryName: countries[0].name,
+        countryId: countries[0].countryId,
       }));
     }
   }, [isCountryLoading, countries, setLocation]);
@@ -48,6 +49,7 @@ const CountryTab: React.FC<{
       setLocation((prev: any) => ({
         ...prev,
         cityName: cities[0].name,
+        cityId: cities[0].cityId,
       }));
     }
   }, [isCitiesLoading, cities, setLocation]);
@@ -98,8 +100,8 @@ const CountryTab: React.FC<{
               >
                 <div
                   className={`${selectedCountry === country?.name
-                      ? "border-2 border-neutral-600 bg-green-100"
-                      : "border-2 border-[#E34731]"
+                    ? "border-2 border-neutral-600 bg-green-100"
+                    : "border-2 border-[#E34731]"
                     } rounded-[24px] overflow-hidden text-center mx-2 flex p-2 px-5 w-max`}
                 >
                   <p className="m-2">{country?.name}</p>
@@ -141,8 +143,8 @@ const CountryTab: React.FC<{
                 >
                   <div
                     className={`${selectedCity === city?.name
-                        ? "border-2 border-neutral-600 bg-green-100"
-                        : "border-2 border-[#E34731]"
+                      ? "border-2 border-neutral-600 bg-green-100"
+                      : "border-2 border-[#E34731]"
                       } rounded-[24px] overflow-hidden text-center mx-2 flex p-2 px-5 w-max`}
                   >
                     <p className="m-2">{city?.name}</p>

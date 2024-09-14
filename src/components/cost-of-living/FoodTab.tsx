@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import Image from "../../../node_modules/next/image";
+import Image from "next/image";
 
 // image imports for this section
 import budgetFood from "../../../public/coast-of-living/FoodTab/budgetFoodImage.svg";
@@ -54,8 +54,8 @@ const FoodTab: React.FC<{ setPayload: React.Dispatch<React.SetStateAction<any>>,
                   key={index}
                   onClick={() => handleDayClick(day)}
                   className={`border-2 rounded-lg px-6 py-2 text-base max-w-[100px] max-h-[50px] cursor-pointer ${isDaySelected(day)
-                      ? "border-gradient border-2"
-                      : "border-[#E6E6E6]"
+                    ? "border-gradient border-2"
+                    : "border-[#E6E6E6]"
                     }`}
                 >
                   {day}
@@ -80,8 +80,8 @@ const FoodTab: React.FC<{ setPayload: React.Dispatch<React.SetStateAction<any>>,
                 key={index}
                 onClick={() => handleFoodTypeClick(foodType.type)}
                 className={`p-2.5 border-[1px] rounded-xl cursor-pointer ${selectedFoodType === foodType.type
-                    ? "border-gradient border-2"
-                    : ""
+                  ? "border-gradient border-2"
+                  : ""
                   }`}
               >
                 <Image

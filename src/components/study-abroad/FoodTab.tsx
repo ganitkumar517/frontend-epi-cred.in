@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import Image, { StaticImageData } from "../../../node_modules/next/image";
+import Image, { StaticImageData } from "next/image";
 
 // image imports for this section
 import budgetFood from "../../../public/coast-of-living/FoodTab/budgetFoodImage.svg";

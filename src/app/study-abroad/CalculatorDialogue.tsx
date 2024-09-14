@@ -20,7 +20,7 @@ const CalculatorDialogue: React.FC<CalculatorDialogueProps> = ({
 }) => {
   // default values on the basis on country chosen on previous page
   const [selectedCountryCode, setSelectedCountryCode] = useState<string>("INR");
-  const [dialogueState, setDialogueState] = useState<Boolean>(false);
+  const [dialogueState, setDialogueState] = useState(false);
 
   const {
     data: convertedValue,

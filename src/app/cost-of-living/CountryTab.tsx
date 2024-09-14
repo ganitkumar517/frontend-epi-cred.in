@@ -1,26 +1,29 @@
 import React, { useEffect, useState } from "react";
 import AddIcon from "@mui/icons-material/Add";
+import Autocomplete from "@mui/material/Autocomplete";
+import TextField from "@mui/material/TextField";
+import Box from "@mui/material/Box";
 import { useGetCitiesQuery, useGetCountryQuery } from "@/store/api/toolsApi";
 
-// Interfaces for Country and cities
 interface Country {
   name: string;
   image: string;
 }
+
 interface City {
   name: string;
+  cityId: string;
   image: string;
 }
 
 const CountryTab: React.FC<{
   setLocation: React.Dispatch<React.SetStateAction<any>>;
 }> = ({ setLocation }) => {
-  // State management for country and cities
   const { data: countries, isLoading: isCountryLoading } =
     useGetCountryQuery<any>(null);
 
   const [selectedCountry, setSelectedCountry] = useState<string>("");
-  const [showCities, setShowCities] = useState(false); // Toggle for showing cities
+  const [selectedCity, setSelectedCity] = useState<City | null>(null);
 
   const {
     data: cities,
@@ -29,8 +32,6 @@ const CountryTab: React.FC<{
   } = isCountryLoading
       ? useGetCitiesQuery({})
       : useGetCitiesQuery({ country: selectedCountry });
-
-  const [selectedCity, setSelectedCity] = useState<string>("");
 
   useEffect(() => {
     if (!isCountryLoading && countries && countries.length > 0) {
@@ -45,7 +46,7 @@ const CountryTab: React.FC<{
 
   useEffect(() => {
     if (!isCitiesLoading && cities && cities.length > 0) {
-      setSelectedCity(cities[0].name);
+      setSelectedCity(cities[0]);
       setLocation((prev: any) => ({
         ...prev,
         cityName: cities[0].name,
@@ -61,19 +62,20 @@ const CountryTab: React.FC<{
       countryId: countryId,
       countryName: countryName,
       cityName: "",
-      cityId: ""
+      cityId: "",
     }));
     refetchCities();
   };
 
-  const handleCityClick = (cityId: string, cityName: string) => {
-    setSelectedCity(cityName);
-    setLocation((prev: any) => ({
-      ...prev,
-      cityId: cityId,
-      cityName: cityName
-    }));
-    setShowCities(false); // Hide the cities list after selection
+  const handleCityChange = (event: any, newValue: City | null) => {
+    if (newValue) {
+      setSelectedCity(newValue);
+      setLocation((prev: any) => ({
+        ...prev,
+        cityId: newValue.cityId,
+        cityName: newValue.name,
+      }));
+    }
   };
 
   if (isCountryLoading || isCitiesLoading) {
@@ -88,7 +90,6 @@ const CountryTab: React.FC<{
           <p className="font-bold text-xl text-[#02347D]">
             Select a country of your choice
           </p>
-          {/* component to render all countries */}
           <div className="flex flex-wrap max-w-full">
             {countries?.map((country: any, index: number) => (
               <div
@@ -116,48 +117,55 @@ const CountryTab: React.FC<{
           </div>
         </div>
 
-        {/* Button to show cities */}
         <div className="flex flex-col gap-6">
           <p className="font-bold text-xl text-[#02347D]">
             Select a city of your choice (Optional)
           </p>
-          <div className="flex justify-center items-center">
-
-            <button
-              onClick={() => setShowCities(!showCities)}
-              className="shin bg-white border-gradient p-2 w-[700px] rounded-10   font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom"
-
-            ><div className='text-black'>  <AddIcon className="mr-2 text-blue-600 mb-1" /> Select City/State</div>
-
-            </button>
-          </div>
-
-          {/* Conditionally render city selection */}
-          {showCities && (
-            <div className="flex flex-wrap max-w-full overflow-y-scroll h-[150px]">
-              {cities?.map((city: any, index: number) => (
-                <div
-                  key={index}
-                  onClick={() => handleCityClick(city?.cityId, city?.name)}
-                  className={`p-2 flex justify-start cursor-pointer `}
-                >
-                  <div
-                    className={`${selectedCity === city?.name
-                      ? "border-2 border-neutral-600 bg-green-100"
-                      : "border-2 border-[#E34731]"
-                      } rounded-[24px] overflow-hidden text-center mx-2 flex p-2 px-5 w-max`}
-                  >
-                    <p className="m-2">{city?.name}</p>
-                    <img
-                      src={city?.image}
-                      alt={city?.name}
-                      className="w-[30px] h-auto"
-                    />
-                  </div>
+          {/* Autocomplete for selecting cities */}
+          <Autocomplete
+            id="city-select-demo"
+            options={cities || []}
+            autoHighlight
+            disableClearable={!selectedCity}
+            value={selectedCity}
+            onChange={handleCityChange}
+            getOptionLabel={(option: any) => option?.name}
+            className="mx-auto w-[60%] rounded-10 outline-none"
+            renderOption={(props, option: any) => (
+              <Box
+                component="li"
+                className="outline-none"
+                sx={{
+                  "& > img": {
+                    mr: 2,
+                    flexShrink: 0,
+                    flexDirection: "column",
+                  },
+                }}
+                {...props}
+              >
+                <img
+                  src={option?.image}
+                  alt={option?.name}
+                  className="w-[30px] h-auto mr-2"
+                />
+                <div className="flex flex-col">
+                  <div>{option?.name}</div>
                 </div>
-              ))}
-            </div>
-          )}
+              </Box>
+            )}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                label="Select city/state"
+                className="outline-none flex justify-between"
+                inputProps={{
+                  ...params.inputProps,
+                  autoComplete: "new-password",
+                }}
+              />
+            )}
+          />
         </div>
       </div>
     </div>

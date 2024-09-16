@@ -22,8 +22,6 @@ export const validateRoutes = [
     "International Sim Card & Internet Rates",
     "Study Visa Fee Calculator",
     "Health Insurance Comparison",
-    "Cost of Studying Abroad",
-    "Living Calculator",
     "ROI Calculator",
     "Estimate Future Earnings",
 

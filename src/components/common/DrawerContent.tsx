@@ -49,6 +49,11 @@ const DrawerContent: React.FC<DrawerContentProps> = ({ onClose }) => {
             }
         }
     }
+    const handleDashboardToggle = (name: string) => {
+        if (name === 'Login as Agent') {
+            router.push('https://agent.epicred.in/')
+        }
+    }
     return (
         <Box
             sx={{ width: "100%", position: "relative" }}
@@ -95,7 +100,7 @@ const DrawerContent: React.FC<DrawerContentProps> = ({ onClose }) => {
                                         </div>
                                     ))}
                                     {!menuItem.categories && menuItem.subItems.map((subItem, subIndex) => (
-                                        <ListItem key={subIndex} disablePadding className="!px-4" onClick={() => menuItem.name === "Contact" ? handleContactToggle(subIndex) : handleOnClickToggle(subItem.name)}>
+                                        <ListItem key={subIndex} disablePadding className="!px-4" onClick={() => menuItem.name === "Contact" ? handleContactToggle(subIndex) : menuItem.name === "Dashboard" ? handleDashboardToggle(subItem.name) : handleOnClickToggle(subItem.name)}>
                                             <ListItemButton className='flex items-center'>
                                                 <ListItemIcon>
                                                     <Image src={subItem.icon} alt="icon" width={20} height={20} />

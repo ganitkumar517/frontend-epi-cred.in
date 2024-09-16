@@ -1,0 +1,61 @@
+'use client'
+
+import React, { useState, useEffect } from 'react'
+import { useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation'
+import University from './University';
+import AcademicDetails from './AcademicDetails';
+import WorkExperience from './WorkExperience';
+import ExtraCurricular from './ExtraCurricular';
+
+const Steps = () => {
+    const router = useRouter();
+    const searchParams = useSearchParams();
+    const stepParam = searchParams.get('step');
+    const [currentStep, setCurrentStep] = useState<number>(1);
+
+    useEffect(() => {
+        if (stepParam) {
+            const parsedStep = parseInt(stepParam, 10);
+            if (!isNaN(parsedStep)) {
+                setCurrentStep(parsedStep);
+            }
+        }
+    }, [stepParam]);
+    const handleNextStep = () => {
+        const nextStep = currentStep + 1;
+        if (nextStep <= 7) {
+            router.push(`/sop-generator?step=${nextStep}`, undefined);
+        }
+    };
+
+    const handlePreviousStep = () => {
+        const prevStep = currentStep - 1;
+        if (prevStep > 0) {
+            router.push(`/sop-generator?step=${prevStep}`, undefined);
+        }
+    };
+
+    const renderStepComponent = () => {
+        switch (currentStep) {
+            case 1:
+                return <University onNext={handleNextStep} />;
+            case 2:
+                return <AcademicDetails onNext={handleNextStep} onPrevious={handlePreviousStep} />;
+            case 3:
+                return <WorkExperience onNext={handleNextStep} onPrevious={handlePreviousStep} />;
+            case 4:
+                return <ExtraCurricular onNext={handleNextStep} onPrevious={handlePreviousStep} />;
+            default:
+                return <University onNext={handleNextStep} />;
+        }
+    };
+
+    return (
+        <div>
+            {renderStepComponent()}
+        </div>
+    )
+}
+
+export default Steps

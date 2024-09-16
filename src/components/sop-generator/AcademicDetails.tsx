@@ -1,0 +1,62 @@
+import React from 'react'
+import Projects from './Projects'
+import Achievements from './Achievements'
+
+const AcademicDetails = ({ onNext, onPrevious }: { onNext: () => void, onPrevious: () => void }) => {
+  return (
+    <div className='py-16'>
+       <div className='flex justify-center items-center gap-24 '>
+                <h1 className='text-4xl text-[#020238] font-bold'>Academic Details</h1>
+                <p className='text-[#DA00FF] text-base pl-12 pt-2 font-semibold'>Step 2 <span className='text-[#E6E6E6]'>of 4</span> </p>
+        </div>
+        <form className='flex justify-center gap-24 py-6 ml-12  mt-8  w-[900px] rounded-2xl' style={{ boxShadow: '0px 8px 32px 0px rgba(68, 121, 206, 0.16)'}}>
+            <div className='flex flex-col gap-6 py-4'>
+            <div>
+                <label  className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Highest Education*</label>
+                <input type="text" id="first_name" className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base  block w-[350px] h-[50px] outline-none px-2 rounded-2xl "  required />
+            </div>
+            <div>
+                <label  className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Field of Study*</label>
+                <input type="text" id="first_name" className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base rounded-2xl block w-[350px] h-[50px] outline-none px-2 "  required />
+            </div>
+            <div>
+                <label  className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Relevant Courses</label>
+                <input type="text" id="first_name" className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base rounded-2xl block w-[350px] h-[50px] outline-none px-2 "  required />
+            </div>
+            </div>
+            <div className='flex flex-col gap-6 py-4'>
+            <div>
+                <label  className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">University/College Name*</label>
+                <input type="text" id="first_name" className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base rounded-2xl block w-[350px] h-[50px] outline-none px-2 "  required />
+            </div>
+            <div>
+                <label  className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">GPA*</label>
+                <input type="text" id="first_name" className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base rounded-2xl block w-[350px] h-[50px] outline-none px-2 "  required />
+            </div>
+            </div>
+        </form>
+        <div className='py-10'>
+            <Projects/>
+        </div>
+        <div className='py-3'>
+            <Achievements/>
+        </div>
+        <div className="flex justify-between px-32 mt-12">
+        <button  className="shin bg-white border-gradient p-2 w-[180px] rounded-10 text-linear-gradient font-bold hover:scale-105 transition-custom"
+        onClick={onPrevious}
+        >
+          <div className="text-gradient">Back</div>
+        </button>
+        <button  className="shin bg-custom-effect p-2 w-[180px] rounded-10 text-white font-bold hover:scale-105 transition-custom"
+        onClick={onNext}
+        >
+          Next
+        </button>
+      </div>
+    </div>
+)
+}
+
+export default AcademicDetails
+
+

@@ -51,6 +51,10 @@ const Nav: React.FC<NavProps> = ({ children }) => {
     };
 
     const handleOnClickToggle = (name: string) => {
+        document.body.style.position = 'static';
+        document.body.style.paddingRight = "0px"
+        document.body.style.overflowY = 'scroll';
+        setDrawerOpen(false)
         const route = name.split(" ").join("-").toLowerCase();
         router.push(`/${route}`)
     }
@@ -65,6 +69,12 @@ const Nav: React.FC<NavProps> = ({ children }) => {
             } else if (index === 2) {
                 window.location.href = "mailto:info@epicred.in"
             }
+        }
+    }
+
+    const handleDashboardToggle = (name: string) => {
+        if (name === 'Login as Agent') {
+            router.push('https://agent.epicred.in/')
         }
     }
 
@@ -84,7 +94,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
     const popperContent = (menuItem: any) => (
         <ul className="list-none p-0 m-0 flex gap-x-2 py-2 flex-col">
             {menuItem.subItems.map((subItem: any, subIndex: number) => (
-                <li key={subIndex} className="hover:bg-[#EDF3FD] rounded-[4px] py-2 px-4 cursor-pointer flex items-center gap-4" onClick={() => menuItem.name === "Contact" ? handleContactToggle(subIndex) : handleOnClickToggle(subItem.name)}>
+                <li key={subIndex} className="hover:bg-[#EDF3FD] rounded-[4px] py-2 px-4 cursor-pointer flex items-center gap-4" onClick={() => menuItem.name === "Contact" ? handleContactToggle(subIndex) : menuItem.name === "Dashboard" ? handleDashboardToggle(subItem.name) : handleOnClickToggle(subItem.name)}>
                     <Image src={subItem.icon} alt='icon' width={16} height={16} />
                     <Typography sx={{ fontWeight: 'bold', color: "#111B29" }} className='!font-sarabun'>{subItem.name}</Typography>
                 </li>
@@ -95,7 +105,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
     return (
         <div>
             <header id='nav' className={`sticky top-0 left-0 right-0 z-[50000] ${hasScrolled ? 'shadow-md' : ''} transition-all`}>
-                <div className='flex flex-wrap items-center justify-between lg:px-20 xl:px-20 px-6 md:px-12 h-[60px] bg-white'>
+                <div className='flex flex-wrap items-center justify-between lg:px-20 xl:px-20 px-4 md:px-12 h-[60px] bg-white'>
                     <a href="/" className="flex items-center space-x-3 rtl:space-x-reverse">
                         <Image src={Logo} alt="Logo" className="h-8" />
                     </a>
@@ -106,7 +116,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                                     key={index}
                                     onMouseEnter={(e) => {
                                         document.body.style.position = 'static';
-                                        document.body.style.paddingRight = "5px"
+                                        document.body.style.paddingRight = "4.5px"
                                         document.body.style.overflow = 'hidden';
                                         handleHover(e, index)
                                     }}
@@ -129,7 +139,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                                         {({ TransitionProps }) => (
                                             <Fade {...TransitionProps} timeout={350}>
                                                 <Paper sx={{ borderRadius: '8px', boxShadow: "0px 4px 32px 0px #4479CE40", px: "36px", py: '10px' }} >
-                                                    {menuItem.name === 'Resources' || menuItem.name === 'Contact' ? (
+                                                    {menuItem.name === 'Resources' || menuItem.name === 'Contact' || menuItem.name === 'Dashboard' ? (
                                                         popperContent(menuItem)
                                                     ) : (
                                                         <ul className={`grid  gap-x-6 overflow-auto justify-center list-none p-6 max-h-[500px] overflow-y-auto  ${menuItem.name === 'Loans' ? " grid-cols-2" : "grid-cols-3"}`}>
@@ -165,11 +175,9 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                             ))}
                         </ul>
                         <div className='flex items-center gap-4 md:gap-16 lg:gap-16'>
-                            <ContactFormDialog>
-                                <button className="shin bg-custom-effect hover:scale-105 transition-custom rounded-lg text-white text-base h-10 w-36 font-bold">
-                                    Apply Now
-                                </button>
-                            </ContactFormDialog>
+                            <button className="shin bg-custom-effect hover:scale-105 transition-custom rounded-lg text-white text-base h-10 w-28 lg:w-36 font-bold" onClick={() => router.push('/auth')}>
+                                Apply Now
+                            </button>
                             <div className='relative lg:hidden xl:hidden'>
                                 <button
                                     type="button"
@@ -196,9 +204,8 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                     <ProgressBar height="2" bgcolor="#2196f3" duration="0.2" />
                 </div>
             </header>
-            <div className=''>
-
-            {children}
+            <div className='mb-10'>
+                {children}
             </div>
         </div>
     );

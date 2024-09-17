@@ -22,7 +22,14 @@ export const authApi = createApi({
                 body,
             }),
         }),
+        referUser: builder.mutation({
+            query: (body) => ({
+                method: 'post',
+                url: '/refer/refer-new-user',
+                body,
+            }),
+        })
     }),
 });
 
-export const { useLoginMutation, useSignupMutation } = authApi;
+export const { useLoginMutation, useSignupMutation, useReferUserMutation } = authApi;

@@ -10,7 +10,9 @@ export default function page() {
     return (
         <div className='h-auto'>
             <Nav>
-                < BlogLandingPage />
+                <div className='home-page'>
+                    < BlogLandingPage />
+                </div>
                 <Footer />
             </Nav>
         </div>

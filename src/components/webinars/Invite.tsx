@@ -1,10 +1,12 @@
 import React from 'react'
 
+
 const Invite = () => {
+ 
   return (
     <div className='flex flex-col justify-center items-center text-center  space-y-4'>
-        <h1 className='text-[32px] font-semibold'>Invite Your Friends</h1>
-        <p className='text-[20px]'>We work with you to identify areas for improvement, develop effective communication <br/>strategies, and provide ongoing support and guidance.</p>
+        <h1 className='text-3xl font-bold'>Invite Your <span className='text-gradient'>Friends</span> </h1>
+        <p className='text-xl'>We work with you to identify areas for improvement, develop effective communication <br/>strategies, and provide ongoing support and guidance.</p>
         <div className='py-12'>
 
         <button

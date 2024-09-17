@@ -1,0 +1,1614 @@
+{
+  "countries": [
+    {
+      "country": "UK",
+      "countryName": "United Kingdom",
+      "flagURL": "https://example.com/flags/uk.png",
+      "currency": {
+        "symbol": "£",
+        "code": "GBP"
+      },
+      "cities": [
+        {
+          "cityName": "London",
+          "cityImageURL": "https://example.com/flags/uk.png",
+          "accommodationType": {
+            "onCampus": {
+              "description": "University-managed housing, convenient location.",
+              "amount": 1200
+            },
+            "sharedApartments": {
+              "description": "Sharing a house or apartment with non-relatives.",
+              "sharingWith1": 1000,
+              "sharingWith2": 800,
+              "sharingWith3": 700,
+              "sharingWith4": 600
+            },
+            "privateApartments": {
+              "description": "Self-contained units with separate sleeping, living, and cooking areas.",
+              "studio": 2000,
+              "1BHK": 2500,
+              "2BHK": 3000,
+              "3BHK": 3500
+            },
+            "others": {
+              "description": "Shared housing in religious/community centers: affordable, cultural, rules apply.",
+              "amount": 900
+            }
+          },
+          "numOfDaysEat": 30,
+          "foodOutletType": {
+            "budget": 15,
+            "moderate": 30,
+            "premium": 60,
+            "luxury": 100
+          },
+          "transportationType": {
+            "walking": {
+              "never": 0,
+              "rarely": 10,
+              "sometimes": 20,
+              "often": 30
+            },
+            "bicycle": {
+              "never": 0,
+              "rarely": 20,
+              "sometimes": 40,
+              "often": 60
+            },
+            "publicTransport": {
+              "never": 0,
+              "rarely": 50,
+              "sometimes": 100,
+              "often": 150
+            },
+            "uberTaxiServices": {
+              "never": 0,
+              "rarely": 100,
+              "sometimes": 200,
+              "often": 300
+            }
+          },
+          "miscellaneous": {
+            "entertainment": {
+              "never": 0,
+              "rarely": 50,
+              "sometimes": 100,
+              "often": 200
+            },
+            "clothing": {
+              "never": 0,
+              "rarely": 50,
+              "sometimes": 100,
+              "often": 150
+            },
+            "mobileInternetPlan": {
+              "never": 0,
+              "rarely": 40,
+              "sometimes": 80,
+              "often": 120
+            },
+            "fitness": {
+              "never": 0,
+              "rarely": 50,
+              "sometimes": 100,
+              "often": 150
+            }
+          }
+        },
+        {
+          "cityName": "Los Angeles",
+          "cityImageURL": "https://example.com/flags/uk.png",
+          "accommodationType": {
+            "onCampus": {
+              "description": "University-managed housing, convenient location.",
+              "amount": 1000
+            },
+            "sharedApartments": {
+              "description": "Sharing a house or apartment with non-relatives.",
+              "sharingWith1": 900,
+              "sharingWith2": 750,
+              "sharingWith3": 650,
+              "sharingWith4": 550
+            },
+            "privateApartments": {
+              "description": "Self-contained units with separate sleeping, living, and cooking areas.",
+              "studio": 1800,
+              "1BHK": 2200,
+              "2BHK": 2700,
+              "3BHK": 3200
+            },
+            "others": {
+              "description": "Shared housing in religious/community centers: affordable, cultural, rules apply.",
+              "amount": 800
+            }
+          },
+          "numOfDaysEat": 30,
+          "foodOutletType": {
+            "budget": 12,
+            "moderate": 25,
+            "premium": 50,
+            "luxury": 90
+          },
+          "transportationType": {
+            "walking": {
+              "never": 0,
+              "rarely": 10,
+              "sometimes": 20,
+              "often": 30
+            },
+            "bicycle": {
+              "never": 0,
+              "rarely": 15,
+              "sometimes": 30,
+              "often": 50
+            },
+            "publicTransport": {
+              "never": 0,
+              "rarely": 40,
+              "sometimes": 80,
+              "often": 120
+            },
+            "uberTaxiServices": {
+              "never": 0,
+              "rarely": 80,
+              "sometimes": 150,
+              "often": 250
+            }
+          },
+          "miscellaneous": {
+            "entertainment": {
+              "never": 0,
+              "rarely": 40,
+              "sometimes": 80,
+              "often": 160
+            },
+            "clothing": {
+              "never": 0,
+              "rarely": 40,
+              "sometimes": 80,
+              "often": 120
+            },
+            "mobileInternetPlan": {
+              "never": 0,
+              "rarely": 30,
+              "sometimes": 70,
+              "often": 100
+            },
+            "fitness": {
+              "never": 0,
+              "rarely": 40,
+              "sometimes": 80,
+              "often": 120
+            }
+          }
+        },
+        {
+          "cityName": "Chicago",
+          "cityImageURL": "https://example.com/flags/uk.png",
+          "accommodationType": {
+            "onCampus": {
+              "description": "University-managed housing, convenient location.",
+              "amount": 1100
+            },
+            "sharedApartments": {
+              "description": "Sharing a house or apartment with non-relatives.",
+              "sharingWith1": 850,
+              "sharingWith2": 700,
+              "sharingWith3": 600,
+              "sharingWith4": 500
+            },
+            "privateApartments": {
+              "description": "Self-contained units with separate sleeping, living, and cooking areas.",
+              "studio": 1900,
+              "1BHK": 2300,
+              "2BHK": 2800,
+              "3BHK": 3300
+            },
+            "others": {
+              "description": "Shared housing in religious/community centers: affordable, cultural, rules apply.",
+              "amount": 850
+            }
+          },
+          "numOfDaysEat": 30,
+          "foodOutletType": {
+            "budget": 14,
+            "moderate": 28,
+            "premium": 55,
+            "luxury": 95
+          },
+          "transportationType": {
+            "walking": {
+              "never": 0,
+              "rarely": 10,
+              "sometimes": 20,
+              "often": 30
+            },
+            "bicycle": {
+              "never": 0,
+              "rarely": 18,
+              "sometimes": 36,
+              "often": 55
+            },
+            "publicTransport": {
+              "never": 0,
+              "rarely": 45,
+              "sometimes": 90,
+              "often": 130
+            },
+            "uberTaxiServices": {
+              "never": 0,
+              "rarely": 90,
+              "sometimes": 170,
+              "often": 270
+            }
+          },
+          "miscellaneous": {
+            "entertainment": {
+              "never": 0,
+              "rarely": 45,
+              "sometimes": 90,
+              "often": 180
+            },
+            "clothing": {
+              "never": 0,
+              "rarely": 45,
+              "sometimes": 90,
+              "often": 135
+            },
+            "mobileInternetPlan": {
+              "never": 0,
+              "rarely": 35,
+              "sometimes": 75,
+              "often": 110
+            },
+            "fitness": {
+              "never": 0,
+              "rarely": 45,
+              "sometimes": 90,
+              "often": 135
+            }
+          }
+        },
+        {
+          "cityName": "San Francisco",
+          "cityImageURL": "https://example.com/flags/uk.png",
+          "accommodationType": {
+            "onCampus": {
+              "description": "University-managed housing, convenient location.",
+              "amount": 1300
+            },
+            "sharedApartments": {
+              "description": "Sharing a house or apartment with non-relatives.",
+              "sharingWith1": 1050,
+              "sharingWith2": 850,
+              "sharingWith3": 750,
+              "sharingWith4": 650
+            },
+            "privateApartments": {
+              "description": "Self-contained units with separate sleeping, living, and cooking areas.",
+              "studio": 2200,
+              "1BHK": 2600,
+              "2BHK": 3100,
+              "3BHK": 3700
+            },
+            "others": {
+              "description": "Shared housing in religious/community centers: affordable, cultural, rules apply.",
+              "amount": 950
+            }
+          },
+          "numOfDaysEat": 30,
+          "foodOutletType": {
+            "budget": 18,
+            "moderate": 32,
+            "premium": 65,
+            "luxury": 105
+          },
+          "transportationType": {
+            "walking": {
+              "never": 0,
+              "rarely": 15,
+              "sometimes": 25,
+              "often": 35
+            },
+            "bicycle": {
+              "never": 0,
+              "rarely": 22,
+              "sometimes": 42,
+              "often": 65
+            },
+            "publicTransport": {
+              "never": 0,
+              "rarely": 55,
+              "sometimes": 110,
+              "often": 160
+            },
+            "uberTaxiServices": {
+              "never": 0,
+              "rarely": 110,
+              "sometimes": 200,
+              "often": 320
+            }
+          },
+          "miscellaneous": {
+            "entertainment": {
+              "never": 0,
+              "rarely": 55,
+              "sometimes": 110,
+              "often": 220
+            },
+            "clothing": {
+              "never": 0,
+              "rarely": 55,
+              "sometimes": 110,
+              "often": 165
+            },
+            "mobileInternetPlan": {
+              "never": 0,
+              "rarely": 45,
+              "sometimes": 85,
+              "often": 130
+            },
+            "fitness": {
+              "never": 0,
+              "rarely": 55,
+              "sometimes": 110,
+              "often": 165
+            }
+          }
+        },
+        {
+          "cityName": "Miami",
+          "cityImageURL": "https://example.com/flags/uk.png",
+          "accommodationType": {
+            "onCampus": {
+              "description": "University-managed housing, convenient location.",
+              "amount": 950
+            },
+            "sharedApartments": {
+              "description": "Sharing a house or apartment with non-relatives.",
+              "sharingWith1": 800,
+              "sharingWith2": 650,
+              "sharingWith3": 550,
+              "sharingWith4": 450
+            },
+            "privateApartments": {
+              "description": "Self-contained units with separate sleeping, living, and cooking areas.",
+              "studio": 1600,
+              "1BHK": 2000,
+              "2BHK": 2400,
+              "3BHK": 2800
+            },
+            "others": {
+              "description": "Shared housing in religious/community centers: affordable, cultural, rules apply.",
+              "amount": 700
+            }
+          },
+          "numOfDaysEat": 30,
+          "foodOutletType": {
+            "budget": 10,
+            "moderate": 20,
+            "premium": 40,
+            "luxury": 80
+          },
+          "transportationType": {
+            "walking": {
+              "never": 0,
+              "rarely": 10,
+              "sometimes": 20,
+              "often": 30
+            },
+            "bicycle": {
+              "never": 0,
+              "rarely": 15,
+              "sometimes": 30,
+              "often": 50
+            },
+            "publicTransport": {
+              "never": 0,
+              "rarely": 40,
+              "sometimes": 80,
+              "often": 120
+            },
+            "uberTaxiServices": {
+              "never": 0,
+              "rarely": 70,
+              "sometimes": 140,
+              "often": 210
+            }
+          },
+          "miscellaneous": {
+            "entertainment": {
+              "never": 0,
+              "rarely": 30,
+              "sometimes": 60,
+              "often": 120
+            },
+            "clothing": {
+              "never": 0,
+              "rarely": 30,
+              "sometimes": 60,
+              "often": 90
+            },
+            "mobileInternetPlan": {
+              "never": 0,
+              "rarely": 20,
+              "sometimes": 60,
+              "often": 100
+            },
+            "fitness": {
+              "never": 0,
+              "rarely": 30,
+              "sometimes": 60,
+              "often": 90
+            }
+          }
+        }
+      ]
+    },
+    {
+      "country": "Canada",
+      "countryName": "Canada",
+      "flagURL": "https://example.com/flags/uk.png",
+      "currency": {
+        "symbol": "$",
+        "code": "CND"
+      },
+      "cities": [
+        {
+          "cityName": "Toronto",
+          "cityImageURL": "https://example.com/flags/uk.png",
+          "accommodationType": {
+            "onCampus": {
+              "description": "University-managed housing, convenient location.",
+              "amount": 1100
+            },
+            "sharedApartments": {
+              "description": "Sharing a house or apartment with non-relatives.",
+              "sharingWith1": 850,
+              "sharingWith2": 700,
+              "sharingWith3": 600,
+              "sharingWith4": 500
+            },
+            "privateApartments": {
+              "description": "Self-contained units with separate sleeping, living, and cooking areas.",
+              "studio": 1900,
+              "1BHK": 2300,
+              "2BHK": 2800,
+              "3BHK": 3300
+            },
+            "others": {
+              "description": "Shared housing in religious/community centers: affordable, cultural, rules apply.",
+              "amount": 850
+            }
+          },
+          "numOfDaysEat": 30,
+          "foodOutletType": {
+            "budget": 14,
+            "moderate": 28,
+            "premium": 55,
+            "luxury": 95
+          },
+          "transportationType": {
+            "walking": {
+              "never": 0,
+              "rarely": 10,
+              "sometimes": 20,
+              "often": 30
+            },
+            "bicycle": {
+              "never": 0,
+              "rarely": 18,
+              "sometimes": 36,
+              "often": 55
+            },
+            "publicTransport": {
+              "never": 0,
+              "rarely": 45,
+              "sometimes": 90,
+              "often": 130
+            },
+            "uberTaxiServices": {
+              "never": 0,
+              "rarely": 90,
+              "sometimes": 170,
+              "often": 270
+            }
+          },
+          "miscellaneous": {
+            "entertainment": {
+              "never": 0,
+              "rarely": 45,
+              "sometimes": 90,
+              "often": 180
+            },
+            "clothing": {
+              "never": 0,
+              "rarely": 45,
+              "sometimes": 90,
+              "often": 135
+            },
+            "mobileInternetPlan": {
+              "never": 0,
+              "rarely": 35,
+              "sometimes": 75,
+              "often": 110
+            },
+            "fitness": {
+              "never": 0,
+              "rarely": 45,
+              "sometimes": 90,
+              "often": 135
+            }
+          }
+        },
+        {
+          "cityName": "Vancouver",
+          "cityImageURL": "https://example.com/flags/uk.png",
+          "accommodationType": {
+            "onCampus": {
+              "description": "University-managed housing, convenient location.",
+              "amount": 1200
+            },
+            "sharedApartments": {
+              "description": "Sharing a house or apartment with non-relatives.",
+              "sharingWith1": 900,
+              "sharingWith2": 750,
+              "sharingWith3": 650,
+              "sharingWith4": 550
+            },
+            "privateApartments": {
+              "description": "Self-contained units with separate sleeping, living, and cooking areas.",
+              "studio": 2000,
+              "1BHK": 2500,
+              "2BHK": 3000,
+              "3BHK": 3500
+            },
+            "others": {
+              "description": "Shared housing in religious/community centers: affordable, cultural, rules apply.",
+              "amount": 900
+            }
+          },
+          "numOfDaysEat": 30,
+          "foodOutletType": {
+            "budget": 15,
+            "moderate": 30,
+            "premium": 60,
+            "luxury": 100
+          },
+          "transportationType": {
+            "walking": {
+              "never": 0,
+              "rarely": 10,
+              "sometimes": 20,
+              "often": 30
+            },
+            "bicycle": {
+              "never": 0,
+              "rarely": 20,
+              "sometimes": 40,
+              "often": 60
+            },
+            "publicTransport": {
+              "never": 0,
+              "rarely": 50,
+              "sometimes": 100,
+              "often": 150
+            },
+            "uberTaxiServices": {
+              "never": 0,
+              "rarely": 100,
+              "sometimes": 200,
+              "often": 300
+            }
+          },
+          "miscellaneous": {
+            "entertainment": {
+              "never": 0,
+              "rarely": 50,
+              "sometimes": 100,
+              "often": 200
+            },
+            "clothing": {
+              "never": 0,
+              "rarely": 50,
+              "sometimes": 100,
+              "often": 150
+            },
+            "mobileInternetPlan": {
+              "never": 0,
+              "rarely": 40,
+              "sometimes": 80,
+              "often": 120
+            },
+            "fitness": {
+              "never": 0,
+              "rarely": 50,
+              "sometimes": 100,
+              "often": 150
+            }
+          }
+        },
+        {
+          "cityName": "Montreal",
+          "cityImageURL": "https://example.com/flags/uk.png",
+          "accommodationType": {
+            "onCampus": {
+              "description": "University-managed housing, convenient location.",
+              "amount": 1150
+            },
+            "sharedApartments": {
+              "description": "Sharing a house or apartment with non-relatives.",
+              "sharingWith1": 875,
+              "sharingWith2": 725,
+              "sharingWith3": 625,
+              "sharingWith4": 525
+            },
+            "privateApartments": {
+              "description": "Self-contained units with separate sleeping, living, and cooking areas.",
+              "studio": 1950,
+              "1BHK": 2450,
+              "2BHK": 2950,
+              "3BHK": 3450
+            },
+            "others": {
+              "description": "Shared housing in religious/community centers: affordable, cultural, rules apply.",
+              "amount": 875
+            }
+          },
+          "numOfDaysEat": 30,
+          "foodOutletType": {
+            "budget": 13,
+            "moderate": 27,
+            "premium": 57,
+            "luxury": 97
+          },
+          "transportationType": {
+            "walking": {
+              "never": 0,
+              "rarely": 12,
+              "sometimes": 24,
+              "often": 36
+            },
+            "bicycle": {
+              "never": 0,
+              "rarely": 18,
+              "sometimes": 36,
+              "often": 54
+            },
+            "publicTransport": {
+              "never": 0,
+              "rarely": 48,
+              "sometimes": 96,
+              "often": 144
+            },
+            "uberTaxiServices": {
+              "never": 0,
+              "rarely": 96,
+              "sometimes": 192,
+              "often": 288
+            }
+          },
+          "miscellaneous": {
+            "entertainment": {
+              "never": 0,
+              "rarely": 48,
+              "sometimes": 96,
+              "often": 192
+            },
+            "clothing": {
+              "never": 0,
+              "rarely": 48,
+              "sometimes": 96,
+              "often": 144
+            },
+            "mobileInternetPlan": {
+              "never": 0,
+              "rarely": 38,
+              "sometimes": 76,
+              "often": 114
+            },
+            "fitness": {
+              "never": 0,
+              "rarely": 48,
+              "sometimes": 96,
+              "often": 144
+            }
+          }
+        },
+        {
+          "cityName": "Calgary",
+          "cityImageURL": "https://example.com/flags/uk.png",
+          "accommodationType": {
+            "onCampus": {
+              "description": "University-managed housing, convenient location.",
+              "amount": 1050
+            },
+            "sharedApartments": {
+              "description": "Sharing a house or apartment with non-relatives.",
+              "sharingWith1": 825,
+              "sharingWith2": 675,
+              "sharingWith3": 575,
+              "sharingWith4": 475
+            },
+            "privateApartments": {
+              "description": "Self-contained units with separate sleeping, living, and cooking areas.",
+              "studio": 1850,
+              "1BHK": 2350,
+              "2BHK": 2850,
+              "3BHK": 3350
+            },
+            "others": {
+              "description": "Shared housing in religious/community centers: affordable, cultural, rules apply.",
+              "amount": 825
+            }
+          },
+          "numOfDaysEat": 30,
+          "foodOutletType": {
+            "budget": 11,
+            "moderate": 24,
+            "premium": 51,
+            "luxury": 91
+          },
+          "transportationType": {
+            "walking": {
+              "never": 0,
+              "rarely": 11,
+              "sometimes": 22,
+              "often": 33
+            },
+            "bicycle": {
+              "never": 0,
+              "rarely": 17,
+              "sometimes": 34,
+              "often": 51
+            },
+            "publicTransport": {
+              "never": 0,
+              "rarely": 46,
+              "sometimes": 92,
+              "often": 138
+            },
+            "uberTaxiServices": {
+              "never": 0,
+              "rarely": 92,
+              "sometimes": 184,
+              "often": 276
+            }
+          },
+          "miscellaneous": {
+            "entertainment": {
+              "never": 0,
+              "rarely": 46,
+              "sometimes": 92,
+              "often": 184
+            },
+            "clothing": {
+              "never": 0,
+              "rarely": 46,
+              "sometimes": 92,
+              "often": 138
+            },
+            "mobileInternetPlan": {
+              "never": 0,
+              "rarely": 36,
+              "sometimes": 72,
+              "often": 108
+            },
+            "fitness": {
+              "never": 0,
+              "rarely": 46,
+              "sometimes": 92,
+              "often": 138
+            }
+          }
+        },
+        {
+          "cityName": "Ottawa",
+          "cityImageURL": "https://example.com/flags/uk.png",
+          "accommodationType": {
+            "onCampus": {
+              "description": "University-managed housing, convenient location.",
+              "amount": 1000
+            },
+            "sharedApartments": {
+              "description": "Sharing a house or apartment with non-relatives.",
+              "sharingWith1": 800,
+              "sharingWith2": 650,
+              "sharingWith3": 550,
+              "sharingWith4": 450
+            },
+            "privateApartments": {
+              "description": "Self-contained units with separate sleeping, living, and cooking areas.",
+              "studio": 1800,
+              "1BHK": 2200,
+              "2BHK": 2700,
+              "3BHK": 3200
+            },
+            "others": {
+              "description": "Shared housing in religious/community centers: affordable, cultural, rules apply.",
+              "amount": 800
+            }
+          },
+          "numOfDaysEat": 30,
+          "foodOutletType": {
+            "budget": 12,
+            "moderate": 25,
+            "premium": 50,
+            "luxury": 90
+          },
+          "transportationType": {
+            "walking": {
+              "never": 0,
+              "rarely": 10,
+              "sometimes": 20,
+              "often": 30
+            },
+            "bicycle": {
+              "never": 0,
+              "rarely": 15,
+              "sometimes": 30,
+              "often": 50
+            },
+            "publicTransport": {
+              "never": 0,
+              "rarely": 40,
+              "sometimes": 80,
+              "often": 120
+            },
+            "uberTaxiServices": {
+              "never": 0,
+              "rarely": 80,
+              "sometimes": 150,
+              "often": 250
+            }
+          },
+          "miscellaneous": {
+            "entertainment": {
+              "never": 0,
+              "rarely": 40,
+              "sometimes": 80,
+              "often": 160
+            },
+            "clothing": {
+              "never": 0,
+              "rarely": 40,
+              "sometimes": 80,
+              "often": 120
+            },
+            "mobileInternetPlan": {
+              "never": 0,
+              "rarely": 30,
+              "sometimes": 70,
+              "often": 100
+            },
+            "fitness": {
+              "never": 0,
+              "rarely": 40,
+              "sometimes": 80,
+              "often": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "country": "Australia",
+      "countryName": "United Kingdom",
+      "flagURL": "https://example.com/flags/uk.png",
+      "currency": {
+        "symbol": "£",
+        "code": "GBP"
+      },
+      "cities": [
+        {
+          "cityName": "Sydney",
+          "cityImageURL": "https://example.com/flags/uk.png",
+          "accommodationType": {
+            "onCampus": {
+              "description": "University-managed housing, convenient location.",
+              "amount": 1150
+            },
+            "sharedApartments": {
+              "description": "Sharing a house or apartment with non-relatives.",
+              "sharingWith1": 875,
+              "sharingWith2": 725,
+              "sharingWith3": 625,
+              "sharingWith4": 525
+            },
+            "privateApartments": {
+              "description": "Self-contained units with separate sleeping, living, and cooking areas.",
+              "studio": 1950,
+              "1BHK": 2450,
+              "2BHK": 2950,
+              "3BHK": 3450
+            },
+            "others": {
+              "description": "Shared housing in religious/community centers: affordable, cultural, rules apply.",
+              "amount": 875
+            }
+          },
+          "numOfDaysEat": 30,
+          "foodOutletType": {
+            "budget": 13,
+            "moderate": 27,
+            "premium": 57,
+            "luxury": 97
+          },
+          "transportationType": {
+            "walking": {
+              "never": 0,
+              "rarely": 12,
+              "sometimes": 24,
+              "often": 36
+            },
+            "bicycle": {
+              "never": 0,
+              "rarely": 18,
+              "sometimes": 36,
+              "often": 54
+            },
+            "publicTransport": {
+              "never": 0,
+              "rarely": 48,
+              "sometimes": 96,
+              "often": 144
+            },
+            "uberTaxiServices": {
+              "never": 0,
+              "rarely": 96,
+              "sometimes": 192,
+              "often": 288
+            }
+          },
+          "miscellaneous": {
+            "entertainment": {
+              "never": 0,
+              "rarely": 48,
+              "sometimes": 96,
+              "often": 192
+            },
+            "clothing": {
+              "never": 0,
+              "rarely": 48,
+              "sometimes": 96,
+              "often": 144
+            },
+            "mobileInternetPlan": {
+              "never": 0,
+              "rarely": 38,
+              "sometimes": 76,
+              "often": 114
+            },
+            "fitness": {
+              "never": 0,
+              "rarely": 48,
+              "sometimes": 96,
+              "often": 144
+            }
+          }
+        },
+        {
+          "cityName": "Melbourne",
+          "cityImageURL": "https://example.com/flags/uk.png",
+          "accommodationType": {
+            "onCampus": {
+              "description": "University-managed housing, convenient location.",
+              "amount": 1100
+            },
+            "sharedApartments": {
+              "description": "Sharing a house or apartment with non-relatives.",
+              "sharingWith1": 850,
+              "sharingWith2": 700,
+              "sharingWith3": 600,
+              "sharingWith4": 500
+            },
+            "privateApartments": {
+              "description": "Self-contained units with separate sleeping, living, and cooking areas.",
+              "studio": 1900,
+              "1BHK": 2400,
+              "2BHK": 2900,
+              "3BHK": 3400
+            },
+            "others": {
+              "description": "Shared housing in religious/community centers: affordable, cultural, rules apply.",
+              "amount": 850
+            }
+          },
+          "numOfDaysEat": 30,
+          "foodOutletType": {
+            "budget": 12,
+            "moderate": 25,
+            "premium": 50,
+            "luxury": 90
+          },
+          "transportationType": {
+            "walking": {
+              "never": 0,
+              "rarely": 10,
+              "sometimes": 20,
+              "often": 30
+            },
+            "bicycle": {
+              "never": 0,
+              "rarely": 16,
+              "sometimes": 32,
+              "often": 48
+            },
+            "publicTransport": {
+              "never": 0,
+              "rarely": 40,
+              "sometimes": 80,
+              "often": 120
+            },
+            "uberTaxiServices": {
+              "never": 0,
+              "rarely": 80,
+              "sometimes": 150,
+              "often": 250
+            }
+          },
+          "miscellaneous": {
+            "entertainment": {
+              "never": 0,
+              "rarely": 40,
+              "sometimes": 80,
+              "often": 160
+            },
+            "clothing": {
+              "never": 0,
+              "rarely": 40,
+              "sometimes": 80,
+              "often": 120
+            },
+            "mobileInternetPlan": {
+              "never": 0,
+              "rarely": 35,
+              "sometimes": 70,
+              "often": 100
+            },
+            "fitness": {
+              "never": 0,
+              "rarely": 40,
+              "sometimes": 80,
+              "often": 120
+            }
+          }
+        },
+        {
+          "cityName": "Brisbane",
+          "cityImageURL": "https://example.com/flags/uk.png",
+          "accommodationType": {
+            "onCampus": {
+              "description": "University-managed housing, convenient location.",
+              "amount": 1050
+            },
+            "sharedApartments": {
+              "description": "Sharing a house or apartment with non-relatives.",
+              "sharingWith1": 825,
+              "sharingWith2": 675,
+              "sharingWith3": 575,
+              "sharingWith4": 475
+            },
+            "privateApartments": {
+              "description": "Self-contained units with separate sleeping, living, and cooking areas.",
+              "studio": 1850,
+              "1BHK": 2250,
+              "2BHK": 2650,
+              "3BHK": 3050
+            },
+            "others": {
+              "description": "Shared housing in religious/community centers: affordable, cultural, rules apply.",
+              "amount": 825
+            }
+          },
+          "numOfDaysEat": 30,
+          "foodOutletType": {
+            "budget": 11,
+            "moderate": 23,
+            "premium": 47,
+            "luxury": 87
+          },
+          "transportationType": {
+            "walking": {
+              "never": 0,
+              "rarely": 9,
+              "sometimes": 18,
+              "often": 27
+            },
+            "bicycle": {
+              "never": 0,
+              "rarely": 15,
+              "sometimes": 30,
+              "often": 45
+            },
+            "publicTransport": {
+              "never": 0,
+              "rarely": 37,
+              "sometimes": 74,
+              "often": 111
+            },
+            "uberTaxiServices": {
+              "never": 0,
+              "rarely": 74,
+              "sometimes": 148,
+              "often": 222
+            }
+          },
+          "miscellaneous": {
+            "entertainment": {
+              "never": 0,
+              "rarely": 37,
+              "sometimes": 74,
+              "often": 148
+            },
+            "clothing": {
+              "never": 0,
+              "rarely": 37,
+              "sometimes": 74,
+              "often": 111
+            },
+            "mobileInternetPlan": {
+              "never": 0,
+              "rarely": 32,
+              "sometimes": 67,
+              "often": 98
+            },
+            "fitness": {
+              "never": 0,
+              "rarely": 37,
+              "sometimes": 74,
+              "often": 111
+            }
+          }
+        },
+        {
+          "cityName": "Perth",
+          "cityImageURL": "https://example.com/flags/uk.png",
+          "accommodationType": {
+            "onCampus": {
+              "description": "University-managed housing, convenient location.",
+              "amount": 1000
+            },
+            "sharedApartments": {
+              "description": "Sharing a house or apartment with non-relatives.",
+              "sharingWith1": 800,
+              "sharingWith2": 650,
+              "sharingWith3": 550,
+              "sharingWith4": 450
+            },
+            "privateApartments": {
+              "description": "Self-contained units with separate sleeping, living, and cooking areas.",
+              "studio": 1800,
+              "1BHK": 2200,
+              "2BHK": 2700,
+              "3BHK": 3200
+            },
+            "others": {
+              "description": "Shared housing in religious/community centers: affordable, cultural, rules apply.",
+              "amount": 800
+            }
+          },
+          "numOfDaysEat": 30,
+          "foodOutletType": {
+            "budget": 10,
+            "moderate": 20,
+            "premium": 45,
+            "luxury": 85
+          },
+          "transportationType": {
+            "walking": {
+              "never": 0,
+              "rarely": 8,
+              "sometimes": 16,
+              "often": 24
+            },
+            "bicycle": {
+              "never": 0,
+              "rarely": 13,
+              "sometimes": 26,
+              "often": 39
+            },
+            "publicTransport": {
+              "never": 0,
+              "rarely": 35,
+              "sometimes": 70,
+              "often": 105
+            },
+            "uberTaxiServices": {
+              "never": 0,
+              "rarely": 70,
+              "sometimes": 140,
+              "often": 210
+            }
+          },
+          "miscellaneous": {
+            "entertainment": {
+              "never": 0,
+              "rarely": 35,
+              "sometimes": 70,
+              "often": 140
+            },
+            "clothing": {
+              "never": 0,
+              "rarely": 35,
+              "sometimes": 70,
+              "often": 105
+            },
+            "mobileInternetPlan": {
+              "never": 0,
+              "rarely": 30,
+              "sometimes": 60,
+              "often": 90
+            },
+            "fitness": {
+              "never": 0,
+              "rarely": 35,
+              "sometimes": 70,
+              "often": 105
+            }
+          }
+        }
+      ]
+    },
+    {
+      "country": "India",
+      "countryName": "India",
+      "flagURL": "https://example.com/flags/uk.png",
+      "currency": {
+        "symbol": "Rs",
+        "code": "INR"
+      },
+      "cities": [
+        {
+          "cityName": "Mumbai",
+          "cityImageURL": "https://example.com/flags/uk.png",
+          "accommodationType": {
+            "onCampus": {
+              "description": "University-managed housing, convenient location.",
+              "amount": 800
+            },
+            "sharedApartments": {
+              "description": "Sharing a house or apartment with non-relatives.",
+              "sharingWith1": 600,
+              "sharingWith2": 500,
+              "sharingWith3": 450,
+              "sharingWith4": 400
+            },
+            "privateApartments": {
+              "description": "Self-contained units with separate sleeping, living, and cooking areas.",
+              "studio": 1600,
+              "1BHK": 2000,
+              "2BHK": 2500,
+              "3BHK": 3000
+            },
+            "others": {
+              "description": "Shared housing in religious/community centers: affordable, cultural, rules apply.",
+              "amount": 600
+            }
+          },
+          "numOfDaysEat": 30,
+          "foodOutletType": {
+            "budget": 4,
+            "moderate": 8,
+            "premium": 12,
+            "luxury": 22
+          },
+          "transportationType": {
+            "walking": {
+              "never": 0,
+              "rarely": 3,
+              "sometimes": 6,
+              "often": 9
+            },
+            "bicycle": {
+              "never": 0,
+              "rarely": 4,
+              "sometimes": 8,
+              "often": 12
+            },
+            "publicTransport": {
+              "never": 0,
+              "rarely": 9,
+              "sometimes": 18,
+              "often": 27
+            },
+            "uberTaxiServices": {
+              "never": 0,
+              "rarely": 18,
+              "sometimes": 36,
+              "often": 54
+            }
+          },
+          "miscellaneous": {
+            "entertainment": {
+              "never": 0,
+              "rarely": 9,
+              "sometimes": 18,
+              "often": 27
+            },
+            "clothing": {
+              "never": 0,
+              "rarely": 9,
+              "sometimes": 18,
+              "often": 27
+            },
+            "mobileInternetPlan": {
+              "never": 0,
+              "rarely": 7,
+              "sometimes": 14,
+              "often": 21
+            },
+            "fitness": {
+              "never": 0,
+              "rarely": 9,
+              "sometimes": 18,
+              "often": 27
+            }
+          }
+        },
+        {
+          "cityName": "Delhi",
+          "cityImageURL": "https://example.com/flags/uk.png",
+          "accommodationType": {
+            "onCampus": {
+              "description": "University-managed housing, convenient location.",
+              "amount": 750
+            },
+            "sharedApartments": {
+              "description": "Sharing a house or apartment with non-relatives.",
+              "sharingWith1": 575,
+              "sharingWith2": 475,
+              "sharingWith3": 425,
+              "sharingWith4": 375
+            },
+            "privateApartments": {
+              "description": "Self-contained units with separate sleeping, living, and cooking areas.",
+              "studio": 1500,
+              "1BHK": 1900,
+              "2BHK": 2300,
+              "3BHK": 2700
+            },
+            "others": {
+              "description": "Shared housing in religious/community centers: affordable, cultural, rules apply.",
+              "amount": 575
+            }
+          },
+          "numOfDaysEat": 30,
+          "foodOutletType": {
+            "budget": 3,
+            "moderate": 7,
+            "premium": 10,
+            "luxury": 20
+          },
+          "transportationType": {
+            "walking": {
+              "never": 0,
+              "rarely": 3,
+              "sometimes": 6,
+              "often": 9
+            },
+            "bicycle": {
+              "never": 0,
+              "rarely": 4,
+              "sometimes": 8,
+              "often": 12
+            },
+            "publicTransport": {
+              "never": 0,
+              "rarely": 8,
+              "sometimes": 16,
+              "often": 24
+            },
+            "uberTaxiServices": {
+              "never": 0,
+              "rarely": 16,
+              "sometimes": 32,
+              "often": 48
+            }
+          },
+          "miscellaneous": {
+            "entertainment": {
+              "never": 0,
+              "rarely": 8,
+              "sometimes": 16,
+              "often": 24
+            },
+            "clothing": {
+              "never": 0,
+              "rarely": 8,
+              "sometimes": 16,
+              "often": 24
+            },
+            "mobileInternetPlan": {
+              "never": 0,
+              "rarely": 6,
+              "sometimes": 12,
+              "often": 18
+            },
+            "fitness": {
+              "never": 0,
+              "rarely": 8,
+              "sometimes": 16,
+              "often": 24
+            }
+          }
+        },
+        {
+          "cityName": "Bangalore",
+          "cityImageURL": "https://example.com/flags/uk.png",
+          "accommodationType": {
+            "onCampus": {
+              "description": "University-managed housing, convenient location.",
+              "amount": 700
+            },
+            "sharedApartments": {
+              "description": "Sharing a house or apartment with non-relatives.",
+              "sharingWith1": 550,
+              "sharingWith2": 450,
+              "sharingWith3": 400,
+              "sharingWith4": 350
+            },
+            "privateApartments": {
+              "description": "Self-contained units with separate sleeping, living, and cooking areas.",
+              "studio": 1400,
+              "1BHK": 1800,
+              "2BHK": 2200,
+              "3BHK": 2600
+            },
+            "others": {
+              "description": "Shared housing in religious/community centers: affordable, cultural, rules apply.",
+              "amount": 550
+            }
+          },
+          "numOfDaysEat": 30,
+          "foodOutletType": {
+            "budget": 2,
+            "moderate": 6,
+            "premium": 9,
+            "luxury": 18
+          },
+          "transportationType": {
+            "walking": {
+              "never": 0,
+              "rarely": 2,
+              "sometimes": 4,
+              "often": 6
+            },
+            "bicycle": {
+              "never": 0,
+              "rarely": 3,
+              "sometimes": 6,
+              "often": 9
+            },
+            "publicTransport": {
+              "never": 0,
+              "rarely": 7,
+              "sometimes": 14,
+              "often": 21
+            },
+            "uberTaxiServices": {
+              "never": 0,
+              "rarely": 14,
+              "sometimes": 28,
+              "often": 42
+            }
+          },
+          "miscellaneous": {
+            "entertainment": {
+              "never": 0,
+              "rarely": 7,
+              "sometimes": 14,
+              "often": 21
+            },
+            "clothing": {
+              "never": 0,
+              "rarely": 7,
+              "sometimes": 14,
+              "often": 21
+            },
+            "mobileInternetPlan": {
+              "never": 0,
+              "rarely": 5,
+              "sometimes": 10,
+              "often": 15
+            },
+            "fitness": {
+              "never": 0,
+              "rarely": 7,
+              "sometimes": 14,
+              "often": 21
+            }
+          }
+        },
+        {
+          "cityName": "Chennai",
+          "cityImageURL": "https://example.com/flags/uk.png",
+          "accommodationType": {
+            "onCampus": {
+              "description": "University-managed housing, convenient location.",
+              "amount": 650
+            },
+            "sharedApartments": {
+              "description": "Sharing a house or apartment with non-relatives.",
+              "sharingWith1": 525,
+              "sharingWith2": 425,
+              "sharingWith3": 375,
+              "sharingWith4": 325
+            },
+            "privateApartments": {
+              "description": "Self-contained units with separate sleeping, living, and cooking areas.",
+              "studio": 1300,
+              "1BHK": 1700,
+              "2BHK": 2100,
+              "3BHK": 2500
+            },
+            "others": {
+              "description": "Shared housing in religious/community centers: affordable, cultural, rules apply.",
+              "amount": 525
+            }
+          },
+          "numOfDaysEat": 30,
+          "foodOutletType": {
+            "budget": 2,
+            "moderate": 5,
+            "premium": 8,
+            "luxury": 16
+          },
+          "transportationType": {
+            "walking": {
+              "never": 0,
+              "rarely": 2,
+              "sometimes": 4,
+              "often": 6
+            },
+            "bicycle": {
+              "never": 0,
+              "rarely": 3,
+              "sometimes": 6,
+              "often": 9
+            },
+            "publicTransport": {
+              "never": 0,
+              "rarely": 6,
+              "sometimes": 12,
+              "often": 18
+            },
+            "uberTaxiServices": {
+              "never": 0,
+              "rarely": 12,
+              "sometimes": 24,
+              "often": 36
+            }
+          },
+          "miscellaneous": {
+            "entertainment": {
+              "never": 0,
+              "rarely": 6,
+              "sometimes": 12,
+              "often": 18
+            },
+            "clothing": {
+              "never": 0,
+              "rarely": 6,
+              "sometimes": 12,
+              "often": 18
+            },
+            "mobileInternetPlan": {
+              "never": 0,
+              "rarely": 4,
+              "sometimes": 8,
+              "often": 12
+            },
+            "fitness": {
+              "never": 0,
+              "rarely": 6,
+              "sometimes": 12,
+              "often": 18
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

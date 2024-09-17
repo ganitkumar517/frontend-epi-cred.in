@@ -118,11 +118,18 @@ button,
 div,
 span,
 select {
-  font-family: "Sarabun", sans-serif;
+  font-family: "Sarabun", sans-serif !important;
 }
 
 .text-gradient {
   background: linear-gradient(90deg, #da00ff 0%, #4479ce 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.community-gradient {
+  background: linear-gradient(89.66deg, #AE8625 0.27%, #F7EF8A 25%, #D2AC47 71.53%, #EDC967 97.96%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;

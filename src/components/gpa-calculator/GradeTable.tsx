@@ -88,9 +88,9 @@ const GradeTable: React.FC<GradeTableProps> = ({ headers, initialData, onTableDa
                     <thead>
                         <tr>
                             {headers.map((header, index) => (
-                                <th key={index} className="px-1">
-                                    <div className=" text-white bg-[#4479CE] rounded-[5px] p-1.5 py-3 !font-sarabun">
-                                        {header.label}
+                                <th key={index} className="sm:px-1">
+                                    <div className=" text-white bg-[#4479CE] rounded-[5px] p-1 text-sm sm:text-xl sm:p-1.5 py-1.5 sm:py-3 !font-sarabun">
+                                      {header.label}
                                     </div>
                                 </th>
                             ))}
@@ -100,8 +100,8 @@ const GradeTable: React.FC<GradeTableProps> = ({ headers, initialData, onTableDa
                         {rows.map((row, rowIndex) => (
                             <tr key={rowIndex} className="border-b">
                                 {headers.map((header, headerIndex) => (
-                                    <td key={headerIndex} className="p-1">
-                                        <div className={`!font-sarabun rounded-[5px] border-[#4479CE] p-1.5 text-center py-3 border ${headerIndex === 0 ? 'bg-[#4479CE] text-white' : ''}`}>
+                                    <td key={headerIndex} className="sm:p-1 p-0.5">
+                                        <div className={`!font-sarabun rounded-[5px] border-[#4479CE] p-1 sm:p-1.5 text-sm sm:text-xl text-center py-1.5 sm:py-3 border ${headerIndex === 0 ? 'bg-[#4479CE] text-white' : ''}`}>
                                             {headerIndex === 0 ? (
                                                 rowIndex + 1
                                             ) : headerIndex !== 3 && headerIndex !== 0 ? (
@@ -129,7 +129,7 @@ const GradeTable: React.FC<GradeTableProps> = ({ headers, initialData, onTableDa
                                     </td>
                                 ))}
                                 <td className="p-1">
-                                    <div className=" bg-[#DEE7FB] border border-[#4479CE]  rounded-[5px] p-3">
+                                    <div className=" bg-[#DEE7FB] border border-[#4479CE]  rounded-[5px] sm:p-3 p-1 ">
                                         <button
                                             type="button"
                                             onClick={() => handleCancel(rowIndex)}
@@ -146,7 +146,7 @@ const GradeTable: React.FC<GradeTableProps> = ({ headers, initialData, onTableDa
             </div>
             <button
                 onClick={handleAddRow}
-                className={` flex justify-start bg-[#4479CE] text-white p-2.5 rounded-md m-1 mt-1`}
+                className={` flex justify-start bg-[#4479CE] text-white p-1 sm:p-2.5 rounded-md m-1 mt-1`}
             >
                 <AddIcon />
 

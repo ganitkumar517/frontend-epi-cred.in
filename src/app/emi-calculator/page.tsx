@@ -23,8 +23,6 @@ const Page = () => {
         <div className='home-page'>
           <Banner title={<>EMI Calculator</>}
             description={<>This is an EMI Calculator for the easy calculation of monthly EMIs.</>}
-            width="330px"  // Adjust width
-            height="330px" // Adjust height
             imageSrc="/calculator/person.svg"
           />
           <div className="flex flex-col justify-center items-center py-18 pb-32">

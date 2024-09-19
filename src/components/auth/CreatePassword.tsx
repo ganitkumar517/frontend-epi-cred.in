@@ -2,7 +2,7 @@ import { useCreatePasswordMutation } from '@/store/api/authApi';
 import { Visibility, VisibilityOff } from '@mui/icons-material';
 import { Box, Grid, IconButton, InputAdornment, TextField } from '@mui/material';
 import { Field, Form, Formik, FormikHelpers } from 'formik';
-import { useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import React, { useState } from 'react';
 import toast from 'react-hot-toast';
 import * as Yup from 'yup';
@@ -25,14 +25,16 @@ const createPassword: React.FC<ForgotPasswordFormProps> = ({ onBack }) => {
     const [createPassword, { isLoading }] = useCreatePasswordMutation()
     const searchParams = useSearchParams();
     const token = searchParams.get('token');
-
+    const router = useRouter()
     const handleNewPasswordSubmit = (values: any) => {
         createPassword({ password: values.newPassword, confirmPassword: values.confirmPassword, token: token }).unwrap()
             .then((res) => {
-                toast.success(res.data.message)
-                onBack();
+                toast.success(res?.message)
+                console.log(res, "this is res")
+                router.push('/auth')
             }).catch((err) => {
-                toast.error(err.data.message)
+                console.log(err, "this is err")
+                toast.error(err?.data?.message)
             })
     };
 
@@ -113,7 +115,7 @@ const createPassword: React.FC<ForgotPasswordFormProps> = ({ onBack }) => {
                                         <span className='text-sm text-[#828282]'>Remember your password? </span>
                                         <button
                                             type="button"
-                                            onClick={onBack}
+                                            onClick={() => router.push('/auth?login=true')}
                                             className='text-[#4479CE] font-semibold text-sm'
                                         >
                                             Sign In
@@ -195,7 +197,7 @@ const createPassword: React.FC<ForgotPasswordFormProps> = ({ onBack }) => {
                                         <span className='text-sm text-[#828282]'>Remember your password? </span>
                                         <button
                                             type="button"
-                                            onClick={onBack}
+                                            onClick={() => router.push('/auth?login=true')}
                                             className='text-[#4479CE] font-semibold text-sm'
                                         >
                                             Sign In

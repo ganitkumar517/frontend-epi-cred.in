@@ -15,8 +15,9 @@ import GoogleIcon from "../../../../public/auth/googleLogo.svg";
 import Image from "next/image";
 import ForgotPasswordForm from "../ForgotPasswordForm";
 import { useLoginMutation } from "../../../store/api/authApi";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import toast from "react-hot-toast";
+import CreatePasswordComponent from '../CreatePassword';
 
 const SignupSchema = Yup.object().shape({
     email: Yup.string().email("Invalid email").required("Required"),
@@ -43,6 +44,9 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
 }) => {
     const [showPassword, setShowPassword] = useState(false);
     const [login, { isLoading }] = useLoginMutation();
+    const searchParams = useSearchParams()
+    const createPassword = searchParams.get('create-password');
+
     const [initialValues, setInitialValues] = useState<FormValues>({
         email: "",
         password: "",
@@ -118,9 +122,12 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
             );
         }
     };
-
-    if (showForgotPassword) {
+    if (showForgotPassword && createPassword !== 'true') {
         return <ForgotPasswordForm onBack={toggolForgotPassword} />;
+    }
+
+    if (!showForgotPassword && createPassword === 'true') {
+        return <CreatePasswordComponent onBack={toggolForgotPassword} />
     }
 
     const handleGoogleLogin = () => {

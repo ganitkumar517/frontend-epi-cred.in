@@ -25,7 +25,7 @@ export default function Services() {
   return (
     <div className="flex justify-center items-center flex-col py-20 xl:px-32 lg:px-32" style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}>
       <Heading startText='Our' endText='Services' />
-      <div className='hidden xl:block lg:block md:hidden'>
+      <div className='hidden xl:block lg:hidden md:hidden'>
         <div className="columns-4 space-y-6 space-x-0 w-[1192px] mt-16  wow animate__animated animate__fadeInUp">
           <ContactFormDialog>
             <div className="rounded-2xl cursor-default  wow animate__animated animate__fadeInUp relative h-[600px] w-[280px] pt-10 pb-7 px-6 hover:scale-105 transition-custom hover:shadow-large" style={{ background: 'linear-gradient(180deg, #B568C8 0%, #7D271B 100%)' }}>
@@ -444,7 +444,7 @@ export default function Services() {
         </ContactFormDialog>
 
       </div>
-      <div className='hidden md:block lg:hidden xl:hidden !text-lg mt-11'>
+      <div className='hidden md:block lg:block xl:hidden !text-lg mt-11'>
         <div className="columns-4 space-y-4 space-x-0 w-[670px] mt-16  wow animate__animated animate__fadeInUp">
           <ContactFormDialog>
             <div className="rounded-2xl cursor-default  wow animate__animated animate__fadeInUp relative h-[337px] w-[157px] pt-6 pb-2.5 px-3 hover:scale-105 transition-custom hover:shadow-large" style={{ background: 'linear-gradient(180deg, #B568C8 0%, #7D271B 100%)' }}>

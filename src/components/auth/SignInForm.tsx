@@ -15,9 +15,9 @@ import GoogleIcon from "../../../public/auth/googleLogo.svg";
 import Image from "next/image";
 import ForgotPasswordForm from "./ForgotPasswordForm"; // Import the new component
 import { useLoginMutation } from "../../store/api/authApi";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import toast from "react-hot-toast";
-
+import CreatePasswordComponent from './CreatePassword';
 // Form validation schema
 const SignupSchema = Yup.object().shape({
   email: Yup.string().email("Invalid email").required("Required"),
@@ -45,6 +45,10 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
   const [showPassword, setShowPassword] = useState(false);
   const [login, { isLoading }] = useLoginMutation();
   const router = useRouter();
+  const searchParams = useSearchParams()
+  const createPassword = searchParams.get('create-password');
+
+
   const [initialValues, setInitialValues] = useState<FormValues>({
     email: "",
     password: "",
@@ -131,10 +135,13 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
   };
 
   // Render Forgot Password form if the flag is set
-  if (showForgotPassword) {
+  if (showForgotPassword && createPassword !== 'true') {
     return <ForgotPasswordForm onBack={toggolForgotPassword} />;
   }
 
+  if (!showForgotPassword && createPassword === 'true') {
+    return <CreatePasswordComponent onBack={toggolForgotPassword} />
+  }
   return (
     <Box sx={{ maxWidth: 400, margin: "auto", padding: 2 }}>
       <Formik

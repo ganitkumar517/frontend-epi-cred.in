@@ -99,6 +99,7 @@ const Footer = () => {
           sx={{
             display: {
               xs: 'none',
+              sm: '-webkit-box',
               md: '-webkit-box',
               lg: '-webkit-box',
               xl: '-webkit-box'

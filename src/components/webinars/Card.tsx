@@ -31,7 +31,13 @@ Join us in our endeavor to break down financial obstacles and create a future wh
                     <p className='text-[#3A3A3A] text-xl'>Co-Founder</p>
                     <p></p>
                     </div>
-                   <LinkedIn className='text-[#0077B5] w-[28px] h-[28px] mt-4'/>
+                   {/* <LinkedIn className='text-[#0077B5] w-[28px] h-[28px] mt-4'/> */}
+                   <a
+      href="https://www.linkedin.com/in/simran-jakhar"
+      target="_blank" 
+      rel="noopener noreferrer"  
+      aria-label="LinkedIn Profile"
+    > <LinkedIn className='text-[#0077B5] w-[28px] h-[28px] mt-4 cursor-pointer'/></a>
                  </div>
        </div>
         </div>

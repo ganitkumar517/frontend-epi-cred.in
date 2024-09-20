@@ -265,17 +265,21 @@ const CreateBlog: React.FC = () => {
                                     </div>
 
                                     <div className='rounded-2xl p-8 flex flex-col' style={{ boxShadow: "0px 4px 32px 0px #4479CE29" }}>
-                                        <label className='text-[#02347D] font-bold mb-1'>Blog Read Time</label>
+                                        <label className='text-[#02347D] font-bold mb-1'>Blog Read Time (in min)</label>
                                         <Field
                                             as={TextField}
                                             required
                                             fullWidth
                                             id="readTime"
                                             name="readTime"
-                                            sx={{ borderRadius: "16px" }}
+                                            type="number" // Restrict to numbers
                                             placeholder='Enter Blog read time in min'
                                             error={touched.readTime && Boolean(errors.readTime)}
                                             helperText={touched.readTime && errors.readTime}
+                                            inputProps={{
+                                                min: 1, // Ensures only positive numbers greater than 0
+                                                step: 1, // Optional: Allows only whole numbers
+                                            }}
                                             InputProps={{
                                                 sx: {
                                                     borderRadius: '16px',
@@ -283,6 +287,7 @@ const CreateBlog: React.FC = () => {
                                             }}
                                         />
                                     </div>
+
 
                                     <div className='rounded-xl flex flex-col gap-5 p-8' style={{ boxShadow: "0px 4px 32px 0px #4479CE29" }}>
                                         <div className=' flex flex-col gap-1'>
@@ -325,25 +330,29 @@ const CreateBlog: React.FC = () => {
                                             />
                                         </div>
 
-                                        <div className=' flex flex-col gap-1'>
-                                            <label className='text-[#02347D] font-bold '>Your Mobile Number</label>
-                                            <Field
-                                                as={TextField}
-                                                required
-                                                fullWidth
-                                                id="mobile"
-                                                name="mobile"
-                                                sx={{ borderRadius: "16px" }}
-                                                placeholder='Your mobile number here'
-                                                error={touched.mobile && Boolean(errors.mobile)}
-                                                helperText={touched.mobile && errors.mobile}
-                                                InputProps={{
-                                                    sx: {
-                                                        borderRadius: '16px',
-                                                    }
-                                                }}
-                                            />
-                                        </div>
+                                        <div className='flex flex-col gap-1'>
+    <label className='text-[#02347D] font-bold'>Your Mobile Number</label>
+    <Field
+        as={TextField}
+        required
+        fullWidth
+        id="mobile"
+        name="mobile"
+        type="tel" // Use type 'tel' to restrict the input to numbers on mobile
+        placeholder='Your mobile number here'
+        error={touched.mobile && Boolean(errors.mobile)}
+        helperText={touched.mobile && errors.mobile}
+        inputProps={{
+            maxLength: 10, // Limit input to 10 digits
+        }}
+        InputProps={{
+            sx: {
+                borderRadius: '16px',
+            }
+        }}
+    />
+</div>
+
                                     </div>
                                 </div>
 
@@ -353,7 +362,7 @@ const CreateBlog: React.FC = () => {
                                             Back
                                         </div>
                                     </button>
-                                    <button type='submit' className='py-2 rounded-xl font-bold w-40 text-white bg-custom-effect' disabled={isLoading || isSubmitting}>
+                                    <button type='submit' className='py-2 rounded-lg font-bold w-40 text-white bg-custom-effect' disabled={isLoading || isSubmitting}>
                                         Submit
                                     </button>
                                 </div>

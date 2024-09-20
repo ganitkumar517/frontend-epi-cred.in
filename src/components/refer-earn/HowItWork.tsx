@@ -1,6 +1,7 @@
 import React from 'react'
 import Image from 'next/image'
 
+
 // Import SVG images from different folders
 import SignUp from '../../../public/refer-earn/Sign-up.svg'
 import ReferFriends from '../../../public/refer-earn/Refer-friends.svg'
@@ -52,25 +53,26 @@ const HowItWork = () => {
   return (
     <div className='flex flex-col justify-center items-center mt-20'>
       <h1 className='text-4xl font-bold text-[#3A3A3A]'>How It Works</h1>
-      <p className='text-[#02347D] text-2xl'>See how the referral journey works, including how to refer others and earn rewards.</p>
+      <p className='text-[#02347D] text-2xl py-4'>See how the referral journey works, including how to refer others and earn rewards.</p>
       <div className='mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 py-6'>
-        {steps.map((step) => (
-          <div key={step.id} className="flex flex-col bg-white border shadow-lg rounded-xl p-5  w-[310px] h-[380px]">
-            <h3 className="text-xl text-gray-400">
-              {step.step}
-            </h3>
-            <div className='flex flex-col justify-center items-center mt-10 text-center'>
-              <Image src={step.image} alt={step.title} height={140} width={140} />
-              <p className="mt-8 text-3xl font-bold">
-                {step.title}
-              </p>
-              <p className="mt-2 text-lg text-[#02347D]">
-                {step.description}
-              </p>
-            </div>
+      {steps.map((step) => (
+        <div key={step.id} className="relative flex flex-col bg-white border shadow-lg rounded-xl p-5 w-[310px] h-[380px] card">
+
+          <h3 className="text-xl text-gray-400">
+            {step.step}
+          </h3>
+          <div className='flex flex-col justify-center items-center mt-10 text-center'>
+            <Image src={step.image} alt={step.title} height={140} width={140} />
+            <p className="mt-8 text-3xl font-bold">
+              {step.title}
+            </p>
+            <p className="mt-2 text-lg text-[#02347D]">
+              {step.description}
+            </p>
           </div>
-        ))}
-      </div>
+        </div>
+      ))}
+    </div>
     </div>
   )
 }

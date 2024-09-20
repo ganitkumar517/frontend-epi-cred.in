@@ -1,17 +1,20 @@
 'use client';
 
 import { Add } from '@mui/icons-material'
-import React,  { useState } from 'react'
-import DatePicker from 'react-datepicker';
-import 'react-datepicker/dist/react-datepicker.css';
+import React from 'react'
 
 const ContactUs = () => {
-    const [isOpen, setIsOpen] = useState(false);
-    const [selectedDate, setSelectedDate] = useState<Date | null>(null);
 
-  const toggleCalendar = () => {
-    setIsOpen(!isOpen);
-  };
+    const openGoogleCalendar = () => {
+        const eventTitle = 'EpiCred | Education loan Webinar';
+        const startDate = '20230915T090000Z'; 
+        const endDate = '20230915T100000Z';   
+        const googleCalendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(eventTitle)}&dates=${startDate}/${endDate}`;
+    
+        window.open(googleCalendarUrl, '_blank');
+      };
+
+  
     return (
         <div className='py-10 relative flex flex-col items-center my-36'>
             <div className=' absolute -top-16'>
@@ -125,21 +128,11 @@ const ContactUs = () => {
                         <div className="relative inline-block">
       <button 
         className='flex gap-1 text-white bg-[#02347D] border border-white p-1 text-center rounded-full w-[150px]'
-        onClick={toggleCalendar}
+        onClick={openGoogleCalendar}
       >
         <Add/>                                                                                    
         <p>Add Calendar</p> 
       </button>
-
-      {isOpen && (
-        <div className="absolute mt-2 z-10">
-          <DatePicker
-            selected={selectedDate}
-            onChange={(date) => setSelectedDate(date)}
-            inline
-          />
-        </div>
-      )}
     </div>
                     </div>
                     <div className='text-white '>

@@ -15,7 +15,8 @@ import ContactFormDialog from './ContactFormDialog';
 const Footer = () => {
   const router = useRouter();
   const navigateTo = (item: string): void => {
-    router.push(item.split(' ').join('-').toLowerCase());
+    const path = `/${item.split(' ').join('-').toLowerCase()}`; // Ensure absolute path by adding '/'
+    router.push(path);
   };
 
   return (

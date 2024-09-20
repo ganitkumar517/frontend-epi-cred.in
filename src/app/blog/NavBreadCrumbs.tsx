@@ -3,9 +3,11 @@ import * as React from 'react';
 import Typography from '@mui/material/Typography';
 import Breadcrumbs from '@mui/material/Breadcrumbs';
 import Link from '@mui/material/Link';
-import { capitalize } from '@mui/material/utils';
+import { usePathname } from 'next/navigation'; 
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
-// Static JSON data for breadcrumbs
+import { capitalize } from '@mui/material/utils';
+
+// Define the static breadcrumbs data
 const breadcrumbsData = [
   { text: 'Home', href: '/' },
   { text: 'Blog', href: '/blog' },
@@ -13,31 +15,36 @@ const breadcrumbsData = [
 ];
 
 export default function NavBreadcrumbs() {
-  function handleClick(event: React.MouseEvent<HTMLDivElement, MouseEvent>) {
-    event.preventDefault();
-    console.info('You clicked a breadcrumb.');
-  }
+  const pathname = usePathname();  
+  const breadcrumbs = breadcrumbsData.filter(breadcrumb => pathname.startsWith(breadcrumb.href));
 
   return (
-    <div role="presentation" onClick={handleClick}>
-      <Breadcrumbs aria-label="breadcrumb" separator={<ChevronRightIcon fontSize='small' className='text-[#4479CE]' />}>
-        {breadcrumbsData.map((breadcrumb, index) => (
-          index !== (breadcrumbsData.length - 1) && (
+    <div role="presentation">
+      <Breadcrumbs aria-label="breadcrumb" separator={<ChevronRightIcon fontSize="small" />}>
+        {breadcrumbs.map((breadcrumb, index) => {
+          const isLastBreadcrumb = index === breadcrumbs.length - 1;
+          const isCurrentPath = pathname === breadcrumb.href; 
+
+          return isLastBreadcrumb ? (
+            <Typography
+              key={index}
+              color={isCurrentPath ? 'primary' : 'text.primary'}  
+              className={`font-sarabun ${isCurrentPath ? 'text-blue-500' : 'text-[#4479CE]'}`} 
+            >
+              {capitalize(breadcrumb.text)}
+            </Typography>
+          ) : (
             <Link
               key={index}
               underline="hover"
-              color="inherit"
+              color={isCurrentPath ? 'primary' : 'inherit'} 
               href={breadcrumb.href}
-              className='text-[#4479CE] font-sarabun'
+              className={`text-[#4479CE] font-sarabun ${isCurrentPath ? 'text-blue-500' : ''}`} 
             >
               {capitalize(breadcrumb.text)}
             </Link>
-          )))}
-        {breadcrumbsData.length > 0 && (
-          <Typography color="text.primary " className='font-sarabun text-[#4479CE]'>
-            {capitalize(breadcrumbsData[breadcrumbsData.length - 1].text)}
-          </Typography>
-        )}
+          );
+        })}
       </Breadcrumbs>
     </div>
   );

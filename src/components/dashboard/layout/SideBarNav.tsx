@@ -93,14 +93,16 @@ export default function SideBarNav({ children }: { children: React.ReactNode }) 
                         {sideBarRoute
                             .filter(({ roles }) => roles.includes(userRole))
                             .map((route, idx) => (
-                                <button
-                                    key={idx}
-                                    className={`flex items-center gap-2 hover:text-white ${pathName === route.path ? 'text-white' : ''}`}
-                                    onClick={() => router.push(route.path)}
-                                >
-                                    <Image src={route.icon} alt='icons' width={20} height={20} className='text-[#FFFFFF80]' />
-                                    {route.name}
-                                </button>
+                                route.name !== 'Log Out' && (
+                                    <button
+                                        key={idx}
+                                        className={`flex items-center gap-2 hover:text-white ${pathName === route.path ? 'text-white' : ''}`}
+                                        onClick={() => router.push(route.path)}
+                                    >
+                                        <Image src={route.icon} alt='icons' width={20} height={20} className='text-[#FFFFFF80]' />
+                                        {route.name}
+                                    </button>
+                                )
                             ))}
                     </div>
                 </div>

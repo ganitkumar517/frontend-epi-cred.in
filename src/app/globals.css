@@ -309,3 +309,7 @@ a.toc-link {
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
+
+.golden-button {
+  background: linear-gradient(90.05deg, #FFC727 1.25%, #AA8F44 37.18%, #C8A337 61.62%, #CAA230 85.84%, #946E00 109.45%);
+}

@@ -14,10 +14,10 @@ export default function ReferPage() {
             }}>
                 <div className='z-50 xl:text-3xl lg:text-3xl text-xs relative border-2 border-white flex justify-between items-center px-10 h-full w-full rounded-xl'>
                     <span className=' text-white font-bold  wow animate__animated animate__fadeInUp'>Introduce Friends to Better Loans & <span className='ml-2 text-[#FF9C24]'>Get ₹ 2500 Each!</span></span>
-                    <button className='hidden xl:block lg:block py-2 w-64 font-bold rounded-lg bg-custom-effect hover:scale-105 transition-custom text-white  wow animate__animated animate__fadeInUp' onClick={() => router.push('/refer&earn')}>Refer Now</button>
+                    <button className='hidden xl:block lg:block py-2 w-64 font-bold rounded-lg golden-button hover:scale-105 transition-custom text-white  wow animate__animated animate__fadeInUp' onClick={() => router.push('/refer&earn')}>Refer Now</button>
                 </div>
                 <div className='xl:hidden lg:hidden'>
-                    <button className=' py-1 w-24 font-bold rounded-lg bg-custom-effect hover:scale-105 transition-custom text-white  wow animate__animated animate__fadeInUp' onClick={() => router.push('/refer&earn')}>Refer Now</button>
+                    <button className=' py-1 w-24 font-bold rounded-lg golden-button hover:scale-105 transition-custom text-white  wow animate__animated animate__fadeInUp' onClick={() => router.push('/refer&earn')}>Refer Now</button>
                 </div>
             </div>
             <Image src={ExcludeIcon} alt='exclude' className='absolute top-0 left-16 hidden xl:block lg:block' />

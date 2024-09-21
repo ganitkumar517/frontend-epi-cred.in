@@ -48,31 +48,31 @@ const Footer = () => {
             <div className="flex gap-4  wow animate__animated animate__fadeInUp">
               <Typography
                 className="mr-2 cursor-pointer !font-sarabun"
-                onClick={() => navigateTo("#")}
+                onClick={() => router.push("https://www.linkedin.com/company/epicred/")}
               >
                 <LinkedIn style={{ color: "#0e76a8" }} />
               </Typography>
               <Typography
                 className="mr-2 cursor-pointer !font-sarabun"
-                onClick={() => navigateTo("#")}
+                onClick={() => router.push("https://x.com/EpiCredofficial")}
               >
                 <Twitter style={{ color: "#1da1f2" }} />
               </Typography>
               <Typography
                 className="mr-2 cursor-pointer text-red-600 !font-sarabun"
-                onClick={() => navigateTo("#")}
+                onClick={() => router.push("https://youtube.com/@epicred.official?si=cIZKbPW9n8dJFRil")}
               >
                 <YouTube color="inherit" />
               </Typography>
               <Typography
                 className="mr-2 cursor-pointer !font-sarabun"
-                onClick={() => navigateTo("#")}
+                onClick={() => router.push("https://www.instagram.com/epicred.in?igsh=MTBqNmptejBoeGY4cA==")}
               >
                 <Instagram style={{ color: "#bc2a8d" }} />
               </Typography>
               <Typography
                 className="mr-2 cursor-pointer !font-sarabun"
-                onClick={() => navigateTo("#")}
+                onClick={() => router.push("https://www.facebook.com/profile.php?id=61565279232660&mibextid=ZbWKwL")}
               >
                 <Facebook style={{ color: "#3b5998" }} />
               </Typography>
@@ -226,31 +226,31 @@ const Footer = () => {
             <div className="flex gap-4  wow animate__animated animate__fadeInUp">
               <Typography
                 className="mr-2 cursor-pointer !font-sarabun"
-                onClick={() => navigateTo("#")}
+                onClick={() => router.push("https://www.linkedin.com/company/epicred/")}
               >
                 <LinkedIn style={{ color: "#0e76a8" }} />
               </Typography>
               <Typography
                 className="mr-2 cursor-pointer !font-sarabun"
-                onClick={() => navigateTo("#")}
+                onClick={() => router.push("https://x.com/EpiCredofficial")}
               >
                 <Twitter style={{ color: "#1da1f2" }} />
               </Typography>
               <Typography
                 className="mr-2 cursor-pointer text-red-600 !font-sarabun"
-                onClick={() => navigateTo("#")}
+                onClick={() => router.push("https://youtube.com/@epicred.official?si=cIZKbPW9n8dJFRil")}
               >
                 <YouTube color="inherit" />
               </Typography>
               <Typography
                 className="mr-2 cursor-pointer !font-sarabun"
-                onClick={() => navigateTo("#")}
+                onClick={() => router.push("https://www.instagram.com/epicred.in?igsh=MTBqNmptejBoeGY4cA==")}
               >
                 <Instagram style={{ color: "#bc2a8d" }} />
               </Typography>
               <Typography
                 className="mr-2 cursor-pointer !font-sarabun"
-                onClick={() => navigateTo("#")}
+                onClick={() => router.push("https://www.facebook.com/profile.php?id=61565279232660&mibextid=ZbWKwL")}
               >
                 <Facebook style={{ color: "#3b5998" }} />
               </Typography>

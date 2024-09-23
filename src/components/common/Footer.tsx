@@ -41,7 +41,7 @@ const Footer = () => {
               <Image src={ExpertLogo} alt="Expert Logo" />
             </div>
           </div>
-          <div className="my-16 hidden xl:block lg:block md:block">
+          <div className="my-16 social-media-div">
             <Typography className="font-bold mb-6 text-base !font-sarabun  wow animate__animated animate__fadeInUp">
               Follow us on social media
             </Typography>
@@ -218,7 +218,7 @@ const Footer = () => {
             ))}
           </Grid>
         </Grid>
-        <div className='flex flex-row-reverse items-start px-5 xl:hidden lg:hidden md:hidden'>
+        <div className='flex flex-row-reverse items-start px-5 tools-div'>
           <div className="mb-16 mt-1">
             <Typography className="font-bold mb-6 !text-sm !font-sarabun  wow animate__animated animate__fadeInUp">
               Follow us on social media

@@ -23,7 +23,7 @@ import RefinancingIcon from '../../../public/services/refinancing-icon.svg'
 
 export default function Services() {
   return (
-    <div className="flex justify-center items-center flex-col py-20 xl:px-32 lg:px-32" style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}>
+    <div className="flex justify-center items-center flex-col py-20 xl:px-32 lg:px-32" style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')", backgroundSize: 'contain' }}>
       <Heading startText='Our' endText='Services' />
       <div className='hidden xl:block lg:hidden md:hidden'>
         <div className="columns-4 space-y-6 space-x-0 w-[1192px] mt-16  wow animate__animated animate__fadeInUp">

@@ -28,6 +28,7 @@ export default function Page() {
         <div className="h-screen md:h-full w-full flex justify-center  items-center absolute top-0 bottom-0 left-0 right-0"
             style={{
                 backgroundImage: "url('/image/background-gradient.svg')",
+                backgroundSize: 'contain'
             }}  >
             {type === 'signIn' ?
                 <SignInForm showForgotPassword={showForgotPassword} setShowForgotPassword={setForgotPassword} />

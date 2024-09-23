@@ -6,7 +6,10 @@ import Highlighter from '../../../public/about/vector/founder-section-highlighte
 import Image from 'next/image'
 import { LinkedIn } from '@mui/icons-material'
 
+
+
 export default function FounderSection() {
+ 
     return (
         <section className="px-44 py-24 flex flex-col items-center " style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}>
             <div className='mb-28'>
@@ -21,7 +24,12 @@ export default function FounderSection() {
                     <p className='text-[#3A3A3A] text-xl'>Founder & CEO</p>
                     <p></p>
                     </div>
-                   <LinkedIn className='text-[#0077B5] w-[28px] h-[28px] mt-4'/>
+                    <a
+      href="https://www.linkedin.com/in/prabhnoors/"
+      target="_blank" 
+      rel="noopener noreferrer"  
+      aria-label="LinkedIn Profile"
+    > <LinkedIn className='text-[#0077B5] w-[28px] h-[28px] mt-4 cursor-pointer'/></a>
                  </div>
                  <div className='overflow-y-scroll h-[205px] px-3 pt-3'>
                  <p >Prabhnoor, a 24-year-old visionary entrepreneur, is the founder and CEO of Epicred, an innovative education loan marketplace. With a deep passion for education and a commitment to helping students achieve their academic dreams, Prabhnoor embarked on this journey with a singular mission: to ensure that financial constraints never stand in the way of a student's education.
@@ -37,10 +45,15 @@ Epicred is set to revolutionize the way students secure education loans, offerin
                  <div className='flex justify-between px-3 pt-2'>
                     <div>
                     <p className='text-[#02347D] text-2xl font-bold'>Simran Jakhar</p>
-                    <p className='text-[#3A3A3A] text-xl'>Co-Founder</p>
+                    <p className='text-[#3A3A3A] text-xl'>Co-Founder & COO</p>
                     <p></p>
                     </div>
-                   <LinkedIn className='text-[#0077B5] w-[28px] h-[28px] mt-4'/>
+                    <a
+      href="https://www.linkedin.com/in/simran-jakhar"
+      target="_blank" 
+      rel="noopener noreferrer"  
+      aria-label="LinkedIn Profile"
+    > <LinkedIn className='text-[#0077B5] w-[28px] h-[28px] mt-4 cursor-pointer'/></a>
                  </div>
                  <div className='overflow-y-scroll h-[195px] px-3 pt-2'>
                  <p >EpiCred, co-founded by Simran Jakhar, is dedicated to revolutionizing education financing for students in tier 2 and tier 3 cities across India. As Co-Founder and COO, Simran brings a distinguished academic background with substantial professional industry and startup experience. An alumna of IIT Delhi with the Institute Silver Medal, Simran has also made significant contributions at ITC Limited, where she led initiatives to enhance quality systems and operational efficiencies.
@@ -49,7 +62,13 @@ In her role at EpiCred, Simran oversees product management, business development
 
 Our mission at EpiCred is to simplify and streamline the student loan process, eliminating financial barriers that can hinder access to quality education. We are committed to providing a user-friendly platform that facilitates easy access to financial support, empowering students in their academic and career pursuits.
 
-Connect with Simran Jakhar on LinkedIn (https://www.linkedin.com/in/simran-jakhar) to learn more about our initiatives and how we are working to make education financing more accessible. 
+Connect with Simran Jakhar on LinkedIn <a
+      href="https://www.linkedin.com/in/simran-jakhar"
+      target="_blank" 
+      rel="noopener noreferrer"  
+      aria-label="LinkedIn Profile"
+      className='cursor-pointer text-blue-500'
+    > (https://www.linkedin.com/in/simran-jakhar)</a> to learn more about our initiatives and how we are working to make education financing more accessible. 
 
 Join us in our endeavor to break down financial obstacles and create a future where every student can achieve their full potential!</p>
                  </div>

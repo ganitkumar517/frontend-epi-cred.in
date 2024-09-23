@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import React from 'react'
-import Founder from '../../../public/country-image/Founder.svg'
-import Founders from '../../../public/country-image/Founders.svg'
+import Prabh from '../../../public/image/prabh.svg'
+import Simran from '../../../public/image/simran.svg'
 
 const Speakers = () => {
   return (
@@ -13,7 +13,7 @@ const Speakers = () => {
         <div className="rounded overflow-hidden shadow-md bg-[#02347D] pb-24">
             <div className="absolute -mt-20 w-full flex justify-center">
                 <div className="h-32 w-32">
-                    <Image src={Founder} alt="" className="rounded-full object-cover h-full w-full shadow-md" />
+                    <Image src={Prabh} alt="" className="rounded-full bg-white object-cover h-full w-full shadow-md" />
                 </div>
             </div>
             <div className="px-6 mt-16 pt-2">
@@ -28,12 +28,12 @@ const Speakers = () => {
         <div className="rounded overflow-hidden shadow-md bg-[#02347D] pb-24">
             <div className="absolute -mt-20 w-full flex justify-center">
                 <div className="h-32 w-32">
-                <Image src={Founders} alt="" className="rounded-full object-cover h-full w-full shadow-md" />
+                <Image src={Simran} alt="" className="rounded-full bg-white object-cover h-full w-full shadow-md" />
                 </div>
             </div>
             <div className="px-6 mt-16 pt-2">
                 <h1 className="font-bold text-3xl text-white text-center mb-1">Simran Jakhar</h1>
-                <p className="text-white text-base text-center">Co-Founder, EpiCred</p>
+                <p className="text-white text-base text-center">Co-Founder & COO, EpiCred</p>
             </div>
         </div>
     </div>

@@ -23,7 +23,7 @@ import RefinancingIcon from '../../../public/services/refinancing-icon.svg'
 
 export default function Services() {
   return (
-    <div className="flex justify-center items-center flex-col py-20 xl:px-32 lg:px-32" style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}>
+    <div className="flex justify-center items-center flex-col py-20 xl:px-32 lg:px-32" style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')", backgroundSize: 'contain' }}>
       <Heading startText='Our' endText='Services' />
       <div className='hidden xl:block lg:hidden md:hidden'>
         <div className="columns-4 space-y-6 space-x-0 w-[1192px] mt-16  wow animate__animated animate__fadeInUp">
@@ -228,7 +228,7 @@ export default function Services() {
                     Flight Tickets
                   </p>
                   <div className="flex gap-3 item-center cursor-pointer text-[#02347D]" onClick={() => null}>
-                    <span className=" hover:underline wow animate__animated animate__fadeInUp text-[10px] font-bold">Book Now</span>
+                    <span className=" hover:underline wow animate__animated animate__fadeInUp text-xs font-bold">Book Now</span>
                     <ArrowForwardIcon className="h-4 w-4" />
                   </div>
                 </div>
@@ -245,7 +245,7 @@ export default function Services() {
                     Sim Card
                   </p>
                   <div className="flex items-center gap-3 cursor-pointer text-[#02347D]" onClick={() => null}>
-                    <span className=" hover:underline wow animate__animated animate__fadeInUp text-[10px] font-bold">Apply Now</span>
+                    <span className=" hover:underline wow animate__animated animate__fadeInUp text-xs font-bold">Apply Now</span>
                     <ArrowForwardIcon className=" h-4 w-4" />
                   </div>
                 </div>
@@ -647,7 +647,7 @@ export default function Services() {
                     Flight Tickets
                   </p>
                   <div className="flex gap-3 item-center cursor-pointer text-[#02347D]" onClick={() => null}>
-                    <span className=" hover:underline wow animate__animated animate__fadeInUp text-[5px] font-bold">Book Now</span>
+                    <span className=" hover:underline wow animate__animated animate__fadeInUp text-[8px] font-bold">Book Now</span>
                     <ArrowForwardIcon className="h-3 w-3" />
                   </div>
                 </div>
@@ -664,7 +664,7 @@ export default function Services() {
                     Sim Card
                   </p>
                   <div className="flex items-center gap-3 cursor-pointer text-[#02347D]" onClick={() => null}>
-                    <span className=" hover:underline wow animate__animated animate__fadeInUp text-[5px] font-bold">Apply Now</span>
+                    <span className=" hover:underline wow animate__animated animate__fadeInUp text-[8px] font-bold">Apply Now</span>
                     <ArrowForwardIcon className=" h-3 w-3" />
                   </div>
                 </div>

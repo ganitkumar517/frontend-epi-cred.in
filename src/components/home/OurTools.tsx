@@ -29,7 +29,7 @@ const typedToolCategory: ToolCategory = toolCategory as ToolCategory;
 
 const responsive = {
     0: { items: 1 },
-    767: { items: 2 },
+    767: { items: 1 },
     1024: { items: 2 },
     1400: { items: 2 }
 };
@@ -40,9 +40,9 @@ const OurTools: React.FC = () => {
     const [selectedTool, setSelectedTool] = useState<string>('');
 
     const router = useRouter();
-  const navigateTo = (toolName: string): void => {
-    router.push(toolName.split(' ').join('-').toLowerCase());
-  };
+    const navigateTo = (toolName: string): void => {
+        router.push(toolName.split(' ').join('-').toLowerCase());
+    };
 
     useEffect(() => {
         const toolsInCategory = Object.keys(typedToolCategory[selectedCategory]);
@@ -70,7 +70,7 @@ const OurTools: React.FC = () => {
                         <h5 className='font-bold text-base sm:text-xl lg:text-2xl wow animate__animated animate__fadeInUp'>{item.toolName || 'Tool Name'}</h5>
                         <span className='text-xs sm:text-sm lg:text-base mx-2 sm:mx-3 wow animate__animated animate__fadeInUp'>{item.description || 'Description not available.'}</span>
                     </div>
-                    <button  className='bg-custom-effect hover:scale-105 transition-custom py-2 sm:py-3 px-4 sm:px-6 rounded-lg w-32 sm:w-44 z-50 wow animate__animated animate__fadeInUp text-white font-bold text-xs sm:text-sm lg:text-base'>Use Tool</button>
+                    <button className='bg-custom-effect hover:scale-105 transition-custom py-2 sm:py-3 px-4 sm:px-6 rounded-lg w-32 sm:w-44 z-50 wow animate__animated animate__fadeInUp text-white font-bold text-xs sm:text-sm lg:text-base'>Use Tool</button>
                 </div>
                 <div className='w-36 h-36 p-2 flex justify-center items-center bg-white border-gradient !rounded-full absolute top-1 left-1/2 transform -translate-x-1/2 -translate-y-1/2'>
                     <Image src={item.icon} alt='icon' width={88} height={88} />

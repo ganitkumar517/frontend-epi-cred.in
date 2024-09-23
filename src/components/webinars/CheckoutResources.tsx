@@ -13,8 +13,9 @@ const CheckoutResources = () => {
           altText: 'webinar',
           title: 'Watch',
           description: 'Watch our Youtube channel to see how we help students to get educational loans very easily.',
-          link: '#',
+          link: 'https://www.youtube.com/@epicred.official',
           readText: 'View Youtube',
+         
         },
         {
           id: 2,
@@ -22,7 +23,7 @@ const CheckoutResources = () => {
           altText: 'webinar',
           title: 'Read',
           description: 'Join our webinars to learn about the best practices for securing educational loans.',
-          link: '#',
+          link: 'https://epicred.in/blog',
           readText: 'Read Blogs',
         },
         {
@@ -57,7 +58,7 @@ const CheckoutResources = () => {
               {card.description}
             </p>
             <a
-              href={card.link}
+              href={card.link} target="_blank" 
               className="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-blue-700"
             >
               {card.readText}

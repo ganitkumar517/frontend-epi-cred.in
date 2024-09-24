@@ -7,51 +7,60 @@ import RecentBlog from './RecentBlog'
 import Topics from './Topics'
 import AllBlogPosts from './AllBlogPosts'
 import WantToWrite from './WantToWrite'
-
+import BlogBanner from './BlogBanner'
 
 interface ISelectedChips {
     id: string,
     color: string,
     name: string
 }
+
 export default function BlogHomePage() {
     const [selectedChips, setSelectedChips] = useState<ISelectedChips[]>([]);
 
     return (
         <div className='flex flex-col gap-20'>
+            {/* Banner Section */}
             <div>
-                <div className='relative'>
-                    <div className='relative'>
-                        <Image src={BannerImage} alt='blog-banner' className='w-full h-[400px] object-cover' />
-                        <div className='bg-[#00000080] absolute h-full w-full top-0'></div>
-                    </div>
-                    <div className='absolute w-[700px] top-1/4 left-24'>
-                        <h1 className='text-5xl font-bold text-white mb-6'>How an Education Loan Transformed My Life</h1>
-                        <p className='text-xl text-white'>Unlock the door to a world of opportunities with an education loan. Discover how it can change your life.</p>
-                    </div>
-                </div>
-                <div className='p-9'>
+                <BlogBanner />
+                {/* Breadcrumb Section */}
+                <div className='p-4 md:p-9'>
                     <NavBreadcrumbs />
                 </div>
-                <div className='flex gap-6 flex-col items-center text-center'>
-                    <p className='text-[#7F56D9]'>Our blog</p>
-                    <h3 className='text-[#101828] text-4xl'>Make your study abroad dream real.</h3>
-                    <p className='text-[#667085] text-xl w-[700px]'>Subscribe to learn about abroad study options, educational loans, new product , solutions, and updates.</p>
-                    <div className='flex gap-4'>
-                        <input type='email' placeholder='Enter your Email' className='border rounded-lg py-2 px-2 w-80 outline-none'></input>
-                        <button className='py-2 px-5 bg-[#7F56D9] text-white rounded-lg' >Subscribe</button>
+
+                {/* Subscribe Section */}
+                <div className='flex flex-col gap-6 items-center text-center px-4'>
+                    <p className='text-[#7F56D9] text-lg md:text-xl'>Our blog</p>
+                    <h3 className='text-[#101828] text-2xl md:text-3xl lg:text-4xl'>
+                        Make your study abroad dream real.
+                    </h3>
+                    <p className='text-[#667085] text-base md:text-lg lg:text-xl max-w-full md:max-w-[700px]'>
+                        Subscribe to learn about abroad study options, educational loans, new products, solutions, and updates.
+                    </p>
+                    <div className='flex flex-col md:flex-row gap-4'>
+                        <input type='email' placeholder='Enter your Email' className='border rounded-lg py-2 px-4 w-full md:w-80 outline-none' />
+                        <button className='py-2 px-5 bg-[#7F56D9] text-white rounded-lg'>
+                            Subscribe
+                        </button>
                     </div>
                 </div>
             </div>
-            <div>
+
+            {/* Recent Blog Section */}
+            <div className='px-4 md:px-16 lg:px-4 xl:px-16'>
                 <RecentBlog />
             </div>
-            <div>
+            {/* Topics Section */}
+            <div className='px-4 md:px-16'>
                 <Topics setSelectedChips={setSelectedChips} selectedChips={selectedChips} />
             </div>
-            <div>
+
+            {/* All Blog Posts Section */}
+            <div className='px-4 md:px-16'>
                 <AllBlogPosts selectedChips={selectedChips} setSelectedChips={setSelectedChips} />
             </div>
+
+            {/* Want to Write Section */}
             <div>
                 <WantToWrite />
             </div>

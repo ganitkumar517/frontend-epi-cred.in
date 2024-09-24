@@ -29,84 +29,9 @@ type blog = {
 
 }
 
-const fetchedBlog = {
-    data: [
-        {
-            _id: '1',
-            title: 'Understanding JavaScript Closures',
-            thumbnail_url: 'https://res.cloudinary.com/dydvnnl6r/image/upload/v1727170689/Blog/ttozwhzogbftpfdwq4qs.webp',
-            userName: 'John Doe',
-            summary: 'A deep dive into one of the most powerful and misunderstood features of JavaScript.',
-            createdAt: '2023-09-15T12:34:56.789Z',
-            topic: [
-                { topic: 'JavaScript' },
-                { topic: 'Web Development' },
-            ],
-        },
-        {
-            _id: '2',
-            title: 'Mastering CSS Grid Layout',
-            thumbnail_url: 'https://res.cloudinary.com/dydvnnl6r/image/upload/v1727170689/Blog/ttozwhzogbftpfdwq4qs.webp',
-            userName: 'Jane Smith',
-            summary: 'Learn how to create complex web layouts easily with CSS Grid.',
-            createdAt: '2023-08-22T10:12:34.567Z',
-            topic: [
-                { topic: 'CSS' },
-                { topic: 'Frontend' },
-            ],
-        },
-        {
-            _id: '3',
-            title: 'A Guide to React Hooks',
-            thumbnail_url: 'https://res.cloudinary.com/dydvnnl6r/image/upload/v1727170689/Blog/ttozwhzogbftpfdwq4qs.webp',
-            userName: 'Alice Johnson',
-            summary: 'An in-depth guide on how to use React Hooks effectively in your projects.',
-            createdAt: '2023-07-18T15:45:23.123Z',
-            topic: [
-                { topic: 'React' },
-                { topic: 'JavaScript' },
-            ],
-        },
-        {
-            _id: '4',
-            title: 'Optimizing Performance in Next.js',
-            thumbnail_url: 'https://res.cloudinary.com/dydvnnl6r/image/upload/v1727170689/Blog/ttozwhzogbftpfdwq4qs.webp',
-            userName: 'Bob Williams',
-            summary: 'Tips and tricks for improving the performance of your Next.js applications.',
-            createdAt: '2023-06-10T09:23:11.456Z',
-            topic: [
-                { topic: 'Next.js' },
-                { topic: 'Performance' },
-            ],
-        },
-        {
-            _id: '5',
-            title: 'Node.js Event Loop Explained',
-            thumbnail_url: 'https://res.cloudinary.com/dydvnnl6r/image/upload/v1727170689/Blog/ttozwhzogbftpfdwq4qs.webp',
-            userName: 'Charlie Brown',
-            summary: 'A comprehensive explanation of the Node.js event loop and how it works.',
-            createdAt: '2023-05-02T11:11:11.789Z',
-            topic: [
-                { topic: 'Node.js' },
-                { topic: 'Backend' },
-            ],
-        },
-        {
-            _id: '6',
-            title: 'Introduction to TypeScript',
-            thumbnail_url: 'https://res.cloudinary.com/dydvnnl6r/image/upload/v1727170689/Blog/ttozwhzogbftpfdwq4qs.webp',
-            userName: 'Emily Davis',
-            summary: 'Getting started with TypeScript, a strongly-typed superset of JavaScript.',
-            createdAt: '2023-04-15T08:08:08.123Z',
-            topic: [
-                { topic: 'TypeScript' },
-                { topic: 'JavaScript' },
-            ],
-        },
-    ],
-};
+
 export default function AllBlogPosts({ selectedChips, setSelectedChips }: { selectedChips: ISelectedChips[], setSelectedChips: any }) {
-    // const { data: fetchedBlog, isLoading } = useGetAllBlogQuery(null);
+    const { data: fetchedBlog, isLoading } = useGetAllBlogQuery(null);
     const [allBlogs, setAllBlogs] = useState<blog[]>(fetchedBlog?.data);
     const colors: Array<ChipProps['color']> = ['primary', 'secondary', 'error', 'info', 'success', 'warning'];
     const router = useRouter();

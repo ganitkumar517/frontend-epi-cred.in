@@ -15,13 +15,12 @@ const Invite = () => {
       {dialogueState ? (
         <SharePage open={dialogueState} onClose={setDialogueState} />
       ) : (
-        <div className="flex flex-col justify-center items-center text-center space-y-4">
+        <div className="flex flex-col justify-center items-center text-center space-y-4 px-4 lg:px-20">
           <h1 className="text-3xl font-bold">
             Invite Your <span className="text-gradient">Friends</span>
           </h1>
-          <p className="text-xl">
+          <p className="text-xl text-justify">
             We work with you to identify areas for improvement, develop effective communication
-            <br />
             strategies, and provide ongoing support and guidance.
           </p>
           <div className="py-12">

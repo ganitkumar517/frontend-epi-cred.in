@@ -1,56 +1,45 @@
 import React from "react";
 import { Dialog, DialogContent, IconButton } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
-import FacebookIcon from "@mui/icons-material/Facebook";
-import InstagramIcon from "@mui/icons-material/Instagram";
-import WhatsAppIcon from "@mui/icons-material/WhatsApp";
-import EmailIcon from "@mui/icons-material/Email";
-import TwitterIcon from "@mui/icons-material/Twitter";
-import LinkedInIcon from "@mui/icons-material/LinkedIn";
-import CopyIcon from "@mui/icons-material/FileCopy";
-import logo from "../../../public/image/Logo.svg";
 import Image from "next/image";
-
-import mail  from "../../../public/coast-of-living/ShareDialogue/mail.svg"
-import fb  from "../../../public/coast-of-living/ShareDialogue/fb.svg"
-import whatsapp  from "../../../public/coast-of-living/ShareDialogue/whatsapp.svg"
-import twitter  from "../../../public/coast-of-living/ShareDialogue/twitter.svg"
-import linkedIn  from "../../../public/coast-of-living/ShareDialogue/linkedIn.svg"
+import logo from "../../../public/image/Logo.svg";
+import mail from "../../../public/coast-of-living/ShareDialogue/mail.svg";
+import fb from "../../../public/coast-of-living/ShareDialogue/fb.svg";
+import whatsapp from "../../../public/coast-of-living/ShareDialogue/whatsapp.svg";
+import twitter from "../../../public/coast-of-living/ShareDialogue/twitter.svg";
+import linkedIn from "../../../public/coast-of-living/ShareDialogue/linkedIn.svg";
 import copy from "../../../public/coast-of-living/ShareDialogue/copy.svg";
 
 const shareUrls = {
   facebook: "https://www.facebook.com/sharer/sharer.php?u=",
-  instagram: "https://www.instagram.com/",
   whatsapp: "https://wa.me/?text=",
-  email:
-    "mailto:?subject=Cost%20of%20Living%20Calculator&body=Check%20this%20out:%20",
+  email: "mailto:?subject=Cost%20of%20Living%20Calculator&body=Check%20this%20out:%20",
   twitter: "https://twitter.com/intent/tweet?url=",
   linkedin: "https://www.linkedin.com/shareArticle?mini=true&url=",
 };
 
 interface SharePageProps {
-    open: boolean;
-    onClose: (value: boolean) => void;
-  }
-  
-  const SharePage: React.FC<SharePageProps> = ({ open, onClose }) => {
-    const currentUrl = typeof window !== "undefined" ? window.location.href : ""; // Ensuring SSR safety
-  
-    // Define type for the platform parameter
-    const handleShareClick = (platform: keyof typeof shareUrls) => {
-      const url = shareUrls[platform];
-      window.open(`${url}${encodeURIComponent(currentUrl)}`, "_blank");
-    };
-  
-    const handleCopyClick = () => {
-      navigator.clipboard.writeText(currentUrl);
-      alert("URL copied to clipboard!");
-    };
-  
+  open: boolean;
+  onClose: (value: boolean) => void;
+}
+
+const SharePage: React.FC<SharePageProps> = ({ open, onClose }) => {
+  const currentUrl =
+    typeof window !== "undefined" ? window.location.href : "";
+
+  const handleShareClick = (platform: keyof typeof shareUrls) => {
+    const url = shareUrls[platform];
+    window.open(`${url}${encodeURIComponent(currentUrl)}`, "_blank");
+  };
+
+  const handleCopyClick = () => {
+    navigator.clipboard.writeText(currentUrl);
+    alert("URL copied to clipboard!");
+  };
 
   return (
     <Dialog open={open} onClose={onClose} fullWidth maxWidth="md">
-      <DialogContent className="">
+      <DialogContent>
         <IconButton
           onClick={() => onClose(false)}
           style={{
@@ -63,6 +52,7 @@ interface SharePageProps {
         >
           <CloseIcon />
         </IconButton>
+
         <div
           style={{
             display: "flex",
@@ -70,24 +60,10 @@ interface SharePageProps {
             alignItems: "center",
           }}
         >
-          <Image
-            src={logo}
-            alt="Logo"
-            style={{ width: "140px", height: "100px" }}
-          />
+          <Image src={logo} alt="Logo" width={140} height={100} />
         </div>
-        <h1
-          style={{
-            textAlign: "center",
-            marginTop: "20px",
-            fontSize: "31px",
-            color: "#E34731",
-            fontWeight: "700",
-            margin: "20px",
-          }}
-        >
-         EpiCred Education Loan Webinar
-        </h1>
+
+
         <p
           style={{
             textAlign: "center",
@@ -96,11 +72,13 @@ interface SharePageProps {
             maxWidth: "540px",
             fontWeight: "400",
             margin: "auto",
+            marginTop: '40px'
           }}
         >
           Share this with your friends over email, blogs or social media
           channels:
         </p>
+
         <div
           style={{
             display: "flex",
@@ -108,6 +86,7 @@ interface SharePageProps {
             gap: "20px",
             marginTop: "20px",
             marginBottom: "20px",
+            flexWrap: "wrap", // Ensures responsiveness on small screens
           }}
         >
           <IconButton onClick={() => handleShareClick("email")}>
@@ -126,10 +105,40 @@ interface SharePageProps {
             <Image src={linkedIn} alt="linkedin" />
           </IconButton>
           <IconButton onClick={handleCopyClick}>
-            <Image src={copy} alt="mail" />
+            <Image src={copy} alt="copy" />
           </IconButton>
         </div>
       </DialogContent>
+
+      <style jsx>{`
+        @media (max-width: 600px) {
+          h1 {
+            font-size: 24px;
+            margin: 10px;
+          }
+
+          p {
+            font-size: 16px;
+            max-width: 90%;
+          }
+
+          .dialog-content {
+            padding: 20px;
+          }
+
+          .MuiIconButton-root {
+            width: 40px;
+            height: 40px;
+          }
+        }
+
+        @media (min-width: 600px) {
+          .MuiIconButton-root {
+            width: 50px;
+            height: 50px;
+          }
+        }
+      `}</style>
     </Dialog>
   );
 };

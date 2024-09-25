@@ -74,7 +74,7 @@ export default function Dashboard() {
                 <div className='my-12'>
                     <ProgressWizard />
                 </div>
-                <div className='flex items-center justify-between pr-16'>
+                <div className='flex items-center lg:flex-col xl:flex-row lg:justify-center xl:justify-between  xl:pr-16'>
                     <ServicesCard />
                     <div className='flex flex-col gap-9 items-center'>
                         <ProgressGauge value={100} />

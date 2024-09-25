@@ -49,9 +49,9 @@ const ServicesCard = () => {
             </div>
 
             {/* Desktop View */}
-            <div className='hidden lg:grid grid-cols-2 gap-y-12 w-[750px]'>
+            <div className='hidden lg:grid grid-cols-2 gap-y-12 xl:gap-x-0 lg:gap-x-12 lg:w-full xl:w-[750px]'>
                 {steps.map((ele) => (
-                    <div className='w-80 h-32 rounded-2xl flex items-center pr-6 pl-4 gap-2' style={{ boxShadow: "0px 8px 48px 0px #00000029", background: ele.cardStyle }}>
+                    <div className='lg:w-full xl:w-80 lg:justify-between w-80 h-32 rounded-2xl flex items-center pr-6 pl-4 gap-2' style={{ boxShadow: "0px 8px 48px 0px #00000029", background: ele.cardStyle }}>
                         <div>
                             <p className={`text-xl mb-2 font-bold ${ele.textColor}`}>{ele.label}</p>
                             <p className='text-secondary-75 text-xs'>{ele.description}</p>

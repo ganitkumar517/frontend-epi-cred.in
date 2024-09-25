@@ -340,3 +340,10 @@ a.toc-link {
     display: flex;
   }
 }
+
+@media (max-width: 375px) {
+  .nav-apply-now-button {
+    font-size: 14px;
+    width: 5rem;
+  }
+}

@@ -125,16 +125,16 @@ const CreateBlog: React.FC = () => {
     return (
         <Nav>
             <div className='home-page'>
-                <div style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }} className='flex justify-between flex-col md:flex-row'>
-                    <div className='flex flex-col gap-6 justify-center mx-32'>
-                        <h2 className='text-4xl font-bold text-gradient py-2'>EpiCred Blogs</h2>
-                        <p className='text-xl text-[#3A3A3A]'>Write engaging blogs for us and earn many exciting rewards. Earn special rewards for a trending blog.</p>
+                <div style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }} className='flex justify-between flex-col-reverse md:flex-row'>
+                    <div className='flex flex-col gap-6 justify-center mx-4 lg:mx-32'>
+                        <h2 className='text-4xl font-bold text-gradient py-2 text-center md:text-start'>EpiCred Blogs</h2>
+                        <p className='text-xl text-[#3A3A3A] text-justify'>Write engaging blogs for us and earn many exciting rewards. Earn special rewards for a trending blog.</p>
                     </div>
-                    <div className='mr-10'>
+                    <div className='md:mr-10'>
                         <Image src={blogImage} alt="Create Blog" />
                     </div>
                 </div>
-                <div className='flex flex-col md:mx-auto md:w-2/3 mx-5'>
+                <div className='flex flex-col md:mx-auto md:w-4/5 lg:w-2/3 mx-5'>
                     <p className='text-2xl text-[#3A3A3A] my-10'>Fill the details for get your blog verify.</p>
                     <Formik
                         initialValues={initialValues}
@@ -331,27 +331,27 @@ const CreateBlog: React.FC = () => {
                                         </div>
 
                                         <div className='flex flex-col gap-1'>
-    <label className='text-[#02347D] font-bold'>Your Mobile Number</label>
-    <Field
-        as={TextField}
-        required
-        fullWidth
-        id="mobile"
-        name="mobile"
-        type="tel" // Use type 'tel' to restrict the input to numbers on mobile
-        placeholder='Your mobile number here'
-        error={touched.mobile && Boolean(errors.mobile)}
-        helperText={touched.mobile && errors.mobile}
-        inputProps={{
-            maxLength: 10, // Limit input to 10 digits
-        }}
-        InputProps={{
-            sx: {
-                borderRadius: '16px',
-            }
-        }}
-    />
-</div>
+                                            <label className='text-[#02347D] font-bold'>Your Mobile Number</label>
+                                            <Field
+                                                as={TextField}
+                                                required
+                                                fullWidth
+                                                id="mobile"
+                                                name="mobile"
+                                                type="tel" // Use type 'tel' to restrict the input to numbers on mobile
+                                                placeholder='Your mobile number here'
+                                                error={touched.mobile && Boolean(errors.mobile)}
+                                                helperText={touched.mobile && errors.mobile}
+                                                inputProps={{
+                                                    maxLength: 10, // Limit input to 10 digits
+                                                }}
+                                                InputProps={{
+                                                    sx: {
+                                                        borderRadius: '16px',
+                                                    }
+                                                }}
+                                            />
+                                        </div>
 
                                     </div>
                                 </div>

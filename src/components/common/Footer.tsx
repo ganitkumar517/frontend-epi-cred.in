@@ -223,7 +223,7 @@ const Footer = () => {
             <Typography className="font-bold mb-6 !text-sm !font-sarabun  wow animate__animated animate__fadeInUp">
               Follow us on social media
             </Typography>
-            <div className="flex gap-4  wow animate__animated animate__fadeInUp">
+            <div className="flex gap-1 sm:gap-4  wow animate__animated animate__fadeInUp">
               <Typography
                 className="mr-2 cursor-pointer !font-sarabun"
                 onClick={() => router.push("https://www.linkedin.com/company/epicred/")}

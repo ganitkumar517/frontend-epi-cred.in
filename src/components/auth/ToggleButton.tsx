@@ -25,6 +25,8 @@ const ColorModeToggle: React.FC<ColorModeToggleProps> = ({ type, setType }) => {
   }, [type, setType]);
 
   const handleModeChange = () => {
+    const audio = new Audio("/auth/switch-sound.mp3");
+    audio.play();
     const newType = isSignUp ? "signIn" : "signUp";
     setType(newType);
     setIsSignUp(!isSignUp);

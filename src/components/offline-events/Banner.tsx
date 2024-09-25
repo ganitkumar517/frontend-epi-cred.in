@@ -33,22 +33,37 @@ export default function Banner() {
     }, []);
 
     return (
-        <div className='flex items-center justify-evenly'>
-            <div className='w-1/2 flex  flex-col'>
-                <h1 className='text-gradient text-6xl font-bold'>Students<br/> <span className='whitespace-nowrap'>Conference 2024</span></h1>
-                <div className='flex items-center gap-4 font-bold'>
-                    <span className='flex flex-col items-center mt-7 text-6xl text-[#02347D]'>{timeLeft.days}<span className='text-xl'>Days</span></span>
-                    <span className='text-6xl text-[#02347D]'>:</span>
-                    <span className='flex flex-col items-center text-6xl mt-7 text-[#02347D]'>  {timeLeft.hours} <span className='text-xl'>Hours</span></span>
-                    <span className='text-6xl text-[#02347D]'>:</span>
-                    <span className='flex flex-col items-center text-6xl mt-7 text-[#02347D]'>  {timeLeft.minutes}<span className='text-xl'>Mins</span></span>
-                    <span className='text-6xl text-[#02347D]'>:</span>
-                    <span className='flex flex-col items-center text-6xl mt-7 text-[#02347D]'>  {timeLeft.seconds}<span className='text-xl'>Secs</span></span>
+        <div className='flex flex-col-reverse lg:flex-row items-center justify-evenly -mt-10 md:mt-0'>
+            <div className='w-full md:w-1/2 flex flex-col items-center lg:items-start text-center lg:text-left mt-10 md:mt-16 lg:mt-0'>
+                <h1 className='text-gradient text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight'>
+                    Students<br />
+                    <span className='whitespace-nowrap'>Conference 2024</span>
+                </h1>
+                <div className='flex items-center gap-2 sm:gap-4 font-bold'>
+                    <div className='flex flex-col items-center mt-7 text-4xl sm:text-5xl lg:text-6xl text-[#02347D]'>
+                        {timeLeft.days}
+                        <span className='text-base sm:text-lg lg:text-xl'>Days</span>
+                    </div>
+                    <span className='text-4xl sm:text-5xl lg:text-6xl text-[#02347D]'>:</span>
+                    <div className='flex flex-col items-center mt-7 text-4xl sm:text-5xl lg:text-6xl text-[#02347D]'>
+                        {timeLeft.hours}
+                        <span className='text-base sm:text-lg lg:text-xl'>Hours</span>
+                    </div>
+                    <span className='text-4xl sm:text-5xl lg:text-6xl text-[#02347D]'>:</span>
+                    <div className='flex flex-col items-center mt-7 text-4xl sm:text-5xl lg:text-6xl text-[#02347D]'>
+                        {timeLeft.minutes}
+                        <span className='text-base sm:text-lg lg:text-xl'>Mins</span>
+                    </div>
+                    <span className='text-4xl sm:text-5xl lg:text-6xl text-[#02347D]'>:</span>
+                    <div className='flex flex-col items-center mt-7 text-4xl sm:text-5xl lg:text-6xl text-[#02347D]'>
+                        {timeLeft.seconds}
+                        <span className='text-base sm:text-lg lg:text-xl'>Secs</span>
+                    </div>
                 </div>
             </div>
-            <div className='relative pr-12'>
-                <div className='w-[374px] h-[473px] border-2 border-red-700'></div>
-                <Image src={BannerImage} alt='offline-event-image' className='w-[374px] h-[473px] absolute top-10 left-10' />
+            <div className='relative pr-0 md:pr-12 mt-8 md:mt-0'>
+                <div className='w-[300px] md:w-[374px] h-[400px] md:h-[473px] border-2 border-red-700'></div>
+                <Image src={BannerImage} alt='offline-event-image' className='absolute top-5 sm:top-6 md:top-10 left-5 sm:left-6 md:left-10 w-[300px] md:w-[374px] h-[400px] md:h-[473px]' />
             </div>
         </div>
     );

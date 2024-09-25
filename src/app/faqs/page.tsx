@@ -25,7 +25,7 @@ const page = () => {
 
             <div className='home-page'>
                 <div
-                    className="bg-white flex flex-col gap-12 py-20 items-center"
+                    className="bg-white flex flex-col gap-12 py-20 items-center text-center md:text-start"
                     style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}>
                     <h1 className='text-6xl font-bold text-gradient'>Frequently Asked Questions</h1>
                     <p>Have any questions? We're here to assist you.</p>
@@ -39,7 +39,7 @@ const page = () => {
                                 className={`${selectFaqCategories === ele
                                     ? 'border-gradient font-bold'
                                     : 'border border-secondary-50'
-                                    } text-[#3A3A3A] w-full px-3 py-2 !rounded-full flex items-center justify-center cursor-pointer `}
+                                    } text-[#3A3A3A] w-full px-10 py-2 !rounded-full flex items-center justify-center cursor-pointer `}
                                 onClick={() => setSelectFaqCategories(ele)}
                             >
                                 {ele}

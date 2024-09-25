@@ -32,7 +32,7 @@ export default function NavBar({ children }: NavBarProps) {
                             <Image src={Logo} alt="Logo" className="h-8" />
                         </a>
                     </div>
-                    <button className='shin bg-custom-effect py-2 w-56 rounded-full text-white font-bold'>Register Now</button>
+                    <button className='shin bg-custom-effect py-2 w-32 md:w-56 rounded-full text-white font-bold'>Register Now</button>
                 </div>
                 <div className={`progressBar `}>
                     <ProgressBar height="2" bgcolor="#2196f3" duration="0.2" />

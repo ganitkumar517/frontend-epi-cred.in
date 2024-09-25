@@ -25,7 +25,7 @@ export default function BlogHomePage() {
                 <BlogBanner />
                 {/* Breadcrumb Section */}
                 <div className='p-4 md:p-9'>
-                    <NavBreadcrumbs />
+                    <NavBreadcrumbs blogName='' />
                 </div>
 
                 {/* Subscribe Section */}

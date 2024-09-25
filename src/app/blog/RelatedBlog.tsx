@@ -18,17 +18,16 @@ interface Blog {
     topic: string[];
 }
 
-interface topic {
+interface Topic {
     _id: string;
     topic: string;
-
 }
 
-const RelatedBlog = ({ blogTopic }: { blogTopic: Array<topic> }) => {
+const RelatedBlog = ({ blogTopic }: { blogTopic: Array<Topic> }) => {
 
     const [relatedBlogs, setRelatedBlogs] = useState<Blog[]>([]);
     const [getBlogByTopic] = useGetBlogByTopicMutation();
-    const router = useRouter()
+    const router = useRouter();
     const colors: Array<ChipProps['color']> = ['primary', 'secondary', 'error', 'info', 'success', 'warning'];
     const [currentPage, setCurrentPage] = useState(1);
     const blogsPerPage = 6;
@@ -38,51 +37,70 @@ const RelatedBlog = ({ blogTopic }: { blogTopic: Array<topic> }) => {
             const uniqueBlogs = new Map<string, Blog>();
 
             for (const topic of blogTopic) {
-                console.log(`Fetching blogs for topic: ${topic._id}`);
                 const res = await getBlogByTopic({ topicId: topic._id });
-                console.log('API Response:', res);  // Log the API response
                 if (res?.data) {
                     res?.data?.data?.blogs?.forEach((blog: Blog) => {
                         uniqueBlogs.set(blog._id, blog);
-                        console.log(uniqueBlogs)
                     });
                 }
             }
             setRelatedBlogs(Array.from(uniqueBlogs.values()));
-
         };
+
         if (blogTopic) {
             fetchBlogs();
         }
-    }, [blogTopic, getBlogByTopic]);
+    }, [blogTopic]);
 
     const paginatedBlogs = relatedBlogs.slice((currentPage - 1) * blogsPerPage, currentPage * blogsPerPage);
 
     return (
         <div className='flex justify-center items-center'>
-            <div className='w-[1216px] flex flex-col gap-6'>
+            <div className='w-full max-w-[1216px] flex flex-col gap-6 px-4'>
                 <h2 className='text-2xl font-semibold text-[#1A1A1A]'>Related Blogs</h2>
 
-                <div className='grid grid-cols-3 gap-10 pb-8'>
+                <div className='grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 pb-8'>
 
                     {relatedBlogs && paginatedBlogs.map((blog) => (
-                        <div key={blog._id} className="p-4 space-y-3 border rounded-lg h-[480px] w-[384px] cursor-pointer shadow-2xl" onClick={() => router.push(`/blog/${blog._id}`)}>
-                            <Image src={blog.thumbnail_url} width={384} height={240} alt={blog.title} className='object-cover w-[384px] h-[240px]' />
-                            <p className="text-sm font-semibold text-[#6941C6]">{blog.userName} • {formatDate(blog.createdAt)}</p>
+                        <div
+                            key={blog._id}
+                            className="p-4 space-y-3 border rounded-lg h-[480px] w-full cursor-pointer shadow-xl"
+                            onClick={() => router.push(`/blog/${blog._id}`)}
+                        >
+                            {/* Make image responsive */}
+                            <Image
+                                src={blog.thumbnail_url}
+                                width={384}
+                                height={240}
+                                alt={blog.title}
+                                className='object-cover w-full h-[240px]'
+                            />
+                            <p className="text-sm font-semibold text-[#6941C6]">
+                                {blog.userName} • {formatDate(blog.createdAt)}
+                            </p>
                             <div className='flex justify-between items-center'>
-                                <h3 className="text-2xl font-semibold text-[#3A3A3A]">{blog.title}</h3>
+                                <h3 className="text-lg md:text-xl font-semibold text-[#3A3A3A]">{blog.title}</h3>
                                 <CallMadeIcon />
                             </div>
-                            <p className="text-[#667085] h-12 text-ellipsis overflow-hidden">{blog.summary}</p>
+                            <p className="text-[#667085] text-sm md:text-base h-12 text-ellipsis overflow-hidden">
+                                {blog.summary}
+                            </p>
                             <div>
                                 <div className='w-full overflow-scroll scroll-hide flex gap-2 cursor-default'>
                                     {blog.topic.map((tag: any, tagIndex) => (
-                                        <Chip key={tagIndex} label={tag.topic} color={colors[tagIndex % colors.length]} variant="outlined" className="mr-1 text-xs !h-6" />
+                                        <Chip
+                                            key={tagIndex}
+                                            label={tag.topic}
+                                            color={colors[tagIndex % colors.length]}
+                                            variant="outlined"
+                                            className="mr-1 text-xs !h-6"
+                                        />
                                     ))}
                                 </div>
                             </div>
                         </div>
                     ))}
+
                 </div>
             </div>
         </div>

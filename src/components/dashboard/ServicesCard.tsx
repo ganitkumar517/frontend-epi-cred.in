@@ -3,9 +3,10 @@ import AliceCarousel from 'react-alice-carousel';
 import 'react-alice-carousel/lib/alice-carousel.css';
 import { steps } from './layout/constant'; // Import your `steps` data
 import ContactFormDialog from '../common/ContactFormDialog';
+import { useRouter } from 'next/navigation';
 
 const ServicesCard = () => {
-
+    const router = useRouter();
     const renderCard = (ele: any, index: number) => (
         <div key={index} className=' h-32 rounded-2xl flex items-center pr-6 pl-4 gap-2' style={{ background: ele.cardStyle }}>
             <div>
@@ -13,9 +14,12 @@ const ServicesCard = () => {
                 <p className='text-secondary-75 text-xs'>{ele.description}</p>
             </div>
             <div>
-                <ContactFormDialog>
-                    <button className={`py-4 ${ele.buttonColor} text-white w-28 rounded-xl font-bold`} style={{ boxShadow: ele.buttonStyle }}>Apply Now</button>
-                </ContactFormDialog>
+                {ele.label === 'Education Loan' ?
+                    <button className={`py-4 ${ele.buttonColor} text-white w-28 rounded-xl font-bold`} style={{ boxShadow: ele.buttonStyle }} onClick={() => router.push('/dashboard/services/education-loan')}>Apply Now</button>
+                    : <ContactFormDialog>
+                        <button className={`py-4 ${ele.buttonColor} text-white w-28 rounded-xl font-bold`} style={{ boxShadow: ele.buttonStyle }}>Apply Now</button>
+                    </ContactFormDialog>
+                }
             </div>
         </div>
     );
@@ -57,9 +61,13 @@ const ServicesCard = () => {
                             <p className='text-secondary-75 text-xs'>{ele.description}</p>
                         </div>
                         <div>
-                            <ContactFormDialog>
-                                <button className={`py-4 ${ele.buttonColor} text-white w-28 rounded-xl font-bold`} style={{ boxShadow: ele.buttonStyle }}>Apply Now</button>
-                            </ContactFormDialog>
+                            {ele.label === 'Education Loan' ?
+                                <button className={`py-4 ${ele.buttonColor} text-white w-28 rounded-xl font-bold`} style={{ boxShadow: ele.buttonStyle }} onClick={() => router.push('/dashboard/services/education-loan')}>Apply Now</button>
+                                :
+                                <ContactFormDialog>
+                                    <button className={`py-4 ${ele.buttonColor} text-white w-28 rounded-xl font-bold`} style={{ boxShadow: ele.buttonStyle }}>Apply Now</button>
+                                </ContactFormDialog>
+                            }
                         </div>
                     </div>
                 ))}

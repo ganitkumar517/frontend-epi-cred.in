@@ -53,7 +53,7 @@ export default function Auth() {
                         </div>
                     </div>
                 </div>
-                <div className="absolute z-[500] bottom-20 left-[41.2%]">
+                <div className="absolute z-[500] bottom-20 xl:left-[41.2%] lg:left-[37%]">
                     {!showForgotPassword && <ColorModeToggle type={type} setType={setType} />}
 
                 </div>

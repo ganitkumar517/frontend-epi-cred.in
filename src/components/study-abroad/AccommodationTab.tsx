@@ -36,7 +36,7 @@ const AccommodationCard: React.FC<AccommodationCardProps> = ({
 }) => (
   <div
     className={`border ${selected ? "border-gradient" : "border-[#E6E6E6]"
-      } rounded-10 p-2  lg:w-52 sm:w-64 w-72  text-center flex justify-between flex-col shrink-0 relative cursor-pointer overflow-hidden`}
+      } rounded-10 p-2 md:w-52 sm:w-60 w-72   text-center flex justify-between py-3 flex-col shrink-0 relative cursor-pointer overflow-hidden`}
     onClick={
       title === "Shared Apartments" || title === "Private Apartments"
         ? () => { }
@@ -46,7 +46,7 @@ const AccommodationCard: React.FC<AccommodationCardProps> = ({
     <Image
       src={imageSrc}
       alt={title}
-      className="rounded-10 lg:h-[160px] lg:w-[202px] w-full"
+      className="rounded-10 md:h-[160px] md:w-[202px] w-full"
     />
     <span className="font-bold flex gap-2 items-center text-sm my-2 text-[#02347D]">
       <Image src={iconSrc} alt={`${title} icon`} /> {title}
@@ -152,14 +152,13 @@ const AccommodationTab: React.FC<AccommodationTabProps> = ({ setPayload, costDat
 
   return (
     <div className="font-montserrat  ">
-      <h5 className="text-3xl font-bold mb-12">Accommodation</h5>
+      <h5 className="sm:text-3xl text-xl font-bold sm:mb-12 mb-6">Accommodation</h5>
       <div className="flex flex-col gap-12">
         <CalculatorDialogue step={0} costData={costData?.data} />
-        <MobileCalculatorDialogue step={0} costData={costData?.data} />
 
-        <div className="flex flex-col gap-6">
-          <p className="font-bold text-xl text-[#02347D]">Accommodation Type</p>
-          <div className="flex lg:gap-8 sm:gap-20 gap-6 py-4 lg:flex-nowrap flex-wrap lg:overflow-x-auto sm:pl-10 lg:pl-0  ">
+        <div className="flex flex-col gap-6 ">
+          <p className="font-bold sm:text-xl text-[#02347D]">Accommodation Type</p>
+          <div className="flex lg:gap-8 sm:gap-20 gap-6 py-4 lg:flex-nowrap flex-wrap lg:overflow-x-auto sm:pl-10  lg:pl-0  ">
             <AccommodationCard
               imageSrc={OnCampusImage}
               iconSrc={OnCampusIcon}

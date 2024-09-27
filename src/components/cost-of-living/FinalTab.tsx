@@ -1,6 +1,7 @@
 import React from "react";
 import ReactECharts from "echarts-for-react";
 import CalculatorDialogue from "./CalculatorDialogue";
+import MobileCalculatorDialogue from "./MobileCalculatorDialogue";
 
 interface FinalTabProps {
   costData: any;
@@ -80,17 +81,18 @@ const FinalTab: React.FC<FinalTabProps> = ({ costData, step }) => {
 
   return (
     <div className="font-montserrat">
-      <p className="font-bold text-xl my-6">
+      <p className="font-bold sm:text-xl my-6">
         Cost of living for abroad (Monthly)
       </p>
-      <div className="py-10 lg:py-0">
+      <div className="sm:py-10 lg:py-0">
         <CalculatorDialogue costData={costData?.data} step={step} />
+       
       </div>
       <div className="flex md:flex-row flex-col justify-between md:gap-12 p-4 border-[#D4DCEF] border rounded-10 lg:max-w-[80%]">
-        <div className="flex flex-col gap-6 md:w-[40%] md:p-20">
+        <div className="flex flex-col sm:gap-6 md:w-[40%] md:p-20">
           <ul>
             {constants.values.map((item, index) => (
-              <li key={index} className="my-8 cursor-pointer text-[#4479CE]">
+              <li key={index} className="sm:my-8 my-5 cursor-pointer text-[#4479CE]">
                 <span
                   className="p-1 px-4 rounded-lg mr-2"
                   style={{ backgroundColor: constants.colors[index] }}

@@ -7,6 +7,7 @@ import moderateFood from "../../../public/coast-of-living/FoodTab/moderateFoodIm
 import premiumFood from "../../../public/coast-of-living/FoodTab/premiumFoodImage.svg";
 import luxuryFoodImage from "../../../public/coast-of-living/FoodTab/luxuryFoodImage.svg";
 import CalculatorDialogue from "./CalculatorDialogue";
+import MobileCalculatorDialogue from "./MobileCalculatorDialogue";
 
 const FoodTab: React.FC<{ setPayload: React.Dispatch<React.SetStateAction<any>>, costData: any }> = ({ setPayload, costData }) => {
   // State for selected days and selected food outlet
@@ -39,11 +40,13 @@ const FoodTab: React.FC<{ setPayload: React.Dispatch<React.SetStateAction<any>>,
 
   return (
     <div className="font-montserrat">
-      <h5 className="text-3xl font-bold mb-12">Food</h5>
+      <h5 className="sm:text-3xl text-xl font-bold sm:mb-12">Food</h5>
       <div className="flex flex-col gap-12">
         <CalculatorDialogue step={0} costData={costData?.data} />
+       
+
         <div className="flex flex-col gap-6">
-          <p className="font-bold text-xl text-[#02347D]">
+          <p className="font-bold sm:text-xl text-[#02347D]">
             How often do you eat out each week?
           </p>
           {/* rendering all days in form of clickable buttons */}
@@ -65,7 +68,7 @@ const FoodTab: React.FC<{ setPayload: React.Dispatch<React.SetStateAction<any>>,
           </div>
         </div>
         <div className="flex flex-col gap-6">
-          <p className="font-bold text-xl text-[#02347D]">
+          <p className="font-bold sm:text-xl text-[#02347D]">
             What type of restaurants do you usually visit?
           </p>
           {/* rendering all food outlets as selectable cards */}

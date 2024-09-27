@@ -102,7 +102,7 @@ const CountryTab: React.FC<{
             value={selectedCountry}
             onChange={handleCountryChange}
             getOptionLabel={(option: Country) => option?.name}
-            className="mx-auto w-[60%] rounded-10 outline-none border border-gradient"
+            className="sm:mx-auto sm:w-[60%] w-[100%] rounded-10 outline-none border border-gradient"
             renderOption={(props, option: Country) => (
               <Box
                 component="li"
@@ -185,7 +185,7 @@ const CountryTab: React.FC<{
             value={selectedCity}
             onChange={handleCityChange}
             getOptionLabel={(option: City) => option?.name}
-            className="mx-auto w-[60%] rounded-10 outline-none"
+            className="sm:mx-auto sm:w-[60%] w-[100%] rounded-10 outline-none"
             renderOption={(props, option: City) => (
               <Box
                 component="li"

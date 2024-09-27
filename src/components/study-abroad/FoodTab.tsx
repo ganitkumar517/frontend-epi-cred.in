@@ -46,11 +46,11 @@ const FoodTab: React.FC<FoodTabProps> = ({ setPayload, costData }) => {
 
   return (
     <div className="font-montserrat">
-      <h5 className="text-3xl font-bold mb-12">Food</h5>
+      <h5 className="sm:text-3xl text-xl font-bold sm:mb-12 mb-6">Food</h5>
       <div className="flex flex-col gap-12">
         <CalculatorDialogue step={0} costData={costData?.data} />
         <div className="flex flex-col gap-6">
-          <p className="font-bold text-xl text-[#02347D]">
+          <p className="font-bold sm:text-xl text-[#02347D]">
             How often do you eat out each week?
           </p>
           {/* rendering all days in form of clickable buttons */}
@@ -72,7 +72,7 @@ const FoodTab: React.FC<FoodTabProps> = ({ setPayload, costData }) => {
           </div>
         </div>
         <div className="flex flex-col gap-6">
-          <p className="font-bold text-xl text-[#02347D]">
+          <p className="font-bold sm:text-xl text-[#02347D]">
             What type of restaurants do you usually visit?
           </p>
           {/* rendering all food outlets as selectable cards */}

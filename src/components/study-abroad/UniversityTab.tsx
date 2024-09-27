@@ -2,16 +2,22 @@ import React, { useState, useEffect } from "react";
 import Box from "@mui/material/Box";
 import TextField from "@mui/material/TextField";
 import Autocomplete from "@mui/material/Autocomplete";
+import Button from "@mui/material/Button"; // Import MUI Button
 
 import flightImage from "../../../public/study-abroad/flight-image.svg";
 import Image from "next/image";
-import { useLazyStudyAbroadUniversityListQuery, useStudyAbroadCountriesQuery, useStudyAbroadUniversityListQuery } from "@/store/api/toolsApi";
-
+import { useLazyStudyAbroadUniversityListQuery, useStudyAbroadCountriesQuery } from "@/store/api/toolsApi";
 
 interface UniversityType {
   universityName: string;
-  _id: string
+  _id: string;
   location: string;
+}
+
+interface CountryType {
+  countryId: string;
+  name: string;
+  flag: string;
 }
 
 export default function UniversityTab({
@@ -21,29 +27,20 @@ export default function UniversityTab({
 }) {
   const { data: countries, isLoading: isCountriesLoading } =
     useStudyAbroadCountriesQuery<any>(null);
-  const [selectedCountryId, setSelectedCountryId] = useState(null);
-  const [selectedUniversity, setSelectedUniversity] =
-    useState<UniversityType | null>(null);
-  // const { data: universityList = [], isLoading: isUniversityLoading } =
-  //   isCountriesLoading
-  //     ? useStudyAbroadUniversityListQuery<any>({})
-  //     : useStudyAbroadUniversityListQuery<any>({
-  //       countryId: selectedCountryId,
-  //     });
-  const [getUniversityList, { data: universityList = [], isLoading: isUniversityLoading }] = useLazyStudyAbroadUniversityListQuery()
+  const [selectedCountryId, setSelectedCountryId] = useState<string | null>(null);
+  const [selectedCountry, setSelectedCountry] = useState<CountryType | null>(null);
+  const [selectedUniversity, setSelectedUniversity] = useState<UniversityType | null>(null);
+
+  const [getUniversityList, { data: universityList = [], isLoading: isUniversityLoading }] =
+    useLazyStudyAbroadUniversityListQuery();
+
   useEffect(() => {
     if (selectedCountryId) {
       getUniversityList({
         countryId: selectedCountryId,
-      })
+      });
     }
-  }, [selectedCountryId])
-
-  useEffect(() => {
-    if (!isCountriesLoading && countries && countries.length > 0) {
-      setSelectedCountryId(countries[0].countryId);
-    }
-  }, [isCountriesLoading, countries]);
+  }, [selectedCountryId]);
 
   useEffect(() => {
     setProgramListPayload((prev: any) => ({
@@ -51,7 +48,6 @@ export default function UniversityTab({
       countryId: selectedCountryId,
     }));
     setSelectedUniversity(null);
-    console.log(selectedCountryId)
   }, [selectedCountryId]);
 
   useEffect(() => {
@@ -61,30 +57,74 @@ export default function UniversityTab({
         universityId: selectedUniversity._id,
       }));
     }
-    console.log(selectedUniversity)
   }, [selectedUniversity]);
 
   if (isCountriesLoading) {
-    return <div>loading...</div>;
+    return <div>Loading...</div>;
   }
+
+  // Function to handle country selection from dropdown
+  const handleCountrySelect = (event: any, newValue: CountryType | null) => {
+    if (newValue) {
+      setSelectedCountry(newValue);
+      setSelectedCountryId(newValue.countryId);
+    }
+  };
+
   return (
     <div className="font-montserrat">
       <h5 className="text-3xl font-bold mb-12">University</h5>
       <div className="flex flex-col gap-12">
+        {/* Autocomplete for selecting a country */}
         <div className="flex flex-col gap-6">
-          <p className="font-bold text-xl text-[#02347D]">Choose a country</p>
+          <p className="font-bold text-xl text-[#02347D]">Select a country</p>
+          <Autocomplete
+            id="country-select-autocomplete"
+            options={countries} // Use countries data as options
+            getOptionLabel={(option: CountryType) => option?.name} // Display country name
+            value={selectedCountry}
+            onChange={handleCountrySelect}
+            className="sm:mx-auto sm:w-[60%] w-[100%] rounded-10 outline-none border border-gradient"
+            renderOption={(props, option: CountryType) => (
+              <Box
+                component="li"
+                sx={{ display: "flex", alignItems: "center" }}
+                {...props}
+              >
+                <img
+                  src={option?.flag}
+                  alt={option?.name}
+                  style={{ width: "30px", marginRight: "10px" }}
+                />
+                {option?.name}
+              </Box>
+            )}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                
+                className="sm:mx-auto sm:w-[60%] w-[100%]"
+              />
+            )}
+          />
+        </div>
+
+        {/* Display selected countries in the scrollable list */}
+        <div className="flex flex-col gap-6">
+          <p className="font-bold text-xl text-[#02347D]">Or choose a country from the list</p>
           <div className="flex max-w-full overflow-x-auto">
-            {countries?.map((country: any, index: number) => (
+            {countries?.map((country: CountryType, index: number) => (
               <div
                 key={index}
-                className={`p-2 flex justify-start cursor-pointer`}
+                className="p-2 flex justify-start cursor-pointer"
                 onClick={() => setSelectedCountryId(country?.countryId)}
               >
                 <div
-                  className={`${selectedCountryId === country?.countryId
-                    ? "border-2 border-neutral-600 bg-green-100"
-                    : "border-2 border-[#E34731]"
-                    } rounded-[24px] overflow-hidden text-center md:mx-2 flex md:p-2 p-1 px-3 md:px-5 w-max`}
+                  className={`${
+                    selectedCountryId === country?.countryId
+                      ? "border-2 border-neutral-600 bg-green-100"
+                      : "border-2 border-[#E34731]"
+                  } rounded-[24px] overflow-hidden text-center md:mx-2 flex md:p-2 p-1 px-3 md:px-5 w-max`}
                 >
                   <p className="m-2">{country?.name}</p>
                   <img
@@ -97,13 +137,15 @@ export default function UniversityTab({
             ))}
           </div>
         </div>
+
+        {/* University Selection Section */}
         <div className="flex flex-col gap-6">
           <p className="font-bold text-xl">
             Which university/college are you planning to attend?
           </p>
           <div className="flex flex-row align-top overflow-visible">
             <Autocomplete
-              id="country-select-demo"
+              id="university-select-demo"
               options={universityList?.data}
               autoHighlight
               disableClearable={!selectedUniversity}

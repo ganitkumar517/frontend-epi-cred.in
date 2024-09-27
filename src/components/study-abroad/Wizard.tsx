@@ -23,6 +23,7 @@ import UniversityTab from "./UniversityTab";
 import ProgramDetailsTab from "./ProgramDetailsTab";
 import OthersTab from "./OthersTab";
 import { useStudyAbroadCalculatorMutation } from "@/store/api/toolsApi";
+import MobileCalculatorDialogue from "./MobileCalculatorDialogue";
 
 const ColorlibConnector = styled(StepConnector)(({ theme }) => ({
   [`&.${stepConnectorClasses.alternativeLabel}`]: {
@@ -83,8 +84,8 @@ function ColorlibStepIcon(props: StepIconProps) {
     4: <span>4</span>,
     5: <span>5</span>,
     6: <span>6</span>,
-    7: <span>7</span>,
-    8: <Check />,
+    7: <Check />,
+  
   };
 
   return (
@@ -105,7 +106,7 @@ const steps = [
   "Step 5",
   "Step 6",
   "Step 7",
-  "Step 8",
+  
 ];
 
 const StepContent = ({
@@ -140,9 +141,9 @@ const StepContent = ({
       return <TransportationTab setPayload={setPayload} costData={costData} />;
     case 5:
       return <MiscellaneousTab setPayload={setPayload} costData={costData} />;
+    // case 6:
+    //   return <OthersTab setPayload={setPayload} costData={costData} />;
     case 6:
-      return <OthersTab setPayload={setPayload} costData={costData} />;
-    case 7:
       return <FinalTab costData={costData} step={step + 1} />;
     default:
       return null;
@@ -236,6 +237,11 @@ export default function Wizard() {
             costData={costData}
           />
         </div>
+        <div className="lg:hidden block">
+          < MobileCalculatorDialogue costData={costData?.data} activeStep={activeStep} handleBack={handleBack} handleNext={handleNext} steps={steps} step={0} />
+        </div>
+        <div className="hidden lg:block">
+
         <Stack direction="row" spacing={2} className="lg:px-24 pt-20 flex flex-col justify-center items-center lg:justify-start">
           <Button
             color="inherit"
@@ -257,6 +263,7 @@ export default function Wizard() {
             <ArrowRightIcon />
           </Button>
         </Stack>
+        </div>
       </Stack>
     </div>
   );

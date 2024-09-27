@@ -114,14 +114,14 @@ const BankListTable: React.FC<BankTable> = ({ headers, data }) => {
                                     {index === 0 ? (
                                         <StickyFirstColumnHeader
                                             align={column.align}
-                                            style={{ minWidth: column.minWidth }}
+                                            style={{ minWidth: column.maxWidth }}
                                         >
                                             {column.label}
                                         </StickyFirstColumnHeader>
                                     ) : (
                                         <StyledTableCell
                                             align={column.align}
-                                            style={{ minWidth: column.minWidth }}
+                                            style={{ minWidth: column.maxWidth }}
                                         >
                                             {column.label}
                                         </StyledTableCell>

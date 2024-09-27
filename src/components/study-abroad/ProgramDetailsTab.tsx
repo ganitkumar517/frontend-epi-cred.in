@@ -118,7 +118,7 @@ const ProgramDetailsTab: React.FC<ProgramDetailsTabProps> = ({
       <h5 className="text-3xl font-bold mb-12">Program Details</h5>
       <div className="flex flex-col gap-12">
         <CalculatorDialogue step={0} costData={costData?.data} />
-        <MobileCalculatorDialogue step={0} costData={costData?.data} />
+    
 
 
         <div className="flex flex-col gap-6">

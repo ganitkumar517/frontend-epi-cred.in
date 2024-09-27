@@ -88,10 +88,10 @@ const TransportationTab: React.FC<{
           <p className="font-bold text-xl text-[#02347D]">
             What would be your regular modes of commute to your University?
           </p>
-          <div className="grid grid-cols-2 gap-4 max-w-[1000px]">
+          <div className="md:grid md:grid-cols-2 gap-4 lg:max-w-[1000px]">
             {/* rendering every option for transportation here */}
             {transportationOptions.map((option, index) => (
-              <div key={index} className="p-10 rounded-lg">
+              <div key={index} className="lg:p-10 rounded-lg">
                 <Image
                   src={option.image}
                   alt={`image-${option.label.toLowerCase()}`}

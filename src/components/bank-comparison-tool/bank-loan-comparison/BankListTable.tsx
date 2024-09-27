@@ -14,6 +14,14 @@ const StyledTableCell = styled(TableCell)(({ theme }) => ({
         background: 'linear-gradient(180deg, #390342 0%, #021339 100%)',
         color: theme.palette.common.white,
         zIndex: 2, // Ensure the sticky header is above other content
+        // Add responsive widths to the header cells
+        minWidth: 500, 
+        '@media (max-width: 768px)': {
+            minWidth: 300,
+        },
+        '@media (max-width: 600px)': {
+            minWidth: 200,
+        },
     },
     [`&.${tableCellClasses.body}`]: {
         fontSize: 14,
@@ -27,6 +35,13 @@ const StickyFirstColumnHeader = styled(TableCell)(({ theme }) => ({
     color: theme.palette.common.white,
     zIndex: 3, // Make sure it's above other cells
     borderRight: '1px solid rgba(255, 255, 255, 0.12)', // Optional: Add border to match table design
+    minWidth: 500, // Add a minimum width for the first sticky column
+    '@media (max-width: 768px)': {
+        minWidth: 300,
+    },
+    '@media (max-width: 600px)': {
+        minWidth: 160,
+    },
 }));
 
 const StickyFirstColumnBody = styled(TableCell)(({ theme }) => ({
@@ -35,6 +50,13 @@ const StickyFirstColumnBody = styled(TableCell)(({ theme }) => ({
     backgroundColor: theme.palette.background.default, // Ensure sticky cell's background doesn't change when scrolling
     zIndex: 1, // Lower zIndex for body cells
     borderRight: '1px solid rgba(255, 255, 255, 0.12)', // Optional: Add border to match table design
+    maxWidth: 500, // Responsive sticky body cell width
+    '@media (max-width: 768px)': {
+        maxWidth: 300,
+    },
+    '@media (max-width: 600px)': {
+        maxWidth: 200,
+    },
 }));
 
 const StyledTableRow = styled(TableRow)(({ theme }) => ({
@@ -53,13 +75,38 @@ const BankListTable: React.FC<BankTable> = ({ headers, data }) => {
         id: header.key,
         label: header.label,
         align: 'center' as 'center',
-        minWidth: 500,
+        maxWidth: 500, // Responsive default width
     }));
 
     return (
         <Paper sx={{ width: '100%' }}>
-            <TableContainer sx={{ maxHeight: 550, position: 'relative' }}>
-                <Table stickyHeader aria-label="sticky table">
+            <TableContainer
+                sx={{
+                    maxHeight: 550,
+                    position: 'relative',
+                    '@media (max-width: 768px)': { // Tablet view
+                        maxHeight: 400,
+                    },
+                    '@media (max-width: 600px)': { // Mobile view
+                        maxHeight: 300,
+                        width: '100%', // Ensure full width on smaller screens
+                        overflowX: 'scroll', // Add horizontal scrolling for smaller screens
+                    },
+                }}
+            >
+                <Table
+                    stickyHeader
+                    aria-label="sticky table"
+                    sx={{
+                        minWidth: 750, // Default minWidth for large screens
+                        '@media (max-width: 768px)': { // Tablet
+                            minWidth: 600,
+                        },
+                        '@media (max-width: 600px)': { // Mobile
+                            minWidth: 500,
+                        },
+                    }}
+                >
                     <TableHead>
                         <TableRow>
                             {columns.map((column, index) => (
@@ -101,7 +148,7 @@ const BankListTable: React.FC<BankTable> = ({ headers, data }) => {
                                 </StyledTableRow>
                             ))
                         ) : (
-                            <div className=' h-[500px] text-center'>
+                            <div className='h-[500px] text-center'>
                                 <p className='w-full text-center'>Select Bank for Comparison</p>
                             </div>
                         )}

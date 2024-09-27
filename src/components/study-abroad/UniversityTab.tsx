@@ -72,8 +72,8 @@ export default function UniversityTab({
       <h5 className="text-3xl font-bold mb-12">University</h5>
       <div className="flex flex-col gap-12">
         <div className="flex flex-col gap-6">
-          <p className="font-bold text-xl">Chose a country</p>
-          <div className="flex flex-wrap max-w-full">
+          <p className="font-bold text-xl text-[#02347D]">Choose a country</p>
+          <div className="flex max-w-full overflow-x-auto">
             {countries?.map((country: any, index: number) => (
               <div
                 key={index}
@@ -84,7 +84,7 @@ export default function UniversityTab({
                   className={`${selectedCountryId === country?.countryId
                     ? "border-2 border-neutral-600 bg-green-100"
                     : "border-2 border-[#E34731]"
-                    } rounded-[24px] overflow-hidden text-center mx-2 flex p-2 px-5 w-max`}
+                    } rounded-[24px] overflow-hidden text-center md:mx-2 flex md:p-2 p-1 px-3 md:px-5 w-max`}
                 >
                   <p className="m-2">{country?.name}</p>
                   <img
@@ -114,7 +114,7 @@ export default function UniversityTab({
                 }
               }}
               getOptionLabel={(option: any) => option?.universityName}
-              className="mx-auto w-[60%] rounded-10 outline-none"
+              className="sm:mx-auto sm:w-[60%] w-[100%] rounded-10 outline-none"
               renderOption={(props: any, option: any) => (
                 <Box
                   component="li"
@@ -156,7 +156,7 @@ export default function UniversityTab({
             <Image
               src={flightImage}
               alt="bannerImage"
-              className="w-[250px] h-auto"
+              className="w-[250px] hidden sm:block h-auto"
             />
           </div>
         </div>

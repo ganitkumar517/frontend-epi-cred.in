@@ -54,7 +54,7 @@ const FoodTab: React.FC<FoodTabProps> = ({ setPayload, costData }) => {
             How often do you eat out each week?
           </p>
           {/* rendering all days in form of clickable buttons */}
-          <div className="flex flex-nowrap gap-10 py-3 overflow-x-scroll no-scrollbar justify-evenly max-w-[1000px] text-[#4479CE]">
+          <div className="flex xl:flex-nowrap sm:flex-wrap xl:gap-10 gap-5 py-3 sm:w-full  w-[310px] overflow-x-scroll no-scrollbar xl:justify-evenly xl:max-w-[1000px] text-[#4479CE]">
             {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(
               (day, index) => (
                 <div
@@ -76,7 +76,7 @@ const FoodTab: React.FC<FoodTabProps> = ({ setPayload, costData }) => {
             What type of restaurants do you usually visit?
           </p>
           {/* rendering all food outlets as selectable cards */}
-          <div className="flex flex-nowrap gap-10  py-3 overflow-x-scroll no-scrollbar">
+          <div className="flex lg:flex-nowrap flex-wrap gap-10  py-3 overflow-x-scroll no-scrollbar">
             {[
               { type: "Budget", image: budgetFood, label: "Budget-$" },
               { type: "Moderate", image: moderateFood, label: "Moderate-$$" },
@@ -86,7 +86,7 @@ const FoodTab: React.FC<FoodTabProps> = ({ setPayload, costData }) => {
               <div
                 key={index}
                 onClick={() => handleFoodTypeClick(foodType.type)}
-                className={`p-2.5 border-[1px] rounded-xl cursor-pointer ${selectedFoodType === foodType.type
+                className={`p-2.5 border-[1px] w-full sm:w-auto rounded-xl cursor-pointer ${selectedFoodType === foodType.type
                   ? "border-gradient border-2"
                   : ""
                   }`}
@@ -94,7 +94,7 @@ const FoodTab: React.FC<FoodTabProps> = ({ setPayload, costData }) => {
                 <Image
                   src={foodType.image}
                   alt={`${foodType.label.toLowerCase()}-food-image`}
-                  className="h-[140px] w-[202px] rounded-md"
+                  className="sm:h-[140px]  sm:w-[202px] w-full rounded-md"
                 />
                 <p className="font-montserrat text-base font-normal leading-7 text-center mt-1.5 text-[#4479CE]">
                   {foodType.label}

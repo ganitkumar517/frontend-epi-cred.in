@@ -18,7 +18,7 @@ export const Loan_Comparison: React.FC = () => {
 
     return (
         <div id='root'>
-            <div className='flex flex-col xl:flex-row gap-12 mx-8'>
+            <div className='flex flex-col xl:flex-row gap-12 justify-start lg:mx-8'>
                 <MultiSelectBar data={banksInIndia} title={'Banks'} setData={setSelectedBanks} />
             </div>
             <div className='mt-6'>

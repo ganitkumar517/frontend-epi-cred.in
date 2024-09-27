@@ -59,7 +59,7 @@ const CalculatorDialogue: React.FC<CalculatorDialogueProps> = ({
         <ShareDialogueBox open={dialogueState} onClose={setDialogueState} />
       ) : (
         <div
-          className={`w-[240px] p-4 rounded-[12px] shadow-md border-gradient border-2  font-montserrat ${customStyle} absolute  right-10 top-[97%]`}
+          className={`lg:w-[240px] p-4 rounded-[12px] shadow-md border-gradient border-2  font-montserrat ${customStyle} lg:absolute  xl:right-7  lg:right-3 lg:top-[100%]`}
         >
           <h3 className="text-md font-semibold mb-4 text-[#3A3A3A]">
             Monthly Total

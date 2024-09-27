@@ -75,13 +75,13 @@ const MiscellaneousTab: React.FC<{
       <h5 className="text-3xl font-bold mb-12">Miscellaneous</h5>
       <div className="flex flex-col gap-12">
         <CalculatorDialogue step={0} costData={costData?.data} />
-        <div className="flex flex-col gap-6 max-w-[1000px]">
+        <div className="flex flex-col gap-6 lg:max-w-[1000px]">
           <p className="font-bold text-xl text-[#02347D]">
             What would be your regular modes of commute to your University?
           </p>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="md:grid md:grid-cols-2 gap-4">
             {categoryOptions.map((option, index) => (
-              <div key={index} className="p-10 rounded-lg">
+              <div key={index} className="lg:p-10 rounded-lg">
                 <Image
                   src={option.image}
                   alt={`image-${option.label.toLowerCase()}`}
@@ -93,7 +93,7 @@ const MiscellaneousTab: React.FC<{
                     className="ml-3"
                     src={option.icon}
                     alt={option.label}
-                  />text-[#4479CE]
+                  />
                 </p>
                 <div className="grid grid-cols-2 gap-2 ">
                   {frequencyOptions.map((frequency, idx) => (

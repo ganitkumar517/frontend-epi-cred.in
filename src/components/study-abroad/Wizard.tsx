@@ -200,8 +200,9 @@ export default function Wizard() {
     }
   };
   return (
-    <div className="bg-white py-14 pr-40 ml-28 mr-12">
+    <div className="bg-white py-14 lg:pr-40  xl:ml-28 md:ml-20  ml-5  lg:ml-12 mr-12">
       <Stack sx={{ width: "100%" }} spacing={4}>
+      <div className="md:w-[550px] xl:w-full lg:w-[730px]  hidden sm:block ">
         <Stepper
           alternativeLabel
           activeStep={activeStep}
@@ -224,7 +225,9 @@ export default function Wizard() {
             </Step>
           ))}
         </Stepper>
-        <div className="px-24">
+        
+        </div>
+        <div className="lg:px-20 pl-9 sm:px-12 md:pl-0">
           <StepContent
             step={activeStep}
             setProgramListPayload={setProgramListPayload}
@@ -233,7 +236,7 @@ export default function Wizard() {
             costData={costData}
           />
         </div>
-        <Stack direction="row" spacing={2} className="px-24">
+        <Stack direction="row" spacing={2} className="lg:px-24 pt-20 flex flex-col justify-center items-center lg:justify-start">
           <Button
             color="inherit"
             onClick={handleBack}

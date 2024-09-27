@@ -26,7 +26,7 @@ const ValidateRoute = ({ children }: { children: React.ReactNode }) => {
         try {
             // Start authorization check
             setAuthorizing(true);
-
+            console.log(path, accessToken, path.includes('auth') && !!accessToken, "this is check ")
             // Handle dashboard and auth redirections based on the token
             if (path.includes('dashboard') && !accessToken) {
                 router.push('/');

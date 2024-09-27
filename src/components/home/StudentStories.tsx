@@ -130,7 +130,7 @@ export default function StudentStories() {
                     </div>
                 )}
             </div>
-            <div className='flex flex-col justify-between gap-6 lg:max-w-[180px] max-w-[120px] h-full pb-3 pt-10 lg:pt-16'>
+            <div className='flex flex-col justify-between gap-6 lg:max-w-[180px] max-w-[120px] md:max-w-52 h-full pb-3 pt-10 lg:pt-16'>
                 <div className='flex flex-col gap-5'>
                     <div className='flex flex-col gap-4 text-center text-black'>
                         <Image src={DoubleCotIcon} alt="cots" />

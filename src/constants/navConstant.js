@@ -37,13 +37,13 @@ export const navContent = [
                     { "name": "Loan Repayment Calculator", "icon": "/tools/our-tools/loan-repayment-calculator.svg" },
                     { "name": "Check Loan Eligibility", "icon": "/tools/our-tools/loan-eligibility.svg" },
                     { "name": "EMI Calculator", "icon": "/tools/our-tools/emi-calculator.svg" },
-                    { "name": "Bank Comparison", "icon": "/tools/our-tools/bank-comparison.svg" }
+                    { "name": "Bank Comparison Tool", "icon": "/tools/our-tools/bank-comparison.svg" }
                 ]
             },
             {
                 "name": "TRAVEL & INSURANCE TOOLS",
                 "subItems": [
-                    { "name": "Student Packing List Generator", "icon": "/tools/our-tools/packing-list-generator.svg" },
+                    { "name": "Student Packing List", "icon": "/tools/our-tools/packing-list-generator.svg" },
                     { "name": "International Sim Cards & Internet Rates", "icon": "/tools/our-tools/simcard.svg" },
                     { "name": "Visa Fee Calculator", "icon": "/tools/our-tools/visa-fee-calculator.svg" },
                     { "name": "Health Insurance Compare", "icon": "/tools/our-tools/health-insurance-compare.svg" }
@@ -60,10 +60,10 @@ export const navContent = [
             {
                 "name": "FINANCIAL PLANNING TOOLS",
                 "subItems": [
-                    { "name": "Cost of Study Abroad", "icon": "/tools/our-tools/study-abroad.svg" },
-                    { "name": "Cost of Living Abroad", "icon": "/tools/our-tools/living-abroad.svg" },
+                    { "name": "Cost of Studying Abroad", "icon": "/tools/our-tools/study-abroad.svg" },
+                    { "name": "Living Calculator", "icon": "/tools/our-tools/living-abroad.svg" },
                     { "name": "ROI Calculator", "icon": "/tools/our-tools/roi-calculator.svg" },
-                    { "name": "Future Earnings Calculator", "icon": "/tools/our-tools/future-earnings.svg" }
+                    { "name": "Estimate Future Earnings", "icon": "/tools/our-tools/future-earnings.svg" }
                 ]
             }
         ]

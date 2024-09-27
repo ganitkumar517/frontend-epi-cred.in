@@ -11,9 +11,9 @@ export default function Services() {
     const navigate = useRouter();
 
     return (
-        <div className='mt-12 lg:pr-36 pb-10 lg:block flex justify-center items-center w-full flex-col'>
+        <div className='mt-12 xl:pr-36 pb-10 lg:block flex justify-center items-center w-full flex-col'>
             <div className='text-2xl font-bold'>Services offered by us</div>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-4 gap-y-8 mt-11 wow animate__animated animate__fadeInUp">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-4 gap-y-8 mt-11 wow animate__animated animate__fadeInUp">
                 {ServicesData.map((card, index) => (
                     <div key={card.id} >
                         {card.label === "Abroad Education Loan" ? (

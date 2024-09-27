@@ -149,6 +149,18 @@ select {
   background-clip: padding-box, border-box;
 }
 
+.custom-shadow-hover {
+  box-shadow: 21px 27px 50px -8px #D8E3F5;
+}
+
+.card {
+  transition: box-shadow 0.3s ease-in-out;
+}
+
+.card:hover {
+  box-shadow: 21px 27px 50px -8px #D8E3F5;
+}
+
 .MuiPaper-root.MuiAccordion-root::before {
   display: none;
 }
@@ -296,4 +308,42 @@ a.toc-link {
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+.golden-button {
+  background: linear-gradient(90.05deg, #FFC727 1.25%, #AA8F44 37.18%, #C8A337 61.62%, #CAA230 85.84%, #946E00 109.45%);
+}
+
+
+/* footer content responsive in tablet and mobile */
+@media (min-width: 600px) {
+  .social-media-div {
+    display: block;
+  }
+}
+
+@media (max-width: 599px) {
+  .social-media-div {
+    display: none;
+  }
+}
+
+
+@media (min-width: 600px) {
+  .tools-div {
+    display: none;
+  }
+}
+
+@media (max-width: 599px) {
+  .tools-div {
+    display: flex;
+  }
+}
+
+@media (max-width: 375px) {
+  .nav-apply-now-button {
+    font-size: 14px;
+    width: 5rem;
+  }
 }

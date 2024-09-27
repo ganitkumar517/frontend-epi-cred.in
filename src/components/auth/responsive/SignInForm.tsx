@@ -143,7 +143,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
                 onSubmit={handleSubmit}
             >
                 {({ errors, touched, isSubmitting }) => (
-                    <Form className="">
+                    <Form className="h-screen overflow-scroll scroll-hide flex flex-col justify-center items-center">
                         <div className="flex flex-col gap-6 w-[390px] scale-75">
                             <div className="flex flex-col gap-6 text-center">
                                 <div className="text-[#525252] flex flex-col gap-3">

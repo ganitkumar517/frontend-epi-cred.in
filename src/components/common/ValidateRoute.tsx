@@ -43,7 +43,7 @@ const ValidateRoute = ({ children }: { children: React.ReactNode }) => {
             }
             setAuthorizing(false); // Ensure to stop authorizing on error
         }
-    }, [accessToken, isFooterItem, router]);
+    }, [accessToken, isFooterItem, router, path]);
 
     if (authorizing) {
         return (

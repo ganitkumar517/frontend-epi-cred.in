@@ -48,10 +48,10 @@ export default function CurrencyConverter() {
     return (
         <div className='mt-8'>
 
-            <div className='px-20   '>
-                <div className=' py-20 px-7  bg-[#FFFFFF] rounded-xl shadow-current' >
+            <div className='md:px-20 px-6  '>
+                <div className=' py-20 px-7  bg-[#FFFFFF] rounded-xl ' style={{ boxShadow: '4px 4px 48px 6px #407BFF29' }} >
                     <form onSubmit={handleConvert}>
-                        <div className='flex justify-between items-center gap-10'>
+                        <div className='flex lg:flex-row flex-col lg:justify-between justify-center items-center md:gap-10 gap-4'>
                             <div className='w-full text-start'>
                                 <label>From</label>
                                 <Select
@@ -95,17 +95,17 @@ export default function CurrencyConverter() {
                                 />
                             </div>
                         </div>
-                        <div className='text-base text-start mb-2 h-20 flex items-center'>
+                        <div className='lg:text-base text-sm lg:text-start text-center mb-2 h-20 flex items-center'>
                             {conversionResult && <div className='text-lg font-bold'>{conversionResult?.convertedAmount + " " + conversionResult?.to}</div>}
                         </div>
-                        <div className='flex justify-between text-sm mt-4'>
-                            <div>
-                                <div className='flex items-center gap-2'>
+                        <div className='flex lg:flex-row flex-col lg:justify-between justify-center items-center text-xs md:text-sm mt-4 gap-6'>
+                           
+                                <div className='flex items-center gap-2 lg:order-1 order-2'>
                                     <InfoIcon className='text-[#4479CE]' />
                                     <span>We use live exchange rates for conversion. These rates may change from time to time.</span>
                                 </div>
-                            </div>
-                            <Button type="submit" variant="contained" color="primary" className='shin bg-custom-effect p-2 w-[180px] rounded-10  text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom'>
+                            
+                            <Button type="submit" variant="contained" color="primary" className='shin bg-custom-effect lg:order-2 order-1 p-2 w-[180px] rounded-10  text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom'>
                                 Convert Value
                             </Button>
                         </div>

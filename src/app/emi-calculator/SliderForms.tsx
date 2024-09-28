@@ -145,7 +145,7 @@ export default function LoanTenureSlider({ setEmiResult, buttonLabel }: LoanTenu
     <div className="space-y-16">
 
       <ThemeProvider theme={theme}>
-        <Box sx={{ width: 880 }} className="p-4 items-center">
+        <Box  className="p-4 items-center">
           <div className="flex justify-between items-center mb-4">
             <label htmlFor="loan-tenure" className="mr-4 text-lg font-bold">Course Duration</label>
             <TextField
@@ -155,7 +155,7 @@ export default function LoanTenureSlider({ setEmiResult, buttonLabel }: LoanTenu
               onChange={courseDurationHandleInputChange}
               variant="outlined"
               size="small"
-              className="w-60 h-[48px]"
+              className="md:w-60 w-40 h-[48px]"
               inputProps={{
                 min: 6,
                 max: 72,
@@ -180,7 +180,7 @@ export default function LoanTenureSlider({ setEmiResult, buttonLabel }: LoanTenu
       </ThemeProvider>
       {/* // loan Amount // */}
       <ThemeProvider theme={theme}>
-        <Box sx={{ width: 880 }} className="p-4 items-center">
+        <Box  className="p-4 items-center">
           <div className="flex justify-between items-center mb-4">
             <label htmlFor="loan-amount" className="mr-4 text-lg font-bold">Loan amount</label>
             <TextField
@@ -190,7 +190,7 @@ export default function LoanTenureSlider({ setEmiResult, buttonLabel }: LoanTenu
               onChange={amounthandleInputChange}
               variant="outlined"
               size="small"
-              className="w-60 "
+              className="md:w-60 w-40"
               inputProps={{
                 min: 100000,
                 max: 50000000,
@@ -217,7 +217,7 @@ export default function LoanTenureSlider({ setEmiResult, buttonLabel }: LoanTenu
       {/* // Interest rate // */}
 
       <ThemeProvider theme={theme}>
-        <Box sx={{ width: 880 }} className="p-4 items-center">
+        <Box  className="p-4 items-center">
           <div className="flex justify-between items-center mb-4">
             <label htmlFor="Interest-rate" className="mr-4 text-lg font-bold">Interest rate</label>
             <TextField
@@ -227,7 +227,7 @@ export default function LoanTenureSlider({ setEmiResult, buttonLabel }: LoanTenu
               onChange={ratehandleInputChange}
               variant="outlined"
               size="small"
-              className="w-60"
+              className="md:w-60 w-40"
               inputProps={{
                 min: 8,
                 max: 20,
@@ -254,7 +254,7 @@ export default function LoanTenureSlider({ setEmiResult, buttonLabel }: LoanTenu
       {/* // loan Tenure // */}
 
       <ThemeProvider theme={theme}>
-        <Box sx={{ width: 880 }} className="p-4 items-center">
+        <Box  className="p-4 items-center">
           <div className="flex justify-between items-center mb-4">
             <label htmlFor="loan-tenure" className="mr-4 text-lg font-bold">Loan tenure</label>
             <TextField
@@ -264,7 +264,7 @@ export default function LoanTenureSlider({ setEmiResult, buttonLabel }: LoanTenu
               onChange={tenurehandleInputChange}
               variant="outlined"
               size="small"
-              className="w-60 h-[48px]"
+              className="md:w-60 w-40 h-[48px]"
               inputProps={{
                 min: 6,
                 max: 72,
@@ -289,15 +289,15 @@ export default function LoanTenureSlider({ setEmiResult, buttonLabel }: LoanTenu
       </ThemeProvider>
 
       <ThemeProvider theme={theme}>
-        <Box sx={{ width: 880 }} className="p-4 ">
+        <Box  className="p-4 ">
           <div className="flex justify-between items-center">
-            <p className="text-[20px] font-sarabun">Will you be paying anything during the moratorium period<br /> (course duration plus the grace period)?</p>
+            <p className="md:text-xl text-lg font-sarabun">Will you be paying anything during the moratorium period (course duration plus the grace period)?</p>
             <Select
               value={moratoriumPeriodPayment}
               onChange={handleChange}
               variant="outlined"
               size="small"
-              className="w-60 h-[48px]"
+              className="md:w-60 w-40 h-[48px]"
               inputProps={{
                 'aria-label': 'Select an option',
               }}
@@ -323,15 +323,15 @@ export default function LoanTenureSlider({ setEmiResult, buttonLabel }: LoanTenu
       )}
 
       <ThemeProvider theme={theme}>
-        <Box sx={{ width: 880 }} className="p-4 ">
+        <Box className="p-4 ">
           <div className="flex justify-between items-center">
-            <p className="text-[20px] font-sarabun">Grace Period: How many months after your course you will<br /> start paying EMI?</p>
+            <p className="md:text-xl text-lg font-sarabun">Grace Period: How many months after your course you will start paying EMI?</p>
             <Select
               value={gracePeriod}
               onChange={handleChange1}
               variant="outlined"
               size="small"
-              className="w-60 h-[48px]"
+              className="md:w-60 w-40 h-[48px]"
               inputProps={{
                 'aria-label': 'Select an option',
               }}

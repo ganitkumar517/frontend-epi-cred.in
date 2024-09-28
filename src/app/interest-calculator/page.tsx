@@ -25,8 +25,6 @@ const Page = () => {
         <div className='home-page'>
           <Banner title={<>Interest Calculator</>}
             description={<>This is an Interest Calculator for the easy calculation of loan interest. </>}
-            width="230px"
-            height="300px"
             imageSrc="/calculator/interest-calculator.svg"
           />
           <div className="flex flex-col justify-center items-center py-18 pb-32">

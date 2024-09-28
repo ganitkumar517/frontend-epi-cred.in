@@ -93,18 +93,21 @@ const FinalTab: React.FC<FinalTabProps> = ({ costData, step }) => {
 
   return (
     <div className="font-montserrat">
+      <div className="sm:py-10 lg:py-0">
+
+      <CalculatorDialogue costData={costData?.data} step={step} />
+      </div>
       <div
-        className="flex flex-row justify-between gap-12 p-4 rounded-[12px]"
+        className="flex md:flex-row flex-col justify-between md:gap-12 p-4 rounded-[12px]"
         style={{ backgroundColor: "rgba(227, 71, 49, 0.09)" }}
       >
-        <CalculatorDialogue costData={costData?.data} step={step} />
-        <div className="flex flex-col gap-6 w-[40%] p-4 ">
-          <p className="font-bold text-xl my-6">
+        <div className="flex flex-col sm:gap-6 md:w-[40%] p-4 ">
+          <p className="font-bold sm:text-xl sm:my-6">
             Cost of studying in abroad (Monthly)
           </p>
           <ul>
             {constants.values.map((item, index) => (
-              <li key={index} className="my-8 cursor-pointer">
+              <li key={index} className="sm:my-8 my-5 cursor-pointer">
                 <span
                   className="p-1 px-4 rounded-lg mr-2"
                   style={{ backgroundColor: constants.colors[index] }}
@@ -114,7 +117,7 @@ const FinalTab: React.FC<FinalTabProps> = ({ costData, step }) => {
             ))}
           </ul>
         </div>
-        <div className="flex flex-col justify-center align-middle gap-6 w-[55%] p-4 my-10">
+        <div className="flex flex-col justify-center align-middle sm:gap-6 md:w-[55%] p-4 md:my-10">
           {/* // Chart */}
           <ReactECharts option={chartOption} />
         </div>

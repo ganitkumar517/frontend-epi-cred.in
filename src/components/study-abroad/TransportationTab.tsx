@@ -81,21 +81,21 @@ const TransportationTab: React.FC<{
 
   return (
     <div className="font-montserrat">
-      <h5 className="text-3xl font-bold mb-12">Transportation</h5>
+      <h5 className="sm:text-3xl text-xl font-bold sm:mb-12 mb-6">Transportation</h5>
       <div className="flex flex-col gap-12">
         <CalculatorDialogue step={0} costData={costData?.data} />
         <div className="flex flex-col gap-6">
-          <p className="font-bold text-xl text-[#02347D]">
+          <p className="font-bold sm:text-xl text-[#02347D]">
             What would be your regular modes of commute to your University?
           </p>
-          <div className="grid grid-cols-2 gap-4 max-w-[1000px]">
+          <div className="md:grid md:grid-cols-2 gap-4 space-y-6 sm:space-y-0 lg:max-w-[1000px]">
             {/* rendering every option for transportation here */}
             {transportationOptions.map((option, index) => (
-              <div key={index} className="p-10 rounded-lg">
+              <div key={index} className="lg:p-10 rounded-lg">
                 <Image
                   src={option.image}
                   alt={`image-${option.label.toLowerCase()}`}
-                  className="w-full h-[208px] rounded-md mb-2"
+                  className="w-full sm:h-[208px] rounded-md mb-2"
                 />
                 <p className="font-montserrat text-base font-bold leading-[30px] pl-1 mb-2 text-[#02347D] flex">
                   {option.label}{" "}

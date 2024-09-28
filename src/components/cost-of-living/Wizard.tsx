@@ -21,6 +21,7 @@ import TransportationTab from "./TransportationTab";
 import MiscellaneousTab from "./MiscellaneousTab";
 import FinalTab from "./FinalTab";
 import { useCalculateCostMutation } from "@/store/api/toolsApi";
+import MobileCalculatorDialogue from "./MobileCalculatorDialogue";
 
 const ColorlibConnector = styled(StepConnector)(({ theme }) => ({
   [`&.${stepConnectorClasses.alternativeLabel}`]: {
@@ -171,8 +172,10 @@ export default function Wizard() {
   };
 
   return (
-    <div className="bg-white py-14 pr-40 ml-28 mr-12">
+    <div className="bg-white py-14 lg:pr-40  xl:ml-28 md:ml-20  ml-5  lg:ml-12 mr-12">
       <Stack sx={{ width: "100%" }} spacing={4}>
+        <div className="md:w-[600px] xl:w-full lg:w-[750px]  hidden sm:block ">
+
         <Stepper
           alternativeLabel
           activeStep={activeStep}
@@ -195,7 +198,8 @@ export default function Wizard() {
             </Step>
           ))}
         </Stepper>
-        <div className="px-24">
+        </div>
+        <div className="lg:px-20 pl-9 sm:px-12 md:pl-0">
           <StepContent
             step={activeStep}
             setPayload={setPayload}
@@ -203,16 +207,20 @@ export default function Wizard() {
             setLocation={setLocation}
           />
         </div>
-        <Stack direction="row" spacing={2} className="px-24 pt-20">
-          <Button
+        <div className="lg:hidden block">
+          < MobileCalculatorDialogue costData={costData?.data} activeStep={activeStep} handleBack={handleBack} handleNext={handleNext} steps={steps} step={0} />
+        </div>
+        <div className="hidden lg:block">
+        <Stack direction="row" spacing={2} className="lg:px-24 pt-20 lg:flex hidden  flex-col justify-center items-center lg:justify-start">
+          <button
             color="inherit"
             onClick={handleBack}
-            variant="outlined"
-            className={`border border-gradient rounded-10 text-gradient text-gradient ${activeStep === 0 ? "hidden" : ""
+            
+            className={`border border-gradient rounded-10 py-1 px-5   ${activeStep === 0 ? "hidden" : ""
               }`}
           >
-            <ArrowLeftIcon />
-          </Button>
+            <ArrowLeftIcon className='text-gradient' />
+          </button>
           <Button
             variant="contained"
             color="primary"
@@ -224,6 +232,7 @@ export default function Wizard() {
             <ArrowRightIcon />
           </Button>
         </Stack>
+        </div>
       </Stack>
     </div>
   );

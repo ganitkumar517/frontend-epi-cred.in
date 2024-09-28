@@ -44,7 +44,7 @@ const GpaCalculator: React.FC = () => {
             );
         }
         return (
-            <div className="lg:w-1/2 mx-10">
+            <div className="lg:w-1/2  sm:mx-10">
                 <div className='flex justify-between border-gradient mb-2 px-3 py-4 text-start font-sarabun w-full'>
                     <div>4-point Grading Scale Chart</div>
                     <ArrowDropDown />
@@ -57,7 +57,7 @@ const GpaCalculator: React.FC = () => {
     };
 
     return (
-        <div className='flex flex-col gap-10 mx-9'>
+        <div className='flex flex-col gap-10 sm:mx-9 mx-4'>
 
             <div className="flex flex-col lg:flex-row justify-between gap-6">
                 <div className="flex flex-col gap-2 font-sarabun lg:w-1/2">

@@ -42,8 +42,8 @@ const Summary: React.FC<SummaryProps> = ({ needToBuyCount, ownedCount, totalItem
   };
 
   return (
-    <div className="w-full max-w-sm md:max-w-3xl xl:max-w-sm flex items-start flex-col gap-8 max-xl:mx-auto">
-      <div className="p-6 border border-gray-200 rounded-3xl w-[350px] group transition-all duration-500 hover:border-gray-400">
+    <div className="w-full lg:px-0 px-6 max-w-sm md:max-w-3xl xl:max-w-sm flex items-start flex-col gap-8 max-xl:mx-auto">
+      <div className="p-6 border border-gray-200 rounded-3xl w-full  lg:w-[350px] group transition-all duration-500 hover:border-gray-400">
         <h2 className="font-bold text-[20px] leading-10 text-[#0F0D1C]">Summary</h2>
         <div className="py-6 border-b border-gray-200">
           <div className="flex items-center justify-between gap-4 mb-5">
@@ -70,13 +70,13 @@ const Summary: React.FC<SummaryProps> = ({ needToBuyCount, ownedCount, totalItem
         </div>
         <div className="flex flex-col items-center justify-center">
           <button
-            className="shin bg-custom-effect p-2 w-full rounded-10 my-3 text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom"
+            className="shin bg-custom-effect p-2 w-full h-[40px] rounded-10 my-3 text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom"
             onClick={exportPDF}
           >
             Export list
           </button>
           <button
-            className='border-gradient p-2 w-full rounded-10'
+            className='border-gradient p-2 w-full h-[40px]   rounded-10'
             onClick={onReset}
           >
             <div className='text-gradient font-bold'>

@@ -7,6 +7,7 @@ import UG from "../../../public/study-abroad/ProgramDetails/UG.svg";
 import PG from "../../../public/study-abroad/ProgramDetails/PG.svg";
 import { Autocomplete, TextField } from "@mui/material";
 import { useStudyAbroadProgramListMutation } from "@/store/api/toolsApi";
+import MobileCalculatorDialogue from "./MobileCalculatorDialogue";
 
 interface ProgramDetailsTabProps {
   programListPayload: any;
@@ -117,11 +118,14 @@ const ProgramDetailsTab: React.FC<ProgramDetailsTabProps> = ({
       <h5 className="text-3xl font-bold mb-12">Program Details</h5>
       <div className="flex flex-col gap-12">
         <CalculatorDialogue step={0} costData={costData?.data} />
+    
+
+
         <div className="flex flex-col gap-6">
           <p className="font-bold text-xl text-[#02347D]">Select your program level</p>
-          <div className="flex justify-start">
+          <div className="flex sm:flex-row flex-col justify-center gap-5 sm:gap-0 sm:justify-start">
             <div
-              className={`border rounded-10 p-2 w-52 h-52 text-center flex justify-between flex-col shrink-0 cursor-pointer  mr-16 ${programLevel === "UG" ? "border-gradient" : "border-[e6e6e6]"
+              className={`border rounded-10 p-2 sm:w-52 w-60 sm:h-52 h-56  text-center flex justify-between flex-col shrink-0 cursor-pointer  mr-16 ${programLevel === "UG" ? "border-gradient" : "border-[e6e6e6]"
                 }`}
               onClick={() => handleSelectBranch("UG")}
             >
@@ -130,12 +134,12 @@ const ProgramDetailsTab: React.FC<ProgramDetailsTabProps> = ({
                 alt="UG"
                 width={202}
                 height={202}
-                className="rounded-10 h-[160px] w-[202px]"
+                className="rounded-10 sm:h-[160px] sm:w-[202px] w-full"
               />
               <span className="font-semibold">UG</span>
             </div>
             <div
-              className={`border rounded-10 p-2 w-52 h-52 text-center flex justify-between flex-col shrink-0 cursor-pointer  ${programLevel === "PG" ? "border-gradient" : "border-[e6e6e6]"
+              className={`border rounded-10 p-2 sm:w-52  w-60 sm:h-52 h-56 text-center flex justify-between flex-col shrink-0 cursor-pointer  ${programLevel === "PG" ? "border-gradient" : "border-[e6e6e6]"
                 }`}
               onClick={() => handleSelectBranch("PG")}
             >
@@ -144,7 +148,7 @@ const ProgramDetailsTab: React.FC<ProgramDetailsTabProps> = ({
                 alt="PG"
                 width={202}
                 height={202}
-                className="rounded-10 h-[160px] w-[202px]"
+                className="rounded-10 sm:h-[160px] sm:w-[202px] w-full"
               />
               <span className="font-semibold">PG</span>
             </div>
@@ -152,8 +156,8 @@ const ProgramDetailsTab: React.FC<ProgramDetailsTabProps> = ({
         </div>
         <div className="flex flex-col gap-6">
           <p className="font-bold text-xl text-[#02347D]">Name and Duration</p>
-          <div className="flex justify-start">
-            <div className="mr-16">
+          <div className="flex sm:flex-row flex-col sm:gap-0 gap-4 justify-start">
+            <div className="lg:mr-16 mr-12">
               <p className="font-bold text-md mb-3 text-[#4479CE]">
                 Program Name
               </p>
@@ -219,9 +223,9 @@ const ProgramDetailsTab: React.FC<ProgramDetailsTabProps> = ({
             placeholder="$ 1200"
             min={0}
             onChange={(e) => setProgramFee(parseInt(e.target.value))}
-            className="w-[350px] p-3 border-2 rounded-2xl border-[#E6E6E6]"
+            className="sm:w-[350px] w-[300px] p-3 border-2 rounded-2xl border-[#E6E6E6]"
           />
-        </div>
+        </div> 
       </div>
     </div>
   );

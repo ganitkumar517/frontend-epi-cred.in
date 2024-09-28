@@ -4,32 +4,36 @@ import React from 'react';
 interface BannerProps {
   title: React.ReactNode;
   description: React.ReactNode;
-  width?: string;
-  height?: string;
-  imageSrc: string; // Use a string to pass the path of the SVG image
+  imageSrc: string;
 }
 
-const Banner: React.FC<BannerProps> = ({ title, description, imageSrc, width = '100%', height = 'auto' }) => {
+const Banner: React.FC<BannerProps> = ({ title, description, imageSrc}) => {
   return (
     <div
-      className="bg-white flex flex-col  py-10"
-      style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}
+      className="bg-white flex flex-col py-10"
+      style={{backgroundImage:"url('/image/HowItWorkBackground.svg')"}}
     >
-      <div className="flex justify-center gap-10">
+      <div className="flex justify-center gap-10 md:px-2 px-4">
         <div className="space-y-5 mt-5">
-          <h1 className="font-bold text-6xl text-gradient text-gradient">
+          <h1 className="font-bold lg:text-6xl sm:text-4xl text-2xl text-gradient text-gradient">
             {title}
           </h1>
-          <p className="text-normal text-[24px]">
+          <p className="lg:text-2xl sm:text-lg text-sm">
             {description}
           </p>
         </div>
         <Image
           src={imageSrc}
           alt="flag"
-          style={{ width, height }}
-          height={350}
-          width={250}
+          width={500}
+          height={500}
+          className="
+              w-28 h-28
+              sm:w-56 sm:h-56
+              md:w-64 md:h-64
+              lg:w-72 lg:h-72
+              xl:w-80 xl:h-80
+            "
         />
       </div>
     </div>

@@ -73,7 +73,7 @@ export default function GpaCalculatorOther({ placeholder, type }: any) {
             <div className='flex flex-col sm:flex-row justify-center sm:justify-between'>
                 <Edialog value={result ?? 0}>
                     <button
-                        className={`  shin bg-custom-effect   mr-8 text-white  wow animate__animated animate__fadeInUp hover:scale-105 transition-custom border-gray-300 w-full sm:w-[200px] p-3 rounded-[5px] mt-4 sm:mt-0 font-semibold   ${!gpa ? 'cursor-not-allowed' : ''}`}
+                        className={`  shin bg-custom-effect   sm:mr-8 text-white  wow animate__animated animate__fadeInUp hover:scale-105 transition-custom border-gray-300 w-full sm:w-[200px] p-3 rounded-[5px] mt-4 sm:mt-0 font-semibold   ${!gpa ? 'cursor-not-allowed' : ''}`}
                         onClick={calculateGPA}
                         disabled={!gpa}
                         type='submit'

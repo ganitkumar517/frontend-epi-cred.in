@@ -120,7 +120,7 @@ const Eaccordion: React.FC<EaccordionProps> = ({ title, children, index }) => {
             setGpa(null);
         } else {
             const gpaValue = totalGradePoints / totalCredits;
-            setGpa(gpaValue.toFixed(2)); // Store GPA as a string with two decimal places
+            setGpa(gpaValue.toFixed(2)); 
         }
     };
     const isAllowedCalculate = semesters.every(semester =>
@@ -155,7 +155,7 @@ const Eaccordion: React.FC<EaccordionProps> = ({ title, children, index }) => {
                         </div>
                     </AccordionSummary>
                     <AccordionDetails>
-                        <Typography className='w-[720px] '>
+                        <Typography className='sm:w-full'>
                             <GradeTable
                                 headers={headers}
                                 initialData={semester.data.map(course => ({ credits: course.credits, grade: course.grade }))}

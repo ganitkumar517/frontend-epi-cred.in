@@ -17,6 +17,7 @@ import PrivateApartmentIcon from "../../../public/coast-of-living/accommodation/
 import OtherApartmentIcon from "../../../public/coast-of-living/accommodation/ri_community-fill.svg";
 
 import CalculatorDialogue from "./CalculatorDialogue";
+import MobileCalculatorDialogue from "./MobileCalculatorDialogue";
 
 // Interface for accomodation card component
 interface AccommodationCardProps {
@@ -40,7 +41,7 @@ const AccommodationCard: React.FC<AccommodationCardProps> = ({
 }) => (
   <div
     className={`border ${selected ? "border-gradient" : "border-[#E6E6E6]"
-      } rounded-10 p-2 w-52 text-center flex justify-between flex-col shrink-0 py-3 relative cursor-pointer overflow-hidden`}
+      } rounded-10 p-2 md:w-52 sm:w-60 w-72  text-center flex justify-between flex-col shrink-0 py-3 relative cursor-pointer overflow-hidden`}
     onClick={
       title === "Shared Apartments" || title === "Private Apartments"
         ? () => { }
@@ -50,9 +51,9 @@ const AccommodationCard: React.FC<AccommodationCardProps> = ({
     <Image
       src={imageSrc}
       alt={title}
-      className="rounded-10 h-[160px] w-[202px]"
+      className="rounded-10 md:h-[160px] md:w-[202px] w-full "
     />
-    <span className="font-bold flex gap-2 items-center text-[13px] my-2 text-[#02347D]">
+    <span className="font-bold flex gap-2 items-center text-sm my-2 text-[#02347D]">
       <Image src={iconSrc} alt={`${title} icon`} /> {title}
     </span>
     <div className="text-[10px] mb-16 text-start">{details}</div>
@@ -85,7 +86,7 @@ const LocationOption: React.FC<LocationOptionProps> = ({
       } rounded-10 p-4 w-[350px] text-center flex flex-col gap-2 cursor-pointer`}
     onClick={onClick}
   >
-    <span className="text-base text-[#02347D]">
+    <span className="text-sm text-[#02347D]">
       <LocationIcon className="text-[#4479CE]" /> {title}
     </span>
     <hr />
@@ -148,13 +149,18 @@ const AccommodationTab: React.FC<{ setPayload: React.Dispatch<React.SetStateActi
   };
 
   return (
-    <div className="font-montserrat">
+    
+
+    <div className="font-montserrat ">
       <h5 className="text-3xl font-bold mb-12">Accommodation</h5>
       <div className="flex flex-col gap-10">
+        
         <CalculatorDialogue step={0} costData={costData?.data} />
+       
+
         <div className="flex flex-col gap-6">
           <p className="font-bold text-xl text-[#02347D]">Accommodation Type</p>
-          <div className="flex flex-nowrap gap-8 py-4 overflow-x-auto">
+          <div className="flex lg:gap-8 sm:gap-20 gap-6 py-4 lg:flex-nowrap flex-wrap lg:overflow-x-auto sm:pl-10 lg:pl-0 ">
             <AccommodationCard
               imageSrc={OnCampusImage}
               iconSrc={OnCampusIcon}
@@ -183,7 +189,7 @@ const AccommodationTab: React.FC<{ setPayload: React.Dispatch<React.SetStateActi
                     Sharing a house or apartment with non-relatives.
                   </li>
                   <div className="grid grid-cols-2 gap-2">
-                    <div className="text-[8px] flex justify-evenly align-middle">
+                    <div className="text-xs md:text-[10px] flex justify-evenly align-middle">
                       <input
                         type="radio"
                         name="roommates"
@@ -201,7 +207,7 @@ const AccommodationTab: React.FC<{ setPayload: React.Dispatch<React.SetStateActi
                       />{" "}
                       1 Roommate
                     </div>
-                    <div className="text-[8px] flex justify-evenly align-middle">
+                    <div className=" text-xs md:text-[10px] flex justify-evenly align-middle">
                       <input
                         type="radio"
                         name="roommates"
@@ -219,7 +225,7 @@ const AccommodationTab: React.FC<{ setPayload: React.Dispatch<React.SetStateActi
                       />{" "}
                       2 Roommates
                     </div>
-                    <div className="text-[8px] flex justify-evenly align-middle">
+                    <div className="text-xs md:text-[10px] flex justify-evenly align-middle">
                       <input
                         type="radio"
                         name="roommates"
@@ -237,7 +243,7 @@ const AccommodationTab: React.FC<{ setPayload: React.Dispatch<React.SetStateActi
                       />{" "}
                       3 Roommates
                     </div>
-                    <div className="text-[8px] flex justify-evenly align-middle">
+                    <div className="text-xs md:text-[10px] flex justify-evenly align-middle">
                       <input
                         type="radio"
                         name="roommates"
@@ -278,7 +284,7 @@ const AccommodationTab: React.FC<{ setPayload: React.Dispatch<React.SetStateActi
                     cooking areas.
                   </li>
                   <div className="grid grid-cols-2 gap-2">
-                    <div className="text-[8px] flex justify-evenly align-middle">
+                    <div className="text-xs  md:text-[10px] flex justify-evenly align-middle">
                       <input
                         type="radio"
                         name="apartmentType"
@@ -296,7 +302,7 @@ const AccommodationTab: React.FC<{ setPayload: React.Dispatch<React.SetStateActi
                       />{" "}
                       Studio
                     </div>
-                    <div className="text-[8px] flex justify-evenly align-middle">
+                    <div className="text-xs  md:text-[10px] flex justify-evenly align-middle">
                       <input
                         type="radio"
                         name="apartmentType"
@@ -311,7 +317,7 @@ const AccommodationTab: React.FC<{ setPayload: React.Dispatch<React.SetStateActi
                       />{" "}
                       1 BHK
                     </div>
-                    <div className="text-[8px] flex justify-evenly align-middle">
+                    <div className="text-xs  md:text-[10px] flex justify-evenly align-middle">
                       <input
                         type="radio"
                         name="apartmentType"
@@ -326,7 +332,7 @@ const AccommodationTab: React.FC<{ setPayload: React.Dispatch<React.SetStateActi
                       />{" "}
                       2 BHK
                     </div>
-                    <div className="text-[8px] flex justify-evenly align-middle">
+                    <div className="text-xs  md:text-[10px] flex justify-evenly align-middle">
                       <input
                         type="radio"
                         name="apartmentType"
@@ -376,7 +382,7 @@ const AccommodationTab: React.FC<{ setPayload: React.Dispatch<React.SetStateActi
           <p className="font-bold text-xl text-[#02347D]">
             Where would you like to live?
           </p>
-          <div className="flex  gap-10 ">
+          <div className="flex lg:flex-nowrap flex-wrap gap-10 sm:pl-10 lg:pl-0">
             <LocationOption
               title="Within City Center"
               distance="Under 3 miles"
@@ -422,6 +428,7 @@ const AccommodationTab: React.FC<{ setPayload: React.Dispatch<React.SetStateActi
         </div>
       </div>
     </div>
+    
   );
 };
 

@@ -26,7 +26,6 @@ const ValidateRoute = ({ children }: { children: React.ReactNode }) => {
         try {
             // Start authorization check
             setAuthorizing(true);
-            console.log(path, accessToken, path.includes('auth') && !!accessToken, "this is check ")
             // Handle dashboard and auth redirections based on the token
             if (path.includes('dashboard') && !accessToken) {
                 setAuthorizing(true);
@@ -45,7 +44,7 @@ const ValidateRoute = ({ children }: { children: React.ReactNode }) => {
             }
             setAuthorizing(false); // Ensure to stop authorizing on error
         }
-    }, [accessToken, isFooterItem, router]);
+    }, [accessToken, isFooterItem, router, path]);
 
     if (authorizing) {
         return (

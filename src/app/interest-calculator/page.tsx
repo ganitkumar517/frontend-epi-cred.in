@@ -27,12 +27,13 @@ const Page = () => {
             description={<>This is an Interest Calculator for the easy calculation of loan interest. </>}
             imageSrc="/calculator/interest-calculator.svg"
           />
-          <div className="flex flex-col justify-center items-center py-18 pb-32">
+         <div className="flex lg:flex-row flex-col lg:justify-between lg:mx-20   gap-4 items-start pt-10  ">
+            <SliderForms setEmiResult={setEmiResult}  />
+         
 
-            <SliderForms setEmiResult={setEmiResult} buttonLabel="Calculate Interest" />
+            {emiResult && <Results type="interest" emiResult={emiResult} />}
           </div>
-          {emiResult && <Results type="interest" emiResult={emiResult} />}
-        </div>
+          </div>
         <Footer />
       </Nav>
     </div>

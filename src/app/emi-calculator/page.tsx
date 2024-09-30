@@ -22,13 +22,12 @@ const Page = () => {
       <Nav>
         <div className='home-page'>
           <Banner title={<>EMI Calculator</>}
-            description={<>This is an EMI Calculator for the easy calculation of monthly EMIs.</>}
+            description={<>This is an EMI Calculator for the easy calculation of monthly EMIs</>}
             imageSrc="/calculator/person.svg"
           />
-          <div className="flex flex-col justify-center items-center py-18 pb-32">
-            <SliderForms setEmiResult={setEmiResult} buttonLabel="Calculate EMI" />
-          </div>
-          <div >
+          <div className="flex lg:flex-row flex-col lg:justify-between lg:mx-20  lg:gap-4 gap-4 items-start pt-10  ">
+            <SliderForms setEmiResult={setEmiResult}  />
+         
 
             {emiResult && <Results type="emi" emiResult={emiResult} />}
           </div>

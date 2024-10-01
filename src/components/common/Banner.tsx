@@ -13,7 +13,7 @@ const Banner: React.FC<BannerProps> = ({ title, description, imageSrc}) => {
       className="bg-white flex flex-col py-10"
       style={{backgroundImage:"url('/image/HowItWorkBackground.svg')"}}
     >
-      <div className="flex justify-center gap-10 md:px-2 px-4">
+      <div className="flex justify-between  md:px-28 px-4 items-start">
         <div className="space-y-5 mt-5">
           <h1 className="font-bold lg:text-6xl sm:text-4xl text-2xl text-gradient text-gradient">
             {title}

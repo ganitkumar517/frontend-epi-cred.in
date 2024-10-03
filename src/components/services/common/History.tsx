@@ -1,0 +1,26 @@
+import React from 'react';
+
+// Define the types of the props
+interface HistoryProps {
+  heading: string;
+  highlight: string;
+  description1: string;
+  description2: string;
+}
+
+const History: React.FC<HistoryProps> = ({ heading, highlight, description1, description2 }) => {
+    return (
+        <div className='flex flex-col justify-center items-center pt-8'>
+            <h1 className='text-3xl text-[#3A3A3A] font-bold'>
+                {heading}
+                <span className='text-gradient'> {highlight}</span>
+            </h1>
+            <div className='py-5 px-36'>
+                <p className='text-xl text-[#3A3A3A]'>{description1}</p>
+                <p className='text-xl text-[#3A3A3A] py-4'>{description2}</p>
+            </div>
+        </div>
+    );
+}
+
+export default History;

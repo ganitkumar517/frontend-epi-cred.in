@@ -31,7 +31,7 @@ export default function Page(): JSX.Element {
                 <Bankpage name={bankDetails.name} image={bankDetails.Image} />
                 <About data={bankDetails} />
                 <Types data={bankDetails} />
-                <TypesLoans />
+                {/* <TypesLoans /> */}
                 <Expenses />
                 <Benefits bankName={bankDetails.name} benefits={bankDetails.benefits} />
                 <Eligibility />

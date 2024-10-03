@@ -146,7 +146,7 @@ const LoanInterestGraph = ({ type }: { type: string }) => {
           </div>
           <Bar ref={interestChartRef} data={interestData} options={mirroredOptions} />
         </div>
-        
+
         {/* Conditionally render either courses or countries */}
         <div className=' h-[380px]'>
           <div>

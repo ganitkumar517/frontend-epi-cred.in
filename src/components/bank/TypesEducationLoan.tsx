@@ -29,11 +29,11 @@ export default function Types({ data }: { data: any }) {
   }, [tabs, data])
 
   return (
-    <div className="flex flex-col justify-center items-center space-y-10 mt-20">
-      <h1 className="text-[36px] font-bold text-[#3A3A3A]">
+    <div className="flex flex-col justify-center items-center space-y-10 mt-20 mx-4 lg:mx-36">
+      <h1 className="md:text-[36px] text-2xl text-center font-bold text-[#3A3A3A]">
         Types of Education Loans by {data?.name}
       </h1>
-      <Box sx={{ width: '70%', typography: 'body1', display: 'flex', flexDirection: 'column' }}>
+      <Box sx={{ width: '100%', typography: 'body1', display: 'flex', flexDirection: 'column' }}>
         <TabContext value={value}>
           <Box sx={{ borderBottom: 1, borderColor: 'divider', width: '100%', display: 'flex' }}>
             <TabList
@@ -68,7 +68,7 @@ export default function Types({ data }: { data: any }) {
               <TabPanel key={index} value={tab?.value}>
                 <div className="relative">
                   <Image src={tab?.image} alt="loan type" height={250} width={700} />
-                  <p className="text-gradient text-center w-24 font-bold absolute right-16 top-12">
+                  <p className="text-gradient text-center w-24 font-bold absolute right-3 top-4 md:right-16 md:top-12">
                     {data?.loanInterest}
                   </p>
                 </div>

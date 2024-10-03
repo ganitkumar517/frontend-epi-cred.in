@@ -35,14 +35,18 @@ const expenses = [
 
 const Expenses = () => {
   return (
-    <div className='flex flex-col justify-center items-center  space-y-10 mt-20'>
-      <h1 className='text-3xl font-bold text-black'>Expenses Covered Under Education Loans</h1>
-      <div className='flex justify-center items-start mt-20 gap-20 px-8 text-center'>
+    <div className='flex flex-col justify-center items-center space-y-8 sm:space-y-10 mt-10 sm:mt-20 px-4'>
+      <h1 className='text-2xl sm:text-3xl font-bold text-black text-center'>
+        Expenses Covered Under Education Loans
+      </h1>
+      <div className='grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-10 mt-10 sm:mt-20 text-center'>
         {expenses.map((expense, index) => (
           <div key={index} className='flex flex-col justify-center items-center space-y-3'>
-            <h1 className='text-5xl font-bold' style={{ color: expense.color }}>{expense.percentage}</h1>
-            <p className=' font-bold h-12'>{expense.title}</p>
-            <p className='text-xs '>{expense.description}</p>
+            <h1 className='text-4xl sm:text-5xl font-bold' style={{ color: expense.color }}>
+              {expense.percentage}
+            </h1>
+            <p className='font-bold text-sm sm:text-base h-12'>{expense.title}</p>
+            <p className='text-xs sm:text-sm max-w-[200px]'>{expense.description}</p>
           </div>
         ))}
       </div>

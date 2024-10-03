@@ -20,32 +20,32 @@ export default function FAQ() {
     const [selectEligibilityCategories, setSelectEligibilityCategories] = useState<string>(EligibilityCategories[0]);
 
     return (
-        <div className="mt-20 mb-28">
-            <div className="xl:mb-20 lg:mb-20 mb-6 text-center  wow animate__animated animate__fadeInUp">
-                <Heading startText={"Eligibility criteria for Union Bank Of India "} endText={""} />
+        <div className="mt-10 mb-16 lg:mt-20 lg:mb-28">
+            <div className="mb-6 text-center wow animate__animated animate__fadeInUp">
+                <Heading startText={"Eligibility criteria for Union Bank Of India"} endText={""} />
             </div>
-            <div className="xl:px-20 lg:px-20 px-2.5 xl:text-xl lg:text-xl text-base flex flex-col xl:flex-row lg:flex-row gap-10 justify-center  wow animate__animated animate__fadeInUp">
-                <div className="flex lg:flex-col xl:flex-col lg:justify-normal justify-between md:justify-evenly gap-7 overflow-auto xl:overflow-hidden lg:overflow-hidden xl:max-w-[500px] lg:max-w-[500px] scroll-hide">
+            <div className="px-4 xl:px-20 lg:px-20 flex flex-col xl:flex-row gap-10 justify-center wow animate__animated animate__fadeInUp">
+                {/* Category List */}
+                <div className="flex flex-row xl:flex-col justify-between gap-5 overflow-auto xl:overflow-hidden  xl:max-w-[500px] scroll-hide">
                     {EligibilityCategories.map((ele) => (
                         <div
                             key={ele}
                             className={`${selectEligibilityCategories === ele
                                 ? 'border-gradient font-bold'
                                 : 'border border-secondary-50'
-                                } text-[#3A3A3A] w-full px-4 py-1.5 xl:!rounded-lg lg:!rounded-lg !rounded-full xl:py-4 lg:py-4 xl:max-w-[400px] xl:min-w-[350px]   lg:max-w-[400px] lg:min-w-[320px] text-center cursor-pointer xl:h-16 lg:h-16 wow animate__animated animate__fadeInUp`}
+                                } text-[#3A3A3A] w-full min-w-[350px] px-4 py-2 !rounded-full !xl:rounded-lg xl:py-4 lg:py-4 xl:max-w-[400px] xl:min-w-[350px] text-center cursor-pointer wow animate__animated animate__fadeInUp`}
                             onClick={() => setSelectEligibilityCategories(ele)}
                         >
                             {ele}
                         </div>
                     ))}
                 </div>
-                <div className='border border-gradient  w-[730px] ' style={{
-                    boxShadow: " 0px 16px 48px 0px #6A0EFF29 inset"
-                }}>
+
+                {/* Content */}
+                <div className="w-full max-h-[370px] xl:w-[730px] border border-gradient p-4 rounded-lg" style={{ boxShadow: "0px 16px 48px 0px #6A0EFF29 inset" }}>
                     <EligibilityText data={typedEligibilityData[selectEligibilityCategories]} title={selectEligibilityCategories} />
                 </div>
             </div>
         </div>
     );
 }
-

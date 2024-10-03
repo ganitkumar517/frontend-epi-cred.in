@@ -8,10 +8,11 @@ export const bankData = [
     "servicesProvided": "Student Education Loans, Education Institution Loans",
     "overview": "Auxilio is a NBFC that is known for providing pro-student, pro-parent and pro-educational study abroad loans. It finances education for more than 12000 students in 25 countries. With a strong network of branches and services provided both online and offline, they offer seamless process and rapid disbursement of education loans for students. ",
     "typesOfLoans": {
-      "Secured Loans": ["Collateral is required", "collateral could be in the form of Real estate, such as a home, a plot of land, or a flat. Liquid assets such as government bonds, term insurance, and FDs are also acceptable. ", "11.5 to 12.5"],
-      "Unsecured Loans": ["Collateral Not Required ", "Co-applicant should be blood related", "Financial income of Co-applicant is taken into consideration "],
-      "WithoutCoApplicant": []
+      "Secured Loans": true,
+      "Unsecured Loans": true,
+      "WithoutCoApplicant": false,
     },
+    'loanInterest': '11.5% to 12.5%',
     "interestRate": {},
     "expensesCovered": {
       "Fees for tuition, exams, libraries, and laboratories": "100%",
@@ -42,10 +43,11 @@ export const bankData = [
     "servicesProvided": "Student Loans, Higher Education Loans, Loans For Professionals, Educational Institution Loans, Loan For Skill Enhancement",
     "overview": "One great example of a Non-banking Financial Company (NBFC) is Avanse Financial Services. They provide education loans to students who wish to continue their education overseas or in India. In addition to providing specialized loan options for a variety of programmes and colleges, the organization also strives to streamline and expedite the loan application process. 27,000 pre-approved courses at more than 50 countries are covered by Avanse Financial Services' study abroad education loans, which are available at more than 2000 universities and colleges.",
     "typesOfLoans": {
-      "Secured Loans": ["Collateral is required", "Collateral could be in the form of Real estate, such as a home, a plot of land, or a flat. Liquid assets such as government bonds, term insurance, and FDs are also acceptable."],
-      "Unsecured Loans": ["Collateral Not Required", "Co-applicant should be blood related", "Financial income of Co-applicant is taken into consideration"],
-      "WithoutCoApplicant": ["No information provided"]
+      "Secured Loans": true,
+      "Unsecured Loans": true,
+      "WithoutCoApplicant": false,
     },
+    'loanInterest': '11.5% to 13%',
     "interestRate": {
       "UK": "12.5-13.5%",
       "USA": "12.25-14%",
@@ -85,10 +87,11 @@ export const bankData = [
     "servicesProvided": "Education Loans",
     "overview": "HDFC Credila, one of the top NBFCs in the nation, has assisted thousands of students in realizing their academic goals. The company provides both secured and unsecured loans for students who want to study in foreign countries. With over 14600 colleges in 65 countries covered, HDFC Credila distinguishes itself by offering personalized loan alternatives that are determined by the applicant's course of study and preferred country.",
     "typesOfLoans": {
-      "Secured Loans": ["Collateral is required", "Collateral could be in the form of Real estate, such as a home, a plot of land, or a flat. Liquid assets such as government bonds, term insurance, and FDs are also acceptable.", "10.25 to 12.50"],
-      "Unsecured Loans": ["Collateral Not Required", "Co-applicant should be blood related", "Financial income of Co-applicant is taken into consideration"],
-      "WithoutCoApplicant": ["No information provided"]
+      "Secured Loans": true,
+      "Unsecured Loans": true,
+      "WithoutCoApplicant": false,
     },
+    'loanInterest': '10.25% to 12.50%',
     "interestRate": {
       "UK": "12.5-13%",
       "USA": "11.5-13%",
@@ -129,10 +132,11 @@ export const bankData = [
     "servicesProvided": "Educational Loans, Personal Loans, Merchant Loans, Business Loans",
     "overview": "Incred Finance offers comprehensive education loans for students pursuing studies abroad. With competitive interest rates and flexible repayment options, they ensure seamless financial assistance for tuition fees, living expenses, and other educational costs.",
     "typesOfLoans": {
-      "Secured Loans": ["Collateral is required", "Collateral could be in the form of Real estate, such as a home, a plot of land, or a flat. Liquid assets such as government bonds, term insurance, and FDs are also acceptable.", "11.5 to 13"],
-      "Unsecured Loans": ["Collateral Not Required", "Co-applicant should be blood related", "Financial income of Co-applicant is taken into consideration"],
-      "WithoutCoApplicant": ["No information provided"]
+      "Secured Loans": true,
+      "Unsecured Loans": true,
+      "WithoutCoApplicant": false,
     },
+    'loanInterest': '11.5% to 13%',
     "interestRate": {
       "UK": "12.5-13.5%",
       "USA": "12.25-14%",
@@ -176,10 +180,11 @@ export const bankData = [
     "servicesProvided": "Education Loan, Gold Loan, Credit Card, SBI Loan Against Property",
     "overview": "One of India's biggest lender banks is State Bank of India. It provides student loans with interest rates as low as 8.15% and loan amounts as high as 1.5 crores through specially created programmes. If a student qualifies and satisfies their eligibility criteria, they provide education loans for courses like MBA, Masters, Bachelors, Ph.D., and Vocational courses. Established in 1806, there are five different types of SBI Education Loan Schemes, including SBI education loans for study abroad that come with or without security. The SBI Takeover of Collateralized Education Loan Scheme, SBI Scholar Loan Scheme, SBI Skill Loan Scheme, SBI Student Loan Scheme, and SBI Global Ed-vantage Scheme are the loan schemes provided by the bank for education loan purposes.",
     "typesOfLoans": {
-      "Secured Loans": ["Collateral is required", "Collateral could be in the form of Real estate, such as a home, a plot of land, or a flat. Liquid assets such as government bonds, term insurance, and FDs are also acceptable.", "10.5 to 12"],
-      "Unsecured Loans": ["Collateral Not Required", "Co-applicant should be blood related", "Financial income of Co-applicant is taken into consideration"],
-      "WithoutCoApplicant": ["No information provided"]
+      "Secured Loans": true,
+      "Unsecured Loans": true,
+      "WithoutCoApplicant": false,
     },
+    'loanInterest': '10.5% to 12%',
     "interestRate": {
       "UK": "",
       "USA": "",
@@ -218,10 +223,11 @@ export const bankData = [
     "servicesProvided": "Student Education Loans, Education Institution Loans",
     "overview": "Auxilio is a NBFC that is known for providing pro-student, pro-parent and pro-educational study abroad loans. It finances education for more than 12000 students in 25 countries. With a strong network of branches and services provided both online and offline, they offer seamless process and rapid disbursement of education loans for students. ",
     "typesOfLoans": {
-      "Secured Loans": ["Collateral is required", "collateral could be in the form of Real estate, such as a home, a plot of land, or a flat. Liquid assets such as government bonds, term insurance, and FDs are also acceptable. ", "10.75 to 12.75"],
-      "Unsecured Loans": ["Collateral Not Required ", "Co-applicant should be blood related", "Financial income of Co-applicant is taken into consideration "],
-      "WithoutCoApplicant": []
+      "Secured Loans": true,
+      "Unsecured Loans": true,
+      "WithoutCoApplicant": false,
     },
+    'loanInterest': '10.75% to 12.75%',
     "interestRate": {},
     "expensesCovered": {
       "Fees for tuition, exams, libraries, and laboratories": "100%",
@@ -252,10 +258,11 @@ export const bankData = [
     "servicesProvided": "Student Education Loans, Education Institution Loans",
     "overview": "Auxilio is a NBFC that is known for providing pro-student, pro-parent and pro-educational study abroad loans. It finances education for more than 12000 students in 25 countries. With a strong network of branches and services provided both online and offline, they offer seamless process and rapid disbursement of education loans for students. ",
     "typesOfLoans": {
-      "Secured Loans": ["Collateral is required", "collateral could be in the form of Real estate, such as a home, a plot of land, or a flat. Liquid assets such as government bonds, term insurance, and FDs are also acceptable. ", "11 to 14"],
-      "Unsecured Loans": ["Collateral Not Required ", "Co-applicant should be blood related", "Financial income of Co-applicant is taken into consideration "],
-      "WithoutCoApplicant": []
+      "Secured Loans": false,
+      "Unsecured Loans": true,
+      "WithoutCoApplicant": false,
     },
+    'loanInterest': '11% to 14%',
     "interestRate": {},
     "expensesCovered": {
       "Fees for tuition, exams, libraries, and laboratories": "100%",
@@ -286,10 +293,11 @@ export const bankData = [
     "servicesProvided": "Student Education Loans, Education Institution Loans",
     "overview": "Auxilio is a NBFC that is known for providing pro-student, pro-parent and pro-educational study abroad loans. It finances education for more than 12000 students in 25 countries. With a strong network of branches and services provided both online and offline, they offer seamless process and rapid disbursement of education loans for students. ",
     "typesOfLoans": {
-      "Secured Loans": ["Collateral is required", "collateral could be in the form of Real estate, such as a home, a plot of land, or a flat. Liquid assets such as government bonds, term insurance, and FDs are also acceptable. ", "9.75 to 10.78"],
-      "Unsecured Loans": ["Collateral Not Required ", "Co-applicant should be blood related", "Financial income of Co-applicant is taken into consideration "],
-      "WithoutCoApplicant": []
+      "Secured Loans": true,
+      "Unsecured Loans": true,
+      "WithoutCoApplicant": false,
     },
+    'loanInterest': '9.75% to 10.78%',
     "interestRate": {},
     "expensesCovered": {
       "Fees for tuition, exams, libraries, and laboratories": "100%",

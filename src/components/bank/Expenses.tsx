@@ -8,13 +8,13 @@ const expenses = [
     description: 'Includes all the amount of the tuition fees.',
   },
   {
-    percentage: '75%',
+    percentage: '100%',
     color: '#FF6752',
     title: 'ACCOMMODATION COST',
     description: 'As long as it does not exceed 20% of tuition fees.',
   },
   {
-    percentage: '75%',
+    percentage: '100%',
     color: '#68C877',
     title: 'ACADEMIC SUPPLIES',
     description: 'Cost of purchasing of academic supplies, equipment, and books.',
@@ -26,7 +26,7 @@ const expenses = [
     description: 'Examination, test, and library fees.',
   },
   {
-    percentage: '75,000',
+    percentage: '100%',
     color: '#03A39C',
     title: 'TRAVEL COST',
     description: 'Includes travel expenses like flight tickets, study tours, etc.',

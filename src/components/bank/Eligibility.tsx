@@ -39,9 +39,10 @@ export default function FAQ() {
                         </div>
                     ))}
                 </div>
-                <div className='border border-gradient  w-[730px] ' style={{boxShadow:" 0px 16px 48px 0px #6A0EFF29 inset"
-}}>
-                <EligibilityText data={typedEligibilityData[selectEligibilityCategories]} />
+                <div className='border border-gradient  w-[730px] ' style={{
+                    boxShadow: " 0px 16px 48px 0px #6A0EFF29 inset"
+                }}>
+                    <EligibilityText data={typedEligibilityData[selectEligibilityCategories]} title={selectEligibilityCategories} />
                 </div>
             </div>
         </div>

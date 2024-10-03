@@ -94,10 +94,7 @@ export const navContent = [
                     { "name": "ICICI Bank Study Abroad Loan", "icon": "/vectors/trending-icon.svg" },
                     { "name": "Bank Of Baroda Education Loan", "icon": "/vectors/trending-icon.svg" },
                     { "name": "Prodigy Finance Education Loan", "icon": "/vectors/trending-icon.svg" },
-                    { "name": "Mpower Education Loan", "icon": "/vectors/trending-icon.svg" },
-                    { "name": "CredenC Education Loan", "icon": "/vectors/trending-icon.svg" },
                     { "name": "IDFC Education Loan", "icon": "/vectors/trending-icon.svg" },
-                    { "name": "J&K Bank Education Loan", "icon": "/vectors/trending-icon.svg" },
                     { "name": "Union Bank Of India Education Loan", "icon": "/vectors/trending-icon.svg" }
                 ]
             },

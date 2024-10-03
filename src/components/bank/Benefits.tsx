@@ -8,14 +8,12 @@ interface TextItemProps {
     text: string;
     position: 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right' | 'left' | 'right';
     index: number;
-    list: number[];
+    list: any;
 }
-
 interface CircularLayoutProps {
     benefits: string[]; // List of benefits to be displayed
     bankName: string;   // Name of the bank
 }
-
 const TextItem: React.FC<TextItemProps> = ({ text, position, index, list }) => {
     const positionClasses = {
         'top-left': 'absolute top-1/4 left-0',
@@ -28,29 +26,51 @@ const TextItem: React.FC<TextItemProps> = ({ text, position, index, list }) => {
 
     return (
         <div className={`${positionClasses[position]} z-10`} style={{ boxShadow: list.includes(index) ? '0px 4px 32px 0px #4DFF0C29' : '' }}>
-            <div className={`flex items-center text-start max-w-[200px] p-4 pr-6 ${list.includes(index) ? "bg-custom-effect" : "bg-white"} border rounded-2xl w-64 h-16`}>
+            <div className={` flex items-center text-start  max-w-[210px] p-4 pr-6 ${list.includes(index) ? "bg-custom-effect" : "bg-white"} border  rounded-2xl w-64 h-16`}>
                 <p className={`text-xs ${list.includes(index) ? "text-white" : "text-gray-600"} leading-tight w-32`}>{text}</p>
                 <div className="absolute -right-[10%] top-0 bottom-0">
-                    <Image src={CheckCircle} alt='check-circle-icon' className='w-16 h-16' />
+                    <Image src={CheckCircle} alt='check-circle-icon' className=' w-16 h-16' />
                 </div>
             </div>
         </div>
     );
 };
 
+const TextItemSecond: React.FC<TextItemProps> = ({ text, position, index, list }) => {
+    const positionClasses = {
+        'top-left': 'absolute top-1/4 left-0',
+        'top-right': 'absolute top-1/4 right-0',
+        'bottom-left': 'absolute bottom-1/4 left-0',
+        'bottom-right': 'absolute bottom-1/4 right-0',
+        'left': 'absolute left-0 top-1/2 -translate-y-1/2',
+        'right': 'absolute -right-[10%] top-1/2 -translate-y-1/2',
+    };
+
+    return (
+        <div className={`${positionClasses[position]} z-10`} style={{ boxShadow: list.includes(index) ? '0px 4px 32px 0px #4DFF0C29' : '' }}>
+            <div className={`relative flex items-center justify-end text-end max-w-[210px] p-4 pl-8 ${list.includes(index) ? "bg-custom-effect text-white" : "bg-white"} border rounded-2xl w-64 h-16`}>
+                <div className="absolute -left-[10%] bottom-0 top-0">
+                    <Image src={CheckCircle} alt='check-circle-icon' className='h-16 w-16' />
+                </div>
+                <p className={`text-xs max-w-[9.5rem]  ${list.includes(index) ? "text-white" : "text-gray-600"} leading-tight`}>{text}</p>
+            </div>
+        </div>
+    );
+};
 const CircularLayout: React.FC<CircularLayoutProps> = ({ benefits, bankName }) => {
     const [numbers, setNumbers] = useState<number[]>([]);
+
 
     const handleClick = () => {
         let count = 1;
 
         const interval = setInterval(() => {
             setNumbers((prev) => {
-                if (count <= benefits.length) {
-                    return [...prev, count]; // Add numbers incrementally
+                if (count <= 6) {
+                    return [...prev, count]; // Add numbers from 1 to 6
                 } else {
-                    clearInterval(interval); // Stop adding after benefits.length
-                    setTimeout(() => setNumbers([]), 1000); // Reset after 1 second
+                    clearInterval(interval); // Stop adding after 6
+                    setTimeout(() => setNumbers([]), 1000); // Remove all after 1 second
                 }
                 return prev;
             });
@@ -60,15 +80,16 @@ const CircularLayout: React.FC<CircularLayoutProps> = ({ benefits, bankName }) =
 
     return (
         <div className="relative mx-auto w-[900px] h-[600px] flex items-center justify-center">
-            <TextItem text={benefits[0]} list={numbers} index={1} position="top-left" />
-            <TextItem text={benefits[1]} list={numbers} index={2} position="left" />
-            <TextItem text={benefits[2]} list={numbers} index={3} position="bottom-left" />
-            <Image src={LeftConnecter} alt='left-connector' className='absolute left-[10%] top-[30%] h-64 w-72' />
-            <TextItem text={benefits[3]} list={numbers} index={4} position="top-right" />
-            <TextItem text={benefits[4]} list={numbers} index={5} position="right" />
-            <TextItem text={benefits[5]} list={numbers} index={6} position="bottom-right" />
-            <Image src={RightConnecter} alt='right-connector' className='absolute right-[10%] top-[30%] h-64 w-72' />
-            <button className="relative z-10 cursor-pointer hover:scale-110 max-w-64 min-w-40 bg-white text-[#02347D] px-8 py-4 rounded-xl font-bold shadow-md hover:shadow-lg transition-shadow" style={{ boxShadow: "0px 2.12px 16.97px 0px #DA00FF29" }} onClick={handleClick}>
+            <div className="absolute inset-0  " />
+            <TextItem text={benefits[0]} list={numbers} index={6} position="top-left" />
+            <TextItem text={benefits[1]} list={numbers} index={5} position="left" />
+            <TextItem text={benefits[2]} list={numbers} index={4} position="bottom-left" />
+            <Image src={LeftConnecter} alt='left-connecter' className='absolute left-[10%] top-[30%] h-64 w-72' />
+            <TextItemSecond text={benefits[3]} list={numbers} index={1} position="top-right" />
+            <TextItemSecond text={benefits[4]} list={numbers} index={2} position="right" />
+            <TextItemSecond text={benefits[5]} list={numbers} index={3} position="bottom-right" />
+            <Image src={RightConnecter} alt='right-connecter' className='absolute right-[10%] top-[30%] h-64 w-72' />
+            <button className="relative z-10 cursor-pointer hover:scale-110 max-w-64 min-w-40 bg-white text-[#02347D] px-8 py-4 rounded-xl font-bold shadow-md hover:shadow-lg transition-shadow" style={{ boxShadow: "0px 2.12px 16.97px 0px #DA00FF29" }} onClick={handleClick}            >
                 {bankName}
             </button>
         </div>

@@ -1,4 +1,5 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { convertForecastWeatherData } from "../middleware/convertForecastWeather";
 
 const baseURl = process.env.NEXT_PUBLIC_BASE_URL;
 
@@ -81,7 +82,28 @@ export const toolsApi = createApi({
                 body,
             }),
         }),
-
+        weatherSearchCity: builder.query({
+            query: (params) => ({
+                method: 'get',
+                url: '/tools/weather-city-list',
+                params,
+            })
+        }),
+        getWeatherData: builder.query({
+            query: (params) => ({
+                method: 'get',
+                url: '/tools/weather-data',
+                params,
+            })
+        }),
+        getWeatherForecastData: builder.query({
+            query: (params) => ({
+                method: 'get',
+                url: '/tools/weather-forecast-data',
+                params,
+            }),
+            transformResponse: (res: any) => convertForecastWeatherData(res?.data || {}),
+        })
     }),
 });
 
@@ -99,4 +121,8 @@ export const {
     useGetCountryQuery,
     useStudyAbroadProgramListMutation,
     useStudyAbroadExaminationQuery,
+    useWeatherSearchCityQuery,
+    useGetWeatherDataQuery,
+    useGetWeatherForecastDataQuery,
+    useLazyGetWeatherForecastDataQuery,
 } = toolsApi;

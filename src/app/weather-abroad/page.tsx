@@ -1,10 +1,10 @@
-import TimeZone from '@/components/time-zone-converter/page'
+import WeatherZone from '@/components/weather-abroad/page'
 import React from 'react'
 
 export default function page() {
     return (
         <div>
-            <TimeZone />
+            <WeatherZone />
         </div>
     )
 }

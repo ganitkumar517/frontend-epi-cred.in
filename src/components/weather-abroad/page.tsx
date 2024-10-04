@@ -2,7 +2,7 @@ import React from 'react'
 import Banner from '../common/Banner';
 import Nav from '@/components/common/Nav';
 import Footer from '@/components/common/Footer';
-import TimeZone from './TimeZone';
+import WeatherZone from './WeatherZone';
 
 const page = () => {
   return (
@@ -11,12 +11,12 @@ const page = () => {
         <div className='home-page'>
 
           <Banner
-            title={<>Time Zone Converter</>}
-            description={<>This is a time zone converter which converts the time of one city to another.</>}
+            title={<>Weather Abroad</>}
+            description={<>This is a Weather Abroad tool which converts the weather of one city to another.</>}
             imageSrc="/tools/time-zone.svg"
           />
           <div>
-            <TimeZone />
+            <WeatherZone />
           </div>
 
           <Footer />

@@ -89,7 +89,7 @@ const SortableCityCard = SortableElement<SortableCityCardProps>(({ city }: { cit
                     <p className="md:text-xl text-sm text-[#E6E6E6]">{city.country}</p>
                 </div>
                 <div className="sm:flex md:gap-6 gap-3 items-end lg:pr-56">
-                    <p className="md:text-3xl text-xl font-bold text-[#FFFFFF]">{city.time}</p>
+                    <p className="md:text-3xl text-sm  font-bold text-[#FFFFFF]">{city.time}</p>
                 </div>
                 <div className="flex flex-col items-center gap-2">
                     <Image src={city.weatherIcon} width={120} height={120} alt="sky" className='lg:w-[120px] lg:h-[120px] sm:w-[64px] sm:h-[64px] w-[40px] h-[40px]' />
@@ -196,14 +196,15 @@ const WeatherZone: FC = () => {
         <div className="flex flex-col  justify-center items-center lg:px-28 sm:px-12 px-8">
             <div className="w-full rounded-2xl  items-center" style={{ boxShadow: '0px 8px 32px 0px #00000029' }}>
                 <div className="lg:flex lg:justify-between space-y-8 lg:space-y-0  items-center p-6  font-semibold">
-                    <div className="flex justify-center items-center text-center px-9 py-2 gap-1  sm:text-lg text-[#3A3A3A]   rounded-xl">
+                    <div className="flex justify-center items-center text-center xl:px-9 py-2 gap-1  sm:text-lg text-[#3A3A3A]   rounded-xl">
                         <Autocomplete
                             disablePortal
                             options={searchData?.data?.map((ele: any) => ({ ...ele, label: ele.name })) || []}
                             value={selectedCity}
                             onChange={handleCountryChange}
                             inputValue={searchQuery}
-                            sx={{ width: 300 }}
+                            // sx={{ width: 300 }}
+                            className='w-full'
                             renderOption={(props, option) => (
                                 <Box
                                     component="li"
@@ -224,7 +225,7 @@ const WeatherZone: FC = () => {
                             renderInput={(params) => <TextField {...params} label="Select City" onChange={handleSearchChange} />}
                         />
                     </div>
-                    <div className="flex justify-center items-center text-center px-9 py-2 gap-1 sm:text-lg text-[#3A3A3A]  rounded-xl">
+                    <div className="flex justify-center items-center text-center xl:px-9 py-2 gap-1 sm:text-lg text-[#3A3A3A]  rounded-xl">
                         <LocalizationProvider dateAdapter={AdapterDayjs}>
                             <DateTimePicker
                                 label="Select Date & Hour"
@@ -233,10 +234,11 @@ const WeatherZone: FC = () => {
                                 ampm={true}
                                 views={['year', 'month', 'day', 'hours']}
                                 format="YYYY-MM-DD, h A"
+                                className='w-full'
                             />
                         </LocalizationProvider>
                     </div>
-                    <button className="shin flex items-center gap-2 bg-custom-effect p-3 px-9 rounded-10 mt-24 text-white font-bold" onClick={handleAddWeather}>
+                    <button className="shin flex items-center gap-2 bg-custom-effect p-3 lg:px-6 xl:px-9 md:px-9 rounded-10 mt-24 text-white font-bold" onClick={handleAddWeather}>
                         Add City
                         <AddIcon />
                     </button>

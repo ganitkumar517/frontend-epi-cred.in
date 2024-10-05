@@ -61,7 +61,7 @@ export default function SideBarNav({ children }: { children: React.ReactNode }) 
                             {sideBarRoute
                                 .filter(({ roles }) => roles.includes(userRole))
                                 .map((route, idx) => (
-                                    <ListItem button key={idx} onClick={() => {
+                                    <ListItem key={idx} onClick={() => {
                                         if (route.name === "Log Out") {
                                             logOut()
                                         } else {

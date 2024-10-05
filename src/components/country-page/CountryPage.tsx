@@ -4,14 +4,14 @@ import Unitedflag from '../../../public/country-page/unitedflag.svg'
 
 const Countrypage = ({ name, image }: { name: string, image: string }) => {
   return (
-    <div className="bg-white flex flex-col gap-20 py-20"
+    <div className="bg-white flex flex-col gap-16 py-20"
       style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}>
-      <div className='flex justify-between mx-20'>
-        <div className='space-y-10'>
-          <h1 className='font-bold text-5xl text-gradient text-gradient'>{name}</h1>
-          <p className='text-normal text-[24px]'>Explore how you can get education loan for {name} and what are its benefits?</p>
+      <div className='flex justify-between lg:mx-20 md:mx-16 mx-4 gap-4'>
+        <div className='lg:space-y-10 space-y-4 '>
+          <h1 className='font-bold text-2xl lg:text-[36px] text-gradient text-gradient whitespace-nowrap'>{name}</h1>
+          <p className='text-normal text-[#3A3A3A] lg:text-2xl text-sm text-justify max-w-[600px]'>Explore how you can get education loan for {name} and what are its benefits?</p>
         </div>
-        <Image src={image} alt="flag" className='rounded-lg shadow-2xl' height={350} width={250} />
+        <Image src={image} alt="bank-logo" className=' ' height={200} width={400} />
       </div>
 
     </div>

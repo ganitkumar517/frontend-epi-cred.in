@@ -25,7 +25,7 @@ const Carousel = () => {
         effect={'coverflow'}
         grabCursor={true}
         // centeredSlides={true}
-        slidesPerView={3}
+        // slidesPerView={3}
         centeredSlides={true}
         spaceBetween={-12}
         loop={true}
@@ -36,6 +36,17 @@ const Carousel = () => {
           depth: 100,
           modifier: 2.5,
           slideShadows: false,
+        }}
+        breakpoints={{
+          0: {         // Mobile screens
+            slidesPerView: 1,
+          },
+          640: {       // Tablet screens and above
+            slidesPerView: 2,
+          },
+          1024: {      // Desktop screens and above
+            slidesPerView: 3,
+          },
         }}
         autoplay={{
           delay: 3000,

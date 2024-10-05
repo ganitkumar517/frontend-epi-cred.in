@@ -6,6 +6,7 @@ import History from '@/components/services/common/History';
 import Services from '@/components/services/common/Services';
 import Review from '@/components/services/common/Review';
 import ForexChoose from '@/components/services/forexCard/ForexChoose';
+import ForexTable from '@/components/services/forexCard/ForexTable';
 
 const page = () => {
   return (
@@ -23,6 +24,7 @@ const page = () => {
                 description2="A Forex Card is a special card that lets you use Indian money in other countries. You can add money to it in India, and then use it when you're abroad, without paying high fees."
             />
           <ForexChoose/>
+          <ForexTable/>
           <Services/>
           <Review/>
           </div>

@@ -12,13 +12,14 @@ interface ChooseProps {
   cardData: CardData[];
   heading: string;
   paragraph: string;
+  highlight: string;
 }
 
-const Choose: React.FC<ChooseProps> = ({ cardData, heading, paragraph }) => {
+const Choose: React.FC<ChooseProps> = ({ cardData, heading, paragraph , highlight}) => {
   return (
     <div className='flex flex-col justify-center items-center pt-8'>
       <h1 className='text-3xl text-[#3A3A3A] py-4 font-bold'>
-        {heading} <span className='text-gradient'>EpiCred?</span>
+        {heading} <span className='text-gradient'>{highlight}</span>
       </h1>
       <p className='text-xl text-[#3A3A3A] px-36'>{paragraph}</p>
       <div className='grid grid-cols-2 gap-20 py-10'>

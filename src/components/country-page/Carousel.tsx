@@ -1,4 +1,4 @@
-
+'use client'
 import { countries } from '../../constants/homeConstant';
 import React, { useRef, useEffect } from 'react';
 import Image from 'next/image';
@@ -19,7 +19,7 @@ const Carousel = () => {
   }, []);
 
   return (
-    <div className="relative max-w-[1440px] mx-auto">
+    <div className="relative max-w-[1440px] mx-auto py-36">
       <Swiper
         ref={swiperRef}
         effect={'coverflow'}

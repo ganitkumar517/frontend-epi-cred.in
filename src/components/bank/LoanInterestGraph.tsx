@@ -144,7 +144,7 @@ const LoanInterestGraph = ({ type }: { type: string }) => {
           <div>
             <h2 className="text-center text-lg font-bold text-[#02347D] mb-4">Rate of Interest</h2>
           </div>
-          <Bar ref={interestChartRef} data={interestData} options={mirroredOptions} />
+          {/* <Bar ref={interestChartRef} data={interestData} options={mirroredOptions} /> */}
         </div>
 
         {/* Conditionally render either courses or countries */}
@@ -176,7 +176,7 @@ const LoanInterestGraph = ({ type }: { type: string }) => {
         {/* Tenure of Loan Chart */}
         <div className="w-[600px] h-[400px]">
           <h2 className="text-center font-bold text-lg text-[#02347D] mb-4">Tenure of Loan</h2>
-          <Bar ref={tenureChartRef} data={tenureData} options={options} />
+          {/* <Bar ref={tenureChartRef} data={tenureData} options={options} /> */}
         </div>
       </div>
     </div>

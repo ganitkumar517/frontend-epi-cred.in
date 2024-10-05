@@ -149,7 +149,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                                                                         <Typography variant="subtitle1" sx={{ color: "#97A3B7", fontSize: "12px", mb: "16px" }} className='!font-sarabun'>{category.name}</Typography>
                                                                         <ul className="list-none p-0 m-0 flex gap-x-2 flex-col">
                                                                             {category.subItems.map((subItem, subIndex) => (
-                                                                                <li key={subIndex} className="cursor-pointer flex items-center gap-4 hover:bg-[#EDF3FD] rounded-[4px] py-2 px-4" onClick={() => menuItem.name === "Loans" ? handleOnClickToggle(category.name === "OUR LENDING PARTNERS" ? `Bank?name=${subItem.name}` : `Country Page/${subItem.name}`) : handleOnClickToggle(subItem.name)}>
+                                                                                <li key={subIndex} className="cursor-pointer flex items-center gap-4 hover:bg-[#EDF3FD] rounded-[4px] py-2 px-4" onClick={() => menuItem.name === "Loans" ? handleOnClickToggle(category.name === "OUR LENDING PARTNERS" ? `Bank?name=${subItem.name}` : `Country-Page?name=${subItem.name}`) : handleOnClickToggle(subItem.name)}>
                                                                                     <Image src={subItem.icon} alt='icon' width={16} height={16} />
                                                                                     <Typography sx={{ fontWeight: 'bold', color: "#111B29" }} className='!font-sarabun'>{subItem.name}</Typography>
                                                                                 </li>

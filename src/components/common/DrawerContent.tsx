@@ -88,7 +88,7 @@ const DrawerContent: React.FC<DrawerContentProps> = ({ onClose }) => {
                                                 </ListItemButton>
                                             </ListItem>
                                             {category.subItems.map((subItem, subIndex) => (
-                                                <ListItem key={subIndex} disablePadding onClick={() => menuItem.name === "Loans" ? handleOnClickToggle(category.name === "OUR LENDING PARTNERS" ? `Bank?name=${subItem.name}` : `Country Page/${subItem.name}`) : handleOnClickToggle(subItem.name)}>
+                                                <ListItem key={subIndex} disablePadding onClick={() => menuItem.name === "Loans" ? handleOnClickToggle(category.name === "OUR LENDING PARTNERS" ? `Bank?name=${subItem.name}` : `Country-Page?name=${subItem.name}`) : handleOnClickToggle(subItem.name)}>
                                                     <ListItemButton className='flex items-center'>
                                                         <ListItemIcon>
                                                             <Image src={subItem.icon} alt="icon" width={20} height={20} />

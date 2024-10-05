@@ -103,6 +103,14 @@ export const toolsApi = createApi({
                 params,
             }),
             transformResponse: (res: any) => convertForecastWeatherData(res?.data || {}),
+        }),
+        getTimeZoneData: builder.query({
+            query: (params) => ({
+                method: 'get',
+                url: '/tools/time-zone',
+                params,
+            }),
+            transformResponse: (res: any) => res?.data,
         })
     }),
 });
@@ -125,4 +133,5 @@ export const {
     useGetWeatherDataQuery,
     useGetWeatherForecastDataQuery,
     useLazyGetWeatherForecastDataQuery,
+    useLazyGetTimeZoneDataQuery,
 } = toolsApi;

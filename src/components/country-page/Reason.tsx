@@ -32,6 +32,21 @@ const reasons = [
     description: 'Graduating from a UK university opens up numerous career and networking opportunities.',
     image: People,
   },
+  {
+    title: 'Quality of Teaching',
+    description: 'UK universities boast high standards (QAA) and world-class academics, ideal for international students to learn and grow.',
+    image: Teaching,
+  },
+  {
+    title: 'Scholarship & Funding',
+    description: 'UK universities offer numerous scholarships and funding opportunities for international students.',
+    image: Scholar,
+  },
+  {
+    title: 'Unique Courses',
+    description: 'UK universities provide a wide range of unique courses and specialized programs.',
+    image: Books,
+  },
 ];
 
 const Reason = ({ data }: { data: any }) => {

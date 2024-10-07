@@ -11,8 +11,8 @@ const page = () => {
                 <div className='home-page'>
 
                     <Banner
-                        title={<>Weather Abroad</>}
-                        description={<>This is a Weather Abroad tool which converts the weather of one city to another.</>}
+                        title={<>Time Zone Converter</>}
+                        description={<>This is a Time Zone Converter tool which converts the Time of one city to another.</>}
                         imageSrc="/tools/time-zone.svg"
                     />
                     <div>

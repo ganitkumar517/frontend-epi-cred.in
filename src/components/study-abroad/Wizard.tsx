@@ -85,7 +85,7 @@ function ColorlibStepIcon(props: StepIconProps) {
     5: <span>5</span>,
     6: <span>6</span>,
     7: <Check />,
-  
+
   };
 
   return (
@@ -106,7 +106,7 @@ const steps = [
   "Step 5",
   "Step 6",
   "Step 7",
-  
+
 ];
 
 const StepContent = ({
@@ -156,6 +156,8 @@ export default function Wizard() {
     countryName?: string;
     universityName?: string;
     branchName?: string;
+    countryId?: string;
+    universityId?: string;
     programFee?: number;
   }>({});
   const [payload, setPayload] = React.useState<any>({ other: null });
@@ -203,30 +205,30 @@ export default function Wizard() {
   return (
     <div className="bg-white py-14 lg:pr-40  xl:ml-28 md:ml-20  ml-5  lg:ml-12 mr-12">
       <Stack sx={{ width: "100%" }} spacing={4}>
-      <div className="md:w-[550px] xl:w-full lg:w-[730px]  hidden sm:block ">
-        <Stepper
-          alternativeLabel
-          activeStep={activeStep}
-          connector={<ColorlibConnector />}
-        >
-          {steps.map((label, index) => (
-            <Step key={label} onClick={() => handleStep(index)}>
-              <StepLabel
-                StepIconComponent={ColorlibStepIcon}
-                style={{
-                  color:
-                    activeStep === index
-                      ? "rgb(233,64,87)"
-                      : "rgba(0, 0, 0, 0.649)",
-                  cursor: "pointer",
-                }}
-              >
-                {label}
-              </StepLabel>
-            </Step>
-          ))}
-        </Stepper>
-        
+        <div className="md:w-[550px] xl:w-full lg:w-[730px]  hidden sm:block ">
+          <Stepper
+            alternativeLabel
+            activeStep={activeStep}
+            connector={<ColorlibConnector />}
+          >
+            {steps.map((label, index) => (
+              <Step key={label} onClick={() => handleStep(index)}>
+                <StepLabel
+                  StepIconComponent={ColorlibStepIcon}
+                  style={{
+                    color:
+                      activeStep === index
+                        ? "rgb(233,64,87)"
+                        : "rgba(0, 0, 0, 0.649)",
+                    cursor: "pointer",
+                  }}
+                >
+                  {label}
+                </StepLabel>
+              </Step>
+            ))}
+          </Stepper>
+
         </div>
         <div className="lg:px-20 pl-9 sm:px-12 md:pl-0">
           <StepContent
@@ -242,27 +244,28 @@ export default function Wizard() {
         </div>
         <div className="hidden lg:block">
 
-        <Stack direction="row" spacing={2} className="lg:px-24 pt-20 flex flex-col justify-center items-center lg:justify-start">
-          <Button
-            color="inherit"
-            onClick={handleBack}
-            variant="outlined"
-            className={`border border-gradient rounded-10 text-gradient text-gradient ${activeStep === 0 ? "hidden" : ""
-              }`}
-          >
-            <ArrowLeftIcon />
-          </Button>
-          <Button
-            variant="contained"
-            color="primary"
-            onClick={handleNext}
-            // disabled={activeStep === steps.length - 1}
-            className="shin bg-custom-effect  rounded-10 flex items-center gap-2 py-2 px-5"
-          >
-            {activeStep === steps.length - 1 ? "Apply For Loan " : "Next"}
-            <ArrowRightIcon />
-          </Button>
-        </Stack>
+          <Stack direction="row" spacing={2} className="lg:px-24 pt-20 flex flex-col justify-center items-center lg:justify-start">
+            <Button
+              color="inherit"
+              onClick={handleBack}
+              variant="outlined"
+              className={`border border-gradient rounded-10 text-gradient text-gradient ${activeStep === 0 ? "hidden" : ""
+                }`}
+            >
+              <ArrowLeftIcon />
+            </Button>
+            <Button
+              disabled={!programListPayload.universityId}
+              variant="contained"
+              color="primary"
+              onClick={handleNext}
+              // disabled={activeStep === steps.length - 1}
+              className="shin bg-custom-effect  rounded-10 flex items-center gap-2 py-2 px-5"
+            >
+              {activeStep === steps.length - 1 ? "Apply For Loan " : "Next"}
+              <ArrowRightIcon />
+            </Button>
+          </Stack>
         </div>
       </Stack>
     </div>

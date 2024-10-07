@@ -13,6 +13,7 @@ import Expenses from './Expenses';
 import OrbitDocuments from './OrbitDocuments';
 import Footer from '../common/Footer';
 import NotFound from '@/app/not-found';
+import LoanInterestCards from './LoanInterestCards';
 
 export default function Page(): JSX.Element {
     const searchParam = useSearchParams();
@@ -31,6 +32,7 @@ export default function Page(): JSX.Element {
                 <Bankpage name={bankDetails.name} image={bankDetails.Image} />
                 <About data={bankDetails} />
                 <Types data={bankDetails} />
+                <LoanInterestCards />
                 {/* <TypesLoans /> */}
                 <Expenses />
                 <Benefits bankName={bankDetails.name} benefits={bankDetails.benefits} />

@@ -30,8 +30,8 @@ const CountryTab: React.FC<{
     isLoading: isCitiesLoading,
     refetch: refetchCities,
   } = isCountryLoading
-    ? useGetCitiesQuery({})
-    : useGetCitiesQuery({ country: selectedCountry?.name });
+      ? useGetCitiesQuery({})
+      : useGetCitiesQuery({ country: selectedCountry?.name });
 
   useEffect(() => {
     if (!isCountryLoading && countries && countries.length > 0) {
@@ -95,14 +95,14 @@ const CountryTab: React.FC<{
           </p>
           <Autocomplete
             id="country-select-demo"
-            
+
             options={countries || []}
             autoHighlight
             disableClearable={!selectedCountry}
             value={selectedCountry}
             onChange={handleCountryChange}
             getOptionLabel={(option: Country) => option?.name}
-            className="sm:mx-auto sm:w-[60%] w-[100%] rounded-10 outline-none border border-gradient"
+            className=" sm:w-[60%] w-[100%] rounded-10 outline-none border border-gradient"
             renderOption={(props, option: Country) => (
               <Box
                 component="li"
@@ -141,7 +141,7 @@ const CountryTab: React.FC<{
         </div>
 
         {/* Map function for countries */}
-        <div className="flex flex-col gap-6">
+        {/* <div className="flex flex-col gap-6">
           <p className="font-bold text-xl text-[#02347D]">
             Or select a country by clicking on a button
           </p>
@@ -170,7 +170,7 @@ const CountryTab: React.FC<{
               </div>
             ))}
           </div>
-        </div>
+        </div> */}
 
         {/* Autocomplete for selecting cities */}
         <div className="flex flex-col gap-6">
@@ -185,7 +185,7 @@ const CountryTab: React.FC<{
             value={selectedCity}
             onChange={handleCityChange}
             getOptionLabel={(option: City) => option?.name}
-            className="sm:mx-auto sm:w-[60%] w-[100%] rounded-10 outline-none"
+            className="sm:mr-auto sm:w-[60%] w-[100%] rounded-10 outline-none"
             renderOption={(props, option: City) => (
               <Box
                 component="li"

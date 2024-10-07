@@ -80,11 +80,11 @@ export default function UniversityTab({
           <p className="font-bold text-xl text-[#02347D]">Select a country</p>
           <Autocomplete
             id="country-select-autocomplete"
-            options={countries} // Use countries data as options
+            options={countries || []} // Use countries data as options
             getOptionLabel={(option: CountryType) => option?.name} // Display country name
             value={selectedCountry}
             onChange={handleCountrySelect}
-            className="sm:mx-auto sm:w-[60%] w-[100%] rounded-10 outline-none border border-gradient"
+            className=" sm:w-[60%] w-[100%] rounded-10 outline-none "
             renderOption={(props, option: CountryType) => (
               <Box
                 component="li"
@@ -102,7 +102,7 @@ export default function UniversityTab({
             renderInput={(params) => (
               <TextField
                 {...params}
-                
+                label="Select Country"
                 className="sm:mx-auto sm:w-[60%] w-[100%]"
               />
             )}
@@ -110,7 +110,7 @@ export default function UniversityTab({
         </div>
 
         {/* Display selected countries in the scrollable list */}
-        <div className="flex flex-col gap-6">
+        {/* <div className="flex flex-col gap-6">
           <p className="font-bold text-xl text-[#02347D]">Or choose a country from the list</p>
           <div className="flex max-w-full overflow-x-auto">
             {countries?.map((country: CountryType, index: number) => (
@@ -136,7 +136,7 @@ export default function UniversityTab({
               </div>
             ))}
           </div>
-        </div>
+        </div> */}
 
         {/* University Selection Section */}
         <div className="flex flex-col gap-6">
@@ -146,7 +146,7 @@ export default function UniversityTab({
           <div className="flex flex-row align-top overflow-visible">
             <Autocomplete
               id="university-select-demo"
-              options={universityList?.data}
+              options={universityList?.data || []}
               autoHighlight
               disableClearable={!selectedUniversity}
               value={selectedUniversity}
@@ -156,7 +156,7 @@ export default function UniversityTab({
                 }
               }}
               getOptionLabel={(option: any) => option?.universityName}
-              className="sm:mx-auto sm:w-[60%] w-[100%] rounded-10 outline-none"
+              className="sm:mr-auto sm:w-[60%] w-[100%] rounded-10 outline-none"
               renderOption={(props: any, option: any) => (
                 <Box
                   component="li"

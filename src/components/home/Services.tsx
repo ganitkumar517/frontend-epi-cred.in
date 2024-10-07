@@ -103,7 +103,7 @@ export default function Services() {
                 <div className="flex justify-center items-center flex-col gap-12">
                   <Image className=' wow animate__animated animate__fadeInUp' alt='serviceIcons' src={Education_Icon} />
                   <p className="font-bold  wow animate__animated animate__fadeInUp text-3xl text-white text-center w-[185px]">
-                    Education Loan
+                    Domestic Education Loan
                   </p>
                 </div>
                 <div className="flex justify-start items-center gap-3 cursor-pointer" onClick={() => null}>
@@ -122,7 +122,7 @@ export default function Services() {
                 <div className="flex justify-center items-center flex-col gap-6">
                   <Image className=' wow animate__animated animate__fadeInUp' alt='serviceIcons' src={InsuranceIcon} />
                   <p className="font-bold  wow animate__animated animate__fadeInUp text-2xl text-[#3A3A3A] text-center">
-                    Insurance
+                    Health Insurance
                   </p>
                 </div>
                 <div className="flex justify-start items-center gap-3 cursor-pointer text-[#02347D]" onClick={() => null}>
@@ -173,7 +173,7 @@ export default function Services() {
                 <div className="flex justify-center items-center flex-col gap-10">
                   <Image className=' wow animate__animated animate__fadeInUp' alt='serviceIcons' src={Forex_TransfersIcon} />
                   <p className="font-bold  wow animate__animated animate__fadeInUp text-2xl text-[#3A3A3A] text-center">
-                    Forex Transfers
+                    Travel Insurance
                   </p>
                 </div>
                 <div className="flex justify-start items-center gap-3 cursor-pointer text-[#02347D]" onClick={() => null}>
@@ -365,7 +365,7 @@ export default function Services() {
                 <div className="flex justify-between items-center h-full flex-col gap-7">
                   <Image className=' wow animate__animated animate__fadeInUp' alt='serviceIcons' src={InsuranceIcon} />
                   <p className="font-bold  wow animate__animated animate__fadeInUp text-[#3A3A3A] text-center">
-                    Insurance
+                    Health Insurance
                   </p>
                 </div>
               </div>
@@ -379,7 +379,7 @@ export default function Services() {
                 <div className="flex justify-between items-center h-full flex-col gap-7">
                   <Image className=' wow animate__animated animate__fadeInUp' alt='serviceIcons' src={Forex_TransfersIcon} />
                   <p className="font-bold  wow animate__animated animate__fadeInUp text-[#3A3A3A] w-[170px] text-center">
-                    Forex Transfers
+                    Travel Insurance
                   </p>
                 </div>
               </div>
@@ -407,7 +407,7 @@ export default function Services() {
                 <div className="flex justify-between items-center h-full flex-col gap-7">
                   <Image className=' wow animate__animated animate__fadeInUp' alt='serviceIcons' src={Education_Icon} />
                   <p className="font-bold  wow animate__animated animate__fadeInUp text-white text-center w-[185px]">
-                    Education Loan
+                    Domestic Education Loan
                   </p>
                 </div>
               </div>
@@ -522,7 +522,7 @@ export default function Services() {
                 <div className="flex justify-between items-center flex-col gap-7 ">
                   <Image className=' wow animate__animated animate__fadeInUp w-28 h-28' alt='serviceIcons' src={Education_Icon} />
                   <p className="font-bold  wow animate__animated animate__fadeInUp text-white text-center w-[185px]">
-                    Education Loan
+                    Domestic Education Loan
                   </p>
                 </div>
                 <div className="flex justify-start items-center gap-3 cursor-pointer" onClick={() => null}>
@@ -541,7 +541,7 @@ export default function Services() {
                 <div className="flex justify-between items-center flex-col gap-3 ">
                   <Image className=' wow animate__animated animate__fadeInUp w-[67px] h-[67px]' alt='serviceIcons' src={InsuranceIcon} />
                   <p className="font-bold  wow animate__animated animate__fadeInUp text-[#3A3A3A] text-center">
-                    Insurance
+                    Health Insurance
                   </p>
                 </div>
                 <div className="flex justify-start items-center gap-3 cursor-pointer text-[#02347D]" onClick={() => null}>
@@ -592,7 +592,7 @@ export default function Services() {
                 <div className="flex justify-between items-center flex-col gap-3">
                   <Image className=' wow animate__animated animate__fadeInUp w-[67px] h-[67px]' alt='serviceIcons' src={Forex_TransfersIcon} />
                   <p className="font-bold  wow animate__animated animate__fadeInUp text-[#3A3A3A] text-center">
-                    Forex Transfers
+                    Travel Insurance
                   </p>
                 </div>
                 <div className="flex justify-start items-center gap-3 cursor-pointer text-[#02347D]" onClick={() => null}>

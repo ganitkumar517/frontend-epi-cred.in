@@ -1,8 +1,8 @@
 {
   "company": ["Home", "About Us", "Refer & Earn", "Testimonials"],
   "services": [
-    "Education Loan", "Scholarships", "Credit Card", "Forex Card", "Flight Tickets", 
-    "Insurance", "Forex Transfers", "Sim Card", "Accommodations", 
+     "Abroad Education Loan", "Domestic Education Loan", "Credit Card", "Forex Card", "Flight Tickets", 
+    "Health Insurance", "Travel Insurance", "Sim Card", "Refinancing", 
     "GIC/Block Account/Bank Account"
   ],
   "resources":["Blog", "Webinars", "Offline Events", "Forums", "FAQs"],
@@ -64,12 +64,12 @@
       "address": "55, Lane-2, Westend Marg, Saket, New Delhi, Delhi 110030"
     },
     {
-      "city": "Barnala, Punjab",
-      "address": "Patti Rd, near Copy Wali Factory, Sas Nagar, Barnala, Punjab 148101"
+      "city": "Fatehabad, Haryana",
+      "address": "Near ICICI Bank, Chandigarh Road Tohana Distt. Fatehabad, Haryana 125120"
     },
     {
       "city": "Chandigarh, Punjab",
-      "address": "SCO- 250, 1st Floor, CP Square, near, Airport Rd, Sector 117, TDI, Kharar, Sahibzada Ajit Singh Nagar, Punjab 140301"
+      "address": "SCO 436, Jubilee Walk, Sector 70, Mohali, Punjab 160071"
     }
   ]
 }

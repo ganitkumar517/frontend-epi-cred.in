@@ -26,7 +26,7 @@ export const validateRoutes = [
     "ROI Calculator",
     "Estimate Future Earnings",
 
-    "Time Zone Converter",
+    
     "Budget Planner",
     "Abroad Education Loan",
     "Avanse Education Loan",

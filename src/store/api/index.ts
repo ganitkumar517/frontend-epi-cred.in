@@ -2,13 +2,15 @@ import { authApi } from "./authApi";
 import { blogApi } from "./blogApi";
 import { toolsApi } from "./toolsApi";
 import { homeApi } from "./homeApi";
-import {dashboardApi} from "./dashboardApi"
+import { dashboardApi } from "./dashboardApi"
+import { servicesApi } from "./servicesApi";
 export const apiReducers = {
   [authApi.reducerPath]: authApi.reducer,
   [blogApi.reducerPath]: blogApi.reducer,
   [toolsApi.reducerPath]: toolsApi.reducer,
   [homeApi.reducerPath]: homeApi.reducer,
   [dashboardApi.reducerPath]: dashboardApi.reducer,
+  [servicesApi.reducerPath]: servicesApi.reducer,
 
 };
 
@@ -18,4 +20,5 @@ export const apiMiddleware = [
   toolsApi.middleware,
   homeApi.middleware,
   dashboardApi.middleware,
+  servicesApi.middleware,
 ];

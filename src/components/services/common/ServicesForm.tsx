@@ -38,9 +38,10 @@ interface FormValues {
 interface ServicesFormProps {
     handleSubmitToggle: (values: FormValues) => void;
     title: string;
+    isLoading: boolean;
 }
 
-const ServicesForm: React.FC<ServicesFormProps> = ({ handleSubmitToggle, title }) => {
+const ServicesForm: React.FC<ServicesFormProps> = ({ handleSubmitToggle, title, isLoading }) => {
     const formik = useFormik({
         initialValues: {
             name: '',
@@ -141,8 +142,8 @@ const ServicesForm: React.FC<ServicesFormProps> = ({ handleSubmitToggle, title }
                     </div>
 
                     <Box className='flex gap-4 justify-center'>
-                        <button type="submit" className="bg-custom-effect hover:scale-105 transition-custom py-3 px-8 w-60 rounded-lg text-white my-2 font-bold">
-                            Continue Booking
+                        <button disabled={isLoading} type="submit" className="bg-custom-effect hover:scale-105 transition-custom py-3 px-8 w-60 rounded-lg text-white my-2 font-bold">
+                            {isLoading ? <>loading...</> : <>Submit</>}
                         </button>
                     </Box>
 

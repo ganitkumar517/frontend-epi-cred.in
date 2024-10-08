@@ -23,13 +23,22 @@ const page = () => {
 
     const handleSubmitToggle = (values: FormValues) => {
         applyService({ ...values, service: 'forex-card', number: values.countryCode + values.number })
+            .unwrap()
             .then(res => {
                 console.log(res)
-                toast.success('forex-card service apply successfully!')
+                toast.success('credit-card service apply successfully!', {
+                    style: {
+                        marginTop: '80px'
+                    }
+                }
+                )
             })
             .catch(err => {
-                console.log(err)
-                toast.error('forex-card service apply failed!')
+                toast.error(err?.data?.message, {
+                    style: {
+                        marginTop: '80px'
+                    }
+                })
             })
     }
 
@@ -49,7 +58,7 @@ const page = () => {
                     />
                     <ForexChoose />
                     <ForexTable />
-                    <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Forex Card!" />
+                    <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Forex Card!" isLoading={isLoading}/>
                     <Review />
                 </div>
                 <Footer />

@@ -24,13 +24,22 @@ const page = () => {
 
     const handleSubmitToggle = (values: FormValues) => {
         applyService({ ...values, service: 'Gic', number: values.countryCode + values.number })
+            .unwrap()
             .then(res => {
                 console.log(res)
-                toast.success('gic service apply successfully!')
+                toast.success('credit-card service apply successfully!', {
+                    style: {
+                        marginTop: '80px'
+                    }
+                }
+                )
             })
             .catch(err => {
-                console.log(err)
-                toast.error('gic service apply failed!')
+                toast.error(err?.data?.message, {
+                    style: {
+                        marginTop: '80px'
+                    }
+                })
             })
     }
     return (
@@ -50,7 +59,7 @@ const page = () => {
                     <WhyUsGic />
                     <StepGic />
                     <GicWorking />
-                    <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="GIC (Canada)!" />
+                    <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="GIC (Canada)!" isLoading={isLoading} />
                     <FAQ />
                 </div>
                 <Footer />

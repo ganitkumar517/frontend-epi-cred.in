@@ -23,13 +23,22 @@ const page = () => {
 
     const handleSubmitToggle = (values: FormValues) => {
         applyService({ ...values, service: 'health-insurance', number: values.countryCode + values.number })
+            .unwrap()
             .then(res => {
                 console.log(res)
-                toast.success('Health Insurance service apply successfully!')
+                toast.success('credit-card service apply successfully!', {
+                    style: {
+                        marginTop: '80px'
+                    }
+                }
+                )
             })
             .catch(err => {
-                console.log(err)
-                toast.error('Health Insurance service apply failed!')
+                toast.error(err?.data?.message, {
+                    style: {
+                        marginTop: '80px'
+                    }
+                })
             })
     }
     return (
@@ -43,7 +52,7 @@ const page = () => {
                     <Compare />
                     <InsuranceComparisonTable />
 
-                    <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Health Insurance!" />
+                    <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Health Insurance!" isLoading={isLoading} />
                     <Review />
                     <FAQ />
                 </div>

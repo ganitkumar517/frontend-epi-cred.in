@@ -23,13 +23,22 @@ const page = () => {
 
     const handleSubmitToggle = (values: FormValues) => {
         applyService({ ...values, service: 'blocked-account', number: values.countryCode + values.number })
+            .unwrap()
             .then(res => {
                 console.log(res)
-                toast.success('blocked-account service apply successfully!')
+                toast.success('credit-card service apply successfully!', {
+                    style: {
+                        marginTop: '80px'
+                    }
+                }
+                )
             })
             .catch(err => {
-                console.log(err)
-                toast.error('blocked-account service apply failed!')
+                toast.error(err?.data?.message, {
+                    style: {
+                        marginTop: '80px'
+                    }
+                })
             })
     }
     return (
@@ -54,7 +63,7 @@ const page = () => {
                     />
                     <WhyUsBlocked />
                     <StepBlocked />
-                    <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Block Account (Germany)!" />
+                    <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Block Account (Germany)!" isLoading={isLoading} />
                     <FAQ />
                 </div>
                 <Footer />

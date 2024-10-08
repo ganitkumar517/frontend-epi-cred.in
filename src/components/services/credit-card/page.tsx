@@ -25,13 +25,22 @@ const page = () => {
 
     const handleSubmitToggle = (values: FormValues) => {
         applyService({ ...values, service: 'credit-card', number: values.countryCode + values.number })
+            .unwrap()
             .then(res => {
                 console.log(res)
-                toast.success('credit-card service apply successfully!')
+                toast.success('credit-card service apply successfully!', {
+                    style: {
+                        marginTop: '80px'
+                    }
+                }
+                )
             })
             .catch(err => {
-                console.log(err)
-                toast.error('credit-card service apply failed!')
+                toast.error(err?.data?.message, {
+                    style: {
+                        marginTop: '80px'
+                    }
+                })
             })
     }
     return (
@@ -52,7 +61,7 @@ const page = () => {
                     <CreditChoose />
                     <Benefits />
                     <GetStarted />
-                    <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Credit Card!" />
+                    <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Credit Card!" isLoading={isLoading} />
                     <Review />
                 </div>
                 <Footer />

@@ -25,13 +25,22 @@ const page = () => {
 
   const handleSubmitToggle = (values: FormValues) => {
     applyService({ ...values, service: 'international-sim-card', number: values.countryCode + values.number })
+      .unwrap()
       .then(res => {
         console.log(res)
-        toast.success('International Sim Cards service apply successfully!')
+        toast.success('credit-card service apply successfully!', {
+          style: {
+            marginTop: '80px'
+          }
+        }
+        )
       })
       .catch(err => {
-        console.log(err)
-        toast.error('International Sim Cards service apply failed!')
+        toast.error(err?.data?.message, {
+          style: {
+            marginTop: '80px'
+          }
+        })
       })
   }
   return (
@@ -51,7 +60,7 @@ const page = () => {
           <WhyUsSimCard />
           <HowItWorks />
           <OurPartners />
-          <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="International Sim Card!" />
+          <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="International Sim Card!" isLoading={isLoading} />
           <Review />
           <FAQ />
         </div>

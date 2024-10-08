@@ -1,0 +1,62 @@
+'use client'
+import React from 'react'
+import Banner from '../../../components/common/Banner';
+import Nav from '@/components/common/Nav';
+import History from '../common/History';
+import WhyUsGic from './WhyUsGic';
+import StepGic from './StepGic';
+import GicWorking from './GicWorking';
+import FAQ from '@/components/home/FAQ';
+import Footer from '@/components/common/Footer';
+import { useApplyServicesMutation } from '@/store/api/servicesApi';
+import toast from 'react-hot-toast';
+import Services from '../common/Services';
+
+interface FormValues {
+    name: string;
+    email: string;
+    countryCode: string;
+    number: string;
+}
+
+const page = () => {
+    const [applyService, { isLoading }] = useApplyServicesMutation();
+
+    const handleSubmitToggle = (values: FormValues) => {
+        applyService({ ...values, service: 'Gic', number: values.countryCode + values.number })
+            .then(res => {
+                console.log(res)
+                toast.success('gic service apply successfully!')
+            })
+            .catch(err => {
+                console.log(err)
+                toast.error('gic service apply failed!')
+            })
+    }
+    return (
+        <div>
+            <Nav>
+                <div className='home-page'>
+                    <Banner title={<>GIC (Canada)</>}
+                        description={<>Secure your GIC with EpiCred's expert guidance</>}
+                        imageSrc="/services/gic.svg"
+                    />
+                    <History
+                        heading="What is "
+                        highlight="GIC?"
+                        description1="A GIC (Guaranteed Investment Certificate) is a financial instrument required by Canadian immigration authorities to prove sufficient funds for your studies. We help Indian students secure their GICs quickly and easily. Get expert advice, fast processing, and comprehensive support throughout the application process."
+                        description2="Apply now and start your Canadian adventure"
+                    />
+                    <WhyUsGic />
+                    <StepGic />
+                    <GicWorking />
+                    <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="GIC (Canada)!" />
+                    <FAQ />
+                </div>
+                <Footer />
+            </Nav>
+        </div>
+    )
+}
+
+export default page

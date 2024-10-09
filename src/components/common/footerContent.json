@@ -1,9 +1,9 @@
 {
   "company": ["Home", "About Us", "Refer & Earn", "Testimonials"],
   "services": [
-     "Abroad Education Loan", "Domestic Education Loan", "Credit Card", "Forex Card", "Flight Tickets", 
+     "Abroad Education Loan","Scholarships", "Domestic Education Loan", "Credit Card", "Forex Card", "Flight Tickets", 
     "Health Insurance", "Travel Insurance", "Sim Card", "Refinancing", 
-    "GIC/Block Account/Bank Account"
+    "GIC","Block Account","Bank Account"
   ],
   "resources":["Blog", "Webinars", "Offline Events", "Forums", "FAQs"],
   "academicTools": [

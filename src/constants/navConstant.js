@@ -2,8 +2,8 @@ export const navContent = [
     {
         "name": "Our Services",
         "subItems": [
-            { "name": "Abroad Education Loan", "icon": "/services/Education-icon.svg" },
-            { "name": "Domestic Education Loan", "icon": "/services/Education-icon.svg" },
+            { "name": "Abroad Education Loan", "icon": "/services/abroad-education-loan.svg" },
+            { "name": "Domestic Education Loan", "icon": "/services/domestic-loan.svg" },
             { "name": "Forex Card", "icon": "/services/Forex-card-icon.svg" },
             { "name": "Travel Insurance", "icon": "/services/travel-insurance.svg" },
             { "name": "Scholarships", "icon": "/services/Scholarship-icon.svg" },
@@ -12,8 +12,9 @@ export const navContent = [
             { "name": "Credit Card", "icon": "/services/Credit-card-icon.svg" },
             { "name": "Health Insurance", "icon": "/services/Insurance-icon.svg" },
             { "name": "Refinancing", "icon": "/services/Accomdation.svg" },
-            { "name": "GIC/Block Account/Bank Account", "icon": "/services/GIC-icon.svg" },
-
+            { "name": "GIC", "icon": "/services/GIC-icon.svg" },
+            { "name": "Block Account", "icon": "/services/block-acc-icon.svg" },
+            { "name": "Bank Account", "icon": "/services/bank-acc-icon.svg" },
         ]
     },
     {

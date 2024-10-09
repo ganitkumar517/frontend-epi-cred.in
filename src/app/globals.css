@@ -149,6 +149,20 @@ select {
   background-clip: padding-box, border-box;
 }
 
+.custom-hover-border {
+  position: relative;
+  border: 1px solid #E6E6E6; 
+  transition: border 0.3s ease-in-out, border-radius 0.3s ease-in-out;
+  border-radius: 12px !important; 
+}
+
+.custom-hover-border:hover {
+  border: 1px solid transparent; 
+  border-image-source: linear-gradient(180deg, #DA00FF 0%, #4479CE 100%);
+  border-image-slice: 1;
+  border-radius: 12px !important; 
+}
+
 .custom-shadow-hover {
   box-shadow: 21px 27px 50px -8px #D8E3F5;
 }

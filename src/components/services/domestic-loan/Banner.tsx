@@ -10,7 +10,7 @@ export default function Banner() {
   
 
     const textSequenceLandingPage = [
-        'lowest interest rates', 1000 ,
+        'with lowest interest rates', 1000 ,
         'within 2 days',
         1000,
         'with zero hidden charges',
@@ -27,7 +27,7 @@ export default function Banner() {
     <div className="h-auto lg:h-[503px] px:1 lg:px-8 lg:pl-28 lg:pr-14 md:px-6 flex flex-col lg:flex-row justify-between items-center " style={{backgroundImage:"url('/image/HowItWorkBackground.svg')"}}>
       <div className="lg:text-left mb-8 lg:mb-0">
         <div className='font-bold  text-2xl sm:text-2xl md:text-3xl xl:text-5xl lg:text-2xl text-[#091E42] wow animate__animated animate__fadeInUp'>
-        Education Loan with   {" "}
+        Education Loan    {" "}
           <div>
             <TypeAnimation
               sequence={textSequenceLandingPage}

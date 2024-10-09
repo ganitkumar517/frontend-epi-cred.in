@@ -54,6 +54,9 @@ const DrawerContent: React.FC<DrawerContentProps> = ({ onClose }) => {
             router.push('https://agent.epicred.in/')
         }
     }
+    const handleServiceClick = (name: string) => {
+        router.push(`/services/${name.split(' ').join('-').toLowerCase()}`)
+    }
     return (
         <Box
             sx={{ width: "100%", position: "relative" }}
@@ -88,7 +91,7 @@ const DrawerContent: React.FC<DrawerContentProps> = ({ onClose }) => {
                                                 </ListItemButton>
                                             </ListItem>
                                             {category.subItems.map((subItem, subIndex) => (
-                                                <ListItem key={subIndex} disablePadding onClick={() => menuItem.name === "Loans" ? handleOnClickToggle(category.name === "OUR LENDING PARTNERS" ? `Bank/${subItem.name}` : `Country Page/${subItem.name}`) : handleOnClickToggle(subItem.name)}>
+                                                <ListItem key={subIndex} disablePadding onClick={() => menuItem.name === "Loans" ? handleOnClickToggle(category.name === "OUR LENDING PARTNERS" ? `Bank?name=${subItem.name}` : `Country-Page?name=${subItem.name}`) : handleOnClickToggle(subItem.name)}>
                                                     <ListItemButton className='flex items-center'>
                                                         <ListItemIcon>
                                                             <Image src={subItem.icon} alt="icon" width={20} height={20} />
@@ -100,7 +103,7 @@ const DrawerContent: React.FC<DrawerContentProps> = ({ onClose }) => {
                                         </div>
                                     ))}
                                     {!menuItem.categories && menuItem.subItems.map((subItem, subIndex) => (
-                                        <ListItem key={subIndex} disablePadding className="!px-4" onClick={() => menuItem.name === "Contact" ? handleContactToggle(subIndex) : menuItem.name === "Dashboard" ? handleDashboardToggle(subItem.name) : handleOnClickToggle(subItem.name)}>
+                                        <ListItem key={subIndex} disablePadding className="!px-4" onClick={() => menuItem.name === "Contact" ? handleContactToggle(subIndex) : menuItem.name === "Dashboard" ? handleDashboardToggle(subItem.name) : menuItem.name === "Our Services" ? handleServiceClick(subItem.name) : handleOnClickToggle(subItem.name)}>
                                             <ListItemButton className='flex items-center'>
                                                 <ListItemIcon>
                                                     <Image src={subItem.icon} alt="icon" width={20} height={20} />

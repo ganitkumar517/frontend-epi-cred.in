@@ -127,7 +127,7 @@ const Footer = () => {
               <Typography
                 key={index}
                 className="cursor-pointer hover:underline text-[#4479CEE5] !font-sarabun"
-                onClick={() => navigateTo(item)}
+                onClick={() => router.push(`/services/${item.split(' ').join('-').toLowerCase()}`)}
               >
                 {item}
               </Typography>
@@ -295,7 +295,7 @@ const Footer = () => {
                 <Typography
                   key={index}
                   className="cursor-pointer hover:underline text-[#4479CEE5] !font-sarabun"
-                  onClick={() => navigateTo(item)}
+                  onClick={() => router.push(`/services/${item.split(' ').join('-').toLowerCase()}`)}
                 >
                   {item}
                 </Typography>

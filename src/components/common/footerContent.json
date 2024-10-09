@@ -1,8 +1,8 @@
 {
   "company": ["Home", "About Us", "Refer & Earn", "Testimonials"],
   "services": [
-    "Education Loan", "Scholarships", "Credit Card", "Forex Card", "Flight Tickets", 
-    "Insurance", "Forex Transfers", "Sim Card", "Accommodations", 
+     "Abroad Education Loan", "Domestic Education Loan", "Credit Card", "Forex Card", "Flight Tickets", 
+    "Health Insurance", "Travel Insurance", "Sim Card", "Refinancing", 
     "GIC/Block Account/Bank Account"
   ],
   "resources":["Blog", "Webinars", "Offline Events", "Forums", "FAQs"],
@@ -23,14 +23,13 @@
     "Estimate Future Earnings"
   ],
   "utilitiesTools": [
-    "Currency Converter", "Time Zone Converter", "Budget Planner"
+    "Currency Converter", "Time Zone Converter", "Weather Abroad", "Budget Planner"
   ],
   "loanPartners": [
     "Abroad Education Loan", "Avanse Education Loan", "Incred Education Loan", 
     "HDFC Credila Education Loan", "Axis Bank Education Loan", "Auxilo Education Loan", 
     "Leap Finance Education Loan", "ICICI Bank Study Abroad Loan", "Bank Of Baroda Education Loan", 
-    "Prodigy Finance Education Loan", "Mpower Education Loan", "CredenC Education Loan", 
-    "IDFC Education Loan", "J&K Bank Education Loan", "Union Bank Of India Education Loan"
+    "Prodigy Finance Education Loan", "IDFC Education Loan",  "Union Bank Of India Education Loan"
   ],
   "scholarships": [
     "Chevening Scholarship", "Eramus Mundus Scholarship", "Rhode Scholarships", 
@@ -65,12 +64,12 @@
       "address": "55, Lane-2, Westend Marg, Saket, New Delhi, Delhi 110030"
     },
     {
-      "city": "Barnala, Punjab",
-      "address": "Patti Rd, near Copy Wali Factory, Sas Nagar, Barnala, Punjab 148101"
+      "city": "Fatehabad, Haryana",
+      "address": "Near ICICI Bank, Chandigarh Road Tohana Distt. Fatehabad, Haryana 125120"
     },
     {
       "city": "Chandigarh, Punjab",
-      "address": "SCO- 250, 1st Floor, CP Square, near, Airport Rd, Sector 117, TDI, Kharar, Sahibzada Ajit Singh Nagar, Punjab 140301"
+      "address": "SCO 436, Jubilee Walk, Sector 70, Mohali, Punjab 160071"
     }
   ]
 }

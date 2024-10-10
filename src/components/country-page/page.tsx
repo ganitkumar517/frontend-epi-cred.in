@@ -32,7 +32,7 @@ const Page = () => {
                 <About data={countryDetails} />
                 <Reason data={countryDetails} />
                 <Carousel />
-                {/* <TypesEducationLoan data={countryData[0]} /> */}
+                <TypesEducationLoan data={countryDetails} />
                 <Expenses />
                 <Eligibility />
                 <OrbitDocuments />

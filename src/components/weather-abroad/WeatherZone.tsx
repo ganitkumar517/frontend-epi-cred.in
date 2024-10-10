@@ -204,7 +204,7 @@ const WeatherZone: FC = () => {
                             onChange={handleCountryChange}
                             inputValue={searchQuery}
                             // sx={{ width: 300 }}
-                            className='w-full'
+                            className='w-full lg:w-64 xl:w-96'
                             renderOption={(props, option) => (
                                 <Box
                                     component="li"
@@ -234,7 +234,7 @@ const WeatherZone: FC = () => {
                                 ampm={true}
                                 views={['year', 'month', 'day', 'hours']}
                                 format="YYYY-MM-DD, h A"
-                                className='w-full'
+                                className='w-full lg:w-64 xl:w-96'
                             />
                         </LocalizationProvider>
                     </div>

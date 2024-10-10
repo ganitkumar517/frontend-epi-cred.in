@@ -8,7 +8,7 @@ import Nav from '../common/Nav';
 import Bankpage from './BankPage';
 import About from './About';
 import Types from './TypesEducationLoan';
-import TypesLoans from './Typesloans';
+// import TypesLoans from './Typesloans';
 import Expenses from './Expenses';
 import OrbitDocuments from './OrbitDocuments';
 import Footer from '../common/Footer';

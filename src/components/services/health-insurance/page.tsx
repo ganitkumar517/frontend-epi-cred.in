@@ -50,7 +50,7 @@ const page = () => {
                         imageSrc="/services/insurance.svg"
                     />
                     <Compare />
-                    <InsuranceComparisonTable />
+                   
 
                     <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Health Insurance!" isLoading={isLoading} />
                     <Review />

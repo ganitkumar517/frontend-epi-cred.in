@@ -17,6 +17,7 @@ interface Company {
   name: string;
   logo: string;
   content: Feature[];
+  headerName: string;
 }
 
 interface Feature {
@@ -29,7 +30,7 @@ interface SelectedCountry {
 }
 
 interface InsuranceComparisonTableProps {
-  selectedCountry: SelectedCountry;
+  selectedCountry: any;
 }
 
 const InsuranceComparisonTable: React.FC<InsuranceComparisonTableProps> = ({ selectedCountry }) => {
@@ -57,20 +58,18 @@ const InsuranceComparisonTable: React.FC<InsuranceComparisonTableProps> = ({ sel
         <Table sx={{ borderCollapse: 'separate', borderSpacing: '15px' }}>
           <TableHead>
             <TableRow>
-              <TableCell className="bg-[#FDEEFF] text-[#4479CE] font-bold p-4">Feature</TableCell>
+              <TableCell className="bg-[#FDEEFF] text-[#4479CE] !font-bold p-4 !font-sarabun">Feature</TableCell>
               {selectedCountry.companies.map((company: Company, index: number) => (
                 <TableCell
                   key={index}
                   align="center"
-                  className={`p-4 ${
-                    index % 2 === 0
-                      ? 'bg-[#F7FAFF] text-[#DA00FF]' // Even cell styles
-                      : 'bg-[#FDEEFF] text-[#4479CE]' // Odd cell styles
-                  }`}
+                  className={`p-4 ${index % 2 === 0
+                    ? 'bg-[#F7FAFF] text-[#DA00FF]' // Even cell styles
+                    : 'bg-[#FDEEFF] text-[#4479CE]' // Odd cell styles
+                    }`}
                 >
                   <div className="flex flex-col items-center ">
                     <Image src={company.logo} alt={company.name} width={80} height={80} />
-                    <span className="font-semibold">{company.name}</span>
                   </div>
                 </TableCell>
               ))}
@@ -84,23 +83,23 @@ const InsuranceComparisonTable: React.FC<InsuranceComparisonTableProps> = ({ sel
             key={featureIndex}
             expanded={expanded === `panel-${featureIndex}`}
             onChange={handleChange(`panel-${featureIndex}`)}
-            style={{ marginBottom: '12px', border: '1px solid #E0E0E0', borderRadius: '8px', marginTop: '10px' }}
+            style={{ marginBottom: '12px', border: '1px solid #E0E0E0', borderRadius: '8px', marginTop: '10px', boxShadow: 'none' }}
           >
             <AccordionSummary
               expandIcon={
                 expanded === `panel-${featureIndex}` ? (
-                  <div className="bg-[#152329] text-white w-[80px] h-[70px] flex justify-center items-center">
+                  <div className="bg-[#152329] text-white w-[80px] h-[70px] flex justify-center items-center rounded-lg">
                     <Remove />
                   </div>
                 ) : (
-                  <div className="bg-[#152329] text-white w-[80px] h-[70px] flex justify-center items-center">
+                  <div className="bg-[#152329] text-white w-[80px] h-[70px] flex justify-center items-center rounded-lg">
                     <Add />
                   </div>
                 )
               }
               aria-controls={`panel-${featureIndex}-content`}
               id={`panel-${featureIndex}-header`}
-              className="border-b border-[#E0E0E0] p-4"
+              className="border-b border-[#E0E0E0] p-4 !pr-0 !rounded-xl"
               style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}
             >
               <span className="text-xl font-semibold text-[#02347D]">{feature.name}</span>
@@ -110,9 +109,9 @@ const InsuranceComparisonTable: React.FC<InsuranceComparisonTableProps> = ({ sel
               <Table sx={{ borderCollapse: 'separate', borderSpacing: '15px' }}>
                 <TableHead>
                   <TableRow>
-                    <TableCell className="bg-[#FDEEFF] text-[#4479CE] font-bold p-4">Header</TableCell>
+                    <TableCell className="bg-[#FDEEFF] text-[#4479CE] !font-bold p-4 !font-sarabun">Header</TableCell>
                     {selectedCountry.companies.map((company: Company, companyIndex: number) => (
-                      <TableCell key={companyIndex} className="bg-[#FDEEFF] text-[#4479CE] font-bold p-4" align="center">
+                      <TableCell key={companyIndex} className="bg-[#FDEEFF] text-[#4479CE] !font-bold p-4 !font-sarabun" align="center">
                         {company.name}
                       </TableCell>
                     ))}
@@ -121,8 +120,8 @@ const InsuranceComparisonTable: React.FC<InsuranceComparisonTableProps> = ({ sel
                 <TableBody>
                   {feature.tableContent.map((row, rowIndex) => (
                     <TableRow key={rowIndex}>
-                      <TableCell style={{ backgroundColor: '#FDEEFF', color: '#4479CE', fontWeight: 'bold', padding: '1rem' }} className="p-4">
-                        {row.headerName}
+                      <TableCell style={{ backgroundColor: '#FDEEFF', color: '#4479CE', fontWeight: 'bold', padding: '1rem' }} className="p-4 !font-sarabun">
+                        {row.headerName || feature.name}
                       </TableCell>
                       {selectedCountry.companies.map((company: Company, companyIndex: number) => (
                         <TableCell
@@ -132,7 +131,7 @@ const InsuranceComparisonTable: React.FC<InsuranceComparisonTableProps> = ({ sel
                             color: companyIndex % 2 === 0 ? '#DA00FF' : '#4479CE',
                             padding: '16px',
                           }}
-                          className="text-sm"
+                          className="text-sm !font-sarabun"
                         >
                           {company.content[featureIndex].tableContent[rowIndex].context}
                         </TableCell>

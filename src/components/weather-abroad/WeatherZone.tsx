@@ -12,8 +12,6 @@ import Precipitation from '../../../public/tools/precipitation.svg';
 import Humidity from '../../../public/tools/humidity.svg';
 import Windspeed from '../../../public/tools/windspped.svg';
 import Image from 'next/image';
-import { SortableContainer, SortableElement, SortableHandle, SortableElementProps, SortableContainerProps } from 'react-sortable-hoc';
-import DragButton from '../../../public/tools/dot-button.svg';
 import { Autocomplete, Box, TextField } from '@mui/material';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
@@ -39,44 +37,9 @@ interface City {
     weatherIcon: string;
 }
 
-interface WeatherForecast {
-    id: number;
-    name: string;
-    country: string;
-    time: string;
-    gmt: string;
-    weather: string;
-    temperature: string;
-    feelsLike: string;
-    precipitation: string;
-    humidity: string;
-    windSpeed: string;
-    bgGradient: string;
-    boxShadow: string;
-    weatherIcon: string;
-}
-
-interface WeatherResponse {
-    data: WeatherForecast;
-    isLoading: Boolean;
-}
-
-interface SortableCityCardProps extends SortableElementProps {
-    city: City;
-}
-interface SortableCityListProps extends SortableContainerProps {
-    cities: City[];
-}
-
-const DragHandle = SortableHandle(() => (
-    <button>
-        <Image src={DragButton} alt="drag button" width={64} height={64} />
-    </button>
-));
-
-const SortableCityCard = SortableElement<SortableCityCardProps>(({ city }: { city: City }) => (
+const CityCard: FC<{ city: City }> = ({ city }) => (
     <div
-        className="w-full md:h-[300px] rounded-2xl  lg:mt-16 mt-8 "
+        className="w-full md:h-[300px] rounded-2xl lg:mt-16 mt-8"
         style={{
             background: city.bgGradient,
             boxShadow: city.boxShadow,
@@ -127,50 +90,31 @@ const SortableCityCard = SortableElement<SortableCityCardProps>(({ city }: { cit
                         </div>
                     </div>
                 </div>
-                <div className="pt-10">
-                    {/* Use DragHandle instead of a normal button */}
-                    <DragHandle />
-                </div>
             </div>
         </div>
     </div>
-));
-
-const SortableCityList = SortableContainer<SortableCityListProps>(({ cities }: { cities: City[] }) => {
-    return (
-        <div className="w-full h-full overflow-scroll scroll-hide flex flex-col gap-4 mt-10">
-            {cities.map((city: City, index: number) => (
-                <SortableCityCard key={city.id} index={index} city={city} />
-            ))}
-        </div>
-    );
-});
+);
 
 const WeatherZone: FC = () => {
     const [selectedDateTime, setSelectedDateTime] = useState<Dayjs | null>(dayjs());
     const [selectedCity, setSelectedCity] = useState<any | null>(null);
     const [searchQuery, setSearchQuery] = useState<string>('');
     const debounceSearch = useDebounce({ inputValue: searchQuery, delay: 300 });
-    const { data: searchData, isLoading } = useWeatherSearchCityQuery({ search: debounceSearch || undefined })
-    const [addForeCastWeather, { data: forecastData, isLoading: addForecastLoading }] = useLazyGetWeatherForecastDataQuery<WeatherResponse>()
+    const { data: searchData, isLoading } = useWeatherSearchCityQuery({ search: debounceSearch || undefined });
+    const [addForeCastWeather, { data: forecastData, isLoading: addForecastLoading }] = useLazyGetWeatherForecastDataQuery();
+    const [cities, setCities] = useState<City[]>([]);
+
     const handleDateTimeChange = (newDateTime: Dayjs | null) => {
         setSelectedDateTime(newDateTime);
     };
 
-    const [cities, setCities] = useState<City[]>([]);
-
-    const onSortEnd = ({ oldIndex, newIndex }: { oldIndex: number; newIndex: number }) => {
-        const updatedCities = [...cities];
-        const [movedCity] = updatedCities.splice(oldIndex, 1);
-        updatedCities.splice(newIndex, 0, movedCity);
-        setCities(updatedCities);
-    };
     const handleCountryChange = (event: any, newValue: any) => {
         if (newValue) {
             setSelectedCity(newValue);
-            setSearchQuery(newValue.name)
+            setSearchQuery(newValue.name);
         }
     };
+
     const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         setSearchQuery(event.target.value);
     };
@@ -182,7 +126,7 @@ const WeatherZone: FC = () => {
                 longitude: selectedCity?.lon || undefined,
                 date: selectedDateTime?.format('YYYY-MM-DD') || undefined,
                 time: selectedDateTime?.format('HH') || undefined,
-            })
+            });
 
             if (res && res.data) {
                 setCities((prev: any) => [...prev, res.data]);
@@ -192,19 +136,19 @@ const WeatherZone: FC = () => {
             console.error(err);
         }
     };
+
     return (
-        <div className="flex flex-col  justify-center items-center lg:px-28 sm:px-12 px-8">
-            <div className="w-full rounded-2xl  items-center" style={{ boxShadow: '0px 8px 32px 0px #00000029' }}>
-                <div className="lg:flex lg:justify-between space-y-8 lg:space-y-0  items-center p-6  font-semibold">
-                    <div className="flex justify-center items-center text-center xl:px-9 py-2 gap-1  sm:text-lg text-[#3A3A3A]   rounded-xl">
+        <div className="flex flex-col justify-center items-center lg:px-28 sm:px-12 px-8">
+            <div className="w-full rounded-2xl items-center" style={{ boxShadow: '0px 8px 32px 0px #00000029' }}>
+                <div className="lg:flex lg:justify-between space-y-8 lg:space-y-0 items-center p-6 font-semibold">
+                    <div className="flex justify-center items-center text-center xl:px-9 py-2 gap-1 sm:text-lg text-[#3A3A3A] rounded-xl">
                         <Autocomplete
                             disablePortal
                             options={searchData?.data?.map((ele: any) => ({ ...ele, label: ele.name })) || []}
                             value={selectedCity}
                             onChange={handleCountryChange}
                             inputValue={searchQuery}
-                            // sx={{ width: 300 }}
-                            className='w-full lg:w-64 xl:w-96'
+                            className="w-full lg:w-64 xl:w-96"
                             renderOption={(props, option) => (
                                 <Box
                                     component="li"
@@ -218,33 +162,70 @@ const WeatherZone: FC = () => {
                                     {...props}
                                 >
                                     <div className="w-full p-2 text-start ">
-                                        {option?.name + ", " + option?.region + ", " + option?.country}
+                                        {option?.name + ', ' + option?.region + ', ' + option?.country}
                                     </div>
                                 </Box>
                             )}
-                            renderInput={(params) => <TextField {...params} label="Select City" onChange={handleSearchChange} />}
+                            renderInput={(params) => (
+                                <TextField
+                                    {...params}
+                                    onChange={handleSearchChange}
+                                    className="lg:text-lg text-sm"
+                                    placeholder="Search for City"
+                                    InputProps={{
+                                        ...params.InputProps,
+                                        disableUnderline: true,
+                                    }}
+                                    InputLabelProps={{
+                                        ...params.InputLabelProps,
+                                    }}
+                                    sx={{
+                                        border: '1px solid #E6E6E6',
+                                        borderRadius: '10px',
+                                        "& input": {
+                                            fontSize: "14px",
+                                        },
+                                    }}
+                                />
+                            )}
                         />
                     </div>
-                    <div className="flex justify-center items-center text-center xl:px-9 py-2 gap-1 sm:text-lg text-[#3A3A3A]  rounded-xl">
-                        <LocalizationProvider dateAdapter={AdapterDayjs}>
-                            <DateTimePicker
-                                label="Select Date & Hour"
-                                value={selectedDateTime}
-                                onChange={handleDateTimeChange}
-                                ampm={true}
-                                views={['year', 'month', 'day', 'hours']}
-                                format="YYYY-MM-DD, h A"
-                                className='w-full lg:w-64 xl:w-96'
-                            />
-                        </LocalizationProvider>
+                    <div className="flex justify-center items-center text-center xl:px-9 py-2 lg:text-lg sm:text-base text-xs text-[#3A3A3A] rounded-xl">
+                    <LocalizationProvider dateAdapter={AdapterDayjs}>
+    <DateTimePicker
+        value={selectedDateTime}
+        className="w-full lg:w-64 xl:w-96"
+        onChange={handleDateTimeChange}
+        renderInput={(params: any) => (
+            <TextField
+                {...params}
+                className="text-lg"
+                InputProps={{
+                    disableUnderline: true,
+                }}
+                sx={{
+                    border: '1px solid #E6E6E6',
+                    borderRadius: '10px',
+                    "& input": {
+                        fontSize: "14px",
+                    },
+                }}
+            />
+        )}
+    />
+</LocalizationProvider>
                     </div>
-                    <button className="shin flex items-center gap-2 bg-custom-effect p-3 lg:px-6 xl:px-9 md:px-9 rounded-10 mt-24 text-white font-bold" onClick={handleAddWeather}>
-                        Add City
+                    <div className="flex justify-center items-center lg:gap-2 gap-4 lg:text-lg text-base text-[#FFFFFF] xl:px-9 py-2 sm:rounded-xl rounded-lg lg:px-0 px-6 bg-[#0A62A3] shadow-lg hover:bg-[#064a7a] cursor-pointer" onClick={handleAddWeather}>
                         <AddIcon />
-                    </button>
+                        Add
+                    </div>
                 </div>
             </div>
-            <SortableCityList cities={cities} onSortEnd={onSortEnd} useDragHandle />
+            <div className="w-full">
+                {cities.map((city, index) => (
+                    <CityCard key={index} city={city} />
+                ))}
+            </div>
         </div>
     );
 };

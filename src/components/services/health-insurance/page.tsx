@@ -26,7 +26,7 @@ const page = () => {
             .unwrap()
             .then(res => {
                 console.log(res)
-                toast.success('credit-card service apply successfully!', {
+                toast.success('Health Insurance service apply successfully!', {
                     style: {
                         marginTop: '80px'
                     }
@@ -50,7 +50,7 @@ const page = () => {
                         imageSrc="/services/insurance.svg"
                     />
                     <Compare />
-                    <InsuranceComparisonTable />
+
 
                     <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Health Insurance!" isLoading={isLoading} />
                     <Review />

@@ -22,7 +22,7 @@ const Choose: React.FC<ChooseProps> = ({ cardData, heading, paragraph, highlight
   const renderCard = (card: any, index: number) => (
     <div
       key={index}
-      className='flex flex-col justify-center w-full max-w-[300px] h-auto border border-[#E6E6E6] p-6 items-center rounded-xl transition-shadow duration-300 ease-in-out hover:shadow-[0_4px_32px_0px_#D5E3FA] custom-hover-border mx-auto'
+      className='flex flex-col justify-center w-full max-w-[300px] h-auto border border-[#E6E6E6] p-6 items-center rounded-xl transition-shadow duration-300 ease-in-out hover:shadow-[0_4px_32px_0px_#D5E3FA] border-gradient-hover hover:rounded-xl mx-auto'
     >
       <p className='text-xl text-[#3A3A3A] text-center py-4 font-semibold'>{card.title}</p>
       <Image src={card.imageSrc} alt={card.title} width={100} height={100} />
@@ -52,7 +52,7 @@ const Choose: React.FC<ChooseProps> = ({ cardData, heading, paragraph, highlight
         {cardData.map((card, index) => (
           <div
             key={index}
-            className='flex flex-col justify-center w-full max-w-[300px] h-auto border border-[#E6E6E6] p-6 items-center rounded-xl transition-shadow duration-300 ease-in-out hover:shadow-[0_4px_32px_0px_#D5E3FA] custom-hover-border mx-auto'
+            className='flex flex-col justify-center w-full max-w-[300px] h-auto border border-[#E6E6E6] p-6 items-center rounded-xl transition-shadow duration-300 ease-in-out hover:shadow-[0_4px_32px_0px_#D5E3FA] border-gradient-hover hover:rounded-xl mx-auto'
           >
             <p className='text-xl text-[#3A3A3A] text-center py-4 font-semibold'>{card.title}</p>
             <Image src={card.imageSrc} alt={card.title} width={100} height={100} />

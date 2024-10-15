@@ -8,22 +8,40 @@ import Nav from '../common/Nav';
 import Bankpage from './BankPage';
 import About from './About';
 import Types from './TypesEducationLoan';
-// import TypesLoans from './Typesloans';
 import Expenses from './Expenses';
 import OrbitDocuments from './OrbitDocuments';
 import Footer from '../common/Footer';
-import NotFound from '@/app/not-found';
 import LoanInterestCards from './LoanInterestCards';
+import ComingSoon from '../common/ComingSoon';
+import Loading from '@/app/loading';
+import { useEffect, useState } from 'react';
 
 export default function Page(): JSX.Element {
     const searchParam = useSearchParams();
     const bankName = searchParam.get('name');
 
+    const [isLoading, setIsLoading] = useState(true);
 
-    const bankDetails = bankData.find(ele => ele.title.split(' ').join('-').toLowerCase() === bankName?.toLocaleLowerCase());
+    const bankDetails = bankData.find(
+        ele => ele.title.split(' ').join('-').toLowerCase() === bankName?.toLocaleLowerCase()
+    );
+
+    useEffect(() => {
+        setIsLoading(true);
+
+        const timer = setTimeout(() => {
+            setIsLoading(false);
+        }, 1000);
+
+        return () => clearTimeout(timer);
+    }, [bankName]);
+
+    if (isLoading) {
+        return <Loading />;
+    }
 
     if (!bankDetails) {
-        return <NotFound />;
+        return <ComingSoon />;
     }
 
     return (
@@ -33,7 +51,6 @@ export default function Page(): JSX.Element {
                 <About data={bankDetails} />
                 <Types data={bankDetails} />
                 <LoanInterestCards />
-                {/* <TypesLoans /> */}
                 <Expenses />
                 <Benefits bankName={bankDetails.name} benefits={bankDetails.benefits} />
                 <Eligibility />

@@ -2,6 +2,8 @@ import React from 'react'
 import Review1 from '../../../../public/services/review1.svg'
 import Review2 from '../../../../public/services/review2.svg'
 import Image from 'next/image'
+import AliceCarousel from 'react-alice-carousel';
+import 'react-alice-carousel/lib/alice-carousel.css';
 
 const Review = () => {
 
@@ -50,32 +52,69 @@ const Review = () => {
         },
     ];
 
-  return (
-    <div className='flex flex-col justify-center items-center pt-8'>
-        <h1 className='text-3xl text-gradient py-4 font-bold'>Review</h1>
-        <div className="grid grid-cols-3 gap-8 pt-6">
-            {cardsData.map((card, index) => (
-                <div
-                    key={card.id}
-                    className={`w-[420px] h-[250px] bg-[#EAECFF] rounded-lg p-4 flex flex-col justify-between 
-                    ${ (index + 1) % 3 === 2 ? 'transform translate-y-4' : '' }`} 
-                >
-                   
-                    <p className="text-[#3A3A3A] text-base pt-5">{card.description}</p>
+    const renderCard = (card: any, index: number) => (
+        <div
+            key={card.id}
+            className={`w-full bg-[#EAECFF] rounded-lg p-4 flex flex-col justify-between `}
+        >
+            <p className="text-[#3A3A3A] text-base pt-5">{card.description}</p>
+            <div className="flex items-center pt-4">
+                <Image src={card.profilePic} alt="" width={64} height={64} className='mr-3 rounded-full' />
+                <div>
+                    <p className="text-[#3A3A3A] font-semibold">{card.name}</p>
+                    <p className="text-[#7A7A7A]">{card.designation}</p>
+                </div>
+            </div>
+        </div>
+    )
 
-                    
-                    <div className="flex items-center">
-                    <Image src={card.profilePic} alt="" width={64} height={64} className='mr-3' />
-                        <div>
-                            <p className="text-[#3A3A3A] font-semibold">{card.name}</p>
-                            <p className="text-[#7A7A7A]">{card.designation}</p>
+    const responsive = {
+        0: { items: 1 },
+        600: { items: 2 },
+        1024: { items: 2 },
+    };
+
+    const items = cardsData.map((ele, index) => (
+        <div key={index} className='p-4'>
+            {renderCard(ele, index)}
+        </div>
+    ));
+
+    return (
+        <div className='flex flex-col justify-center items-center pt-8 px-4'>
+            <h1 className='text-3xl text-gradient py-4 font-bold text-center'>Review</h1>
+            <div className="hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 pt-6">
+                {cardsData.map((card, index) => (
+                    <div
+                        key={card.id}
+                        className={`w-full max-w-sm bg-[#EAECFF] rounded-lg p-4 flex flex-col justify-between 
+                    ${(index + 1) % 3 === 2 ? 'lg:transform lg:translate-y-4' : ''}`}
+                    >
+                        <p className="text-[#3A3A3A] text-base pt-5">{card.description}</p>
+                        <div className="flex items-center pt-4">
+                            <Image src={card.profilePic} alt="" width={64} height={64} className='mr-3 rounded-full' />
+                            <div>
+                                <p className="text-[#3A3A3A] font-semibold">{card.name}</p>
+                                <p className="text-[#7A7A7A]">{card.designation}</p>
+                            </div>
                         </div>
                     </div>
-                </div>
-            ))}
+                ))}
+            </div>
+            <div className='block md:hidden w-screen mt-10'>
+                <AliceCarousel
+                    items={items}
+                    responsive={responsive}
+                    autoPlay={true}
+                    autoPlayInterval={3000}
+                    infinite={true}
+                    disableDotsControls={false}
+                    disableButtonsControls={true}
+                    mouseTracking={true}
+                />
+            </div>
         </div>
-    </div>
-  )
+    )
 }
 
 export default Review

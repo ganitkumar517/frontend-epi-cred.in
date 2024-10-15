@@ -149,6 +149,15 @@ select {
   background-clip: padding-box, border-box;
 }
 
+.border-gradient-hover:hover {
+  border: double 2px transparent;
+  border-radius: 8px;
+  background-image: linear-gradient(white, white),
+    linear-gradient(90deg, #da00ff 0%, #4479ce 100%);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
 .custom-hover-border {
   position: relative;
   border: 1px solid #E6E6E6; 

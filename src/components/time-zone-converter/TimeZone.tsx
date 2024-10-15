@@ -3,12 +3,10 @@
 import React, { useState, FC } from 'react';
 import AddIcon from '@mui/icons-material/Add';
 import Image from 'next/image';
-import { SortableContainer, SortableElement, SortableHandle, SortableElementProps, SortableContainerProps } from 'react-sortable-hoc';
-import DragButton from '../../../public/tools/dot-button.svg';
 import { Autocomplete, Box, Slider, TextField } from '@mui/material';
 import { useWeatherSearchCityQuery, useLazyGetTimeZoneDataQuery } from '@/store/api/toolsApi';
 import useDebounce from '@/utils/_debounce';
-import { countryList } from './constant'
+import { countryList } from './constant';
 import dayjs from 'dayjs';
 
 interface City {
@@ -38,21 +36,11 @@ interface WeatherResponse {
     isLoading: Boolean;
 }
 
-interface SortableCityCardProps extends SortableElementProps {
+interface CityCardProps {
     city: City;
     inx: number;
     timeAdjustment: number;
 }
-interface SortableCityListProps extends SortableContainerProps {
-    cities: City[];
-    timeAdjustment: number;
-}
-
-const DragHandle = SortableHandle(() => (
-    <button>
-        <Image src={DragButton} alt="drag button" width={64} height={64} />
-    </button>
-));
 
 const gradients = [
     "linear-gradient(to right, #f8b500, #ffec61)",
@@ -71,12 +59,11 @@ const textColors = [
     'text-red-300',
 ];
 
-const SortableCityCard = SortableElement<SortableCityCardProps>(({ city, inx, index, timeAdjustment }: { city: City, inx: number, index: number, timeAdjustment: number }) => {
-    // Use the index to select a gradient and a text color
+const CityCard: FC<CityCardProps> = ({ city, inx, timeAdjustment }) => {
     const gradient = gradients[inx % gradients.length];
     const textColor = textColors[inx % textColors.length];
 
-    // Adjust the local time by the time adjustment value
+
     const adjustedLocalTime = dayjs(city.localtime).add(timeAdjustment, 'minute');
 
     return (
@@ -90,7 +77,6 @@ const SortableCityCard = SortableElement<SortableCityCardProps>(({ city, inx, in
             <div className={`sm:p-6 p-4 flex flex-col justify-between h-full ${textColor}`}>
                 <div className="flex justify-between items-center">
                     <div className="flex items-center gap-4 -ml-16">
-                        <DragHandle />
                         <div>
                             <p className="md:text-3xl text-xl font-bold">{city.name}, {city.region}</p>
                             <p className="md:text-xl text-sm">{city.country}</p>
@@ -103,48 +89,41 @@ const SortableCityCard = SortableElement<SortableCityCardProps>(({ city, inx, in
             </div>
         </div>
     );
-});
+};
 
-
-
-const SortableCityList = SortableContainer<SortableCityListProps>(({ cities, timeAdjustment }: { cities: City[], timeAdjustment: number }) => {
+const CityList: FC<{ cities: City[], timeAdjustment: number }> = ({ cities, timeAdjustment }) => {
     return (
         <div className="w-full h-full overflow-scroll scroll-hide flex flex-col gap-4 mt-10">
             {cities.map((city: City, index: number) => (
-                <SortableCityCard key={city.name} index={index} inx={index} city={city} timeAdjustment={timeAdjustment} />
+                <CityCard key={city.name} inx={index} city={city} timeAdjustment={timeAdjustment} />
             ))}
         </div>
     );
-});
-
+};
 
 const TimeZone: FC = () => {
     const [selectedCity, setSelectedCity] = useState<any | null>(null);
     const [selectedCountry, setSelectedCountry] = useState<any | null>(null);
     const [searchQuery, setSearchQuery] = useState<string>('');
     const debounceSearch = useDebounce({ inputValue: searchQuery, delay: 300 });
-    const { data: searchData, isLoading } = useWeatherSearchCityQuery({ search: debounceSearch || undefined })
-    const [addForeCastWeather, { data: forecastData, isLoading: addForecastLoading }] = useLazyGetTimeZoneDataQuery<WeatherResponse>()
+    const { data: searchData, isLoading } = useWeatherSearchCityQuery({ search: debounceSearch || undefined });
+    const [addForeCastWeather, { data: forecastData, isLoading: addForecastLoading }] = useLazyGetTimeZoneDataQuery<WeatherResponse>();
 
     const [cities, setCities] = useState<City[]>([]);
 
-    const onSortEnd = ({ oldIndex, newIndex }: { oldIndex: number; newIndex: number }) => {
-        const updatedCities = [...cities];
-        const [movedCity] = updatedCities.splice(oldIndex, 1);
-        updatedCities.splice(newIndex, 0, movedCity);
-        setCities(updatedCities);
-    };
     const handleCityChange = (event: any, newValue: any) => {
         if (newValue) {
             setSelectedCity(newValue);
-            setSearchQuery(newValue.name)
+            setSearchQuery(newValue.name);
         }
     };
+
     const handleCountryChange = (event: any, newValue: any) => {
         if (newValue) {
             setSelectedCountry(newValue);
         }
     };
+
     const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         setSearchQuery(event.target.value);
     };
@@ -153,12 +132,12 @@ const TimeZone: FC = () => {
         try {
             const res = await addForeCastWeather({
                 q: `${selectedCountry?.label || selectedCity?.lat + "," + selectedCity?.lon}` || undefined,
-            })
+            });
             if (res && res.data) {
-                setCities((prev: any) => [...prev, res?.data?.location]);
-                setSelectedCity(null)
-                setSelectedCountry(null)
-                setSearchQuery('')
+                setCities((prev) => [...prev, res?.data?.location]);
+                setSelectedCity(null);
+                setSelectedCountry(null);
+                setSearchQuery('');
             }
         } catch (err) {
             console.error(err);
@@ -184,8 +163,7 @@ const TimeZone: FC = () => {
                             value={selectedCity}
                             onChange={handleCityChange}
                             inputValue={searchQuery}
-                            // sx={{ width: 300 }}
-                            className='w-full lg:w-64 xl:w-96'
+                            className="w-full lg:w-64 xl:w-96"
                             renderOption={(props, option) => (
                                 <Box
                                     component="li"
@@ -206,7 +184,7 @@ const TimeZone: FC = () => {
                             renderInput={(params) => <TextField {...params} label="Select City" onChange={handleSearchChange} />}
                         />
                     </div>
-                    <div className='text-center'>Or</div>
+                    <div className="text-center">Or</div>
                     <div className="flex justify-center items-center text-center xl:px-9 py-2 gap-1  sm:text-lg text-[#3A3A3A]   rounded-xl">
                         <Autocomplete
                             disablePortal
@@ -217,8 +195,7 @@ const TimeZone: FC = () => {
                             getOptionLabel={(option) => option?.label || ''}
                             value={selectedCountry}
                             onChange={handleCountryChange}
-                            // sx={{ width: 300 }}
-                            className='w-full lg:w-64 xl:w-96'
+                            className="w-full lg:w-64 xl:w-96"
                             renderOption={(props, option) => (
                                 <Box
                                     component="li"
@@ -245,6 +222,9 @@ const TimeZone: FC = () => {
                     </button>
                 </div>
             </div>
+
+
+
             <div className='w-full flex mx-2 items-center justify-between text-nowrap pt-10'>
                 <span className='mr-4'>00:00 hrs</span>
                 <Slider
@@ -262,8 +242,10 @@ const TimeZone: FC = () => {
                 />
                 <span className='ml-4'>23:59 hrs</span>
             </div>
-            <SortableCityList cities={cities} onSortEnd={onSortEnd} useDragHandle timeAdjustment={timeAdjustment} />
-        </div >
+
+
+            <CityList cities={cities} timeAdjustment={timeAdjustment} />
+        </div>
     );
 };
 

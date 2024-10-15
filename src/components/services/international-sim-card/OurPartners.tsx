@@ -16,40 +16,42 @@ export default function OurPartners() {
     };
   }, []);
 
-   const loanPartners = [
+  const loanPartners = [
     { "name": "yesim", "logo": "/services/yesim.svg" },
     { "name": "sim-local", "logo": "/services/sim-local.svg" },
     { "name": "tello", "logo": "/services/tello.svg" },
     { "name": "ubigi", "logo": "/services/ubigi.svg" },
     { "name": "Prodigy", "logo": "/services/sim-to-fly.svg" }
-    
-]
+
+  ]
 
   return (
-    <div className="flex justify-center flex-col text-center   gap-5 lg:py-12  py-10 w-full overflow-hidden" >
-      <h1 className='text-3xl text-[#3A3A3A] py-4 font-bold'>
-        Our <span className='text-gradient'>Partner</span>
+    <div className="flex flex-col justify-center items-center text-center gap-5 py-10 lg:py-12 w-full overflow-hidden">
+      <h1 className='text-2xl md:text-3xl text-[#3A3A3A] py-4 font-bold'>
+        Our <span className='text-gradient'>Partners</span>
       </h1>
-      <p className='text-xl text-[#3A3A3A] px-36'>Partnered with top brands for reliable global SIM card solutions</p>
-      <div className="flex justify-evenly wow animate__animated animate__fadeInUp">
+      <p className='text-base md:text-xl text-[#3A3A3A] px-4 md:px-24 lg:px-36'>
+        Partnered with top brands for reliable global SIM card solutions
+      </p>
+
+      <div className="flex justify-evenly py-6 w-full">
         <Marquee
-          speed={80}
-          pauseOnHover={screenWidth < 768 ? false : true}
+          speed={screenWidth < 768 ? 50 : 80}
+          pauseOnHover={screenWidth >= 768}
           gradient={true}
           gradientColor={"#F5F6F7"}
           gradientWidth={100}
-          style={{ transition: 'all 0.5s ease-in-out' }}
-
         >
           {[...loanPartners, ...loanPartners].map((partner, index) => (
-            <Image
-              key={index}
-              src={partner.logo}
-              alt={partner.name}
-              width={132}
-              height={54}
-              className="logo m-8 wow animate__animated animate__fadeInUp lg:w-[170px] lg:h-[60px] w-[132px] h-12"
-            />
+            <div key={index} className="flex items-center justify-center mx-4">
+              <Image
+                src={partner.logo}
+                alt={partner.name}
+                width={screenWidth < 768 ? 100 : 132}
+                height={screenWidth < 768 ? 40 : 54}
+                className="lg:w-[170px] lg:h-[60px] w-[100px] h-[40px] transition-transform duration-500"
+              />
+            </div>
           ))}
         </Marquee>
       </div>

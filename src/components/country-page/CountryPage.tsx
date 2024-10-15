@@ -11,7 +11,7 @@ const Countrypage = ({ name, image }: { name: string, image: string }) => {
           <h1 className='font-bold text-2xl lg:text-[36px] text-gradient text-gradient'>{name}</h1>
           <p className='text-normal text-[#3A3A3A] lg:text-2xl text-sm text-justify max-w-[600px]'>Explore how you can get education loan for {name} and what are its benefits?</p>
         </div>
-        <Image src={image} alt="bank-logo" className='rounded-lg' height={200} width={400} />
+        <Image src={image} alt="bank-logo" className='rounded-lg' height={200} width={400} style={{ boxShadow: '0px 12px 48px 0px #00000040' }} />
       </div>
 
     </div>

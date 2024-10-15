@@ -2,17 +2,19 @@ export const navContent = [
     {
         "name": "Our Services",
         "subItems": [
-            { "name": "Education Loan", "icon": "/services/Education-icon.svg" },
+            { "name": "Abroad Education Loan", "icon": "/services/abroad-education-loan.svg" },
+            { "name": "Domestic Education Loan", "icon": "/services/domestic-loan.svg" },
             { "name": "Forex Card", "icon": "/services/Forex-card-icon.svg" },
-            { "name": "Forex Transfers", "icon": "/services/Forex-transfer-icon.svg" },
+            { "name": "Travel Insurance", "icon": "/services/travel-insurance.svg" },
             { "name": "Scholarships", "icon": "/services/Scholarship-icon.svg" },
             { "name": "Flight Tickets", "icon": "/services/Flight-tickets.svg" },
             { "name": "Sim Card", "icon": "/services/Sim-card-icon.svg" },
             { "name": "Credit Card", "icon": "/services/Credit-card-icon.svg" },
-            { "name": "Insurance", "icon": "/services/Insurance-icon.svg" },
-            { "name": "Accommodation", "icon": "/services/Accomdation.svg" },
-            { "name": "GIC/Block Account/Bank Account", "icon": "/services/GIC-icon.svg" },
-
+            { "name": "Health Insurance", "icon": "/services/Insurance-icon.svg" },
+            { "name": "Refinancing", "icon": "/services/Accomdation.svg" },
+            { "name": "GIC", "icon": "/services/GIC-icon.svg" },
+            { "name": "Block Account", "icon": "/services/block-acc-icon.svg" },
+            { "name": "Bank Account", "icon": "/services/bank-acc-icon.svg" },
         ]
     },
     {
@@ -37,13 +39,13 @@ export const navContent = [
                     { "name": "Loan Repayment Calculator", "icon": "/tools/our-tools/loan-repayment-calculator.svg" },
                     { "name": "Check Loan Eligibility", "icon": "/tools/our-tools/loan-eligibility.svg" },
                     { "name": "EMI Calculator", "icon": "/tools/our-tools/emi-calculator.svg" },
-                    { "name": "Bank Comparison", "icon": "/tools/our-tools/bank-comparison.svg" }
+                    { "name": "Bank Comparison Tool", "icon": "/tools/our-tools/bank-comparison.svg" }
                 ]
             },
             {
                 "name": "TRAVEL & INSURANCE TOOLS",
                 "subItems": [
-                    { "name": "Student Packing List Generator", "icon": "/tools/our-tools/packing-list-generator.svg" },
+                    { "name": "Student Packing List", "icon": "/tools/our-tools/packing-list-generator.svg" },
                     { "name": "International Sim Cards & Internet Rates", "icon": "/tools/our-tools/simcard.svg" },
                     { "name": "Visa Fee Calculator", "icon": "/tools/our-tools/visa-fee-calculator.svg" },
                     { "name": "Health Insurance Compare", "icon": "/tools/our-tools/health-insurance-compare.svg" }
@@ -53,6 +55,7 @@ export const navContent = [
                 "name": "UTILITIES TOOLS",
                 "subItems": [
                     { "name": "Time Zone Converter", "icon": "/tools/our-tools/time-zone.svg" },
+                    { "name": "Weather Abroad", "icon": "/tools/our-tools/weather.svg" },
                     { "name": "Budget Calculator", "icon": "/tools/our-tools/budget-calculator.svg" },
                     { "name": "Currency Converter", "icon": "/tools/our-tools/currency-converter.svg" }
                 ]
@@ -60,10 +63,10 @@ export const navContent = [
             {
                 "name": "FINANCIAL PLANNING TOOLS",
                 "subItems": [
-                    { "name": "Cost of Study Abroad", "icon": "/tools/our-tools/study-abroad.svg" },
-                    { "name": "Cost of Living Abroad", "icon": "/tools/our-tools/living-abroad.svg" },
+                    { "name": "Cost of Studying Abroad", "icon": "/tools/our-tools/study-abroad.svg" },
+                    { "name": "Living Calculator", "icon": "/tools/our-tools/living-abroad.svg" },
                     { "name": "ROI Calculator", "icon": "/tools/our-tools/roi-calculator.svg" },
-                    { "name": "Future Earnings Calculator", "icon": "/tools/our-tools/future-earnings.svg" }
+                    { "name": "Estimate Future Earnings", "icon": "/tools/our-tools/future-earnings.svg" }
                 ]
             }
         ]
@@ -94,10 +97,7 @@ export const navContent = [
                     { "name": "ICICI Bank Study Abroad Loan", "icon": "/vectors/trending-icon.svg" },
                     { "name": "Bank Of Baroda Education Loan", "icon": "/vectors/trending-icon.svg" },
                     { "name": "Prodigy Finance Education Loan", "icon": "/vectors/trending-icon.svg" },
-                    { "name": "Mpower Education Loan", "icon": "/vectors/trending-icon.svg" },
-                    { "name": "CredenC Education Loan", "icon": "/vectors/trending-icon.svg" },
                     { "name": "IDFC Education Loan", "icon": "/vectors/trending-icon.svg" },
-                    { "name": "J&K Bank Education Loan", "icon": "/vectors/trending-icon.svg" },
                     { "name": "Union Bank Of India Education Loan", "icon": "/vectors/trending-icon.svg" }
                 ]
             },

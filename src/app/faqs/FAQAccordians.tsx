@@ -28,7 +28,7 @@ const FAQAccordion: React.FC<FAQAccordion> = ({ data }) => {
   }, [data]);
 
   return (
-    <div className="flex flex-col gap-7 w-full px-24">
+    <div className="flex flex-col gap-7 w-full px-4 md:px-24">
       {data?.map((item: Faq, index: number) => (
         <Accordion
           disableGutters

@@ -43,9 +43,8 @@ export default function DreamDestination() {
                 <div className='text-[#3A3A3A] font-bold lg:text-4xl xl:text-4xl md:text-4xl text-2xl relative '>
                     Loan for your
                     <div className='text-gradient ml-2 lg:inline xl:inline md:inline'>Dream Destination</div>
-                    <Image src={HighlighterPlan} className='absolute lg:-right-36 lg:-top-14 xl:-right-36 xl:-top-14 md:-top-14 md:-right-36 -right-12 -top-10 h-24 w-24 xl:h-auto lg:w-auto' alt='highlighter' />
                 </div>
-                <p className='text-xl mt-6 wow animate__animated animate__fadeInUp'>You can choose from top countries for your dream</p>
+                <p className='lg:text-xl mt-6 wow animate__animated animate__fadeInUp text-base'>You can choose from top countries for your dream</p>
             </div>
             <div className='block lg:hidden w-full px-4'>
                 <AliceCarousel

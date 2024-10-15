@@ -9,8 +9,6 @@ import TextField from '@mui/material/TextField';
 import { SelectChangeEvent } from '@mui/material/Select';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
 
-
-
 const theme = createTheme({
   components: {
     MuiOutlinedInput: {
@@ -30,24 +28,17 @@ const theme = createTheme({
 
 interface LoanTenureSliderProps {
   setEmiResult: (result: { emi: number; totalInterest: number; totalPayment: number }) => void;
-  buttonLabel: string;
 }
 
-
-
-export default function LoanTenureSlider({ setEmiResult, buttonLabel }: LoanTenureSliderProps) {
-  const [courseDuration, setCourseDuration] = React.useState<number>(6)
+export default function LoanTenureSlider({ setEmiResult }: LoanTenureSliderProps) {
+  const [courseDuration, setCourseDuration] = React.useState<number>(6);
   const [tenure, setTenure] = React.useState<number>(6);
   const [loanAmount, setLoanAmount] = React.useState<number>(100000);
   const [interestRate, setInterestRate] = React.useState<number>(8);
   const [moratoriumPeriodPayment, setMoratoriumPeriodPayment] = React.useState<string>('none');
-  const [gracePeriod, setGracePeriod] = React.useState<any>(6)
+  const [gracePeriod, setGracePeriod] = React.useState<any>(6);
   const [psi, setPsi] = React.useState<number>(0);
-  const [emi, setEmi] = React.useState<number>(0);
-  const [totalPayment, setTotalPayment] = React.useState<number>(0);
-  const [totalInterest, setTotalInterest] = React.useState<number>(0);
   const [maxPsi, setMaxPsi] = React.useState<number>(0);
-
 
   const amounthandleSliderChange = (event: Event, newValue: number | number[]) => {
     setLoanAmount(newValue as number);
@@ -65,10 +56,10 @@ export default function LoanTenureSlider({ setEmiResult, buttonLabel }: LoanTenu
     setInterestRate(event.target.value === '' ? 0 : Number(event.target.value));
   };
 
-
   const courseDurationHandleSliderChange = (event: Event, newValue: number | number[]) => {
     setCourseDuration(newValue as number);
   };
+
   const courseDurationHandleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setCourseDuration(event.target.value === '' ? 0 : Number(event.target.value));
   };
@@ -76,10 +67,10 @@ export default function LoanTenureSlider({ setEmiResult, buttonLabel }: LoanTenu
   const handleChange = (event: SelectChangeEvent<string>) => {
     setMoratoriumPeriodPayment(event.target.value);
   };
+
   const handleChange1 = (event: SelectChangeEvent<string>) => {
     setGracePeriod(event.target.value);
   };
-
 
   const tenurehandleSliderChange = (event: Event, newValue: number | number[]) => {
     setTenure(newValue as number);
@@ -94,7 +85,13 @@ export default function LoanTenureSlider({ setEmiResult, buttonLabel }: LoanTenu
     const t = time;
     return Math.ceil(principal * r * Math.pow(1 + r, t) / (Math.pow(1 + r, t) - 1));
   };
-  const handleCalculate = () => {
+
+  const updateMaxPsi = () => {
+    const monthlyInterest = Math.round(loanAmount * (interestRate / (12 * 100)));
+    setMaxPsi(monthlyInterest);
+  };
+
+  const recalculateEMI = () => {
     const totalMonths = courseDuration + gracePeriod;
     const repaymentMonths = tenure;
     const monthlyInterestRate = interestRate / (12 * 100);
@@ -115,7 +112,7 @@ export default function LoanTenureSlider({ setEmiResult, buttonLabel }: LoanTenu
         const moratoriumInterest = Math.round(loanAmount * monthlyInterestRate * totalMonths);
         totalPaymentValue += psi * totalMonths;
         principalAtRepayment += moratoriumInterest - (psi * totalMonths);
-      } else { // 'none'
+      } else {
         principalAtRepayment += Math.round(loanAmount * monthlyInterestRate * totalMonths);
       }
 
@@ -124,38 +121,34 @@ export default function LoanTenureSlider({ setEmiResult, buttonLabel }: LoanTenu
     }
 
     totalInterestValue = totalPaymentValue - loanAmount;
-
-    setEmi(calculatedEMI);
-    setTotalPayment(Math.round(totalPaymentValue));
-    setTotalInterest(Math.round(totalInterestValue));
-    setEmiResult({ emi: calculatedEMI, totalInterest: Math.round(totalInterestValue), totalPayment: Math.round(totalPaymentValue) });
-  };
-
-
-  const updateMaxPsi = () => {
-    const monthlyInterest = Math.round(loanAmount * (interestRate / (12 * 100)));
-    setMaxPsi(monthlyInterest);
+    setEmiResult({
+      emi: calculatedEMI,
+      totalInterest: Math.round(totalInterestValue),
+      totalPayment: Math.round(totalPaymentValue),
+    });
   };
 
   React.useEffect(() => {
     updateMaxPsi();
   }, [loanAmount, interestRate]);
 
-  return (
-    <div className="space-y-16">
+  React.useEffect(() => {
+    recalculateEMI();
+  }, [loanAmount, interestRate, tenure, courseDuration, moratoriumPeriodPayment, gracePeriod, psi]);
 
+  return (
+    <div className=" ">
       <ThemeProvider theme={theme}>
-        <Box sx={{ width: 880 }} className="p-4 items-center">
-          <div className="flex justify-between items-center mb-4">
+        <Box className="p-4 items-center">
+          <div className="flex justify-between items-center mb-4 ">
             <label htmlFor="loan-tenure" className="mr-4 text-lg font-bold">Course Duration</label>
             <TextField
               id="loan-tenure"
-
               value={courseDuration}
               onChange={courseDurationHandleInputChange}
               variant="outlined"
               size="small"
-              className="w-60 h-[48px]"
+              className="w-40  h-[32px]"
               inputProps={{
                 min: 6,
                 max: 72,
@@ -164,7 +157,7 @@ export default function LoanTenureSlider({ setEmiResult, buttonLabel }: LoanTenu
             />
           </div>
           <div className="flex items-center">
-            <span className="mr-2">6months</span>
+            <span className="mr-2">6 months</span>
             <Slider
               value={courseDuration}
               min={6}
@@ -174,13 +167,13 @@ export default function LoanTenureSlider({ setEmiResult, buttonLabel }: LoanTenu
               valueLabelDisplay="auto"
               className="flex-grow mx-2"
             />
-            <span className="ml-2">72months</span>
+            <span className="ml-2">72 months</span>
           </div>
         </Box>
       </ThemeProvider>
       {/* // loan Amount // */}
       <ThemeProvider theme={theme}>
-        <Box sx={{ width: 880 }} className="p-4 items-center">
+        <Box  className="p-4 items-center">
           <div className="flex justify-between items-center mb-4">
             <label htmlFor="loan-amount" className="mr-4 text-lg font-bold">Loan amount</label>
             <TextField
@@ -190,7 +183,7 @@ export default function LoanTenureSlider({ setEmiResult, buttonLabel }: LoanTenu
               onChange={amounthandleInputChange}
               variant="outlined"
               size="small"
-              className="w-60 "
+              className=" w-40"
               inputProps={{
                 min: 100000,
                 max: 50000000,
@@ -217,7 +210,7 @@ export default function LoanTenureSlider({ setEmiResult, buttonLabel }: LoanTenu
       {/* // Interest rate // */}
 
       <ThemeProvider theme={theme}>
-        <Box sx={{ width: 880 }} className="p-4 items-center">
+        <Box  className="p-4 items-center">
           <div className="flex justify-between items-center mb-4">
             <label htmlFor="Interest-rate" className="mr-4 text-lg font-bold">Interest rate</label>
             <TextField
@@ -227,7 +220,7 @@ export default function LoanTenureSlider({ setEmiResult, buttonLabel }: LoanTenu
               onChange={ratehandleInputChange}
               variant="outlined"
               size="small"
-              className="w-60"
+              className=" w-40"
               inputProps={{
                 min: 8,
                 max: 20,
@@ -254,7 +247,7 @@ export default function LoanTenureSlider({ setEmiResult, buttonLabel }: LoanTenu
       {/* // loan Tenure // */}
 
       <ThemeProvider theme={theme}>
-        <Box sx={{ width: 880 }} className="p-4 items-center">
+        <Box  className="p-4 items-center">
           <div className="flex justify-between items-center mb-4">
             <label htmlFor="loan-tenure" className="mr-4 text-lg font-bold">Loan tenure</label>
             <TextField
@@ -264,7 +257,7 @@ export default function LoanTenureSlider({ setEmiResult, buttonLabel }: LoanTenu
               onChange={tenurehandleInputChange}
               variant="outlined"
               size="small"
-              className="w-60 h-[48px]"
+              className=" w-40 h-[32px]"
               inputProps={{
                 min: 6,
                 max: 72,
@@ -289,15 +282,15 @@ export default function LoanTenureSlider({ setEmiResult, buttonLabel }: LoanTenu
       </ThemeProvider>
 
       <ThemeProvider theme={theme}>
-        <Box sx={{ width: 880 }} className="p-4 ">
+        <Box  className="p-4 ">
           <div className="flex justify-between items-center">
-            <p className="text-[20px] font-sarabun">Will you be paying anything during the moratorium period<br /> (course duration plus the grace period)?</p>
+            <p className="text-base md:text-lg font-sarabun">Will you be paying anything during the moratorium period (course duration plus the grace period)?</p>
             <Select
               value={moratoriumPeriodPayment}
               onChange={handleChange}
               variant="outlined"
               size="small"
-              className="w-60 h-[48px]"
+              className="w-40 h-[32px]"
               inputProps={{
                 'aria-label': 'Select an option',
               }}
@@ -323,15 +316,15 @@ export default function LoanTenureSlider({ setEmiResult, buttonLabel }: LoanTenu
       )}
 
       <ThemeProvider theme={theme}>
-        <Box sx={{ width: 880 }} className="p-4 ">
+        <Box className="p-4 ">
           <div className="flex justify-between items-center">
-            <p className="text-[20px] font-sarabun">Grace Period: How many months after your course you will<br /> start paying EMI?</p>
+            <p className="text-base md:text-lg font-sarabun">Grace Period: How many months after your course you will start paying EMI?</p>
             <Select
               value={gracePeriod}
               onChange={handleChange1}
               variant="outlined"
               size="small"
-              className="w-60 h-[48px]"
+              className=" w-40 h-[32px]"
               inputProps={{
                 'aria-label': 'Select an option',
               }}
@@ -355,14 +348,14 @@ export default function LoanTenureSlider({ setEmiResult, buttonLabel }: LoanTenu
       </ThemeProvider>
 
 
-      <div className='flex justify-center items-center py-8'>
-        <button
+      <div className='flex justify-center items-center '>
+        {/* <button
           onClick={handleCalculate}
           className="shin  bg-custom-effect p-2  w-[300px]  rounded-10  text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom"
         >
           {buttonLabel}
-        </button>
-        <div className='mt-40'>
+        </button> */}
+        <div className=''>
         </div>
       </div>
     </div>

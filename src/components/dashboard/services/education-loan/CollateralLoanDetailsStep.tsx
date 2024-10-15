@@ -13,10 +13,10 @@ interface CollateralLoanDetailsProps {
 
 const CollateralLoanDetailsStep: React.FC<CollateralLoanDetailsProps> = ({ formik, handleNext, handleBack }) => {
     return (
-        <form className='detailForm' onSubmit={formik.handleSubmit}>
+        <form className='detailForm ' onSubmit={formik.handleSubmit}>
             <div className="flex flex-col space-y-4">
                 <div className="flex flex-wrap gap-4">
-                    <div className='grid grid-cols-2 gap-4'>
+                    <div className='grid md:grid-cols-2 gap-4'>
                         <div className='w-full h-20'>
                             <label htmlFor="collateralType">Collateral Type</label>
                             <TextField
@@ -215,7 +215,7 @@ const CollateralLoanDetailsStep: React.FC<CollateralLoanDetailsProps> = ({ formi
                         </div>
                     </div>
                 </div>
-                <div className="flex justify-end space-x-4 mt-6">
+                <div className="flex justify-between lg:justify-end space-x-4 mt-6 py-10">
                     <button type="button" className='border-gradient py-3 w-32 rounded-lg' onClick={handleBack}>
                         <div className='text-gradient font-bold'>
                             Back

@@ -1,0 +1,32 @@
+import React from 'react'
+import Image from 'next/image'
+import HowToFinds from '../../../../public/services/How-to-find.svg'
+
+
+
+const HowToFind = () => {
+
+
+  return (
+    <div className='flex flex-col justify-center items-center pt-8 px-4 md:px-8'>
+      <h1 className='text-2xl sm:text-3xl md:text-4xl text-[#3A3A3A] py-4 font-bold text-center'>
+        How to Use Our Marketplace to Find a{' '}
+        <span className='text-gradient'>Domestic Education Loan</span>
+      </h1>
+      <p className='text-base sm:text-lg md:text-xl text-[#3A3A3A] text-center px-4 sm:px-12 md:px-36'>
+        We Compare, You Choose
+      </p>
+      <div className='flex py-6 sm:py-10 justify-center'>
+        <Image
+          src={HowToFinds}
+          alt="How to find domestic education loan"
+          width={800} // Width scales for smaller screens
+          height={300} // Adjust height proportionally
+          className='w-full h-auto'
+        />
+      </div>
+    </div>
+  )
+}
+
+export default HowToFind

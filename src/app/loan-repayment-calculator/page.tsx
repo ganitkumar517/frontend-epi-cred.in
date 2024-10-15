@@ -9,14 +9,11 @@ import Results from '../emi-calculator/Results';
 
 
 const Page = () => {
-
-  const [emiResult, setEmiResult] = useState<{
+ const [emiResult, setEmiResult] = useState<{
     emi: number;
     totalInterest: number;
     totalPayment: number;
   } | null>(null);
-
-
 
 
   return (
@@ -25,16 +22,15 @@ const Page = () => {
         <div className='home-page'>
           <Banner title={<>Loan Repayment  Calculator</>}
             description={<>This is a Loan Repayment Calculator for the easy calculation of monthly EMIs. </>}
-            width=""  // Adjust width
-            height="" // Adjust height
             imageSrc="/calculator/repayment-calculator.svg"
           />
-          <div className="flex flex-col justify-center items-center py-18 pb-32">
+          <div className="flex lg:flex-row flex-col lg:justify-between lg:mx-20   gap-4  items-start pt-10  ">
+            <SliderForms setEmiResult={setEmiResult}  />
+         
 
-            <SliderForms setEmiResult={setEmiResult} buttonLabel="Calculate Now" />
+            {emiResult && <Results type="emi" emiResult={emiResult} />}
           </div>
-          {emiResult && <Results type="emi" emiResult={emiResult} />}
-        </div>
+          </div>
         <Footer />
       </Nav>
     </div>

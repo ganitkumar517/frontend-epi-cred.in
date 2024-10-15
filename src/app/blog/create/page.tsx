@@ -6,13 +6,19 @@ import React, { useState } from 'react'
 import blogImage from "/public/blog/create-blog-image.svg"
 import { Formik, Form, Field, FormikHelpers } from 'formik';
 import "react-quill/dist/quill.snow.css";
-import { Chip, FormControl, MenuItem, OutlinedInput, Select, TextField } from '@mui/material';
+import { Autocomplete, Checkbox, FormControl, TextField } from '@mui/material';
 import * as Yup from 'yup';
 import dynamic from 'next/dynamic';
 import CloseIcon from '@mui/icons-material/Close';
 import { useCreateBlogMutation, useGetAllTopicQuery } from '@/store/api/blogApi';
 import Nav from '@/components/common/Nav';
 import Footer from '@/components/common/Footer';
+import toast from 'react-hot-toast';
+import CheckBoxOutlineBlankIcon from '@mui/icons-material/CheckBoxOutlineBlank';
+import CheckBoxIcon from '@mui/icons-material/CheckBox';
+
+const icon = <CheckBoxOutlineBlankIcon fontSize="small" />;
+const checkedIcon = <CheckBoxIcon fontSize="small" />;
 
 const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
 const DragAndDropFileUpload = dynamic(() => import('@/utils/DragAndDropFileUpload'), { ssr: false });
@@ -93,7 +99,16 @@ const CreateBlog: React.FC = () => {
         if (blogContent === "<p><br></p>") {
             setSubmitting(false);
             return;
-        } else {
+        } else if (!values.thumbnail) {
+            toast.error('Please Upload Thumbnail image', {
+                style: {
+                    marginTop: '80px'
+                }
+            });
+            setSubmitting(false);
+            return;
+        }
+        else {
             const formData = new FormData();
             formData.append("title", values.blogTitle);
             formData.append("content", blogContent);
@@ -111,9 +126,20 @@ const CreateBlog: React.FC = () => {
 
             try {
                 await createBlog(formData).unwrap();
+                toast.success('Blog created successfully!', {
+                    style: {
+                        marginTop: '80px',
+                    }
+                });
+
                 // Handle success (e.g., show a success message, redirect)
                 router.push('/blog');
             } catch (error) {
+                toast.error('Failed to create blog. Please try again later.', {
+                    style: {
+                        marginTop: '80px'
+                    }
+                });
                 // Handle error (e.g., show an error message)
                 console.error('Failed to create blog:', error);
             } finally {
@@ -121,20 +147,19 @@ const CreateBlog: React.FC = () => {
             }
         }
     };
-
     return (
         <Nav>
             <div className='home-page'>
-                <div style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }} className='flex justify-between flex-col md:flex-row'>
-                    <div className='flex flex-col gap-6 justify-center mx-32'>
-                        <h2 className='text-4xl font-bold text-gradient py-2'>EpiCred Blogs</h2>
-                        <p className='text-xl text-[#3A3A3A]'>Write engaging blogs for us and earn many exciting rewards. Earn special rewards for a trending blog.</p>
+                <div style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }} className='flex justify-between flex-col-reverse md:flex-row'>
+                    <div className='flex flex-col gap-6 justify-center mx-4 lg:mx-32'>
+                        <h2 className='text-4xl font-bold text-gradient py-2 text-center md:text-start'>EpiCred Blogs</h2>
+                        <p className='text-xl text-[#3A3A3A] text-justify'>Write engaging blogs for us and earn many exciting rewards. Earn special rewards for a trending blog.</p>
                     </div>
-                    <div className='mr-10'>
+                    <div className='md:mr-10'>
                         <Image src={blogImage} alt="Create Blog" />
                     </div>
                 </div>
-                <div className='flex flex-col md:mx-auto md:w-2/3 mx-5'>
+                <div className='flex flex-col md:mx-auto md:w-4/5 lg:w-2/3 mx-5'>
                     <p className='text-2xl text-[#3A3A3A] my-10'>Fill the details for get your blog verify.</p>
                     <Formik
                         initialValues={initialValues}
@@ -203,44 +228,36 @@ const CreateBlog: React.FC = () => {
                                         }
                                     </div>
 
-                                    <div className='rounded-2xl p-8 flex flex-col' style={{ boxShadow: "0px 4px 32px 0px #4479CE29" }}>
+                                    <div className='rounded-2xl p-8 flex flex-col autocomplete' style={{ boxShadow: "0px 4px 32px 0px #4479CE29" }}>
                                         <label className='text-[#02347D] font-bold mb-1'>Blog Topics</label>
                                         <FormControl fullWidth>
-                                            <Select
-                                                labelId="multiple-topic-label"
-                                                placeholder='Select Topics'
-                                                id="outlined-multiple-topic"
+                                            <Autocomplete
                                                 multiple
-                                                value={values.topics}
-                                                onChange={(event) => {
-                                                    setFieldValue('topics', event.target.value);
-                                                }}
+                                                id="checkboxes-tags-demo"
+                                                options={topics?.data || []}
+                                                disableCloseOnSelect
+                                                getOptionLabel={(option: any) => option?.topic}
+                                                onChange={(event, value) => setFieldValue('topics', value.map(v => v?.id))}
                                                 sx={{
                                                     borderRadius: '16px',
                                                 }}
-                                                input={<OutlinedInput id="select-multiple-chip" />}
-                                                displayEmpty
-                                                renderValue={(selected) => {
-                                                    if (selected.length === 0) {
-                                                        return <span style={{ color: '#aaa' }}>Select Topics</span>;
-                                                    }
-
+                                                renderOption={(props, option, { selected }) => {
                                                     return (
-                                                        <div style={{ display: 'flex', flexWrap: 'wrap' }}>
-                                                            {selected.map((value) => {
-                                                                const topic = topics?.data.find((t: Topic) => t._id === value);
-                                                                return topic ? <Chip key={value} label={topic.topic} style={{ margin: 2 }} /> : null;
-                                                            })}
-                                                        </div>
+                                                        <li {...props}>
+                                                            <Checkbox
+                                                                icon={icon}
+                                                                checkedIcon={checkedIcon}
+                                                                style={{ marginRight: 8 }}
+                                                                checked={selected}
+                                                            />
+                                                            {option?.topic}
+                                                        </li>
                                                     );
                                                 }}
-                                            >
-                                                {topics?.data && topics.data.map((topic: Topic) => (
-                                                    <MenuItem key={topic._id} value={topic._id}>
-                                                        {topic.topic}
-                                                    </MenuItem>
-                                                ))}
-                                            </Select>
+                                                renderInput={(params) => (
+                                                    <TextField {...params} placeholder="Select topics" error={touched.topics && Boolean(errors.topics)} helperText={touched.topics && errors.topics} />
+                                                )}
+                                            />
                                         </FormControl>
                                         {touched.topics && errors.topics && (
                                             <span className="ml-2 text-sm text-red-500">{errors.topics as string}</span>
@@ -265,17 +282,21 @@ const CreateBlog: React.FC = () => {
                                     </div>
 
                                     <div className='rounded-2xl p-8 flex flex-col' style={{ boxShadow: "0px 4px 32px 0px #4479CE29" }}>
-                                        <label className='text-[#02347D] font-bold mb-1'>Blog Read Time</label>
+                                        <label className='text-[#02347D] font-bold mb-1'>Blog Read Time (in min)</label>
                                         <Field
                                             as={TextField}
                                             required
                                             fullWidth
                                             id="readTime"
                                             name="readTime"
-                                            sx={{ borderRadius: "16px" }}
+                                            type="number" // Restrict to numbers
                                             placeholder='Enter Blog read time in min'
                                             error={touched.readTime && Boolean(errors.readTime)}
                                             helperText={touched.readTime && errors.readTime}
+                                            inputProps={{
+                                                min: 1, // Ensures only positive numbers greater than 0
+                                                step: 1, // Optional: Allows only whole numbers
+                                            }}
                                             InputProps={{
                                                 sx: {
                                                     borderRadius: '16px',
@@ -283,6 +304,7 @@ const CreateBlog: React.FC = () => {
                                             }}
                                         />
                                     </div>
+
 
                                     <div className='rounded-xl flex flex-col gap-5 p-8' style={{ boxShadow: "0px 4px 32px 0px #4479CE29" }}>
                                         <div className=' flex flex-col gap-1'>
@@ -325,18 +347,21 @@ const CreateBlog: React.FC = () => {
                                             />
                                         </div>
 
-                                        <div className=' flex flex-col gap-1'>
-                                            <label className='text-[#02347D] font-bold '>Your Mobile Number</label>
+                                        <div className='flex flex-col gap-1'>
+                                            <label className='text-[#02347D] font-bold'>Your Mobile Number</label>
                                             <Field
                                                 as={TextField}
                                                 required
                                                 fullWidth
                                                 id="mobile"
                                                 name="mobile"
-                                                sx={{ borderRadius: "16px" }}
+                                                type="tel" // Use type 'tel' to restrict the input to numbers on mobile
                                                 placeholder='Your mobile number here'
                                                 error={touched.mobile && Boolean(errors.mobile)}
                                                 helperText={touched.mobile && errors.mobile}
+                                                inputProps={{
+                                                    maxLength: 10, // Limit input to 10 digits
+                                                }}
                                                 InputProps={{
                                                     sx: {
                                                         borderRadius: '16px',
@@ -344,6 +369,7 @@ const CreateBlog: React.FC = () => {
                                                 }}
                                             />
                                         </div>
+
                                     </div>
                                 </div>
 
@@ -353,7 +379,7 @@ const CreateBlog: React.FC = () => {
                                             Back
                                         </div>
                                     </button>
-                                    <button type='submit' className='py-2 rounded-xl font-bold w-40 text-white bg-custom-effect' disabled={isLoading || isSubmitting}>
+                                    <button type='submit' className='py-2 rounded-lg font-bold w-40 text-white bg-custom-effect' disabled={isLoading || isSubmitting}>
                                         Submit
                                     </button>
                                 </div>
@@ -362,6 +388,10 @@ const CreateBlog: React.FC = () => {
                     </Formik>
                 </div>
             </div>
+            <style>{`
+            .autocomplete .MuiOutlinedInput-root{
+            border-radius: 16px !important;
+            }`}</style>
             <Footer />
         </Nav>
     )

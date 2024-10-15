@@ -1,5 +1,5 @@
 'use client'
-import { LinkedIn, Facebook, WhatsApp, YouTube, ContentCopy } from '@mui/icons-material'
+import { LinkedIn, Facebook, WhatsApp, YouTube, ContentCopy, Twitter } from '@mui/icons-material'
 import { Box, Grid, TextField, FormControl, Select, MenuItem } from '@mui/material'
 import { useParams } from 'next/navigation'
 import React, { useEffect, useRef, useState } from 'react'
@@ -16,8 +16,11 @@ import Image from 'next/image'
 import { useGetBlogByIdMutation } from '@/store/api/blogApi'
 import Nav from '@/components/common/Nav'
 import Footer from '@/components/common/Footer'
-
-
+import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
+import dayjs from 'dayjs'
+import AccessTimeIcon from '@mui/icons-material/AccessTime';
+import DescriptionIcon from '@mui/icons-material/Description';
+import VisibilityIcon from '@mui/icons-material/Visibility';
 
 const tools = [
     'Cost of living abroad',
@@ -32,6 +35,12 @@ const tools = [
     'Tool 10'
 ]
 
+interface ShareUrls {
+    linkedin: string;
+    facebook: string;
+    whatsapp: string;
+    twitter: string;
+}
 const ViewBlog = () => {
     const { blogId } = useParams()
     const [getBlogById] = useGetBlogByIdMutation();
@@ -65,7 +74,7 @@ const ViewBlog = () => {
                         contentSelector: '.blog-content',
                         headingSelector: 'h1, h2, h3, h4 ,h5, h6',
                         headingsOffset: 20, // Adjust this to better detect sections
-                        scrollSmoothOffset: -20, // Adjust this for correct alignment when scrolling
+                        scrollSmoothOffset: -130, // Adjust this for correct alignment when scrolling
                         activeLinkClass: 'is-active-link', // Ensure this class is correctly applied
                         throttleTimeout: 100, // Reduce throttling for more responsive updates
                     });
@@ -87,13 +96,31 @@ const ViewBlog = () => {
     }, [contentWithIds]);
     const [showMore, setShowMore] = useState(false)
     const toolsToShow = showMore ? tools : tools.slice(0, 4)
+    const currentUrl =
+        typeof window !== "undefined" ? window.location.href : "";
 
-    const handleCopyClick = () => {
-        navigator.clipboard.writeText(typeof window !== "undefined" ? window.location.href : "")
-            .then(() => alert('Link copied to clipboard!'))
-            .catch((err) => console.error('Error copying text: ', err));
+    const shareUrls: ShareUrls = {
+        'linkedin': `https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(currentUrl)}`,
+        'facebook': `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(currentUrl)}`,
+        'whatsapp': `https://wa.me/?text=${encodeURIComponent(currentUrl)}`,
+        'twitter': `https://twitter.com/intent/tweet?url=${encodeURIComponent(currentUrl)}&text=Check%20this%20out!`,
     };
 
+    const handleShareClick = (platform: keyof ShareUrls) => {
+        const shareUrl = shareUrls[platform];
+        if (shareUrl) {
+            // Open the appropriate share URL in a new tab
+            window.open(shareUrl, "_blank");
+        } else {
+            console.warn(`Share URL not found for platform: ${platform}`);
+            alert("Unable to share on this platform.");
+        }
+    };
+
+    const handleCopyClick = () => {
+        navigator.clipboard.writeText(currentUrl);
+        alert("URL copied to clipboard!");
+    };
 
     return (
         <Nav>
@@ -113,21 +140,18 @@ const ViewBlog = () => {
 
                 <div className={`mx-6 `}>
                     <div className='py-5 px-3'>
-                        <NavBreadcrumbs />
+                        <NavBreadcrumbs blogName={blog?.title} />
                     </div>
 
                     <div className="flex justify-between sticky ">
-                        <div className='flex w-3/4'>
-
-
-
-                            <div className="max-w-64 p-4 pb-14  sticky h-screen top-14">
+                        <div className='flex xl:w-3/4 gap-6 w-full'>
+                            <div className="hidden md:block max-w-64 p-4 pb-14  sticky h-screen top-14">
                                 <div className='flex justify-start items-center gap-4 py-3 px-1 border-b w-[250px] '>
                                     <p className='text-[20px]'>Share</p>
-                                    <LinkedIn style={{ color: "#1da1f2" }} width={24} height={24} />
-                                    <Facebook style={{ color: "#1877F2" }} width={24} height={24} />
-                                    <WhatsApp style={{ color: "#1FAF38" }} width={24} height={24} />
-                                    <YouTube style={{ color: "#FF0000" }} width={24} height={24} />
+                                    <LinkedIn style={{ color: "#1da1f2", cursor: "pointer" }} width={24} height={24} onClick={() => handleShareClick("linkedin")} />
+                                    <Facebook style={{ color: "#1877F2", cursor: "pointer" }} width={24} height={24} onClick={() => handleShareClick("facebook")} />
+                                    <WhatsApp style={{ color: "#1FAF38", cursor: "pointer" }} width={24} height={24} onClick={() => handleShareClick("whatsapp")} />
+                                    <Twitter style={{ color: "#1da1f2", cursor: "pointer" }} width={24} height={24} onClick={() => handleShareClick("twitter")} />
                                     <ContentCopy width={24} height={24} className='cursor-pointer' onClick={handleCopyClick} />
                                 </div>
                                 <h2 className=" text-[#3A3A3A] font-bold text-2xl mb-7">TABLE OF CONTENT</h2>
@@ -135,10 +159,28 @@ const ViewBlog = () => {
 
                             </div>
                             <div className="p-4 w-full">
-
-                                <Image alt='BLog Thumbnail' src={blog?.thumbnail_url} width={800} height={500} className='object-cover' />
-
                                 <h1 className="text-3xl my-5 font-bold text-[#3A3A3A]">{blog?.title}</h1>
+                                <div className='flex justify-between items-center lg:text-sm md:text-[10px] text-[8px]'>
+                                    <div className='text-[#6941C6] flex items-center gap-1'>
+                                        <CalendarTodayIcon fontSize='small' className='text-secondary-50' />
+                                        {dayjs(blog?.createdAt).format('dddd, D MMMM, YYYY')}
+                                    </div>
+                                    <div className='text-success-300 flex items-center gap-1'>
+                                        <AccessTimeIcon fontSize='small' className='text-secondary-50' />
+                                        {blog?.readTime + " min"}
+                                    </div>
+                                    <div className='text-[#6941C6] flex items-center gap-1'>
+                                        <DescriptionIcon fontSize='small' className='text-secondary-50' />
+                                        {"Written by: " + blog?.userName.split(' ')[0]}
+                                    </div>
+                                    <div className='text-success-300 flex items-center gap-1'>
+                                        <VisibilityIcon fontSize='small' className='text-secondary-50' />
+                                        {blog?.views + "+ reads"}
+                                    </div>
+                                </div>
+                                <div className='my-12'>
+                                    <Image alt='BLog Thumbnail' src={blog?.thumbnail_url} width={800} height={500} className='object-cover w-full' />
+                                </div>
                                 {contentWithIds &&
                                     <div
                                         className="blog-content"
@@ -146,10 +188,8 @@ const ViewBlog = () => {
                                     />
                                 }
                             </div>
-
-
                         </div>
-                        <div className="max-w-xs p-4 h-screen sticky overflow-y-scroll top-14 pb-14  w-1/4">
+                        <div className="hidden xl:block max-w-xs p-4 h-screen sticky overflow-y-scroll top-14 pb-14  w-1/4">
                             <div className='py-3'>
 
                                 <div className="border bg-white rounded-lg ">

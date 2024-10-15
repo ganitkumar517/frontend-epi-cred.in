@@ -1,13 +1,11 @@
-import * as React from 'react';
+import React from 'react';
 import Box from '@mui/material/Box';
 import Stepper from '@mui/material/Stepper';
 import Step from '@mui/material/Step';
 import StepLabel from '@mui/material/StepLabel';
-import Card from '@mui/material/Card';
-import CardContent from '@mui/material/CardContent';
-import Typography from '@mui/material/Typography';
-import CardMedia from '@mui/material/CardMedia';
 import Image from 'next/image';
+import AliceCarousel from 'react-alice-carousel';
+import 'react-alice-carousel/lib/alice-carousel.css';
 
 const steps = [
     {
@@ -29,7 +27,6 @@ const steps = [
         image: '/HowItWorks/lowestInterests.svg',
         description: 'Choose from best interest rates',
         textGradient: "linear-gradient(90deg, #DA00FF -330.74%, #4479CE 227.06%)",
-
     },
     {
         image: '/HowItWorks/loanApproval.svg',
@@ -38,26 +35,69 @@ const steps = [
     },
 ];
 
+const renderStepCard = (step: any, index: number) => (
+    <div key={index} className='relative flex flex-col justify-between items-center h-32'>
+        <p className='py-10 absolute left-10 text-[#4479CE] text-xs lg:hidden block'>Step {index + 1} <span className='text-[#3A3A3A]'>of 5</span></p>
+        <Image src={step.image} alt='step-image' width={80} height={80} />
+        <p className='text-xs font-bold text-transparent bg-clip-text text-center' style={{ backgroundImage: step.textGradient }}>
+            {step.description}
+        </p>
+        <div className='bg-[#F2F2F2] h-[100px] w-[100px] rounded-full absolute top-0 left-[37%] -z-50'></div>
+    </div>
+
+);
+
 const ProgressWizard = () => {
+    const items = steps.map((step, index) => (
+        <div key={index} className='p-2'>
+            {renderStepCard(step, index)}
+        </div>
+    ));
+
+    const responsive = {
+        0: { items: 1 },
+        600: { items: 2 },
+        1024: { items: 3 },
+    };
+
     return (
-        <Box sx={{ width: '100%' }}>
-            <Stepper activeStep={1} alternativeLabel>
-                {steps.map((step, index) => (
-                    <Step key={index}>
-                        <StepLabel className='relative z-10'>
-                            <div className='flex flex-col justify-between items-center h-32'>
-                                <Image src={step.image} alt='images' width={80} height={80} />
-                                <p className={`text-xs font-bold text-transparent bg-clip-text`} style={{ backgroundImage: step.textGradient }}>
-                                    {step.description}
-                                </p>
-                            </div>
-                        </StepLabel>
-                        <div className='bg-[#F2F2F2] h-[100px] w-[100px] rounded-full absolute top-0 left-[29%] -z-50'></div>
-                    </Step>
-                ))}
-            </Stepper>
-        </Box>
+        <div>
+            {/* Mobile and Tablet View */}
+            <div className='block lg:hidden w-screen'>
+                <AliceCarousel
+                    items={items}
+                    responsive={responsive}
+                    autoPlay={true}
+                    autoPlayInterval={2000}
+                    infinite={true}
+                    disableDotsControls={false}
+                    disableButtonsControls={true}
+                    mouseTracking={true}
+                />
+            </div>
+
+            {/* Desktop View */}
+            <div className='hidden lg:block'>
+                <Box sx={{ width: '100%' }}>
+                    <Stepper activeStep={1} alternativeLabel>
+                        {steps.map((step, index) => (
+                            <Step key={index}>
+                                <StepLabel className='relative z-10'>
+                                    <div className='flex flex-col justify-between items-center h-32'>
+                                        <Image src={step.image} alt='images' width={80} height={80} />
+                                        <p className={`text-xs font-bold text-transparent bg-clip-text`} style={{ backgroundImage: step.textGradient }}>
+                                            {step.description}
+                                        </p>
+                                    </div>
+                                </StepLabel>
+                                <div className='bg-[#F2F2F2] h-[100px] w-[100px] rounded-full absolute top-0 left-[29%] -z-50'></div>
+                            </Step>
+                        ))}
+                    </Stepper>
+                </Box>
+            </div>
+        </div>
     );
-}
+};
 
 export default ProgressWizard;

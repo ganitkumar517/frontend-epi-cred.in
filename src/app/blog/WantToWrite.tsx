@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 export default function WantToWrite() {
     const router = useRouter()
     return (
-        <div className='py-16 flex justify-between items-center flex-col gap-20 -mb-10' style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}
+        <div className='py-16 flex justify-between items-center flex-col gap-20 -mb-10' style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')", backgroundSize: 'contain' }}
         >
             <h2 className='font-bold text-3xl text-[#3A3A3A]'>Want to Write <span className='text-gradient'>Blogs</span> for Us ?</h2>
             <div>

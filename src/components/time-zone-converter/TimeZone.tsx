@@ -63,7 +63,7 @@ const CityCard: FC<CityCardProps> = ({ city, inx, timeAdjustment }) => {
     const gradient = gradients[inx % gradients.length];
     const textColor = textColors[inx % textColors.length];
 
-   
+
     const adjustedLocalTime = dayjs(city.localtime).add(timeAdjustment, 'minute');
 
     return (
@@ -223,22 +223,26 @@ const TimeZone: FC = () => {
                 </div>
             </div>
 
-            
-            
-                <div  className='w-full flex mx-2 items-center justify-between text-nowrap pt-10'>
+
+
+            <div className='w-full flex mx-2 items-center justify-between text-nowrap pt-10'>
                 <span className='mr-4'>00:00 hrs</span>
-                    <Slider
-                        className="w-full md:w-96"
-                        value={timeAdjustment}
-                        min={-120}
-                        max={120}
-                        step={15}
-                        onChange={handleTimeAdjustmentChange}
-                        valueLabelDisplay="auto"
-                    />
-                    <span className='ml-4'>23:59 hrs</span>
-                </div>
-            
+                <Slider
+                    value={timeAdjustment}
+                    onChange={handleTimeAdjustmentChange}
+                    min={0} // 0 minutes
+                    max={1439} // 23 hours and 59 minutes
+                    step={1} // increment by 1 minute
+                    valueLabelDisplay="auto"
+                    valueLabelFormat={(value) => {
+                        const hours = Math.floor(value / 60);
+                        const minutes = value % 60;
+                        return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`; // Format as HH:mm
+                    }}
+                />
+                <span className='ml-4'>23:59 hrs</span>
+            </div>
+
 
             <CityList cities={cities} timeAdjustment={timeAdjustment} />
         </div>

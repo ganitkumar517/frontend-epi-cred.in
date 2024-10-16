@@ -88,7 +88,7 @@ const AdmissionDetails = ({ onNext, details, setDetails }: { onNext: () => void,
               onBlur={formik.handleBlur}
               error={formik.touched.course && Boolean(formik.errors.course)}
             >
-              <MenuItem value=""><em>Select Course</em></MenuItem>
+              <MenuItem value="" disabled><em>Select Course</em></MenuItem>
               <MenuItem value="UG">UG</MenuItem>
               <MenuItem value="PG">PG</MenuItem>
             </Select>
@@ -111,7 +111,7 @@ const AdmissionDetails = ({ onNext, details, setDetails }: { onNext: () => void,
               onBlur={formik.handleBlur}
               error={formik.touched.intake && Boolean(formik.errors.intake)}
             >
-              <MenuItem value=""><em>Select Target Intake</em></MenuItem>
+              <MenuItem value="" disabled><em>Select Target Intake</em></MenuItem>
               <MenuItem value="Fall">Fall</MenuItem>
               <MenuItem value="Spring">Spring</MenuItem>
             </Select>
@@ -155,7 +155,7 @@ const AdmissionDetails = ({ onNext, details, setDetails }: { onNext: () => void,
               onBlur={formik.handleBlur}
               error={formik.touched.admissionStatus && Boolean(formik.errors.admissionStatus)}
             >
-              <MenuItem value=""><em>Select Status</em></MenuItem>
+              <MenuItem value="" disabled><em>Select Status</em></MenuItem>
               <MenuItem value="Admitted">Admitted</MenuItem>
               <MenuItem value="Pending">Pending</MenuItem>
             </Select>

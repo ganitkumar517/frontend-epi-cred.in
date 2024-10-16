@@ -117,7 +117,7 @@ const Documents = () => {
 
 
   const [result, setResult] = useState<{ score: number; eligibility: string } | null>(null);
-
+  const [items, setItems] = useState([0]);
   const handleCalculate = () => {
     const score = calculateScore(details);
     const eligibility = score >= 7 ? 'Eligible' : score >= 5 ? 'May be Eligible' : 'Not Eligible';
@@ -135,12 +135,14 @@ const Documents = () => {
 
   const handleNextStep = () => {
     setCurrentStep(currentStep + 1);
+    setItems((prev) => [...prev, currentStep])
   };
 
   const handleTabChange = (index: number) => {
-    setCurrentStep(index + 1);
+    if (items.includes(index)) {
+      setCurrentStep(index + 1);
+    }
   };
-
   const renderStepComponent = () => {
     switch (currentStep) {
       case 1:
@@ -157,13 +159,14 @@ const Documents = () => {
   };
 
   console.log(result, "this is result")
-
   return (
     <Box sx={{ width: '70%', py: '44px', display: 'flex', justifyContent: 'center', flexDirection: 'column' }}>
       <DocumentsTabs
         categories={categories}
         onChangeTab={handleTabChange}
         currentStep={currentStep - 1}
+        items={items}
+        setItems={setItems}
       />
       <div className='pt-8'>
         {renderStepComponent()}

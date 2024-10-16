@@ -13,15 +13,17 @@ function a11yProps(index: number) {
     };
 }
 
-const DocumentsTabs = ({ categories, onChangeTab, currentStep }: { categories: string[], onChangeTab: (index: number) => void, currentStep: number }) => {
+const DocumentsTabs = ({ categories, onChangeTab, currentStep, items, setItems }: { categories: string[], onChangeTab: (index: number) => void, currentStep: number, items: any, setItems: any }) => {
     const [value, setValue] = React.useState(currentStep);
 
     const handleChange = (event: React.SyntheticEvent, newValue: number) => {
-        setValue(newValue);
-        onChangeTab(newValue);
+        if (items.includes(newValue)) {
+            setValue(newValue);
+            onChangeTab(newValue);
+        }
     };
 
-    
+
     React.useEffect(() => {
         setValue(currentStep);
     }, [currentStep]);

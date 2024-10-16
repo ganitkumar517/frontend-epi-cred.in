@@ -84,10 +84,9 @@ const FinancialDetails = ({ onNext, details, setDetails }: { onNext: () => void,
               error={formik.touched.loanType && Boolean(formik.errors.loanType)}
               displayEmpty
             >
-              <MenuItem value=""><em>Select Loan Type</em></MenuItem>
-              <MenuItem value="education">Education</MenuItem>
-              <MenuItem value="personal">Personal</MenuItem>
-              <MenuItem value="home">Home</MenuItem>
+              <MenuItem value="" disabled><em>Select Loan Type</em></MenuItem>
+              <MenuItem value="Secured">Secured</MenuItem>
+              <MenuItem value="Unsecured">Unsecured</MenuItem>
             </Select>
             {formik.touched.loanType && formik.errors.loanType && (
               <p className="text-[#d32f2f] pl-4 text-xs">{formik.errors.loanType}</p>
@@ -124,7 +123,7 @@ const FinancialDetails = ({ onNext, details, setDetails }: { onNext: () => void,
               type='number'
               variant="outlined"
               className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base !rounded-lg  block w-[350px] outline-none px-2"
-              value={formik.values.loanTenure || ''}
+              value={formik.values.loanTenure}
               onChange={formik.handleChange}
               error={formik.touched.loanTenure && Boolean(formik.errors.loanTenure)}
             />

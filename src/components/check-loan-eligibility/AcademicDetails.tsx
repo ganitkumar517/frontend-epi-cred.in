@@ -1,60 +1,154 @@
-import React from 'react'
+import React, { useMemo } from 'react';
+import { useFormik } from 'formik';
+import * as Yup from 'yup';
+import { TextField, Select, MenuItem, InputLabel, FormControl, Button } from '@mui/material';
+import Link from 'next/link';
 
-const AcademicDetails = ({onNext}:{onNext: ()=> void}) => {
-  return (
-    <div className='flex flex-col  items-center'>
-    <div className='flex gap-56 '>
-    <div className='flex flex-col gap-6 py-4'>
-    <div>
-        <label  className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">10th Marks</label>
-        <input type="text" id="first_name" className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base rounded-lg block w-[350px] h-[50px] outline-none px-2 "  required />
-    </div>
-    <div>
-        <label  className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">12th Marks</label>
-        <input type="text" id="first_name" className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base rounded-lg block w-[350px] h-[50px] outline-none px-2 "  required />
-    </div>
-    <div>
-        <label  className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">UG</label>
-        <input type="text" id="first_name" className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base rounded-lg block w-[350px] h-[50px] outline-none px-2 "  required />
-    </div>
-    
-    </div>
-    <div className='flex flex-col gap-6 py-4'>
-    <form className="">
-       <label  className="block mb-2 text-base font-sarabun font-semibold text-[#02347D] ">Select Criteria</label>
-       <select  className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base rounded-lg  block w-[350px] h-[50px] outline-none px-2">
-         <option selected></option>
-         <option value="male"> UG</option>
-         <option value="female">PG</option>
-       </select>
-    </form>
-    <form className="">
-        <label  className="block mb-2 text-base font-sarabun font-semibold text-[#02347D] ">Select Criteria</label>
-        <select  className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base rounded-lg  block w-[350px] h-[50px] outline-none px-2">
-          <option selected></option>
-          <option value="male"> Male</option>
-          <option value="female">Female</option>
-        </select>
-    </form>
-    <form className="">
-       <label  className="block mb-2 text-base font-sarabun font-semibold text-[#02347D] ">Select Criteria</label>
-       <select  className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base rounded-lg  block w-[350px] h-[50px] outline-none px-2">
-         <option selected></option>
-         <option value="male"> Male</option>
-         <option value="female">Female</option>
-       </select>
-    </form> 
-    </div>
-    </div>
-    <button
-        className="shin bg-custom-effect p-2 w-[310px] text-xl rounded-10 mt-16  text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom"
-     onClick={onNext}
-     >
-        Next
-      </button>
-  
-</div>
-  )
+// Validation schema using Yup
+const validationSchema = Yup.object({
+  tenthMarks: Yup.number().required('10th Marks are required').positive('Marks must be positive').max(100, 'Cannot exceed 100'),
+  twelfthMarks: Yup.number().required('12th Marks are required').positive('Marks must be positive').max(100, 'Cannot exceed 100'),
+  ugMarks: Yup.number(),
+  pgMarks: Yup.number(),
+
+});
+
+interface AcademicDetailsFormValues {
+  tenthMarks: number;
+  twelfthMarks: number;
+  ugMarks: number;
+  pgMarks: number;
+
 }
 
-export default AcademicDetails
+const AcademicDetails = ({ onNext, details, setDetails }: { onNext: () => void, details: any, setDetails: any }) => {
+  const initialValues = useMemo(() => {
+    const defaultValues = {
+      tenthMarks: '',
+      twelfthMarks: '',
+      ugMarks: '',
+      pgMarks: '',
+    };
+    return details ? details : defaultValues;
+  }, [details]);
+
+  const formik = useFormik<AcademicDetailsFormValues>({
+    initialValues: initialValues,
+    validationSchema,
+    onSubmit: (values) => {
+      console.log(values);
+      setDetails((prev: any) => ({
+        ...prev,
+        ...values,
+      }))
+      onNext(); // Navigate to the next step after form submission
+    },
+  });
+
+
+  return (
+    <form onSubmit={formik.handleSubmit} className='flex flex-col items-center'>
+      <div className='flex gap-56'>
+        <div className='flex flex-col gap-6 py-4'>
+          {/* 10th Marks */}
+          <FormControl fullWidth className='h-16'>
+            <TextField
+              id="tenthMarks"
+              name="tenthMarks"
+              placeholder="10th Marks (Percentage)"
+              variant="outlined"
+              type='number'
+              className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base rounded-lg block w-[350px] outline-none px-2"
+              value={formik.values.tenthMarks || ''}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+              error={formik.touched.tenthMarks && Boolean(formik.errors.tenthMarks)}
+            />
+            {formik.touched.tenthMarks && formik.errors.tenthMarks && (
+              <p className="text-[#d32f2f] pl-4 text-xs">{formik.errors.tenthMarks}</p>
+            )}
+          </FormControl>
+
+          {/* 12th Marks */}
+          <FormControl fullWidth className='h-16'>
+            <TextField
+              id="twelfthMarks"
+              name="twelfthMarks"
+              placeholder="12th Marks (Percentage)"
+              variant="outlined"
+              type='number'
+              className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base rounded-lg block w-[350px] outline-none px-2"
+              value={formik.values.twelfthMarks || ''}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+              error={formik.touched.twelfthMarks && Boolean(formik.errors.twelfthMarks)}
+            />
+            {formik.touched.twelfthMarks && formik.errors.twelfthMarks && (
+              <p className="text-[#d32f2f] pl-4 text-xs">{formik.errors.twelfthMarks}</p>
+            )}
+          </FormControl>
+
+          {/* UG Marks */}
+          <FormControl fullWidth className='h-16'>
+            <TextField
+              id="ugMarks"
+              name="ugMarks"
+              type='number'
+              placeholder="UG Marks (Percentage)"
+              variant="outlined"
+              className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base rounded-lg block w-[350px] outline-none px-2"
+              value={formik.values.ugMarks || ''}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+              error={formik.touched.ugMarks && Boolean(formik.errors.ugMarks)}
+            />
+            {formik.touched.ugMarks && formik.errors.ugMarks && (
+              <p className="text-[#d32f2f] pl-4 text-xs">{formik.errors.ugMarks}</p>
+            )}
+          </FormControl>
+
+          <FormControl fullWidth className='h-16'>
+            <TextField
+              id="pgMarks"
+              name="pgMarks"
+              type='number'
+              placeholder="PG Marks (Percentage)"
+              variant="outlined"
+              className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base rounded-lg block w-[350px] outline-none px-2"
+              value={formik.values.pgMarks || ''}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+              error={formik.touched.ugMarks && Boolean(formik.errors.pgMarks)}
+            />
+            {formik.touched.pgMarks && formik.errors.pgMarks && (
+              <p className="text-[#d32f2f] pl-4 text-xs">{formik.errors.pgMarks}</p>
+            )}
+          </FormControl>
+        </div>
+
+        <div className='pt-3'>
+          <Link href="/gpa-calculator">
+            <p className='underline text-blue-700'>Click to GPA/CGPA to Percentage calculator</p>
+          </Link>
+        </div>
+      </div>
+
+      {/* Submit Button */}
+      <button
+        type="submit"
+        color="primary"
+        className="bg-custom-effect p-2 w-[310px] text-xl rounded-10 mt-16 text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom"
+      >
+        Next
+      </button>
+
+      <style>{`
+        .MuiInputBase-root.MuiOutlinedInput-root {
+          border-radius: 8px;
+        }
+      `}</style>
+    </form>
+  );
+};
+
+export default AcademicDetails;

@@ -1,0 +1,28 @@
+@keyframes borderAnimation {
+    0% {
+      border-color: transparent transparent transparent transparent;
+      transform: scale(1);
+    }
+    25% {
+      border-color: transparent transparent transparent #00f;
+      transform: scale(1);
+    }
+    50% {
+      border-color: transparent transparent #00f transparent;
+      transform: scale(0.1);
+    }
+    75% {
+      border-color: transparent #00f transparent transparent;
+      transform: scale(0.1);
+    }
+    100% {
+      border-color: #00f transparent transparent transparent;
+      transform: scale(0.1);
+    }
+  }
+  
+  .moving-border {
+    border: 4px solid;
+    border-color: red;
+    animation: borderAnimation 10s infinite linear;
+  }

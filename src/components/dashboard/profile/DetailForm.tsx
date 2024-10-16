@@ -182,7 +182,7 @@ const DetailForm = ({ personalInitialData, academicInitialData, profileData }: P
                     <Tab label="Personal Details" />
                     <Tab label="Academic Details" />
                 </Tabs>
-                <div className='flex w-full justify-between items-center py-4'>
+                <div className='flex w-full justify-between items-center py-4 px-4 lg:px-0'>
                     <div className='cursor-pointer' onClick={() => setEditMode(!editMode)}>
                         <Image src={EditIcon} alt='editIcon' />
                     </div>
@@ -191,9 +191,9 @@ const DetailForm = ({ personalInitialData, academicInitialData, profileData }: P
                     </div>
                 </div>
                 {tabValue === 0 && (
-                    <Box component="form" className='detailForm' onSubmit={formikPersonal.handleSubmit} sx={{ mt: 3 }}>
-                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px' }}>
-                            <div style={{ flex: '0 0 calc(50% - 8px)' }}>
+                    <Box component="form" className='detailForm px-4 lg:px-0' onSubmit={formikPersonal.handleSubmit} sx={{ mt: 3 }}>
+                        <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
+                            <div >
                                 <label htmlFor="name">Full Name</label>
                                 <TextField
                                     disabled={!editMode}
@@ -206,7 +206,7 @@ const DetailForm = ({ personalInitialData, academicInitialData, profileData }: P
                                     helperText={formikPersonal.touched.name && formikPersonal.errors.name}
                                 />
                             </div>
-                            <div style={{ flex: '0 0 calc(50% - 8px)' }}>
+                            <div >
                                 <label htmlFor="email">Email</label>
                                 <TextField
                                     disabled={true}
@@ -219,7 +219,7 @@ const DetailForm = ({ personalInitialData, academicInitialData, profileData }: P
                                     helperText={formikPersonal.touched.email && formikPersonal.errors.email}
                                 />
                             </div>
-                            <div style={{ flex: '0 0 calc(50% - 8px)' }}>
+                            <div >
                                 <label htmlFor="pincode">Pincode</label>
                                 <TextField
                                     disabled={!editMode}
@@ -232,7 +232,7 @@ const DetailForm = ({ personalInitialData, academicInitialData, profileData }: P
                                     helperText={formikPersonal.touched.pincode && formikPersonal.errors.pincode}
                                 />
                             </div>
-                            <div style={{ flex: '0 0 calc(50% - 8px)' }}>
+                            <div >
                                 <Grid item xs={10} className='text-start w-full'>
                                     <label className='-mb-4'>Mobile number</label>
                                 </Grid>
@@ -265,7 +265,7 @@ const DetailForm = ({ personalInitialData, academicInitialData, profileData }: P
                                 </div>
                             </div>
 
-                            <div style={{ flex: '0 0 calc(50% - 8px)' }}>
+                            <div >
                                 <label htmlFor="dateOfBirth">Date of Birth</label>
                                 <TextField
                                     disabled={!editMode}
@@ -279,7 +279,7 @@ const DetailForm = ({ personalInitialData, academicInitialData, profileData }: P
                                     helperText={formikPersonal.touched.dateOfBirth && formikPersonal.errors.dateOfBirth}
                                 />
                             </div>
-                            <div style={{ flex: '0 0 calc(50% - 8px)' }}>
+                            <div >
                                 <label htmlFor="gender">Gender</label>
                                 <Select
                                     disabled={!editMode}
@@ -296,7 +296,7 @@ const DetailForm = ({ personalInitialData, academicInitialData, profileData }: P
                                     <MenuItem value={"other"}>Other</MenuItem>
                                 </Select>
                             </div>
-                            <div style={{ flex: '0 0 calc(50% - 8px)' }}>
+                            <div >
                                 <label htmlFor="educationLevel">Education Level</label>
                                 <Select
                                     disabled={!editMode}
@@ -313,7 +313,7 @@ const DetailForm = ({ personalInitialData, academicInitialData, profileData }: P
                                     <MenuItem value={"PHD"}>PHD</MenuItem>
                                 </Select>
                             </div>
-                            <div style={{ flex: '0 0 calc(50% - 8px)' }}>
+                            <div >
                                 <label htmlFor="country">Country</label>
                                 <Select
                                     disabled={!editMode}
@@ -338,11 +338,9 @@ const DetailForm = ({ personalInitialData, academicInitialData, profileData }: P
                     </Box>
                 )}
                 {tabValue === 1 && (
-                    <Box component="form" className='detailForm' onSubmit={formikAcademic.handleSubmit} sx={{ mt: 3 }}>
-                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px' }}>
-
-
-                            <div style={{ flex: '0 0 calc(50% - 8px)' }}>
+                    <Box component="form" className='detailForm px-4 lg:px-0' onSubmit={formikAcademic.handleSubmit} sx={{ mt: 3 }}>
+                        <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
+                            <div >
                                 <label htmlFor="previousDegreeMarks">Previous Degree Marks (%)</label>
                                 <TextField
                                     disabled={!editMode}
@@ -355,8 +353,7 @@ const DetailForm = ({ personalInitialData, academicInitialData, profileData }: P
                                     helperText={formikAcademic.touched.previousDegreeMarks && formikAcademic.errors.previousDegreeMarks}
                                 />
                             </div>
-
-                            <div style={{ flex: '0 0 calc(50% - 8px)' }}>
+                            <div >
                                 <label htmlFor="previousDegreeMarks">Previous Degree Name</label>
                                 <TextField
                                     disabled={!editMode}
@@ -369,8 +366,7 @@ const DetailForm = ({ personalInitialData, academicInitialData, profileData }: P
                                     helperText={formikAcademic.touched.previousDegreeName && formikAcademic.errors.previousDegreeName}
                                 />
                             </div>
-
-                            <div style={{ flex: '0 0 calc(50% - 8px)' }}>
+                            <div >
                                 <label htmlFor="admissionStatus">Admission Status</label>
                                 <TextField
                                     disabled={!editMode}
@@ -388,7 +384,7 @@ const DetailForm = ({ personalInitialData, academicInitialData, profileData }: P
                                 </TextField>
                             </div>
 
-                            <div style={{ flex: '0 0 calc(50% - 8px)' }}>
+                            <div >
                                 <label htmlFor="courseType">Course Type</label>
                                 <TextField
                                     disabled={!editMode}
@@ -401,7 +397,7 @@ const DetailForm = ({ personalInitialData, academicInitialData, profileData }: P
                                     helperText={formikAcademic.touched.courseType && formikAcademic.errors.courseType}
                                 />
                             </div>
-                            <div style={{ flex: '0 0 calc(50% - 8px)' }}>
+                            <div >
                                 <label htmlFor="university">University you are planning to?</label>
                                 <TextField
                                     disabled={!editMode}
@@ -414,7 +410,7 @@ const DetailForm = ({ personalInitialData, academicInitialData, profileData }: P
                                     helperText={formikAcademic.touched.university && formikAcademic.errors.university}
                                 />
                             </div>
-                            <div style={{ flex: '0 0 calc(50% - 8px)' }}>
+                            <div >
                                 <label htmlFor="courseDuration">Course Duration (in years)</label>
                                 <TextField
                                     disabled={!editMode}
@@ -427,7 +423,7 @@ const DetailForm = ({ personalInitialData, academicInitialData, profileData }: P
                                     helperText={formikAcademic.touched.courseDuration && formikAcademic.errors.courseDuration}
                                 />
                             </div>
-                            <div style={{ flex: '0 0 calc(50% - 8px)' }}>
+                            <div >
                                 <label htmlFor="courseName">Course Name</label>
                                 <TextField
                                     disabled={!editMode}
@@ -440,7 +436,7 @@ const DetailForm = ({ personalInitialData, academicInitialData, profileData }: P
                                     helperText={formikAcademic.touched.courseName && formikAcademic.errors.courseName}
                                 />
                             </div>
-                            <div style={{ flex: '0 0 calc(50% - 8px)' }}>
+                            <div >
                                 <label htmlFor="aptitudeExam">Aptitude Exam Taken</label>
                                 <Select
                                     disabled={!editMode}
@@ -458,7 +454,7 @@ const DetailForm = ({ personalInitialData, academicInitialData, profileData }: P
                                     <MenuItem value={"Both"}>Both</MenuItem>
                                 </Select>
                             </div>
-                            <div style={{ flex: '0 0 calc(50% - 8px)' }}>
+                            <div >
                                 <label htmlFor="languageExam">Language Exam Taken</label>
                                 <Select
                                     disabled={!editMode}

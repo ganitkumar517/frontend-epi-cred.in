@@ -11,9 +11,10 @@ interface AcademicDetailsProps {
 const AcademicDetailsStep: React.FC<AcademicDetailsProps> = ({ formik, handleNext }) => {
 
     return (
-        <form className='detailForm' onSubmit={formik.handleSubmit}>
+        <form className='detailForm ' onSubmit={formik.handleSubmit}>
             <div className="flex flex-col space-y-4">
-                <div className="grid grid-cols-2 gap-4">
+                {/* Use responsive grid layout */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className='w-full h-20'>
                         <label htmlFor="previousDegreeName">Previous Degree Name</label>
                         <TextField
@@ -163,7 +164,7 @@ const AcademicDetailsStep: React.FC<AcademicDetailsProps> = ({ formik, handleNex
                         />
                     </div>
                 </div>
-                <div className='flex justify-end mt-6'>
+                <div className='flex justify-end mt-6 py-10'>
                     <button type="submit" className='bg-custom-effect text-white py-3 w-32 rounded-lg font-bold' color="primary" onClick={handleNext}>
                         Next
                     </button>

@@ -105,12 +105,12 @@ const Nav: React.FC<NavProps> = ({ children }) => {
     return (
         <div>
             <header id='nav' className={`sticky top-0 left-0 right-0 z-[50000] ${hasScrolled ? 'shadow-md' : ''} transition-all`}>
-                <div className='flex flex-wrap items-center justify-between lg:px-20 xl:px-20 px-6 md:px-12 h-[60px] bg-white'>
+                <div className='flex flex-wrap items-center justify-between lg:px-6 xl:px-20 px-4 md:px-12 h-[60px] bg-white'>
                     <a href="/" className="flex items-center space-x-3 rtl:space-x-reverse">
                         <Image src={Logo} alt="Logo" className="h-8" />
                     </a>
-                    <div className='flex items-center gap-4 md:gap-16 lg:gap-16'>
-                        <ul className="hidden font-bold xl:flex lg:flex p-4 md:p-0 mt-4 border border-gray-100 rounded-lg bg-gray-50 md:flex-row gap-10 md:mt-0 md:border-0 md:bg-white">
+                    <div className='flex items-center gap-4 md:gap-16 lg:gap-6 xl:gap-16'>
+                        <ul className="hidden font-bold xl:flex lg:flex p-4 md:p-0 mt-4 border border-gray-100 rounded-lg bg-gray-50 md:flex-row gap-10 lg:gap-4 xl:gap-7 md:mt-0 md:border-0 md:bg-white">
                             {navContent.map((menuItem, index) => (
                                 <li
                                     key={index}
@@ -149,7 +149,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                                                                         <Typography variant="subtitle1" sx={{ color: "#97A3B7", fontSize: "12px", mb: "16px" }} className='!font-sarabun'>{category.name}</Typography>
                                                                         <ul className="list-none p-0 m-0 flex gap-x-2 flex-col">
                                                                             {category.subItems.map((subItem, subIndex) => (
-                                                                                <li key={subIndex} className="cursor-pointer flex items-center gap-4 hover:bg-[#EDF3FD] rounded-[4px] py-2 px-4" onClick={() => menuItem.name === "Loans" ? handleOnClickToggle(category.name === "OUR LENDING PARTNERS" ? `Bank/${subItem.name}` : `Country Page/${subItem.name}`) : handleOnClickToggle(subItem.name)}>
+                                                                                <li key={subIndex} className="cursor-pointer flex items-center gap-4 hover:bg-[#EDF3FD] rounded-[4px] py-2 px-4" onClick={() => menuItem.name === "Loans" ? handleOnClickToggle(category.name === "OUR LENDING PARTNERS" ? `Bank?name=${subItem.name}` : `Country-Page?name=${subItem.name}`) : handleOnClickToggle(subItem.name)}>
                                                                                     <Image src={subItem.icon} alt='icon' width={16} height={16} />
                                                                                     <Typography sx={{ fontWeight: 'bold', color: "#111B29" }} className='!font-sarabun'>{subItem.name}</Typography>
                                                                                 </li>
@@ -159,7 +159,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                                                                 ))
                                                             ) : (
                                                                 menuItem.subItems.map((subItem, subIndex) => (
-                                                                    <li key={subIndex} className=" hover:bg-[#EDF3FD] rounded-[4px] py-2 px-2 cursor-pointer font-bold flex items-center gap-3 justify-center pl-10 max-w-72" onClick={() => handleOnClickToggle(subItem.name)}>
+                                                                    <li key={subIndex} className=" hover:bg-[#EDF3FD] rounded-[4px] py-2 px-2 cursor-pointer font-bold flex items-center gap-3 justify-center pl-10 max-w-72" onClick={() => handleOnClickToggle(menuItem.name === "Our Services" ? `services/${subItem.name}` : subItem.name)}>
                                                                         <Image src={subItem.icon} alt='icon' width={16} height={16} />
                                                                         <Typography sx={{ fontWeight: 'bold', color: "#111B29", width: "100%" }} className='!font-sarabun'>{subItem.name}</Typography>
                                                                     </li>
@@ -175,7 +175,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                             ))}
                         </ul>
                         <div className='flex items-center gap-4 md:gap-16 lg:gap-16'>
-                            <button className="shin bg-custom-effect hover:scale-105 transition-custom rounded-lg text-white text-base h-10 w-36 font-bold" onClick={() => router.push('/auth')}>
+                            <button className="shin bg-custom-effect hover:scale-105 transition-custom rounded-lg text-white text-base h-10 nav-apply-now-button w-28 lg:w-36 font-bold" onClick={() => router.push('/auth')}>
                                 Apply Now
                             </button>
                             <div className='relative lg:hidden xl:hidden'>
@@ -204,8 +204,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                     <ProgressBar height="2" bgcolor="#2196f3" duration="0.2" />
                 </div>
             </header>
-            <div className=''>
-
+            <div className='mb-10'>
                 {children}
             </div>
         </div>

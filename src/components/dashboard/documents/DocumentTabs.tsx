@@ -24,19 +24,22 @@ const DocumentsTabs = ({ categories, onChangeTab }: { categories: string[], onCh
 
     return (
         <Box sx={{ bgcolor: 'background.paper', width: '100%' }}>
-            <AppBar position="static" className='!bg-[#02347D]'>
-                <Tabs
-                    value={value}
-                    onChange={handleChange}
-                    indicatorColor="secondary"
-                    textColor="inherit"
-                    variant="fullWidth"
-                    aria-label="full width tabs example"
-                >
-                    {categories.map((category, index) => (
-                        <Tab key={index} label={category} className='!font-sarabun !font-normal' {...a11yProps(index)} />
-                    ))}
-                </Tabs>
+            <AppBar position="static" className='!bg-[#02347D] '>
+                <div className='w-screen md:w-auto lg:w-auto overflow-scroll scroll-hide'>
+                    <Tabs
+                        value={value}
+                        onChange={handleChange}
+                        indicatorColor="secondary"
+                        textColor="inherit"
+                        variant="fullWidth"
+                        aria-label="full width tabs example"
+                        className='w-[700px] md:w-full'
+                    >
+                        {categories.map((category, index) => (
+                            <Tab key={index} label={category} className='!font-sarabun !font-normal' {...a11yProps(index)} />
+                        ))}
+                    </Tabs>
+                </div>
             </AppBar>
             <style>{`
             .MuiTabs-indicator{

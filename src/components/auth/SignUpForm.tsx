@@ -98,7 +98,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ setType }) => {
   );
 
   const handleGoogleSignup = () => {
-    window.location.href = `https://api.epicred.in/api/v1/auth/google/callback`;
+    window.location.href = "https://api.epicred.in/api/v1/auth/google";
   };
 
   return (
@@ -112,9 +112,9 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ setType }) => {
     >
       <form
         onSubmit={formik.handleSubmit}
-        className="form-container sign-up-container scale-75"
+        className="form-container sign-up-container scale-75 overflow-scroll scroll-hide"
       >
-        <div className="flex flex-col gap-6 w-[420px] scale-[80%]">
+        <div className="flex flex-col gap-6 h-[110%] w-[420px] scale-[80%] ">
           <div className="flex flex-col gap-6">
             <div className="text-[#525252] flex flex-col gap-3">
               <div className="font-bold text-4xl">Sign up to get started</div>
@@ -248,7 +248,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ setType }) => {
             />
           </Grid>
           <button
-            className="py-3 bg-custom-effect text-white w-full rounded-lg font-bold"
+            className="py-3 bg-custom-effect text-white w-full rounded-lg font-bold mb-10"
             type="submit"
             color="primary"
             disabled={isLoading}

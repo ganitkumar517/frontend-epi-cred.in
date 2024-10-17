@@ -10,6 +10,7 @@ import AdmissionDetails from './AdmissionDetails';
 import AcademicDetails from './AcademicDetails';
 import FinancialDetails from './FinancialDetails';
 import { useRouter } from 'next/navigation';
+import { usePostCheckLoanEligibilityMutation } from '@/store/api/toolsApi';
 
 interface LoanEligibilityDetails {
   name: string;
@@ -41,6 +42,7 @@ const Documents = () => {
   const searchParams = useSearchParams();
   const stepParam = searchParams.get('step');
   const [currentStep, setCurrentStep] = useState<number>(1);
+  const [saveData, { isLoading }] = usePostCheckLoanEligibilityMutation()
   const [details, setDetails] = useState<LoanEligibilityDetails>({
     name: '',
     email: '',
@@ -64,64 +66,97 @@ const Documents = () => {
     collateralValue: 0,
   });
 
-
   const calculateScore = (details: LoanEligibilityDetails) => {
     let score = 0;
 
-    // Scoring based on marks
-    if (details.tenthMarks >= 90) score += 2;
-    else if (details.tenthMarks >= 75) score += 1;
-    else if (details.tenthMarks > 50) score += 0.5; // Added condition for 50 > marks >= 70
+    // Thresholds for scoring categories
+    const thresholds = {
+      marks: {
+        excellent: 90,
+        good: 75,
+        average: 50,
+        poor: 0,
+      },
+      loanAmount: {
+        high: 500000,
+        medium: 300000,
+      },
+      loanTenure: {
+        shortTerm: 12, // Tenure <= 12 months preferred
+      },
+      coApplicantIncome: {
+        highIncome: 50000,
+        mediumIncome: 30000,
+      },
+      collateralValue: {
+        veryHigh: 1000000, // Collateral value significantly higher than loan
+        high: 500000,
+        medium: 250000,
+        low: 0, // Any positive collateral value
+      },
+    };
 
-    if (details.twelfthMarks >= 90) score += 2;
-    else if (details.twelfthMarks >= 75) score += 1;
-    else if (details.twelfthMarks > 50) score += 0.5; // Added condition for 50 > marks >= 70
+    // Scoring function for marks with a max score of 3 per category
+    const scoreForMarks = (marks: number) => {
+      if (marks >= thresholds.marks.excellent) return 3;
+      if (marks >= thresholds.marks.good) return 2;
+      if (marks >= thresholds.marks.average) return 1;
+      if (marks > thresholds.marks.poor) return 0.5;
+      return 0;
+    };
 
-    if (details.ugMarks >= 85) score += 3;
-    else if (details.ugMarks >= 70) score += 2;
-    else if (details.ugMarks >= 50) score += 1;
-    else if (details.ugMarks > 0) score += 0.5; // Added condition for 0 > marks < 50
+    // Marks scoring (max of 9 points total)
+    score += Math.min(
+      9,
+      scoreForMarks(details.tenthMarks) + scoreForMarks(details.twelfthMarks) + scoreForMarks(details.ugMarks)
+    );
 
-    if (details.pgMarks >= 85) score += 3;
-    else if (details.pgMarks >= 70) score += 2;
-    else if (details.pgMarks >= 50) score += 1;
-    else if (details.pgMarks > 0) score += 0.5; // Added condition for 0 > marks < 50
+    // If PG marks are provided, add their score (max 3 points)
+    if (details.pgMarks > 0) {
+      score += Math.min(3, scoreForMarks(details.pgMarks));
+    }
 
-    // Loan Amount impact (deduct points for higher amounts)
-    if (details.loanAmount > 500000) score -= 2;
-    else if (details.loanAmount > 300000) score -= 1;
+    // Loan type scoring (max 2 points)
+    score += details.loanType === 'Secured' ? 2 : 1;
 
-    // Loan Type (assuming secured loans are preferred)
-    if (details.loanType === 'Secured') score += 2;
-    else if (details.loanType === 'Unsecured') score += 1;
+    // Loan tenure scoring (max 1 point)
+    if (details.loanTenure <= thresholds.loanTenure.shortTerm) score += 1;
 
-    // Loan Tenure (shorter tenure preferred)
-    if (details.loanTenure <= 12) score += 1;
+    // Co-applicant income scoring (max 2 points)
+    if (details.coApplicantIncome > thresholds.coApplicantIncome.highIncome) score += 2;
+    else if (details.coApplicantIncome > thresholds.coApplicantIncome.mediumIncome) score += 1;
 
-    // Co-applicant Income scoring
-    if (details.coApplicantIncome > 50000) score += 2;
-    else if (details.coApplicantIncome > 30000) score += 1;
+    // Collateral type scoring (max 2 points)
+    if (details.collateralType === 'property') score += 2;
+    else if (details.collateralType === 'gold') score += 2;
+    else if (details.collateralType === 'fd') score += 1;
 
-    // Collateral Type (assuming cash or property is better)
-    if (details.collateralType === 'Property') score += 2;
-    else if (details.collateralType === 'Cash') score += 1;
+    // Collateral value scoring (max 4 points)
+    if (details.collateralValue > details.loanAmount) {
+      score += 4; // Best score if collateral value exceeds loan amount
+    } else if (details.collateralValue > thresholds.collateralValue.high) {
+      score += 2;
+    } else if (details.collateralValue > thresholds.collateralValue.medium) {
+      score += 1;
+    } else if (details.collateralValue > thresholds.collateralValue.low) {
+      score += 0.5;
+    }
 
-    // Collateral Value scoring (e.g., higher value gives more score)
-    if (details.collateralValue > 1000000) score += 3; // Example for high collateral
-    else if (details.collateralValue > 500000) score += 2;
-    else if (details.collateralValue > 250000) score += 1;
-    else if (details.collateralValue > 0) score += 0.5; // For any positive value
-
-    return score;
+    return Math.min(10, score); // Ensure the maximum score is capped at 10
   };
+
+
 
 
   const [result, setResult] = useState<{ score: number; eligibility: string } | null>(null);
   const [items, setItems] = useState([0]);
   const handleCalculate = () => {
     const score = calculateScore(details);
-    const eligibility = score >= 7 ? 'Eligible' : score >= 5 ? 'May be Eligible' : 'Not Eligible';
+    const eligibility = score >= 6 ? 'Eligible' : score >= 4 ? 'May be Eligible' : 'Not Eligible';
     setResult({ score, eligibility });
+    saveData({ ...details, score, eligibility })
+      .then((res) => console.log(res))
+      .catch((err) => console.log(err))
   };
 
   useEffect(() => {
@@ -152,7 +187,7 @@ const Documents = () => {
       case 3:
         return <AcademicDetails onNext={handleNextStep} details={details} setDetails={setDetails} />;
       case 4:
-        return <FinancialDetails onNext={handleCalculate} details={details} setDetails={setDetails} />;
+        return <FinancialDetails onNext={handleCalculate} details={details} setDetails={setDetails} result={result?.score || 0} />;
       default:
         return <></>;
     }

@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
 import { TextField, Select, MenuItem, InputLabel, FormControl, Button } from '@mui/material';
+import ResultDialog from './ResultDialog';
 
 // Validation schema using Yup
 const validationSchema = Yup.object({
@@ -22,7 +23,7 @@ interface FinancialDetailsFormValues {
   collateralValue: number;
 }
 
-const FinancialDetails = ({ onNext, details, setDetails }: { onNext: () => void, details: any, setDetails: any }) => {
+const FinancialDetails = ({ onNext, details, setDetails, result }: { onNext: () => void, details: any, setDetails: any, result: number }) => {
   const initialValues = useMemo(() => {
     const defaultValues = {
       loanAmount: '',
@@ -168,7 +169,7 @@ const FinancialDetails = ({ onNext, details, setDetails }: { onNext: () => void,
               </MenuItem>
               <MenuItem value="property">Property</MenuItem>
               <MenuItem value="gold">Gold</MenuItem>
-              <MenuItem value="other">Other</MenuItem>
+              <MenuItem value="fd">FD</MenuItem>
             </Select>
             {formik.touched.collateralType && formik.errors.collateralType && (
               <p className="text-[#d32f2f] pl-4 text-xs">{formik.errors.collateralType}</p>
@@ -176,14 +177,15 @@ const FinancialDetails = ({ onNext, details, setDetails }: { onNext: () => void,
           </FormControl>
         </div>
       </div>
-
-      <button
-        className="shin bg-custom-effect p-2 w-[310px] text-xl rounded-10 mt-16  text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom"
-        onClick={onNext}
-        type='submit'
-      >
-        Next
-      </button>
+      <ResultDialog value={result ?? 0}>
+        <button
+          className="shin bg-custom-effect p-2 w-[310px] text-xl rounded-10 mt-16  text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom"
+          onClick={onNext}
+          type='submit'
+        >
+          Submit
+        </button>
+      </ResultDialog>
       <style>{`
       .MuiInputBase-root.MuiOutlinedInput-root{
        border-radius:8px;

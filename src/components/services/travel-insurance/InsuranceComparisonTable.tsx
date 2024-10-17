@@ -12,7 +12,7 @@ import TableCell from '@mui/material/TableCell';
 import { Add, Remove } from '@mui/icons-material';
 import Image from 'next/image';
 
-// Define TypeScript interfaces for the data structures
+
 interface Company {
   name: string;
   logo: string;
@@ -54,7 +54,7 @@ const InsuranceComparisonTable: React.FC<InsuranceComparisonTableProps> = ({ sel
           borderRadius: '8px',
         }}
       >
-        {/* Main Table */}
+        
         <Table sx={{ borderCollapse: 'separate', borderSpacing: '15px' }}>
           <TableHead>
             <TableRow>
@@ -64,8 +64,8 @@ const InsuranceComparisonTable: React.FC<InsuranceComparisonTableProps> = ({ sel
                   key={index}
                   align="center"
                   className={`p-4 ${index % 2 === 0
-                    ? 'bg-[#F7FAFF] text-[#DA00FF]' // Even cell styles
-                    : 'bg-[#FDEEFF] text-[#4479CE]' // Odd cell styles
+                    ? 'bg-[#F7FAFF] text-[#DA00FF]' 
+                    : 'bg-[#FDEEFF] text-[#4479CE]' 
                     }`}
                 >
                   <div className="flex flex-col items-center ">
@@ -77,7 +77,7 @@ const InsuranceComparisonTable: React.FC<InsuranceComparisonTableProps> = ({ sel
           </TableHead>
         </Table>
 
-        {/* Accordion for Features */}
+        
         {selectedCountry.companies[0].content.map((feature: Feature, featureIndex: number) => (
           <Accordion
             key={featureIndex}
@@ -105,7 +105,7 @@ const InsuranceComparisonTable: React.FC<InsuranceComparisonTableProps> = ({ sel
               <span className="text-xl font-semibold text-[#02347D]">{feature.name}</span>
             </AccordionSummary>
             <AccordionDetails>
-              {/* Feature Table for Each Company */}
+              
               <Table sx={{ borderCollapse: 'separate', borderSpacing: '15px' }}>
                 <TableHead>
                   <TableRow>
@@ -124,17 +124,17 @@ const InsuranceComparisonTable: React.FC<InsuranceComparisonTableProps> = ({ sel
                         {row.headerName || feature.name}
                       </TableCell>
                       {selectedCountry.companies.map((company: Company, companyIndex: number) => (
-                        <TableCell
-                          key={companyIndex}
-                          style={{
-                            backgroundColor: companyIndex % 2 === 0 ? '#F7FAFF' : '#FDEEFF',
-                            color: companyIndex % 2 === 0 ? '#DA00FF' : '#4479CE',
-                            padding: '16px',
-                          }}
-                          className="text-sm !font-sarabun"
-                        >
-                          {company.content[featureIndex].tableContent[rowIndex].context}
-                        </TableCell>
+                       <TableCell
+                       key={companyIndex}
+                       style={{
+                         backgroundColor: companyIndex % 2 === 0 ? '#F7FAFF' : '#FDEEFF',
+                         color: companyIndex % 2 === 0 ? '#DA00FF' : '#4479CE',
+                         padding: '16px',
+                       }}
+                       className="text-sm !font-sarabun"
+                     >
+                       {company.content[featureIndex]?.tableContent?.[rowIndex]?.context || 'N/A'}
+                     </TableCell>
                       ))}
                     </TableRow>
                   ))}

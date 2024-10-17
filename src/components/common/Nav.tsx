@@ -62,7 +62,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
     const handleContactToggle = (index: number) => {
         if (typeof window !== "undefined") {
             if (index === 0) {
-                const whatsappMessage = `https://wa.me/919877889609`;
+                const whatsappMessage = `https://wa.me/919877889609?text=Hello%20Epicred%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services.`;
                 window.location.href = whatsappMessage;
             } else if (index === 1) {
                 window.location.href = "tel:919877889609"

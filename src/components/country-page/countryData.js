@@ -113,7 +113,7 @@ export const countryData = [
     },
     {
         "title": "Student Loan Germany",
-        "name": "Student Loan Germany",
+        "name": " Germany",
         "Image": "/country-flag/Germany.svg",
         "about": "Germany has rapidly emerged as one of Europe's premier destinations for higher education, attracting a large number of international students, particularly from India. With its beautiful landscapes, affordable tuition fees, and policies that promote a balanced lifestyle, Germany offers a unique and enriching study experience. One of the best things about studying in Germany is the low or no tuition fees at many universities, allowing students to focus on their education without worrying too much about money. German universities are known for their high-quality education, and a degree from there is respected globally. Additionally, students have the opportunity to work part-time while studying, helping them earn money and gain valuable work experience. Studying in Germany can be very affordable, especially at public universities, where fees can range from €150 to €1,500 per semester. This affordability, however, doesn't always cover living expenses, insurances and visa fees which can be challenging. For those considering financial options, there are educational loans available for studying in Germany. These loans can help cover any tuition fees and living expenses, making it easier for students to afford their studies and live comfortably while pursuing their education.",
         "reasons": [
@@ -279,7 +279,7 @@ export const countryData = [
     },
     {
         "title": "Education Loan for Ireland",
-        "name": "Education Loan for Ireland",
+        "name": " Ireland",
         "Image": "/country-flag/Ireland.svg",
         "about": "Ireland is a country located on an island in Europe and is becoming a popular place for students to study abroad. It is one of the top five places where international students want to go. Each year, over 40,000 students from around the world come to study at its eight universities and 14 technical schools. Many people believe Ireland is the next best country for quality education. Even though tuition fees can be low, some students might still need to take out loans to help pay for their education. The tuition fees range from €9,850 to €34,500 annually, depending on the program level, and living expenses between €650 to €1,000 per month. While tuition fees in Ireland can be low compared to other countries, some students may still find it necessary to take out loans to help pay for their education. They cover both tuition and living expenses, making it easier for students to manage their money and focus on their studies. These loans not only ease the financial burden but also provide flexible repayment options.",
         "reasons": [

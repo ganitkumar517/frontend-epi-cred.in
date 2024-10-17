@@ -54,7 +54,7 @@ export default function Page(): JSX.Element {
                 <LoanInterestCards />
                 <Expenses />
                 <Benefits bankName={bankDetails.name} benefits={bankDetails.benefits} />
-                <Eligibility />
+                <Eligibility data={bankDetails}/>
                 <OrbitDocuments />
                 <Footer />
             </Nav>

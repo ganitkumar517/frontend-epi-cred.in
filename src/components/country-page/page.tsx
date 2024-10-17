@@ -52,7 +52,7 @@ const Page = () => {
                 <Carousel />
                 <TypesEducationLoan data={countryDetails} />
                 <Expenses />
-                <Eligibility />
+                <Eligibility name={countryDetails.name}/>
                 <OrbitDocuments  />
                 <Footer />
             </Nav>

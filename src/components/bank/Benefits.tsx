@@ -109,7 +109,7 @@ const CircularLayout: React.FC<CircularLayoutProps> = ({ benefits, bankName }) =
     return (
         <div>
             <div className='w-full text-center py-10'>
-                <h1 className='md:text-3xl text-2xl font-bold text-gradient text-gradient h-10'>Benefits of {bankName}</h1>
+                <h1 className='md:text-3xl text-2xl font-bold text-gradient text-gradient '>Benefits of {bankName}</h1>
             </div>
             <div className="hidden relative mx-auto md:w-[600px] xl:w-[900px] lg:w-[800px] h-[600px] md:flex items-center justify-center">
                 <div className="absolute inset-0  " />

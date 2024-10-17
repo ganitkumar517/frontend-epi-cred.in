@@ -1,28 +1,46 @@
-'use client'
-import React from 'react'
-import Nav from '../common/Nav'
-import Countrypage from './CountryPage'
-import About from './About'
-import Reason from './Reason'
-import Carousel from './Carousel'
-import Expenses from '../bank/Expenses'
-import OrbitDocuments from '../bank/OrbitDocuments'
-import Footer from '../common/Footer'
-import Eligibility from './Eligibility'
-import TypesEducationLoan from '../bank/TypesEducationLoan'
-import { countryData } from './countryData'
-import { useSearchParams } from 'next/navigation'
-import NotFound from '@/app/not-found'
+'use client';
+import React, { useEffect, useState } from 'react';
+import Nav from '../common/Nav';
+import Countrypage from './CountryPage';
+import About from './About';
+import Reason from './Reason';
+import Carousel from './Carousel';
+import Expenses from '../bank/Expenses';
+import OrbitDocuments from '../bank/OrbitDocuments';
+import Footer from '../common/Footer';
+import Eligibility from './Eligibility';
+import TypesEducationLoan from '../bank/TypesEducationLoan';
+import { countryData } from './countryData';
+import { useSearchParams } from 'next/navigation';
+import ComingSoon from '../common/ComingSoon';
+import Loading from '@/app/loading';
 
 const Page = () => {
     const searchParam = useSearchParams();
     const countryName = searchParam.get('name');
 
+    const [isLoading, setIsLoading] = useState(true);
 
-    const countryDetails = countryData.find(ele => ele.title.split(' ').join('-').toLowerCase() === countryName?.toLocaleLowerCase());
+    const countryDetails = countryData.find(
+        ele => ele.title.split(' ').join('-').toLowerCase() === countryName?.toLocaleLowerCase()
+    );
+
+    useEffect(() => {
+        setIsLoading(true);
+
+        const timer = setTimeout(() => {
+            setIsLoading(false);
+        }, 1000);
+
+        return () => clearTimeout(timer);
+    }, [countryName]);
+
+    if (isLoading) {
+        return <Loading />;
+    }
 
     if (!countryDetails) {
-        return <NotFound />;
+        return <ComingSoon />;
     }
 
     return (
@@ -34,12 +52,12 @@ const Page = () => {
                 <Carousel />
                 <TypesEducationLoan data={countryDetails} />
                 <Expenses />
-                <Eligibility />
-                <OrbitDocuments />
+                <Eligibility name={countryDetails.name}/>
+                <OrbitDocuments  />
                 <Footer />
             </Nav>
         </div>
-    )
-}
+    );
+};
 
-export default Page
+export default Page;

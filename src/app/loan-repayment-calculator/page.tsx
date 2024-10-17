@@ -21,7 +21,7 @@ const Page = () => {
       <Nav>
         <div className='home-page'>
           <Banner title={<>Loan Repayment  Calculator</>}
-            description={<>This is a Loan Repayment Calculator for the easy calculation of monthly EMIs. </>}
+            description={<> Estimate monthly repayments for your student loan.</>}
             imageSrc="/calculator/repayment-calculator.svg"
           />
           <div className="flex lg:flex-row flex-col lg:justify-between lg:mx-20   gap-4  items-start pt-10  ">

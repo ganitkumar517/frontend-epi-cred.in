@@ -11,18 +11,17 @@ export const Loan_Comparison: React.FC = () => {
     const [getBankComparison, { data: bankComparisonData, isLoading: comparisonLoading }] = useGetBankComparisonMutation();
 
     useEffect(() => {
-        if (selectedBanks.length > 0) {
-            getBankComparison({ names: selectedBanks });
-        }
-    }, [selectedBanks, getBankComparison]);
 
+        getBankComparison({ names: selectedBanks });
+
+    }, [selectedBanks, getBankComparison]);
     return (
-        <div id='root'>
+        <div>
             <div className='flex flex-col xl:flex-row gap-12 justify-start lg:mx-8'>
                 <MultiSelectBar data={banksInIndia} title={'Banks'} setData={setSelectedBanks} />
             </div>
-            <div className='mt-6'>
-                <BankListTable headers={headers} data={bankComparisonData} />
+            <div className='mt-6 lg:px-10 px-2'>
+                <BankListTable headers={headers} data={bankComparisonData} isLoading={comparisonLoading} />
             </div>
         </div>
     );

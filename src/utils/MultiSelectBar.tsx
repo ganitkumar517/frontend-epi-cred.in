@@ -42,8 +42,23 @@ const MultiSelectBar: React.FC<MultiSelectBarProps> = ({ data, title, setData })
     }, [personName]);
 
     return (
-        <div>
-            <FormControl sx={{ m: 1, width: 300, marginLeft: 0,  }}>
+        <div className='p-2'>
+            <FormControl sx={{
+                width: 300,
+                marginLeft: 0,
+                '@media (min-width: 1024px)': { // Tablet view
+                    width: 400,
+                },
+                '@media (max-width: 1024px)': { // Tablet view
+                    width: 400,
+                },
+                '@media (max-width: 768px)': { // Mobile view
+                    width: 300,
+                },
+                '@media (max-width: 480px)': { // Small mobile view
+                    width: '100%',
+                },
+            }}>
                 <InputLabel id="demo-multiple-checkbox-label" className='font-semibold text-black'>{title}</InputLabel>
                 <Select
                     labelId="demo-multiple-checkbox-label"
@@ -51,7 +66,7 @@ const MultiSelectBar: React.FC<MultiSelectBarProps> = ({ data, title, setData })
                     multiple
                     value={personName}
                     onChange={handleChange}
-                    input={<OutlinedInput label={title} sx={{ height: '48px' }}/>}
+                    input={<OutlinedInput label={title} />}
                     renderValue={(selected) => selected.join(', ')}
                     MenuProps={MenuProps}
                 >

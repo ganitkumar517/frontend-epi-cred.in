@@ -46,7 +46,7 @@ export const bankFeatures = [
 
 export const headers = [
   { label: "Bank Name", key: "Particulars" },
-  { label: "Logo", key: "logo" },
+  // { label: "Logo", key: "logo" },
   { label: "Income", key: "Income" },
   { label: "Quantum of Finance", key: "Quantum of Finance" },
   { label: "Funding & Margin", key: "Funding & Margin" },

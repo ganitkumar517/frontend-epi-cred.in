@@ -53,7 +53,7 @@ const Page = () => {
                 <TypesEducationLoan data={countryDetails} />
                 <Expenses />
                 <Eligibility />
-                <OrbitDocuments />
+                <OrbitDocuments  />
                 <Footer />
             </Nav>
         </div>

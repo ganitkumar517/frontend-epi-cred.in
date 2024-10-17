@@ -3,6 +3,7 @@
 import Eligibility from './Eligibility';
 import Benefits from './Benefits';
 import { bankData } from './bankData';
+
 import { useSearchParams } from 'next/navigation';
 import Nav from '../common/Nav';
 import Bankpage from './BankPage';

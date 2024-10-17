@@ -94,7 +94,7 @@ const OrbitDocuments = () => {
   );
   return (
     <div className='py-16'>
-      <h1 className='flex justify-center items-center text-[36px] font-semibold md:pb-32 pb-10 text-center'>Documents Required for Studying Abroad Loan</h1>
+      <h1 className='flex justify-center items-center sm:text-4xl text-2xl font-semibold md:pb-32 pb-10 text-center'>Documents Required for Studying in Abroad </h1>
       <div className="hidden lg:scale-[80%] md:scale-[60%] md:flex items-center justify-center min-h-screen ">
         <OrbitPath
           type="circle"

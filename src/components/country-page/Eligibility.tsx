@@ -15,14 +15,14 @@ interface EligibilityDataType {
 
 const typedEligibilityData: EligibilityDataType = EligibilityData;
 
-export default function Eligibility() {
+export default function Eligibility({name}:{name : string}) {
     const EligibilityCategories: string[] = Object.keys(typedEligibilityData);
     const [selectEligibilityCategories, setSelectEligibilityCategories] = useState<string>(EligibilityCategories[0]);
 
     return (
         <div className="mt-10 mb-16 lg:mt-20 lg:mb-28">
             <div className="mb-6 text-center wow animate__animated animate__fadeInUp">
-                <Heading startText={"Eligibility criteria for Union Bank Of India"} endText={""} />
+                <Heading startText={"Eligibility criteria for "} endText={name} />
             </div>
             <div className="px-4 xl:px-20 lg:px-20 flex flex-col xl:flex-row gap-10 justify-center wow animate__animated animate__fadeInUp">
                 {/* Category List */}

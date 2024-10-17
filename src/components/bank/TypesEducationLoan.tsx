@@ -29,7 +29,7 @@ export default function Types({ data }: { data: any }) {
   return (
     <div className="flex flex-col justify-center items-center space-y-10 mt-20 mx-4 lg:mx-36">
       <h1 className="md:text-[36px] text-2xl text-center font-bold text-[#3A3A3A]">
-        Types of Education Loans by {data?.name}
+        Types of Education Loans by  <span className='text-gradient'>{data?.name}</span>
       </h1>
       <Box sx={{ width: '100%', typography: 'body1', display: 'flex', flexDirection: 'column' }}>
         <Box sx={{ borderBottom: 1, borderColor: 'divider', width: '100%', display: 'flex' }}>

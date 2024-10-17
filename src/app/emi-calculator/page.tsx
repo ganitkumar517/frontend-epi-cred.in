@@ -22,7 +22,7 @@ const Page = () => {
       <Nav>
         <div className='home-page'>
           <Banner title={<>EMI Calculator</>}
-            description={<>This is an EMI Calculator for the easy calculation of monthly EMIs</>}
+            description={<>Calculate your education loan EMI instantly.</>}
             imageSrc="/calculator/person.svg"
           />
           <div className="flex lg:flex-row flex-col lg:justify-between lg:mx-20  lg:gap-4 gap-4 items-start pt-10  ">

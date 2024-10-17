@@ -3,6 +3,7 @@
 import Eligibility from './Eligibility';
 import Benefits from './Benefits';
 import { bankData } from './bankData';
+
 import { useSearchParams } from 'next/navigation';
 import Nav from '../common/Nav';
 import Bankpage from './BankPage';
@@ -53,7 +54,7 @@ export default function Page(): JSX.Element {
                 <LoanInterestCards />
                 <Expenses />
                 <Benefits bankName={bankDetails.name} benefits={bankDetails.benefits} />
-                <Eligibility />
+                <Eligibility data={bankDetails}/>
                 <OrbitDocuments />
                 <Footer />
             </Nav>

@@ -17,7 +17,7 @@ export const validateRoutes = [
     "Scholarship Predictor",
     "SOP Generator",
     "SOP Review",
-    "Check Loan Eligibility",
+   
 
     
     "International Sim Card & Internet Rates",

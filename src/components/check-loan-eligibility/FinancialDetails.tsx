@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
 import { TextField, Select, MenuItem, FormControl, Button } from '@mui/material';
@@ -41,15 +41,18 @@ const FinancialDetails = ({ onNext, details, setDetails, result }: { onNext: () 
   const formik = useFormik<FinancialDetailsFormValues>({
     initialValues: initialValues,
     validationSchema,
+    enableReinitialize: true,
     onSubmit: (values) => {
-      setDetails((prev: any) => ({
-        ...prev,
-        ...values,
-      }));
       onNext();
       setIsOpen(true);
     },
   });
+  useEffect(() => {
+    setDetails((prev: any) => ({
+      ...prev,
+      ...formik.values,
+    }));
+  }, [formik.values])
 
   return (
     <form onSubmit={formik.handleSubmit} className='flex flex-col items-center'>

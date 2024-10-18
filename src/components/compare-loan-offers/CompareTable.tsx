@@ -8,7 +8,7 @@ import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
-import dummyData from './comparetable.json'; 
+import dummyData from './comparetable.json';
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
     [`&.${tableCellClasses.head}`]: {
@@ -30,63 +30,68 @@ const StyledTableRow = styled(TableRow)(({ theme }) => ({
 }));
 
 const CompareTable: React.FC = () => {
-    
     const [isLoggedIn, setIsLoggedIn] = React.useState<boolean>(false);
 
-    React.useEffect(()=>{
-        const token = localStorage.getItem("token")
-        if (token) {
-            setIsLoggedIn(true); 
-        } else {
-            setIsLoggedIn(false); 
-        }
-    }, []
-    )
+    React.useEffect(() => {
+        const token = localStorage.getItem("token");
+        setIsLoggedIn(!!token);
+    }, []);
 
     return (
-        <div className='px-36 py-12 relative'> 
-            <TableContainer component={Paper}>
-                <Table sx={{ minWidth: 400 }} aria-label="customized table">
-                    <TableHead>
-                        <TableRow>
-                            <StyledTableCell>Bank Name</StyledTableCell>
-                            <StyledTableCell>Loan Amount</StyledTableCell>
-                            <StyledTableCell>Interest Rate</StyledTableCell>
-                            <StyledTableCell>Processing Time</StyledTableCell>
-                            <StyledTableCell>Processing Fee</StyledTableCell>
-                        </TableRow>
-                    </TableHead>
-                    <TableBody>
-                        {dummyData.map((row, index) => {
-                            const isBlurred = !isLoggedIn && index >= 5; 
-                            return (
-                                <StyledTableRow key={index}>
-                                    <StyledTableCell component="th" scope="row" className={isBlurred ? 'blur-sm' : ''}>
-                                        {row.subject}
-                                    </StyledTableCell>
-                                    <StyledTableCell className={isBlurred ? 'blur-sm' : ''}>{row.loanAmount}</StyledTableCell>
-                                    <StyledTableCell className={isBlurred ? 'blur-sm' : ''}>{row.interestRate}</StyledTableCell>
-                                    <StyledTableCell className={isBlurred ? 'blur-sm' : ''}>{row.processingTime}</StyledTableCell>
-                                    <StyledTableCell className={isBlurred ? 'blur-sm' : ''}>{row.processingFee}</StyledTableCell>
+        <div className='lg:px-36 px-4 py-12 relative'>
+            <div className="overflow-x-auto"> {/* Enable horizontal scrolling */}
+                <TableContainer component={Paper}>
+                    <Table sx={{ minWidth: 400 }} aria-label="customized table">
+                        <TableHead>
+                            <TableRow>
+                                <StyledTableCell>Bank Name</StyledTableCell>
+                                <StyledTableCell>Loan Amount</StyledTableCell>
+                                <StyledTableCell>Interest Rate</StyledTableCell>
+                                <StyledTableCell>Processing Time</StyledTableCell>
+                                <StyledTableCell>Processing Fee</StyledTableCell>
+                            </TableRow>
+                        </TableHead>
+                        <TableBody>
+                            {dummyData.map((row, index) => {
+                                const isBlurred = !isLoggedIn && index >= 5;
+                                return (
+                                    <StyledTableRow key={index} >
+                                        <StyledTableCell component="th" scope="row" className={isBlurred ? 'blur-sm' : ''}>
+                                            {row.subject}
+                                        </StyledTableCell>
+                                        <StyledTableCell className={isBlurred ? 'blur-sm' : ''}>{row.loanAmount}</StyledTableCell>
+                                        <StyledTableCell className={isBlurred ? 'blur-sm' : ''}>{row.interestRate}</StyledTableCell>
+                                        <StyledTableCell className={isBlurred ? 'blur-sm' : ''}>{row.processingTime}</StyledTableCell>
+                                        <StyledTableCell className={isBlurred ? 'blur-sm' : ''}>{row.processingFee}</StyledTableCell>
+                                    </StyledTableRow>
+                                );
+                            })}
+                            {!isLoggedIn && (
+                                <div className="absolute top-0 left-0 right-0 bottom-0 w-full h-32 mx-auto my-auto bg-opacity-70 flex flex-col items-center justify-center">
+                                    <p className="text-[#3A3A3A] text-xl text-center md:text-3xl">SignUp/SignIn to view full list</p>
+                                    <button
+                                        className="shin bg-custom-effect p-2 w-[180px] rounded-10 mt-6 text-white font-bold hover:scale-105 transition-custom"
+                                    >
+                                        SignUp/SignIn
+                                    </button>
+                                </div>
+                            )}
+                        </TableBody>
+                    </Table>
+                </TableContainer>
+            </div>
 
-                                    {index === 5 && !isLoggedIn && (
-                                        <div className="absolute top-0 left-0 w-full h-full  bg-opacity-70 flex flex-col items-center justify-center z-10">
-                                            <p className="text-[#3A3A3A] text-3xl ">SignUp/SignIn to view full list</p>
-                                            <div className="">
-                                            <button
-                                            className="shin bg-custom-effect p-2 w-[180px] rounded-10 mt-6 mr-8 text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom"
-                                                > SignUp/SignIn</button>
-                                                  
-         
-                                            </div>
-                                        </div>
-                                    )}
-                                </StyledTableRow>
-                            );
-                        })}
-                    </TableBody>
-                </Table>
-            </TableContainer>
+            <style jsx>{`
+                .blur-sm {
+                    filter: blur(4px);
+                }
+
+                @media (max-width: 600px) {
+                    .MuiTableCell-root {
+                        font-size: 14px; // Smaller font size for mobile
+                    }
+                }
+            `}</style>
         </div>
     );
 }

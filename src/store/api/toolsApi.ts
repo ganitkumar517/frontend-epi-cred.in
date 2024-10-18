@@ -111,6 +111,13 @@ export const toolsApi = createApi({
                 params,
             }),
             transformResponse: (res: any) => res?.data,
+        }),
+        postCheckLoanEligibility: builder.mutation({
+            query: (body) => ({
+                method: 'post',
+                url: '/tools/check-loan-eligibility',
+                body,
+            })
         })
     }),
 });
@@ -134,4 +141,5 @@ export const {
     useGetWeatherForecastDataQuery,
     useLazyGetWeatherForecastDataQuery,
     useLazyGetTimeZoneDataQuery,
+    usePostCheckLoanEligibilityMutation,
 } = toolsApi;

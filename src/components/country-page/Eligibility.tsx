@@ -15,7 +15,7 @@ interface EligibilityDataType {
 
 const typedEligibilityData: EligibilityDataType = EligibilityData;
 
-export default function Eligibility({name}:{name : string}) {
+export default function Eligibility({ name }: { name: string }) {
     const EligibilityCategories: string[] = Object.keys(typedEligibilityData);
     const [selectEligibilityCategories, setSelectEligibilityCategories] = useState<string>(EligibilityCategories[0]);
 
@@ -33,7 +33,7 @@ export default function Eligibility({name}:{name : string}) {
                             className={`${selectEligibilityCategories === ele
                                 ? 'border-gradient font-bold'
                                 : 'border border-secondary-50'
-                                } text-[#3A3A3A] w-full min-w-[350px] px-4 py-2 !rounded-full !xl:rounded-lg xl:py-4 lg:py-4 xl:max-w-[400px] xl:min-w-[350px] text-center cursor-pointer wow animate__animated animate__fadeInUp`}
+                                } text-[#3A3A3A] w-full whitespace-nowrap min-w-auto px-6 py-2 !rounded-full xl:!rounded-lg xl:py-4 lg:py-4 xl:max-w-[400px] xl:min-w-[350px] text-center cursor-pointer `}
                             onClick={() => setSelectEligibilityCategories(ele)}
                         >
                             {ele}

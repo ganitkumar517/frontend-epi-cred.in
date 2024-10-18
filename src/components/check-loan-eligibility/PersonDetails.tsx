@@ -71,8 +71,8 @@ const PersonDetails = ({ onNext, details, setDetails }: { onNext: () => void, de
   );
 
   return (
-    <div className='flex flex-col justify-center items-center'>
-      <form onSubmit={formik.handleSubmit} className='flex flex-col gap-6 py-4'>
+    <div className='flex flex-col justify-center items-center w-full px-4'>
+      <form onSubmit={formik.handleSubmit} className='flex flex-col gap-6 py-4 px-2 w-full max-w-md'>
 
         {/* Name */}
         <div>
@@ -86,7 +86,7 @@ const PersonDetails = ({ onNext, details, setDetails }: { onNext: () => void, de
             onChange={formik.handleChange}
             onBlur={formik.handleBlur}
             placeholder="Enter your name"
-            className="w-[350px] h-[50px]"
+            className=" h-[50px]"
             error={formik.touched.name && Boolean(formik.errors.name)}
             helperText={formik.touched.name && formik.errors.name}
           />
@@ -104,7 +104,7 @@ const PersonDetails = ({ onNext, details, setDetails }: { onNext: () => void, de
             value={formik.values.email}
             onChange={formik.handleChange}
             placeholder="rahulsharma45@gmail.com"
-            className="w-[350px] h-[50px]"
+            className="h-[50px]"
             onBlur={formik.handleBlur}
             error={formik.touched.email && Boolean(formik.errors.email)}
             helperText={formik.touched.email && formik.errors.email}
@@ -119,7 +119,7 @@ const PersonDetails = ({ onNext, details, setDetails }: { onNext: () => void, de
               labelId="country-code-label"
               id="outlined-select-currency"
               name="countryCode"
-              className='w-2/4 h-[56px]'
+              className='md:w-2/5 w-2/4 h-[56px]'
               value={formik.values.countryCode}
               onChange={formik.handleChange}
             >
@@ -171,10 +171,11 @@ const PersonDetails = ({ onNext, details, setDetails }: { onNext: () => void, de
 
         <button
           type="submit"
-          className="shin bg-custom-effect p-2 w-[310px] text-xl rounded-10 mt-16 text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom"
+          className="shin bg-custom-effect p-2  text-xl rounded-10 mt-10 text-white font-bold  hover:scale-105 transition-custom"
         >
           Next
         </button>
+
       </form>
 
       <style>{`

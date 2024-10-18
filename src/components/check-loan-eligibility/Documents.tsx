@@ -193,9 +193,18 @@ const Documents = () => {
     }
   };
 
-  console.log(result, "this is result")
   return (
-    <Box sx={{ width: '70%', py: '44px', display: 'flex', justifyContent: 'center', flexDirection: 'column' }}>
+    <Box
+      className="px-4 md:px-0"
+      sx={{
+        width: { xs: '100%', sm: '85%', md: '70%' },
+        py: '44px',
+        display: 'flex',
+        justifyContent: 'center',
+        flexDirection: 'column',
+        mx: 'auto',
+      }}
+    >
       <DocumentsTabs
         categories={categories}
         onChangeTab={handleTabChange}

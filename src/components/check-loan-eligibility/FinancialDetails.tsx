@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
-import { TextField, Select, MenuItem, InputLabel, FormControl, Button } from '@mui/material';
+import { TextField, Select, MenuItem, FormControl, Button } from '@mui/material';
 import ResultDialog from './ResultDialog';
 
 // Validation schema using Yup
@@ -11,7 +11,7 @@ const validationSchema = Yup.object({
   loanTenure: Yup.number().required('Loan Tenure is required').positive('Loan Tenure must be positive'),
   coApplicantIncome: Yup.number().positive('Income must be positive'),
   collateralType: Yup.string().required('Collateral Type is required'),
-  collateralValue: Yup.number().positive('Loan Amount must be positive'),
+  collateralValue: Yup.number().positive('Collateral Value must be positive'),
 });
 
 interface FinancialDetailsFormValues {
@@ -24,7 +24,7 @@ interface FinancialDetailsFormValues {
 }
 
 const FinancialDetails = ({ onNext, details, setDetails, result }: { onNext: () => void, details: any, setDetails: any, result: number }) => {
-  const [isOpen, setIsOpen] = useState(false)
+  const [isOpen, setIsOpen] = useState(false);
 
   const initialValues = useMemo(() => {
     const defaultValues = {
@@ -45,19 +45,18 @@ const FinancialDetails = ({ onNext, details, setDetails, result }: { onNext: () 
       setDetails((prev: any) => ({
         ...prev,
         ...values,
-      }))
+      }));
       onNext();
-      setIsOpen(true)
+      setIsOpen(true);
     },
   });
-  console.log(isOpen, "this is open ")
 
   return (
     <form onSubmit={formik.handleSubmit} className='flex flex-col items-center'>
-      <div className='flex gap-56'>
-        <div className='flex flex-col gap-6 py-4'>
+      <div className='flex flex-col sm:flex-row gap-6 lg:gap-40 py-4 w-full max-w-4xl'>
+        <div className='flex flex-col gap-6 w-full'>
           {/* Loan Amount */}
-          <FormControl fullWidth className='h-20' variant="outlined">
+          <FormControl fullWidth variant="outlined">
             <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Loan Amount</label>
             <TextField
               fullWidth
@@ -66,7 +65,7 @@ const FinancialDetails = ({ onNext, details, setDetails, result }: { onNext: () 
               placeholder="Loan Amount"
               type='number'
               variant="outlined"
-              className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base !rounded-lg  block w-[350px] outline-none px-2"
+              className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base !rounded-lg outline-none px-2"
               value={formik.values.loanAmount || ''}
               onChange={formik.handleChange}
               error={formik.touched.loanAmount && Boolean(formik.errors.loanAmount)}
@@ -76,16 +75,15 @@ const FinancialDetails = ({ onNext, details, setDetails, result }: { onNext: () 
             )}
           </FormControl>
           {/* Loan Type */}
-          <FormControl fullWidth className='h-20' variant="outlined">
+          <FormControl fullWidth variant="outlined">
             <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Loan Type</label>
             <Select
               labelId="loanType-label"
               id="loanType"
               name="loanType"
-              className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base !rounded-lg  block w-[350px] h-[56px] outline-none px-2"
+              className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base !rounded-lg outline-none px-2"
               value={formik.values.loanType}
               onChange={formik.handleChange}
-              placeholder="Loan Type"
               error={formik.touched.loanType && Boolean(formik.errors.loanType)}
               displayEmpty
             >
@@ -98,16 +96,16 @@ const FinancialDetails = ({ onNext, details, setDetails, result }: { onNext: () 
             )}
           </FormControl>
 
-          <FormControl fullWidth className='h-20' variant="outlined">
-            <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">collateral Value</label>
+          <FormControl fullWidth variant="outlined">
+            <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Collateral Value</label>
             <TextField
               fullWidth
               id="collateralValue"
               name="collateralValue"
-              placeholder="collateral Value"
+              placeholder="Collateral Value"
               variant="outlined"
               type="number"
-              className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base !rounded-lg  block w-[350px] outline-none px-2"
+              className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base !rounded-lg outline-none px-2"
               value={formik.values.collateralValue || ''}
               onChange={formik.handleChange}
               error={formik.touched.collateralValue && Boolean(formik.errors.collateralValue)}
@@ -118,9 +116,9 @@ const FinancialDetails = ({ onNext, details, setDetails, result }: { onNext: () 
           </FormControl>
         </div>
 
-        <div className='flex flex-col gap-6 py-4'>
+        <div className='flex flex-col gap-6 w-full '>
           {/* Loan Tenure */}
-          <FormControl fullWidth className='h-20' variant="outlined">
+          <FormControl fullWidth variant="outlined">
             <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Loan Tenure</label>
             <TextField
               fullWidth
@@ -129,7 +127,7 @@ const FinancialDetails = ({ onNext, details, setDetails, result }: { onNext: () 
               placeholder="Loan Tenure"
               type='number'
               variant="outlined"
-              className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base !rounded-lg  block w-[350px] outline-none px-2"
+              className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base !rounded-lg outline-none px-2"
               value={formik.values.loanTenure}
               onChange={formik.handleChange}
               error={formik.touched.loanTenure && Boolean(formik.errors.loanTenure)}
@@ -139,7 +137,7 @@ const FinancialDetails = ({ onNext, details, setDetails, result }: { onNext: () 
             )}
           </FormControl>
           {/* Co-applicant Income */}
-          <FormControl fullWidth className='h-20' variant="outlined">
+          <FormControl fullWidth variant="outlined">
             <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Co-applicant Income</label>
             <TextField
               fullWidth
@@ -148,7 +146,7 @@ const FinancialDetails = ({ onNext, details, setDetails, result }: { onNext: () 
               placeholder="Co-applicant Income"
               variant="outlined"
               type='number'
-              className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base !rounded-lg  block w-[350px] outline-none px-2"
+              className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base !rounded-lg outline-none px-2"
               value={formik.values.coApplicantIncome || ''}
               onChange={formik.handleChange}
               error={formik.touched.coApplicantIncome && Boolean(formik.errors.coApplicantIncome)}
@@ -159,21 +157,20 @@ const FinancialDetails = ({ onNext, details, setDetails, result }: { onNext: () 
           </FormControl>
 
           {/* Collateral Type */}
-          <FormControl fullWidth className='h-20' variant="outlined">
+          <FormControl fullWidth variant="outlined">
             <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Collateral Type</label>
             <Select
               labelId="collateralType-label"
               id="collateralType"
               name="collateralType"
-              className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base !rounded-lg  block w-[350px] h-[56px] outline-none px-2"
+              className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base !rounded-lg outline-none px-2"
               value={formik.values.collateralType}
               onChange={formik.handleChange}
-              placeholder='Collateral Type'
               error={formik.touched.collateralType && Boolean(formik.errors.collateralType)}
               displayEmpty
             >
               <MenuItem value="" disabled>
-                <em>Select Collateral Type</em> {/* Placeholder option */}
+                <em>Select Collateral Type</em>
               </MenuItem>
               <MenuItem value="property">Property</MenuItem>
               <MenuItem value="gold">Gold</MenuItem>
@@ -186,15 +183,15 @@ const FinancialDetails = ({ onNext, details, setDetails, result }: { onNext: () 
         </div>
       </div>
       <button
-        className="shin bg-custom-effect p-2 w-[310px] text-xl rounded-10 mt-16  text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom"
+        className="shin bg-custom-effect p-2 w-[310px] text-xl rounded-10 mt-16 text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom"
         type='submit'
       >
         Submit
       </button>
-      <ResultDialog value={result ?? 0} isOpen={isOpen} setIsOpen={setIsOpen}></ResultDialog>
+      <ResultDialog value={result ?? 0} isOpen={isOpen} setIsOpen={setIsOpen} />
       <style>{`
-      .MuiInputBase-root.MuiOutlinedInput-root{
-       border-radius:8px;
+      .MuiInputBase-root.MuiOutlinedInput-root {
+        border-radius: 8px;
       }
       `}</style>
     </form>

@@ -1,16 +1,21 @@
 import React, { useMemo } from 'react';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
-import { TextField, Select, MenuItem, InputLabel, FormControl, Button } from '@mui/material';
+import { TextField, FormControl } from '@mui/material';
 import Link from 'next/link';
 
 // Validation schema using Yup
 const validationSchema = Yup.object({
-  tenthMarks: Yup.number().required('10th Marks are required').positive('Marks must be positive').max(100, 'Cannot exceed 100'),
-  twelfthMarks: Yup.number().required('12th Marks are required').positive('Marks must be positive').max(100, 'Cannot exceed 100'),
+  tenthMarks: Yup.number()
+    .required('10th Marks are required')
+    .positive('Marks must be positive')
+    .max(100, 'Cannot exceed 100'),
+  twelfthMarks: Yup.number()
+    .required('12th Marks are required')
+    .positive('Marks must be positive')
+    .max(100, 'Cannot exceed 100'),
   ugMarks: Yup.number(),
   pgMarks: Yup.number(),
-
 });
 
 interface AcademicDetailsFormValues {
@@ -18,10 +23,9 @@ interface AcademicDetailsFormValues {
   twelfthMarks: number;
   ugMarks: number;
   pgMarks: number;
-
 }
 
-const AcademicDetails = ({ onNext, details, setDetails }: { onNext: () => void, details: any, setDetails: any }) => {
+const AcademicDetails = ({ onNext, details, setDetails }: { onNext: () => void; details: any; setDetails: any }) => {
   const initialValues = useMemo(() => {
     const defaultValues = {
       tenthMarks: '',
@@ -40,26 +44,27 @@ const AcademicDetails = ({ onNext, details, setDetails }: { onNext: () => void, 
       setDetails((prev: any) => ({
         ...prev,
         ...values,
-      }))
+      }));
       onNext(); // Navigate to the next step after form submission
     },
   });
 
-
   return (
     <form onSubmit={formik.handleSubmit} className='flex flex-col items-center'>
-      <div className='flex gap-56'>
-        <div className='flex flex-col gap-6 py-4'>
+      <div className='flex flex-col-reverse justify-between md:flex-row gap-8 lg:gap-40 w-full '>
+        <div className='flex flex-col gap-6 py-4 w-full'>
           {/* 10th Marks */}
-          <FormControl fullWidth className='h-20'>
-            <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">10th Marks (Percentage)</label>
+          <FormControl fullWidth>
+            <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">
+              10th Marks (Percentage)
+            </label>
             <TextField
               id="tenthMarks"
               name="tenthMarks"
               placeholder="10th Marks (Percentage)"
               variant="outlined"
               type='number'
-              className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base rounded-lg block w-[350px] outline-none px-2"
+              className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base rounded-lg outline-none px-2"
               value={formik.values.tenthMarks || ''}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
@@ -71,16 +76,17 @@ const AcademicDetails = ({ onNext, details, setDetails }: { onNext: () => void, 
           </FormControl>
 
           {/* 12th Marks */}
-          <FormControl fullWidth className='h-20'>
-            <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">12th Marks (Percentage)</label>
-
+          <FormControl fullWidth>
+            <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">
+              12th Marks (Percentage)
+            </label>
             <TextField
               id="twelfthMarks"
               name="twelfthMarks"
               placeholder="12th Marks (Percentage)"
               variant="outlined"
               type='number'
-              className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base rounded-lg block w-[350px] outline-none px-2"
+              className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base rounded-lg outline-none px-2"
               value={formik.values.twelfthMarks || ''}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
@@ -92,15 +98,17 @@ const AcademicDetails = ({ onNext, details, setDetails }: { onNext: () => void, 
           </FormControl>
 
           {/* UG Marks */}
-          <FormControl fullWidth className='h-20'>
-            <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">UG Marks (Percentage)</label>
+          <FormControl fullWidth>
+            <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">
+              UG Marks (Percentage)
+            </label>
             <TextField
               id="ugMarks"
               name="ugMarks"
               type='number'
               placeholder="UG Marks (Percentage)"
               variant="outlined"
-              className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base rounded-lg block w-[350px] outline-none px-2"
+              className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base rounded-lg outline-none px-2"
               value={formik.values.ugMarks || ''}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
@@ -111,19 +119,22 @@ const AcademicDetails = ({ onNext, details, setDetails }: { onNext: () => void, 
             )}
           </FormControl>
 
-          <FormControl fullWidth className='h-20'>
-            <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">PG Marks (Percentage)</label>
+          {/* PG Marks */}
+          <FormControl fullWidth>
+            <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">
+              PG Marks (Percentage)
+            </label>
             <TextField
               id="pgMarks"
               name="pgMarks"
               type='number'
               placeholder="PG Marks (Percentage)"
               variant="outlined"
-              className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base rounded-lg block w-[350px] outline-none px-2"
+              className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base rounded-lg outline-none px-2"
               value={formik.values.pgMarks || ''}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
-              error={formik.touched.ugMarks && Boolean(formik.errors.pgMarks)}
+              error={formik.touched.pgMarks && Boolean(formik.errors.pgMarks)}
             />
             {formik.touched.pgMarks && formik.errors.pgMarks && (
               <p className="text-[#d32f2f] pl-4 text-xs">{formik.errors.pgMarks}</p>
@@ -131,7 +142,7 @@ const AcademicDetails = ({ onNext, details, setDetails }: { onNext: () => void, 
           </FormControl>
         </div>
 
-        <div className='pt-3'>
+        <div className='pt-3 w-full '>
           <Link href="/gpa-calculator">
             <p className='underline text-blue-700'>Click to GPA/CGPA to Percentage calculator</p>
           </Link>
@@ -141,8 +152,7 @@ const AcademicDetails = ({ onNext, details, setDetails }: { onNext: () => void, 
       {/* Submit Button */}
       <button
         type="submit"
-        color="primary"
-        className="bg-custom-effect p-2 w-[310px] text-xl rounded-10 mt-16 text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom"
+        className="bg-custom-effect p-2 w-full max-w-xs text-xl rounded-10 mt-16 text-white font-bold hover:scale-105 transition-custom"
       >
         Next
       </button>

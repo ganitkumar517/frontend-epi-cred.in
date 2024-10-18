@@ -5,6 +5,8 @@ import AppBar from '@mui/material/AppBar';
 import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
 import Box from '@mui/material/Box';
+import useMediaQuery from '@mui/material/useMediaQuery';
+import { useTheme } from '@mui/material/styles';
 
 function a11yProps(index: number) {
     return {
@@ -15,6 +17,8 @@ function a11yProps(index: number) {
 
 const DocumentsTabs = ({ categories, onChangeTab, currentStep, items, setItems }: { categories: string[], onChangeTab: (index: number) => void, currentStep: number, items: any, setItems: any }) => {
     const [value, setValue] = React.useState(currentStep);
+    const theme = useTheme();
+    const isMobile = useMediaQuery(theme.breakpoints.down('sm')); // Mobile detection
 
     const handleChange = (event: React.SyntheticEvent, newValue: number) => {
         if (items.includes(newValue)) {
@@ -23,32 +27,34 @@ const DocumentsTabs = ({ categories, onChangeTab, currentStep, items, setItems }
         }
     };
 
-
     React.useEffect(() => {
         setValue(currentStep);
     }, [currentStep]);
 
     return (
-        <Box sx={{ bgcolor: 'background.paper' }}>
+        <Box sx={{ bgcolor: 'background.paper', width: '100%' }}>
             <AppBar position="static" className='!bg-[#02347D]'>
-                <Tabs
-                    value={value}
-                    onChange={handleChange}
-                    indicatorColor="secondary"
-                    textColor="inherit"
-                    variant="fullWidth"
-                    aria-label="full width tabs example"
-                >
-                    {categories.map((category, index) => (
-                        <Tab key={index} label={category} className='!font-sarabun !font-normal' {...a11yProps(index)} />
-                    ))}
-                </Tabs>
+                <div className='overflow-x-auto w-full'>
+                    <Tabs
+                        value={value}
+                        onChange={handleChange}
+                        indicatorColor="secondary"
+                        textColor="inherit"
+                        variant={isMobile ? "scrollable" : "fullWidth"}
+                        scrollButtons="auto"
+                        aria-label="full width tabs example"
+                    >
+                        {categories.map((category, index) => (
+                            <Tab key={index} label={category} className='!font-sarabun !font-normal' {...a11yProps(index)} />
+                        ))}
+                    </Tabs>
+                </div>
             </AppBar>
             <style>{`
-            .MuiTabs-indicator{
-                background-color: white;
-                height: 4px;
-            }
+                .MuiTabs-indicator {
+                    background-color: white;
+                    height: 4px;
+                }
             `}</style>
         </Box>
     );

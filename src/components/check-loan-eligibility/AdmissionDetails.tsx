@@ -56,7 +56,8 @@ const AdmissionDetails = ({ onNext, details, setDetails }: { onNext: () => void,
       <div className='flex gap-56'>
         <div className='flex flex-col gap-6 py-4'>
           {/* Country */}
-          <FormControl fullWidth className='h-16' >
+          <FormControl fullWidth className='h-20' >
+            <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Country</label>
             <TextField
               id="country"
               name="country"
@@ -75,7 +76,8 @@ const AdmissionDetails = ({ onNext, details, setDetails }: { onNext: () => void,
           </FormControl>
 
           {/* Course */}
-          <FormControl fullWidth className='h-16' variant="outlined">
+          <FormControl fullWidth className='h-20' variant="outlined">
+            <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Course</label>
             <Select
               labelId="course-label"
               id="course"
@@ -98,7 +100,8 @@ const AdmissionDetails = ({ onNext, details, setDetails }: { onNext: () => void,
           </FormControl>
 
           {/* Target Intake */}
-          <FormControl fullWidth className='h-16' variant="outlined">
+          <FormControl fullWidth className='h-20' variant="outlined">
+            <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Target Intake</label>
             <Select
               labelId="intake-label"
               id="intake"
@@ -123,7 +126,8 @@ const AdmissionDetails = ({ onNext, details, setDetails }: { onNext: () => void,
 
         <div className='flex flex-col gap-6 py-4'>
           {/* University */}
-          <FormControl fullWidth className='h-16'>
+          <FormControl fullWidth className='h-20'>
+            <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">University</label>
             <TextField
               id="university"
               name="university"
@@ -142,7 +146,8 @@ const AdmissionDetails = ({ onNext, details, setDetails }: { onNext: () => void,
           </FormControl>
 
           {/* Admission Status */}
-          <FormControl fullWidth className='h-16' variant="outlined">
+          <FormControl fullWidth className='h-20' variant="outlined">
+            <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Admission Status</label>
             <Select
               labelId="admission-status-label"
               id="admissionStatus"

@@ -11,18 +11,20 @@ import { useRouter } from "next/navigation";
 import Confetti from 'react-confetti';
 
 interface EdialogProps {
-    children: React.ReactNode;
     value: number;
+    isOpen: boolean;
+    setIsOpen: (isOpen: boolean) => void;
 }
 
-const ResultDialog: React.FC<EdialogProps> = ({ value, children }) => {
-    const [open, setOpen] = React.useState<boolean>(false);
+const ResultDialog: React.FC<EdialogProps> = ({ value, isOpen, setIsOpen }) => {
     const [displayedValue, setDisplayedValue] = React.useState<number>(0);
     const [showConfetti, setShowConfetti] = React.useState<boolean>(false);
     const router = useRouter();
 
+
+
     React.useEffect(() => {
-        if (open) {
+        if (isOpen) {
             let counter = 0;
             const interval = setInterval(() => {
                 if (counter < value) {
@@ -34,18 +36,10 @@ const ResultDialog: React.FC<EdialogProps> = ({ value, children }) => {
             }, 50);
             return () => clearInterval(interval);
         }
-    }, [open, value]);
-
-    const handleClickOpen = () => {
-        setOpen(true);
-        setShowConfetti(true);
-        setTimeout(() => {
-            setShowConfetti(false);
-        }, 10000);
-    };
+    }, [isOpen, value]);
 
     const handleClose = () => {
-        setOpen(false);
+        setIsOpen(false);
         setShowConfetti(false);
     };
 
@@ -56,11 +50,8 @@ const ResultDialog: React.FC<EdialogProps> = ({ value, children }) => {
                     <Confetti width={window.innerWidth} height={window.innerHeight} numberOfPieces={300} />
                 </div>
             )}
-            <div onClick={handleClickOpen}>
-                {children}
-            </div>
             <Dialog
-                open={open}
+                open={isOpen}
                 onClose={handleClose}
                 aria-labelledby="alert-dialog-title"
                 aria-describedby="alert-dialog-description"

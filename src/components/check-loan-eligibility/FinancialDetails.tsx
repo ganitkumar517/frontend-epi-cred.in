@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
 import { TextField, Select, MenuItem, InputLabel, FormControl, Button } from '@mui/material';
@@ -24,6 +24,8 @@ interface FinancialDetailsFormValues {
 }
 
 const FinancialDetails = ({ onNext, details, setDetails, result }: { onNext: () => void, details: any, setDetails: any, result: number }) => {
+  const [isOpen, setIsOpen] = useState(false)
+
   const initialValues = useMemo(() => {
     const defaultValues = {
       loanAmount: '',
@@ -40,22 +42,23 @@ const FinancialDetails = ({ onNext, details, setDetails, result }: { onNext: () 
     initialValues: initialValues,
     validationSchema,
     onSubmit: (values) => {
-      console.log(values);
       setDetails((prev: any) => ({
         ...prev,
         ...values,
       }))
       onNext();
+      setIsOpen(true)
     },
   });
-
+  console.log(isOpen, "this is open ")
 
   return (
     <form onSubmit={formik.handleSubmit} className='flex flex-col items-center'>
       <div className='flex gap-56'>
         <div className='flex flex-col gap-6 py-4'>
           {/* Loan Amount */}
-          <FormControl fullWidth className='h-16' variant="outlined">
+          <FormControl fullWidth className='h-20' variant="outlined">
+            <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Loan Amount</label>
             <TextField
               fullWidth
               id="loanAmount"
@@ -73,7 +76,8 @@ const FinancialDetails = ({ onNext, details, setDetails, result }: { onNext: () 
             )}
           </FormControl>
           {/* Loan Type */}
-          <FormControl fullWidth className='h-16' variant="outlined">
+          <FormControl fullWidth className='h-20' variant="outlined">
+            <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Loan Type</label>
             <Select
               labelId="loanType-label"
               id="loanType"
@@ -94,7 +98,8 @@ const FinancialDetails = ({ onNext, details, setDetails, result }: { onNext: () 
             )}
           </FormControl>
 
-          <FormControl fullWidth className='h-16' variant="outlined">
+          <FormControl fullWidth className='h-20' variant="outlined">
+            <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">collateral Value</label>
             <TextField
               fullWidth
               id="collateralValue"
@@ -115,7 +120,8 @@ const FinancialDetails = ({ onNext, details, setDetails, result }: { onNext: () 
 
         <div className='flex flex-col gap-6 py-4'>
           {/* Loan Tenure */}
-          <FormControl fullWidth className='h-16' variant="outlined">
+          <FormControl fullWidth className='h-20' variant="outlined">
+            <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Loan Tenure</label>
             <TextField
               fullWidth
               id="loanTenure"
@@ -133,7 +139,8 @@ const FinancialDetails = ({ onNext, details, setDetails, result }: { onNext: () 
             )}
           </FormControl>
           {/* Co-applicant Income */}
-          <FormControl fullWidth className='h-16' variant="outlined">
+          <FormControl fullWidth className='h-20' variant="outlined">
+            <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Co-applicant Income</label>
             <TextField
               fullWidth
               id="coApplicantIncome"
@@ -152,7 +159,8 @@ const FinancialDetails = ({ onNext, details, setDetails, result }: { onNext: () 
           </FormControl>
 
           {/* Collateral Type */}
-          <FormControl fullWidth className='h-16' variant="outlined">
+          <FormControl fullWidth className='h-20' variant="outlined">
+            <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Collateral Type</label>
             <Select
               labelId="collateralType-label"
               id="collateralType"
@@ -177,15 +185,13 @@ const FinancialDetails = ({ onNext, details, setDetails, result }: { onNext: () 
           </FormControl>
         </div>
       </div>
-      <ResultDialog value={result ?? 0}>
-        <button
-          className="shin bg-custom-effect p-2 w-[310px] text-xl rounded-10 mt-16  text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom"
-          onClick={onNext}
-          type='submit'
-        >
-          Submit
-        </button>
-      </ResultDialog>
+      <button
+        className="shin bg-custom-effect p-2 w-[310px] text-xl rounded-10 mt-16  text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom"
+        type='submit'
+      >
+        Submit
+      </button>
+      <ResultDialog value={result ?? 0} isOpen={isOpen} setIsOpen={setIsOpen}></ResultDialog>
       <style>{`
       .MuiInputBase-root.MuiOutlinedInput-root{
        border-radius:8px;

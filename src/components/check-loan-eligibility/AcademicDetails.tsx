@@ -51,7 +51,8 @@ const AcademicDetails = ({ onNext, details, setDetails }: { onNext: () => void, 
       <div className='flex gap-56'>
         <div className='flex flex-col gap-6 py-4'>
           {/* 10th Marks */}
-          <FormControl fullWidth className='h-16'>
+          <FormControl fullWidth className='h-20'>
+            <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">10th Marks (Percentage)</label>
             <TextField
               id="tenthMarks"
               name="tenthMarks"
@@ -70,7 +71,9 @@ const AcademicDetails = ({ onNext, details, setDetails }: { onNext: () => void, 
           </FormControl>
 
           {/* 12th Marks */}
-          <FormControl fullWidth className='h-16'>
+          <FormControl fullWidth className='h-20'>
+            <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">12th Marks (Percentage)</label>
+
             <TextField
               id="twelfthMarks"
               name="twelfthMarks"
@@ -89,7 +92,8 @@ const AcademicDetails = ({ onNext, details, setDetails }: { onNext: () => void, 
           </FormControl>
 
           {/* UG Marks */}
-          <FormControl fullWidth className='h-16'>
+          <FormControl fullWidth className='h-20'>
+            <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">UG Marks (Percentage)</label>
             <TextField
               id="ugMarks"
               name="ugMarks"
@@ -107,7 +111,8 @@ const AcademicDetails = ({ onNext, details, setDetails }: { onNext: () => void, 
             )}
           </FormControl>
 
-          <FormControl fullWidth className='h-16'>
+          <FormControl fullWidth className='h-20'>
+            <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">PG Marks (Percentage)</label>
             <TextField
               id="pgMarks"
               name="pgMarks"

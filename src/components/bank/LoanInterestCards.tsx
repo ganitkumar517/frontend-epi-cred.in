@@ -35,7 +35,7 @@ export default function LoanInterestCards() {
     ];
 
     return (
-        <div className="grid grid-cols-2 lg:grid-cols-4 md:grid-cols-3 gap-4 md:gap-6 justify-items-center lg:w-[900px] w-full md:mx-auto py-10">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 md:grid-cols-3 gap-4 md:gap-6 justify-items-center lg:w-[900px] w-full md:mx-auto py-10">
             {cardData.map((card, index) => (
                 <div
                     key={index}

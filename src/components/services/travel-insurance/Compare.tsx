@@ -43,7 +43,7 @@ const Compare = () => {
             </p>
 
             <div className="flex flex-col w-full max-w-[1024px]">
-                <p className='text-base sm:text-lg md:text-xl text-[#3A3A3A] font-bold pt-6 pr-0 sm:pr-12'>
+                <p className='text-base sm:text-lg md:text-xl text-[#3A3A3A] font-bold pt-6 pr-0 sm:pr-12 px-4'>
                     Insurance Providers – {selectedCountry.insuranceProvider}
                 </p>
             </div>

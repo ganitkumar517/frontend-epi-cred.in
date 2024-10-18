@@ -23,7 +23,7 @@ const PackingList: React.FC = () => {
   return (
     <div className='py-10'>
       <div className="text-base flex flex-col justify-center wow animate__animated animate__fadeInUp">
-        <div className="flex justify-start gap-5 lg:px-24 md:px-10 px-4  overflow-x-auto md:overflow-x-visible">
+        <div className="flex justify-start gap-5 lg:px-24 md:px-10 px-4 py-2 overflow-x-auto md:overflow-x-visible">
           {packinglistCategory.map((ele, index) => (
             <div
               key={index}

@@ -21,7 +21,7 @@ export default function Eligibility({ data }: { data: any }) {
 
     return (
         <div className="mt-10 mb-16 lg:mt-20 lg:mb-28">
-            <div className="mb-6 text-center wow animate__animated animate__fadeInUp">
+            <div className="mb-6 text-center px-4">
                 <Heading startText={"Eligibility criteria for "} endText={data?.name} />
             </div>
             <div className="px-4 xl:px-20 lg:px-20 flex flex-col xl:flex-row gap-10 justify-center wow animate__animated animate__fadeInUp">
@@ -33,7 +33,7 @@ export default function Eligibility({ data }: { data: any }) {
                             className={`${selectEligibilityCategories === ele
                                 ? 'border-gradient font-bold'
                                 : 'border border-secondary-50'
-                                } text-[#3A3A3A] w-full min-w-[350px] px-4 py-2 !rounded-full !xl:rounded-lg xl:py-4 lg:py-4 xl:max-w-[400px] xl:min-w-[350px] text-center cursor-pointer wow animate__animated animate__fadeInUp`}
+                                } text-[#3A3A3A] w-full whitespace-nowrap min-w-auto px-6 py-2 !rounded-full xl:!rounded-lg xl:py-4 lg:py-4 xl:max-w-[400px] xl:min-w-[350px] text-center cursor-pointer `}
                             onClick={() => setSelectEligibilityCategories(ele)}
                         >
                             {ele}

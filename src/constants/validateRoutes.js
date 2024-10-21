@@ -27,7 +27,7 @@ export const validateRoutes = [
     "Estimate Future Earnings",
 
     
-    "Budget Planner",
+    
     "Abroad Education Loan",
     "Avanse Education Loan",
     "Incred Education Loan",

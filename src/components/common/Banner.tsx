@@ -53,7 +53,7 @@ const Banner: React.FC<BannerProps> = ({ title, description, imageSrc }) => {
 
   {/* Title and Description */}
   <div className="flex flex-col sm:gap-4">
-    <h1 className="font-bold text-3xl sm:text-4xl lg:text-5xl text-gradient h-10 lg:h-14">
+    <h1 className="font-bold text-3xl sm:text-4xl lg:text-6xl text-gradient h-10 lg:h-14">
       {title}
     </h1>
     <p className="lg:text-2xl text-base  py-2 lg:py-8 text-justify lg:max-w-[500px] sm:max-w-[300px]">

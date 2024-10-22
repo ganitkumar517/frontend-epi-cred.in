@@ -32,7 +32,7 @@ function a11yProps(index: number) {
     };
 }
 
-export default function AboutScholarship() {
+export default function AboutScholarship({ scholarships }: { scholarships: any }) {
     const [value, setValue] = React.useState(0);
 
     const handleChange = (event: React.SyntheticEvent, newValue: number) => {
@@ -79,30 +79,21 @@ export default function AboutScholarship() {
                 </Box>
                 <CustomTabPanel value={value} index={0}>
                     <div className='w-[900px] text-justify space-y-4'>
-                    <p >The K.C. Mahindra Scholarships for Post-Graduate Studies Abroad is a prestigious program that supports Indian students pursuing higher education internationally. These scholarships, offered by the K.C. Mahindra Education Trust, aim to empower talented individuals to further their academic and professional aspirations at renowned institutions worldwide. </p>
-                     <p>The scholarship program provides financial assistance to selected candidates for their post-graduate studies in various fields. While the exact amount may vary, the scholarship typically offers a significant contribution towards tuition fees and living expenses. Recipients are chosen based on their academic excellence, leadership potential, and commitment to making a positive impact in their chosen fields and in society.
-                     </p>
-                     <p>K.C. Mahindra Scholarships are highly competitive and widely respected in academic and professional circles. They offer recipients not only financial support but also the opportunity to join a network of distinguished alumni who have gone on to make significant contributions in various sectors globally.
-
-</p>
+                        {scholarships?.scrapedDetails?.description}
 
                     </div>
-                   
+
                 </CustomTabPanel>
                 <CustomTabPanel value={value} index={1}>
-                <div className='w-[900px] text-justify space-y-4'>
-                    <p >The K.C. Mahindra Scholarships for Post-Graduate Studies Abroad is a prestigious program that supports Indian students pursuing higher education internationally. These scholarships, offered by the K.C. Mahindra Education Trust, aim to empower talented individuals to further their academic and professional aspirations at renowned institutions worldwide. </p>
-                     <p>The scholarship program provides financial assistance to selected candidates for their post-graduate studies in various fields. While the exact amount may vary, the scholarship typically offers a significant contribution towards tuition fees and living expenses. Recipients are chosen based on their academic excellence, leadership potential, and commitment to making a positive impact in their chosen fields and in society.
-                     </p>
-                     
-
+                    <div className='w-[900px] text-justify space-y-4'>
+                        {scholarships?.scrapedDetails?.benefits}
                     </div>
                 </CustomTabPanel>
                 <CustomTabPanel value={value} index={2}>
-                <div className='w-[900px] text-justify space-y-4'>
-                    <p >The K.C. Mahindra Scholarships for Post-Graduate Studies Abroad is a prestigious program that supports Indian students pursuing higher education internationally. These scholarships, offered by the K.C. Mahindra Education Trust, aim to empower talented individuals to further their academic and professional aspirations at renowned institutions worldwide. </p>
-                     
-
+                    <div className='w-[900px] text-justify space-y-4'>
+                        {scholarships?.scrapedDetails?.applicationProcess?.map((ele: string) => (
+                            <li>{ele}</li>
+                        ))}
                     </div>
                 </CustomTabPanel>
             </Box>

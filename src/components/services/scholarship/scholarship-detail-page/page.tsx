@@ -10,6 +10,9 @@ import ScholarshipCard from '../../../../components/services/scholarship/Scholar
 import AboutScholarship from '@/components/services/scholarship/AboutScholarship';
 import ScholarshipTable from '@/components/services/scholarship/ScholarshipTable';
 import ScholarshipShowCard from '@/components/services/scholarship/ScholarshipShowCard';
+import scholarshipData from '../../../../constants/scholarshipsData.json'
+import { useParams } from 'next/navigation';
+import NotFound from '@/app/not-found';
 
 
 interface FormValues {
@@ -21,9 +24,13 @@ interface FormValues {
 
 const page = () => {
     const [applyService, { isLoading }] = useApplyServicesMutation();
-   
+    const { scholarshipsId } = useParams()
+    const scholarshipDetails = scholarshipData.find(ele => ele.title.split(' ').join('-').toLowerCase() === scholarshipsId.toLocaleString())
 
-   
+    if (!scholarshipDetails) {
+        return <NotFound />;
+    }
+
     const handleSubmitToggle = (values: FormValues) => {
         applyService({ ...values, service: 'Scholarships', number: values.countryCode + values.number })
             .unwrap()
@@ -50,17 +57,17 @@ const page = () => {
                 <div className='home-page'>
                     <div className='flex flex-col justify-center items-center'>
 
-                    <div  className=" flex flex-col py-10 w-full justify-center items-center" style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}>
-                   <ScholarshipShowCard/>
+                        <div className=" flex flex-col py-10 w-full justify-center items-center" style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}>
+                            <ScholarshipShowCard scholarships={scholarshipDetails} />
+                        </div>
+                        <AboutScholarship scholarships={scholarshipDetails} />
+                        <ScholarshipTable scholarships={scholarshipDetails} />
+
+                        <FAQ />
+                        <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Scholarship" isLoading={isLoading} />
                     </div>
-                    <AboutScholarship/>
-                    <ScholarshipTable/>
-                    
-                    <FAQ />
-                    <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Scholarship" isLoading={isLoading} />
                 </div>
-                    </div>
-                    
+
                 <Footer />
             </Nav>
         </div>

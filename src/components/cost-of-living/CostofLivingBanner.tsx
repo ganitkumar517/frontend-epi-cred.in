@@ -1,12 +1,12 @@
 
 import React from 'react';
-import Banner from '../../app/layout/Banner';
+import Banner from '../../components/common/Banner';
 
 const CostOfLivingBanner = () => {
   return (
     <Banner
       title={<>Cost of Living Abroad <br /> Calculator</>}
-      description={<>This is just an sop generator which generates the SOP for the users.</>}
+      description={<>Calculate the cost of living in different countries.</>}
       imageSrc="/coast-of-living/costofliving.svg"
     />
   );

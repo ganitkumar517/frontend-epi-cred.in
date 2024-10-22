@@ -24,7 +24,7 @@ const Page = () => {
       <Nav>
         <div className='home-page'>
           <Banner title={<>Interest Calculator</>}
-            description={<>This is an Interest Calculator for the easy calculation of loan interest. </>}
+            description={<>Calculate your loan interest to understand payment terms. </>}
             imageSrc="/calculator/interest-calculator.svg"
           />
          <div className="flex lg:flex-row flex-col lg:justify-between lg:mx-20   gap-4 items-start pt-10  ">

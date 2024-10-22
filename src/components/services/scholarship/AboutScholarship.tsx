@@ -59,7 +59,7 @@ export default function AboutScholarship({ scholarships }: { scholarships: any }
                                 fontWeight: '600',
                             },
                         }} />
-                        <Tab label="Eligibility" {...a11yProps(1)} sx={{
+                        {/* <Tab label="Eligibility" {...a11yProps(1)} sx={{
                             marginRight: 15,
                             color: 'black',
                             '&.Mui-selected': {
@@ -74,7 +74,7 @@ export default function AboutScholarship({ scholarships }: { scholarships: any }
                                 color: 'black',
                                 fontWeight: '600',
                             },
-                        }} />
+                        }} /> */}
                     </Tabs>
                 </Box>
                 <CustomTabPanel value={value} index={0}>

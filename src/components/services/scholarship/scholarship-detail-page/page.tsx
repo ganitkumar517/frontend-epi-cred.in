@@ -32,7 +32,7 @@ const page = () => {
     }
 
     const handleSubmitToggle = (values: FormValues) => {
-        applyService({ ...values, service: 'Scholarships', number: values.countryCode + values.number })
+        applyService({ ...values, service: `Scholarships-${scholarshipsId}`, number: values.countryCode + values.number })
             .unwrap()
             .then(res => {
                 console.log(res)

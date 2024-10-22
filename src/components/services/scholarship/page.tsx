@@ -22,6 +22,9 @@ const Page = () => {
     const [applyService, { isLoading }] = useApplyServicesMutation();
     const [selectedFiltersQuery, setSelectedFiltersQuery] = useState<{ [key: string]: string[] }>({});
     const [filteredScholarships, setFilteredScholarships] = useState(scholarshipData);
+    const [isLoadingScholarships, setIsLoadingScholarships] = useState(false); // New state for loading
+
+
     const handleFilterChange = (title: string, filter: string) => {
         setSelectedFiltersQuery((prevQuery) => {
             const existingFilters = prevQuery[title] || [];
@@ -60,6 +63,7 @@ const Page = () => {
     };
 
     useEffect(() => {
+        setIsLoadingScholarships(true);
         let filteredData = scholarshipData;
 
         Object.keys(selectedFiltersQuery).forEach((filterCategory) => {
@@ -72,7 +76,7 @@ const Page = () => {
                             const courseLevelMapping: { [key: string]: string[] } = {
                                 'Undergraduate': ['ug', 'Undergrad', '-'],
                                 'Postgraduate': ['pg', 'Masters'],
-                                'PhD': ['phd'],
+                                'PhD': ['phd', 'Phd', 'PHD'],
                             };
                             return filters.some((filter) =>
                                 courseLevelMapping[filter]?.includes(scholarship.courseLevel)
@@ -129,6 +133,7 @@ const Page = () => {
             }
         });
         setFilteredScholarships(filteredData);
+        setIsLoadingScholarships(false);
     }, [selectedFiltersQuery]);
 
 
@@ -165,6 +170,7 @@ const Page = () => {
                             selectedFilters={selectedFiltersQuery}
                             onFilterRemove={handleFilterRemove}
                             scholarships={filteredScholarships}
+                            isLoading={isLoadingScholarships}
                         />
                     </div>
                     <FAQ />

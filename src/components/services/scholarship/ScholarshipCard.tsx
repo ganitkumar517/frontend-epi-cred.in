@@ -13,9 +13,10 @@ interface ScholarshipCardProps {
   selectedFilters: any;
   onFilterRemove: (title: string, filter: string) => void;
   scholarships: any[];
+  isLoading: boolean;
 }
 
-const ScholarshipCard: React.FC<ScholarshipCardProps> = ({ selectedFilters, onFilterRemove, scholarships }) => {
+const ScholarshipCard: React.FC<ScholarshipCardProps> = ({ selectedFilters, onFilterRemove, scholarships, isLoading }) => {
   const router = useRouter();
 
   // Pagination state
@@ -52,7 +53,7 @@ const ScholarshipCard: React.FC<ScholarshipCardProps> = ({ selectedFilters, onFi
           <p className='text-[#3A3A3A] font-bold text-xl'>{scholarships.length} Scholarships Found</p>
         </div>
 
-        <div className='flex flex-wrap gap-2 mb-4 w-[966px] border border-red-500 '>
+        <div className='flex flex-wrap gap-2 mb-4 w-[966px] '>
           {Object.keys(selectedFilters).map((category) => (
             selectedFilters[category].map((filter: string, index: number) => (
               <div key={index} className='border px-3 py-2 rounded-full flex items-center'>
@@ -65,11 +66,10 @@ const ScholarshipCard: React.FC<ScholarshipCardProps> = ({ selectedFilters, onFi
             ))
           ))}
         </div>
-
-        {displayedScholarships ? displayedScholarships.map((scholarship) => (
+        {displayedScholarships.length > 0 && !isLoading ? displayedScholarships.map((scholarship) => (
           <div
             key={scholarship.id}
-            className="w-[966px] md:h-[400px] rounded-2xl border border-[#E6E6E6] hover:bg-[#F7FAFF] lg:mt-16 mt-8 hover:shadow-[0px_8px_32px_8px_#00000014] transition duration-300 ease-in-out"
+            className="w-[966px] rounded-2xl border border-[#E6E6E6] hover:bg-[#F7FAFF] lg:mt-16 mt-8 hover:shadow-[0px_8px_32px_8px_#00000014] transition duration-300 ease-in-out"
           >
             <div
               className="w-[380px] h-[36px] p-[6px_196px_6px_20px] gap-0 rounded-[8px_0px_45px_0px] shadow-[0px_8px_32px_0px_rgba(0,0,0,0.08)]"
@@ -125,13 +125,15 @@ const ScholarshipCard: React.FC<ScholarshipCardProps> = ({ selectedFilters, onFi
               </div>
             </div>
           </div>
-        )) : (
-          <div className='text-center flex flex-col gap-2 justify-center items-center w-full p-10'>
-            <Image src={NotFoundImage} alt='not-found-image' width={300} height={400} />
-            <p className="h-12 font-bold text-4xl mt-6 text-gradient">Nothing to show here</p>
-            <p className='w-full text-center text-xl'>Please select atleast one bank name for comparison</p>
-          </div>
-        )}
+        )) : isLoading ?
+          <div className='relative h-[500px] w-full flex justify-center items-center'>...Loading</div>
+          : (
+            <div className='text-center flex flex-col gap-2 justify-center items-center w-full p-10 border rounded-lg shadow-md hover:shadow-[0px_8px_32px_8px_#00000014] transition duration-300 ease-in-out'>
+              <Image src={NotFoundImage} alt='not-found-image' width={300} height={400} />
+              <p className="h-12 font-bold text-4xl mt-6 text-gradient">Scholarships Not Found</p>
+              <p className='w-full text-center text-xl'>Please select Valid filters</p>
+            </div>
+          )}
 
         {/* Pagination Component */}
         <div className="flex justify-center mt-8">

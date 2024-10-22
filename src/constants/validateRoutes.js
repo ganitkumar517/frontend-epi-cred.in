@@ -24,9 +24,6 @@ export const validateRoutes = [
     "Study Visa Fee Calculator",
     "Health Insurance Comparison",
     
-    "Estimate Future Earnings",
-
-    
     "Budget Planner",
     "Abroad Education Loan",
     "Avanse Education Loan",

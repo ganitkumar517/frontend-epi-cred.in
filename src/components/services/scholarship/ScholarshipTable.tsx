@@ -3,10 +3,24 @@ import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper
 
 const ScholarshipTable = ({ scholarships }: { scholarships: any }) => {
   return (
-    <div className='flex justify-center items-center pt-40'>
+    <div className='flex justify-center items-center w-full pt-20 px-4'>
 
-      <TableContainer component={Paper}>
-        <Table sx={{ width: '659px' }}>
+      <TableContainer component={Paper} sx={{
+        width: {
+          xs: '100%', // 100% width on extra-small (mobile) screens
+          sm: '100%', // 100% width on small (tablet) screens
+          md: '800px', // Fixed width on medium (desktop) screens and larger
+        },
+        maxWidth: '100%',
+      }}>
+        <Table sx={{
+          width: {
+            xs: '100%', // 100% width on extra-small (mobile) screens
+            sm: '100%', // 100% width on small (tablet) screens
+            md: '800px', // Fixed width on medium (desktop) screens and larger
+          },
+          maxWidth: '100%',
+        }}>
           <TableHead>
             <TableRow
               sx={{

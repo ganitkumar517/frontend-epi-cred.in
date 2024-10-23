@@ -40,62 +40,57 @@ export default function AboutScholarship({ scholarships }: { scholarships: any }
     };
 
     return (
-        <div className='flex flex-col justify-center items-center pt-16'>
-
+        <div className="flex flex-col justify-center items-center pt-16">
             <Box sx={{ width: '100%', typography: 'body1', display: 'flex', flexDirection: 'column' }}>
-                <Box sx={{ borderBottom: 1, borderColor: 'divider', width: '100%', display: 'flex' }}>
-                    <Tabs value={value} onChange={handleChange} aria-label="basic tabs example" TabIndicatorProps={{
-                        sx: {
-                            backgroundColor: 'black',
-                            height: '3px',
-                        },
-                    }}
-                        sx={{ width: '100%' }}>
-                        <Tab label="About the scholarship" {...a11yProps(0)} sx={{
-                            marginRight: 20,
-                            color: 'black',
-                            '&.Mui-selected': {
-                                color: 'black',
-                                fontWeight: '600',
+                {/* Tabs Section */}
+                <Box sx={{ borderBottom: 1, borderColor: 'divider', width: '100%', display: 'flex', justifyContent: 'center' }}>
+                    <Tabs
+                        value={value}
+                        onChange={handleChange}
+                        aria-label="basic tabs example"
+                        TabIndicatorProps={{
+                            sx: {
+                                backgroundColor: 'black',
+                                height: '3px',
                             },
-                        }} />
-                        {/* <Tab label="Eligibility" {...a11yProps(1)} sx={{
-                            marginRight: 15,
-                            color: 'black',
-                            '&.Mui-selected': {
+                        }}
+                        sx={{ textAlign: 'center' }}
+                    >
+                        <Tab
+                            label="About the scholarship"
+                            {...a11yProps(0)}
+                            sx={{
                                 color: 'black',
-                                fontWeight: '600',
-                            },
-                        }} />
-                        <Tab label="Process" {...a11yProps(2)} sx={{
-                            marginLeft: 20,
-                            color: 'black',
-                            '&.Mui-selected': {
-                                color: 'black',
-                                fontWeight: '600',
-                            },
-                        }} /> */}
+                                '&.Mui-selected': {
+                                    color: 'black',
+                                    fontWeight: '600',
+                                },
+                                flexGrow: 1, // Make tabs grow equally
+                                textAlign: 'center',
+                            }}
+                        />
+                        {/* Add other tabs back if necessary */}
                     </Tabs>
                 </Box>
+
+                {/* Tab Panels Section */}
                 <CustomTabPanel value={value} index={0}>
-                    <div className='w-[900px] text-justify space-y-4'>
+                    <div className="w-full text-justify space-y-4 px-4 md:px-36">
                         {scholarships?.scrapedDetails?.description}
-
                     </div>
-
                 </CustomTabPanel>
-                <CustomTabPanel value={value} index={1}>
-                    <div className='w-[900px] text-justify space-y-4'>
+                {/* <CustomTabPanel value={value} index={1}>
+                    <div className="w-full max-w-4xl text-justify space-y-4 px-4 md:px-6">
                         {scholarships?.scrapedDetails?.benefits}
                     </div>
                 </CustomTabPanel>
                 <CustomTabPanel value={value} index={2}>
-                    <div className='w-[900px] text-justify space-y-4'>
-                        {scholarships?.scrapedDetails?.applicationProcess?.map((ele: string) => (
-                            <li>{ele}</li>
+                    <div className="w-full max-w-4xl text-justify space-y-4 px-4 md:px-6">
+                        {scholarships?.scrapedDetails?.applicationProcess?.map((ele: string, index: number) => (
+                            <li key={index}>{ele}</li>
                         ))}
                     </div>
-                </CustomTabPanel>
+                </CustomTabPanel> */}
             </Box>
         </div>
     );

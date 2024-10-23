@@ -151,6 +151,7 @@ const Page = () => {
                 });
             });
     };
+
     return (
         <div>
             <Nav>
@@ -160,7 +161,7 @@ const Page = () => {
                         description={<>Explore the scholarships based on your merits and needs.</>}
                         imageSrc="/services/scholarship.svg"
                     />
-                    <div className='flex justify-center gap-10'>
+                    <div className='flex flex-col lg:flex-row justify-center gap-10'>
                         <SideAccordian
                             selectedFiltersQuery={selectedFiltersQuery}
                             onFilterChange={handleFilterChange}

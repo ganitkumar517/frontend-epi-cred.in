@@ -55,9 +55,9 @@ const page = () => {
         <div>
             <Nav>
                 <div className='home-page'>
-                    <div className='flex flex-col justify-center items-center'>
+                    <div className='flex flex-col justify-center'>
 
-                        <div className=" flex flex-col py-10 w-full justify-center items-center" style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}>
+                        <div className=" flex flex-col py-10 w-full justify-center" style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}>
                             <ScholarshipShowCard scholarships={scholarshipDetails} />
                         </div>
                         <AboutScholarship scholarships={scholarshipDetails} />

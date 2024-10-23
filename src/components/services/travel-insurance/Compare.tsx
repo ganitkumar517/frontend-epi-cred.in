@@ -1,14 +1,14 @@
 import React, { useState } from 'react';
-import insuranceData from '../../../constants/healthInsurance';
+import travelinsuranceData from '../../../constants/travelInsurance';
 import InsuranceComparisonTable from './InsuranceComparisonTable';
 import { Select, MenuItem } from '@mui/material';
 
 const Compare = () => {
-    const [selectedCountry, setSelectedCountry] = useState(insuranceData[0]);
+    const [selectedCountry, setSelectedCountry] = useState(travelinsuranceData[0]);
 
     const handleCountryChange = (event: { target: { value: any } }) => {
         const selectedCountryName = event.target.value;
-        const countryData = insuranceData.find(country => country.countryName === selectedCountryName);
+        const countryData = travelinsuranceData.find(country => country.countryName === selectedCountryName);
         if (countryData) {
             setSelectedCountry(countryData);
         }
@@ -25,7 +25,7 @@ const Compare = () => {
                     onChange={handleCountryChange}
                     className="w-full h-[50px] !rounded-lg"
                 >
-                    {insuranceData.map(country => (
+                    {travelinsuranceData.map(country => (
                         <MenuItem key={country.countryName} value={country.countryName}>
                             {country.countryName}
                         </MenuItem>

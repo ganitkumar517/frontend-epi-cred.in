@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, ChangeEvent } from 'react';
+import React, { useState, ChangeEvent, useRef } from 'react';
 import Box from '@mui/material/Box';
 import InputLabel from '@mui/material/InputLabel';
 import FormControl from '@mui/material/FormControl';
@@ -45,6 +45,7 @@ const educationLevels = [
 ];
 
 const InputValue = () => {
+  const outputGraphRef = useRef<HTMLDivElement | null>(null);
   const countryList = Object.keys(averageSalary);
   const isMobile = useMediaQuery('(max-width:600px)');
   const [educations, setEducations] = useState<Education[]>([]);
@@ -222,6 +223,9 @@ const InputValue = () => {
         year: currentYear + i,
         salary: projectedSalary.toFixed(2),
       });
+    }
+    if (outputGraphRef.current) {
+      outputGraphRef.current.scrollIntoView({ behavior: 'smooth' });
     }
     setResult({ yearWiseData: salaryProjection, country });
   };
@@ -621,7 +625,9 @@ const InputValue = () => {
         </button>
       </div>
 
-      <OutputGraph data={result} />
+      <div ref={outputGraphRef}>
+        <OutputGraph data={result} />
+      </div>
     </div>
   );
 };

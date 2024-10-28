@@ -399,7 +399,7 @@ const InputValue = () => {
               valueLabelDisplay="auto"
               className="flex-grow mx-auto"
               marks={marks}
-
+              step={100000}
 
             />
             <div className="flex justify-between text-[#ABAFB1] ">
@@ -497,6 +497,7 @@ const InputValue = () => {
               valueLabelDisplay="auto"
               className="flex-grow mx-auto"
               marks={marks}
+              step={100000}
             />
             <div className="flex justify-between text-[#ABAFB1] ">
               <span className="mr-2">0</span>
@@ -544,6 +545,7 @@ const InputValue = () => {
               valueLabelDisplay="auto"
               className="flex-grow mx-auto"
               marks={marks}
+              step={100000}
             />
             <div className="flex justify-between text-[#ABAFB1] ">
               <span className="mr-2">0</span>

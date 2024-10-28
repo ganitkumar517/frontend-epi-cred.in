@@ -26,7 +26,6 @@ const initialData: GraphData = {
 };
 
 const OutputGraph: React.FC<OutputGraphProps> = ({ data = initialData }) => {
-  console.log(data, "this is data");
 
   useEffect(() => {
     const chartDom = document.getElementById('main')!;
@@ -67,13 +66,6 @@ const OutputGraph: React.FC<OutputGraphProps> = ({ data = initialData }) => {
         axisLabel: {
           fontWeight: 'bold',
           fontSize: 16,
-        },
-        name: 'Years',
-        nameLocation: 'middle',
-        nameGap: 30,
-        nameTextStyle: {
-          fontWeight: 'bold',
-          fontSize: '20px',
         },
       },
       yAxis: {

@@ -36,6 +36,42 @@ interface Certification {
 interface SalaryData {
   entry_level_salary: string; // Salary range in the format "min - max"
 }
+
+const marks = [
+  {
+    value: 1000000,
+    label: '',
+  },
+  {
+    value: 3000000,
+    label: '',
+  },
+  {
+    value: 5000000,
+    label: '',
+  },
+  {
+    value: 8000000,
+    label: '',
+  },
+  {
+    value: 10000000,
+    label: '',
+  },
+  {
+    value: 12000000,
+    label: '',
+  },
+  {
+    value: 15000000,
+    label: '',
+  },
+  {
+    value: 18000000,
+    label: '',
+  },
+];
+
 const educationLevels = [
   { label: "10th Grade", value: "10th Grade" },
   { label: "12th Grade", value: "12th Grade" },
@@ -48,8 +84,8 @@ const InputValue = () => {
   const countryList = Object.keys(averageSalary);
   const [courseDuration, setCourseDuration] = React.useState<number | undefined>();
   const [loanAmount, setLoanAmount] = React.useState<number>(100000);
-  const [selfFunded, setSelfFunded] = React.useState<number>(0);
-  const [ScholarshipAmount, setScholarshipAmount] = React.useState<number>(0);
+  const [selfFunded, setSelfFunded] = React.useState<number>(100000);
+  const [ScholarshipAmount, setScholarshipAmount] = React.useState<number>(1000000);
   const [educations, setEducations] = useState<Education[]>([]);
   const [certifications, setCertifications] = useState<Certification[]>([]);
   const [interestRate, setInterestRate] = React.useState<number>(8);
@@ -60,7 +96,7 @@ const InputValue = () => {
   const [prevEducationMarks, setPrevEducationMarks] = useState('');
   const [currentEducation, setCurrentEducation] = useState('');
   const [currentMarks, setCurrentMarks] = useState('');
-  const [gracePeriod, setGracePeriod] = useState('');
+  const [loanPeriod, setLoanPeriod] = React.useState<number | undefined>(24);
   const [partTimeJob, setPartTimeJob] = useState('');
   const isMobile = useMediaQuery('(max-width:600px)');
   const [result, setResult] = useState<null | any>(null);
@@ -82,12 +118,18 @@ const InputValue = () => {
     setCurrentMarks(event.target.value);
   };
 
-  const handleGracePeriod = (event: SelectChangeEvent) => {
-    setGracePeriod(event.target.value as string);
+  const loanPeriodHandleSliderChange = (event: Event, newValue: number | number[]) => {
+    setLoanPeriod(newValue as number);
   };
+
+  const loanPeriodHandleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setLoanPeriod(event.target.value === '' ? 0 : Number(event.target.value));
+  };
+
   const handlePartTime = (event: SelectChangeEvent) => {
     setPartTimeJob(event.target.value as string);
   };
+
   const handleCourseChange = (event: SelectChangeEvent) => {
     setCourse(event.target.value as string);
   };
@@ -196,8 +238,22 @@ const InputValue = () => {
     // Calculate score for previous education (first entry)
 
     // Calculate score for previous education (first entry)
-    totalEducationScore += calculateScoreFromMarks(Number(currentMarks)) * 1.0;
-    totalEducationScore += calculateScoreFromMarks(Number(prevEducationMarks)) * 0.5;
+    if (currentEducation === 'PhD' || currentEducation === "Master's") {
+      totalEducationScore += calculateScoreFromMarks(Number(currentMarks)) * 1.0;
+    } else if (currentEducation === 'Graduate') {
+      totalEducationScore += calculateScoreFromMarks(Number(currentMarks)) * 0.5;
+    } else {
+      totalEducationScore += calculateScoreFromMarks(Number(currentMarks)) * 0.3;
+    }
+
+    if (prevEducation === 'PhD' || prevEducation === "Master's") {
+      totalEducationScore += calculateScoreFromMarks(Number(prevEducationMarks)) * 1.0;
+    } else if (prevEducation === 'Graduate') {
+      totalEducationScore += calculateScoreFromMarks(Number(prevEducationMarks)) * 0.5;
+    } else {
+      totalEducationScore += calculateScoreFromMarks(Number(prevEducationMarks)) * 0.3;
+    }
+
     // Calculate score for additional education
     for (let i = 1; i < educations.length; i++) {
       totalEducationScore += calculateScoreFromMarks(Number(educations[i].marks));
@@ -242,7 +298,7 @@ const InputValue = () => {
     }
 
     // Calculate total loan amount with interest
-    const totalLoanAmount = loanAmount * (1 + (interestRate / 100) * ((courseDuration ?? 0) / 12));
+    const totalLoanAmount = loanAmount * (1 + (interestRate / 100) * ((loanPeriod ?? 0) / 12));
     const amountWithScholarship = (totalLoanAmount - ScholarshipAmount) - selfFunded;
 
     // Calculate part-time salary
@@ -278,7 +334,7 @@ const InputValue = () => {
       } else {
         // After course: Add full-time projected salary with annual growth
         const increasePercentage = Math.random() * (15 - 5) + 5;
-        projectedSalary += projectedSalary * (increasePercentage / 100);
+        projectedSalary += projectedSalary + (projectedSalary * (increasePercentage / 100));
         console.log(projectedSalary, "this is salary")
         PendingAmount -= projectedSalary;
       }
@@ -309,7 +365,7 @@ const InputValue = () => {
               <label htmlFor="loan-tenure" className=" sm:text-base text-sm text-[#3A3A3A] pl-2">Select loan amount</label>
               <TextField
                 id="loan-tenure"
-                value={loanAmount}
+                value={loanAmount == 0 ? '' : loanAmount}
                 onChange={amounthandleInputChange}
                 size="small"
                 className="w-36 bg-[#E6E6E6] text-[#4479CE] font-bold"
@@ -322,7 +378,7 @@ const InputValue = () => {
                 }}
                 inputProps={{
                   min: 0,
-                  max: 100000000,
+                  max: 20000000,
                   type: 'number',
                 }}
                 sx={{
@@ -337,15 +393,18 @@ const InputValue = () => {
             <Slider
               value={loanAmount}
               min={0}
-              max={100000000}
+              max={20000000}
               onChange={amounthandleSliderChange}
               aria-labelledby="input-slider"
               valueLabelDisplay="auto"
-              className="flex-grow mx-2"
+              className="flex-grow mx-auto"
+              marks={marks}
+
+
             />
             <div className="flex justify-between text-[#ABAFB1] ">
               <span className="mr-2">0</span>
-              <span className="">100000000</span>
+              <span className="">20000000</span>
             </div>
           </Box>
         </ThemeProvider>
@@ -355,7 +414,7 @@ const InputValue = () => {
               <label htmlFor="loan-tenure" className="sm:text-base text-sm text-[#3A3A3A] pl-2">Rate of interest(%) </label>
               <TextField
                 id="loan-tenure"
-                value={interestRate}
+                value={interestRate == 0 ? '' : interestRate}
                 onChange={ratehandleInputChange}
                 size="small"
                 className="w-28 bg-[#E6E6E6]  text-[#4479CE] font-bold "
@@ -387,7 +446,7 @@ const InputValue = () => {
               onChange={ratehandleSliderChange}
               aria-labelledby="input-slider"
               valueLabelDisplay="auto"
-              className="flex-grow mx-2"
+              className="flex-grow mx-auto"
             />
             <div className="flex justify-between text-[#ABAFB1] ">
               <span className="mr-2">0%</span>
@@ -403,7 +462,7 @@ const InputValue = () => {
               <label htmlFor="self-amount" className=" sm:text-base text-sm text-[#3A3A3A] pl-2">Self-Funded Portion (INR) </label>
               <TextField
                 id="self-amount"
-                value={selfFunded}
+                value={selfFunded == 0 ? '' : selfFunded}
                 onChange={selfFundedHandleInputChange}
                 size="small"
                 className="w-36 bg-[#E6E6E6]  text-[#4479CE] font-bold "
@@ -416,7 +475,7 @@ const InputValue = () => {
                 }}
                 inputProps={{
                   min: 0,
-                  max: 100000000,
+                  max: 20000000,
                   type: 'number',
                 }}
                 sx={{
@@ -432,15 +491,16 @@ const InputValue = () => {
             <Slider
               value={selfFunded}
               min={0}
-              max={100000000}
+              max={20000000}
               onChange={selfFundedHandleSliderChange}
               aria-labelledby="input-slider"
               valueLabelDisplay="auto"
-              className="flex-grow mx-2"
+              className="flex-grow mx-auto"
+              marks={marks}
             />
             <div className="flex justify-between text-[#ABAFB1] ">
               <span className="mr-2">0</span>
-              <span className="">100000000</span>
+              <span className="">20000000</span>
             </div>
           </Box>
         </ThemeProvider>
@@ -450,13 +510,13 @@ const InputValue = () => {
               <label htmlFor="loan-tenure" className=" sm:text-base text-sm text-[#3A3A3A] pl-2">Scholarship and Grants (INR) </label>
               <TextField
                 id="loan-tenure"
-                value={ScholarshipAmount}
+                value={ScholarshipAmount == 0 ? '' : ScholarshipAmount}
                 onChange={scholarshipAmountHandleInputChange}
                 size="small"
                 className="w-36 bg-[#E6E6E6]  text-[#4479CE] font-bold "
                 inputProps={{
                   min: 0,
-                  max: 100000000,
+                  max: 20000000,
                   type: 'number',
                 }}
                 InputProps={{
@@ -478,20 +538,99 @@ const InputValue = () => {
             <Slider
               value={ScholarshipAmount}
               min={0}
-              max={100000000}
+              max={20000000}
               onChange={scholarshipAmountHandleSliderChange}
               aria-labelledby="input-slider"
               valueLabelDisplay="auto"
-              className="flex-grow mx-2"
+              className="flex-grow mx-auto"
+              marks={marks}
             />
             <div className="flex justify-between text-[#ABAFB1] ">
               <span className="mr-2">0</span>
-              <span className="">100000000</span>
+              <span className="">20000000</span>
             </div>
           </Box>
         </ThemeProvider>
       </div>
-      <div className='flex flex-col lg:flex-row justify-center gap-8'>
+      <div className="flex flex-col lg:flex-row justify-center gap-4">
+        <ThemeProvider theme={theme}>
+          <Box className="p-4 pl-2 items-center w-full lg:w-[450px] pr-6">
+            <div className="flex justify-between items-center gap-20 mb-2 border border-[#4479CE] p-1 rounded-md ">
+              <label htmlFor="loan-tenure" className="sm:text-base text-sm text-[#3A3A3A] pl-2">Loan Duration (Months)</label>
+              <TextField
+                id="loan-tenure"
+                value={loanPeriod == 0 ? '' : loanPeriod}
+                onChange={loanPeriodHandleInputChange}
+                size="small"
+                className="w-28 bg-[#E6E6E6]  text-[#4479CE] font-bold "
+                inputProps={{
+                  min: 0,
+                  max: 180,
+                  type: 'number',
+                }}
+                InputProps={{
+                  style: {
+                    border: 'none',
+                    color: '#4479CE',
+                    fontWeight: 'bold',
+                  },
+                }}
+                sx={{
+                  '& .MuiOutlinedInput-root': {
+                    '& fieldset': {
+                      border: 'none',
+                    },
+                  },
+                }}
+              />
+            </div>
+            <Slider
+              value={loanPeriod}
+              min={0}
+              max={180}
+              onChange={loanPeriodHandleSliderChange}
+              aria-labelledby="input-slider"
+              valueLabelDisplay="auto"
+              className="flex-grow mx-auto"
+            />
+            <div className="flex justify-between text-[#ABAFB1] ">
+              <span className="mr-2">0 Month</span>
+              <span className="">180 Months</span>
+            </div>
+          </Box>
+        </ThemeProvider>
+        <FormControl sx={{ m: 1, minWidth: isMobile ? '' : 418, mt: 2 }}>
+          <InputLabel id="part-time-job">Will you do any part time job?</InputLabel>
+          <Select
+            labelId="part-time-job"
+            id="part-time-job"
+            value={partTimeJob}
+            onChange={handlePartTime}
+            label="Select Course Duration"
+            sx={{
+              "& .MuiOutlinedInput-notchedOutline": {
+                borderColor: "#4479CE",
+              },
+              "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+                borderColor: "#4479CE",
+              },
+              "&:hover .MuiOutlinedInput-notchedOutline": {
+                borderColor: "#4479CE",
+              },
+              "& .MuiSelect-icon": {
+                color: "#4479CE",
+              }
+            }}
+          >
+            <MenuItem value="">
+              <em>None</em>
+            </MenuItem>
+            <MenuItem value={'Yes'}>Yes</MenuItem>
+            <MenuItem value={'No'}>No</MenuItem>
+          </Select>
+        </FormControl>
+      </div>
+      <div className='flex flex-col lg:flex-row justify-center gap-0 lg:gap-8'>
         <FormControl sx={{ m: 1, minWidth: isMobile ? '' : 418 }}>
           <InputLabel id="select-current-education-label">Select Current Education</InputLabel>
           <Select
@@ -549,7 +688,7 @@ const InputValue = () => {
           />
         </FormControl>
       </div>
-      <div className='flex flex-col lg:flex-row justify-center gap-8'>
+      <div className='flex flex-col lg:flex-row justify-center gap-0 lg:gap-8'>
         <FormControl sx={{ m: 1, minWidth: isMobile ? '' : 418 }}>
           <InputLabel id={`select-prev-education-label`}>Select Prev Education</InputLabel>
           <Select
@@ -607,7 +746,7 @@ const InputValue = () => {
           />
         </FormControl>
       </div>
-      <div className='flex flex-col lg:flex-row justify-center gap-8 '>
+      <div className='flex flex-col lg:flex-row justify-center gap-0 lg:gap-8 '>
         <FormControl sx={{ m: 1, minWidth: isMobile ? '' : 418, }}>
           <InputLabel id="select-course-label">Select Career Branch</InputLabel>
           <Select
@@ -674,8 +813,7 @@ const InputValue = () => {
           </Select>
         </FormControl>
       </div>
-
-      <div className="flex flex-col lg:flex-row justify-center gap-8">
+      <div className="flex flex-col lg:flex-row justify-center gap-0 lg:gap-8">
         <FormControl sx={{ m: 1, minWidth: isMobile ? '' : 418, }}>
           <InputLabel id="demo-simple-select-autowidth-label">Select Course Duration</InputLabel>
           <Select
@@ -683,7 +821,6 @@ const InputValue = () => {
             id="demo-simple-select-autowidth"
             value={courseDuration !== undefined ? String(courseDuration) : ""}
             onChange={handleCourseDurationChange}
-            autoWidth
             label="Select Course Duration"
             sx={{
               "& .MuiOutlinedInput-notchedOutline": {
@@ -716,7 +853,7 @@ const InputValue = () => {
           </Select>
         </FormControl>
         <FormControl sx={{ m: 1, minWidth: isMobile ? '' : 418, }}>
-          <InputLabel id="select-country-label">Select Country</InputLabel>
+          <InputLabel id="select-country-label">Select Target Country</InputLabel>
           <Select
             labelId="select-country-label"
             value={country}
@@ -748,71 +885,8 @@ const InputValue = () => {
           </Select>
         </FormControl>
       </div>
-      <div className="flex flex-col lg:flex-row justify-center gap-8">
-        <FormControl sx={{ m: 1, minWidth: isMobile ? '' : 418, }}>
-          <InputLabel id="demo-simple-select-autowidth-label">Would you will do part time job?</InputLabel>
-          <Select
-            labelId="demo-simple-select-autowidth-label"
-            id="demo-simple-select-autowidth"
-            value={partTimeJob}
-            onChange={handlePartTime}
-            autoWidth
-            label="Select Course Duration"
-            sx={{
-              "& .MuiOutlinedInput-notchedOutline": {
-                borderColor: "#4479CE",
-              },
-              "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
-                borderColor: "#4479CE",
-              },
-              "&:hover .MuiOutlinedInput-notchedOutline": {
-                borderColor: "#4479CE",
-              },
-              "& .MuiSelect-icon": {
-                color: "#4479CE",
-              }
-            }}
-          >
-            <MenuItem value="">
-              <em>None</em>
-            </MenuItem>
-            <MenuItem value={'Yes'}>Yes</MenuItem>
-            <MenuItem value={'No'}>No</MenuItem>
-          </Select>
-        </FormControl>
-        <FormControl sx={{ m: 1, minWidth: isMobile ? '' : 418, }}>
-          <InputLabel id={`grace-period`}>What is Your Grace Period</InputLabel>
-          <Select
-            labelId={`grace-period`}
-            id={`grace-period`}
-            value={gracePeriod}
-            onChange={handleGracePeriod}
-            label="What is Your Grace Period"
-            sx={{
-              "& .MuiOutlinedInput-notchedOutline": {
-                borderColor: "#4479CE",
-              },
-              "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
-                borderColor: "#4479CE",
-              },
-              "&:hover .MuiOutlinedInput-notchedOutline": {
-                borderColor: "#4479CE",
-              },
-              "& .MuiSelect-icon": {
-                color: "#4479CE",
-              },
-            }}
-          >
-            <MenuItem value={0}>0 Months</MenuItem>
-            <MenuItem value={6}>6 Months</MenuItem>
-            <MenuItem value={12}>12 Months</MenuItem>
-            <MenuItem value={16}>16 Months</MenuItem>
-            <MenuItem value={24}>24 Months</MenuItem>
-          </Select>
-        </FormControl>
-      </div>
       {certifications.map((cert, index) => (
-        <div className='flex flex-col lg:flex-row justify-center gap-8' key={index}>
+        <div className='flex flex-col lg:flex-row justify-center gap-0 lg:gap-8' key={index}>
           <FormControl sx={{ m: 1, minWidth: isMobile ? '' : 418 }}>
             <TextField
               label="Certification Name"
@@ -870,7 +944,7 @@ const InputValue = () => {
         </div>
       ))}
       {educations.map((education, index) => (
-        <div className='flex flex-col lg:flex-row justify-center gap-8' key={index}>
+        <div className='flex flex-col lg:flex-row justify-center gap-0 lg:gap-8' key={index}>
           <FormControl sx={{ m: 1, minWidth: isMobile ? '' : 418 }}>
             <InputLabel id={`select-prev-education-label-${index}`}>Select Additional Education</InputLabel>
             <Select
@@ -929,14 +1003,14 @@ const InputValue = () => {
           </FormControl>
         </div>
       ))}
-      <div className='flex flex-col lg:flex-row justify-center gap-6'>
-        <div className='flex flex-col lg:flex-row justify-center gap-12 pt-4'>
+      <div className='flex flex-col lg:flex-row justify-center px-2 lg:px-0 gap-6'>
+        <div className='flex flex-col lg:flex-row justify-center gap-0 lg:gap-12 pt-4'>
           <button
             className=" border-gradient p-2 lg:w-[418px] h-[58px] w-full rounded-10 mt-1.5 text-white font-bold"
             onClick={addEducation}
           >
             <div className='text-gradient font-bold'>
-              Add Additional Education
+              + Add Additional Education
             </div>
           </button>
           <button
@@ -944,13 +1018,12 @@ const InputValue = () => {
             onClick={addCertification}
           >
             <div className='text-gradient font-bold'>
-              Add Additional Certification
+              + Add Additional Certification
             </div>
           </button>
         </div>
-
       </div>
-      <div className='flex flex-col lg:flex-row justify-center gap-4 pt-10'>
+      <div className='flex flex-col lg:flex-row justify-center gap-4 pt-10 px-2 lg:px-0'>
         <button
           className="shin bg-custom-effect p-2 lg:w-[440px] h-[58px] w-full rounded-10 mt-1.5 text-white font-bold"
           onClick={handleCalculate}

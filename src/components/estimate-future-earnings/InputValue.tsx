@@ -157,8 +157,21 @@ const InputValue = () => {
     // Calculate score for previous education (first entry)
 
     // Calculate score for previous education (first entry)
-    totalEducationScore += calculateScoreFromMarks(Number(currentMarks)) * 1.0;
-    totalEducationScore += calculateScoreFromMarks(Number(prevEducationMarks)) * 0.5;
+    if (currentEducation === 'PhD' || currentEducation === "Master's") {
+      totalEducationScore += calculateScoreFromMarks(Number(currentMarks)) * 1.0;
+    } else if (currentEducation === 'Graduate') {
+      totalEducationScore += calculateScoreFromMarks(Number(currentMarks)) * 0.5;
+    } else {
+      totalEducationScore += calculateScoreFromMarks(Number(currentMarks)) * 0.3;
+    }
+
+    if (prevEducation === 'PhD' || prevEducation === "Master's") {
+      totalEducationScore += calculateScoreFromMarks(Number(prevEducationMarks)) * 1.0;
+    } else if (prevEducation === 'Graduate') {
+      totalEducationScore += calculateScoreFromMarks(Number(prevEducationMarks)) * 0.5;
+    } else {
+      totalEducationScore += calculateScoreFromMarks(Number(prevEducationMarks)) * 0.3;
+    }
     // Calculate score for additional education
     for (let i = 1; i < educations.length; i++) {
       totalEducationScore += calculateScoreFromMarks(Number(educations[i].marks));

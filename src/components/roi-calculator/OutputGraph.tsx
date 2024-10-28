@@ -2,37 +2,68 @@
 
 import React, { useEffect } from 'react';
 import * as echarts from 'echarts';
+interface YearWiseData {
+  year: number;
+  salary: number;
+}
 
-const OutputGraph: React.FC = () => {
+interface GraphData {
+  country: string;
+  yearWiseData: YearWiseData[];
+}
+
+interface OutputGraphProps {
+  data?: GraphData; // data is optional, so we can pass undefined initially
+}
+
+// Create an initial state for data
+const initialData: GraphData = {
+  country: 'Unknown',
+  yearWiseData: [
+    { year: 2024, salary: 0 },
+    { year: 2025, salary: 0 },
+  ],
+};
+
+const OutputGraph: React.FC<OutputGraphProps> = ({ data = initialData }) => {
+  console.log(data, "this is data");
+
   useEffect(() => {
     const chartDom = document.getElementById('main')!;
-    
+
     if (!chartDom) return;
 
     const myChart = echarts.init(chartDom);
 
-    
-
     const option: echarts.EChartsOption = {
+      title: {
+        text: data?.country ?? 'Unknown Country', // Ensure text is not undefined
+      },
       tooltip: {
         trigger: 'axis',
       },
       legend: {
-        data: ['Australia', 'Japan', 'United States', 'Germany', 'Canada'],
+        data: [data?.country ?? 'Unknown Country'], // Ensure legend data is not undefined
         textStyle: {
           fontWeight: 'bold',
           fontSize: 13,
         },
       },
       grid: {
-        left: '7%',
-        right: '12%',
-        containLabel: true,
+        left: '3%',
+        right: '4%',
+        bottom: '3%',
+        containLabel: true
+      },
+      toolbox: {
+        feature: {
+          saveAsImage: {}
+        }
       },
       xAxis: {
         type: 'category',
         boundaryGap: false,
-        data: ['0', '1', '2', '3', '4', '5', '6', '7', '8'],
+        data: data?.yearWiseData?.map((ele: any) => ele?.year) ?? [],
         axisLabel: {
           fontWeight: 'bold',
           fontSize: 16,
@@ -46,65 +77,21 @@ const OutputGraph: React.FC = () => {
         },
       },
       yAxis: {
-        type: 'value',
-        min: 0,
-        max: 1600000,
-        axisLabel: {
-          fontWeight: 'bold',
-          fontSize: 16,
-          formatter: function (value: number) {
-            return value / 100000 + 'L';
-          },
-        },
-        name: 'Savings',
-        nameLocation: 'middle',
-        nameGap: 30,
-        nameTextStyle: {
-          fontWeight: 'bold',
-          fontSize: '20px',
-        },
+        type: 'value'
       },
       series: [
         {
-          name: 'Australia',
+          name: data?.country,
           type: 'line',
-          data: [0, 200000, 300000, 400000, 600000, 800000, 1000000, 1200000, 1400000],
+          stack: 'Total',
+          // smooth: true,
+          data: data?.yearWiseData?.map((ele: any) => ele?.salary) ?? [{ year: 2024, salary: 0 },
+          { year: 2025, salary: 0 }, { year: 2026, salary: 0 },
+          { year: 2027, salary: 0 },],
           lineStyle: {
             width: 3,
           },
-        },
-        {
-          name: 'Japan',
-          type: 'line',
-          data: [0, 100000, 300000, 500000, 700000, 900000, 1100000, 1300000, 1500000],
-          lineStyle: {
-            width: 3,
-          },
-        },
-        {
-          name: 'United States',
-          type: 'line',
-          data: [0, 400000, 500000, 600000, 700000, 800000, 900000, 1000000, 1200000],
-          lineStyle: {
-            width: 3,
-          },
-        },
-        {
-          name: 'Germany',
-          type: 'line',
-          data: [0, 200000, 400000, 600000, 800000, 1000000, 1200000, 1400000, 1600000],
-          lineStyle: {
-            width: 3,
-          },
-        },
-        {
-          name: 'Canada',
-          type: 'line',
-          data: [0, 300000, 500000, 700000, 900000, 1100000, 1300000, 1500000, 1200000],
-          lineStyle: {
-            width: 3,
-          },
-        },
+        }
       ],
     };
 
@@ -122,10 +109,10 @@ const OutputGraph: React.FC = () => {
       window.removeEventListener('resize', handleResize);
       myChart.dispose();
     };
-  }, []);
+  }, [data]);
 
   return (
-    <div className='px-2 sm:px-6 lg:px-24 '>
+    <div className='px-2 sm:px-6 lg:px-24'>
       <h1 className='font-semibold text-xl py-10'>Output Graph:</h1>
       <div id="main" className='pt-8 w-[420px]' style={{ height: '80vh', width: '100%' }} />
     </div>

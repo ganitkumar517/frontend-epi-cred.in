@@ -615,12 +615,14 @@ const insuranceData = [
     countryName : "USA",
     about : "Health insurance in the U.S. is essential due to the high cost of medical services. International students mandatorily require either private insurance or university-sponsored plans. Coverage must meet the criteria of university and visa requirements. At EpiCred, we understand that studying abroad is not an easy journey. Having the right insurance can help you provide the safety and protection without thinking about finances. Our insurance team helps students find the most affordable and customised plans that suit the needs of individual student. We compare different options from reliable and trusted companies, so that every student can get the best deal without searching multiple options themselves and can focus on their studies. ",
     insuranceProvider : " Tata AIG , Bajaj Alliance ,Niva Bupa ,HDFC Ergo ,Royal Sundaram ,Star Health  ",
-    companies : [{
+    companies : [
+      {
       name: "Bajaj Allianz",
+      logo : "/services/bajaj-allianz.svg",
       content: [
         {
           name: "Repatriation",
-          logo : "/services/bajaj-allianz.svg",
+
           tableContent: [
             {
               headerName: "",
@@ -719,7 +721,8 @@ const insuranceData = [
           ]
         }
       ]
-    },{
+    },
+    {
       name: "HDFC Ergo",
       logo : "/services/hdfc-ergo.svg",
       content : [
@@ -823,7 +826,8 @@ const insuranceData = [
           ]
         }
       ]
-    },{
+    },
+    {
       name: "Royal Sundaram",
       logo : "/services/royal-sundaram.svg",
       content: [
@@ -925,7 +929,8 @@ const insuranceData = [
           ]
         }
       ]
-    },{
+    },
+    {
       name: "Star Health",
       logo : "/services/star-health.svg",
       content : [

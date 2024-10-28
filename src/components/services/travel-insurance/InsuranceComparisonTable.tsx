@@ -12,7 +12,7 @@ import TableCell from '@mui/material/TableCell';
 import { Add, Remove } from '@mui/icons-material';
 import Image from 'next/image';
 
-// Define TypeScript interfaces for the data structures
+
 interface Company {
   name: string;
   logo: string;

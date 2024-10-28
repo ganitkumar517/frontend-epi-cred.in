@@ -68,13 +68,6 @@ const OutputGraph: React.FC<OutputGraphProps> = ({ data = initialData }) => {
           fontWeight: 'bold',
           fontSize: 16,
         },
-        name: 'Years',
-        nameLocation: 'middle',
-        nameGap: 30,
-        nameTextStyle: {
-          fontWeight: 'bold',
-          fontSize: '20px',
-        },
       },
       yAxis: {
         type: 'value'

@@ -244,7 +244,7 @@ const InputValue = () => {
   };
   return (
     <div>
-      <div className='flex flex-col lg:flex-row justify-center gap-8'>
+      <div className='flex flex-col lg:flex-row justify-center gap-0 lg:gap-8'>
         <FormControl sx={{ m: 1, minWidth: isMobile ? '' : 418 }}>
           <InputLabel id="select-current-education-label">Select Current Education</InputLabel>
           <Select
@@ -302,7 +302,7 @@ const InputValue = () => {
           />
         </FormControl>
       </div>
-      <div className='flex flex-col lg:flex-row justify-center gap-8'>
+      <div className='flex flex-col lg:flex-row justify-center gap-0 lg:gap-8'>
         <FormControl sx={{ m: 1, minWidth: isMobile ? '' : 418 }}>
           <InputLabel id={`select-prev-education-label`}>Select Prev Education</InputLabel>
           <Select
@@ -360,7 +360,7 @@ const InputValue = () => {
           />
         </FormControl>
       </div>
-      <div className='flex flex-col lg:flex-row justify-center gap-8 '>
+      <div className='flex flex-col lg:flex-row justify-center gap-0 lg:gap-8 '>
         <FormControl sx={{ m: 1, minWidth: isMobile ? '' : 418 }}>
           <InputLabel id="select-career-branch-label">Select Career Branch</InputLabel>
           <Select
@@ -429,7 +429,7 @@ const InputValue = () => {
         </FormControl>
       </div>
 
-      <div className='flex flex-col lg:flex-row justify-center gap-8 '>
+      <div className='flex flex-col lg:flex-row justify-center gap-0 lg:gap-8 '>
         <FormControl sx={{ m: 1, minWidth: isMobile ? '' : 418 }}>
           <InputLabel id="select-duration-label">Select Course Duration</InputLabel>
           <Select
@@ -494,7 +494,7 @@ const InputValue = () => {
         </FormControl>
       </div>
       {certifications.map((cert, index) => (
-        <div className='flex flex-col lg:flex-row justify-center gap-8' key={index}>
+        <div className='flex flex-col lg:flex-row justify-center gap-0 lg:gap-8' key={index}>
           <FormControl sx={{ m: 1, minWidth: isMobile ? '' : 418 }}>
             <TextField
               label="Certification Name"
@@ -525,6 +525,7 @@ const InputValue = () => {
               value={cert.grade}
               onChange={(e: SelectChangeEvent) => handleCertificationChange(index, 'grade', e.target.value)}
               variant="outlined"
+              label="Select Certificate Grade"
               sx={{
                 "& .MuiOutlinedInput-notchedOutline": {
                   borderColor: "#4479CE",
@@ -552,7 +553,7 @@ const InputValue = () => {
         </div>
       ))}
       {educations.map((education, index) => (
-        <div className='flex flex-col lg:flex-row justify-center gap-8' key={index}>
+        <div className='flex flex-col lg:flex-row justify-center gap-0 lg:gap-8' key={index}>
           <FormControl sx={{ m: 1, minWidth: isMobile ? '' : 418 }}>
             <InputLabel id={`select-prev-education-label-${index}`}>Select Additional Education</InputLabel>
             <Select
@@ -611,13 +612,13 @@ const InputValue = () => {
           </FormControl>
         </div>
       ))}
-      <div className='flex flex-col lg:flex-row justify-center gap-12 pt-4'>
+      <div className='flex flex-col lg:flex-row justify-center gap-0 lg:gap-12 pt-4 px-2'>
         <button
           className=" border-gradient p-2 lg:w-[418px] h-[58px] w-full rounded-10 mt-1.5 text-white font-bold"
           onClick={addEducation}
         >
           <div className='text-gradient font-bold'>
-            Add Additional Education
+            + Add Additional Education
           </div>
         </button>
         <button
@@ -625,11 +626,11 @@ const InputValue = () => {
           onClick={addCertification}
         >
           <div className='text-gradient font-bold'>
-            Add Additional Certification
+            + Add Additional Certification
           </div>
         </button>
       </div>
-      <div className='flex flex-col lg:flex-row justify-center gap-4 pt-10'>
+      <div className='flex flex-col lg:flex-row justify-center gap-0 lg:gap-4 pt-10 px-2'>
         <button
           className="shin bg-custom-effect p-2 lg:w-[440px] h-[58px] w-full rounded-10 mt-1.5 text-white font-bold"
           onClick={handleCalculate}

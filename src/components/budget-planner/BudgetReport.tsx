@@ -1,0 +1,145 @@
+"use client";
+
+import React, { useEffect } from "react";
+import Image from "next/image";
+import Logo from "../../../public/image/Logo.svg";
+import * as echarts from "echarts";
+import TopExpenses from "./TopExpenses";
+import { Expense } from "./types";
+
+interface BudgetReportProps {
+  expenses: Expense[];
+}
+
+const BudgetReport: React.FC<BudgetReportProps> = ({ expenses }) => {
+  useEffect(() => {
+    // Initialize Bar Chart
+    const barChartDom = document.getElementById("barChart");
+    const barChart = echarts.init(barChartDom);
+    const barOption = {
+      legend: {},
+      tooltip: {},
+      dataset: {
+        source: [
+          ["March", "2015", "2016", "2017"],
+          ["April", 43.3, 85.8, 93.7],
+          ["May", 83.1, 73.4, 55.1],
+          ["June", 86.4, 65.2, 82.5],
+          ["July", 72.4, 53.9, 39.1],
+        ],
+      },
+      xAxis: { type: "category" },
+      yAxis: {},
+      series: [{ type: "bar" }, { type: "bar" }, { type: "bar" }],
+    };
+    barOption && barChart.setOption(barOption);
+  }, []);
+
+  useEffect(() => {
+    // Calculate Pie Chart data from expenses
+    const expenseData = expenses.reduce((acc, expense) => {
+      const existingCategory = acc.find((item) => item.name === expense.category);
+      if (existingCategory) {
+        existingCategory.value += expense.amount;
+      } else {
+        acc.push({ value: expense.amount, name: expense.category });
+      }
+      return acc;
+    }, [] as { value: number; name: string }[]);
+
+    // Update Pie Chart
+    const pieChartDom = document.getElementById("pieChart");
+    if (pieChartDom) {
+      const pieChart = echarts.init(pieChartDom);
+      const pieOption = {
+        tooltip: { trigger: "item" },
+        legend: { top: "5%", left: "center" },
+        series: [
+          {
+            name: "Expense Categories",
+            type: "pie",
+            radius: ["40%", "70%"],
+            avoidLabelOverlap: false,
+            label: { show: false, position: "center" },
+            emphasis: {
+              label: { show: true, fontSize: 20, fontWeight: "bold" },
+            },
+            labelLine: { show: false },
+            data: expenseData, // Use calculated data
+          },
+        ],
+      };
+      pieChart.setOption(pieOption);
+    }
+  }, [expenses]); // Depend on 'expenses' to re-render when expenses change
+
+  return (
+    <div className="bg-[#FEF9FF] p-6">
+      <div className="flex justify-between">
+        <Image src={Logo} alt="Logo" className="h-8" />
+        <div className="flex gap-5">
+          <div className="bg-[#E4E4FF] text-[#02347D] p-3 shadow-[0px_16px_32px_0px_#00008814] rounded-lg">
+            <p className="text-4xl font-bold">₹ 20, 000</p>
+            <p className="text-sm py-1">Balance before month starts</p>
+          </div>
+          <div className="bg-[#ECFFEB] text-[#2E9B2B] p-3 shadow-[0px_16px_32px_0px_#24600F29] rounded-lg">
+            <p className="text-4xl font-bold">₹ 20, 000</p>
+            <p className="text-sm py-1">Current Balance </p>
+          </div>
+        </div>
+      </div>
+      <div className="flex justify-between py-14">
+        <div>
+          <p className="text-3xl font-bold">
+            Hi <span className="text-gradient">Rahul</span>
+          </p>
+          <p className="text-[#969696] text-base py-1">
+            Welcome to the ultimate budget calculator
+          </p>
+        </div>
+        <form>
+          <select
+            id="months"
+            className="text-[#02347D] text-base font-bold rounded-lg p-2.5 shadow-[0px_0px_14px_0px_#00000021]"
+          >
+            <option selected>August 2024</option>
+            <option value="September">September 2024</option>
+            <option value="October">October 2024</option>
+            <option value="November">November 2024</option>
+            <option value="December">December 2024</option>
+          </select>
+        </form>
+      </div>
+      <div
+        style={{ boxShadow: "0px 0px 14px 0px #00000021" }}
+        className="bg-white flex flex-col md:flex-row"
+      >
+        <div id="barChart" className="w-[600px] h-[450px] pt-6"></div>
+        <div className="border-l border-gray-300 h-full"></div>
+        <div className="border-l flex flex-col justify-center items-center">
+          <div
+            id="pieChart"
+            className="w-[450px] h-[370px] box-border shadow-md"
+            style={{
+              boxShadow:
+                "var(--sds-size-depth-0) var(--sds-size-depth-400) var(--sds-size-depth-800) var(--sds-size-depth-negative-200) #02347D52",
+            }}
+          ></div>
+          <div className="flex gap-5 text-center py-2">
+            <div className="bg-[#FFECEF] text-[#E86654] p-1 shadow-[0px_16px_32px_0px_#00008814] rounded-lg">
+              <p className="text-xl font-bold">₹ 20, 000</p>
+              <p className="text-xs py-1">Expenses</p>
+            </div>
+            <div className="bg-[#ECFFEB] text-[#61E35F] p-1 shadow-[0px_16px_32px_0px_#24600F29] rounded-lg">
+              <p className="text-xl font-bold">₹ 20, 000</p>
+              <p className="text-xs py-1">Income</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <TopExpenses expenses={expenses} />
+    </div>
+  );
+};
+
+export default BudgetReport;

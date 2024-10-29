@@ -20,6 +20,7 @@ const ExpenseModal: React.FC<ExpenseModalProps> = ({ categories, onClose, onConf
       amount: parseFloat(amount),
       date: new Date().toLocaleDateString(),
       svg: selectedCat ? selectedCat.svg : "",
+      month: undefined
     };
     onConfirm(newExpense);
     onClose();

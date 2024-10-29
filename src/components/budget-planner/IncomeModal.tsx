@@ -1,9 +1,11 @@
 
 import React, { useState } from 'react';
+import { Income}  from './types'; 
 
 interface IncomeModalProps {
   onClose: () => void;
-  onConfirm: (income: { title: string; target: number; income: number }) => void;
+  onConfirm: (newIncome: Income) => void;
+ 
 }
 
 const IncomeModal: React.FC<IncomeModalProps> = ({ onClose, onConfirm }) => {
@@ -15,8 +17,11 @@ const IncomeModal: React.FC<IncomeModalProps> = ({ onClose, onConfirm }) => {
     if (title && target && income) {
       onConfirm({
         title,
+        date: new Date().toLocaleDateString(),
         target: parseFloat(target),
         income: parseFloat(income),
+        month: undefined,
+        amount: 0
       });
       onClose();
     }

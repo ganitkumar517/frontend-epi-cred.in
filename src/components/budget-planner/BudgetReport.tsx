@@ -1,40 +1,67 @@
-"use client";
+'use client'
 
-import React, { useEffect } from "react";
+import React, { useEffect , useMemo } from "react";
 import Image from "next/image";
 import Logo from "../../../public/image/Logo.svg";
 import * as echarts from "echarts";
 import TopExpenses from "./TopExpenses";
 import { Expense } from "./types";
+import { Income } from './types';
 
 interface BudgetReportProps {
   expenses: Expense[];
+  incomes: Income[];
+  
 }
 
-const BudgetReport: React.FC<BudgetReportProps> = ({ expenses }) => {
+const BudgetReport: React.FC<BudgetReportProps> = ({ expenses, incomes }) => {
+
+  const totalIncome = incomes.reduce((sum, income) => sum + income.amount, 0);
+  const totalExpense = expenses.reduce((sum, expense) => sum + expense.amount, 0);
+  const initialBalance = totalIncome;
+  const currentBalance = totalIncome - totalExpense;
+
+ 
+  const monthlyData = useMemo(() => {
+    const monthMap = { March: [0, 0], April: [0, 0], May: [0, 0] };
+
+    incomes.forEach((income) => {
+      if (monthMap[income.month]) {
+        monthMap[income.month][0] += income.amount; 
+      }
+    });
+
+    expenses.forEach((expense) => {
+      if (monthMap[expense.month]) {
+        monthMap[expense.month][1] += expense.amount;
+      }
+    });
+
+    return Object.entries(monthMap).map(([month, [income, expense]]) => ({
+      month,
+      income,
+      expense,
+    }));
+  }, [incomes, expenses]);
+
   useEffect(() => {
     // Initialize Bar Chart
     const barChartDom = document.getElementById("barChart");
-    const barChart = echarts.init(barChartDom);
-    const barOption = {
-      legend: {},
-      tooltip: {},
-      dataset: {
-        source: [
-          ["March", "2015", "2016", "2017"],
-          ["April", 43.3, 85.8, 93.7],
-          ["May", 83.1, 73.4, 55.1],
-          ["June", 86.4, 65.2, 82.5],
-          ["July", 72.4, 53.9, 39.1],
+    if (barChartDom) {
+      const barChart = echarts.init(barChartDom);
+      const barOption = {
+        legend: { data: ["Income", "Expense"] },
+        tooltip: {},
+        xAxis: { type: "category", data: monthlyData.map((data) => data.month) },
+        yAxis: {},
+        series: [
+          { name: "Income", type: "bar", data: monthlyData.map((data) => data.income) },
+          { name: "Expense", type: "bar", data: monthlyData.map((data) => data.expense) },
         ],
-      },
-      xAxis: { type: "category" },
-      yAxis: {},
-      series: [{ type: "bar" }, { type: "bar" }, { type: "bar" }],
-    };
-    barOption && barChart.setOption(barOption);
-  }, []);
-
+      };
+      barChart.setOption(barOption);
+    }
+  }, [monthlyData]);
   useEffect(() => {
     // Calculate Pie Chart data from expenses
     const expenseData = expenses.reduce((acc, expense) => {
@@ -65,13 +92,13 @@ const BudgetReport: React.FC<BudgetReportProps> = ({ expenses }) => {
               label: { show: true, fontSize: 20, fontWeight: "bold" },
             },
             labelLine: { show: false },
-            data: expenseData, // Use calculated data
+            data: expenseData,
           },
         ],
       };
       pieChart.setOption(pieOption);
     }
-  }, [expenses]); // Depend on 'expenses' to re-render when expenses change
+  }, [expenses]);
 
   return (
     <div className="bg-[#FEF9FF] p-6">
@@ -79,12 +106,12 @@ const BudgetReport: React.FC<BudgetReportProps> = ({ expenses }) => {
         <Image src={Logo} alt="Logo" className="h-8" />
         <div className="flex gap-5">
           <div className="bg-[#E4E4FF] text-[#02347D] p-3 shadow-[0px_16px_32px_0px_#00008814] rounded-lg">
-            <p className="text-4xl font-bold">₹ 20, 000</p>
+            <p className="text-4xl font-bold">₹ {initialBalance.toFixed(2)}</p>
             <p className="text-sm py-1">Balance before month starts</p>
           </div>
           <div className="bg-[#ECFFEB] text-[#2E9B2B] p-3 shadow-[0px_16px_32px_0px_#24600F29] rounded-lg">
-            <p className="text-4xl font-bold">₹ 20, 000</p>
-            <p className="text-sm py-1">Current Balance </p>
+            <p className="text-4xl font-bold">₹ {currentBalance.toFixed(2)}</p>
+            <p className="text-sm py-1">Current Balance</p>
           </div>
         </div>
       </div>
@@ -127,11 +154,11 @@ const BudgetReport: React.FC<BudgetReportProps> = ({ expenses }) => {
           ></div>
           <div className="flex gap-5 text-center py-2">
             <div className="bg-[#FFECEF] text-[#E86654] p-1 shadow-[0px_16px_32px_0px_#00008814] rounded-lg">
-              <p className="text-xl font-bold">₹ 20, 000</p>
+              <p className="text-xl font-bold">₹{totalExpense} </p>
               <p className="text-xs py-1">Expenses</p>
             </div>
             <div className="bg-[#ECFFEB] text-[#61E35F] p-1 shadow-[0px_16px_32px_0px_#24600F29] rounded-lg">
-              <p className="text-xl font-bold">₹ 20, 000</p>
+              <p className="text-xl font-bold">₹{totalIncome} </p>
               <p className="text-xs py-1">Income</p>
             </div>
           </div>

@@ -8,8 +8,9 @@ interface TopExpensesProps {
 const TopExpenses: React.FC<TopExpensesProps> = ({ expenses }) => {
   
   const topExpenses = [...expenses]
-    .sort((a, b) => b.amount - a.amount)
+    .sort((a, b) => (b.amount ?? 0) - (a.amount ?? 0))
     .slice(0, 5);
+
 
   return (
     <div className=" pt-9 ">
@@ -32,7 +33,7 @@ const TopExpenses: React.FC<TopExpensesProps> = ({ expenses }) => {
             </div>
                 <p className="font-bold text-lg text-[#969696]">{expense.title}</p>
             <p className="font-bold text-xl text-[#3A3A3A]">
-              ${expense.amount.toFixed(2)}
+            ${expense.amount ? expense.amount.toFixed(2) : '0.00'}
             </p>
           </li>
         ))}

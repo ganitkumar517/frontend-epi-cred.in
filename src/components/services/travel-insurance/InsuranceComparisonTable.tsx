@@ -69,7 +69,7 @@ const InsuranceComparisonTable: React.FC<InsuranceComparisonTableProps> = ({ sel
                       }`}
                   >
                     <div className="flex flex-col items-center ">
-                      <Image src={company.logo} alt={company.name} width={80} height={80} className='object-cover' />
+                      <Image src={company?.logo} alt={company?.name} width={80} height={80} className='object-cover' />
                     </div>
                   </TableCell>
                 ))}
@@ -78,7 +78,7 @@ const InsuranceComparisonTable: React.FC<InsuranceComparisonTableProps> = ({ sel
           </Table>
         </div>
         {/* Accordion for Features */}
-        {selectedCountry.companies[0].content.map((feature: Feature, featureIndex: number) => (
+        {selectedCountry?.companies[0]?.content?.map((feature: Feature, featureIndex: number) => (
           <Accordion
             key={featureIndex}
             expanded={expanded === `panel-${featureIndex}`}
@@ -110,13 +110,13 @@ const InsuranceComparisonTable: React.FC<InsuranceComparisonTableProps> = ({ sel
                   <TableHead>
                     <TableRow>
                       <TableCell className="bg-[#FDEEFF] text-[#4479CE] !font-bold p-4 !font-sarabun text-center">Header</TableCell>
-                      {selectedCountry.companies.map((company: Company, companyIndex: number) => (
+                      {selectedCountry?.companies?.map((company: Company, companyIndex: number) => (
                         <TableCell
                           key={companyIndex}
                           className="bg-[#FDEEFF] text-[#4479CE] !font-bold p-4 !font-sarabun text-center"
                           align="center"
                         >
-                          {company.name}
+                          {company?.name}
                         </TableCell>
                       ))}
                     </TableRow>
@@ -128,9 +128,9 @@ const InsuranceComparisonTable: React.FC<InsuranceComparisonTableProps> = ({ sel
                           className="p-4 !font-sarabun text-center bg-[#FDEEFF] text-[#4479CE] font-bold"
                           style={{ padding: '1rem' }}
                         >
-                          {row.headerName || feature.name}
+                          {row?.headerName || feature?.name}
                         </TableCell>
-                        {selectedCountry.companies.map((company: Company, companyIndex: number) => (
+                        {selectedCountry?.companies?.map((company: Company, companyIndex: number) => (
                           <TableCell
                             key={companyIndex}
                             className="text-sm !font-sarabun text-center"
@@ -140,7 +140,7 @@ const InsuranceComparisonTable: React.FC<InsuranceComparisonTableProps> = ({ sel
                               padding: '16px',
                             }}
                           >
-                            {company.content[featureIndex].tableContent[rowIndex].context}
+                            {company?.content[featureIndex]?.tableContent[rowIndex]?.context || ''}
                           </TableCell>
                         ))}
                       </TableRow>

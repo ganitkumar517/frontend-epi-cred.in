@@ -26,7 +26,7 @@ const page = () => {
             .unwrap()
             .then(res => {
                 console.log(res)
-                toast.success('credit-card service apply successfully!', {
+                toast.success('blocked-account service apply successfully!', {
                     style: {
                         marginTop: '80px'
                     }

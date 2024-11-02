@@ -1,12 +1,12 @@
 const travelinsuranceData = [
     {
         countryName: "USA",
-        about: "Health insurance in the U.S. is essential due to the high cost of medical services. International students mandatorily require either private insurance or university-sponsored plans. Coverage must meet the criteria of university and visa requirements. At EpiCred, we understand that studying abroad is not an easy journey. Having the right insurance can help you provide the safety and protection without thinking about finances. Our insurance team helps students find the most affordable and customised plans that suit the needs of individual student. We compare different options from reliable and trusted companies, so that every student can get the best deal without searching multiple options themselves and can focus on their studies. ",
+        about: "Travel Insurance for students planning to study abroad is a protection plan which covers costs if you fall sick, lose your bags, or if your flight gets delayed or cancelled. EpiCred helps Indian students offers customised insurance plans from multiple insurance providers for students who are going to study abroad. We make it easy to get travel insurance with affordable plans and customised support.",
         insuranceProvider: " Tata AIG , Reliance General Insurance ,Niva Bupa ,HDFC Ergo ,Royal Sundaram  ",
         companies: [
             {
                 name: "Tata AIG",
-                logo : "/services/tata-aig.svg",
+                logo: "/services/tata-aig.svg",
                 content: [
                     {
                         name: "Accident & Sickness Medical Expenses",
@@ -301,7 +301,7 @@ const travelinsuranceData = [
             },
             {
                 name: "Reliance General Insurance",
-                logo : "/services/reliance-general-insurance.svg",
+                logo: "/services/reliance-general-insurance.svg",
                 content: [
                     {
                         name: "Accident & Sickness Medical Expenses",
@@ -572,7 +572,7 @@ const travelinsuranceData = [
             },
             {
                 name: "Hdfc Ergo",
-                logo : "/services/hdfc-ergo.svg",
+                logo: "/services/hdfc-ergo.svg",
                 content: [
                     {
                         name: "Accident & Sickness Medical Expenses",
@@ -867,7 +867,7 @@ const travelinsuranceData = [
             },
             {
                 name: "Niva Bupa",
-                logo : "/services/bupa.svg",
+                logo: "/services/bupa.svg",
                 content: [
                     {
                         name: "Accident & Sickness Medical Expenses",
@@ -922,7 +922,7 @@ const travelinsuranceData = [
             },
             {
                 name: "Royal Sundaram",
-                logo : "/services/royal-sundaram.svg",
+                logo: "/services/royal-sundaram.svg",
                 content: [
                     {
                         name: "Accident & Sickness Medical Expenses",
@@ -1311,17 +1311,17 @@ const travelinsuranceData = [
                     }
                 ]
             }
-            ]
+        ]
 
-    }, 
+    },
     {
         countryName: "New Zealand",
-        about: "Health insurance in the U.S. is essential due to the high cost of medical services. International students mandatorily require either private insurance or university-sponsored plans. Coverage must meet the criteria of university and visa requirements. At EpiCred, we understand that studying abroad is not an easy journey. Having the right insurance can help you provide the safety and protection without thinking about finances. Our insurance team helps students find the most affordable and customised plans that suit the needs of individual student. We compare different options from reliable and trusted companies, so that every student can get the best deal without searching multiple options themselves and can focus on their studies. ",
+        about: "Travel Insurance for students planning to study abroad is a protection plan which covers costs if you fall sick, lose your bags, or if your flight gets delayed or cancelled. EpiCred helps Indian students offers customised insurance plans from multiple insurance providers for students who are going to study abroad. We make it easy to get travel insurance with affordable plans and customised support.",
         insuranceProvider: " Tata AIG , Reliance General Insurance ,Niva Bupa ,HDFC Ergo ,Royal Sundaram  ",
         companies: [
             {
                 name: "Tata AIG",
-                logo : "/services/tata-aig.svg",
+                logo: "/services/tata-aig.svg",
                 content: [
                     {
                         name: "Accident & Sickness Medical Expenses",
@@ -1616,7 +1616,7 @@ const travelinsuranceData = [
             },
             {
                 name: "Reliance General Insurance",
-                 logo : "/services/reliance-general-insurance.svg",
+                logo: "/services/reliance-general-insurance.svg",
                 content: [
                     {
                         name: "Accident & Sickness Medical Expenses",
@@ -1887,7 +1887,7 @@ const travelinsuranceData = [
             },
             {
                 name: "Hdfc Ergo",
-                logo : "/services/hdfc-ergo.svg",
+                logo: "/services/hdfc-ergo.svg",
                 content: [
                     {
                         name: "Accident & Sickness Medical Expenses",
@@ -2182,7 +2182,7 @@ const travelinsuranceData = [
             },
             {
                 name: "Niva Bupa",
-                logo : "/services/bupa.svg",
+                logo: "/services/bupa.svg",
                 content: [
                     {
                         name: "Accident & Sickness Medical Expenses",
@@ -2237,7 +2237,7 @@ const travelinsuranceData = [
             },
             {
                 name: "Royal Sundaram",
-                logo : "/services/royal-sundaram.svg",
+                logo: "/services/royal-sundaram.svg",
                 content: [
                     {
                         name: "Accident & Sickness Medical Expenses",
@@ -2626,17 +2626,17 @@ const travelinsuranceData = [
                     }
                 ]
             }
-            ]
+        ]
 
     },
     {
         countryName: "Australia",
-        about: "Health insurance in the U.S. is essential due to the high cost of medical services. International students mandatorily require either private insurance or university-sponsored plans. Coverage must meet the criteria of university and visa requirements. At EpiCred, we understand that studying abroad is not an easy journey. Having the right insurance can help you provide the safety and protection without thinking about finances. Our insurance team helps students find the most affordable and customised plans that suit the needs of individual student. We compare different options from reliable and trusted companies, so that every student can get the best deal without searching multiple options themselves and can focus on their studies. ",
+        about: "Travel Insurance for students planning to study abroad is a protection plan which covers costs if you fall sick, lose your bags, or if your flight gets delayed or cancelled. EpiCred helps Indian students offers customised insurance plans from multiple insurance providers for students who are going to study abroad. We make it easy to get travel insurance with affordable plans and customised support.",
         insuranceProvider: " Tata AIG , Reliance General Insurance ,Niva Bupa ,HDFC Ergo ,Royal Sundaram  ",
         companies: [
             {
                 name: "Tata AIG",
-                logo : "/services/tata-aig.svg",
+                logo: "/services/tata-aig.svg",
                 content: [
                     {
                         name: "Accident & Sickness Medical Expenses",
@@ -2931,7 +2931,7 @@ const travelinsuranceData = [
             },
             {
                 name: "Reliance General Insurance",
-                 logo : "/services/reliance-general-insurance.svg",
+                logo: "/services/reliance-general-insurance.svg",
                 content: [
                     {
                         name: "Accident & Sickness Medical Expenses",
@@ -3202,7 +3202,7 @@ const travelinsuranceData = [
             },
             {
                 name: "Hdfc Ergo",
-                logo : "/services/hdfc-ergo.svg",
+                logo: "/services/hdfc-ergo.svg",
                 content: [
                     {
                         name: "Accident & Sickness Medical Expenses",
@@ -3497,7 +3497,7 @@ const travelinsuranceData = [
             },
             {
                 name: "Niva Bupa",
-                logo : "/services/bupa.svg",
+                logo: "/services/bupa.svg",
                 content: [
                     {
                         name: "Accident & Sickness Medical Expenses",
@@ -3552,7 +3552,7 @@ const travelinsuranceData = [
             },
             {
                 name: "Royal Sundaram",
-                logo : "/services/royal-sundaram.svg",
+                logo: "/services/royal-sundaram.svg",
                 content: [
                     {
                         name: "Accident & Sickness Medical Expenses",
@@ -3941,17 +3941,17 @@ const travelinsuranceData = [
                     }
                 ]
             }
-            ]
+        ]
 
     },
     {
         countryName: "Rest of the World",
-        about: "Health insurance in the U.S. is essential due to the high cost of medical services. International students mandatorily require either private insurance or university-sponsored plans. Coverage must meet the criteria of university and visa requirements. At EpiCred, we understand that studying abroad is not an easy journey. Having the right insurance can help you provide the safety and protection without thinking about finances. Our insurance team helps students find the most affordable and customised plans that suit the needs of individual student. We compare different options from reliable and trusted companies, so that every student can get the best deal without searching multiple options themselves and can focus on their studies. ",
+        about: "Travel Insurance for students planning to study abroad is a protection plan which covers costs if you fall sick, lose your bags, or if your flight gets delayed or cancelled. EpiCred helps Indian students offers customised insurance plans from multiple insurance providers for students who are going to study abroad. We make it easy to get travel insurance with affordable plans and customised support.",
         insuranceProvider: " Tata AIG , Reliance General Insurance ,Niva Bupa ,HDFC Ergo ,Royal Sundaram  ",
         companies: [
             {
                 name: "Tata AIG",
-                logo : "/services/tata-aig.svg",
+                logo: "/services/tata-aig.svg",
                 content: [
                     {
                         name: "Accident & Sickness Medical Expenses",
@@ -4246,7 +4246,7 @@ const travelinsuranceData = [
             },
             {
                 name: "Reliance General Insurance",
-                 logo : "/services/reliance-general-insurance.svg",
+                logo: "/services/reliance-general-insurance.svg",
                 content: [
                     {
                         name: "Accident & Sickness Medical Expenses",
@@ -4517,7 +4517,7 @@ const travelinsuranceData = [
             },
             {
                 name: "Hdfc Ergo",
-                logo : "/services/hdfc-ergo.svg",
+                logo: "/services/hdfc-ergo.svg",
                 content: [
                     {
                         name: "Accident & Sickness Medical Expenses",
@@ -4812,7 +4812,7 @@ const travelinsuranceData = [
             },
             {
                 name: "Niva Bupa",
-                logo : "/services/bupa.svg",
+                logo: "/services/bupa.svg",
                 content: [
                     {
                         name: "Accident & Sickness Medical Expenses",
@@ -4867,7 +4867,7 @@ const travelinsuranceData = [
             },
             {
                 name: "Royal Sundaram",
-                logo : "/services/royal-sundaram.svg",
+                logo: "/services/royal-sundaram.svg",
                 content: [
                     {
                         name: "Accident & Sickness Medical Expenses",
@@ -5256,7 +5256,7 @@ const travelinsuranceData = [
                     }
                 ]
             }
-            ]
+        ]
 
     }
 ];

@@ -21,11 +21,11 @@ const WhyUs: React.FC<ChooseProps> = ({ processData, heading, highlight }) => {
   const renderCard = (card: any, index: number) => (
     <div
       key={index}
-      className='flex flex-col justify-center w-full h-auto border border-[#E6E6E6] p-4 items-center rounded-xl transition-shadow duration-300 ease-in-out hover:shadow-[0_4px_32px_0px_#D5E3FA] custom-hover-border'
+      className='flex flex-col justify-center w-full h-[300px] border border-[#E6E6E6] p-4 items-center rounded-xl  border-gradient-hover hover:!rounded-xl'
     >
       <Image src={card.imageSrc} alt={card.title} width={100} height={100} />
       <p className='text-lg md:text-xl text-[#3A3A3A] text-center py-4 font-semibold'>{card.title}</p>
-      <p className='text-sm md:text-base text-[#3A3A3A] py-3 text-center'>{card.description}</p>
+      <p className='text-sm md:text-base text-[#3A3A3A] py-3 text-justify'>{card.description}</p>
     </div>
   )
   const responsive = {
@@ -48,11 +48,11 @@ const WhyUs: React.FC<ChooseProps> = ({ processData, heading, highlight }) => {
         {processData.map((card, index) => (
           <div
             key={index}
-            className='flex flex-col justify-center w-full max-w-xs h-auto border border-[#E6E6E6] p-4 items-center rounded-xl transition-shadow duration-300 ease-in-out hover:shadow-[0_4px_32px_0px_#D5E3FA] custom-hover-border'
+            className='flex flex-col justify-center w-full max-w-xs  h-[300px] border p-4 items-center rounded-xl transition-shadow duration-300 ease-in-out hover:shadow-[0_4px_32px_0px_#D5E3FA] border-gradient-hover hover:!rounded-xl'
           >
             <Image src={card.imageSrc} alt={card.title} width={100} height={100} />
             <p className='text-lg md:text-xl text-[#3A3A3A] text-center py-4 font-semibold'>{card.title}</p>
-            <p className='text-sm md:text-base text-[#3A3A3A] py-3 text-center'>{card.description}</p>
+            <p className='text-sm md:text-base text-[#3A3A3A] py-3 text-justify'>{card.description}</p>
           </div>
         ))}
       </div>

@@ -13,7 +13,13 @@ const AcademicDetails = ({ onNext, onPrevious }: { onNext: () => void, onPreviou
             <div className='flex flex-col gap-6 py-4'>
             <div>
                 <label  className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Highest Education<span className='text-red-700'>*</span></label>
-                <input type="text" id="first_name" className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base  block w-[350px] h-[50px] outline-none px-2 rounded-2xl "  required />
+                <select  className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base  block w-[350px] h-[50px] outline-none px-2 rounded-2xl "  required >
+                 <option>High School</option>
+                  <option>Bachelor's</option>
+                  <option>Mater's</option>
+                  <option>Doctorate(Ph.d)</option>
+                  <option>Other Professional Degree</option>
+                </select>
             </div>
             <div>
                 <label  className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Field of Study<span className='text-red-700'>*</span></label>

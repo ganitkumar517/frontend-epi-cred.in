@@ -32,15 +32,17 @@ const DrawerContent: React.FC<DrawerContentProps> = ({ onClose }) => {
         }
     };
 
-    const handleOnClickToggle = (name: string) => {
+    const handleOnClickToggle = (event: React.MouseEvent, name: string) => {
+        onClose(event);
         const route = name.split(" ").join("-").toLowerCase();
         router.push(`/${route}`)
     }
 
-    const handleContactToggle = (index: number) => {
+    const handleContactToggle = (event: React.MouseEvent, index: number) => {
+        onClose(event);
         if (typeof window !== "undefined") {
             if (index === 0) {
-                const whatsappMessage = `https://wa.me/919877889609`;
+                const whatsappMessage = `https://wa.me/919877889609?text=Hello%20Epicred%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services.`;
                 window.location.href = whatsappMessage;
             } else if (index === 1) {
                 window.location.href = "tel:919877889609"
@@ -53,6 +55,10 @@ const DrawerContent: React.FC<DrawerContentProps> = ({ onClose }) => {
         if (name === 'Login as Agent') {
             router.push('https://agent.epicred.in/')
         }
+    }
+    const handleServiceClick = (event: React.MouseEvent, name: string) => {
+        onClose(event);
+        router.push(`/services/${name.split(' ').join('-').toLowerCase()}`)
     }
     return (
         <Box
@@ -88,7 +94,7 @@ const DrawerContent: React.FC<DrawerContentProps> = ({ onClose }) => {
                                                 </ListItemButton>
                                             </ListItem>
                                             {category.subItems.map((subItem, subIndex) => (
-                                                <ListItem key={subIndex} disablePadding onClick={() => menuItem.name === "Loans" ? handleOnClickToggle(category.name === "OUR LENDING PARTNERS" ? `Bank/${subItem.name}` : `Country Page/${subItem.name}`) : handleOnClickToggle(subItem.name)}>
+                                                <ListItem key={subIndex} disablePadding onClick={(event) => menuItem.name === "Loans" ? handleOnClickToggle(event, category.name === "OUR LENDING PARTNERS" ? `Bank?name=${subItem.name}` : `Country-Page?name=${subItem.name}`) : handleOnClickToggle(event, subItem.name)}>
                                                     <ListItemButton className='flex items-center'>
                                                         <ListItemIcon>
                                                             <Image src={subItem.icon} alt="icon" width={20} height={20} />
@@ -100,7 +106,7 @@ const DrawerContent: React.FC<DrawerContentProps> = ({ onClose }) => {
                                         </div>
                                     ))}
                                     {!menuItem.categories && menuItem.subItems.map((subItem, subIndex) => (
-                                        <ListItem key={subIndex} disablePadding className="!px-4" onClick={() => menuItem.name === "Contact" ? handleContactToggle(subIndex) : menuItem.name === "Dashboard" ? handleDashboardToggle(subItem.name) : handleOnClickToggle(subItem.name)}>
+                                        <ListItem key={subIndex} disablePadding className="!px-4" onClick={(event) => menuItem.name === "Contact" ? handleContactToggle(event, subIndex) : menuItem.name === "Dashboard" ? handleDashboardToggle(subItem.name) : menuItem.name === "Our Services" ? handleServiceClick(event, subItem.name) : handleOnClickToggle(event, subItem.name)}>
                                             <ListItemButton className='flex items-center'>
                                                 <ListItemIcon>
                                                     <Image src={subItem.icon} alt="icon" width={20} height={20} />

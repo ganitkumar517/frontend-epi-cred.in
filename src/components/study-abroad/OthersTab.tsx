@@ -85,14 +85,14 @@ const OthersTab: React.FC<OthersTabProps> = ({ setPayload, costData }) => {
           <p className="font-bold text-xl text-[#02347D]">
             What will be expense ranges in these categories?
           </p>
-          <div className="grid grid-cols-2 gap-4 max-w-[1000px]">
+          <div className="md:grid md:grid-cols-2 gap-4 lg:max-w-[1000px]">
             {/* rendering every option for book supplies and insurance here */}
             {othersOptions.map((option, index) => (
               <div key={index} className="p-4 rounded-lg">
                 <Image
                   src={option.image}
                   alt={`image-${option.label.toLowerCase()}`}
-                  className="w-full h-[208px] rounded-md mb-2"
+                  className="w-full sm:h-[208px] rounded-md mb-2"
                 />
                 <p className="font-montserrat text-base font-normal leading-[30px] text-center mb-3 text-[#4479CE]">
                   {option.label}
@@ -116,7 +116,7 @@ const OthersTab: React.FC<OthersTabProps> = ({ setPayload, costData }) => {
           </div>
         </div>
         <div className="flex flex-col gap-6">
-          <div className="grid grid-cols-2 gap-4 max-w-[1000px]">
+          <div className="sm:grid sm:grid-cols-2 gap-4 max-w-[1000px]">
             {/* rendering every option for visa and insurance amount here */}
             <div className="p-3">
               <p className="font-bold text-xl mb-4 text-[#02347D]">Visa Fees</p>

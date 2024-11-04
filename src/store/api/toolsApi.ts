@@ -1,4 +1,5 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { convertForecastWeatherData } from "../middleware/convertForecastWeather";
 
 const baseURl = process.env.NEXT_PUBLIC_BASE_URL;
 
@@ -81,7 +82,43 @@ export const toolsApi = createApi({
                 body,
             }),
         }),
-
+        weatherSearchCity: builder.query({
+            query: (params) => ({
+                method: 'get',
+                url: '/tools/weather-city-list',
+                params,
+            })
+        }),
+        getWeatherData: builder.query({
+            query: (params) => ({
+                method: 'get',
+                url: '/tools/weather-data',
+                params,
+            })
+        }),
+        getWeatherForecastData: builder.query({
+            query: (params) => ({
+                method: 'get',
+                url: '/tools/weather-forecast-data',
+                params,
+            }),
+            transformResponse: (res: any) => convertForecastWeatherData(res?.data || {}),
+        }),
+        getTimeZoneData: builder.query({
+            query: (params) => ({
+                method: 'get',
+                url: '/tools/time-zone',
+                params,
+            }),
+            transformResponse: (res: any) => res?.data,
+        }),
+        postCheckLoanEligibility: builder.mutation({
+            query: (body) => ({
+                method: 'post',
+                url: '/tools/check-loan-eligibility',
+                body,
+            })
+        })
     }),
 });
 
@@ -99,4 +136,10 @@ export const {
     useGetCountryQuery,
     useStudyAbroadProgramListMutation,
     useStudyAbroadExaminationQuery,
+    useWeatherSearchCityQuery,
+    useGetWeatherDataQuery,
+    useGetWeatherForecastDataQuery,
+    useLazyGetWeatherForecastDataQuery,
+    useLazyGetTimeZoneDataQuery,
+    usePostCheckLoanEligibilityMutation,
 } = toolsApi;

@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import AddIcon from "@mui/icons-material/Add";
 import Autocomplete from "@mui/material/Autocomplete";
 import TextField from "@mui/material/TextField";
 import Box from "@mui/material/Box";
@@ -7,7 +6,8 @@ import { useGetCitiesQuery, useGetCountryQuery } from "@/store/api/toolsApi";
 
 interface Country {
   name: string;
-  image: string;
+  countryId: string;
+  flag: string;
 }
 
 interface City {
@@ -22,7 +22,7 @@ const CountryTab: React.FC<{
   const { data: countries, isLoading: isCountryLoading } =
     useGetCountryQuery<any>(null);
 
-  const [selectedCountry, setSelectedCountry] = useState<string>("");
+  const [selectedCountry, setSelectedCountry] = useState<Country | null>(null);
   const [selectedCity, setSelectedCity] = useState<City | null>(null);
 
   const {
@@ -31,11 +31,11 @@ const CountryTab: React.FC<{
     refetch: refetchCities,
   } = isCountryLoading
       ? useGetCitiesQuery({})
-      : useGetCitiesQuery({ country: selectedCountry });
+      : useGetCitiesQuery({ country: selectedCountry?.name });
 
   useEffect(() => {
     if (!isCountryLoading && countries && countries.length > 0) {
-      setSelectedCountry(countries[0].name);
+      setSelectedCountry(countries[0]);
       setLocation((prev: any) => ({
         ...prev,
         countryName: countries[0].name,
@@ -55,16 +55,18 @@ const CountryTab: React.FC<{
     }
   }, [isCitiesLoading, cities, setLocation]);
 
-  const handleCountryClick = (countryId: string, countryName: string) => {
-    setSelectedCountry(countryName);
-    setLocation((prev: any) => ({
-      ...prev,
-      countryId: countryId,
-      countryName: countryName,
-      cityName: "",
-      cityId: "",
-    }));
-    refetchCities();
+  const handleCountryChange = (event: any, newValue: Country | null) => {
+    if (newValue) {
+      setSelectedCountry(newValue);
+      setLocation((prev: any) => ({
+        ...prev,
+        countryId: newValue.countryId,
+        countryName: newValue.name,
+        cityName: "",
+        cityId: "",
+      }));
+      refetchCities();
+    }
   };
 
   const handleCityChange = (event: any, newValue: City | null) => {
@@ -86,24 +88,77 @@ const CountryTab: React.FC<{
     <div className="font-montserrat">
       <h5 className="text-3xl font-bold mb-12">Country</h5>
       <div className="flex flex-col gap-12">
+        {/* Autocomplete for selecting countries */}
         <div className="flex flex-col gap-6">
           <p className="font-bold text-xl text-[#02347D]">
             Select a country of your choice
           </p>
-          <div className="flex flex-wrap max-w-full">
-            {countries?.map((country: any, index: number) => (
+          <Autocomplete
+            id="country-select-demo"
+
+            options={countries || []}
+            autoHighlight
+            disableClearable={!selectedCountry}
+            value={selectedCountry}
+            onChange={handleCountryChange}
+            getOptionLabel={(option: Country) => option?.name}
+            className=" sm:w-[60%] w-[100%] rounded-10 outline-none border border-gradient"
+            renderOption={(props, option: Country) => (
+              <Box
+                component="li"
+                className="outline-none"
+                sx={{
+                  "& > img": {
+                    mr: 2,
+                    flexShrink: 0,
+                    flexDirection: "column",
+                  },
+                }}
+                {...props}
+              >
+                <img
+                  src={option?.flag}
+                  alt={option?.name}
+                  className="w-[30px] h-auto mr-2"
+                />
+                <div className="flex flex-col">
+                  <div>{option?.name}</div>
+                </div>
+              </Box>
+            )}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                label=""
+                className="outline-none flex justify-between"
+                inputProps={{
+                  ...params.inputProps,
+                  autoComplete: "new-password",
+                }}
+              />
+            )}
+          />
+        </div>
+
+        {/* Map function for countries */}
+        {/* <div className="flex flex-col gap-6">
+          <p className="font-bold text-xl text-[#02347D]">
+            Or select a country by clicking on a button
+          </p>
+          <div className="flex max-w-full overflow-x-auto">
+            {countries?.map((country: Country, index: number) => (
               <div
                 key={index}
                 className={`p-2 flex justify-start cursor-pointer`}
                 onClick={() =>
-                  handleCountryClick(country?.countryId, country?.name)
+                  handleCountryChange(null, country)
                 }
               >
                 <div
-                  className={`${selectedCountry === country?.name
+                  className={`${selectedCountry?.name === country?.name
                     ? "border-2 border-neutral-600 bg-green-100"
                     : "border-2 border-[#E34731]"
-                    } rounded-[24px] overflow-hidden text-center mx-2 flex p-2 px-5 w-max`}
+                    } rounded-[24px] overflow-hidden text-center md:mx-2 flex md:p-2 p-1 px-3 md:px-5 w-max`}
                 >
                   <p className="m-2">{country?.name}</p>
                   <img
@@ -115,13 +170,13 @@ const CountryTab: React.FC<{
               </div>
             ))}
           </div>
-        </div>
+        </div> */}
 
+        {/* Autocomplete for selecting cities */}
         <div className="flex flex-col gap-6">
           <p className="font-bold text-xl text-[#02347D]">
             Select a city of your choice (Optional)
           </p>
-          {/* Autocomplete for selecting cities */}
           <Autocomplete
             id="city-select-demo"
             options={cities || []}
@@ -129,9 +184,9 @@ const CountryTab: React.FC<{
             disableClearable={!selectedCity}
             value={selectedCity}
             onChange={handleCityChange}
-            getOptionLabel={(option: any) => option?.name}
-            className="mx-auto w-[60%] rounded-10 outline-none"
-            renderOption={(props, option: any) => (
+            getOptionLabel={(option: City) => option?.name}
+            className="sm:mr-auto sm:w-[60%] w-[100%] rounded-10 outline-none"
+            renderOption={(props, option: City) => (
               <Box
                 component="li"
                 className="outline-none"

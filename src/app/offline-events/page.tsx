@@ -1,10 +1,10 @@
 import AboutConference from '@/components/offline-events/AboutConference'
 import ConferenceSchedule from '@/components/offline-events/ConferenceSchedule'
 import ContactUs from '@/components/offline-events/ContactUs'
-import Footer from '@/components/offline-events/Footer'
 import NavBar from '@/components/offline-events/NavBar'
 import OfflineEvent from '@/components/offline-events/OfflineEvent'
 import Speakers from '@/components/offline-events/Speakers'
+import Footer from '@/components/webinars/Footer'
 import React from 'react'
 
 export default function page() {

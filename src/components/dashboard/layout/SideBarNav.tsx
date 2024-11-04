@@ -8,6 +8,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { AppBar, Toolbar, IconButton, Drawer, List, ListItem, ListItemIcon, ListItemText, Box } from '@mui/material';
 import MenuIcon from '@mui/icons-material/Menu'; // MUI menu icon
 import { logOut } from '@/utils';
+import HomeIcon from '../../../../public/image/Home.svg'
 
 export default function SideBarNav({ children }: { children: React.ReactNode }) {
     const [userRole, setUserRole] = useState('User');
@@ -60,7 +61,7 @@ export default function SideBarNav({ children }: { children: React.ReactNode }) 
                             {sideBarRoute
                                 .filter(({ roles }) => roles.includes(userRole))
                                 .map((route, idx) => (
-                                    <ListItem button key={idx} onClick={() => {
+                                    <ListItem key={idx} onClick={() => {
                                         if (route.name === "Log Out") {
                                             logOut()
                                         } else {
@@ -86,6 +87,7 @@ export default function SideBarNav({ children }: { children: React.ReactNode }) 
             <div className="hidden lg:flex fixed top-6 bottom-6 w-56 flex-col justify-between items-center px-10 py-12 rounded-3xl text-[#FFFFFF80]"
                 style={{ background: "linear-gradient(180deg, #390342 0%, #021339 100%)", marginLeft: "32px" }}>
                 <div className='flex gap-10 flex-col'>
+                    <div className='flex gap-2 -mx-6 pl-2 cursor-pointer' onClick={() => router.push('/')}><Image src={HomeIcon} alt='home-icon' />Back to Homepage</div>
                     <div className='w-32 h-32 rounded-[32px] bg-white flex justify-center items-center'>
                         <Image src={Logo} alt='logo' />
                     </div>
@@ -93,14 +95,16 @@ export default function SideBarNav({ children }: { children: React.ReactNode }) 
                         {sideBarRoute
                             .filter(({ roles }) => roles.includes(userRole))
                             .map((route, idx) => (
-                                <button
-                                    key={idx}
-                                    className={`flex items-center gap-2 hover:text-white ${pathName === route.path ? 'text-white' : ''}`}
-                                    onClick={() => router.push(route.path)}
-                                >
-                                    <Image src={route.icon} alt='icons' width={20} height={20} className='text-[#FFFFFF80]' />
-                                    {route.name}
-                                </button>
+                                route.name !== 'Log Out' && (
+                                    <button
+                                        key={idx}
+                                        className={`flex items-center gap-2 hover:text-white ${pathName === route.path ? 'text-white' : ''}`}
+                                        onClick={() => router.push(route.path)}
+                                    >
+                                        <Image src={route.icon} alt='icons' width={20} height={20} className='text-[#FFFFFF80]' />
+                                        {route.name}
+                                    </button>
+                                )
                             ))}
                     </div>
                 </div>

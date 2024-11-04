@@ -72,7 +72,7 @@ export default function ImpactNumbers() {
                     />
                 </div>
             </div>
-            <div className='flex justify-center w-full gap-6 flex-col items-center text-center xl:hidden lg:hidden' ref={sectionRefMobile}>
+            <div className='flex justify-center w-full gap-6 flex-col items-center text-center xl:hidden lg:hidden px-4' ref={sectionRefMobile}>
                 <div className='flex w-full justify-between items-center wow animate__animated animate__fadeInUp'>
                     <RatingSection
                         number={impactData[0].number}

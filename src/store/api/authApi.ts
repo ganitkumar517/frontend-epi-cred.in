@@ -28,8 +28,22 @@ export const authApi = createApi({
                 url: '/refer/refer-new-user',
                 body,
             }),
-        })
+        }),
+        forgotPassword: builder.mutation({
+            query: (body) => ({
+                method: 'post',
+                url: '/auth/send-resert-password-link',
+                body
+            }),
+        }),
+        createPassword: builder.mutation({
+            query: (body) => ({
+                method: 'post',
+                url: '/auth/resert-password',
+                body
+            })
+        }),
     }),
 });
 
-export const { useLoginMutation, useSignupMutation, useReferUserMutation } = authApi;
+export const { useLoginMutation, useSignupMutation, useReferUserMutation, useForgotPasswordMutation, useCreatePasswordMutation } = authApi;

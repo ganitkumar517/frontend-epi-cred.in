@@ -531,6 +531,15 @@ export const toolCategory = {
             "description": "Convert between different time zones easily.",
             "navigate": "/time-zone-converter"
         },
+        "Weather Abroad": {
+            "id": 1,
+            "toolName": "Weather Abroad",
+            "screenshotImage": "time_zone_converter_screenshot.png",
+            "styleClassName": "Weather Abroad",
+            "icon": "/tools/our-tools/weather.svg",
+            "description": "Convert between different time zones easily.",
+            "navigate": "/Weather-Abroad"
+        },
         "Budget Calculator": {
             "id": 2,
             "toolName": "Budget Calculator",
@@ -557,7 +566,7 @@ export const textSequenceLandingPage = [
     1000,
     'with zero hidden charges',
     1000,
-    'with best interest upto 9.75%',
+    'with best interest upto 9.2%',
     1000,
     'without collateral',
     1000,

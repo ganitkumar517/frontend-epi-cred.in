@@ -21,6 +21,7 @@ import TransportationTab from "./TransportationTab";
 import MiscellaneousTab from "./MiscellaneousTab";
 import FinalTab from "./FinalTab";
 import { useCalculateCostMutation } from "@/store/api/toolsApi";
+import MobileCalculatorDialogue from "./MobileCalculatorDialogue";
 
 const ColorlibConnector = styled(StepConnector)(({ theme }) => ({
   [`&.${stepConnectorClasses.alternativeLabel}`]: {
@@ -137,8 +138,6 @@ export default function Wizard() {
 
   React.useEffect(() => {
     if (payload && payload !== null) {
-      console.log("location", location)
-      console.log("payload", payload)
       calculateCost({ ...location, ...payload })
         .then((res: any) => {
           setCostData(res?.data);
@@ -171,31 +170,34 @@ export default function Wizard() {
   };
 
   return (
-    <div className="bg-white py-14 pr-40 ml-28 mr-12">
+    <div className="bg-white py-14 lg:pr-40  xl:ml-28 md:ml-20  ml-5  lg:ml-12 mr-12">
       <Stack sx={{ width: "100%" }} spacing={4}>
-        <Stepper
-          alternativeLabel
-          activeStep={activeStep}
-          connector={<ColorlibConnector />}
-        >
-          {steps.map((label, index) => (
-            <Step key={label} onClick={() => handleStep(index)}>
-              <StepLabel
-                StepIconComponent={ColorlibStepIcon}
-                style={{
-                  color:
-                    activeStep === index
-                      ? "rgb(233,64,87)"
-                      : "rgba(0, 0, 0, 0.649)",
-                  cursor: "pointer",
-                }}
-              >
-                {label}
-              </StepLabel>
-            </Step>
-          ))}
-        </Stepper>
-        <div className="px-24">
+        <div className="md:w-[600px] xl:w-full lg:w-[750px]  hidden sm:block ">
+
+          <Stepper
+            alternativeLabel
+            activeStep={activeStep}
+            connector={<ColorlibConnector />}
+          >
+            {steps.map((label, index) => (
+              <Step key={label} onClick={() => handleStep(index)}>
+                <StepLabel
+                  StepIconComponent={ColorlibStepIcon}
+                  style={{
+                    color:
+                      activeStep === index
+                        ? "rgb(233,64,87)"
+                        : "rgba(0, 0, 0, 0.649)",
+                    cursor: "pointer",
+                  }}
+                >
+                  {label}
+                </StepLabel>
+              </Step>
+            ))}
+          </Stepper>
+        </div>
+        <div className="lg:px-20 pl-9 sm:px-12 md:pl-0">
           <StepContent
             step={activeStep}
             setPayload={setPayload}
@@ -203,27 +205,33 @@ export default function Wizard() {
             setLocation={setLocation}
           />
         </div>
-        <Stack direction="row" spacing={2} className="px-24 pt-20">
-          <Button
-            color="inherit"
-            onClick={handleBack}
-            variant="outlined"
-            className={`border border-gradient rounded-10 text-gradient text-gradient ${activeStep === 0 ? "hidden" : ""
-              }`}
-          >
-            <ArrowLeftIcon />
-          </Button>
-          <Button
-            variant="contained"
-            color="primary"
-            onClick={handleNext}
-            // disabled={activeStep === steps.length - 1}
-            className="shin bg-custom-effect  rounded-10 flex items-center gap-2 py-2 px-5"
-          >
-            {activeStep === steps.length - 1 ? "Apply For Loan " : "Next"}
-            <ArrowRightIcon />
-          </Button>
-        </Stack>
+        <div className="lg:hidden block">
+          < MobileCalculatorDialogue costData={costData?.data} activeStep={activeStep} handleBack={handleBack} handleNext={handleNext} steps={steps} step={0} />
+        </div>
+        <div className="hidden lg:block">
+          <Stack direction="row" spacing={2} className="lg:px-24 pt-20 lg:flex hidden  flex-col justify-center items-center lg:justify-start">
+            <button
+              color="inherit"
+              onClick={handleBack}
+
+              className={`border border-gradient rounded-10 py-1 px-5   ${activeStep === 0 ? "hidden" : ""
+                }`}
+            >
+              <ArrowLeftIcon className='text-gradient' />
+            </button>
+            <Button
+              disabled={!location?.cityName}
+              variant="contained"
+              color="primary"
+              onClick={handleNext}
+              // disabled={activeStep === steps.length - 1}
+              className="shin bg-custom-effect  rounded-10 flex items-center gap-2 py-2 px-5"
+            >
+              {activeStep === steps.length - 1 ? "Apply For Loan " : "Next"}
+              <ArrowRightIcon />
+            </Button>
+          </Stack>
+        </div>
       </Stack>
     </div>
   );

@@ -25,15 +25,16 @@ export default function Page() {
     // const containerClass =
     //   "container " + (type === "signUp" ? "right-panel-active" : "");
     return (
-        <div className="h-screen md:h-full w-full flex justify-center  items-center absolute top-0 bottom-0 left-0 right-0"
+        <div className="h-screen md:h-full w-full flex justify-center  items-center fixed top-0 bottom-0 left-0 right-0"
             style={{
                 backgroundImage: "url('/image/background-gradient.svg')",
+                backgroundSize: 'contain'
             }}  >
             {type === 'signIn' ?
                 <SignInForm showForgotPassword={showForgotPassword} setShowForgotPassword={setForgotPassword} />
                 : type === 'signUp' ? <SignUpForm setType={setType} /> : ''
             }
-            <div className="absolute z-[500] bottom-20 left-1/4 md:left-1/3 md:-translate-x-1 transform -translate-x-1/4">
+            <div className="absolute z-[500] top-0 left-1/4 md:left-1/3 md:-translate-x-1 transform -translate-x-1/4">
                 {!showForgotPassword && <ColorModeToggle type={type} setType={setType} />}
             </div>
         </div>

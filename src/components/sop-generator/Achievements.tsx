@@ -50,7 +50,7 @@ const Achievements = () => {
           type="text"
           value={inputValue}
           onChange={(e) => setInputValue(e.target.value)}
-          placeholder="Eg: Created a web app to predict traffic."
+          placeholder="Eg: Got 1st rank in Inter College Hackathon."
           className="p-2 w-[750px] h-[50px] border border-[#E6E6E6] rounded-xl "
           
         />

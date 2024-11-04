@@ -9,7 +9,6 @@ const ExtraCurricular = ({ onNext, onPrevious }: { onNext: () => void, onPreviou
   
   const [clubDetails, setClubDetails] = useState({
     organizationName: '',
-    clubDescription: '',
     role:'',
     responsibility: '',
   });
@@ -25,7 +24,6 @@ const ExtraCurricular = ({ onNext, onPrevious }: { onNext: () => void, onPreviou
     setCurricular([...curricular, { ...clubDetails }]);
     setClubDetails({
       organizationName: '',
-      clubDescription: '',
       role:'',
       responsibility: '',
     });
@@ -41,7 +39,7 @@ const ExtraCurricular = ({ onNext, onPrevious }: { onNext: () => void, onPreviou
     <div className='py-16'>
        <div className='flex justify-center items-center gap-24 '>
                 <h1 className='text-4xl text-[#020238] font-bold'>Extra Curricular </h1>
-                <p className='text-[#DA00FF] text-base pl-12 pt-2 font-semibold'>Step 4 <span className='text-[#E6E6E6]'> of 4</span> </p>
+                <p className='text-[#DA00FF] text-base pl-12 pt-2 font-semibold'>Step 6 <span className='text-[#E6E6E6]'> of 10</span> </p>
         </div>
         {curricular.map((exp, expIndex) => (
         <form key={expIndex} className='flex justify-center gap-24 py-6 ml-12 mt-8 w-[900px] rounded-2xl' style={{ boxShadow: '0px 8px 32px 0px rgba(68, 121, 206, 0.16)' }}>
@@ -52,10 +50,6 @@ const ExtraCurricular = ({ onNext, onPrevious }: { onNext: () => void, onPreviou
                 <Image src={Delete} alt="delete" className="mb-2 ml-12 cursor-pointer" onClick={() => deleteCurricular(expIndex)} />
               </div>
               <p className="bg-gray-50 items-center pt-3 pl-2 border border-gray-300 text-[#3A3A3A] text-base block w-[750px] h-[50px] outline-none px-2 rounded-2xl">{exp.organizationName}</p>
-            </div>
-            <div>
-              <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Organization/Club Description</label>
-              <p className="bg-gray-50 pt-3 border border-gray-300 text-[#3A3A3A] text-base block w-[750px] h-[50px] outline-none px-2 rounded-2xl">{exp.clubDescription}</p>
             </div>
             <div className=''>
               <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Your Role</label>
@@ -72,13 +66,12 @@ const ExtraCurricular = ({ onNext, onPrevious }: { onNext: () => void, onPreviou
             <div className='flex flex-col gap-6 py-4'>
             <div>
                 <div  className="flex justify-between items-center ">
-                <label  className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Organization/Club Name</label>
+                <label  className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Have you been involved in extracurricular activities? <span className='text-red-700'>*</span></label>
         <Image
                 src={Delete}
                 alt="delete"
                 onClick={() => setClubDetails({
                   organizationName: '',
-                  clubDescription: '',
                   role:'',
                   responsibility: '',
                 })}
@@ -86,11 +79,15 @@ const ExtraCurricular = ({ onNext, onPrevious }: { onNext: () => void, onPreviou
                 />
                 </div>
 
-                <input type="text" name='organizationName' placeholder='Eg: Amazon' value={clubDetails.organizationName} onChange={handleClubChange} className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base  block w-[750px] h-[50px] outline-none px-2 rounded-2xl "  required />
+                <select className=" border border-gray-300 text-[#969696] text-base block w-[735px] h-[50px] outline-none px-2 rounded-2xl">
+                <option selected>Select Yes/No</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+                </select>
             </div>
             <div>
-                <label  className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Organization/Club Description</label>
-                <input type="text" name='clubDescription' placeholder='Eg: One of the largest e commerce websites in the world.' value={clubDetails.clubDescription} onChange={handleClubChange} className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base rounded-2xl block w-[750px] h-[50px] outline-none px-2 "  required />
+                <label  className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Organization/Club Name</label>
+                <input type="text" name='organizationName' placeholder='Eg: Google Developers.' value={clubDetails.organizationName} onChange={handleClubChange} className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base rounded-2xl block w-[750px] h-[50px] outline-none px-2 "  required />
             </div>
             <div>
                 <label  className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Your Role</label>

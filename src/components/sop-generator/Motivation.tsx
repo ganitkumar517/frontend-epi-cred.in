@@ -1,0 +1,92 @@
+'use client';
+
+import React, { useState } from 'react';
+import AddIcon from '@mui/icons-material/Add';
+import Delete from '../../../public/tools/delete.svg';
+import Image from 'next/image';
+
+const Motivation = ({ onNext, onPrevious }: { onNext: () => void, onPrevious: () => void }) => {
+  const [programOption, setProgramOption] = useState<string>('');
+  const [universityOption, setUniversityOption] = useState<string>('');
+  const [programInput, setProgramInput] = useState<string>('');
+  const [universityInput, setUniversityInput] = useState<string>('');
+
+  return (
+    <div className='py-16'>
+      <div className='flex justify-center items-center gap-24 '>
+        <h1 className='text-4xl text-[#020238] font-bold'>Motivation for the Program</h1>
+        <p className='text-[#DA00FF] text-base pl-12 pt-3 font-semibold'>Step 8 <span className='text-[#E6E6E6]'>of 10</span></p>
+      </div>
+      
+      <div className="py-7 rounded-2xl w-[900px] ml-12 mt-8 px-14" style={{ boxShadow: '0px 8px 32px 0px rgba(68, 121, 206, 0.16)'}}>
+        <div className='py-5'>
+          <label className="block mb-6 text-base font-sarabun font-semibold text-[#02347D]">Why did you choose this program?<span className='text-red-700'>*</span></label>
+          <select
+            value={programOption}
+            onChange={(e) => setProgramOption(e.target.value)}
+            className="border border-gray-300 text-[#969696] text-base block w-[750px] h-[50px] outline-none px-2 rounded-2xl"
+          >
+            <option value="">Select an option</option>
+            <option value="Career">Career opportunities</option>
+            <option value="Passion">Passion for the subject</option>
+            <option value="Research">Research interests</option>
+            <option value="Other">Other (explain below)</option>
+          </select>
+        </div>
+
+        {programOption === 'Other' && (
+          <div className="flex gap-3 mb-4">
+            <input
+              type="text"
+              value={programInput}
+              onChange={(e) => setProgramInput(e.target.value)}
+              placeholder="Explain your reason for choosing this program."
+              className="p-2 w-[750px] h-[50px] border border-[#E6E6E6] rounded-xl"
+            />
+          </div>
+        )}
+        
+        <div className='py-5'>
+          <label className="block mb-6 text-base font-sarabun font-semibold text-[#02347D]">Why This University?<span className='text-red-700'>*</span></label>
+          <select
+            value={universityOption}
+            onChange={(e) => setUniversityOption(e.target.value)}
+            className="border border-gray-300 text-[#969696] text-base block w-[750px] h-[50px] outline-none px-2 rounded-2xl"
+          >
+            <option value="">Select an option</option>
+            <option value="Faculty">Faculty</option>
+            <option value="Reputation">Reputation</option>
+            <option value="Location">Location</option>
+            <option value="Research Opportunities">Research Opportunities</option>
+            <option value="Other">Other (explain below)</option>
+          </select>
+        </div>
+
+        {universityOption === 'Other' && (
+          <div className="flex gap-3 mb-4">
+            <input
+              type="text"
+              value={universityInput}
+              onChange={(e) => setUniversityInput(e.target.value)}
+              placeholder="Explain your motivation for choosing this university."
+              className="p-2 w-[750px] h-[50px] border border-[#E6E6E6] rounded-xl"
+            />
+          </div>
+        )}
+      </div>
+
+      <div className="flex justify-between mt-8 px-32">
+        <button className="shin bg-white border-gradient p-2 w-[180px] rounded-10 text-linear-gradient font-bold hover:scale-105 transition-custom" onClick={onPrevious}>
+          <div className="text-gradient">Previous</div>
+        </button>
+        <button  className="shin bg-custom-effect p-2 w-[180px] rounded-10 text-white font-bold hover:scale-105 transition-custom"
+        onClick={onNext}
+        >
+          Next
+        </button>
+      </div>
+    </div>
+  );
+};
+
+export default Motivation;

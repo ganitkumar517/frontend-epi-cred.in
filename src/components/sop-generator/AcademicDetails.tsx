@@ -5,18 +5,18 @@ import Achievements from './Achievements'
 const AcademicDetails = ({ onNext, onPrevious }: { onNext: () => void, onPrevious: () => void }) => {
   return (
     <div className='py-16'>
-       <div className='flex justify-center items-center gap-24 '>
-                <h1 className='text-4xl text-[#020238] font-bold'>Academic Details</h1>
-                <p className='text-[#DA00FF] text-base pl-12 pt-2 font-semibold'>Step 2 <span className='text-[#E6E6E6]'>of 4</span> </p>
+       <div className='flex justify-center items-center  '>
+                <h1 className='text-4xl text-[#020238] font-bold'>Academic Background</h1>
         </div>
+                <p className='text-[#DA00FF] text-base flex justify-end py-6 pr-3 font-semibold'>Step 2 <span className='text-[#E6E6E6] px-1'>of 4</span> </p>
         <form className='flex justify-center gap-24 py-6 ml-12  mt-8  w-[900px] rounded-2xl' style={{ boxShadow: '0px 8px 32px 0px rgba(68, 121, 206, 0.16)'}}>
             <div className='flex flex-col gap-6 py-4'>
             <div>
-                <label  className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Highest Education*</label>
+                <label  className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Highest Education<span className='text-red-700'>*</span></label>
                 <input type="text" id="first_name" className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base  block w-[350px] h-[50px] outline-none px-2 rounded-2xl "  required />
             </div>
             <div>
-                <label  className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Field of Study*</label>
+                <label  className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Field of Study<span className='text-red-700'>*</span></label>
                 <input type="text" id="first_name" className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base rounded-2xl block w-[350px] h-[50px] outline-none px-2 "  required />
             </div>
             <div>
@@ -26,18 +26,18 @@ const AcademicDetails = ({ onNext, onPrevious }: { onNext: () => void, onPreviou
             </div>
             <div className='flex flex-col gap-6 py-4'>
             <div>
-                <label  className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">University/College Name*</label>
+                <label  className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">University/College Name<span className='text-red-700'>*</span></label>
                 <input type="text" id="first_name" className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base rounded-2xl block w-[350px] h-[50px] outline-none px-2 "  required />
             </div>
             <div>
-                <label  className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">GPA*</label>
+                <label  className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">GPA<span className='text-red-700'>*</span></label>
                 <input type="text" id="first_name" className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base rounded-2xl block w-[350px] h-[50px] outline-none px-2 "  required />
             </div>
             </div>
         </form>
-        <div className='py-10'>
+        {/* <div className='py-10'>
             <Projects/>
-        </div>
+        </div> */}
         <div className='py-3'>
             <Achievements/>
         </div>

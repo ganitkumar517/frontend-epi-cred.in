@@ -9,18 +9,17 @@ const page = () => {
   return (
     <div>
       <Nav>
-        <Banner/>
-        <div className='flex '>
-            <div className='w-2/3 '><Steps/></div>
-            <div className='w-1/3'> <YourSop/></div>
+        <Banner />
+        <div className='flex justify-center'>
+          <div className='mx-auto'><Steps /></div>
         </div>
-        <Footer/>
+        <Footer />
       </Nav>
     </div>
   )
 }
 
 export default page
-            
-            
-           
+
+
+

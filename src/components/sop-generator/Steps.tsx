@@ -19,7 +19,8 @@ const Steps = () => {
   const searchParams = useSearchParams();
   const stepParam = searchParams.get("step");
   const [currentStep, setCurrentStep] = useState<number>(1);
-
+  const [data, setData] = useState({});
+  console.log(data, "data")
   useEffect(() => {
     if (stepParam) {
       const parsedStep = parseInt(stepParam, 10);
@@ -45,23 +46,25 @@ const Steps = () => {
   const renderStepComponent = () => {
     switch (currentStep) {
       case 1:
-        return <University onNext={handleNextStep} />;
+        return <University onNext={handleNextStep} setData={setData} />;
       case 2:
         return (
           <AcademicDetails
             onNext={handleNextStep}
             onPrevious={handlePreviousStep}
+            setData={setData}
           />
         );
       case 3:
         return (
-          <Projects onNext={handleNextStep} onPrevious={handlePreviousStep} />
+          <Projects onNext={handleNextStep} onPrevious={handlePreviousStep} setData={setData} />
         );
       case 4:
         return (
           <FinancialBackground
             onNext={handleNextStep}
             onPrevious={handlePreviousStep}
+            setData={setData}
           />
         );
 
@@ -70,6 +73,7 @@ const Steps = () => {
           <WorkExperience
             onNext={handleNextStep}
             onPrevious={handlePreviousStep}
+            setData={setData}
           />
         );
       case 6:
@@ -77,6 +81,7 @@ const Steps = () => {
           <ExtraCurricular
             onNext={handleNextStep}
             onPrevious={handlePreviousStep}
+            setData={setData}
           />
         );
       case 7:
@@ -84,26 +89,27 @@ const Steps = () => {
           <CommunityService
             onNext={handleNextStep}
             onPrevious={handlePreviousStep}
+            setData={setData}
           />
         );
       case 8:
         return (
-          <Motivation onNext={handleNextStep} onPrevious={handlePreviousStep} />
+          <Motivation onNext={handleNextStep} onPrevious={handlePreviousStep} setData={setData} />
         );
       case 9:
         return (
-          <Program onNext={handleNextStep} onPrevious={handlePreviousStep} />
+          <Program onNext={handleNextStep} onPrevious={handlePreviousStep} setData={setData} />
         );
-        case 10:
-            return (
-              <FutureGoals onPrevious={handlePreviousStep} />
-            );
+      case 10:
+        return (
+          <FutureGoals onPrevious={handlePreviousStep} setData={setData} />
+        );
       default:
-        return <University onNext={handleNextStep} />;
+        return <University onNext={handleNextStep} setData={setData} />;
     }
   };
 
-  return <div>{renderStepComponent()}</div>;
+  return <div id='sop-generator'>{renderStepComponent()}</div>;
 };
 
 export default Steps;

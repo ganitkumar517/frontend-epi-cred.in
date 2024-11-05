@@ -1,54 +1,111 @@
-import React from 'react'
+import React from 'react';
+import { TextField, Button } from '@mui/material';
+import { useFormik } from 'formik';
+import * as Yup from 'yup';
 
+const validationSchema = Yup.object({
+  fullName: Yup.string().required('Full Name is required'),
+  email: Yup.string().email('Invalid email format').required('Email is required'),
+  country: Yup.string().required('Country is required'),
+  university: Yup.string().required('University/College Name is required'),
+  program: Yup.string().required('Program Name is required'),
+});
 
-const University = ({ onNext }: { onNext: () => void }) => {
+const University = ({ onNext, setData }: { onNext: () => void, setData: any }) => {
+  const formik = useFormik({
+    initialValues: {
+      fullName: '',
+      email: '',
+      country: '',
+      university: '',
+      program: '',
+    },
+    validationSchema,
+    onSubmit: (values) => {
+      setData((prev: any) => ({
+        ...prev,
+        personalDetails: { ...values }
+      }))
+      onNext();
+    },
+  });
+
   return (
-    <div className='flex flex-col  py-16 pl-80 '>
-        <div className='' >
-        
-            <div className='flex gap-2'>
-                <h1 className='text-4xl text-[#020238] font-bold'> Personal & Program Information</h1>
-            </div>
-       
-            <p className='text-[#DA00FF] text-base flex justify-end pr-4 py-6 font-semibold'>Step 1 <span className='text-[#E6E6E6] px-1'> of 4</span> </p>
-        <form className='flex flex-col gap-6 py-8'>
-            <div>
-              <label  className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Your Full Name</label>
-              <input type="text" id="full_name" placeholder='Enter your full name' className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base rounded-lg block w-[350px] h-[50px] outline-none px-2 "  required />
-            </div>
-            <div>
-              <label  className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Your Email</label>
-              <input type="text" id="Email" placeholder='Enter your email here' className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base rounded-lg block w-[350px] h-[50px] outline-none px-2 "  required />
-            </div>
-            <div>
-              <label  className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Country</label>
-              <input type="text" id="Country" placeholder='Enter country where you going' className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base rounded-lg block w-[350px] h-[50px] outline-none px-2 "  required />
-            </div>
-            <div>
-              <label  className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">University/College Name</label>
-              <input type="text" id="University" placeholder='Enter your desired college name' className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base rounded-lg block w-[350px] h-[50px] outline-none px-2 "  required />
-            </div>
-            <div>
-              <label  className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Program Name</label>
-              <input type="text" id="Program" placeholder='Enter the name of your program' className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base rounded-lg block w-[350px] h-[50px] outline-none px-2 "  required />
-            </div>
+    <div className="flex flex-col py-8 px-4 md:px-32 " >
+      <div>
+        <h1 className="text-3xl md:text-4xl text-[#020238] font-bold">Personal & Program Information</h1>
+        <p className="text-[#DA00FF] text-base md:text-lg flex justify-end py-4 font-semibold">
+          Step 1 <span className="text-[#E6E6E6] px-1"> of 4</span>
+        </p>
+        <form onSubmit={formik.handleSubmit} className="flex flex-col gap-6 py-4">
+          <div className='h-20'>
+            <TextField
+              fullWidth
+              label="Your Full Name"
+              variant="outlined"
+              className='rounded-lg'
+              {...formik.getFieldProps('fullName')}
+              error={formik.touched.fullName && Boolean(formik.errors.fullName)}
+              helperText={formik.touched.fullName && formik.errors.fullName}
+            />
+          </div>
+          <div className='h-20'>
+            <TextField
+              fullWidth
+              label="Your Email"
+              variant="outlined"
+              {...formik.getFieldProps('email')}
+              error={formik.touched.email && Boolean(formik.errors.email)}
+              helperText={formik.touched.email && formik.errors.email}
+            />
+          </div>
+          <div className='h-20'>
+            <TextField
+              fullWidth
+              label="Country"
+              variant="outlined"
+              {...formik.getFieldProps('country')}
+              error={formik.touched.country && Boolean(formik.errors.country)}
+              helperText={formik.touched.country && formik.errors.country}
+            />
+          </div>
+          <div className='h-20'>
+            <TextField
+              fullWidth
+              label="University/College Name"
+              variant="outlined"
+              {...formik.getFieldProps('university')}
+              error={formik.touched.university && Boolean(formik.errors.university)}
+              helperText={formik.touched.university && formik.errors.university}
+            />
+          </div>
+          <div className='h-20'>
+            <TextField
+              fullWidth
+              label="Program Name"
+              variant="outlined"
+              {...formik.getFieldProps('program')}
+              error={formik.touched.program && Boolean(formik.errors.program)}
+              helperText={formik.touched.program && formik.errors.program}
+            />
+          </div>
+          <div className="flex justify-center mt-4">
+            <button
+              type="submit"
+              color="primary"
+              className="shin bg-custom-effect text-white p-2 w-full rounded-lg mt-4 font-bold hover:scale-105 transition-custom"
+            >
+              Next
+            </button>
+          </div>
         </form>
-        </div>
-        <div className='flex justify-center items-center '>
-        <button
-                className="shin bg-custom-effect p-2 w-[180px] rounded-10 mt-6 text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom"
-                 onClick={onNext}
-               >
-                 Next
-               </button>
-        </div>
+      </div>
+      <style>{`
+      #sop-generator .MuiInputBase-root.MuiOutlinedInput-root{
+      border-radius: 16px;
+      }`}</style>
     </div>
-  )
-}
+  );
+};
 
-export default University
-
-
-
-
-      
+export default University;

@@ -1,8 +1,15 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 
-const FutureGoals = ({ onPrevious }: { onPrevious: () => void }) => {
+const FutureGoals = ({ onPrevious, setData }: { onPrevious: () => void, setData: any }) => {
+  const [selectedGoal, setSelectedGoal] = useState<string>(''); // State for the selected career goal
+
+  // Update the selected goal when the user selects a different option
+  const handleSelectChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
+    setSelectedGoal(event.target.value);
+  };
+
   return (
     <div className="py-16">
       <div className="flex justify-center items-center gap-24 ">
@@ -12,7 +19,7 @@ const FutureGoals = ({ onPrevious }: { onPrevious: () => void }) => {
         </p>
       </div>
       <div
-        className=" py-7 rounded-2xl w-[900px] ml-12  mt-8 px-14"
+        className="py-7 rounded-2xl w-[900px] ml-12 mt-8 px-14"
         style={{ boxShadow: "0px 8px 32px 0px rgba(68, 121, 206, 0.16)" }}
       >
         <div className="py-5 ">
@@ -20,8 +27,12 @@ const FutureGoals = ({ onPrevious }: { onPrevious: () => void }) => {
             What are your career goals after completing this program?
             <span className="text-red-700">*</span>{" "}
           </label>
-          <select className=" border border-gray-300 text-[#969696] text-base block w-[735px] h-[50px] outline-none px-2 rounded-2xl">
-            <option selected>Select an option</option>
+          <select
+            value={selectedGoal} // Bind the select to the state
+            onChange={handleSelectChange} // Handle changes to the select
+            className="border border-gray-300 text-[#969696] text-base block w-[735px] h-[50px] outline-none px-2 rounded-2xl"
+          >
+            <option value="">Select an option</option> {/* Updated to make the option empty */}
             <option value="Research">Research</option>
             <option value="Industry">Industry</option>
             <option value="Academics">Academics</option>
@@ -36,7 +47,15 @@ const FutureGoals = ({ onPrevious }: { onPrevious: () => void }) => {
         >
           <div className="text-gradient">Previous</div>
         </button>
-        <button className="shin bg-custom-effect p-2 w-[180px] rounded-10 text-white font-bold hover:scale-105 transition-custom">
+        <button
+          className="shin bg-custom-effect p-2 w-[180px] rounded-10 text-white font-bold hover:scale-105 transition-custom"
+          onClick={() => {
+            setData((prevData: any) => ({
+              ...prevData,
+              careerGoal: selectedGoal,
+            }));
+          }}
+        >
           Submit
         </button>
       </div>

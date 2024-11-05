@@ -1,68 +1,139 @@
-import React from 'react'
-import Projects from './Projects'
-import Achievements from './Achievements'
+import React from 'react';
+import { TextField, Button, MenuItem, Select, InputLabel, FormControl, FormHelperText } from '@mui/material';
+import { useFormik } from 'formik';
+import * as Yup from 'yup';
+import Achievements from './Achievements';
 
-const AcademicDetails = ({ onNext, onPrevious }: { onNext: () => void, onPrevious: () => void }) => {
+const validationSchema = Yup.object({
+  highestEducation: Yup.string().required('Highest Education is required'),
+  fieldOfStudy: Yup.string().required('Field of Study is required'),
+  university: Yup.string().required('University/College Name is required'),
+  gpa: Yup.number().required('GPA is required').min(0, 'GPA must be a positive number').max(4, 'GPA cannot exceed 4'),
+});
+
+const AcademicDetails = ({ onNext, onPrevious, setData }: { onNext: () => void, onPrevious: () => void, setData: any }) => {
+  const formik = useFormik({
+    initialValues: {
+      highestEducation: '',
+      fieldOfStudy: '',
+      relevantCourses: '',
+      university: '',
+      gpa: '',
+    },
+    validationSchema,
+    onSubmit: (values) => {
+      setData((prev: any) => ({
+        ...prev,
+        AcademicDetails: { ...values }
+      }))
+      onNext();
+    },
+  });
+
   return (
-    <div className='py-16'>
-       <div className='flex justify-center items-center  '>
-                <h1 className='text-4xl text-[#020238] font-bold'>Academic Background</h1>
-        </div>
-                <p className='text-[#DA00FF] text-base flex justify-end py-6 pr-3 font-semibold'>Step 2 <span className='text-[#E6E6E6] px-1'>of 4</span> </p>
-        <form className='flex justify-center gap-24 py-6 ml-12  mt-8  w-[900px] rounded-2xl' style={{ boxShadow: '0px 8px 32px 0px rgba(68, 121, 206, 0.16)'}}>
-            <div className='flex flex-col gap-6 py-4'>
-            <div>
-                <label  className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Highest Education<span className='text-red-700'>*</span></label>
-                <select  className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base  block w-[350px] h-[50px] outline-none px-2 rounded-2xl "  required >
-                 <option>High School</option>
-                  <option>Bachelor's</option>
-                  <option>Mater's</option>
-                  <option>Doctorate(Ph.d)</option>
-                  <option>Other Professional Degree</option>
-                </select>
-            </div>
-            <div>
-                <label  className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Field of Study<span className='text-red-700'>*</span></label>
-                <input type="text" id="first_name" className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base rounded-2xl block w-[350px] h-[50px] outline-none px-2 "  required />
-            </div>
-            <div>
-                <label  className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Relevant Courses</label>
-                <input type="text" id="first_name" className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base rounded-2xl block w-[350px] h-[50px] outline-none px-2 "  required />
-            </div>
-            </div>
-            <div className='flex flex-col gap-6 py-4'>
-            <div>
-                <label  className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">University/College Name<span className='text-red-700'>*</span></label>
-                <input type="text" id="first_name" className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base rounded-2xl block w-[350px] h-[50px] outline-none px-2 "  required />
-            </div>
-            <div>
-                <label  className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">GPA<span className='text-red-700'>*</span></label>
-                <input type="text" id="first_name" className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base rounded-2xl block w-[350px] h-[50px] outline-none px-2 "  required />
-            </div>
-            </div>
-        </form>
-        {/* <div className='py-10'>
-            <Projects/>
-        </div> */}
-        <div className='py-3'>
-            <Achievements/>
-        </div>
-        <div className="flex justify-between px-32 mt-12">
-        <button  className="shin bg-white border-gradient p-2 w-[180px] rounded-10 text-linear-gradient font-bold hover:scale-105 transition-custom"
-        onClick={onPrevious}
-        >
-          <div className="text-gradient">Back</div>
-        </button>
-        <button  className="shin bg-custom-effect p-2 w-[180px] rounded-10 text-white font-bold hover:scale-105 transition-custom"
-        onClick={onNext}
-        >
-          Next
-        </button>
+    <div className="py-8 px-4 md:px-32">
+      <div className="text-center">
+        <h1 className="text-3xl md:text-4xl text-[#020238] font-bold">Academic Background</h1>
+        <p className="text-[#DA00FF] text-lg flex justify-center py-4 font-semibold">
+          Step 2 <span className="text-[#E6E6E6] px-1">of 4</span>
+        </p>
       </div>
+      <form onSubmit={formik.handleSubmit} >
+        <div className="flex flex-wrap justify-center gap-6 py-6 mt-4 w-full rounded-2xl shadow-lg" style={{ boxShadow: '0px 8px 32px 0px rgba(68, 121, 206, 0.16)' }}>
+          <div className="flex flex-col gap-6 py-4 w-[350px]">
+            <FormControl fullWidth error={formik.touched.highestEducation && Boolean(formik.errors.highestEducation)} className='h-20'>
+              <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Highest Education<span className='text-red-700'>*</span></label>
+              <Select
+                placeholder='Select Highest Education'
+                className='w-full'
+                {...formik.getFieldProps('highestEducation')}
+              >
+                <MenuItem value="" disabled>Select Highest Education</MenuItem>
+                <MenuItem value="High School">High School</MenuItem>
+                <MenuItem value="Bachelor's">Bachelor's</MenuItem>
+                <MenuItem value="Master's">Master's</MenuItem>
+                <MenuItem value="Doctorate (Ph.D.)">Doctorate (Ph.D.)</MenuItem>
+                <MenuItem value="Other Professional Degree">Other Professional Degree</MenuItem>
+              </Select>
+              <FormHelperText>{formik.touched.highestEducation && formik.errors.highestEducation}</FormHelperText>
+            </FormControl>
+            <div className='h-20'>
+              <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Field of Study<span className='text-red-700'>*</span></label>
+              <TextField
+                className='w-full'
+                placeholder='Field of Study'
+                variant="outlined"
+                {...formik.getFieldProps('fieldOfStudy')}
+                error={formik.touched.fieldOfStudy && Boolean(formik.errors.fieldOfStudy)}
+                helperText={formik.touched.fieldOfStudy && formik.errors.fieldOfStudy}
+              />
+            </div>
+            <div className='h-20'>
+              <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Relevant Courses</label>
+              <TextField
+                className='w-full'
+                placeholder='Relevant Courses'
+                variant="outlined"
+                {...formik.getFieldProps('relevantCourses')}
+              />
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-6 py-4 w-[350px]">
+            <div className='h-20'>
+              <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">University/College Name<span className='text-red-700'>*</span></label>
+              <TextField
+                className='w-full'
+
+                placeholder="University/College Name"
+                variant="outlined"
+                {...formik.getFieldProps('university')}
+                error={formik.touched.university && Boolean(formik.errors.university)}
+                helperText={formik.touched.university && formik.errors.university}
+              />
+            </div>
+            <div className='h-20'>
+              <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">GPA<span className='text-red-700'>*</span></label>
+              <TextField
+                placeholder="GPA"
+                className='w-full'
+
+                variant="outlined"
+                {...formik.getFieldProps('gpa')}
+                error={formik.touched.gpa && Boolean(formik.errors.gpa)}
+                helperText={formik.touched.gpa && formik.errors.gpa}
+                type="number"
+                inputProps={{ step: '0.01', min: '0', max: '4' }}
+              />
+            </div>
+          </div>
+        </div>
+
+
+        <div className="py-3">
+          <Achievements />
+        </div>
+
+        <div className="flex justify-between px-8 md:px-32 mt-12">
+          <button className="shin bg-white border-gradient p-2 w-[180px] rounded-10 text-linear-gradient font-bold hover:scale-105 transition-custom"
+            onClick={onPrevious}
+          >
+            <div className="text-gradient">Back</div>
+          </button>
+          <button
+            type="submit"
+            className="shin bg-custom-effect p-2 w-[180px] rounded-10 text-white font-bold hover:scale-105 transition-custom"
+          >
+            Next
+          </button>
+        </div>
+      </form>
+      <style>{`
+      #sop-generator .MuiInputBase-root.MuiOutlinedInput-root{
+      border-radius: 16px;
+      }`}</style>
     </div>
-)
-}
+  );
+};
 
-export default AcademicDetails
-
-
+export default AcademicDetails;

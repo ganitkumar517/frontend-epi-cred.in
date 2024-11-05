@@ -1,11 +1,15 @@
 'use client'
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
-const Program = ({ onNext, onPrevious, setData }: { onNext: () => void, onPrevious: () => void, setData: any }) => {
+const Program = ({ onNext, onPrevious, setData, data }: { onNext: () => void, onPrevious: () => void, setData: any, data: any }) => {
   const [inputValue, setInputValue] = useState<string>('');
   const [selectedOption, setSelectedOption] = useState<string>('');
+  useEffect(() => {
+    setSelectedOption(data?.program?.selectedOption || '')
+    setInputValue(data?.program?.inputValue || '')
 
+  }, [])
   const handleSelectChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
     setSelectedOption(event.target.value);
   };

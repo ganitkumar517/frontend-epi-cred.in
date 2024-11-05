@@ -13,14 +13,65 @@ import CommunityService from "./CommunityService";
 import Motivation from "./Motivation";
 import Program from "./Program";
 import FutureGoals from "./FutureGoals";
-
+interface Data {
+  personalDetails?: {
+    fullName: string;
+    email: string;
+    country: string;
+    university: string;
+    program: string;
+  };
+  AcademicDetails?: {
+    highestEducation: string;
+    university: string;
+    fieldOfStudy: string;
+    gpa: number;
+    relevantCourses?: string;
+    achievements?: string;
+  };
+  projectDetails?: {
+    significantProjects: string;
+    projectDescription?: string;
+    projects?: string[];
+  };
+  FinancialBackground?: {
+    financialChallenges: string;
+    managementStrategies: string;
+  };
+  WorkExperience?: Array<{
+    companyName: string;
+    skillsLearned: string;
+    jobTitle: string;
+    jobDescription: string;
+    projects?: string;
+  }>;
+  ExtraCurricular?: {
+    organizationName: string;
+    role: string;
+    responsibility: string;
+    awards: string[];
+  };
+  CommunityService?: string[];
+  participated?: string;
+  Motivation?: {
+    programOption: string;
+    universityOption: string;
+    programInput?: string;
+    universityInput?: string;
+  };
+  program?: {
+    selectedOption: string;
+    inputValue: string;
+  };
+  careerGoal?: string;
+}
 const Steps = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const stepParam = searchParams.get("step");
   const [currentStep, setCurrentStep] = useState<number>(1);
-  const [data, setData] = useState({});
-  console.log(data, "data")
+  const [data, setData] = useState<Data>({});
+
   useEffect(() => {
     if (stepParam) {
       const parsedStep = parseInt(stepParam, 10);
@@ -46,18 +97,19 @@ const Steps = () => {
   const renderStepComponent = () => {
     switch (currentStep) {
       case 1:
-        return <University onNext={handleNextStep} setData={setData} />;
+        return <University onNext={handleNextStep} setData={setData} data={data} />;
       case 2:
         return (
           <AcademicDetails
             onNext={handleNextStep}
             onPrevious={handlePreviousStep}
             setData={setData}
+            data={data}
           />
         );
       case 3:
         return (
-          <Projects onNext={handleNextStep} onPrevious={handlePreviousStep} setData={setData} />
+          <Projects onNext={handleNextStep} onPrevious={handlePreviousStep} setData={setData} data={data} />
         );
       case 4:
         return (
@@ -65,6 +117,7 @@ const Steps = () => {
             onNext={handleNextStep}
             onPrevious={handlePreviousStep}
             setData={setData}
+            data={data}
           />
         );
 
@@ -74,6 +127,7 @@ const Steps = () => {
             onNext={handleNextStep}
             onPrevious={handlePreviousStep}
             setData={setData}
+            data={data}
           />
         );
       case 6:
@@ -82,6 +136,8 @@ const Steps = () => {
             onNext={handleNextStep}
             onPrevious={handlePreviousStep}
             setData={setData}
+            data={data}
+
           />
         );
       case 7:
@@ -90,22 +146,24 @@ const Steps = () => {
             onNext={handleNextStep}
             onPrevious={handlePreviousStep}
             setData={setData}
+            data={data}
+
           />
         );
       case 8:
         return (
-          <Motivation onNext={handleNextStep} onPrevious={handlePreviousStep} setData={setData} />
+          <Motivation onNext={handleNextStep} onPrevious={handlePreviousStep} setData={setData} data={data} />
         );
       case 9:
         return (
-          <Program onNext={handleNextStep} onPrevious={handlePreviousStep} setData={setData} />
+          <Program onNext={handleNextStep} onPrevious={handlePreviousStep} setData={setData} data={data} />
         );
       case 10:
         return (
-          <FutureGoals onPrevious={handlePreviousStep} setData={setData} />
+          <FutureGoals onPrevious={handlePreviousStep} setData={setData} data={data} />
         );
       default:
-        return <University onNext={handleNextStep} setData={setData} />;
+        return <University onNext={handleNextStep} setData={setData} data={data} />;
     }
   };
 

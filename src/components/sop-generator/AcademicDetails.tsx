@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { TextField, Button, MenuItem, Select, InputLabel, FormControl, FormHelperText } from '@mui/material';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
@@ -11,31 +11,32 @@ const validationSchema = Yup.object({
   gpa: Yup.number().required('GPA is required').min(0, 'GPA must be a positive number').max(4, 'GPA cannot exceed 4'),
 });
 
-const AcademicDetails = ({ onNext, onPrevious, setData }: { onNext: () => void, onPrevious: () => void, setData: any }) => {
+const AcademicDetails = ({ onNext, onPrevious, setData, data }: { onNext: () => void, onPrevious: () => void, setData: any, data: any }) => {
+  const [achievement, setAchievement] = useState([])
   const formik = useFormik({
     initialValues: {
-      highestEducation: '',
-      fieldOfStudy: '',
-      relevantCourses: '',
-      university: '',
-      gpa: '',
+      highestEducation: data?.AcademicDetails?.highestEducation || '',
+      fieldOfStudy: data?.AcademicDetails?.fieldOfStudy || '',
+      relevantCourses: data?.AcademicDetails?.relevantCourses || '',
+      university: data?.AcademicDetails?.university || '',
+      gpa: data?.AcademicDetails?.gpa || '',
     },
     validationSchema,
+    enableReinitialize: true,
     onSubmit: (values) => {
       setData((prev: any) => ({
         ...prev,
-        AcademicDetails: { ...values }
+        AcademicDetails: { ...values, achievement }
       }))
       onNext();
     },
   });
-
   return (
     <div className="py-8 px-4 md:px-32">
       <div className="text-center">
         <h1 className="text-3xl md:text-4xl text-[#020238] font-bold">Academic Background</h1>
         <p className="text-[#DA00FF] text-lg flex justify-center py-4 font-semibold">
-          Step 2 <span className="text-[#E6E6E6] px-1">of 4</span>
+          Step 2 <span className="text-[#E6E6E6] px-1">of 10</span>
         </p>
       </div>
       <form onSubmit={formik.handleSubmit} >
@@ -47,15 +48,16 @@ const AcademicDetails = ({ onNext, onPrevious, setData }: { onNext: () => void, 
                 placeholder='Select Highest Education'
                 className='w-full'
                 {...formik.getFieldProps('highestEducation')}
+                value={formik.values.highestEducation || 'select'}
               >
-                <MenuItem value="" disabled>Select Highest Education</MenuItem>
+                <MenuItem value="select" disabled>Select Highest Education</MenuItem>
                 <MenuItem value="High School">High School</MenuItem>
                 <MenuItem value="Bachelor's">Bachelor's</MenuItem>
                 <MenuItem value="Master's">Master's</MenuItem>
                 <MenuItem value="Doctorate (Ph.D.)">Doctorate (Ph.D.)</MenuItem>
                 <MenuItem value="Other Professional Degree">Other Professional Degree</MenuItem>
               </Select>
-              <FormHelperText>{formik.touched.highestEducation && formik.errors.highestEducation}</FormHelperText>
+              <FormHelperText>{formik.touched.highestEducation && formik.errors.highestEducation as string}</FormHelperText>
             </FormControl>
             <div className='h-20'>
               <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Field of Study<span className='text-red-700'>*</span></label>
@@ -65,7 +67,7 @@ const AcademicDetails = ({ onNext, onPrevious, setData }: { onNext: () => void, 
                 variant="outlined"
                 {...formik.getFieldProps('fieldOfStudy')}
                 error={formik.touched.fieldOfStudy && Boolean(formik.errors.fieldOfStudy)}
-                helperText={formik.touched.fieldOfStudy && formik.errors.fieldOfStudy}
+                helperText={formik.touched.fieldOfStudy && formik.errors.fieldOfStudy as string}
               />
             </div>
             <div className='h-20'>
@@ -89,7 +91,7 @@ const AcademicDetails = ({ onNext, onPrevious, setData }: { onNext: () => void, 
                 variant="outlined"
                 {...formik.getFieldProps('university')}
                 error={formik.touched.university && Boolean(formik.errors.university)}
-                helperText={formik.touched.university && formik.errors.university}
+                helperText={formik.touched.university && formik.errors.university as string}
               />
             </div>
             <div className='h-20'>
@@ -101,7 +103,7 @@ const AcademicDetails = ({ onNext, onPrevious, setData }: { onNext: () => void, 
                 variant="outlined"
                 {...formik.getFieldProps('gpa')}
                 error={formik.touched.gpa && Boolean(formik.errors.gpa)}
-                helperText={formik.touched.gpa && formik.errors.gpa}
+                helperText={formik.touched.gpa && formik.errors.gpa as string}
                 type="number"
                 inputProps={{ step: '0.01', min: '0', max: '4' }}
               />
@@ -111,7 +113,7 @@ const AcademicDetails = ({ onNext, onPrevious, setData }: { onNext: () => void, 
 
 
         <div className="py-3">
-          <Achievements />
+          <Achievements data={data} setAchievementDetails={setAchievement} />
         </div>
 
         <div className="flex justify-between px-8 md:px-32 mt-12">

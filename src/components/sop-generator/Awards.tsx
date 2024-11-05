@@ -5,10 +5,14 @@ import AddIcon from '@mui/icons-material/Add';
 import Delete from '../../../public/tools/delete.svg';
 import Image from 'next/image';
 
-const Awards = ({ setAwardsDetails }: { setAwardsDetails: any }) => {
+const Awards = ({ setAwardsDetails, data }: { setAwardsDetails: any, data: any }) => {
   const [awards, setAwards] = useState<string[]>([]);
   const [inputValue, setInputValue] = useState<string>('');
-  const [selectValue, setSelectValue] = useState<string>('');
+  const [selectValue, setSelectValue] = useState<string>(data?.ExtraCurricular?.awards?.selectValue ? 'Yes' : 'No');
+
+  useEffect(() => {
+    setAwards(data?.ExtraCurricular?.awards?.awards || [])
+  }, [])
 
   const addSkill = () => {
     if (inputValue.trim()) {
@@ -23,7 +27,11 @@ const Awards = ({ setAwardsDetails }: { setAwardsDetails: any }) => {
   };
 
   useEffect(() => {
-    setAwardsDetails([...awards, inputValue])
+    if (inputValue.trim()) {
+      setAwardsDetails({ awards: [...awards, inputValue.trim()], selectValue })
+    } else {
+      setAwardsDetails({ awards: [...awards], selectValue })
+    }
   }, [awards, inputValue])
 
   return (

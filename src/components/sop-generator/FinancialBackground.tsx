@@ -4,12 +4,13 @@ import React from 'react';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
 
-const FinancialBackground = ({ onNext, onPrevious, setData }: { onNext: () => void; onPrevious: () => void, setData: any }) => {
+const FinancialBackground = ({ onNext, onPrevious, setData, data }: { onNext: () => void; onPrevious: () => void, setData: any, data: any }) => {
   const formik = useFormik({
     initialValues: {
-      financialChallenges: '',
-      managementStrategies: '',
+      financialChallenges: data?.FinancialBackground?.financialChallenges || '',
+      managementStrategies: data?.FinancialBackground?.managementStrategies || '',
     },
+    enableReinitialize: true,
     validationSchema: Yup.object({
       financialChallenges: Yup.string().required('Required'),
       managementStrategies: Yup.string()
@@ -48,7 +49,7 @@ const FinancialBackground = ({ onNext, onPrevious, setData }: { onNext: () => vo
               <option value="No">No</option>
             </select>
             {formik.touched.financialChallenges && formik.errors.financialChallenges && (
-              <div className="text-red-500 text-sm">{formik.errors.financialChallenges}</div>
+              <div className="text-red-500 text-sm">{formik.errors.financialChallenges as string}</div>
             )}
           </div>
           {formik.values.financialChallenges === 'Yes' && (
@@ -70,7 +71,7 @@ const FinancialBackground = ({ onNext, onPrevious, setData }: { onNext: () => vo
                 <option value="Family Support">Family Support</option>
               </select>
               {formik.touched.managementStrategies && formik.errors.managementStrategies && (
-                <div className="text-red-500 text-sm">{formik.errors.managementStrategies}</div>
+                <div className="text-red-500 text-sm">{formik.errors.managementStrategies as string}</div>
               )}
             </div>
           )}

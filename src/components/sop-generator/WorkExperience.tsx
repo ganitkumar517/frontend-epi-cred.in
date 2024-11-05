@@ -6,9 +6,9 @@ import { TextField, Select, MenuItem, SelectChangeEvent } from '@mui/material';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
 
-const WorkExperience = ({ onNext, onPrevious, setData }: { onNext: () => void, onPrevious: () => void, setData: any }) => {
-  const [showExperienceForm, setShowExperienceForm] = useState('No');
-  const [experiences, setExperiences] = useState<any[]>([]);
+const WorkExperience = ({ onNext, onPrevious, setData, data }: { onNext: () => void, onPrevious: () => void, setData: any, data: any }) => {
+  const [showExperienceForm, setShowExperienceForm] = useState(data?.WorkExperience?.length ? 'Yes' : 'No');
+  const [experiences, setExperiences] = useState(data?.WorkExperience || []);
 
   const formik = useFormik({
     initialValues: {
@@ -17,6 +17,7 @@ const WorkExperience = ({ onNext, onPrevious, setData }: { onNext: () => void, o
       jobTitle: '',
       jobDescription: '',
     },
+    enableReinitialize: true,
     validationSchema: Yup.object({
       companyName: Yup.string().required('Company Name is required'),
       skillsLearned: Yup.string().required('Skills Learned are required'),
@@ -25,7 +26,7 @@ const WorkExperience = ({ onNext, onPrevious, setData }: { onNext: () => void, o
     }),
     onSubmit: (values) => {
       setExperiences([...experiences, values]);
-      // formik.resetForm();
+      formik.resetForm();
     },
   });
 
@@ -35,25 +36,19 @@ const WorkExperience = ({ onNext, onPrevious, setData }: { onNext: () => void, o
   };
 
   const deleteExperience = (index: number) => {
-    const updatedExperiences = experiences.filter((_, expIndex) => expIndex !== index);
+    const updatedExperiences = experiences.filter((_: any, expIndex: number) => expIndex !== index);
     setExperiences(updatedExperiences);
   };
 
   const submitData = () => {
     if (showExperienceForm === 'Yes') {
-      formik.validateForm().then((errors) => {
-        if (Object.keys(errors).length === 0) {
-          setExperiences([...experiences, formik.values]);
-          onNext();
-        } else {
-          formik.setTouched({
-            companyName: true,
-            skillsLearned: true,
-            jobTitle: true,
-            jobDescription: true,
-          });
-        }
-      });
+      if (formik.values.companyName) {
+        setExperiences([...experiences, formik.values]);
+        onNext();
+      } else {
+        setExperiences([...experiences]);
+        onNext();
+      }
     } else {
       onNext();
     }
@@ -88,7 +83,7 @@ const WorkExperience = ({ onNext, onPrevious, setData }: { onNext: () => void, o
 
       {showExperienceForm === 'Yes' && (
         <>
-          {experiences.map((exp, expIndex) => (
+          {experiences.map((exp: any, expIndex: number) => (
             <div key={expIndex} className='flex justify-center gap-24 py-6 ml-12 mt-8 w-[900px] rounded-2xl' style={{ boxShadow: '0px 8px 32px 0px rgba(68, 121, 206, 0.16)' }}>
               <div className='flex flex-col gap-6 py-4'>
                 <div>

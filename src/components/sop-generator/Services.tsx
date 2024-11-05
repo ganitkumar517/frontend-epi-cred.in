@@ -5,9 +5,14 @@ import AddIcon from '@mui/icons-material/Add';
 import Delete from '../../../public/tools/delete.svg';
 import Image from 'next/image';
 
-const Services = ({ setServicesDetails }: { setServicesDetails: any }) => {
+const Services = ({ setServicesDetails, data }: { setServicesDetails: any, data: any }) => {
   const [service, setService] = useState<string[]>([]);
   const [inputValue, setInputValue] = useState<string>('');
+
+
+  useEffect(() => {
+    setService(data?.ExtraCurricular?.services || [])
+  }, [])
 
   const addSkill = () => {
     if (inputValue.trim()) {
@@ -22,7 +27,11 @@ const Services = ({ setServicesDetails }: { setServicesDetails: any }) => {
   };
 
   useEffect(() => {
-    setServicesDetails([...service, inputValue])
+    if (inputValue.trim()) {
+      setServicesDetails([...service, inputValue.trim()])
+    } else {
+      setServicesDetails([...service])
+    }
   }, [service, inputValue])
   return (
     <div className="py-7 rounded-2xl max-w-full mx-4 sm:mx-8 lg:mx-12 mt-8 px-4 sm:px-10 lg:px-14" style={{ boxShadow: '0px 8px 32px 0px rgba(68, 121, 206, 0.16)' }}>

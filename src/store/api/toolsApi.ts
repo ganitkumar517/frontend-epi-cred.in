@@ -118,6 +118,13 @@ export const toolsApi = createApi({
                 url: '/tools/check-loan-eligibility',
                 body,
             })
+        }),
+        sopGenerator: builder.mutation({
+            query: (body) => ({
+                method: 'post',
+                url: '/tools/sop-generate',
+                body,
+            })
         })
     }),
 });
@@ -142,4 +149,5 @@ export const {
     useLazyGetWeatherForecastDataQuery,
     useLazyGetTimeZoneDataQuery,
     usePostCheckLoanEligibilityMutation,
+    useSopGeneratorMutation,
 } = toolsApi;

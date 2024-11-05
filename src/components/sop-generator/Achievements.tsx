@@ -1,16 +1,20 @@
 'use client'
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import AddIcon from '@mui/icons-material/Add';
 import Delete from '../../../public/tools/delete.svg'
 import Image from 'next/image';
 
-const Achievements = () => {
+const Achievements = ({ data, setAchievementDetails }: { data: any, setAchievementDetails: any }) => {
   const [achievements, setAchievements] = useState<string[]>([]);
   const [inputValue, setInputValue] = useState<string>('');
 
+  useEffect(() => {
+    setAchievements(data?.AcademicDetails?.achievement || [])
+  }, [])
 
-  const addSkill = () => {
+  const addSkill = (event: any) => {
+    event.preventDefault()
     if (inputValue.trim()) {
       setAchievements([...achievements, inputValue.trim()]);
       setInputValue('');
@@ -21,7 +25,16 @@ const Achievements = () => {
   const deleteSkill = (index: number) => {
     const updatedAchievements = achievements.filter((_, i) => i !== index);
     setAchievements(updatedAchievements);
+
   };
+
+  useEffect(() => {
+    if (inputValue.trim()) {
+      setAchievementDetails([...achievements, inputValue.trim()])
+    } else {
+      setAchievementDetails([...achievements])
+    }
+  }, [achievements, inputValue])
 
   return (
     <div className=" py-7 rounded-2xl w-[900px] mt-8 px-14" style={{ boxShadow: '0px 8px 32px 0px rgba(68, 121, 206, 0.16)' }}>

@@ -11,16 +11,17 @@ const validationSchema = Yup.object({
   program: Yup.string().required('Program Name is required'),
 });
 
-const University = ({ onNext, setData }: { onNext: () => void, setData: any }) => {
+const University = ({ onNext, setData, data }: { onNext: () => void, setData: any, data: any }) => {
   const formik = useFormik({
     initialValues: {
-      fullName: '',
-      email: '',
-      country: '',
-      university: '',
-      program: '',
+      fullName: data?.personalDetails?.fullName || '',
+      email: data?.personalDetails?.email || '',
+      country: data?.personalDetails?.country || '',
+      university: data?.personalDetails?.university || '',
+      program: data?.personalDetails?.program || '',
     },
     validationSchema,
+    enableReinitialize: true,
     onSubmit: (values) => {
       setData((prev: any) => ({
         ...prev,
@@ -46,7 +47,7 @@ const University = ({ onNext, setData }: { onNext: () => void, setData: any }) =
               className='rounded-lg'
               {...formik.getFieldProps('fullName')}
               error={formik.touched.fullName && Boolean(formik.errors.fullName)}
-              helperText={formik.touched.fullName && formik.errors.fullName}
+              helperText={formik.touched.fullName && formik.errors.fullName as string}
             />
           </div>
           <div className='h-20'>
@@ -56,7 +57,7 @@ const University = ({ onNext, setData }: { onNext: () => void, setData: any }) =
               variant="outlined"
               {...formik.getFieldProps('email')}
               error={formik.touched.email && Boolean(formik.errors.email)}
-              helperText={formik.touched.email && formik.errors.email}
+              helperText={formik.touched.email && formik.errors.email as string}
             />
           </div>
           <div className='h-20'>
@@ -66,7 +67,7 @@ const University = ({ onNext, setData }: { onNext: () => void, setData: any }) =
               variant="outlined"
               {...formik.getFieldProps('country')}
               error={formik.touched.country && Boolean(formik.errors.country)}
-              helperText={formik.touched.country && formik.errors.country}
+              helperText={formik.touched.country && formik.errors.country as string}
             />
           </div>
           <div className='h-20'>
@@ -76,7 +77,7 @@ const University = ({ onNext, setData }: { onNext: () => void, setData: any }) =
               variant="outlined"
               {...formik.getFieldProps('university')}
               error={formik.touched.university && Boolean(formik.errors.university)}
-              helperText={formik.touched.university && formik.errors.university}
+              helperText={formik.touched.university && formik.errors.university as string}
             />
           </div>
           <div className='h-20'>
@@ -86,7 +87,7 @@ const University = ({ onNext, setData }: { onNext: () => void, setData: any }) =
               variant="outlined"
               {...formik.getFieldProps('program')}
               error={formik.touched.program && Boolean(formik.errors.program)}
-              helperText={formik.touched.program && formik.errors.program}
+              helperText={formik.touched.program && formik.errors.program as string}
             />
           </div>
           <div className="flex justify-center mt-4">

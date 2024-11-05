@@ -7,38 +7,47 @@ import Delete from '../../../public/tools/delete.svg'
 import AddIcon from '@mui/icons-material/Add';
 import Image from 'next/image';
 
-const Projects = ({ onNext, onPrevious, setData }: { onNext: () => void; onPrevious: () => void, setData: any }) => {
+const Projects = ({ onNext, onPrevious, setData, data }: { onNext: () => void; onPrevious: () => void, setData: any, data: any }) => {
   const formik = useFormik({
     initialValues: {
-      significantProjects: '',
+      significantProjects: data?.projectDetails?.significantProjects || '',
       projectDescription: '',
-      projects: [] as string[], // Initialize as an empty array
+      projects: data?.projectDetails?.projects || [],
     },
     validationSchema: Yup.object({
       significantProjects: Yup.string().required('Required'),
       projectDescription: Yup.string(),
     }),
+    enableReinitialize: true,
     onSubmit: (values) => {
-      setData((prev: any) => ({
-        ...prev,
-        projectDetails: { ...values }
-      }))
+      if (values.projectDescription.trim()) {
+        setData((prev: any) => ({
+          ...prev,
+          projectDetails: {
+            ...values,
+            projects: [...values.projects, values.projectDescription.trim()]
+          }
+        }))
+      } else {
+        setData((prev: any) => ({
+          ...prev,
+          projectDetails: { ...values }
+        }))
+      }
       onNext()
       console.log('Form data:', values);
-      // Handle form submission logic here, if needed
-      // For example, call onNext() if you want to proceed to the next step
+
     },
   });
 
   const addProject = () => {
     if (formik.values.projectDescription.trim()) {
       formik.setFieldValue('projects', [...formik.values.projects, formik.values.projectDescription.trim()]);
-      formik.setFieldValue('projectDescription', ''); // Reset input field
     }
   };
 
   const deleteProject = (index: number) => {
-    const updatedProjects = formik.values.projects.filter((_, i) => i !== index);
+    const updatedProjects = formik.values.projects.filter((_: any, i: number) => i !== index);
     formik.setFieldValue('projects', updatedProjects);
   };
 
@@ -66,7 +75,7 @@ const Projects = ({ onNext, onPrevious, setData }: { onNext: () => void; onPrevi
               <option value="No">No</option>
             </select>
             {formik.touched.significantProjects && formik.errors.significantProjects && (
-              <div className="text-red-500 text-sm">{formik.errors.significantProjects}</div>
+              <div className="text-red-500 text-sm">{formik.errors.significantProjects as string}</div>
             )}
           </div>
           {formik.values.significantProjects === 'Yes' && (
@@ -74,7 +83,7 @@ const Projects = ({ onNext, onPrevious, setData }: { onNext: () => void; onPrevi
               <div className='pt-3'>
                 {formik.values.projects.length > 0 && (
                   <ul className="list-disc list-inside">
-                    {formik.values.projects.map((project, index) => (
+                    {formik.values.projects.map((project: any, index: number) => (
                       <li key={index} className="flex items-center mb-2 ">
                         <span className="flex-grow border border-[#E6E6E6] py-3 px-2 mr-3 rounded-xl" >{project}</span>
                         <Image

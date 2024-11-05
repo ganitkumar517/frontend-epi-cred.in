@@ -1,15 +1,18 @@
 'use client'
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import AddIcon from '@mui/icons-material/Add';
 import Delete from '../../../public/tools/delete.svg'
 import Image from 'next/image';
 
-const CommunityService = ({ onNext, onPrevious, setData }: { onNext: () => void, onPrevious: () => void, setData: any }) => {
+const CommunityService = ({ onNext, onPrevious, setData, data }: { onNext: () => void, onPrevious: () => void, setData: any, data: any }) => {
   const [skills, setSkills] = useState<string[]>([]);
   const [inputValue, setInputValue] = useState<string>('');
-  const [participated, setParticipated] = useState<string | null>(null);
+  const [participated, setParticipated] = useState<string | null>(data?.CommunityService?.participated ? 'Yes' : 'No');
 
+  useEffect(() => {
+    setSkills(data?.CommunityService?.skills || [])
+  }, [])
 
   const addSkill = () => {
     if (inputValue.trim()) {
@@ -28,8 +31,10 @@ const CommunityService = ({ onNext, onPrevious, setData }: { onNext: () => void,
     if (skills.length > 0 || inputValue.trim()) {
       setData((prev: any) => ({
         ...prev,
-        CommunityService: [...skills, inputValue.trim()],
-        participated,
+        CommunityService: {
+          skills: [...skills, inputValue.trim()],
+          participated,
+        }
       }));
     }
     onNext();

@@ -1,16 +1,22 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import AddIcon from '@mui/icons-material/Add';
 import Delete from '../../../public/tools/delete.svg';
 import Image from 'next/image';
 
-const Motivation = ({ onNext, onPrevious, setData }: { onNext: () => void, onPrevious: () => void, setData: any }) => {
+const Motivation = ({ onNext, onPrevious, setData, data }: { onNext: () => void, onPrevious: () => void, setData: any, data: any }) => {
   const [programOption, setProgramOption] = useState<string>('');
   const [universityOption, setUniversityOption] = useState<string>('');
   const [programInput, setProgramInput] = useState<string>('');
   const [universityInput, setUniversityInput] = useState<string>('');
 
+  useEffect(() => {
+    setProgramOption(data?.Motivation?.programOption || '')
+    setUniversityOption(data?.Motivation?.universityOption || '')
+    setProgramInput(data?.Motivation?.programInput || '')
+    setUniversityInput(data?.Motivation?.universityInput || '')
+  }, [])
   const handleNext = () => {
     setData((prev: any) => ({
       ...prev,

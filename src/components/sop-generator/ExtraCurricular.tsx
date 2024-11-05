@@ -5,10 +5,10 @@ import Image from 'next/image';
 import Awards from './Awards';
 import Services from './Services';
 
-const ExtraCurricular = ({ onNext, onPrevious, setData }: { onNext: () => void, onPrevious: () => void, setData: any }) => {
-  const [selectedOption, setSelectedOption] = useState<string>(""); // State for selected option
-  const [awards, setAwards] = useState([]);
-  const [services, setServices] = useState([]);
+const ExtraCurricular = ({ onNext, onPrevious, setData, data }: { onNext: () => void, onPrevious: () => void, setData: any, data: any }) => {
+  const [selectedOption, setSelectedOption] = useState<string>(data?.ExtraCurricular?.selectedOption ? 'Yes' : 'No');
+  const [awards, setAwards] = useState();
+  const [services, setServices] = useState();
 
   const handleSelectChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
     setSelectedOption(event.target.value);
@@ -20,6 +20,10 @@ const ExtraCurricular = ({ onNext, onPrevious, setData }: { onNext: () => void, 
   });
 
   const [curricular, setCurricular] = useState<any[]>([]);
+
+  useEffect(() => {
+    setCurricular(data?.ExtraCurricular?.curricular || [])
+  }, [])
 
   const handleClubChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setClubDetails({ ...clubDetails, [e.target.name]: e.target.value });
@@ -40,10 +44,17 @@ const ExtraCurricular = ({ onNext, onPrevious, setData }: { onNext: () => void, 
   };
 
   const handleNext = () => {
-    setData((prev: any) => ({
-      ...prev,
-      ExtraCurricular: { ...curricular, ...clubDetails, awards }
-    }))
+    if (clubDetails.organizationName) {
+      setData((prev: any) => ({
+        ...prev,
+        ExtraCurricular: { curricular: [...curricular, clubDetails], selectedOption, awards, services }
+      }))
+    } else {
+      setData((prev: any) => ({
+        ...prev,
+        ExtraCurricular: { curricular: [...curricular], selectedOption, awards, services }
+      }))
+    }
     onNext()
   }
   return (
@@ -61,15 +72,15 @@ const ExtraCurricular = ({ onNext, onPrevious, setData }: { onNext: () => void, 
                 <label className="block mb-2 text-base font-semibold text-[#02347D]">Organization/Club Name</label>
                 <Image src={Delete} alt="delete" className="mb-2 cursor-pointer" onClick={() => deleteCurricular(expIndex)} />
               </div>
-              <p className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base block w-full h-[50px] outline-none px-2 rounded-2xl">{exp.organizationName}</p>
+              <p className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base block w-full h-[50px] align-middle outline-none px-2 py-3 rounded-2xl">{exp.organizationName}</p>
             </div>
             <div>
               <label className="block mb-2 text-base font-semibold text-[#02347D]">Your Role</label>
-              <p className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base block w-full h-[50px] outline-none px-2 rounded-2xl">{exp.role}</p>
+              <p className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base block w-full h-[50px] outline-none px-2 py-3 rounded-2xl">{exp.role}</p>
             </div>
             <div>
               <label className="block mb-2 text-base font-semibold text-[#02347D]">Your Responsibility</label>
-              <p className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base block w-full h-[50px] outline-none px-2 rounded-2xl">{exp.responsibility}</p>
+              <p className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base block w-full h-[50px] outline-none px-2 py-3 rounded-2xl">{exp.responsibility}</p>
             </div>
           </div>
         </form>
@@ -119,10 +130,10 @@ const ExtraCurricular = ({ onNext, onPrevious, setData }: { onNext: () => void, 
       </form>
 
       <div className='py-10'>
-        <Awards setAwardsDetails={setAwards} />
+        <Awards setAwardsDetails={setAwards} data={data} />
       </div>
       <div className='py-3'>
-        <Services setServicesDetails={setServices} />
+        <Services setServicesDetails={setServices} data={data} />
       </div>
 
       <div className="flex flex-col md:flex-row justify-between px-8 md:px-32 mt-12">

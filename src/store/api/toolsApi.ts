@@ -1,5 +1,6 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import { convertForecastWeatherData } from "../middleware/convertForecastWeather";
+import { prepareAuthHeaders } from "../middleware/header";
 
 const baseURl = process.env.NEXT_PUBLIC_BASE_URL;
 
@@ -7,6 +8,7 @@ export const toolsApi = createApi({
     reducerPath: "toolsApi",
     baseQuery: fetchBaseQuery({
         baseUrl: baseURl || "https://api.epicred.in/api/v1",
+        prepareHeaders: prepareAuthHeaders,
     }),
     endpoints: (builder) => ({
         getBankList: builder.query({
@@ -111,7 +113,29 @@ export const toolsApi = createApi({
                 params,
             }),
             transformResponse: (res: any) => res?.data,
-        })
+        }),
+        BudgetCalculatorData: builder.query({
+             query: (params) => ({
+                 method: 'get',
+                 url: '/budget-planner/get-budget-data',
+                 params,
+             }),
+             transformResponse: (res: any) => res?.data,
+         }),
+         BudgetCalculatorAddIncome: builder.mutation({
+             query: (body) => ({
+                 method: "post",
+                 url: "/budget-planner/add-income",
+                 body,
+             }),
+         }),
+         BudgetCalculatorAddExpense: builder.mutation({
+             query: (body) => ({
+                 method: "post",
+                 url: "/budget-planner/add-expense",
+                 body,
+             }),
+         })
     }),
 });
 
@@ -134,4 +158,7 @@ export const {
     useGetWeatherForecastDataQuery,
     useLazyGetWeatherForecastDataQuery,
     useLazyGetTimeZoneDataQuery,
+    useBudgetCalculatorDataQuery,
+    useBudgetCalculatorAddExpenseMutation,
+    useBudgetCalculatorAddIncomeMutation
 } = toolsApi;

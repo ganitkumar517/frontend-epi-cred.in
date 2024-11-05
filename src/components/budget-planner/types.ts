@@ -3,17 +3,18 @@ export interface Expense {
     id?: number; 
     category: string;
     title: string;
-    amount: number;
     date?: string;
     svg?: string;
+    targetAmount:number
+    expense:number,
   }
 
   export interface Income {
     month: any;
     id?: number; 
-    amount: number;
     title: string;
     date?: string;
-    target: number;
+    targetAmount: number;
     income: number;
+   
   }

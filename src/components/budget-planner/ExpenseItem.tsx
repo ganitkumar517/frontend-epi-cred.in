@@ -19,7 +19,7 @@ const ExpenseItem: React.FC<ExpenseItemProps> = ({ expense }) => {
           <p className="text-gray-500 text-xs">{expense.date}</p>
         </div>
       </div>
-      <p className="font-bold text-base text-[#6B6B6B]"> ${expense.amount ? expense.amount.toFixed(2) : '0.00'}</p>
+      <p className="font-bold text-base text-[#6B6B6B]"> ${expense.expense ? expense.expense.toFixed(2) : '0.00'}</p>
     </div>
   );
 };

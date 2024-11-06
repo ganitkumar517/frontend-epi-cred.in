@@ -37,27 +37,25 @@ const Achievements = ({ data, setAchievementDetails }: { data: any, setAchieveme
   }, [achievements, inputValue])
 
   return (
-    <div className=" py-7 rounded-2xl w-[900px] mt-8 px-14" style={{ boxShadow: '0px 8px 32px 0px rgba(68, 121, 206, 0.16)' }}>
+    <div className="py-7 rounded-2xl w-full md:max-w-[900px] mt-8 px-4 md:px-14" style={{ boxShadow: '0px 8px 32px 0px rgba(68, 121, 206, 0.16)' }}>
       <h2 className="text-base text-[#02347D] font-bold mb-4">Academic Achievements</h2>
-      <div className='  '>
-        {achievements.length > 0 && (
-          <ul className="list-disc list-inside ">
-            {achievements.map((skill, index) => (
-              <li key={index} className="flex items-center mb-2 ">
-                <span className="flex-grow border border-[#E6E6E6] py-3 px-2 mr-3 rounded-xl" >{skill}</span>
-                <Image
-                  src={Delete}
-                  alt="delete"
-                  onClick={() => deleteSkill(index)}
-                  className="cursor-pointer "
-                />
 
+      {achievements.length > 0 && (
+        <ul className="list-disc list-inside space-y-2">
+          {achievements.map((skill, index) => (
+            <li key={index} className="flex items-center mb-2">
+              <span className="flex-grow border border-[#E6E6E6] py-3 px-2 mr-3 rounded-xl">{skill}</span>
+              <Image
+                src={Delete}
+                alt="delete"
+                onClick={() => deleteSkill(index)}
+                className="cursor-pointer"
+              />
+            </li>
+          ))}
+        </ul>
+      )}
 
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
       <div className="flex gap-3 mb-4">
         <input
           type="text"
@@ -74,7 +72,7 @@ const Achievements = ({ data, setAchievementDetails }: { data: any, setAchieveme
       </div>
       <button
         onClick={addSkill}
-        className=" bg-[#91EB8F] text-[#3A3A3A] px-16 py-2 text-base rounded-md font-semibold"
+        className=" bg-[#91EB8F] text-[#3A3A3A] px-16 w-full lg:w-auto py-2 text-base rounded-md font-semibold"
       >
         <AddIcon /> Achievements
       </button>

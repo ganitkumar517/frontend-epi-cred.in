@@ -43,6 +43,7 @@ const Projects = ({ onNext, onPrevious, setData, data }: { onNext: () => void; o
   const addProject = () => {
     if (formik.values.projectDescription.trim()) {
       formik.setFieldValue('projects', [...formik.values.projects, formik.values.projectDescription.trim()]);
+      formik.setFieldValue('projectDescription', '')
     }
   };
 
@@ -52,16 +53,16 @@ const Projects = ({ onNext, onPrevious, setData, data }: { onNext: () => void; o
   };
 
   return (
-    <div className='py-16'>
-      <div className='flex justify-center items-center gap-24'>
-        <h1 className='text-4xl text-[#020238] font-bold'>Project and Research Development</h1>
-        <p className='text-[#DA00FF] text-base pl-12 pt-3 font-semibold'>Step 3 <span className='text-[#E6E6E6]'>of 10</span></p>
+    <div className="py-10  px-4 md:px-16 lg:px-32 max-w-full">
+      <div className="flex flex-col items-center sm:flex-row justify-center gap-8 sm:gap-24">
+        <h1 className="text-2xl sm:text-4xl text-[#020238] font-bold text-center sm:text-left">Project and Research Development</h1>
+        <p className="text-[#DA00FF] text-sm sm:text-base font-semibold">Step 3 <span className="text-[#E6E6E6]">of 10</span></p>
       </div>
-      <div className="py-7 rounded-2xl w-[900px] ml-12 mt-8 px-14" style={{ boxShadow: '0px 8px 32px 0px rgba(68, 121, 206, 0.16)' }}>
+      <div className="py-7 rounded-2xl w-full md:max-w-[900px] mx-auto mt-8 px-6 sm:px-14" style={{ boxShadow: '0px 8px 32px 0px rgba(68, 121, 206, 0.16)' }}>
         <form onSubmit={formik.handleSubmit}>
-          <div className='py-5 h-36'>
-            <label className="block mb-6 text-base font-sarabun font-semibold text-[#02347D]">
-              Have you completed any significant projects? <span className='text-red-700'>*</span>
+          <div className="py-5 h-36">
+            <label className="block mb-3 text-base font-semibold text-[#02347D]">
+              Have you completed any significant projects? <span className="text-red-700">*</span>
             </label>
             <select
               name="significantProjects"
@@ -80,26 +81,24 @@ const Projects = ({ onNext, onPrevious, setData, data }: { onNext: () => void; o
           </div>
           {formik.values.significantProjects === 'Yes' && (
             <>
-              <div className='pt-3'>
+              <div className="pt-3">
                 {formik.values.projects.length > 0 && (
                   <ul className="list-disc list-inside">
                     {formik.values.projects.map((project: any, index: number) => (
-                      <li key={index} className="flex items-center mb-2 ">
-                        <span className="flex-grow border border-[#E6E6E6] py-3 px-2 mr-3 rounded-xl" >{project}</span>
+                      <li key={index} className="flex items-center mb-2">
+                        <span className="flex-grow border border-[#E6E6E6] py-3 px-2 mr-3 rounded-xl">{project}</span>
                         <Image
                           src={Delete}
                           alt="delete"
                           onClick={() => deleteProject(index)}
-                          className=" "
+                          className="cursor-pointer"
                         />
-
-
                       </li>
                     ))}
                   </ul>
                 )}
               </div>
-              <div className="flex gap-3 mb-4">
+              <div className="flex flex-col sm:flex-row gap-3 mb-4">
                 <input
                   type="text"
                   name="projectDescription"
@@ -118,12 +117,20 @@ const Projects = ({ onNext, onPrevious, setData, data }: { onNext: () => void; o
                 <AddIcon />
                 Add Project
               </button>
-            </>)}
-          <div className="flex justify-between mt-8 px-32">
-            <button type="button" className="shin bg-white border-gradient p-2 w-[180px] rounded-10 text-linear-gradient font-bold hover:scale-105 transition-custom" onClick={onPrevious}>
+            </>
+          )}
+          <div className="flex flex-col md:flex-row gap-6 justify-between mt-8 sm:px-32">
+            <button
+              type="button"
+              className="shin bg-white border-gradient p-2 w-full sm:w-[180px] rounded-lg text-gradient font-bold hover:scale-105 transition-custom"
+              onClick={onPrevious}
+            >
               <div className="text-gradient">Previous</div>
             </button>
-            <button type="submit" className="shin bg-custom-effect p-2 w-[180px] rounded-10 text-white font-bold hover:scale-105 transition-custom">
+            <button
+              type="submit"
+              className="shin bg-custom-effect p-2 w-full sm:w-[180px] rounded-lg text-white font-bold hover:scale-105 transition-custom"
+            >
               Next
             </button>
           </div>

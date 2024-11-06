@@ -62,10 +62,12 @@ const WorkExperience = ({ onNext, onPrevious, setData, data }: { onNext: () => v
   }, [experiences])
 
   return (
-    <div className='py-16'>
-      <div className='flex justify-center items-center gap-24'>
-        <h1 className='text-4xl text-[#020238] font-bold'>Work Experience</h1>
-        <p className='text-[#DA00FF] text-base pl-12 pt-3 font-semibold'>Step 5 <span className='text-[#E6E6E6]'>of 10</span></p>
+    <div className='lg:py-16 py-4 px-4 md:px-16 lg:px-32 max-w-full'>
+      <div className="text-center">
+        <h1 className="text-3xl md:text-4xl text-[#020238] font-bold">Work Experience</h1>
+        <p className="text-[#DA00FF] text-lg flex justify-center py-4 font-semibold">
+          Step 5 <span className="text-[#E6E6E6] px-1">of 10</span>
+        </p>
       </div>
       <div className='flex justify-center items-center pt-8'>
         <div className=''>
@@ -73,7 +75,7 @@ const WorkExperience = ({ onNext, onPrevious, setData, data }: { onNext: () => v
           <Select
             value={showExperienceForm}
             onChange={handleSelectChange}
-            className="border border-gray-300 text-[#969696] text-base block w-[860px] h-[50px] outline-none px-2 rounded-2xl"
+            className="border border-gray-300 text-[#969696] text-base block w-full lg:w-[860px] h-[50px] outline-none px-2 rounded-2xl"
           >
             <MenuItem value="No">No</MenuItem>
             <MenuItem value="Yes">Yes</MenuItem>
@@ -84,35 +86,35 @@ const WorkExperience = ({ onNext, onPrevious, setData, data }: { onNext: () => v
       {showExperienceForm === 'Yes' && (
         <>
           {experiences.map((exp: any, expIndex: number) => (
-            <div key={expIndex} className='flex justify-center gap-24 py-6 ml-12 mt-8 w-[900px] rounded-2xl' style={{ boxShadow: '0px 8px 32px 0px rgba(68, 121, 206, 0.16)' }}>
-              <div className='flex flex-col gap-6 py-4'>
+            <div key={expIndex} className='flex justify-center gap-24 py-6 ml-0 mt-8 w-full md:max-w-[900px] rounded-2xl' style={{ boxShadow: '0px 8px 32px 0px rgba(68, 121, 206, 0.16)' }}>
+              <div className='flex flex-col gap-6 py-4 w-full px-6'>
                 <div>
                   <div className="flex justify-between items-center">
                     <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Company Name*</label>
                     <Image src={Delete} alt="delete" className="mb-2 ml-12 cursor-pointer" onClick={() => deleteExperience(expIndex)} />
                   </div>
-                  <p className="bg-gray-50 items-center pt-3 pl-2 border border-gray-300 text-[#3A3A3A] text-base block w-[750px] h-[50px] outline-none px-2 rounded-2xl">{exp.companyName}</p>
+                  <p className="bg-gray-50 items-center pt-3 pl-2 border border-gray-300 text-[#3A3A3A] text-base block w-full lg:w-[750px] h-[50px] outline-none px-2 rounded-2xl">{exp.companyName}</p>
                 </div>
                 <div>
                   <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Skills Learned</label>
-                  <p className="bg-gray-50 pt-3 border border-gray-300 text-[#3A3A3A] text-base block w-[750px] h-[50px] outline-none px-2 rounded-2xl">{exp.skillsLearned}</p>
+                  <p className="bg-gray-50 pt-3 border border-gray-300 text-[#3A3A3A] text-base block w-full lg:w-[750px] h-[50px] outline-none px-2 rounded-2xl">{exp.skillsLearned}</p>
                 </div>
                 <div>
                   <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Job Title</label>
-                  <p className="bg-gray-50 pt-3 border border-gray-300 text-[#3A3A3A] text-base block w-[750px] h-[50px] outline-none px-2 rounded-2xl">{exp.jobTitle}</p>
+                  <p className="bg-gray-50 pt-3 border border-gray-300 text-[#3A3A3A] text-base block w-full lg:w-[750px] h-[50px] outline-none px-2 rounded-2xl">{exp.jobTitle}</p>
                 </div>
                 <div>
                   <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Job Description</label>
-                  <p className="bg-gray-50 pt-3 border border-gray-300 text-[#3A3A3A] text-base block w-[750px] h-[50px] outline-none px-2 rounded-2xl">{exp.jobDescription}</p>
+                  <p className="bg-gray-50 pt-3 border border-gray-300 text-[#3A3A3A] text-base block w-full lg:w-[750px] h-[50px] outline-none px-2 rounded-2xl">{exp.jobDescription}</p>
                 </div>
               </div>
             </div>
           ))}
 
           <form onSubmit={formik.handleSubmit} >
-            <div className='flex justify-center gap-24 py-10 ml-12 mt-8 w-[900px] rounded-xl' style={{ boxShadow: '0px 8px 32px 0px rgba(68, 121, 206, 0.16)' }}>
-              <div className='flex flex-col gap-6 py-4'>
-                <div>
+            <div className='flex justify-center gap-24 py-10 ml-0 mt-8 w-full md:max-w-[900px] rounded-xl' style={{ boxShadow: '0px 8px 32px 0px rgba(68, 121, 206, 0.16)' }}>
+              <div className='flex flex-col gap-6 py-4 w-full px-6'>
+                <div className='w-full'>
                   <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Company Name*</label>
                   <TextField
                     name="companyName"
@@ -121,11 +123,11 @@ const WorkExperience = ({ onNext, onPrevious, setData, data }: { onNext: () => v
                     onChange={formik.handleChange}
                     error={formik.touched.companyName && Boolean(formik.errors.companyName)}
                     helperText={formik.touched.companyName && formik.errors.companyName}
-                    className="w-[750px] h-[50px]"
+                    className="w-full lg:w-[750px] h-[50px]"
                     variant="outlined"
                   />
                 </div>
-                <div>
+                <div className='w-full'>
                   <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Skills Learned</label>
                   <TextField
                     name="skillsLearned"
@@ -134,11 +136,11 @@ const WorkExperience = ({ onNext, onPrevious, setData, data }: { onNext: () => v
                     onChange={formik.handleChange}
                     error={formik.touched.skillsLearned && Boolean(formik.errors.skillsLearned)}
                     helperText={formik.touched.skillsLearned && formik.errors.skillsLearned}
-                    className="w-[750px] h-[50px]"
+                    className="w-full lg:w-[750px] h-[50px]"
                     variant="outlined"
                   />
                 </div>
-                <div>
+                <div className='w-full'>
                   <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Job Title</label>
                   <TextField
                     name="jobTitle"
@@ -147,11 +149,11 @@ const WorkExperience = ({ onNext, onPrevious, setData, data }: { onNext: () => v
                     onChange={formik.handleChange}
                     error={formik.touched.jobTitle && Boolean(formik.errors.jobTitle)}
                     helperText={formik.touched.jobTitle && formik.errors.jobTitle}
-                    className="w-[750px] h-[50px]"
+                    className="w-full lg:w-[750px] h-[50px]"
                     variant="outlined"
                   />
                 </div>
-                <div>
+                <div className='w-full'>
                   <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Job Description</label>
                   <TextField
                     placeholder="Job Description"
@@ -160,14 +162,14 @@ const WorkExperience = ({ onNext, onPrevious, setData, data }: { onNext: () => v
                     onChange={formik.handleChange}
                     error={formik.touched.jobDescription && Boolean(formik.errors.jobDescription)}
                     helperText={formik.touched.jobDescription && formik.errors.jobDescription}
-                    className="w-[750px] h-[50px]"
+                    className="w-full lg:w-[750px] h-[50px]"
                     variant="outlined"
                   />
                 </div>
               </div>
             </div>
-            <div className='px-20 py-12'>
-              <button type='submit' className="bg-[#91EB8F] text-[#3A3A3A] px-11 py-2 text-base rounded-md font-semibold">
+            <div className='md:px-20 md:py-12 p-4'>
+              <button type='submit' className="bg-[#91EB8F] text-[#3A3A3A] px-11 py-2 text-base rounded-md font-semibold w-full md:w-auto">
                 <AddIcon /> Add Experience
               </button>
             </div>
@@ -175,11 +177,18 @@ const WorkExperience = ({ onNext, onPrevious, setData, data }: { onNext: () => v
         </>
       )}
 
-      <div className="flex justify-between mt-8 px-32">
-        <button className="shin bg-white border-gradient p-2 w-[180px] rounded-10 text-linear-gradient font-bold hover:scale-105 transition-custom" onClick={onPrevious}>
+      <div className="flex flex-col md:flex-row justify-between mt-8 gap-4 px-6 md:px-32">
+        <button
+          type="button"
+          className="shin bg-white border-gradient p-2 w-full md:w-[180px] rounded-10 text-linear-gradient font-bold hover:scale-105 transition-custom"
+          onClick={onPrevious}
+        >
           <div className="text-gradient">Previous</div>
         </button>
-        <button className="shin bg-custom-effect p-2 w-[180px] rounded-10 text-white font-bold hover:scale-105 transition-custom" onClick={submitData}>
+        <button
+          onClick={submitData}
+          className="shin bg-custom-effect p-2 w-full md:w-[180px] rounded-10 text-white font-bold hover:scale-105 transition-custom"
+        >
           Next
         </button>
       </div>

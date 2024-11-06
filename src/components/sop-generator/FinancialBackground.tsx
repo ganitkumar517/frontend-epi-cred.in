@@ -26,23 +26,27 @@ const FinancialBackground = ({ onNext, onPrevious, setData, data }: { onNext: ()
   });
 
   return (
-    <div className='py-16'>
-      <div className='flex justify-center items-center gap-24'>
-        <h1 className='text-4xl text-[#020238] font-bold'>Financial Background & Challenges</h1>
-        <p className='text-[#DA00FF] text-base pl-12 pt-3 font-semibold'>Step 4 <span className='text-[#E6E6E6]'>of 10</span></p>
+    <div className="py-10  px-4 md:px-16 lg:px-32 max-w-full">
+      <div className="flex flex-col items-center gap-6 md:flex-row md:gap-24 md:justify-center">
+        <h1 className="text-2xl md:text-4xl text-[#020238] font-bold text-center md:text-left">
+          Financial Background & Challenges
+        </h1>
+        <p className="text-[#DA00FF] text-sm md:text-base font-semibold">
+          Step 4 <span className="text-[#E6E6E6]">of 10</span>
+        </p>
       </div>
-      <div className="py-7 rounded-2xl w-[900px] ml-12 mt-8 px-14" style={{ boxShadow: '0px 8px 32px 0px rgba(68, 121, 206, 0.16)' }}>
+      <div className="py-7 rounded-2xl w-full max-w-[900px] mx-auto mt-8 px-6 md:px-14" style={{ boxShadow: '0px 8px 32px 0px rgba(68, 121, 206, 0.16)' }}>
         <form onSubmit={formik.handleSubmit}>
-          <div className='py-5 h-36'>
-            <label className="block mb-6 text-base font-sarabun font-semibold text-[#02347D]">
-              Have you faced financial challenges in pursuing your education?<span className='text-red-700'>*</span>
+          <div className="py-5">
+            <label className="block mb-6 text-base font-semibold text-[#02347D]">
+              Have you faced financial challenges in pursuing your education?<span className="text-red-700">*</span>
             </label>
             <select
               name="financialChallenges"
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
               value={formik.values.financialChallenges}
-              className={`border border-gray-300 text-[#969696] text-base block w-[735px] h-[50px] outline-none px-2 rounded-xl ${formik.touched.financialChallenges && formik.errors.financialChallenges ? 'border-red-500' : ''}`}
+              className={`border border-gray-300 text-[#969696] text-base block w-full h-[50px] outline-none px-3 rounded-xl ${formik.touched.financialChallenges && formik.errors.financialChallenges ? 'border-red-500' : ''}`}
             >
               <option value="" disabled>Select Yes/No</option>
               <option value="Yes">Yes</option>
@@ -53,8 +57,8 @@ const FinancialBackground = ({ onNext, onPrevious, setData, data }: { onNext: ()
             )}
           </div>
           {formik.values.financialChallenges === 'Yes' && (
-            <div className='py-5'>
-              <label className="block mb-6 text-base font-sarabun font-semibold text-[#02347D]">
+            <div className="py-5">
+              <label className="block mb-6 text-base font-semibold text-[#02347D]">
                 If yes, how did you manage or overcome them?
               </label>
               <select
@@ -62,7 +66,7 @@ const FinancialBackground = ({ onNext, onPrevious, setData, data }: { onNext: ()
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
                 value={formik.values.managementStrategies}
-                className={`border border-gray-300 text-[#969696] text-base block w-[735px] h-[50px] outline-none px-2 rounded-xl ${formik.touched.managementStrategies && formik.errors.managementStrategies ? 'border-red-500' : ''}`}
+                className={`border border-gray-300 text-[#969696] text-base block w-full h-[50px] outline-none px-3 rounded-xl ${formik.touched.managementStrategies && formik.errors.managementStrategies ? 'border-red-500' : ''}`}
               >
                 <option value="" disabled>Select an option</option>
                 <option value="Scholarships">Scholarships</option>
@@ -75,17 +79,17 @@ const FinancialBackground = ({ onNext, onPrevious, setData, data }: { onNext: ()
               )}
             </div>
           )}
-          <div className="flex justify-between mt-8 px-32">
+          <div className="flex flex-col md:flex-row justify-between mt-8 gap-4 px-6 md:px-32">
             <button
               type="button"
-              className="shin bg-white border-gradient p-2 w-[180px] rounded-10 text-linear-gradient font-bold hover:scale-105 transition-custom"
+              className="shin bg-white border-gradient p-2 w-full md:w-[180px] rounded-10 text-linear-gradient font-bold hover:scale-105 transition-custom"
               onClick={onPrevious}
             >
               <div className="text-gradient">Previous</div>
             </button>
             <button
               type="submit"
-              className="shin bg-custom-effect p-2 w-[180px] rounded-10 text-white font-bold hover:scale-105 transition-custom"
+              className="shin bg-custom-effect p-2 w-full md:w-[180px] rounded-10 text-white font-bold hover:scale-105 transition-custom"
             >
               Next
             </button>

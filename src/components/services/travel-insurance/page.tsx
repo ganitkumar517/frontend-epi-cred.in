@@ -46,7 +46,7 @@ const page = () => {
             <Nav>
                 <div className='home-page'>
                     <Banner title={<>Travel Insurance</>}
-                        description={<>Cheap Insurance Solutions for Every Indian Student!</>}
+                        description={<>Cheap Travel Insurance Solutions for Every Indian Student!</>}
                         imageSrc="/services/travel-insurance.svg"
                     />
                     <Compare />

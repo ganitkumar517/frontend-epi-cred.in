@@ -15,7 +15,6 @@ export const validateRoutes = [
     "University Compare Tool",
     "Admit Predictor",
     "Scholarship Predictor",
-    "SOP Generator",
     "SOP Review",
    
 

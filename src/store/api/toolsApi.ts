@@ -10,6 +10,9 @@ export const toolsApi = createApi({
         baseUrl: baseURl || "https://api.epicred.in/api/v1",
         prepareHeaders: prepareAuthHeaders,
     }),
+    tagTypes: [
+        'budget-planner',
+    ],
     endpoints: (builder) => ({
         getBankList: builder.query({
             query: () => ({
@@ -115,27 +118,30 @@ export const toolsApi = createApi({
             transformResponse: (res: any) => res?.data,
         }),
         BudgetCalculatorData: builder.query({
-             query: (params) => ({
-                 method: 'get',
-                 url: '/budget-planner/get-budget-data',
-                 params,
-             }),
-             transformResponse: (res: any) => res?.data,
-         }),
-         BudgetCalculatorAddIncome: builder.mutation({
-             query: (body) => ({
-                 method: "post",
-                 url: "/budget-planner/add-income",
-                 body,
-             }),
-         }),
-         BudgetCalculatorAddExpense: builder.mutation({
-             query: (body) => ({
-                 method: "post",
-                 url: "/budget-planner/add-expense",
-                 body,
-             }),
-         })
+            query: (params) => ({
+                method: 'get',
+                url: '/budget-planner/get-budget-data',
+                params,
+            }),
+            transformResponse: (res: any) => res?.budget,
+            providesTags: ['budget-planner'],
+        }),
+        BudgetCalculatorAddIncome: builder.mutation({
+            query: (body) => ({
+                method: "post",
+                url: "/budget-planner/add-income",
+                body,
+            }),
+            invalidatesTags: ['budget-planner']
+        }),
+        BudgetCalculatorAddExpense: builder.mutation({
+            query: (body) => ({
+                method: "post",
+                url: "/budget-planner/add-expense",
+                body,
+            }),
+            invalidatesTags: ['budget-planner']
+        })
     }),
 });
 

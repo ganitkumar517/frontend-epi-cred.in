@@ -11,18 +11,27 @@ interface ExpenseMonthlyProps {
   categories: { name: string; svg: string }[];
 }
 
-const ExpenseMonthly: React.FC<ExpenseMonthlyProps> = ({ expenses, setExpenses,  categories }) => {
+const ExpenseMonthly: React.FC<ExpenseMonthlyProps> = ({ expenses, setExpenses, categories }) => {
   const [modalOpen, setModalOpen] = useState(false);
   const chartRef = useRef<HTMLDivElement>(null);
 
-  const totalTarget = expenses.reduce((sum, expense) => sum + expense.targetAmount, 0);
-  const totalIncome = expenses.reduce((sum, expense) => sum + expense.expense, 0);
-  const remaining = totalTarget - totalIncome;
+  // Group expenses by category
+  const groupedExpenses = expenses.reduce((acc, expense) => {
+    if (!acc[expense.category]) {
+      acc[expense.category] = { targetAmount: 0, amount: 0 };
+    }
+    acc[expense.category].targetAmount += expense.targetAmount;
+    acc[expense.category].amount += expense.amount;
+    return acc;
+  }, {} as Record<string, { targetAmount: number; amount: number }>);
 
-  const handleAddExpenseMonthly = (newExpense: Expense , entry: Expense | Income) => {
+  const handleAddExpenseMonthly = (newExpense: Expense, entry: Expense | Income) => {
     setExpenses([...expenses, newExpense]);
     setModalOpen(false);
   };
+
+  const totalTarget = Object.values(groupedExpenses).reduce((total, expense) => total + expense.targetAmount, 0);
+  const totalExpensive = Object.values(groupedExpenses).reduce((total, expense) => total + expense.amount, 0);
 
   useEffect(() => {
     if (chartRef.current) {
@@ -36,9 +45,10 @@ const ExpenseMonthly: React.FC<ExpenseMonthlyProps> = ({ expenses, setExpenses, 
             type: "pie",
             radius: ["40%", "70%"],
             itemStyle: { borderRadius: 10, borderColor: "#fff", borderWidth: 2 },
+
             data: [
-              { value: totalIncome, name: "Expense", itemStyle: { color: "#604485" } },
-              { value: remaining, name: "Remaining", itemStyle: { color: "#E6E6E6" } },
+              { value: totalTarget, name: 'Total Target', itemStyle: { color: '#E6E6E6' } },
+              { value: totalExpensive, name: 'Total Expensive', itemStyle: { color: '#604485' } },
             ],
           },
         ],
@@ -46,46 +56,44 @@ const ExpenseMonthly: React.FC<ExpenseMonthlyProps> = ({ expenses, setExpenses, 
       chart.setOption(option);
       return () => chart.dispose();
     }
-  }, [totalTarget, remaining]);
+  }, [expenses]);
 
   const responsive = {
     0: { items: 1 },
     768: { items: 2 },
   };
 
-  const carouselItems = expenses.map((expense, index) => (
-    <div key={index} className="border border-[#DBE9FF] p-4 w-[320px] h-[300px] rounded-2xl shadow-[0px_32px_64px_0px_#4479CE29]">
-      <div className="flex justify-between">
-        <h3 className="font-bold text-[#3A3A3A] text-2xl">{expense.category}</h3>
-        {expense.svg && (
-          <img src={expense.svg} alt={expense.category} className="w-[64px] h-[64px]" />
-        )}
+  const carouselItems = Object.keys(groupedExpenses).map((category, index) => {
+    const expenseData = groupedExpenses[category];
+    const categoryIcon = categories.find(cat => cat.name === category)?.svg || "/category/others.svg";
+    const remaining = expenseData.targetAmount - expenseData.amount;
+
+    return (
+      <div key={index} className="border border-[#DBE9FF] p-4 w-[320px]  rounded-2xl shadow-[0px_32px_64px_0px_#4479CE29]">
+        <div className="flex justify-between">
+          <h3 className="font-bold text-[#3A3A3A] text-2xl">{category || 'Others'}</h3>
+          {categoryIcon && <img src={categoryIcon} alt={category} className="w-[64px] h-[64px]" />}
+        </div>
+        <p className={`text-base font-bold pt-6 ${remaining > 0 ? "text-[#61E35F]" : "text-[#FF0000]"}`}>
+          {remaining}
+        </p>
+        <p className="text-[#6B6B6B] text-base">Remaining</p>
+        <p className="text-[#6B6B6B] text-base py-2">Monthly Target</p>
+        <div className="bg-[#F3F3F3] rounded-lg p-2">
+          <p className="text-[#02347D] text-base font-bold">{expenseData.targetAmount}</p>
+        </div>
+        <p className="text-[#6B6B6B] text-base py-2">Monthly Expense</p>
+        <div className="bg-[#F3F3F3] rounded-lg p-2">
+          <p className="text-[#02347D] text-base font-bold">{expenseData.amount}</p>
+        </div>
       </div>
-      <p className={`text-base font-bold pt-6 ${remaining > 0 ? "text-[#61E35F]" : "text-[#FF0000]"}`}>
-        {remaining}
-      </p>
-      <p className="text-[#6B6B6B] text-base">Remaining</p>
-      <p className="text-[#6B6B6B] text-base py-2">Monthly Target</p>
-      <div className="bg-[#F3F3F3] rounded-lg p-2">
-        <p className="text-[#02347D] text-base font-bold">{expense.targetAmount}</p>
-      </div>
-      <p className="text-[#6B6B6B] text-base py-2">Monthly Expense</p>
-      <div className="bg-[#F3F3F3] rounded-lg p-2">
-        <p className="text-[#02347D] text-base font-bold">{expense.expense}</p>
-      </div>
-    </div>
-  ));
+    )
+  });
 
   return (
     <div className="p-10">
       <div className="flex justify-between mb-4 items-center">
         <h1 className="text-4xl font-bold mb-4">Expense</h1>
-        <div className="flex items-center">
-          <h2 className="text-3xl font-bold">
-            <span className="text-[#2E9B2B]">{totalTarget}</span> /
-            <span className="text-[#969696]"> {totalIncome}</span>
-          </h2>
-        </div>
       </div>
 
       <button

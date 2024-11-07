@@ -2,36 +2,38 @@ import React from 'react';
 import AliceCarousel from 'react-alice-carousel';
 import 'react-alice-carousel/lib/alice-carousel.css';
 import { Expense } from './types';
+import { categories } from './constant';
 
 interface TopExpensesProps {
   expenses: Expense[];
 }
 
 const TopExpenses: React.FC<TopExpensesProps> = ({ expenses }) => {
-  
-  // Sort and take top 5 expenses
+  // Sort expenses by amount (descending) and take the top 5
   const topExpenses = [...expenses]
-    .sort((a, b) => (b.expense ?? 0) - (a.expense ?? 0))
+    .sort((a, b) => (b.amount ?? 0) - (a.amount ?? 0))
     .slice(0, 5);
 
   // Map each item to a carousel slide
-  const items = topExpenses.map((expense, index) => (
-    <div
-      key={index}
-      className="p-2 rounded-lg border w-[160px] h-[160px] border-[#DBE9FF] bg-white shadow-[0px_16px_32px_0px_#4479CE29]"
-    >
-      <p className="text-gray-500 text-xs flex justify-end">{expense.category}</p>
-      <div className="flex flex-col items-center gap-2 py-1">
-        {expense.svg && (
-          <img src={expense.svg} alt={expense.category} className="w-[60px] h-[60px]" />
-        )}
+  const items = topExpenses.map((expense, index) => {
+    const categoryIcon = categories.find(cat => cat.name === expense.category)?.svg || "/category/others.svg";
+
+    return (
+      <div
+        key={index}
+        className="p-2 rounded-lg border w-[160px] h-[160px] border-[#DBE9FF] bg-white shadow-[0px_16px_32px_0px_#4479CE29]"
+      >
+        <p className="text-gray-500 text-xs flex justify-end">{expense.category || 'Others'}</p>
+        <div className="flex flex-col items-center gap-2 py-1">
+          {categoryIcon && <img src={categoryIcon} alt={expense.category} className="w-[60px] h-[60px]" />}
+        </div>
+        <p className="font-bold text-lg text-[#969696]">{expense.title}</p>
+        <p className="font-bold text-xl text-[#3A3A3A]">
+          ₹{expense.amount ? expense.amount.toFixed(2) : '0.00'}
+        </p>
       </div>
-      <p className="font-bold text-lg text-[#969696]">{expense.title}</p>
-      <p className="font-bold text-xl text-[#3A3A3A]">
-        ${expense.expense ? expense.expense.toFixed(2) : '0.00'}
-      </p>
-    </div>
-  ));
+    );
+  });
 
   // Check if there are more than two expenses to enable carousel on mobile
   const shouldEnableCarousel = topExpenses.length > 2;
@@ -47,8 +49,8 @@ const TopExpenses: React.FC<TopExpensesProps> = ({ expenses }) => {
             <AliceCarousel
               items={items}
               responsive={{
-                0: { items: 1 },   
-                600: { items: 2 },  
+                0: { items: 1 },
+                600: { items: 2 },
               }}
               controlsStrategy="responsive"
               disableDotsControls={false}

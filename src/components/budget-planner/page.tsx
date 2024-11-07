@@ -81,11 +81,11 @@ export default function Page() {
     <div>
       <Nav>
         <div className="home-page">
-          {/* <Banner
+          <Banner
             title={<>Budget Calculator</>}
             description={<>Plan your study abroad budget efficiently</>}
             imageSrc="/tools/budget-calculator.svg"
-          /> */}
+          />
           <div className="flex flex-col lg:flex-row">
             <div className="xl:w-3/4 lg:w-2/3 w-full">
               <BudgetReport expenses={expenses} incomes={incomes} setDateFilter={setDateFilter} data={data} totalBalances={totalBalances} />

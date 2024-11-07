@@ -1,8 +1,9 @@
-'use client'
+'use client';
 
 import React, { useEffect, useMemo, useState } from "react";
 import * as echarts from "echarts";
 import TopExpenses from "./TopExpenses";
+import ReactECharts from 'echarts-for-react';
 import { Expense, Income } from "./types";
 import { getMonthOptions } from "./constant";
 
@@ -18,65 +19,100 @@ const BudgetReport: React.FC<BudgetReportProps> = ({ expenses, incomes, setDateF
   const [monthOptions, setMonthOptions] = useState<string[]>([]);
   const [selectedOption, setSelectedOption] = useState('');
 
-  const totalIncome = incomes.reduce((sum, income) => sum + income.amount, 0);
-  const totalExpense = expenses.reduce((sum, expense) => sum + expense.amount, 0);
+  // Define dummy data for initial display
+  const dummyExpenses: Expense[] = [
+    {
+      amount: 500, category: 'Food', month: 'January',
+      title: "",
+      targetAmount: 0,
+      expense: 0
+    },
+    {
+      amount: 200, category: 'Entertainment', month: 'January',
+      title: "",
+      targetAmount: 0,
+      expense: 0
+    },
+  ];
+
+  const dummyIncomes: Income[] = [
+    {
+      amount: 1000, month: 'January',
+      title: "",
+      targetAmount: 0,
+      income: 0,
+      category: ""
+    },
+    {
+      amount: 800, month: 'January',
+      title: "",
+      targetAmount: 0,
+      income: 0,
+      category: ""
+    },
+  ];
+
+  // Use dummy data if no real data is available
+  const effectiveExpenses = expenses.length > 0 ? expenses : dummyExpenses;
+  const effectiveIncomes = incomes.length > 0 ? incomes : dummyIncomes;
+
+  const totalIncome = effectiveIncomes.reduce((sum, income) => sum + income.amount, 0);
+  const totalExpense = effectiveExpenses.reduce((sum, expense) => sum + expense.amount, 0);
 
   const monthlyData = useMemo(() => {
-    const monthMap = incomes.reduce((acc, income) => {
+    const monthMap = effectiveIncomes.reduce((acc, income) => {
       acc[income.month] = acc[income.month] || [0, 0];
       acc[income.month][0] += income.amount;
       return acc;
     }, {} as Record<string, [number, number]>);
 
-    expenses.forEach((expense) => {
+    effectiveExpenses.forEach((expense) => {
       monthMap[expense.month] = monthMap[expense.month] || [0, 0];
       monthMap[expense.month][1] += expense.amount;
     });
     return Object.entries(monthMap).map(([month, [income, expense]]) => ({
-      month: selectedOption,
+      month,
       income,
       expense,
     }));
-  }, [incomes, expenses]);
+  }, [effectiveIncomes, effectiveExpenses]);
 
   useEffect(() => {
     const options = getMonthOptions(data);
     setMonthOptions(options);
   }, [data]);
 
-  useEffect(() => {
-    const barChartDom = document.getElementById("barChart");
-    if (barChartDom) {
-      const barChart = echarts.init(barChartDom);
-      const barOption = {
-        legend: { data: ["Income", "Expense"] },
-        tooltip: {},
-        xAxis: { type: "category", data: monthlyData.map((data) => data.month) },
-        yAxis: {},
-        series: [
-          {
-            name: "Income", type: "bar", barWidth: 16,
-            itemStyle: {
-              borderRadius: [8, 8, 0, 0],
-              color: '#91EB8F'
-            }, data: monthlyData.map((data) => data.income)
-          },
-          {
-            name: "Expense", type: "bar", barWidth: 16,
-            itemStyle: {
-              color: '#F97878',
-              borderRadius: [8, 8, 0, 0], // Rounded corners on top
-            }, data: monthlyData.map((data) => data.expense)
-          },
-        ],
-      };
-      barChart.setOption(barOption);
-    }
-  }, [monthlyData]);
+  const barOption = {
+    legend: { data: ["Income", "Expense"] },
+    tooltip: {},
+    xAxis: { type: "category", data: monthlyData.map((data) => data.month) },
+    yAxis: {},
+    series: [
+      {
+        name: "Income",
+        type: "bar",
+        barWidth: 16,
+        itemStyle: {
+          borderRadius: [8, 8, 0, 0],
+          color: '#91EB8F'
+        },
+        data: monthlyData.map((data) => data.income)
+      },
+      {
+        name: "Expense",
+        type: "bar",
+        barWidth: 16,
+        itemStyle: {
+          color: '#F97878',
+          borderRadius: [8, 8, 0, 0],
+        },
+        data: monthlyData.map((data) => data.expense)
+      },
+    ],
+  };
 
   useEffect(() => {
-    // Calculate Pie Chart data from expenses
-    const expenseData = expenses.reduce((acc, expense) => {
+    const expenseData = effectiveExpenses.reduce((acc, expense) => {
       const existingCategory = acc.find((item) => item.name === expense.category);
       if (existingCategory) {
         existingCategory.value += expense.amount;
@@ -85,7 +121,7 @@ const BudgetReport: React.FC<BudgetReportProps> = ({ expenses, incomes, setDateF
       }
       return acc;
     }, [] as { value: number; name: string }[]);
-    // Update Pie Chart
+
     const pieChartDom = document.getElementById("pieChart");
     if (pieChartDom) {
       const pieChart = echarts.init(pieChartDom);
@@ -109,51 +145,41 @@ const BudgetReport: React.FC<BudgetReportProps> = ({ expenses, incomes, setDateF
       };
       pieChart.setOption(pieOption);
     }
-  }, [expenses]);
+  }, [effectiveExpenses]);
 
   const handleChange = (e: any) => {
     setSelectedOption(e.target.value);
   };
 
-
   useEffect(() => {
     if (monthOptions) {
-      setSelectedOption(monthOptions[0])
+      setSelectedOption(monthOptions[0]);
     }
-  }, [monthOptions])
+  }, [monthOptions]);
 
   useEffect(() => {
-    setDateFilter(selectedOption)
-  }, [selectedOption])
+    setDateFilter(selectedOption);
+  }, [selectedOption]);
+
   return (
     <div className="lg:bg-[#FEF9FF] sm:p-12 p-4">
-      <div className="flex justify-center items-center">
-        <div className="flex gap-5">
-          <div className="bg-[#E4E4FF] text-[#02347D] p-3 shadow-[0px_16px_32px_0px_#00008814] rounded-lg">
-            <p className="sm:text-4xl text-2xl font-bold">₹ {totalBalances?.prevMonthBalance?.toFixed(2) || ' 00.00'}</p>
-            <p className="text-sm text-center py-1">Balance before month starts</p>
+      <div className="flex flex-col sm:flex-row sm:gap-0 gap-5 justify-between py-14">
+      <div className="flex gap-5">
+          <div className="bg-[#E4E4FF] text-[#02347D] p-2 sm:p-3 shadow-[0px_16px_32px_0px_#00008814] rounded-lg">
+            <p className="sm:text-4xl text-2xl font-bold">₹ {totalBalances?.prevMonthBalance?.toFixed(2) || '00.00'}</p>
+            <p className="sm:text-sm text-xs text-center py-1">Balance before month starts</p>
           </div>
-          <div className="bg-[#ECFFEB] text-center text-[#2E9B2B] p-3 shadow-[0px_16px_32px_0px_#24600F29] rounded-lg">
+          <div className="bg-[#ECFFEB] text-center text-[#2E9B2B] p-2  sm:p-3 shadow-[0px_16px_32px_0px_#24600F29] rounded-lg">
             <p className="sm:text-4xl text-2xl font-bold">₹ {totalBalances?.totalBalance?.toFixed(2) || '00.00'}</p>
-            <p className="text-sm  py-1">Current Balance</p>
+            <p className="sm:text-sm text-xs py-1">Current Balance</p>
           </div>
         </div>
-      </div>
-      <div className="flex flex-col sm:flex-row justify-between py-14">
-        <div>
-          <p className="text-3xl font-bold">
-            Hi <span className="text-gradient">Rahul</span>
-          </p>
-          <p className="text-[#969696] text-base sm:py-1 py-3">
-            Welcome to the ultimate budget calculator
-          </p>
-        </div>
-        <form >
+        <form>
           <select
             id="months"
             value={selectedOption}
             onChange={handleChange}
-            className="text-[#02347D] text-base font-bold rounded-lg p-2.5 shadow-[0px_0px_14px_0px_#00000021]"
+            className="text-[#02347D] text-base max-w-full font-bold rounded-lg p-2.5 shadow-[0px_0px_14px_0px_#00000021]"
           >
             {monthOptions.map((option) => (
               <option key={option} value={option}>
@@ -164,35 +190,32 @@ const BudgetReport: React.FC<BudgetReportProps> = ({ expenses, incomes, setDateF
         </form>
       </div>
 
-      <div
-
-        className="bg-white flex flex-wrap xl:flex-nowrap items-center rounded-xl sm:p-3 custom-shadow "
-      >
-        <div
-          id="barChart"
-          className="  w-[450px] h-[450px] pt-6"
-        ></div>
-
-        <div className="border-l border-gray-300 h-full pl-1 hidden xl:block"></div>
-        <div className="w-full pr-8 flex xl:flex-col sm:flex-row flex-col lg:justify-center justify-between items-center">
-          <div
-            id="pieChart"
-            className="w-[250px] h-[250px] "
-          ></div>
-          <div className="flex gap-5 text-center py-2">
-            <div className="bg-[#FFECEF] text-[#E86654] p-1 shadow-[0px_16px_32px_0px_#00008814] rounded-lg">
-              <p className="text-xl font-bold">₹{totalExpense} </p>
-              <p className="text-xs py-1">Expenses</p>
+      <div className="bg-white rounded-xl sm:p-3 lg:shadow-desktop-only">
+        <h1 className="text-xl text-[#02347D] font-bold">Recent Budget Report</h1>
+        <div className="flex flex-wrap xl:flex-nowrap items-center pt-6">
+          <ReactECharts
+            option={barOption}
+            style={{ width: '100%', maxWidth: '600px', height: '450px' }}
+          />
+      
+          <div className="w-full pr-8 xl:border-l h-full  flex xl:flex-col sm:flex-row flex-col lg:justify-center justify-between items-center">
+            <div>
+            <p  className="text-xl text-[#02347D] font-bold">Expensive Wise Category </p>
+            <div id="pieChart" className="w-[250px] h-[250px]"></div>
             </div>
-            <div className="bg-[#ECFFEB] text-[#61E35F] p-1 shadow-[0px_16px_32px_0px_#24600F29] rounded-lg">
-              <p className="text-xl font-bold">₹{totalIncome} </p>
-              <p className="text-xs py-1">Income</p>
+            <div className="flex gap-5 text-center py-2">
+              <div className="bg-[#FFECEF] text-[#E86654] p-1 shadow-[0px_16px_32px_0px_#00008814] rounded-lg">
+                <p className="text-xl font-bold">₹{totalExpense}</p>
+                <p className="text-xs py-1">Expenses</p>
+              </div>
+              <div className="bg-[#ECFFEB] text-[#61E35F] p-1 shadow-[0px_16px_32px_0px_#24600F29] rounded-lg">
+                <p className="text-xl font-bold">₹{totalIncome}</p>
+                <p className="text-xs py-1">Income</p>
+              </div>
             </div>
-
           </div>
         </div>
       </div>
-
 
       <TopExpenses expenses={expenses} />
     </div>

@@ -40,7 +40,7 @@ const ExpenseAdd: React.FC<ExpenseAddProps> = ({ expenses, incomes, onAddExpense
   return (
     <div className="p-6 flex lg:flex-col sm:flex-row flex-col justify-between ">
       <div>
-        <h1 className="text-xl text-[#02347D] font-bold mb-4">Expenses</h1>
+        <h1 className="text-xl text-[#02347D] font-bold mb-4">Daily Expenses</h1>
 
         {modalOpen && (
           <ExpenseModal

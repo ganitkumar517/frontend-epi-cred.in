@@ -35,7 +35,7 @@ const TopExpenses: React.FC<TopExpensesProps> = ({ expenses }) => {
     );
   });
 
-  // Check if there are more than two expenses to enable carousel on mobile
+  
   const shouldEnableCarousel = topExpenses.length > 2;
 
   return (
@@ -44,7 +44,7 @@ const TopExpenses: React.FC<TopExpensesProps> = ({ expenses }) => {
       {topExpenses.length === 0 ? (
         <p className="text-gray-500">No expenses to display</p>
       ) : (
-        <div className="block sm:hidden"> {/* Mobile Carousel */}
+        <div className="block sm:hidden gap-2"> {/* Mobile Carousel */}
           {shouldEnableCarousel ? (
             <AliceCarousel
               items={items}

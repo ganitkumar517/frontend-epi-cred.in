@@ -91,11 +91,10 @@ const ExpenseMonthly: React.FC<ExpenseMonthlyProps> = ({ expenses, setExpenses, 
   });
 
   return (
-    <div className="p-10">
-      <div className="flex justify-between mb-4 items-center">
-        <h1 className="text-4xl font-bold mb-4">Expense</h1>
-      </div>
-
+    <div className="sm:p-10 p-6">
+      <div className="flex justify-between mb-4 items-start">
+        <div>
+        <h1 className="sm:text-4xl text-3xl font-bold mb-4">Expense</h1>
       <button
         onClick={() => setModalOpen(true)}
         className="flex items-center justify-center mb-5"
@@ -103,6 +102,16 @@ const ExpenseMonthly: React.FC<ExpenseMonthlyProps> = ({ expenses, setExpenses, 
         <span className="text-2xl mx-1 border-2 border-dotted border-gray-400 w-10 h-10 rounded-lg">+</span>
         Add New
       </button>
+        </div>
+        <div className="flex items-center">
+          <h2 className="sm:text-3xl text-2xl font-bold">
+            <span className="text-[#2E9B2B]">₹{totalTarget.toFixed(2)}</span> /
+            <span className="text-[#969696]"> ₹{totalExpensive.toFixed(2)}</span>
+          </h2>
+        </div>
+
+      </div>
+
 
       {modalOpen && (
         <ExpenseModal

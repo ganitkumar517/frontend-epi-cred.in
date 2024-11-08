@@ -1,5 +1,6 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import { convertForecastWeatherData } from "../middleware/convertForecastWeather";
+import { prepareAuthHeaders } from "../middleware/header";
 
 const baseURl = process.env.NEXT_PUBLIC_BASE_URL;
 
@@ -7,7 +8,11 @@ export const toolsApi = createApi({
     reducerPath: "toolsApi",
     baseQuery: fetchBaseQuery({
         baseUrl: baseURl || "https://api.epicred.in/api/v1",
+        prepareHeaders: prepareAuthHeaders,
     }),
+    tagTypes: [
+        'budget-planner',
+    ],
     endpoints: (builder) => ({
         getBankList: builder.query({
             query: () => ({
@@ -112,6 +117,31 @@ export const toolsApi = createApi({
             }),
             transformResponse: (res: any) => res?.data,
         }),
+        BudgetCalculatorData: builder.query({
+            query: (params) => ({
+                method: 'get',
+                url: '/budget-planner/get-budget-data',
+                params,
+            }),
+            transformResponse: (res: any) => res?.budget,
+            providesTags: ['budget-planner'],
+        }),
+        BudgetCalculatorAddIncome: builder.mutation({
+            query: (body) => ({
+                method: "post",
+                url: "/budget-planner/add-income",
+                body,
+            }),
+            invalidatesTags: ['budget-planner']
+        }),
+        BudgetCalculatorAddExpense: builder.mutation({
+            query: (body) => ({
+                method: "post",
+                url: "/budget-planner/add-expense",
+                body,
+            }),
+            invalidatesTags: ['budget-planner']
+        }),
         postCheckLoanEligibility: builder.mutation({
             query: (body) => ({
                 method: 'post',
@@ -148,6 +178,9 @@ export const {
     useGetWeatherForecastDataQuery,
     useLazyGetWeatherForecastDataQuery,
     useLazyGetTimeZoneDataQuery,
+    useBudgetCalculatorDataQuery,
+    useBudgetCalculatorAddExpenseMutation,
+    useBudgetCalculatorAddIncomeMutation,
     usePostCheckLoanEligibilityMutation,
     useSopGeneratorMutation,
 } = toolsApi;

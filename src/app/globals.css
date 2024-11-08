@@ -78,6 +78,10 @@ html {
   align-items: center;
 }
 
+.custom-shadow {
+  box-shadow: '0px 0px 14px 0px #00000021',
+}
+
 .p-carousel-next,
 .p-carousel-prev {
   /* background-color: #f51616; */

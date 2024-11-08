@@ -141,6 +141,20 @@ export const toolsApi = createApi({
                 body,
             }),
             invalidatesTags: ['budget-planner']
+        }),
+        postCheckLoanEligibility: builder.mutation({
+            query: (body) => ({
+                method: 'post',
+                url: '/tools/check-loan-eligibility',
+                body,
+            })
+        }),
+        sopGenerator: builder.mutation({
+            query: (body) => ({
+                method: 'post',
+                url: '/tools/sop-generate',
+                body,
+            })
         })
     }),
 });
@@ -166,5 +180,7 @@ export const {
     useLazyGetTimeZoneDataQuery,
     useBudgetCalculatorDataQuery,
     useBudgetCalculatorAddExpenseMutation,
-    useBudgetCalculatorAddIncomeMutation
+    useBudgetCalculatorAddIncomeMutation,
+    usePostCheckLoanEligibilityMutation,
+    useSopGeneratorMutation,
 } = toolsApi;

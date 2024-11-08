@@ -1,0 +1,83 @@
+'use client'
+import Banner from '@/components/common/Banner'
+import React from 'react'
+import History from '../common/History'
+// import WhatNeed from './WhatNeed'
+// import OpenAccount from './OpenAccount'
+// import HowOpen from './HowOpen'
+import { useApplyServicesMutation } from '@/store/api/servicesApi';
+import toast from 'react-hot-toast';
+import Services from '../common/Services';
+// import WhoChoose from './WhoChoose'
+import Nav from '@/components/common/Nav'
+import Footer from '@/components/common/Footer'
+import FAQ from '@/components/home/FAQ'
+import HowTransfer from './HowTransfer';
+import BalanceTransfer from './BalanceTransfer';
+
+interface FormValues {
+    name: string;
+    email: string;
+    countryCode: string;
+    number: string;
+}
+export default function page() {
+    const [applyService, { isLoading }] = useApplyServicesMutation();
+
+    const handleSubmitToggle = (values: FormValues) => {
+        applyService({ ...values, service: 'refinancing', number: values.countryCode + values.number })
+            .unwrap()
+            .then(res => {
+                console.log(res)
+                toast.success('refinancing service apply successfully!', {
+                    style: {
+                        marginTop: '80px'
+                    }
+                }
+                )
+            })
+            .catch(err => {
+                toast.error(err?.data?.message, {
+                    style: {
+                        marginTop: '80px'
+                    }
+                })
+            })
+    }
+
+    return (
+        <div>
+            <Nav>
+                <div className='home-page'>
+                    <Banner title={<>Refinancing (Balance Transfer)</>}
+                        description={<>Refinance your education loan to lower interest rates and payments.</>}
+                        imageSrc="/services/refinancing-icon.svg"
+                    />
+                    <History
+                        heading="What is "
+                        highlight="Balance Transfer?"
+                        description1="A balance transfer of an education loan means moving your loan from one bank to another. This is often done to get a lower interest rate. With this transfer, students can also ask for extra money if they need it."
+                        description2=" "
+                    />
+                    <History
+                        heading="Why Consider a "
+                        highlight="Balance Transfer?"
+                        description1="Sometimes, students take loans without checking all their options. They might miss out on benefits like lower interest rates or tax savings. For example, loans from many non-banking financial companies (NBFCs) don’t qualify for tax benefits under Section 80E of the Income Tax Act, except for HDFC Credila. So, many students choose to transfer their loans from NBFCs to private banks."
+                        description2=" "
+                    />
+                    <HowTransfer />
+                    <History
+                        heading="Benefits of a "
+                        highlight="Balance Transfer?"
+                        description1=" "
+                        description2=" "
+                    />
+                    <BalanceTransfer />
+                    <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Refinancing (Balance Transfer)!" isLoading={isLoading} />
+                    <FAQ />
+                </div>
+                <Footer />
+            </Nav>
+        </div>
+    )
+}

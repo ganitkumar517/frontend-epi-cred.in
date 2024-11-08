@@ -566,7 +566,7 @@ export const textSequenceLandingPage = [
     1000,
     'with zero hidden charges',
     1000,
-    'with best interest upto 9.75%',
+    'with best interest upto 9.2%',
     1000,
     'without collateral',
     1000,

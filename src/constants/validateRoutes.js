@@ -15,17 +15,13 @@ export const validateRoutes = [
     "University Compare Tool",
     "Admit Predictor",
     "Scholarship Predictor",
-    "SOP Generator",
     "SOP Review",
-    "Check Loan Eligibility",
+   
 
     
     "International Sim Card & Internet Rates",
     "Study Visa Fee Calculator",
     "Health Insurance Comparison",
-    "ROI Calculator",
-    "Estimate Future Earnings",
-
     
     
     "Abroad Education Loan",

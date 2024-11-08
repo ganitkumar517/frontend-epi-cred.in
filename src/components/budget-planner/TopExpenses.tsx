@@ -19,23 +19,25 @@ const TopExpenses: React.FC<TopExpensesProps> = ({ expenses }) => {
     const categoryIcon = categories.find(cat => cat.name === expense.category)?.svg || "/category/others.svg";
 
     return (
-      <div
-        key={index}
-        className="p-2 rounded-lg border w-[160px] h-[160px] border-[#DBE9FF] bg-white shadow-[0px_16px_32px_0px_#4479CE29]"
-      >
-        <p className="text-gray-500 text-xs flex justify-end">{expense.category || 'Others'}</p>
-        <div className="flex flex-col items-center gap-2 py-1">
-          {categoryIcon && <img src={categoryIcon} alt={expense.category} className="w-[60px] h-[60px]" />}
+      <div className='w-full mx-auto flex justify-center'>
+        <div
+          key={index}
+          className="p-2 rounded-lg border w-[160px] h-[160px] border-[#DBE9FF] bg-white "
+        >
+          <p className="text-gray-500 text-xs flex justify-end">{expense.category || 'Others'}</p>
+          <div className="flex flex-col items-center gap-2 py-1">
+            {categoryIcon && <img src={categoryIcon} alt={expense.category} className="w-[60px] h-[60px]" />}
+          </div>
+          <p className="font-bold text-lg text-[#969696]">{expense.title}</p>
+          <p className="font-bold text-xl text-[#3A3A3A]">
+            ₹{expense.amount ? expense.amount.toFixed(2) : '0.00'}
+          </p>
         </div>
-        <p className="font-bold text-lg text-[#969696]">{expense.title}</p>
-        <p className="font-bold text-xl text-[#3A3A3A]">
-          ₹{expense.amount ? expense.amount.toFixed(2) : '0.00'}
-        </p>
       </div>
     );
   });
 
-  
+
   const shouldEnableCarousel = topExpenses.length > 2;
 
   return (
@@ -67,7 +69,7 @@ const TopExpenses: React.FC<TopExpensesProps> = ({ expenses }) => {
       )}
 
       {/* Tablet and Desktop Layout */}
-      <div className="hidden sm:grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+      <div className="hidden sm:grid md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
         {items.map((item, index) => (
           <div key={index}>{item}</div>
         ))}

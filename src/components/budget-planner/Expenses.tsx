@@ -61,6 +61,7 @@ const ExpenseMonthly: React.FC<ExpenseMonthlyProps> = ({ expenses, setExpenses, 
   const responsive = {
     0: { items: 1 },
     768: { items: 2 },
+    1024: { items: 2 },
   };
 
   const carouselItems = Object.keys(groupedExpenses).map((category, index) => {
@@ -69,7 +70,7 @@ const ExpenseMonthly: React.FC<ExpenseMonthlyProps> = ({ expenses, setExpenses, 
     const remaining = expenseData.targetAmount - expenseData.amount;
 
     return (
-      <div key={index} className="border border-[#DBE9FF] p-4 w-[320px]  rounded-2xl shadow-[0px_32px_64px_0px_#4479CE29]">
+      <div key={index} className="border border-[#DBE9FF] p-4 max-w-[320px] mx-auto rounded-2xl xl:shadow-[0px_32px_64px_0px_#4479CE29]">
         <div className="flex justify-between">
           <h3 className="font-bold text-[#3A3A3A] text-2xl">{category || 'Others'}</h3>
           {categoryIcon && <img src={categoryIcon} alt={category} className="w-[64px] h-[64px]" />}
@@ -92,16 +93,16 @@ const ExpenseMonthly: React.FC<ExpenseMonthlyProps> = ({ expenses, setExpenses, 
 
   return (
     <div className="sm:p-10 p-6">
-      <div className="flex justify-between mb-4 items-start">
-        <div>
-        <h1 className="sm:text-4xl text-3xl font-bold mb-4">Expense</h1>
-      <button
-        onClick={() => setModalOpen(true)}
-        className="flex items-center justify-center mb-5"
-      >
-        <span className="text-2xl mx-1 border-2 border-dotted border-gray-400 w-10 h-10 rounded-lg">+</span>
-        Add New
-      </button>
+      <div className="flex flex-col md:flex-row justify-between mb-4 items-start">
+        <div className='flex justify-between md:flex-col w-full md:w-auto'>
+          <h1 className="sm:text-4xl text-3xl font-bold mb-4">Expense</h1>
+          <button
+            onClick={() => setModalOpen(true)}
+            className="flex items-center justify-center mb-5"
+          >
+            <span className="text-2xl mx-1 border-2 border-dotted border-gray-400 w-10 h-10 rounded-lg">+</span>
+            Add New
+          </button>
         </div>
         <div className="flex items-center">
           <h2 className="sm:text-3xl text-2xl font-bold">
@@ -122,9 +123,9 @@ const ExpenseMonthly: React.FC<ExpenseMonthlyProps> = ({ expenses, setExpenses, 
         />
       )}
 
-      <div className="flex flex-col lg:flex-row lg:justify-between items-center">
+      <div className="flex flex-col xl:flex-row lg:justify-between items-center">
         {/* AliceCarousel for smaller screens */}
-        <div className="lg:hidden w-full">
+        <div className="xl:hidden w-full">
           <AliceCarousel
             mouseTracking
             items={carouselItems}
@@ -134,7 +135,7 @@ const ExpenseMonthly: React.FC<ExpenseMonthlyProps> = ({ expenses, setExpenses, 
         </div>
 
         {/* Grid layout for large screens */}
-        <div className="hidden lg:grid grid-cols-3 gap-9 py-9">
+        <div className="hidden xl:grid grid-cols-3 gap-9 py-9">
           {carouselItems}
         </div>
 

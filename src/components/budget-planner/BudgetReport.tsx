@@ -22,13 +22,13 @@ const BudgetReport: React.FC<BudgetReportProps> = ({ expenses, incomes, setDateF
   // Define dummy data for initial display
   const dummyExpenses: Expense[] = [
     {
-      amount: 500, category: 'Food', month: 'January',
+      amount: 0, category: 'Food', month: 'January',
       title: "",
       targetAmount: 0,
       expense: 0
     },
     {
-      amount: 200, category: 'Entertainment', month: 'January',
+      amount: 0, category: 'Entertainment', month: 'January',
       title: "",
       targetAmount: 0,
       expense: 0
@@ -37,14 +37,14 @@ const BudgetReport: React.FC<BudgetReportProps> = ({ expenses, incomes, setDateF
 
   const dummyIncomes: Income[] = [
     {
-      amount: 1000, month: 'January',
+      amount: 0, month: 'January',
       title: "",
       targetAmount: 0,
       income: 0,
       category: ""
     },
     {
-      amount: 800, month: 'January',
+      amount: 0, month: 'January',
       title: "",
       targetAmount: 0,
       income: 0,
@@ -164,12 +164,12 @@ const BudgetReport: React.FC<BudgetReportProps> = ({ expenses, incomes, setDateF
   return (
     <div className="lg:bg-[#FEF9FF] sm:p-12 p-4">
       <div className="flex flex-col sm:flex-row sm:gap-0 gap-5 justify-between py-14">
-      <div className="flex gap-5">
-          <div className="bg-[#E4E4FF] text-[#02347D] p-2 sm:p-3 shadow-[0px_16px_32px_0px_#00008814] rounded-lg">
+        <div className="flex justify-between flex-col xl:flex-row gap-5">
+          <div className="bg-[#E4E4FF] text-center text-[#02347D] p-2 sm:p-3 shadow-[0px_2px_6px_0px_#00008814] rounded-lg">
             <p className="sm:text-4xl text-2xl font-bold">₹ {totalBalances?.prevMonthBalance?.toFixed(2) || '00.00'}</p>
             <p className="sm:text-sm text-xs text-center py-1">Balance before month starts</p>
           </div>
-          <div className="bg-[#ECFFEB] text-center text-[#2E9B2B] p-2  sm:p-3 shadow-[0px_16px_32px_0px_#24600F29] rounded-lg">
+          <div className="bg-[#ECFFEB] text-center text-[#2E9B2B] p-2  sm:p-3 shadow-[0px_2px_6px_0px_#24600F29] rounded-lg">
             <p className="sm:text-4xl text-2xl font-bold">₹ {totalBalances?.totalBalance?.toFixed(2) || '00.00'}</p>
             <p className="sm:text-sm text-xs py-1">Current Balance</p>
           </div>
@@ -197,11 +197,11 @@ const BudgetReport: React.FC<BudgetReportProps> = ({ expenses, incomes, setDateF
             option={barOption}
             style={{ width: '100%', maxWidth: '600px', height: '450px' }}
           />
-      
-          <div className="w-full pr-8 xl:border-l h-full  flex xl:flex-col sm:flex-row flex-col lg:justify-center justify-between items-center">
+
+          <div className="w-full pr-0 md:pr-8 xl:border-l h-full  flex xl:flex-col sm:flex-row flex-col lg:justify-center justify-between items-center">
             <div>
-            <p  className="text-xl text-[#02347D] font-bold">Expensive Wise Category </p>
-            <div id="pieChart" className="w-[250px] h-[250px]"></div>
+              <p className="text-xl text-[#02347D] font-bold">Expensive Wise Category </p>
+              <div id="pieChart" className="w-[250px] h-[250px]"></div>
             </div>
             <div className="flex gap-5 text-center py-2">
               <div className="bg-[#FFECEF] text-[#E86654] p-1 shadow-[0px_16px_32px_0px_#00008814] rounded-lg">

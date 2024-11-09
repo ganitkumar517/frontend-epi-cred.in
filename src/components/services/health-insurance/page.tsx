@@ -54,7 +54,7 @@ const page = () => {
 
                     <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Health Insurance!" isLoading={isLoading} />
                     <Review />
-                    <FAQ />
+                    <FAQ topic='services/health-insurance' />
                 </div>
                 <Footer />
             </Nav>

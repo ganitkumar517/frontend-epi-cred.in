@@ -8,9 +8,9 @@ export default function page() {
   return (
     <div>
       <Nav>
-      <StudyAbroad />
-       <FAQ/>
-       <Footer/>
+        <StudyAbroad />
+        <FAQ topic="study-abroad" />
+        <Footer />
       </Nav>
     </div>
   );

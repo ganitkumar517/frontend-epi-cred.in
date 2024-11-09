@@ -10,12 +10,12 @@ export default function page() {
 
         <Nav>
             <div className="home-page">
-            <Banner title={<>GPA Converter</>}
-                        description={<>Quickly calculate your GPA to track academic performance.</>}
-                        imageSrc="/services/GPACalculator.svg"
-                    />
+                <Banner title={<>GPA Converter</>}
+                    description={<>Quickly calculate your GPA to track academic performance.</>}
+                    imageSrc="/services/GPACalculator.svg"
+                />
                 <Gpa_Calculator />
-                <FAQ />
+                <FAQ topic="gpa-calculator" />
             </div>
             <Footer />
         </Nav>

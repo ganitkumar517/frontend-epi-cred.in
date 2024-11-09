@@ -15,7 +15,7 @@ const page = () => {
 
     useEffect(() => {
         (async () => {
-            const res = await getFaqs({ category: selectFaqCategories })
+            const res = await getFaqs({ category: selectFaqCategories, forTopic: 'home-page' })
             setFaqs(res?.data?.data)
         })()
     }, [selectFaqCategories])

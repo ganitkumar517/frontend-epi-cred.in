@@ -63,7 +63,7 @@ const page = () => {
                         <AboutScholarship scholarships={scholarshipDetails} />
                         <ScholarshipTable scholarships={scholarshipDetails} />
 
-                        <FAQ />
+                        <FAQ topic='services/scholarship' />
                         <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Scholarship" isLoading={isLoading} />
                     </div>
                 </div>

@@ -74,7 +74,7 @@ export default function page() {
                     <HowOpen />
                     <WhoChoose />
                     <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Bank Account!" isLoading={isLoading} />
-                    <FAQ />
+                    <FAQ topic='services/bank-account' />
                 </div>
                 <Footer />
             </Nav>

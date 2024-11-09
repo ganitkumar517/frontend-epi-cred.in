@@ -5,14 +5,14 @@ import FAQAccordion from './FAQAccordion';
 import { faqCategory } from '../../constants/homeConstant';
 import { useGetFaqsMutation } from '@/store/api/homeApi';
 
-export default function FAQ() {
+export default function FAQ({ topic }: { topic: string }) {
     const [getFaqs, isLoading] = useGetFaqsMutation()
     const [selectFaqCategories, setSelectFaqCategories] = useState<string>(faqCategory[0]);
     const [faqs, setFaqs] = useState([])
 
     useEffect(() => {
         (async () => {
-            const res = await getFaqs({ category: selectFaqCategories })
+            const res = await getFaqs({ category: selectFaqCategories, forTopic: topic })
             setFaqs(res?.data?.data)
         })()
     }, [selectFaqCategories])

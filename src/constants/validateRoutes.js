@@ -14,21 +14,15 @@ export const validateRoutes = [
 
     "University Compare Tool",
     "Admit Predictor",
-    "SOP Generator",
     "SOP Review",
-    "Check Loan Eligibility",
 
-    "Compare Loan Offers",
+
+
     "International Sim Card & Internet Rates",
     "Study Visa Fee Calculator",
     "Health Insurance Comparison",
-    "Cost of Studying Abroad",
-    "Living Calculator",
-    "ROI Calculator",
-    "Estimate Future Earnings",
 
-    "Time Zone Converter",
-    "Budget Planner",
+
     "Abroad Education Loan",
     "Avanse Education Loan",
     "Incred Education Loan",
@@ -39,10 +33,7 @@ export const validateRoutes = [
     "ICICI Bank Study Abroad Loan",
     "Bank Of Baroda Education Loan",
     "Prodigy Finance Education Loan",
-    "Mpower Education Loan",
-    "CredenC Education Loan",
     "IDFC Education Loan",
-    "J&K Bank Education Loan",
     "Union Bank Of India Education Loan",
     "Chevening Scholarship",
     "Eramus Mundus Scholarship",

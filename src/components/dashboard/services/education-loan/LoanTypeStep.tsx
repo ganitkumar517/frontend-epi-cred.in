@@ -37,12 +37,12 @@ const LoanTypeStep: React.FC<LoanTypeProps> = ({ formik, handleNext, handleBack 
                                 value={formik.values.loanType}
                                 onChange={formik.handleChange}
                             >
-                                <div className='grid grid-cols-2 gap-10 gap-x-20'>
+                                <div className='grid md:grid-cols-2 gap-10 gap-x-20'>
                                     <FormControlLabel
                                         value="Collateral / Secured loan"
                                         control={<Radio />}
                                         label={
-                                            <div className='w-[400px] p-4 border rounded-2xl border-gray-300 bg-gray-50' style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}>
+                                            <div className='max-w-[400px] p-4 border rounded-2xl border-gray-300 bg-gray-50' style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}>
                                                 <strong className="block text-lg font-semibold text-[#3A3A3A]">Collateral / Secured loan</strong>
                                                 <ul className='list-disc px-6'>
                                                     <li className="mt-1 text-sm text-[#3A3A3A]">You need property as a security deposit.</li>
@@ -55,7 +55,7 @@ const LoanTypeStep: React.FC<LoanTypeProps> = ({ formik, handleNext, handleBack 
                                         value="Non-collateral / Unsecured loan"
                                         control={<Radio />}
                                         label={
-                                            <div className='w-[400px] p-4  border rounded-2xl border-gray-300 bg-gray-50' style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}>
+                                            <div className='max-w-[400px] p-4  border rounded-2xl border-gray-300 bg-gray-50' style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}>
                                                 <strong className="block text-lg font-semibold text-[#3A3A3A]">Non-collateral / Unsecured loan</strong>
                                                 <ul className='list-disc px-6'>
                                                     <li className="mt-1 text-sm text-[#3A3A3A]">A co-applicant is required for an unsecured loan.</li>
@@ -69,7 +69,7 @@ const LoanTypeStep: React.FC<LoanTypeProps> = ({ formik, handleNext, handleBack 
                                         sx={{ display: 'flex', alignItems: "center" }}
                                         control={<Radio />}
                                         label={
-                                            <div className=' w-[400px] p-4 border rounded-2xl border-gray-300 bg-gray-50' style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}>
+                                            <div className='max-w-[400px] p-4 border rounded-2xl border-gray-300 bg-gray-50' style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}>
                                                 <strong className="block text-lg font-semibold text-[#3A3A3A]">No collateral & Co-applicant</strong>
                                                 <ul className='list-disc px-6'>
                                                     <li className="mt-1 text-sm text-[#3A3A3A]">Neither property nor co-applicant is required.</li>
@@ -86,7 +86,7 @@ const LoanTypeStep: React.FC<LoanTypeProps> = ({ formik, handleNext, handleBack 
                         </FormControl>
                     </div>
                 </div>
-                <div className="flex justify-end space-x-4 mt-6">
+                <div className="flex justify-between lg:justify-end space-x-4 mt-6 py-10">
                     <button type="button" className='border-gradient py-3 w-32 rounded-lg' onClick={handleBack}>
                         <div className='text-gradient font-bold'>
                             Back

@@ -64,15 +64,19 @@ const Edialog: React.FC<EdialogProps> = ({ value, children }) => {
                 onClose={handleClose}
                 aria-labelledby="alert-dialog-title"
                 aria-describedby="alert-dialog-description"
+                className='!mt-16 !md:mt-0'
             >
                 <DialogContent className='bg-primary-50'>
                     <DialogContentText id="alert-dialog-description">
-                        <div className='flex gap-20'>
+                        <div className='flex sm:flex-row flex-col sm:gap-20'>
+                            <div className='flex mb-10 md:hidden justify-end cursor-pointer' onClick={handleClose}>
+                                <Image src={CrossIcon} alt="Close" />
+                            </div>
                             <div className='w-full'>
-                                <div className='text-2xl text-center text-[#3A3A3A]'>Your calculated GPA is</div>
-                                <div className='relative h-[250px]'>
+                                <div className='sm:text-2xl text-xl text-center text-[#3A3A3A]'>Your calculated GPA is</div>
+                                <div className='sm:relative h-[350px] md:h-[250px]'>
                                     <Image src={GpaRambo} alt="GPA Result" />
-                                    <div className='text-center relative top-[-120px] left-2'>
+                                    <div className='text-center relative md:top-[-120px] top-[-140px] left-2'>
                                         <h2 className='font-bold text-[#3A3A3A] text-5xl'>{displayedValue.toFixed(2)}</h2>
                                         <p className='text-neutral-500 text-3xl'>out of 4</p>
                                     </div>
@@ -83,7 +87,7 @@ const Edialog: React.FC<EdialogProps> = ({ value, children }) => {
                                 </div>
                             </div>
                             <div>
-                                <div className='flex justify-end cursor-pointer' onClick={handleClose}>
+                                <div className='hidden md:flex justify-end cursor-pointer' onClick={handleClose}>
                                     <Image src={CrossIcon} alt="Close" />
                                 </div>
                                 <div className='flex flex-col justify-between gap-10'>

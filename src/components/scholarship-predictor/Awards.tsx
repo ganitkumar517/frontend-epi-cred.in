@@ -2,24 +2,24 @@
 
 import React, { useState } from 'react';
 import AddIcon from '@mui/icons-material/Add';
-import Delete from '../../../public/tools/delete.svg'
+import Delete from '../../../public/tools/delete1.svg'
 import Image from 'next/image';
 
 const Awards = () => {
-  const [awards, setAwards] = useState<string[]>([]); 
-  const [inputValue, setInputValue] = useState<string>(''); 
+  const [awards, setAwards] = useState<string[]>([]);
+  const [inputValue, setInputValue] = useState<string>('');
 
- 
+
   const addAward = () => {
     if (inputValue.trim()) {
-        setAwards([...awards, inputValue.trim()]); 
-      setInputValue(''); 
+      setAwards([...awards, inputValue.trim()]);
+      setInputValue('');
     }
   };
 
-  
+
   const deleteAward = (index: number) => {
-    const updatedSkills = awards.filter((_, i) => i !== index); 
+    const updatedSkills = awards.filter((_, i) => i !== index);
     setAwards(updatedSkills);
   };
 
@@ -33,13 +33,13 @@ const Awards = () => {
               <li key={index} className="flex items-center mb-2">
                 <span className="flex-grow border border-[#E6E6E6] py-3 px-2 mr-3 rounded-xl">{awards}</span>
                 <Image
-                src={Delete}
-                alt="delete"
+                  src={Delete}
+                  alt="delete"
                   onClick={() => deleteAward(index)}
                   className="cursor-pointer "
                 />
-                
-                
+
+
               </li>
             ))}
           </ul>
@@ -52,22 +52,22 @@ const Awards = () => {
           onChange={(e) => setInputValue(e.target.value)}
           placeholder="Eg: Captain of the college football team."
           className="p-2 w-[750px] h-[50px] border border-[#E6E6E6] rounded-xl "
-          
+
         />
         <Image
-                src={Delete}
-                alt="delete"
-                className='cursor-pointer'
-                />
+          src={Delete}
+          alt="delete"
+          className='cursor-pointer'
+        />
       </div>
-        <button
-          onClick={addAward}
-          className=" bg-[#91EB8F] text-[#3A3A3A] px-16 py-2 text-base rounded-md "
-        >
-        <AddIcon/>  Award
-        </button>
+      <button
+        onClick={addAward}
+        className=" bg-[#91EB8F] text-[#3A3A3A] px-16 py-2 text-base rounded-md "
+      >
+        <AddIcon />  Award
+      </button>
 
-     
+
     </div>
   );
 };

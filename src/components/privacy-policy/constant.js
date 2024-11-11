@@ -34,6 +34,6 @@ export const privacyPolicyData = {
     changes_to_privacy_policy:
         "We reserve the right to update or modify this Privacy Policy at any time without prior notice. Any changes will be effective immediately upon posting of the revised Privacy Policy on our website. We encourage you to review this Privacy Policy periodically for any updates or changes.",
     contact_us:
-        "If you have any questions or concerns about this Privacy Policy or our data practices, please contact us at epitomecredit@gmail.com. By using our website, you signify your acceptance of this Privacy Policy. If you do not agree to this policy, please do not use our website.",
+        "If you have any questions or concerns about this Privacy Policy or our data practices,  By using our website, you signify your acceptance of this Privacy Policy. If you do not agree to this policy, please do not use our website.please contact us at ",
 
 };

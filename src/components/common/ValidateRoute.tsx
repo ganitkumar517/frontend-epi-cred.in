@@ -4,7 +4,7 @@ import React, { useContext, useEffect, useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import { validateRoutes } from '../../constants/validateRoutes';
 import ComingSoon from './ComingSoon';
-import { getAccessToken } from '../../utils/index'; // Adjust the path accordingly
+import { getAccessToken } from '../../utils/index'; 
 
 const ValidateRoute = ({ children }: { children: React.ReactNode }) => {
     const router = useRouter();
@@ -26,11 +26,12 @@ const ValidateRoute = ({ children }: { children: React.ReactNode }) => {
         try {
             // Start authorization check
             setAuthorizing(true);
-
             // Handle dashboard and auth redirections based on the token
             if (path.includes('dashboard') && !accessToken) {
+                setAuthorizing(true);
                 router.push('/');
             } else if (path.includes('auth') && accessToken) {
+                setAuthorizing(true);
                 router.push('/dashboard');
             }
 
@@ -39,11 +40,11 @@ const ValidateRoute = ({ children }: { children: React.ReactNode }) => {
         } catch (error) {
             // In case of an error or missing token, redirect to login
             if (!isFooterItem) {
-                router.push('/login');
+                router.push('/');
             }
             setAuthorizing(false); // Ensure to stop authorizing on error
         }
-    }, [accessToken, isFooterItem, router]);
+    }, [accessToken, isFooterItem, router, path]);
 
     if (authorizing) {
         return (

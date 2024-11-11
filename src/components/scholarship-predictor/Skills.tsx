@@ -1,11 +1,11 @@
 'use client'
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import AddIcon from '@mui/icons-material/Add';
 import Delete from '../../../public/tools/delete1.svg'
 import Image from 'next/image';
 
-const SkillsInput = () => {
+const SkillsInput = ({ formik }: { formik: any }) => {
   const [skills, setSkills] = useState<string[]>([]);
   const [inputValue, setInputValue] = useState<string>('');
 
@@ -23,6 +23,19 @@ const SkillsInput = () => {
     setSkills(updatedSkills);
   };
 
+  useEffect(() => {
+    if (inputValue.trim()) {
+      formik.setValues({
+        ...formik.values,
+        skills: [...skills, inputValue.trim()],
+      });
+    } else {
+      formik.setValues({
+        ...formik.values,
+        skills: [...skills],
+      });
+    }
+  }, [skills, inputValue])
   return (
     <div className="px-64 py-7 ">
       <h2 className="text-base text-[#02347D] font-bold mb-4">Leadership Skills</h2>

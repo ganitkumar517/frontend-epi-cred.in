@@ -1,11 +1,11 @@
 'use client'
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import AddIcon from '@mui/icons-material/Add';
 import Delete from '../../../public/tools/delete1.svg'
 import Image from 'next/image';
 
-const Awards = () => {
+const Awards = ({ formik }: { formik: any }) => {
   const [awards, setAwards] = useState<string[]>([]);
   const [inputValue, setInputValue] = useState<string>('');
 
@@ -23,6 +23,19 @@ const Awards = () => {
     setAwards(updatedSkills);
   };
 
+  useEffect(() => {
+    if (inputValue.trim()) {
+      formik.setValues({
+        ...formik.values,
+        awards: [...awards, inputValue.trim()],
+      });
+    } else {
+      formik.setValues({
+        ...formik.values,
+        awards: [...awards],
+      });
+    }
+  }, [awards, inputValue])
   return (
     <div className="px-64 pt-10 ">
       <h2 className="text-base text-[#02347D] font-bold mb-4">Awards & Honors</h2>

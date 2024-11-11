@@ -251,10 +251,10 @@ export default function Services() {
           </ HandleOnClick>
         </div>
       </div>
-      <div className='xl:hidden lg:hidden md:hidden !text-sm scale-[85%]'>
-        <div className="grid grid-cols-2 gap-4  ">
+      <div className='xl:hidden lg:hidden sm:hidden !text-sm scale-[85%]'>
+        <div className="grid grid-cols-2 gap-5  ">
           <HandleOnClick route="Abroad Education Loan">
-            <div className="rounded-2xl    relative h-[200px] w-[180px] py-6 px-10 hover:scale-105 transition-custom hover:shadow-large" style={{ background: 'linear-gradient(180deg, #B568C8 0%, #7D271B 100%)' }}>
+            <div className="rounded-2xl    relative h-[200px] w-[163px] py-6 px-10 hover:scale-105 transition-custom hover:shadow-large" style={{ background: 'linear-gradient(180deg, #B568C8 0%, #7D271B 100%)' }}>
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-between items-center h-full flex-col gap-7">
                   <Image className=' ' alt='serviceIcons' src={AbroadEducationLoanIcon} />
@@ -269,7 +269,7 @@ export default function Services() {
             </div>
           </ HandleOnClick>
           <HandleOnClick route="Scholarships">
-            <div className="rounded-2xl hover:shadow-large    relative w-[180px] h-[200px] py-6 px-10 hover:scale-105 transition-custom" style={{ background: 'linear-gradient(180deg, #66C2FF 0%, #3D7499 100%)' }}>
+            <div className="rounded-2xl hover:shadow-large    relative w-[163px] h-[200px] py-6 px-10 hover:scale-105 transition-custom" style={{ background: 'linear-gradient(180deg, #66C2FF 0%, #3D7499 100%)' }}>
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-between items-center h-full flex-col gap-7">
                   <Image className=' ' alt='serviceIcons' src={ScholarShipIcon} />
@@ -282,7 +282,7 @@ export default function Services() {
             </div>
           </ HandleOnClick>
           <HandleOnClick route="Block Account">
-            <div className="rounded-2xl hover:shadow-large    relative bg-[#FAD9FF] border border-[#ED8AFF] w-[180px] h-[200px] py-6 px-10 hover:scale-105 transition-custom">
+            <div className="rounded-2xl hover:shadow-large    relative bg-[#FAD9FF] border border-[#ED8AFF] w-[163px] h-[200px] py-6 px-10 hover:scale-105 transition-custom">
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-between items-center h-full flex-col gap-7">
                   <Image className=' ' alt='serviceIcons' src={BlockAccountIcon} />
@@ -295,7 +295,7 @@ export default function Services() {
             </div>
           </ HandleOnClick>
           <HandleOnClick route="Bank Account">
-            <div className="rounded-2xl hover:shadow-large    relative bg-[#EBEDF0] border border-[#B8D5FF] w-[180px] h-[200px] py-6 px-10 hover:scale-105 transition-custom">
+            <div className="rounded-2xl hover:shadow-large    relative bg-[#EBEDF0] border border-[#B8D5FF] w-[163px] h-[200px] py-6 px-10 hover:scale-105 transition-custom">
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-between items-center h-full flex-col gap-7">
                   <Image className=' ' alt='serviceIcons' src={Bank_AccountIcon} />
@@ -308,7 +308,7 @@ export default function Services() {
             </div>
           </ HandleOnClick>
           <HandleOnClick route="GIC">
-            <div className="rounded-2xl hover:shadow-large    relative text-[#3A3A3A] bg-[#EBEDF0] border border-[#B8D5FF] w-[180px] h-[200px] px-10 py-6 hover:scale-105 transition-custom">
+            <div className="rounded-2xl hover:shadow-large    relative text-[#3A3A3A] bg-[#EBEDF0] border border-[#B8D5FF] w-[163px] h-[200px] px-10 py-6 hover:scale-105 transition-custom">
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-between items-center h-full flex-col gap-7">
                   <Image className=' ' alt='serviceIcons' src={GICIcon} />
@@ -321,7 +321,7 @@ export default function Services() {
             </div>
           </ HandleOnClick>
           <HandleOnClick route="Credit Card">
-            <div className="rounded-2xl hover:shadow-large    relative bg-[#E4F6D7] border border-[#61E35F] w-[180px] h-[200px] py-6 px-10 hover:scale-105 transition-custom">
+            <div className="rounded-2xl hover:shadow-large    relative bg-[#E4F6D7] border border-[#61E35F] w-[163px] h-[200px] py-6 px-10 hover:scale-105 transition-custom">
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-between items-center h-full flex-col gap-7">
                   <Image className=' ' alt='serviceIcons' src={Credit_CardIcon} />
@@ -334,7 +334,7 @@ export default function Services() {
             </div>
           </ HandleOnClick>
           <HandleOnClick route="Forex Card">
-            <div className="rounded-2xl hover:shadow-large    relative bg-[#E4F6D7] border border-[#61E35F] w-[180px] h-[200px] py-6 px-10 hover:scale-105 transition-custom">
+            <div className="rounded-2xl hover:shadow-large    relative bg-[#E4F6D7] border border-[#61E35F] w-[163px] h-[200px] py-6 px-10 hover:scale-105 transition-custom">
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-between items-center h-full flex-col gap-7">
                   <Image className=' ' alt='serviceIcons' src={Forex_CardIcon} />
@@ -347,7 +347,7 @@ export default function Services() {
             </div>
           </ HandleOnClick>
           <HandleOnClick route="Health Insurance">
-            <div className="rounded-2xl hover:shadow-large    relative bg-[#FAD9FF] border border-[#ED8AFF] w-[180px] h-[200px] py-6 px-10 hover:scale-105 transition-custom">
+            <div className="rounded-2xl hover:shadow-large    relative bg-[#FAD9FF] border border-[#ED8AFF] w-[163px] h-[200px] py-6 px-10 hover:scale-105 transition-custom">
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-between items-center h-full flex-col gap-7">
                   <Image className=' ' alt='serviceIcons' src={InsuranceIcon} />
@@ -360,7 +360,7 @@ export default function Services() {
             </div>
           </ HandleOnClick>
           <HandleOnClick route="Travel Insurance">
-            <div className="rounded-2xl hover:shadow-large    relative bg-[#EBEDF0] border border-[#B8D5FF] w-[180px] h-[200px] py-6 px-10 hover:scale-105 transition-custom">
+            <div className="rounded-2xl hover:shadow-large    relative bg-[#EBEDF0] border border-[#B8D5FF] w-[163px] h-[200px] py-6 px-10 hover:scale-105 transition-custom">
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-between items-center h-full flex-col gap-7">
                   <Image className=' ' alt='serviceIcons' src={Forex_TransfersIcon} />
@@ -373,7 +373,7 @@ export default function Services() {
             </div>
           </ HandleOnClick>
           <HandleOnClick route="Sim Card">
-            <div className="rounded-2xl hover:shadow-large    relative  bg-[#F9D9FF] border border-[#ED8AFF] w-[180px] h-[200px] py-6 px-10 hover:scale-105 transition-custom">
+            <div className="rounded-2xl hover:shadow-large    relative  bg-[#F9D9FF] border border-[#ED8AFF] w-[163px] h-[200px] py-6 px-10 hover:scale-105 transition-custom">
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-between items-center h-full flex-col gap-7">
                   <Image className=' ' alt='serviceIcons' src={Sim_CardIcon} />
@@ -386,7 +386,7 @@ export default function Services() {
             </div>
           </ HandleOnClick>
           <HandleOnClick route="Domestic Education Loan">
-            <div className="rounded-2xl hover:shadow-large    relative w-[180px] h-[200px] py-6 px-10 hover:scale-105 transition-custom" style={{ background: 'linear-gradient(180deg, #109E90 0%, #063833 100%)' }}>
+            <div className="rounded-2xl hover:shadow-large    relative w-[163px] h-[200px] py-6 px-12 hover:scale-105 transition-custom" style={{ background: 'linear-gradient(180deg, #109E90 0%, #063833 100%)' }}>
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-between items-center h-full flex-col gap-7">
                   <Image className=' ' alt='serviceIcons' src={Education_Icon} />
@@ -399,7 +399,7 @@ export default function Services() {
             </div>
           </ HandleOnClick>
           <HandleOnClick route="Refinancing">
-            <div className="rounded-2xl hover:shadow-large    relative w-[180px] h-[200px] py-6 px-10 hover:scale-105 transition-custom" style={{ background: 'linear-gradient(180deg, #F0B827 0%, #8A6A16 100%)' }}>
+            <div className="rounded-2xl hover:shadow-large    relative w-[163px] h-[200px] py-6 px-10 hover:scale-105 transition-custom" style={{ background: 'linear-gradient(180deg, #F0B827 0%, #8A6A16 100%)' }}>
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-between items-center h-full flex-col gap-7">
                   <Image className='  pt-6' alt='serviceIcons' src={RefinancingIcon} />

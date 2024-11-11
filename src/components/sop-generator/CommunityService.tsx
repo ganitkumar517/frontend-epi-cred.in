@@ -101,17 +101,22 @@ const CommunityService = ({ onNext, onPrevious, setData, data }: { onNext: () =>
         )}
       </div>
 
-      <div className="flex justify-between mt-8 px-4 sm:px-8 lg:px-32">
-        <button className="shin bg-white border-gradient p-2 w-[120px] sm:w-[140px] lg:w-[180px] rounded-md text-linear-gradient font-bold hover:scale-105 transition-custom" onClick={onPrevious}>
-          <div className="text-gradient">Previous</div>
-        </button>
-        <button
-          className="shin bg-custom-effect p-2 w-[120px] sm:w-[140px] lg:w-[180px] rounded-md text-white font-bold hover:scale-105 transition-custom"
-          onClick={handleNext}
-        >
-          Next
-        </button>
-      </div>
+      <div className="flex flex-col md:flex-row justify-between mt-8 gap-4 px-6 md:px-32">
+            <button
+              type="button"
+              className="shin bg-white border-gradient p-2 w-full md:w-[180px] rounded-10 text-linear-gradient font-bold hover:scale-105 transition-custom"
+              onClick={onPrevious}
+            >
+              <div className="text-gradient">Previous</div>
+            </button>
+            <button
+              type="submit"
+              onClick={onNext}
+              className="shin bg-custom-effect p-2 w-full md:w-[180px] rounded-10 text-white font-bold hover:scale-105 transition-custom"
+            >
+              Next
+            </button>
+          </div>
     </div>
   );
 };

@@ -204,21 +204,22 @@ What are your career goals after completing this program? ${data.careerGoal || "
             )}
           </div>
         </div>
-        <div className="flex justify-between mt-8 px-4 md:px-32">
-          <button
-            className="shin bg-white border-gradient p-2 w-[140px] md:w-[180px] rounded-10 text-linear-gradient font-bold hover:scale-105 transition-custom"
-            onClick={onPrevious}
-          >
-            <div className="text-gradient">Previous</div>
-          </button>
-          <button
-            type="submit"
-            onClick={handleSubmitData}
-            className="shin bg-custom-effect p-2 w-[140px] md:w-[180px] rounded-10 text-white font-bold hover:scale-105 transition-custom"
-          >
-            Submit
-          </button>
-        </div>
+        <div className="flex flex-col md:flex-row justify-between mt-8 gap-4 px-6 md:px-32">
+            <button
+              type="button"
+              className="shin bg-white border-gradient p-2 w-full md:w-[180px] rounded-10 text-linear-gradient font-bold hover:scale-105 transition-custom"
+              onClick={onPrevious}
+            >
+              <div className="text-gradient">Previous</div>
+            </button>
+            <button
+              type="submit"
+              onClick={handleSubmitData}
+              className="shin bg-custom-effect p-2 w-full md:w-[180px] rounded-10 text-white font-bold hover:scale-105 transition-custom"
+            >
+             Submit
+            </button>
+          </div>
       </form>
       <Dialog open={isDialogOpen} onClose={() => setIsDialogOpen(false)}>
         <DialogTitle>Generating SOP</DialogTitle>

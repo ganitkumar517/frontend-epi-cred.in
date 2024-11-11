@@ -36,7 +36,7 @@ const University = ({ onNext, setData, data }: { onNext: () => void, setData: an
       <div>
         <h1 className="text-3xl md:text-4xl text-[#020238] font-bold">Personal & Program Information</h1>
         <p className="text-[#DA00FF] text-base md:text-lg flex justify-end py-4 font-semibold">
-          Step 1 <span className="text-[#E6E6E6] px-1"> of 4</span>
+          Step 1 <span className="text-[#E6E6E6] px-1"> of 10</span>
         </p>
         <form onSubmit={formik.handleSubmit} className="flex flex-col gap-6 py-4">
           <div className='h-20'>

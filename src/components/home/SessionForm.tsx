@@ -8,6 +8,7 @@ import {
     FormControl,
     Grid
 } from '@mui/material';
+import { useRouter } from 'next/navigation';
 
 interface Currency {
     code: string;
@@ -26,6 +27,11 @@ const SessionForm: React.FC = () => {
         countryCode: 'IN',
         mobile: ''
     });
+    const router = useRouter();
+    const navigateTo = (item: string): void => {
+      const path = `/${item.split(' ').join('-').toLowerCase()}`; 
+      router.push(path);
+    };
 
     const handleChange = (event: React.ChangeEvent<HTMLInputElement | { name: string; value: unknown }>) => {
         const { name, value } = event.target;
@@ -56,7 +62,7 @@ const SessionForm: React.FC = () => {
     );
 
     return (
-        <div className='max-w-[514px] p-10 bg-white lg:rounded-xl lg:shadow-lg xl:rounded-xl xl:shadow-lg xl:border xl:border-[#E6E6E6] lg:border lg:border-[#E6E6E6] lg:style-[box-shadow: 0px 4px 16px 0px #0000001F;] xl:style-[box-shadow: 0px 4px 16px 0px #0000001F;]'>
+        <div className='max-w-[514px] sm:p-10 p-2 bg-white lg:rounded-xl lg:shadow-lg xl:rounded-xl xl:shadow-lg xl:border xl:border-[#E6E6E6] lg:border lg:border-[#E6E6E6] lg:style-[box-shadow: 0px 4px 16px 0px #0000001F;] xl:style-[box-shadow: 0px 4px 16px 0px #0000001F;]'>
             <div className='text-center text-3xl  wow animate__animated animate__fadeInUp'>
                 <span className='font-bold text-2xl lg:text-4xl relative text-[#3A3A3A]'>
                     Book a live counselling session, for
@@ -123,9 +129,9 @@ const SessionForm: React.FC = () => {
                 <div className='mt-4 text-xs font-sarabun'>
                     An OTP will be sent to this number for verification.
                 </div>
-                <Box className='mt-16 text-center'>
+                <Box className='mt-6 text-center'>
                     <div className="text-xs font-sarabun">
-                        By continuing, I have read Epicred’s <span className="text-[#3A71FF]">terms</span> and <span className='text-[#3A71FF]'>privacy policy.</span>
+                        By continuing, I have read Epicred’s <span className="text-[#3A71FF] cursor-pointer">terms</span> and <span className='text-[#3A71FF] cursor-pointer'  onClick={() => navigateTo('privacy policy')}>privacy policy.</span>
                     </div>
                     <Box className='flex gap-4 justify-center wow animate__animated animate__fadeInUp'>
                         <button type="submit" className="bg-custom-effect hover:scale-105 transition-custom py-3 px-8 w-60 rounded-lg text-white my-2 font-bold">

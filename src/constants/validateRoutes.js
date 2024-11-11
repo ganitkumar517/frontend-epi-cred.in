@@ -12,16 +12,16 @@ export const validateRoutes = [
     "GIC/Block Account/Bank Account",
     "Forums",
 
-    "University Compare Tool",
+    "University Compare",
     "Admit Predictor",
     "Scholarship Predictor",
     "SOP Review",
    
 
     
-    "International Sim Card & Internet Rates",
+    "International Sim Cards & Internet Rates",
     "Study Visa Fee Calculator",
-    "Health Insurance Comparison",
+    "Health Insurance Compare",
     
     
     "Abroad Education Loan",

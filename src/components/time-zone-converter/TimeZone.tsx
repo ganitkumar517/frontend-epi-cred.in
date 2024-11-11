@@ -74,14 +74,14 @@ const CityCard: FC<CityCardProps> = ({ city, inx, timeAdjustment }) => {
                 boxShadow: '4px 4px 48px 0px #407BFF29',
             }}
         >
-            <div className={`sm:p-6 p-4 flex flex-col justify-between h-full ${textColor}`}>
-                <div className="flex justify-between items-center">
-                    <div className="flex items-center gap-4 -ml-16">
+            <div className={`p-6  flex flex-col justify-between h-full ${textColor}`}>
+                
+                    <div className="flex items-center justify-between text-start gap-5 ">
                         <div>
-                            <p className="md:text-3xl text-xl font-bold">{city.name}, {city.region}</p>
-                            <p className="md:text-xl text-sm">{city.country}</p>
+                            <p className="sm:text-3xl text-lg font-bold">{city.name}, {city.region}</p>
+                            <p className="sm:text-xl text-xs">{city.country}</p>
                         </div>
-                    </div>
+                   
                     <div className="sm:flex flex-col md:gap-6 gap-3 items-end">
                         <p className="md:text-3xl text-sm font-bold">{adjustedLocalTime.format('ddd, DD MMM YYYY, HH:mm')}</p>
                     </div>
@@ -153,7 +153,7 @@ const TimeZone: FC = () => {
     };
 
     return (
-        <div className="flex flex-col  justify-center items-center lg:px-28 sm:px-12 px-8">
+        <div className="flex flex-col  justify-center items-center lg:px-28 sm:px-12 px-6">
             <div className="w-full rounded-2xl  items-center" style={{ boxShadow: '0px 8px 32px 0px #00000029' }}>
                 <div className="lg:flex lg:justify-center gap-6 space-y-8 lg:space-y-0  items-center p-6  font-semibold">
                     <div className="flex justify-center items-center text-center xl:px-9 py-2 gap-1  sm:text-lg text-[#3A3A3A]   rounded-xl">

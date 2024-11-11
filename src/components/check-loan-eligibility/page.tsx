@@ -10,7 +10,7 @@ const page = () => {
         <div>
             <Nav>
                 <Banner title={<>Check Loan Eligibility</>}
-                    description={<>This is just an sop generator which generates the <br />SOP for the users.</>}
+                    description={<>Find out which student loans you're eligible for</>}
                     imageSrc="/tools/check-loan.svg"
                 />
                 <div className='flex flex-col justify-center items-center'>

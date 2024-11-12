@@ -1,24 +1,22 @@
 'use client'
 import React from 'react'
-import Education_Icon from '../../../public/services/Education-icon.svg'
-import Bank_AccountIcon from '../../../public/services/Bank-acc-icon.svg'
-import ScholarShipIcon from '../../../public/services/Scholarship-icon.svg'
-import BlockAccountIcon from '../../../public/services/Block-acc-icon.svg'
-import GICIcon from '../../../public/services/GIC-icon.svg'
-import AdmissionIcon from '../../../public/services/Admission-icon.svg'
-import Credit_CardIcon from '../../../public/services/Credit-card-icon.svg'
-import AccommodationIcon from '../../../public/services/Accomdation.svg'
-import Forex_CardIcon from '../../../public/services/Forex-card-icon.svg'
-import InsuranceIcon from '../../../public/services/Insurance-icon.svg'
-import Forex_TransfersIcon from '../../../public/services/travel-insurance.svg'
-import Flight_TicketIcon from '../../../public/services/Flight-tickets.svg'
-import Sim_CardIcon from '../../../public/services/Sim-card-icon.svg'
+const Education_Icon = "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/o3prfk1av8codagwzuej"
+const Bank_AccountIcon = "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/sxf9hf0oggqs0fg8pjax"
+const ScholarShipIcon = "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/qx9bsxsm2zqmzyc39sze"
+const BlockAccountIcon = "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/hrf7zsuqzptriurnsqz8"
+const GICIcon = "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/w17prfdokaf5czimddkd"
+const Credit_CardIcon = "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/ry9sjinamhtse4meez5g"
+const Forex_CardIcon = "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/ydqknsubkmgryr7xnry2"
+const InsuranceIcon = "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/nmqvch2reaecltg5kq8p"
+const Forex_TransfersIcon = "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/aiazajsnxifhagqeipbc"
+const Flight_TicketIcon = "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/hbscyxhyspk91ttnybey"
+const Sim_CardIcon = "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/kxg96wscm5ewsv1esylp"
 import Image from 'next/image'
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import Heading from './Heading'
 import ArrowOutwardIcon from '@mui/icons-material/ArrowOutward';
-import AbroadEducationLoanIcon from '../../../public/services/abroad-education-loan.svg'
-import RefinancingIcon from '../../../public/services/refinancing-icon.svg'
+const AbroadEducationLoanIcon = "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/ikfdijsvkausru9a87uq"
+const RefinancingIcon = "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/yvpo5tmxqwpmnw4r3sz6"
 import { useRouter } from 'next/navigation'
 
 export default function Services() {
@@ -39,7 +37,7 @@ export default function Services() {
             <div className="rounded-2xl    relative h-[600px] w-[280px] pt-10 pb-7 px-6 hover:scale-105 transition-custom hover:shadow-large" style={{ background: 'linear-gradient(180deg, #B568C8 0%, #7D271B 100%)' }}>
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-center items-center flex-col gap-12 pt-10">
-                  <Image className=' ' alt='serviceIcons' src={AbroadEducationLoanIcon} />
+                  <Image className='!w-auto !h-auto' width={200} height={200} alt='serviceIcons' src={AbroadEducationLoanIcon} />
                   <p className="font-bold   text-3xl text-white w-[170px] text-center">
                     Abroad Education Loan
                   </p>
@@ -57,7 +55,7 @@ export default function Services() {
             <div className="rounded-2xl hover:shadow-large    relative text-[#3A3A3A] bg-[#EBEDF0] border border-[#B8D5FF] w-[280px] h-[300px] px-6 pt-11 pb-6 hover:scale-105 transition-custom">
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-center items-center flex-col gap-8">
-                  <Image className=' ' alt='serviceIcons' src={GICIcon} />
+                  <Image className='!w-auto !h-auto' width={200} height={200} alt='serviceIcons' src={GICIcon} />
                   <p className="font-bold   text-xl text-center">
                     Guaranteed Investment Certificate (Canada)
                   </p>
@@ -73,7 +71,7 @@ export default function Services() {
             <div className="rounded-2xl hover:shadow-large    relative bg-[#E4F6D7] border border-[#61E35F] w-[280px] h-[300px] pt-10 pb-6 px-6 hover:scale-105 transition-custom">
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-center items-center flex-col gap-6">
-                  <Image className=' ' alt='serviceIcons' src={Forex_CardIcon} />
+                  <Image width={150} height={120} alt='serviceIcons' src={Forex_CardIcon} />
                   <p className="font-bold   text-2xl text-[#3A3A3A] text-center">
                     Forex Card
                   </p>
@@ -89,7 +87,7 @@ export default function Services() {
             <div className="rounded-2xl hover:shadow-large    relative bg-[#FAD9FF] border border-[#ED8AFF] w-[280px] h-[300px] pt-11 pb-6 px-6 hover:scale-105 transition-custom">
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-center items-center flex-col gap-6">
-                  <Image className=' ' alt='serviceIcons' src={BlockAccountIcon} />
+                  <Image className='!w-auto !h-auto' width={200} height={200} alt='serviceIcons' src={BlockAccountIcon} />
                   <p className="font-bold   text-xl w-[170px] text-[#3A3A3A] text-center">
                     Block Account (Germany)
                   </p>
@@ -105,8 +103,8 @@ export default function Services() {
             <div className="rounded-2xl hover:shadow-large    relative w-[280px] h-[600px] pt-10 pb-7 px-6 hover:scale-105 transition-custom" style={{ background: 'linear-gradient(180deg, #109E90 0%, #063833 100%)' }}>
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-center items-center flex-col gap-12">
-                  <Image className=' ' alt='serviceIcons' src={Education_Icon} />
-                  <p className="font-bold   text-3xl text-white text-center w-[185px]">
+                  <Image className='!w-auto !h-auto' width={200} height={200} alt='serviceIcons' src={Education_Icon} />
+                  <p className="font-bold  text-3xl text-white text-center w-[185px]">
                     Domestic Education Loan
                   </p>
                 </div>
@@ -123,7 +121,7 @@ export default function Services() {
             <div className="rounded-2xl hover:shadow-large    relative bg-[#FAD9FF] border border-[#ED8AFF] w-[280px] h-[300px] pt-10 pb-7 px-6 hover:scale-105 transition-custom">
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-center items-center flex-col gap-6">
-                  <Image className=' ' alt='serviceIcons' src={InsuranceIcon} />
+                  <Image className='!w-auto !h-auto' width={200} height={200} alt='serviceIcons' src={InsuranceIcon} />
                   <p className="font-bold   text-2xl text-[#3A3A3A] text-center">
                     Health Insurance
                   </p>
@@ -139,7 +137,7 @@ export default function Services() {
             <div className="rounded-2xl hover:shadow-large    relative w-[280px] h-[600px] pt-10 pb-7 px-6 hover:scale-105 transition-custom" style={{ background: 'linear-gradient(180deg, #66C2FF 0%, #3D7499 100%)' }}>
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-center items-center flex-col gap-16">
-                  <Image className=' ' alt='serviceIcons' src={ScholarShipIcon} />
+                  <Image className='!w-auto !h-auto' width={200} height={200} alt='serviceIcons' src={ScholarShipIcon} />
                   <p className="font-bold   text-3xl text-white text-center">
                     Scholarships
                   </p>
@@ -155,7 +153,7 @@ export default function Services() {
             <div className="rounded-2xl hover:shadow-large    relative bg-[#E4F6D7] border border-[#61E35F] w-[280px] h-[300px] pt-11 pb-7 px-6 hover:scale-105 transition-custom">
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-center items-center flex-col gap-3">
-                  <Image className=' ' alt='serviceIcons' src={Credit_CardIcon} />
+                  <Image className='!w-auto !h-auto' width={200} height={200} alt='serviceIcons' src={Credit_CardIcon} />
                   <p className="font-bold   text-2xl text-[#3A3A3A] text-center">
                     Credit Card
                   </p>
@@ -171,7 +169,7 @@ export default function Services() {
             <div className="rounded-2xl hover:shadow-large    relative bg-[#EBEDF0] border border-[#B8D5FF] w-[280px] h-[300px] pt-10 pb-7 px-6 hover:scale-105 transition-custom">
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-center items-center flex-col gap-10">
-                  <Image className=' ' alt='serviceIcons' src={Forex_TransfersIcon} />
+                  <Image className='!w-auto !h-auto' width={200} height={200} alt='serviceIcons' src={Forex_TransfersIcon} />
                   <p className="font-bold   text-2xl text-[#3A3A3A] text-center">
                     Travel Insurance
                   </p>
@@ -187,7 +185,7 @@ export default function Services() {
             <div className="rounded-2xl hover:shadow-large    relative bg-[#EBEDF0] border border-[#B8D5FF] w-[280px] h-[300px] pt-11 pb-7 px-6 hover:scale-105 transition-custom">
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-center items-center flex-col gap-12">
-                  <Image className=' ' alt='serviceIcons' src={Bank_AccountIcon} />
+                  <Image className='!w-auto !h-auto' width={200} height={200} alt='serviceIcons' src={Bank_AccountIcon} />
                   <p className="font-bold   text-xl text-[#3A3A3A] text-center">
                     Bank Account
                   </p>
@@ -203,7 +201,7 @@ export default function Services() {
             <div className="rounded-2xl hover:shadow-large    relative w-[280px] h-[600px] pt-10 pb-7 px-6 hover:scale-105 transition-custom" style={{ background: 'linear-gradient(180deg, #F0B827 0%, #8A6A16 100%)' }}>
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-center items-center flex-col gap-16">
-                  <Image className='  pt-28' alt='serviceIcons' src={RefinancingIcon} />
+                  <Image className='!w-auto !h-auto  pt-28' width={200} height={200} alt='serviceIcons' src={RefinancingIcon} />
                   <p className="font-bold   text-3xl text-white text-center">
                     Refinancing
                   </p>
@@ -229,7 +227,7 @@ export default function Services() {
                     <ArrowForwardIcon className="h-4 w-4" />
                   </div>
                 </div>
-                <Image className=' ' alt='serviceIcons' src={Flight_TicketIcon} />
+                <Image className='!w-auto !h-auto' width={200} height={200} alt='serviceIcons' src={Flight_TicketIcon} />
               </div>
             </div>
           </ HandleOnClick>
@@ -245,7 +243,7 @@ export default function Services() {
                     <ArrowForwardIcon className=" h-4 w-4" />
                   </div>
                 </div>
-                <Image className=' ' alt='serviceIcons' src={Sim_CardIcon} />
+                <Image className='py-6' width={90} height={90} alt='serviceIcons' src={Sim_CardIcon} />
               </div>
             </div>
           </ HandleOnClick>
@@ -254,10 +252,10 @@ export default function Services() {
       <div className='xl:hidden lg:hidden md:hidden !text-sm scale-[85%]'>
         <div className="grid grid-cols-2 gap-4  ">
           <HandleOnClick route="Abroad Education Loan">
-            <div className="rounded-2xl    relative h-[200px] w-[180px] py-6 px-10 hover:scale-105 transition-custom hover:shadow-large" style={{ background: 'linear-gradient(180deg, #B568C8 0%, #7D271B 100%)' }}>
+            <div className="rounded-2xl    relative h-[200px] max-w-[180px] py-6 px-10 hover:scale-105 transition-custom hover:shadow-large" style={{ background: 'linear-gradient(180deg, #B568C8 0%, #7D271B 100%)' }}>
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-between items-center h-full flex-col gap-7">
-                  <Image className=' ' alt='serviceIcons' src={AbroadEducationLoanIcon} />
+                  <Image className=' ' width={80} height={80} alt='serviceIcons' src={AbroadEducationLoanIcon} />
                   <p className="font-bold   text-white w-[170px] text-center">
                     Abroad Education Loan
                   </p>
@@ -269,10 +267,10 @@ export default function Services() {
             </div>
           </ HandleOnClick>
           <HandleOnClick route="Scholarships">
-            <div className="rounded-2xl hover:shadow-large    relative w-[180px] h-[200px] py-6 px-10 hover:scale-105 transition-custom" style={{ background: 'linear-gradient(180deg, #66C2FF 0%, #3D7499 100%)' }}>
+            <div className="rounded-2xl hover:shadow-large    relative max-w-[180px] h-[200px] py-6 px-10 hover:scale-105 transition-custom" style={{ background: 'linear-gradient(180deg, #66C2FF 0%, #3D7499 100%)' }}>
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-between items-center h-full flex-col gap-7">
-                  <Image className=' ' alt='serviceIcons' src={ScholarShipIcon} />
+                  <Image className=' ' width={80} height={80} alt='serviceIcons' src={ScholarShipIcon} />
                   <p className="font-bold   text-white text-center">
                     Scholarships
                   </p>
@@ -282,10 +280,10 @@ export default function Services() {
             </div>
           </ HandleOnClick>
           <HandleOnClick route="Block Account">
-            <div className="rounded-2xl hover:shadow-large    relative bg-[#FAD9FF] border border-[#ED8AFF] w-[180px] h-[200px] py-6 px-10 hover:scale-105 transition-custom">
+            <div className="rounded-2xl hover:shadow-large    relative bg-[#FAD9FF] border border-[#ED8AFF] max-w-[180px] h-[200px] py-6 px-10 hover:scale-105 transition-custom">
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-between items-center h-full flex-col gap-7">
-                  <Image className=' ' alt='serviceIcons' src={BlockAccountIcon} />
+                  <Image className=' ' width={80} height={80} alt='serviceIcons' src={BlockAccountIcon} />
                   <p className="font-bold    text-[#3A3A3A] text-center">
                     Block Account (Germany)
                   </p>
@@ -295,10 +293,10 @@ export default function Services() {
             </div>
           </ HandleOnClick>
           <HandleOnClick route="Bank Account">
-            <div className="rounded-2xl hover:shadow-large    relative bg-[#EBEDF0] border border-[#B8D5FF] w-[180px] h-[200px] py-6 px-10 hover:scale-105 transition-custom">
+            <div className="rounded-2xl hover:shadow-large    relative bg-[#EBEDF0] border border-[#B8D5FF] max-w-[180px] h-[200px] py-6 px-10 hover:scale-105 transition-custom">
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-between items-center h-full flex-col gap-7">
-                  <Image className=' ' alt='serviceIcons' src={Bank_AccountIcon} />
+                  <Image className=' ' width={80} height={80} alt='serviceIcons' src={Bank_AccountIcon} />
                   <p className="font-bold   text-[#3A3A3A] text-center">
                     Bank Account
                   </p>
@@ -308,10 +306,10 @@ export default function Services() {
             </div>
           </ HandleOnClick>
           <HandleOnClick route="GIC">
-            <div className="rounded-2xl hover:shadow-large    relative text-[#3A3A3A] bg-[#EBEDF0] border border-[#B8D5FF] w-[180px] h-[200px] px-10 py-6 hover:scale-105 transition-custom">
+            <div className="rounded-2xl hover:shadow-large    relative text-[#3A3A3A] bg-[#EBEDF0] border border-[#B8D5FF] max-w-[180px] h-[200px] px-10 py-6 hover:scale-105 transition-custom">
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-between items-center h-full flex-col gap-7">
-                  <Image className=' ' alt='serviceIcons' src={GICIcon} />
+                  <Image className=' ' width={80} height={80} alt='serviceIcons' src={GICIcon} />
                   <p className="font-bold   text-center">
                     GIC (Canada)
                   </p>
@@ -321,10 +319,10 @@ export default function Services() {
             </div>
           </ HandleOnClick>
           <HandleOnClick route="Credit Card">
-            <div className="rounded-2xl hover:shadow-large    relative bg-[#E4F6D7] border border-[#61E35F] w-[180px] h-[200px] py-6 px-10 hover:scale-105 transition-custom">
+            <div className="rounded-2xl hover:shadow-large    relative bg-[#E4F6D7] border border-[#61E35F] max-w-[180px] h-[200px] py-6 px-10 hover:scale-105 transition-custom">
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-between items-center h-full flex-col gap-7">
-                  <Image className=' ' alt='serviceIcons' src={Credit_CardIcon} />
+                  <Image className=' ' width={80} height={80} alt='serviceIcons' src={Credit_CardIcon} />
                   <p className="font-bold   text-[#3A3A3A] text-center">
                     Credit Card
                   </p>
@@ -334,10 +332,10 @@ export default function Services() {
             </div>
           </ HandleOnClick>
           <HandleOnClick route="Forex Card">
-            <div className="rounded-2xl hover:shadow-large    relative bg-[#E4F6D7] border border-[#61E35F] w-[180px] h-[200px] py-6 px-10 hover:scale-105 transition-custom">
+            <div className="rounded-2xl hover:shadow-large    relative bg-[#E4F6D7] border border-[#61E35F] max-w-[180px] h-[200px] py-6 px-10 hover:scale-105 transition-custom">
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-between items-center h-full flex-col gap-7">
-                  <Image className=' ' alt='serviceIcons' src={Forex_CardIcon} />
+                  <Image className=' ' width={80} height={80} alt='serviceIcons' src={Forex_CardIcon} />
                   <p className="font-bold   text-[#3A3A3A] text-center">
                     Forex Card
                   </p>
@@ -347,10 +345,10 @@ export default function Services() {
             </div>
           </ HandleOnClick>
           <HandleOnClick route="Health Insurance">
-            <div className="rounded-2xl hover:shadow-large    relative bg-[#FAD9FF] border border-[#ED8AFF] w-[180px] h-[200px] py-6 px-10 hover:scale-105 transition-custom">
+            <div className="rounded-2xl hover:shadow-large    relative bg-[#FAD9FF] border border-[#ED8AFF] max-w-[180px] h-[200px] py-6 px-10 hover:scale-105 transition-custom">
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-between items-center h-full flex-col gap-7">
-                  <Image className=' ' alt='serviceIcons' src={InsuranceIcon} />
+                  <Image className=' ' width={80} height={80} alt='serviceIcons' src={InsuranceIcon} />
                   <p className="font-bold   text-[#3A3A3A] text-center">
                     Health Insurance
                   </p>
@@ -360,10 +358,10 @@ export default function Services() {
             </div>
           </ HandleOnClick>
           <HandleOnClick route="Travel Insurance">
-            <div className="rounded-2xl hover:shadow-large    relative bg-[#EBEDF0] border border-[#B8D5FF] w-[180px] h-[200px] py-6 px-10 hover:scale-105 transition-custom">
+            <div className="rounded-2xl hover:shadow-large    relative bg-[#EBEDF0] border border-[#B8D5FF] max-w-[180px] h-[200px] py-6 px-10 hover:scale-105 transition-custom">
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-between items-center h-full flex-col gap-7">
-                  <Image className=' ' alt='serviceIcons' src={Forex_TransfersIcon} />
+                  <Image className=' ' width={80} height={80} alt='serviceIcons' src={Forex_TransfersIcon} />
                   <p className="font-bold   text-[#3A3A3A] w-[170px] text-center">
                     Travel Insurance
                   </p>
@@ -373,10 +371,10 @@ export default function Services() {
             </div>
           </ HandleOnClick>
           <HandleOnClick route="Sim Card">
-            <div className="rounded-2xl hover:shadow-large    relative  bg-[#F9D9FF] border border-[#ED8AFF] w-[180px] h-[200px] py-6 px-10 hover:scale-105 transition-custom">
+            <div className="rounded-2xl hover:shadow-large    relative  bg-[#F9D9FF] border border-[#ED8AFF] max-w-[180px] h-[200px] py-6 px-10 hover:scale-105 transition-custom">
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-between items-center h-full flex-col gap-7">
-                  <Image className=' ' alt='serviceIcons' src={Sim_CardIcon} />
+                  <Image className=' ' width={80} height={80} alt='serviceIcons' src={Sim_CardIcon} />
                   <p className="font-bold   text-[#3A3A3A] text-center">
                     Sim Card
                   </p>
@@ -386,11 +384,11 @@ export default function Services() {
             </div>
           </ HandleOnClick>
           <HandleOnClick route="Domestic Education Loan">
-            <div className="rounded-2xl hover:shadow-large    relative w-[180px] h-[200px] py-6 px-10 hover:scale-105 transition-custom" style={{ background: 'linear-gradient(180deg, #109E90 0%, #063833 100%)' }}>
+            <div className="rounded-2xl hover:shadow-large    relative max-w-[180px] h-[200px] py-6 px-10 hover:scale-105 transition-custom" style={{ background: 'linear-gradient(180deg, #109E90 0%, #063833 100%)' }}>
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-between items-center h-full flex-col gap-7">
-                  <Image className=' ' alt='serviceIcons' src={Education_Icon} />
-                  <p className="font-bold   text-white text-center w-[185px]">
+                  <Image className='w-20 h-20' width={80} height={80} alt='serviceIcons' src={Education_Icon} />
+                  <p className="font-bold px-4  text-white text-center w-[185px]">
                     Domestic Education Loan
                   </p>
                 </div>
@@ -399,10 +397,10 @@ export default function Services() {
             </div>
           </ HandleOnClick>
           <HandleOnClick route="Refinancing">
-            <div className="rounded-2xl hover:shadow-large    relative w-[180px] h-[200px] py-6 px-10 hover:scale-105 transition-custom" style={{ background: 'linear-gradient(180deg, #F0B827 0%, #8A6A16 100%)' }}>
+            <div className="rounded-2xl hover:shadow-large    relative max-w-[180px] h-[200px] py-6 px-10 hover:scale-105 transition-custom" style={{ background: 'linear-gradient(180deg, #F0B827 0%, #8A6A16 100%)' }}>
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-between items-center h-full flex-col gap-7">
-                  <Image className='  pt-6' alt='serviceIcons' src={RefinancingIcon} />
+                  <Image className='  pt-10' width={80} height={80} alt='serviceIcons' src={RefinancingIcon} />
                   <p className="font-bold   text-white text-center">
                     Refinancing
                   </p>
@@ -418,7 +416,7 @@ export default function Services() {
               <p className="font-bold   text-[#3A3A3A] text-start">
                 Flight Tickets
               </p>
-              <Image className=' ' alt='serviceIcons' src={Flight_TicketIcon} />
+              <Image className=' ' width={80} height={80} alt='serviceIcons' src={Flight_TicketIcon} />
             </div>
             <ArrowOutwardIcon className="w-5 h-5 absolute top-2 right-2 text-[#3A3A3A]" />
           </div>
@@ -430,7 +428,7 @@ export default function Services() {
             <div className="rounded-2xl    relative h-[337px] w-[157px] pt-6 pb-2.5 px-3 hover:scale-105 transition-custom hover:shadow-large" style={{ background: 'linear-gradient(180deg, #B568C8 0%, #7D271B 100%)' }}>
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-between items-center flex-col gap-7 ">
-                  <Image className='  w-28 h-28' alt='serviceIcons' src={AbroadEducationLoanIcon} />
+                  <Image className='  w-28 h-28' width={112} height={112} alt='serviceIcons' src={AbroadEducationLoanIcon} />
                   <p className="font-bold   text-white w-[170px] text-center">
                     Abroad Education Loan
                   </p>
@@ -448,7 +446,7 @@ export default function Services() {
             <div className="rounded-2xl hover:shadow-large    relative text-[#3A3A3A] bg-[#EBEDF0] border border-[#B8D5FF] w-[157px] h-[168px] px-3 pt-6 pb-2.5 hover:scale-105 transition-custom">
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-between items-center flex-col gap-3 ">
-                  <Image className='  w-[73px] h-14' alt='serviceIcons' src={GICIcon} />
+                  <Image className='  w-[73px] h-14' width={112} height={112} alt='serviceIcons' src={GICIcon} />
                   <p className="font-bold   text-center text-xs">
                     Guaranteed Investment Certificate (Canada)
                   </p>
@@ -464,7 +462,7 @@ export default function Services() {
             <div className="rounded-2xl hover:shadow-large    relative bg-[#E4F6D7] border border-[#61E35F] w-[157px] h-[168px] pt-6 pb-2.5 px-3 hover:scale-105 transition-custom">
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-between items-center flex-col gap-3 ">
-                  <Image className='  w-20 h-[67px]' alt='serviceIcons' src={Forex_CardIcon} />
+                  <Image className='  w-20 h-[67px]' width={112} height={112} alt='serviceIcons' src={Forex_CardIcon} />
                   <p className="font-bold   text-[#3A3A3A] text-center">
                     Forex Card
                   </p>
@@ -480,7 +478,7 @@ export default function Services() {
             <div className="rounded-2xl hover:shadow-large    relative bg-[#FAD9FF] border border-[#ED8AFF] w-[157px] h-[168px] pt-6 pb-2.5 px-3 hover:scale-105 transition-custom">
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-between items-center flex-col gap-3 ">
-                  <Image className='  w-14 h-14' alt='serviceIcons' src={BlockAccountIcon} />
+                  <Image className='  w-14 h-14' width={112} height={112} alt='serviceIcons' src={BlockAccountIcon} />
                   <p className="font-bold   w-24 text-[#3A3A3A] text-center text-xs">
                     Block Account (Germany)
                   </p>
@@ -496,8 +494,8 @@ export default function Services() {
             <div className="rounded-2xl hover:shadow-large    relative w-[157px] h-[337px] pt-6 pb-2.5 px-3 hover:scale-105 transition-custom" style={{ background: 'linear-gradient(180deg, #109E90 0%, #063833 100%)' }}>
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-between items-center flex-col gap-7 ">
-                  <Image className='  w-28 h-28' alt='serviceIcons' src={Education_Icon} />
-                  <p className="font-bold   text-white text-center w-[185px]">
+                  <Image className='  w-28 h-28' width={112} height={112} alt='serviceIcons' src={Education_Icon} />
+                  <p className="font-bold  px-4 text-white text-center w-[185px]">
                     Domestic Education Loan
                   </p>
                 </div>
@@ -514,7 +512,7 @@ export default function Services() {
             <div className="rounded-2xl hover:shadow-large    relative bg-[#FAD9FF] border border-[#ED8AFF] w-[157px] h-[168px] pt-6 pb-2.5 px-3 hover:scale-105 transition-custom">
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-between items-center flex-col gap-3 ">
-                  <Image className='  w-[67px] h-[67px]' alt='serviceIcons' src={InsuranceIcon} />
+                  <Image className='  w-[67px] h-[67px]' width={112} height={112} alt='serviceIcons' src={InsuranceIcon} />
                   <p className="font-bold   text-[#3A3A3A] text-center">
                     Health Insurance
                   </p>
@@ -530,7 +528,7 @@ export default function Services() {
             <div className="rounded-2xl hover:shadow-large    relative w-[157px] h-[337px] pt-6 pb-2.5 px-3 hover:scale-105 transition-custom" style={{ background: 'linear-gradient(180deg, #66C2FF 0%, #3D7499 100%)' }}>
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-between items-center flex-col gap-7 ">
-                  <Image className='  w-28 h-28' alt='serviceIcons' src={ScholarShipIcon} />
+                  <Image className='  w-28 h-28' width={112} height={112} alt='serviceIcons' src={ScholarShipIcon} />
                   <p className="font-bold   text-white text-center">
                     Scholarships
                   </p>
@@ -546,7 +544,7 @@ export default function Services() {
             <div className="rounded-2xl hover:shadow-large    relative bg-[#E4F6D7] border border-[#61E35F] w-[157px] h-[168px] pt-6 pb-2.5 px-3 hover:scale-105 transition-custom">
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-between items-center flex-col gap-3 ">
-                  <Image className='  w-20 h-14' alt='serviceIcons' src={Credit_CardIcon} />
+                  <Image className='  w-20 h-14' width={112} height={112} alt='serviceIcons' src={Credit_CardIcon} />
                   <p className="font-bold   text-[#3A3A3A] text-center">
                     Credit Card
                   </p>
@@ -562,7 +560,7 @@ export default function Services() {
             <div className="rounded-2xl hover:shadow-large    relative bg-[#EBEDF0] border border-[#B8D5FF] w-[157px] h-[168px] pt-6 pb-2.5 px-3 hover:scale-105 transition-custom">
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-between items-center flex-col gap-3">
-                  <Image className='  w-[67px] h-[67px]' alt='serviceIcons' src={Forex_TransfersIcon} />
+                  <Image className='  w-[67px] h-[67px]' width={112} height={112} alt='serviceIcons' src={Forex_TransfersIcon} />
                   <p className="font-bold   text-[#3A3A3A] text-center">
                     Travel Insurance
                   </p>
@@ -578,7 +576,7 @@ export default function Services() {
             <div className="rounded-2xl hover:shadow-large    relative bg-[#EBEDF0] border border-[#B8D5FF] w-[157px] h-[168px] pt-6 pb-2.5 px-3 hover:scale-105 transition-custom">
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-between items-center flex-col gap-3">
-                  <Image className='  w-14 h-14' alt='serviceIcons' src={Bank_AccountIcon} />
+                  <Image className='  w-14 h-14' width={112} height={112} alt='serviceIcons' src={Bank_AccountIcon} />
                   <p className="font-bold   text-[#3A3A3A] text-center">
                     Bank Account
                   </p>
@@ -594,7 +592,7 @@ export default function Services() {
             <div className="rounded-2xl hover:shadow-large    relative w-[157px] h-[337px] pt-6 pb-2.5 px-3 hover:scale-105 transition-custom" style={{ background: 'linear-gradient(180deg, #F0B827 0%, #8A6A16 100%)' }}>
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-between items-center flex-col gap-7 ">
-                  <Image className='  w-28 h-28' alt='serviceIcons' src={RefinancingIcon} />
+                  <Image className='  mt-10' width={200} height={76} alt='serviceIcons' src={RefinancingIcon} />
                   <p className="font-bold   text-white text-center">
                     Refinancing
                   </p>
@@ -620,7 +618,7 @@ export default function Services() {
                     <ArrowForwardIcon className="h-3 w-3" />
                   </div>
                 </div>
-                <Image className='  w-[67px] h-[67px]' alt='serviceIcons' src={Flight_TicketIcon} />
+                <Image className='  w-[67px] h-[67px]' width={112} height={112} alt='serviceIcons' src={Flight_TicketIcon} />
               </div>
             </div>
           </ HandleOnClick>
@@ -636,7 +634,7 @@ export default function Services() {
                     <ArrowForwardIcon className=" h-3 w-3" />
                   </div>
                 </div>
-                <Image className='  w-12 h-12' alt='serviceIcons' src={Sim_CardIcon} />
+                <Image className='  w-12 h-12' width={112} height={112} alt='serviceIcons' src={Sim_CardIcon} />
               </div>
             </div>
           </ HandleOnClick>

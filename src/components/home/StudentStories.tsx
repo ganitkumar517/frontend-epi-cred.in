@@ -146,7 +146,7 @@ export default function StudentStories() {
                         <Image width={1} height={1} src={item.studentPicUrl} alt='pic' className='rounded-full w-10 h-10 object-fill' />
                         <div className='flex flex-col'>
                             <p className='font-bold text-xs'>{item.studentName}</p>
-                            <span className='text-[10px]'>Pursuing {item.currentStudy} from <span className='font-bold'>{item.country}</span></span>
+                            <span className='text-[10px]'>Pursuing {item.currentStudy} from {item.country}</span>
                         </div>
                     </div>
                 </div>

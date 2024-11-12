@@ -1,7 +1,7 @@
 'use client'
 import React, { useRef } from 'react';
 import RatingSection from './RatingSection';
-import VectorImage from '../../../public/image/ImpactNumberVector.svg';
+const VectorImage = "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/HomePage/allxpofmz4tiuxmwirfj";
 import Image from 'next/image';
 import Heading from './Heading';
 import HighLighter from '../../../public/vectors/ImpactCrown.svg';
@@ -62,7 +62,7 @@ export default function ImpactNumbers() {
                         sectionRef={sectionRef}
                     />
                     <div>
-                        <Image src={VectorImage} alt='globIcon' />
+                        <Image src={VectorImage} alt='globIcon' width={300} height={320} />
                     </div>
                     <RatingSection
                         number={impactData[3].number}
@@ -88,7 +88,7 @@ export default function ImpactNumbers() {
                     />
                 </div>
                 <div>
-                    <Image src={VectorImage} alt='globIcon' className='w-[300px] h-[320px]' />
+                    <Image src={VectorImage} alt='globIcon' width={300} height={320} className='w-[300px] h-[320px]' />
                 </div>
                 <div className='flex justify-between w-full items-center wow animate__animated animate__fadeInUp'>
                     <RatingSection

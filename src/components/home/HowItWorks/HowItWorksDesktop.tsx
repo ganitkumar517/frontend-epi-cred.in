@@ -1,17 +1,7 @@
 "use client";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import loanEligible from "../../../../public/HowItWorks/loanEligibility.svg";
-import experts from "../../../../public/HowItWorks/Experts.svg";
-import document from "../../../../public/HowItWorks/Documents.svg";
-import lowestInterests from "../../../../public/HowItWorks/lowestInterests.svg";
-import loanApproval from "../../../../public/HowItWorks/loanApproval.svg";
-import greyCoin1 from "../../../../public/HowItWorks/greyCoin1.svg";
-import greyCoin2 from "../../../../public/HowItWorks/greyCoin2.svg";
-import greyCoin3 from "../../../../public/HowItWorks/greyCoin3.svg";
-import greyCoin4 from "../../../../public/HowItWorks/greyCoin4.svg";
-import greyCoin5 from "../../../../public/HowItWorks/greyCoin5.svg";
-import greenIcon from "../../../../public/HowItWorks/greenTick.svg";
+import { document, experts, greenIcon, greyCoin1, greyCoin2, greyCoin3, greyCoin4, greyCoin5, loanApproval, loanEligible, lowestInterests } from "./constant";
 import { useRouter } from "next/navigation";
 import ContactFormDialog from "@/components/common/ContactFormDialog";
 
@@ -118,7 +108,7 @@ const HowItWorksDesktop: React.FC = () => {
               key={index}
               className={`flex flex-col items-center text-center textCheck ${divStyle}`}
             >
-              <Image src={image} alt={alt} className={`w-[100px] h-[200px] ${activeStep === index + 1 ? "scale-150 transition-custom" : ""} hover:scale-150 transition-custom`} />
+              <Image src={image} alt={alt} width={100} height={100} className={`w-[140px] h-[170px] ${activeStep === index + 1 ? "scale-150 transition-custom" : ""} hover:scale-150 transition-custom`} />
               <p className={`mt-36 text-base font-bold text-transparent bg-clip-text`} style={{ backgroundImage: textGradient }}>{description}</p>
             </div>
           ))}

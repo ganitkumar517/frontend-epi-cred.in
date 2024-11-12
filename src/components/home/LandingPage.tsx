@@ -1,6 +1,6 @@
 'use client'
 import React from 'react';
-import BannerImage from '../../../public/image/banner.svg';
+const BannerImage = "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/HomePage/nrkv3gnud6yhue802mpi.svg";
 import Image from 'next/image';
 import { TypeAnimation } from 'react-type-animation';
 import { textSequenceLandingPage } from '../../constants/homeConstant';
@@ -34,7 +34,7 @@ export default function LandingPage() {
         </div>
       </div>
       <div className="relative mt-11 lg:mt-0 flex flex-col items-center lg:items-end">
-        <Image src={BannerImage} alt='banner' className='wow animate__animated animate__fadeInUp' />
+        <Image src={BannerImage} width={460} height={500} alt='banner' />
         <div className="lg:hidden mt-20">
           <ContactFormDialog>
             <button className="shin bg-custom-effect p-3 px-9 rounded-10  text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom" >

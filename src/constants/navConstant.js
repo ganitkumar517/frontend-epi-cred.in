@@ -47,7 +47,7 @@ export const navContent = [
                 "subItems": [
                     { "name": "Student Packing List", "icon": "/tools/our-tools/packing-list-generator.svg" },
                     { "name": "International Sim Cards & Internet Rates", "icon": "/tools/our-tools/simcard.svg" },
-                    { "name": "Study Visa Fee Calculator", "icon": "/tools/our-tools/visa-fee-calculator.svg" },
+                    { "name": "Visa Fee Calculator", "icon": "/tools/our-tools/visa-fee-calculator.svg" },
                     { "name": "Health Insurance Compare", "icon": "/tools/our-tools/health-insurance-compare.svg" }
                 ]
             },

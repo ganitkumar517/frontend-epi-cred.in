@@ -96,7 +96,7 @@ const Motivation = ({ onNext, onPrevious, setData, data }: { onNext: () => void,
 
       <div className="flex flex-col md:flex-row gap-6 justify-between mt-8 px-4 sm:px-12 md:px-32">
         <button className="shin bg-white border-gradient p-2 w-full sm:w-[180px] rounded-10 text-linear-gradient font-bold hover:scale-105 transition-custom" onClick={onPrevious}>
-          <div className="text-gradient">Previous</div>
+          <div className="text-gradient">Back</div>
         </button>
         <button className="shin bg-custom-effect p-2 w-full sm:w-[180px] rounded-10 text-white font-bold hover:scale-105 transition-custom"
           onClick={handleNext}

@@ -63,7 +63,7 @@ const University = ({ onNext, setData, data }: { onNext: () => void, setData: an
           <div className='h-20'>
             <TextField
               fullWidth
-              label="Country"
+              label="Target Country"
               variant="outlined"
               {...formik.getFieldProps('country')}
               error={formik.touched.country && Boolean(formik.errors.country)}
@@ -73,7 +73,7 @@ const University = ({ onNext, setData, data }: { onNext: () => void, setData: an
           <div className='h-20'>
             <TextField
               fullWidth
-              label="University/College Name"
+              label="Target University/College Name"
               variant="outlined"
               {...formik.getFieldProps('university')}
               error={formik.touched.university && Boolean(formik.errors.university)}
@@ -83,7 +83,7 @@ const University = ({ onNext, setData, data }: { onNext: () => void, setData: an
           <div className='h-20'>
             <TextField
               fullWidth
-              label="Program Name"
+              label="Target Program Name"
               variant="outlined"
               {...formik.getFieldProps('program')}
               error={formik.touched.program && Boolean(formik.errors.program)}

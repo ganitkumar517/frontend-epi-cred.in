@@ -131,7 +131,7 @@ const ExtraCurricular = ({ onNext, onPrevious, setData, data }: { onNext: () => 
               <button
                 type="button"
                 onClick={addCurricular}
-                className="bg-[#91EB8F] text-[#3A3A3A] px-8 py-2 text-base rounded-md font-semibold flex items-center mt-4"
+                className="bg-[#91EB8F] text-[#3A3A3A] w-[250px] whitespace-nowrap px-8 py-3 text-base rounded-md font-semibold flex items-center mt-4"
               >
                 <AddIcon /> Add Organization/Club
               </button>
@@ -143,9 +143,9 @@ const ExtraCurricular = ({ onNext, onPrevious, setData, data }: { onNext: () => 
       <div className="py-10">
         <Awards setAwardsDetails={setAwards} data={data} />
       </div>
-      <div className="py-3">
+      {/* <div className="py-3">
         <Services setServicesDetails={setServices} data={data} />
-      </div>
+      </div> */}
 
       <div className="flex flex-col md:flex-row justify-between px-4 md:px-32 mt-12">
         <button

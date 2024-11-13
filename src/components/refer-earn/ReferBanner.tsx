@@ -19,7 +19,7 @@ const ReferBanner = () => {
           </p>
           <button
             onClick={() => router.push('/login')}
-            className="shin bg-custom-effect p-2 my-6 w-[150px] lg:w-[180px] rounded-10 mt-10 text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom"
+            className="shin bg-custom-effect p-2 my-6 w-[150px] lg:w-[180px] rounded-10 mt-10 text-white font-bold   hover:scale-105 transition-custom"
           >
             Refer Now
           </button>

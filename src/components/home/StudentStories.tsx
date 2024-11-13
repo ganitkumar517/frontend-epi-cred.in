@@ -95,7 +95,7 @@ export default function StudentStories() {
         setPlayingVideoIndex(null);
     };
     const carouselContent = studentReviews?.data?.map((item: review, index: number) => (
-        <div key={index} className='relative overflow-hidden border-gradient h-[413px] w-full max-w-[570px] flex justify-between gap-6 items-center text-black p-3 mx-auto wow animate__animated animate__fadeInUp mobile-carousel-item'>
+        <div key={index} className='relative overflow-hidden border-gradient h-[413px] w-full max-w-[570px] flex justify-between gap-6 items-center text-black p-3 mx-auto   mobile-carousel-item'>
             <div className='z-10 h-full relative w-[300px] cursor-pointer border border-neutral-200 rounded-lg transition-all'>
                 <video
                     ref={(el: any) => videoRefs.current[index] = el}

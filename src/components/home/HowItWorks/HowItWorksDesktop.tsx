@@ -59,7 +59,7 @@ const HowItWorksDesktop: React.FC = () => {
       className="bg-white flex flex-col gap-20 py-20 relative"
       style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}
     >
-      <div className="text-center wow animate__animated animate__fadeInUp">
+      <div className="text-center  ">
         <span className="font-bold text-4xl text-black">
           {"How it"}
           <span className="text-gradient ml-2 text-gradient">{"Works ?"}</span>
@@ -157,7 +157,7 @@ const HowItWorksDesktop: React.FC = () => {
       {/* // apply now button // */}
       <div className="flex justify-center w-full">
         <ContactFormDialog>
-          <button className=" bg-custom-effect p-3 px-6 w-44 rounded-10 text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom" >
+          <button className=" bg-custom-effect p-3 px-6 w-44 rounded-10 text-white font-bold   hover:scale-105 transition-custom" >
             Apply Now
           </button>
         </ContactFormDialog>

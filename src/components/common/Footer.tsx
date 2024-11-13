@@ -24,9 +24,9 @@ const Footer = () => {
       <Grid container spacing={3}>
         <Grid item xs={12} sm={6} md={4} className="p-4 !pr-0">
           <div className="flex justify-center md:justify-start mb-6">
-            <Image src={FooterLogo} alt="Footer Logo" className="wow animate__animated animate__fadeInUp" />
+            <Image src={FooterLogo} alt="Footer Logo" className=" " />
           </div>
-          <div className="bg-white rounded-2xl w-full sm:w-[350px] md:mt-14 h-36 my-10 flex border p-6 wow animate__animated animate__fadeInUp" style={{ boxShadow: "0px 4px 4px 0px #0000001F" }}>
+          <div className="bg-white rounded-2xl w-full sm:w-[350px] md:mt-14 h-36 my-10 flex border p-6  " style={{ boxShadow: "0px 4px 4px 0px #0000001F" }}>
             <div className="flex flex-col justify-between h-full">
               <p className="text-xs !font-sarabun">
                 Know more about our loan options. Book a free counselling session
@@ -42,10 +42,10 @@ const Footer = () => {
             </div>
           </div>
           <div className="my-16 social-media-div">
-            <Typography className="font-bold mb-6 text-base !font-sarabun  wow animate__animated animate__fadeInUp">
+            <Typography className="font-bold mb-6 text-base !font-sarabun   ">
               Follow us on social media
             </Typography>
-            <div className="flex gap-4  wow animate__animated animate__fadeInUp">
+            <div className="flex gap-4   ">
               <Typography
                 className="mr-2 cursor-pointer !font-sarabun"
                 onClick={() => router.push("https://www.linkedin.com/company/epicred/")}
@@ -77,7 +77,7 @@ const Footer = () => {
                 <Facebook style={{ color: "#3b5998" }} />
               </Typography>
             </div>
-            <div className="wow animate__animated animate__fadeInUp mt-16">
+            <div className="  mt-16">
               <Typography className="font-bold mb-6 text-base !font-sarabun">
                 Contact Us
               </Typography>
@@ -105,7 +105,7 @@ const Footer = () => {
               xl: '-webkit-box'
             }
           }}>
-          <Grid item xs={12} className=' wow animate__animated animate__fadeInUp' sm={6} md={4} >
+          <Grid item xs={12} className='  ' sm={6} md={4} >
             <Typography variant="h6" className="font-bold mb-2 !font-sarabun text-[#3A3A3A] ">
               Company
             </Typography>
@@ -119,7 +119,7 @@ const Footer = () => {
               </Typography>
             ))}
           </Grid>
-          <Grid item xs={12} className=' wow animate__animated animate__fadeInUp' sm={6} md={4}>
+          <Grid item xs={12} className='  ' sm={6} md={4}>
             <Typography variant="h6" className="font-bold mb-2 !font-sarabun text-[#3A3A3A] ">
               Services
             </Typography>
@@ -133,7 +133,7 @@ const Footer = () => {
               </Typography>
             ))}
           </Grid>
-          <Grid item xs={12} className=' wow animate__animated animate__fadeInUp' sm={6} md={4}>
+          <Grid item xs={12} className='  ' sm={6} md={4}>
             <Typography variant="h6" className="font-bold mb-2 !font-sarabun text-[#3A3A3A] ">
               Resources
             </Typography>
@@ -147,7 +147,7 @@ const Footer = () => {
               </Typography>
             ))}
           </Grid>
-          <Grid item xs={12} className=' wow animate__animated animate__fadeInUp' sm={6} md={4}>
+          <Grid item xs={12} className='  ' sm={6} md={4}>
             <Typography variant="h6" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
               Academic Tools
             </Typography>
@@ -161,7 +161,7 @@ const Footer = () => {
               </Typography>
             ))}
           </Grid>
-          <Grid item xs={12} className=' wow animate__animated animate__fadeInUp' sm={6} md={4}>
+          <Grid item xs={12} className='  ' sm={6} md={4}>
             <Typography variant="h6" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
               Loan Tools
             </Typography>
@@ -175,7 +175,7 @@ const Footer = () => {
               </Typography>
             ))}
           </Grid>
-          <Grid item xs={12} className=' wow animate__animated animate__fadeInUp' sm={6} md={4}>
+          <Grid item xs={12} className='  ' sm={6} md={4}>
             <Typography variant="h6" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
               Travel & Insurance Tools
             </Typography>
@@ -189,7 +189,7 @@ const Footer = () => {
               </Typography>
             ))}
           </Grid>
-          <Grid item xs={12} className=' wow animate__animated animate__fadeInUp' sm={6} md={4}>
+          <Grid item xs={12} className='  ' sm={6} md={4}>
             <Typography variant="h6" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
               Financial Planning Tools
             </Typography>
@@ -203,7 +203,7 @@ const Footer = () => {
               </Typography>
             ))}
           </Grid>
-          <Grid item xs={12} className=' wow animate__animated animate__fadeInUp' sm={6} md={4}>
+          <Grid item xs={12} className='  ' sm={6} md={4}>
             <Typography variant="h6" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
               Utilities Tools
             </Typography>
@@ -220,10 +220,10 @@ const Footer = () => {
         </Grid>
         <div className='flex flex-row-reverse items-start px-5 tools-div'>
           <div className="mb-16 mt-1">
-            <Typography className="font-bold mb-6 !text-sm !font-sarabun  wow animate__animated animate__fadeInUp">
+            <Typography className="font-bold mb-6 !text-sm !font-sarabun   ">
               Follow us on social media
             </Typography>
-            <div className="flex gap-1 sm:gap-4  wow animate__animated animate__fadeInUp">
+            <div className="flex gap-1 sm:gap-4   ">
               <Typography
                 className="mr-2 cursor-pointer !font-sarabun"
                 onClick={() => router.push("https://www.linkedin.com/company/epicred/")}
@@ -255,7 +255,7 @@ const Footer = () => {
                 <Facebook style={{ color: "#3b5998" }} />
               </Typography>
             </div>
-            <div className="wow animate__animated animate__fadeInUp mt-16">
+            <div className="  mt-16">
               <Typography className="font-bold mb-6 !text-sm !font-sarabun">
                 Contact Us
               </Typography>
@@ -273,7 +273,7 @@ const Footer = () => {
             </div>
           </div>
           <Grid item xs={12} sm={6} md={8} container spacing={3}>
-            <Grid item xs={12} className=' wow animate__animated animate__fadeInUp' sm={6} md={4} >
+            <Grid item xs={12} className='  ' sm={6} md={4} >
               <Typography variant="h6" className="font-bold mb-2 !font-sarabun text-[#3A3A3A] ">
                 Company
               </Typography>
@@ -287,7 +287,7 @@ const Footer = () => {
                 </Typography>
               ))}
             </Grid>
-            <Grid item xs={12} className=' wow animate__animated animate__fadeInUp' sm={6} md={4}>
+            <Grid item xs={12} className='  ' sm={6} md={4}>
               <Typography variant="h6" className="font-bold mb-2 !font-sarabun text-[#3A3A3A] ">
                 Services
               </Typography>
@@ -301,7 +301,7 @@ const Footer = () => {
                 </Typography>
               ))}
             </Grid>
-            <Grid item xs={12} className=' wow animate__animated animate__fadeInUp' sm={6} md={4}>
+            <Grid item xs={12} className='  ' sm={6} md={4}>
               <Typography variant="h6" className="font-bold mb-2 !font-sarabun text-[#3A3A3A] ">
                 Resources
               </Typography>
@@ -315,7 +315,7 @@ const Footer = () => {
                 </Typography>
               ))}
             </Grid>
-            <Grid item xs={12} className=' wow animate__animated animate__fadeInUp' sm={6} md={4}>
+            <Grid item xs={12} className='  ' sm={6} md={4}>
               <Typography variant="h6" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
                 Academic Tools
               </Typography>
@@ -329,7 +329,7 @@ const Footer = () => {
                 </Typography>
               ))}
             </Grid>
-            <Grid item xs={12} className=' wow animate__animated animate__fadeInUp' sm={6} md={4}>
+            <Grid item xs={12} className='  ' sm={6} md={4}>
               <Typography variant="h6" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
                 Loan Tools
               </Typography>
@@ -343,7 +343,7 @@ const Footer = () => {
                 </Typography>
               ))}
             </Grid>
-            <Grid item xs={12} className=' wow animate__animated animate__fadeInUp' sm={6} md={4}>
+            <Grid item xs={12} className='  ' sm={6} md={4}>
               <Typography variant="h6" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
                 Travel & Insurance Tools
               </Typography>
@@ -357,7 +357,7 @@ const Footer = () => {
                 </Typography>
               ))}
             </Grid>
-            <Grid item xs={12} className=' wow animate__animated animate__fadeInUp' sm={6} md={4}>
+            <Grid item xs={12} className='  ' sm={6} md={4}>
               <Typography variant="h6" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
                 Financial Planning Tools
               </Typography>
@@ -371,7 +371,7 @@ const Footer = () => {
                 </Typography>
               ))}
             </Grid>
-            <Grid item xs={12} className=' wow animate__animated animate__fadeInUp' sm={6} md={4}>
+            <Grid item xs={12} className='  ' sm={6} md={4}>
               <Typography variant="h6" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
                 Utilities Tools
               </Typography>
@@ -388,9 +388,9 @@ const Footer = () => {
           </Grid>
         </div>
       </Grid>
-      <hr className=" bg-[#3A3A3A] my-12  wow animate__animated animate__fadeInUp"></hr>
+      <hr className=" bg-[#3A3A3A] my-12   "></hr>
       <Grid container spacing={4}>
-        <Grid item xs={12} className=' wow animate__animated animate__fadeInUp' sm={6} md={3}>
+        <Grid item xs={12} className='  ' sm={6} md={3}>
           <Typography variant="h6" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
             Our Loan Partners
           </Typography>
@@ -404,7 +404,7 @@ const Footer = () => {
             </Typography>
           ))}
         </Grid>
-        <Grid item xs={12} className=' wow animate__animated animate__fadeInUp' sm={6} md={3}>
+        <Grid item xs={12} className='  ' sm={6} md={3}>
           <Typography variant="h6" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
             Top Scholarships
           </Typography>
@@ -418,7 +418,7 @@ const Footer = () => {
             </Typography>
           ))}
         </Grid>
-        <Grid item xs={12} className=' wow animate__animated animate__fadeInUp' sm={6} md={3}>
+        <Grid item xs={12} className='  ' sm={6} md={3}>
           <Typography variant="h6" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
             Top Dream Destinations
           </Typography>
@@ -432,7 +432,7 @@ const Footer = () => {
             </Typography>
           ))}
         </Grid>
-        <Grid item xs={12} className=' wow animate__animated animate__fadeInUp' sm={6} md={3}>
+        <Grid item xs={12} className='  ' sm={6} md={3}>
           <Typography variant="h6" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
             Most Popular Courses
           </Typography>
@@ -447,10 +447,10 @@ const Footer = () => {
           ))}
         </Grid>
       </Grid>
-      <hr className=" bg-[#3A3A3A] my-12  wow animate__animated animate__fadeInUp"></hr>
+      <hr className=" bg-[#3A3A3A] my-12   "></hr>
       <Grid container spacing={4}>
         {footerData.locations.map((location, index) => (
-          <Grid item xs={12} sm={6} md={3} key={index} className=' wow animate__animated animate__fadeInUp'>
+          <Grid item xs={12} sm={6} md={3} key={index} className='  '>
             <Typography variant="h6" className="font-bold mb-2 !font-sarabun text-[#3A3A3A] flex items-center">
               <FmdGoodOutlinedIcon /> {location.city}
             </Typography>
@@ -463,12 +463,12 @@ const Footer = () => {
           </Grid>
         ))}
       </Grid>
-      <hr className="bg-[#3A3A3A] my-12  wow animate__animated animate__fadeInUp"></hr>
+      <hr className="bg-[#3A3A3A] my-12   "></hr>
       <Grid item xs={12} sm={6} md={2} className="flex gap-6 text-[#2458CC] justify-center">
-        <Typography className="cursor-pointer hover:underline !font-sarabun  wow animate__animated animate__fadeInUp" onClick={() => navigateTo("Terms & Conditions")}>
+        <Typography className="cursor-pointer hover:underline !font-sarabun   " onClick={() => navigateTo("Terms & Conditions")}>
           Terms & Conditions
         </Typography>
-        <Typography className="cursor-pointer hover:underline !font-sarabun  wow animate__animated animate__fadeInUp" onClick={() => navigateTo("Privacy Policy")}>
+        <Typography className="cursor-pointer hover:underline !font-sarabun   " onClick={() => navigateTo("Privacy Policy")}>
           Privacy Policy
         </Typography>
       </Grid>

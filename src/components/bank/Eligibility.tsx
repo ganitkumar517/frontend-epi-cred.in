@@ -24,7 +24,7 @@ export default function Eligibility({ data }: { data: any }) {
             <div className="mb-6 text-center px-4">
                 <Heading startText={"Eligibility criteria for "} endText={data?.name} />
             </div>
-            <div className="px-4 xl:px-20 lg:px-20 flex flex-col xl:flex-row gap-10 justify-center wow animate__animated animate__fadeInUp">
+            <div className="px-4 xl:px-20 lg:px-20 flex flex-col xl:flex-row gap-10 justify-center  ">
                 {/* Category List */}
                 <div className="flex flex-row xl:flex-col justify-between gap-5 overflow-auto xl:overflow-hidden  xl:max-w-[500px] scroll-hide">
                     {EligibilityCategories.map((ele) => (

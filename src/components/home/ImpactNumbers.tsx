@@ -37,10 +37,10 @@ export default function ImpactNumbers() {
         <div className='py-20 lg:px-20 xl:px-20 px-2 flex flex-col justify-center items-center'>
             <div className='text-center mb-28'>
                 <Heading startText={"Impactful Numbers of"} endText={"EpiCred"} HighLighterComponent={<Image src={HighLighter} className='absolute lg:-right-6 -right-2 -top-14 lg:-top-20 h-24 w-24 lg:h-auto lg:w-auto' alt='highlighter' />} />
-                <p className='text-base lg:text-xl mt-4 wow animate__animated animate__fadeInUp'>Turning your study abroad dream into reality </p>
+                <p className='text-base lg:text-xl mt-4  '>Turning your study abroad dream into reality </p>
             </div>
             <div className='hidden xl:flex lg:flex justify-center flex-col items-center text-center' ref={sectionRef}>
-                <div className='flex w-full justify-evenly items-center -ml-[60px] wow animate__animated animate__fadeInUp'>
+                <div className='flex w-full justify-evenly items-center -ml-[60px]  '>
                     <RatingSection
                         number={impactData[0].number}
                         numberText={impactData[0].numberText}
@@ -54,7 +54,7 @@ export default function ImpactNumbers() {
                         sectionRef={sectionRef}
                     />
                 </div>
-                <div className='flex justify-evenly w-full gap-6 items-center wow animate__animated animate__fadeInUp'>
+                <div className='flex justify-evenly w-full gap-6 items-center  '>
                     <RatingSection
                         number={impactData[2].number}
                         numberText={impactData[2].numberText}
@@ -73,7 +73,7 @@ export default function ImpactNumbers() {
                 </div>
             </div>
             <div className='flex justify-center w-full gap-6 flex-col items-center text-center xl:hidden lg:hidden px-4' ref={sectionRefMobile}>
-                <div className='flex w-full justify-between items-center wow animate__animated animate__fadeInUp'>
+                <div className='flex w-full justify-between items-center  '>
                     <RatingSection
                         number={impactData[0].number}
                         numberText={impactData[0].numberText}
@@ -90,7 +90,7 @@ export default function ImpactNumbers() {
                 <div>
                     <Image src={VectorImage} alt='globIcon' width={300} height={320} className='w-[300px] h-[320px]' />
                 </div>
-                <div className='flex justify-between w-full items-center wow animate__animated animate__fadeInUp'>
+                <div className='flex justify-between w-full items-center  '>
                     <RatingSection
                         number={impactData[2].number}
                         numberText={impactData[2].numberText}

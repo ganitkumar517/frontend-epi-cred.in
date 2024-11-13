@@ -48,7 +48,7 @@ const FAQAccordion: React.FC<FAQAccordion> = ({ data }) => {
               alignItems: 'center',
               justifyContent: 'space-between',
             }}
-            className='wow animate__animated animate__fadeInUp'
+            className=' '
           >
             <Typography
               className={`${expanded === `panel${index}` ? "!font-bold" : "font-normal"} text-[#3A3A3A] text-[22px] !font-sarabun`}
@@ -61,7 +61,7 @@ const FAQAccordion: React.FC<FAQAccordion> = ({ data }) => {
             </span>
           </AccordionSummary>
           <AccordionDetails>
-            <Typography className="text-[#3A3A3A] !font-sarabun wow animate__animated animate__fadeInUp">
+            <Typography className="text-[#3A3A3A] !font-sarabun  ">
               {item.answer}
             </Typography>
           </AccordionDetails>

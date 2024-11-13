@@ -14,8 +14,8 @@ import OrbitDocuments from './OrbitDocuments';
 import Footer from '../common/Footer';
 import LoanInterestCards from './LoanInterestCards';
 import ComingSoon from '../common/ComingSoon';
-import Loading from '@/app/loading';
 import { useEffect, useState } from 'react';
+import Loading from '@/app/bank/loading';
 
 export default function Page(): JSX.Element {
     const searchParam = useSearchParams();
@@ -54,7 +54,7 @@ export default function Page(): JSX.Element {
                 <LoanInterestCards />
                 <Expenses />
                 <Benefits bankName={bankDetails.name} benefits={bankDetails.benefits} />
-                <Eligibility data={bankDetails}/>
+                <Eligibility data={bankDetails} />
                 <OrbitDocuments />
                 <Footer />
             </Nav>

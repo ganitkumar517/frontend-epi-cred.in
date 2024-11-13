@@ -95,7 +95,7 @@ export default function StudentStories() {
         setPlayingVideoIndex(null);
     };
     const carouselContent = studentReviews?.data?.map((item: review, index: number) => (
-        <div key={index} className='relative overflow-hidden border-gradient h-[413px] w-full max-w-[570px] flex justify-between gap-6 items-center text-black p-3 mx-auto wow animate__animated animate__fadeInUp mobile-carousel-item'>
+        <div key={index} className='relative overflow-hidden border-gradient h-[413px] w-full max-w-[570px] flex justify-between gap-6 items-center text-black p-3 mx-auto   mobile-carousel-item'>
             <div className='z-10 h-full relative w-[300px] cursor-pointer border border-neutral-200 rounded-lg transition-all'>
                 <video
                     ref={(el: any) => videoRefs.current[index] = el}
@@ -146,7 +146,7 @@ export default function StudentStories() {
                         <Image width={1} height={1} src={item.studentPicUrl} alt='pic' className='rounded-full w-10 h-10 object-fill' />
                         <div className='flex flex-col'>
                             <p className='font-bold text-xs'>{item.studentName}</p>
-                            <span className='text-[10px]'>Pursuing {item.currentStudy} from <span className='font-bold'>{item.country}</span></span>
+                            <span className='text-[10px]'>Pursuing {item.currentStudy} from {item.country}</span>
                         </div>
                     </div>
                 </div>

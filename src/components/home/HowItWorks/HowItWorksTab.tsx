@@ -1,19 +1,9 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import loanEligible from "../../../../public/HowItWorks/loanEligibility.svg";
-import experts from "../../../../public/HowItWorks/Experts.svg";
-import document from "../../../../public/HowItWorks/Documents.svg";
-import lowestInterests from "../../../../public/HowItWorks/lowestInterests.svg";
-import loanApproval from "../../../../public/HowItWorks/loanApproval.svg";
-import greyCoin1 from "../../../../public/HowItWorks/greyCoin1.svg";
-import greyCoin2 from "../../../../public/HowItWorks/greyCoin2.svg";
-import greyCoin3 from "../../../../public/HowItWorks/greyCoin3.svg";
-import greyCoin4 from "../../../../public/HowItWorks/greyCoin4.svg";
-import greyCoin5 from "../../../../public/HowItWorks/greyCoin5.svg";
-import greenIcon from "../../../../public/HowItWorks/greenTick.svg";
 import { useRouter } from "next/navigation";
 import ContactFormDialog from "@/components/common/ContactFormDialog";
+import { document, experts, greenIcon, greyCoin1, greyCoin2, greyCoin3, greyCoin4, greyCoin5, loanApproval, loanEligible, lowestInterests } from "./constant";
 
 interface CardProps {
     image: string;
@@ -133,12 +123,14 @@ const HowItWorksDesktop: React.FC = () => {
                         className={` flex items-center w-full ${index % 2 === 0 ? "flex-row" : "flex-row-reverse"
                             }`}
                     >
-                        <div className={`${divStyle} w-1/2 flex flex-col items-center`}>
+                        <div className={`${divStyle}  ${activeStep === index + 1 ? "scale-150 transition-custom" : ""
+                            } hover:scale-150 transition-custom w-1/2 flex flex-col items-center`}>
                             <Image
                                 src={image}
                                 alt={alt}
-                                className={`w-[100px] h-[200px] ${activeStep === index + 1 ? "scale-150 transition-custom" : ""
-                                    } hover:scale-150 transition-custom mb-4`}
+                                width={100}
+                                height={100}
+                                className={`w-[140px] h-[170px]  mb-4`}
                             />
                             <p className={`text-base font-bold ${textGradient}`}>{description}</p>
                         </div>

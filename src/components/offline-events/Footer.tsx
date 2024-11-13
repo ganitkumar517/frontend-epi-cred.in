@@ -12,10 +12,10 @@ const Footer = () => {
         <p className='mt-4'>© 2024 . All rights reserved.</p>
         <div>
           <div className=" hidden xl:block lg:block md:block">
-            <Typography className="font-bold mb-2 text-base !font-sarabun  wow animate__animated animate__fadeInUp">
+            <Typography className="font-bold mb-2 text-base !font-sarabun   ">
               Follow us on social media
             </Typography>
-            <div className="flex gap-4  wow animate__animated animate__fadeInUp">
+            <div className="flex gap-4   ">
               <Typography
                 className="mr-2 cursor-pointer !font-sarabun"
 

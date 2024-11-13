@@ -16,17 +16,17 @@ interface SummaryProps {
 const Summary: React.FC<SummaryProps> = ({ needToBuyCount, ownedCount, totalItems, onReset, itemDetails }) => {
   const exportPDF = () => {
     const doc = new jsPDF();
-    
+
     doc.text('Summary', 10, 10);
     doc.text(`Need To Buy: ${needToBuyCount}`, 20, 30);
     doc.text(`Already Owned: ${ownedCount}`, 20, 40);
     doc.text(`Total Items: ${totalItems}`, 20, 50);
-   
+
     // Adding table header
     doc.text('Item', 20, 70);
     doc.text('Count', 100, 70);
     doc.text('Status', 150, 70);
-    
+
     // Filter the items to include only those with a count > 0 and those in the cart
     const filteredItems = itemDetails.filter(item => item.count > 0);
 
@@ -70,7 +70,7 @@ const Summary: React.FC<SummaryProps> = ({ needToBuyCount, ownedCount, totalItem
         </div>
         <div className="flex flex-col items-center justify-center">
           <button
-            className="shin bg-custom-effect p-2 w-full h-[40px] rounded-10 my-3 text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom"
+            className="shin bg-custom-effect p-2 w-full h-[40px] rounded-10 my-3 text-white font-bold   hover:scale-105 transition-custom"
             onClick={exportPDF}
           >
             Export list

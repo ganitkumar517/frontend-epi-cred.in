@@ -114,45 +114,45 @@ export const studentReviews = [
 export const countries = [
     {
         "name": "Australia",
-        "image": "/country-image/Australia.svg"
+        "image": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731410768/country-image/hbp8utu4ijevgm9qxdj4.svg"
     },
     {
         "name": "Canada",
-        "image": "/country-image/Canada.svg"
+        "image": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731410770/country-image/bffw36jm3uc2g7zqgewu.svg"
     },
     {
         "name": "France",
-        "image": "/country-image/France.svg"
+        "image": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731410768/country-image/jimx9jnqrv9xw7qirbee.svg"
     },
     {
         "name": "Germany",
-        "image": "/country-image/Germany.svg"
+        "image": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731410771/country-image/llly8scgyogl2tvdkfs9.svg"
     },
     {
         "name": "Ireland",
-        "image": "/country-image/Ireland.svg"
+        "image": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731410769/country-image/ws4lq8qtmfeha5hpaikg.svg"
     },
     {
         "name": "Japan",
-        "image": "/country-image/Japan.svg"
+        "image": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731410768/country-image/hlytyetrnvvkmyuut5yi.svg"
     },
     {
         "name": "United kingdom",
-        "image": "/country-image/UK.svg"
+        "image": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731410768/country-image/spnjnw19uvqdomcmjj3x.svg"
     },
     {
         "name": "United States",
-        "image": "/country-image/US.svg"
+        "image": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731410769/country-image/jzm7ygh3tdmhdcjw7i7s.svg"
     }
 ]
 
 export const loanPartners = [
-    { "name": "Auxilo Bank", "logo": "/bank-logo/auxilo.svg" },
-    { "name": "Avanse", "logo": "/bank-logo/avanse.svg" },
-    { "name": "IDFC", "logo": "/bank-logo/idfc.svg" },
-    { "name": "Propelld", "logo": "/bank-logo/propelld.svg" },
-    { "name": "Prodigy", "logo": "/bank-logo/prodigy.svg" },
-    { "name": "Bank Of Baroda", "logo": "/bank-logo/bob.svg" }
+    { "name": "Auxilo Bank", "logo": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/bank-logo/yoi8mxxirehskpdt32y7" },
+    { "name": "Avanse", "logo": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/bank-logo/xm4xnrsa8hwtmbz46q7d" },
+    { "name": "IDFC", "logo": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/bank-logo/hczrrfxcgmcslmuxgwt4" },
+    { "name": "Propelld", "logo": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/bank-logo/xs1byhytjxsurmfgwxdt" },
+    { "name": "Prodigy", "logo": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/bank-logo/epqu5pelmvivkuyz495h" },
+    { "name": "Bank Of Baroda", "logo": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/bank-logo/majnyirqxrtpush8yz2f" }
 ]
 
 export const toolCarousel = [
@@ -339,7 +339,7 @@ export const toolCategory = {
             "toolName": "Compare Loan Offers",
             "screenshotImage": "compare_loan_offers_screenshot.png",
             "styleClassName": "compare-loan-offers",
-            "icon": "/tools/our-tools/compare-loan-offers.svg",
+            "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/m339p7wzirrmavp4cfgs",
             "description": "Compare loan offers from different providers.",
             "navigate": "/compare-loan-offers"
         },
@@ -348,7 +348,7 @@ export const toolCategory = {
             "toolName": "Interest Calculator",
             "screenshotImage": "interest_calculator_screenshot.png",
             "styleClassName": "interest-calculator",
-            "icon": "/tools/our-tools/interest-calculator.svg",
+            "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/xovtj5romhv6jev7eyxj",
             "description": "Calculate interest rates for loans or investments.",
             "navigate": "/interest-calculator"
         },
@@ -357,7 +357,7 @@ export const toolCategory = {
             "toolName": "Loan Repayment Calculator",
             "screenshotImage": "loan_repayment_calculator_screenshot.png",
             "styleClassName": "loan-repayment-calculator",
-            "icon": "/tools/our-tools/loan-repayment-calculator.svg",
+            "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/sznfdyvy4vmqu0ltk9gx",
             "description": "Plan your loan repayment schedule.",
             "navigate": "/loan-repayment-calculator"
         },
@@ -366,7 +366,7 @@ export const toolCategory = {
             "toolName": "Check Loan Eligibility",
             "screenshotImage": "check_loan_eligibility_screenshot.png",
             "styleClassName": "check-loan-eligibility",
-            "icon": "/tools/our-tools/loan-eligibility.svg",
+            "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/t5aunrdekoq53vipz5c0",
             "description": "Check your eligibility for various loan options.",
             "navigate": "/check-loan-eligibility"
         },
@@ -375,7 +375,7 @@ export const toolCategory = {
             "toolName": "EMI Calculator",
             "screenshotImage": "emi_calculator_screenshot.png",
             "styleClassName": "emi-calculator",
-            "icon": "/tools/our-tools/emi-calculator.svg",
+            "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/tso2pknei9zxxiuttifo",
             "description": "Calculate your EMI (Equated Monthly Installment).",
             "navigate": "/emi-calculator"
         },
@@ -384,7 +384,7 @@ export const toolCategory = {
             "toolName": "Bank Comparison Tool",
             "screenshotImage": "bank_comparison_screenshot.png",
             "styleClassName": "bank-comparison",
-            "icon": "/tools/our-tools/bank-comparison.svg",
+            "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/cx2v61mecnuzerx9lehz",
             "description": "Compare banks and their financial products.",
             "navigate": "/bank-comparison"
         }
@@ -395,7 +395,7 @@ export const toolCategory = {
             "toolName": "GPA Calculator",
             "screenshotImage": "gpa_calculator_screenshot.png",
             "styleClassName": "gpa-calculator",
-            "icon": "/tools/our-tools/gpa-calculator.svg",
+            "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/nm6jnt8wsusubmprllir",
             "description": "Calculate your GPA with ease using our GPA Calculator.",
             "navigate": "/gpa-calculator"
         },
@@ -404,7 +404,7 @@ export const toolCategory = {
             "toolName": "University Compare",
             "screenshotImage": "university_compare_screenshot.png",
             "styleClassName": "university-compare",
-            "icon": "/tools/our-tools/university-compare.svg",
+            "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/qkirv1i3did9blegxpa9",
             "description": "Compare university with easy steps. ",
             "navigate": "/university-compare"
         },
@@ -413,7 +413,7 @@ export const toolCategory = {
             "toolName": "Admit Predictor",
             "screenshotImage": "admit_predictor_screenshot.png",
             "styleClassName": "admit-predictor",
-            "icon": "/tools/our-tools/admit-predictor.svg",
+            "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/ns3wg8hfeyhxmfswfnox",
             "description": "Predict your chances of admission to various universities.",
             "navigate": "/admit-predictor"
         },
@@ -422,7 +422,7 @@ export const toolCategory = {
             "toolName": "Scholarship Predictor",
             "screenshotImage": "scholarship_predictor_screenshot.png",
             "styleClassName": "scholarship-predictor",
-            "icon": "/tools/our-tools/scholarship-predictor.svg",
+            "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/uviqhkyzsfoums2ih4jq",
             "description": "Estimate your eligibility for various scholarships.",
             "navigate": "/scholarship-predictor"
         },
@@ -431,7 +431,7 @@ export const toolCategory = {
             "toolName": "SOP Generator",
             "screenshotImage": "sop_generator_screenshot.png",
             "styleClassName": "sop-generator",
-            "icon": "/tools/our-tools/sop-generator.svg",
+            "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/f7tpb1z6735qmxoozxij",
             "description": "Generate your SOP with easy steps. ",
             "navigate": "/sop-generator"
         },
@@ -440,7 +440,7 @@ export const toolCategory = {
             "toolName": "SOP Review",
             "screenshotImage": "sop_review_screenshot.png",
             "styleClassName": "sop-review",
-            "icon": "/tools/our-tools/sop-review.svg",
+            "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/cpxetsy0oir2zsg7oeu7",
             "description": "Get your Statement of Purpose reviewed by experts.",
             "navigate": "/sop-review"
         }
@@ -451,7 +451,7 @@ export const toolCategory = {
             "toolName": "Cost of Study Abroad",
             "screenshotImage": "cost_of_study_abroad_screenshot.png",
             "styleClassName": "cost-of-study-abroad",
-            "icon": "/tools/our-tools/study-abroad.svg",
+            "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/krkf8ybqmj1qdmorwwym",
             "description": "Estimate the cost of studying abroad.",
             "navigate": "/cost-of-study-abroad"
         },
@@ -460,7 +460,7 @@ export const toolCategory = {
             "toolName": "Cost of Living Abroad",
             "screenshotImage": "cost_of_living_abroad_screenshot.png",
             "styleClassName": "cost-of-living-abroad",
-            "icon": "/tools/our-tools/living-abroad.svg",
+            "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/ywegvjazayysvxy9cbou",
             "description": "Estimate the cost of living abroad.",
             "navigate": "/cost-of-living-abroad"
         },
@@ -469,7 +469,7 @@ export const toolCategory = {
             "toolName": "ROI Calculator",
             "screenshotImage": "roi_calculator_screenshot.png",
             "styleClassName": "roi-calculator",
-            "icon": "/tools/our-tools/roi-calculator.svg",
+            "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/k23wbi6x6x9wnlobaj1y",
             "description": "Calculate the Return on Investment (ROI) for your education.",
             "navigate": "/roi-calculator"
         },
@@ -478,7 +478,7 @@ export const toolCategory = {
             "toolName": "Future Earnings Calculator",
             "screenshotImage": "future_earnings_calculator_screenshot.png",
             "styleClassName": "future-earnings-calculator",
-            "icon": "/tools/our-tools/future-earnings.svg",
+            "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/ru56jofa300126fxdp0i",
             "description": "Estimate your future earnings potential based on your education.",
             "navigate": "/future-earnings-calculator"
         },
@@ -489,7 +489,7 @@ export const toolCategory = {
             "toolName": "Student Packing List Generator",
             "screenshotImage": "student_packing_list_generator_screenshot.png",
             "styleClassName": "student-packing-list-generator",
-            "icon": "/tools/our-tools/packing-list-generator.svg",
+            "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/dba9h9nqwkvh6ciwwtgb",
             "description": "Generate a packing list for students traveling abroad.",
             "navigate": "/student-packing-list-generator"
         },
@@ -498,7 +498,7 @@ export const toolCategory = {
             "toolName": "International Sim Cards & Internet Rates",
             "screenshotImage": "international_sim_cards_screenshot.png",
             "styleClassName": "international-sim-cards",
-            "icon": "/tools/our-tools/simcard.svg",
+            "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/rxw3ozcjcsbmetyfwu0z",
             "description": "Compare international SIM cards and internet rates.",
             "navigate": "/international-sim-cards"
         },
@@ -507,7 +507,7 @@ export const toolCategory = {
             "toolName": "Visa Fee Calculator",
             "screenshotImage": "visa_fee_calculator_screenshot.png",
             "styleClassName": "visa-fee-calculator",
-            "icon": "/tools/our-tools/visa-fee-calculator.svg",
+            "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/fmho1aqjwckqrh0ia7ld",
             "description": "Calculate visa fees for different countries.",
             "navigate": "/visa-fee-calculator"
         },
@@ -516,7 +516,7 @@ export const toolCategory = {
             "toolName": "Health Insurance Compare",
             "screenshotImage": "health_insurance_compare_screenshot.png",
             "styleClassName": "health-insurance-compare",
-            "icon": "/tools/our-tools/health-insurance-compare.svg",
+            "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/lwv7k20sr3szx018haip",
             "description": "Compare health insurance plans.",
             "navigate": "/health-insurance-compare"
         }
@@ -527,7 +527,7 @@ export const toolCategory = {
             "toolName": "Time Zone Converter",
             "screenshotImage": "time_zone_converter_screenshot.png",
             "styleClassName": "time-zone-converter",
-            "icon": "/tools/our-tools/time-zone.svg",
+            "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/j5m03ugjxty6drobnonb",
             "description": "Convert between different time zones easily.",
             "navigate": "/time-zone-converter"
         },
@@ -536,7 +536,7 @@ export const toolCategory = {
             "toolName": "Weather Abroad",
             "screenshotImage": "time_zone_converter_screenshot.png",
             "styleClassName": "Weather Abroad",
-            "icon": "/tools/our-tools/weather.svg",
+            "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/cu1tspdmyjw6sxyz7qpn",
             "description": "Convert between different time zones easily.",
             "navigate": "/Weather-Abroad"
         },
@@ -545,7 +545,7 @@ export const toolCategory = {
             "toolName": "Budget Calculator",
             "screenshotImage": "budget_calculator_screenshot.png",
             "styleClassName": "budget-calculator",
-            "icon": "/tools/our-tools/budget-calculator.svg",
+            "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/vojs4fcz4lxhgpj9ztst",
             "description": "Calculate and manage your budget effectively.",
             "navigate": "/budget-calculator"
         },
@@ -554,7 +554,7 @@ export const toolCategory = {
             "toolName": "Currency Converter",
             "screenshotImage": "currency_converter_screenshot.png",
             "styleClassName": "currency-converter",
-            "icon": "/tools/our-tools/currency-converter.svg",
+            "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/cxa99ldjfvvvnulwaahr",
             "description": "Convert currency values with up-to-date exchange rates.",
             "navigate": "/currency-converter"
         }

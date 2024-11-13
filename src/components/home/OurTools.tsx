@@ -67,13 +67,13 @@ const OurTools: React.FC = () => {
             <div className='relative  bg-white w-[275px] h-[300px] md:w-[350px] md:h-[300px] lg:w-[400px] lg:h-[350px]'>
                 <div className={`rounded-[32px] border ${item.id % 2 === 0 ? "border-[#4479CE]" : "border-[#DA00FF]"} w-full h-full flex justify-between items-center flex-col text-center pt-28 pb-6`}>
                     <div className='flex flex-col gap-4 sm:gap-6'>
-                        <h5 className='font-bold text-base sm:text-xl lg:text-2xl wow animate__animated animate__fadeInUp'>{item.toolName || 'Tool Name'}</h5>
-                        <span className='text-xs sm:text-sm lg:text-base mx-2 sm:mx-3 wow animate__animated animate__fadeInUp'>{item.description || 'Description not available.'}</span>
+                        <h5 className='font-bold text-base sm:text-xl lg:text-2xl  '>{item.toolName || 'Tool Name'}</h5>
+                        <span className='text-xs sm:text-sm lg:text-base mx-2 sm:mx-3  '>{item.description || 'Description not available.'}</span>
                     </div>
-                    <button className='bg-custom-effect hover:scale-105 transition-custom py-2 sm:py-3 px-4 sm:px-6 rounded-lg w-32 sm:w-44 z-50 wow animate__animated animate__fadeInUp text-white font-bold text-xs sm:text-sm lg:text-base'>Use Tool</button>
+                    <button className='bg-custom-effect hover:scale-105 transition-custom py-2 sm:py-3 px-4 sm:px-6 rounded-lg w-32 sm:w-44 z-50   text-white font-bold text-xs sm:text-sm lg:text-base'>Use Tool</button>
                 </div>
                 <div className='w-36 h-36 p-2 flex justify-center items-center bg-white border-gradient !rounded-full absolute top-1 left-1/2 transform -translate-x-1/2 -translate-y-1/2'>
-                    <Image src={item.icon} alt='icon' width={88} height={88} />
+                    <Image src={item.icon || "/default-icon.png"} alt='icon' width={88} height={88} />
                 </div>
                 <div >
                     <Image src={item.id % 2 === 0 ? BlueCircle : PinkCircle} alt='circle' className='absolute bottom-0 overflow-hidden rounded-[35px]' />
@@ -86,7 +86,7 @@ const OurTools: React.FC = () => {
         <div className='p-6 sm:p-10 md:p-20' style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }} >
             <Heading startText='Our' endText='Tools' />
             <div>
-                <div className='scroll-hide flex justify-between items-center gap-4 md:gap-10 mt-8 md:mt-16 mb-6 md:mb-11 wow animate__animated animate__fadeInUp overflow-scroll'>
+                <div className='scroll-hide flex justify-between items-center gap-4 md:gap-10 mt-8 md:mt-16 mb-6 md:mb-11   overflow-scroll'>
                     {toolCategories.map((category) => (
                         <div
                             key={category}
@@ -98,13 +98,13 @@ const OurTools: React.FC = () => {
                         </div>
                     ))}
                 </div>
-                <div className='hidden xl:flex lg:flex flex-col md:flex-row gap-4 md:gap-16 items-center justify-between wow animate__animated animate__fadeInUp'>
+                <div className='hidden xl:flex lg:flex flex-col md:flex-row gap-4 md:gap-16 items-center justify-between  '>
                     <div className='rounded-3xl py-8 md:py-16 px-3 sm:px-5 w-full md:w-[218px] min-h-[300px] md:min-h-[557px]' style={{ background: "linear-gradient(180deg, #390342 0%, #021339 100%)" }}>
                         <div className='flex flex-col gap-4 sm:gap-10'>
                             {Object.keys(selectedCategoryTools).map((tool) => (
                                 <div
                                     key={tool}
-                                    className={`${selectedTool === tool ? "border-2 border-[#DA00FF] font-bold" : "border border-[#4479CE]"} align-middle py-2 sm:py-2.5 text-center text-white rounded-lg text-xs cursor-pointer wow animate__animated animate__fadeInUp`}
+                                    className={`${selectedTool === tool ? "border-2 border-[#DA00FF] font-bold" : "border border-[#4479CE]"} align-middle py-2 sm:py-2.5 text-center text-white rounded-lg text-xs cursor-pointer  `}
                                     onClick={() => handleToolChange(tool)}
                                 >
                                     {tool}
@@ -115,19 +115,19 @@ const OurTools: React.FC = () => {
                     <div className='relative bg-white'>
                         <div className={`rounded-[32px] border ${selectedToolData.id % 2 === 0 ? "border-[#4479CE]" : "border-[#DA00FF]"} w-[350px] h-[400px] flex justify-between items-center flex-col text-center pt-32 pb-11`} >
                             <div className='flex flex-col gap-6'>
-                                <h5 className='font-bold text-2xl wow animate__animated animate__fadeInUp'>{selectedToolData.toolName || 'Tool Name'}</h5>
-                                <span className='text-base mx-3 wow animate__animated animate__fadeInUp'>{selectedToolData.description || 'Description not available.'}</span>
+                                <h5 className='font-bold text-2xl  '>{selectedToolData.toolName || 'Tool Name'}</h5>
+                                <span className='text-base mx-3  '>{selectedToolData.description || 'Description not available.'}</span>
                             </div>
-                            <button onClick={() => navigateTo(selectedToolData.toolName)} className='bg-custom-effect hover:scale-105 transition-custom py-3 px-6 rounded-lg w-44 z-50 wow animate__animated animate__fadeInUp text-white font-bold'>Use Tool</button>
+                            <button onClick={() => navigateTo(selectedToolData.toolName)} className='bg-custom-effect hover:scale-105 transition-custom py-3 px-6 rounded-lg w-44 z-50   text-white font-bold'>Use Tool</button>
                         </div>
                         <div className='w-36 h-36 flex justify-center items-center bg-white border-gradient !rounded-full absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2'>
-                            <Image src={selectedToolData.icon} alt='icon' width={86} height={100} />
+                            <Image src={selectedToolData.icon || "/default-icon.png"} alt='icon' width={86} height={100} />
                         </div>
                         <div className='absolute bottom-0 overflow-hidden rounded-[35px]'>
                             <Image src={selectedToolData.id % 2 === 0 ? BlueCircle : PinkCircle} alt='circle' />
                         </div>
                     </div>
-                    <div className='border wow animate__animated animate__fadeInUp'>
+                    <div className='border  '>
                         <Image src={ToolScreenShot} alt="screen-shot" />
                     </div>
                 </div>

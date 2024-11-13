@@ -186,7 +186,7 @@ const FinancialDetails = ({ onNext, details, setDetails, result }: { onNext: () 
         </div>
       </div>
       <button
-        className="shin bg-custom-effect p-2 w-[310px] text-xl rounded-10 mt-16 text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom"
+        className="shin bg-custom-effect p-2 w-[310px] text-xl rounded-10 mt-16 text-white font-bold   hover:scale-105 transition-custom"
         type='submit'
       >
         Submit

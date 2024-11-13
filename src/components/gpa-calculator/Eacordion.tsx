@@ -120,7 +120,7 @@ const Eaccordion: React.FC<EaccordionProps> = ({ title, children, index }) => {
             setGpa(null);
         } else {
             const gpaValue = totalGradePoints / totalCredits;
-            setGpa(gpaValue.toFixed(2)); 
+            setGpa(gpaValue.toFixed(2));
         }
     };
     const isAllowedCalculate = semesters.every(semester =>
@@ -178,7 +178,7 @@ const Eaccordion: React.FC<EaccordionProps> = ({ title, children, index }) => {
             <div className='flex flex-col sm:flex-row justify-center sm:justify-between'>
                 <Edialog value={gpa !== null ? parseFloat(gpa) : 0}>
                     <button
-                        className={`w-full sm:w-[200px] p-3 rounded-[5px] mt-4 sm:mt-0 font-semibold shin bg-custom-effect   lg:mr-8 text-white  wow animate__animated animate__fadeInUp hover:scale-105 transition-custom ${isAllowedCalculate || !semesters[0].data[0].credits ? "cursor-not-allowed" : ""}`}
+                        className={`w-full sm:w-[200px] p-3 rounded-[5px] mt-4 sm:mt-0 font-semibold shin bg-custom-effect   lg:mr-8 text-white    hover:scale-105 transition-custom ${isAllowedCalculate || !semesters[0].data[0].credits ? "cursor-not-allowed" : ""}`}
                         onClick={calculateGPA}
                         disabled={isAllowedCalculate || !semesters[0].data[0].credits}
                     >

@@ -49,7 +49,7 @@ const ContactUs = () => {
                         </form>
                         <div>
                             <button
-                                className="shin bg-custom-effect p-2 w-[180px] rounded-full mt-6  text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom"
+                                className="shin bg-custom-effect p-2 w-[180px] rounded-full mt-6  text-white font-bold   hover:scale-105 transition-custom"
                             >
                                 Register
                             </button>

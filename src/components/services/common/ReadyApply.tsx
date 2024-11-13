@@ -16,7 +16,7 @@ const ReadyApply = () => {
         </p>
       </div>
 
-      <button className="shin bg-custom-effect p-3 px-6 sm:px-9 rounded-10 mt-6 sm:mt-8 md:mt-12 text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom">
+      <button className="shin bg-custom-effect p-3 px-6 sm:px-9 rounded-10 mt-6 sm:mt-8 md:mt-12 text-white font-bold   hover:scale-105 transition-custom">
         Loan Offer Comparison Tool
       </button>
     </div>

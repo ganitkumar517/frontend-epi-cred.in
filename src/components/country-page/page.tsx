@@ -13,7 +13,7 @@ import TypesEducationLoan from '../bank/TypesEducationLoan';
 import { countryData } from './countryData';
 import { useSearchParams } from 'next/navigation';
 import ComingSoon from '../common/ComingSoon';
-import Loading from '@/app/loading';
+import Loading from '@/app/bank/loading';
 
 const Page = () => {
     const searchParam = useSearchParams();
@@ -52,8 +52,8 @@ const Page = () => {
                 <Carousel />
                 <TypesEducationLoan data={countryDetails} />
                 <Expenses />
-                <Eligibility name={countryDetails.name}/>
-                <OrbitDocuments  />
+                <Eligibility name={countryDetails.name} />
+                <OrbitDocuments />
                 <Footer />
             </Nav>
         </div>

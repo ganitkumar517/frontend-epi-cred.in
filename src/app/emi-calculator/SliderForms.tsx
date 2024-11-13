@@ -173,7 +173,7 @@ export default function LoanTenureSlider({ setEmiResult }: LoanTenureSliderProps
       </ThemeProvider>
       {/* // loan Amount // */}
       <ThemeProvider theme={theme}>
-        <Box  className="p-4 items-center">
+        <Box className="p-4 items-center">
           <div className="flex justify-between items-center mb-4">
             <label htmlFor="loan-amount" className="mr-4 text-lg font-bold">Loan amount</label>
             <TextField
@@ -210,7 +210,7 @@ export default function LoanTenureSlider({ setEmiResult }: LoanTenureSliderProps
       {/* // Interest rate // */}
 
       <ThemeProvider theme={theme}>
-        <Box  className="p-4 items-center">
+        <Box className="p-4 items-center">
           <div className="flex justify-between items-center mb-4">
             <label htmlFor="Interest-rate" className="mr-4 text-lg font-bold">Interest rate</label>
             <TextField
@@ -247,7 +247,7 @@ export default function LoanTenureSlider({ setEmiResult }: LoanTenureSliderProps
       {/* // loan Tenure // */}
 
       <ThemeProvider theme={theme}>
-        <Box  className="p-4 items-center">
+        <Box className="p-4 items-center">
           <div className="flex justify-between items-center mb-4">
             <label htmlFor="loan-tenure" className="mr-4 text-lg font-bold">Loan tenure</label>
             <TextField
@@ -282,7 +282,7 @@ export default function LoanTenureSlider({ setEmiResult }: LoanTenureSliderProps
       </ThemeProvider>
 
       <ThemeProvider theme={theme}>
-        <Box  className="p-4 ">
+        <Box className="p-4 ">
           <div className="flex justify-between items-center">
             <p className="text-base md:text-lg font-sarabun">Will you be paying anything during the moratorium period (course duration plus the grace period)?</p>
             <Select
@@ -351,7 +351,7 @@ export default function LoanTenureSlider({ setEmiResult }: LoanTenureSliderProps
       <div className='flex justify-center items-center '>
         {/* <button
           onClick={handleCalculate}
-          className="shin  bg-custom-effect p-2  w-[300px]  rounded-10  text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom"
+          className="shin  bg-custom-effect p-2  w-[300px]  rounded-10  text-white font-bold   hover:scale-105 transition-custom"
         >
           {buttonLabel}
         </button> */}

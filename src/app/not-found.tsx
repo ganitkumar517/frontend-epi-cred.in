@@ -24,7 +24,7 @@ const NotFound = () => {
           <p className="text-[#6B6B6B] py-2 text-[14px]">Sorry, we cannot find the page that you are looking for.</p>
           <button
             onClick={handleGoBack}
-            className="shin bg-custom-effect p-2 w-[180px] rounded-10 mt-6 text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom"
+            className="shin bg-custom-effect p-2 w-[180px] rounded-10 mt-6 text-white font-bold   hover:scale-105 transition-custom"
           >
             Go Back
           </button>

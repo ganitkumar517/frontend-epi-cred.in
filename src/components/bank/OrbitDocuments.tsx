@@ -269,7 +269,7 @@ const OrbitDocuments = () => {
                 sx={{
                   borderBottom: expanded === `panel${index}` ? '1px solid #e6e6e6' : 'none'
                 }}
-                className=' wow animate__animated animate__fadeInUp'
+                className='  '
               >
                 <Typography
                   className={`${expanded === `panel${index}` ? "!font-bold" : "font-normal"} text-[#3A3A3A] !font-sarabun `}
@@ -281,7 +281,7 @@ const OrbitDocuments = () => {
               <AccordionDetails>
                 <ol className='list-disc mx-10'>
                   {item.details.map((detail, i) => (
-                    <li className="text-[#3A3A3A] !font-sarabun  wow animate__animated animate__fadeInUp  ">{detail}</li>
+                    <li className="text-[#3A3A3A] !font-sarabun     ">{detail}</li>
                   ))}
                 </ol>
               </AccordionDetails>

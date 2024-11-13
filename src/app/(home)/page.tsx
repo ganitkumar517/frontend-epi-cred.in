@@ -34,7 +34,7 @@ export default function page() {
           <OurTools />
           <StudentStories />
           <Services />
-          <FAQ />
+          {/* <FAQ /> */}
           <BookSession />
           <ReferPage />
         </div>

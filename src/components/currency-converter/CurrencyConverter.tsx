@@ -99,13 +99,13 @@ export default function CurrencyConverter() {
                             {conversionResult && <div className='text-lg font-bold'>{conversionResult?.convertedAmount + " " + conversionResult?.to}</div>}
                         </div>
                         <div className='flex lg:flex-row flex-col lg:justify-between justify-center items-center text-xs md:text-sm mt-4 gap-6'>
-                           
-                                <div className='flex items-center gap-2 lg:order-1 order-2'>
-                                    <InfoIcon className='text-[#4479CE]' />
-                                    <span>We use live exchange rates for conversion. These rates may change from time to time.</span>
-                                </div>
-                            
-                            <Button type="submit" variant="contained" color="primary" className='shin bg-custom-effect lg:order-2 order-1 p-2 w-[180px] rounded-10  text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom'>
+
+                            <div className='flex items-center gap-2 lg:order-1 order-2'>
+                                <InfoIcon className='text-[#4479CE]' />
+                                <span>We use live exchange rates for conversion. These rates may change from time to time.</span>
+                            </div>
+
+                            <Button type="submit" variant="contained" color="primary" className='shin bg-custom-effect lg:order-2 order-1 p-2 w-[180px] rounded-10  text-white font-bold   hover:scale-105 transition-custom'>
                                 Convert Value
                             </Button>
                         </div>

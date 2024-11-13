@@ -23,7 +23,7 @@ const ComingSoon = () => {
         <div className='flex flex-col justify-center items-center h-full'>
           <Image src={Coming} alt='banner' height={360} width={500} className='scale-90 flex justify-center place-items-center ' />
           <button
-            className="shin bg-custom-effect p-2 w-[180px] rounded-10 mt-16 mr-8 text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom"
+            className="shin bg-custom-effect p-2 w-[180px] rounded-10 mt-16 mr-8 text-white font-bold   hover:scale-105 transition-custom"
             onClick={handleGoBack}
           >
             Go Back

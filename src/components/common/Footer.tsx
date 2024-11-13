@@ -112,7 +112,7 @@ const Footer = () => {
             {footerData.company.map((item, index) => (
               <Typography
                 key={index}
-                className="cursor-pointer hover:underline text-[#4479CEE5] !font-sarabun"
+                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
                 onClick={() => navigateTo(item)}
               >
                 {item}
@@ -126,7 +126,7 @@ const Footer = () => {
             {footerData.services.map((item, index) => (
               <Typography
                 key={index}
-                className="cursor-pointer hover:underline text-[#4479CEE5] !font-sarabun"
+                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
                 onClick={() => router.push(`/services/${item.split(' ').join('-').toLowerCase()}`)}
               >
                 {item}
@@ -140,7 +140,7 @@ const Footer = () => {
             {footerData.resources.map((item, index) => (
               <Typography
                 key={index}
-                className="cursor-pointer hover:underline text-[#4479CEE5] !font-sarabun"
+                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
                 onClick={() => navigateTo(item)}
               >
                 {item}
@@ -154,7 +154,7 @@ const Footer = () => {
             {footerData.academicTools.map((item, index) => (
               <Typography
                 key={index}
-                className="cursor-pointer hover:underline text-[#4479CEE5] !font-sarabun"
+                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
                 onClick={() => navigateTo(item)}
               >
                 {item}
@@ -168,7 +168,7 @@ const Footer = () => {
             {footerData.loanTools.map((item, index) => (
               <Typography
                 key={index}
-                className="cursor-pointer hover:underline text-[#4479CEE5] !font-sarabun"
+                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
                 onClick={() => navigateTo(item)}
               >
                 {item}
@@ -182,7 +182,7 @@ const Footer = () => {
             {footerData.travelAndInsuranceTools.map((item, index) => (
               <Typography
                 key={index}
-                className="cursor-pointer hover:underline text-[#4479CEE5] !font-sarabun"
+                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
                 onClick={() => navigateTo(item)}
               >
                 {item}
@@ -196,7 +196,7 @@ const Footer = () => {
             {footerData.financialPlanningTools.map((item, index) => (
               <Typography
                 key={index}
-                className="cursor-pointer hover:underline text-[#4479CEE5] !font-sarabun"
+                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
                 onClick={() => navigateTo(item)}
               >
                 {item}
@@ -210,7 +210,7 @@ const Footer = () => {
             {footerData.utilitiesTools.map((item, index) => (
               <Typography
                 key={index}
-                className="cursor-pointer hover:underline text-[#4479CEE5] !font-sarabun"
+                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
                 onClick={() => navigateTo(item)}
               >
                 {item}
@@ -280,7 +280,7 @@ const Footer = () => {
               {footerData.company.map((item, index) => (
                 <Typography
                   key={index}
-                  className="cursor-pointer hover:underline text-[#4479CEE5] !font-sarabun"
+                  className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
                   onClick={() => navigateTo(item)}
                 >
                   {item}
@@ -294,7 +294,7 @@ const Footer = () => {
               {footerData.services.map((item, index) => (
                 <Typography
                   key={index}
-                  className="cursor-pointer hover:underline text-[#4479CEE5] !font-sarabun"
+                  className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
                   onClick={() => router.push(`/services/${item.split(' ').join('-').toLowerCase()}`)}
                 >
                   {item}
@@ -308,7 +308,7 @@ const Footer = () => {
               {footerData.resources.map((item, index) => (
                 <Typography
                   key={index}
-                  className="cursor-pointer hover:underline text-[#4479CEE5] !font-sarabun"
+                  className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
                   onClick={() => navigateTo(item)}
                 >
                   {item}
@@ -322,7 +322,7 @@ const Footer = () => {
               {footerData.academicTools.map((item, index) => (
                 <Typography
                   key={index}
-                  className="cursor-pointer hover:underline text-[#4479CEE5] !font-sarabun"
+                  className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
                   onClick={() => navigateTo(item)}
                 >
                   {item}
@@ -336,7 +336,7 @@ const Footer = () => {
               {footerData.loanTools.map((item, index) => (
                 <Typography
                   key={index}
-                  className="cursor-pointer hover:underline text-[#4479CEE5] !font-sarabun"
+                  className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
                   onClick={() => navigateTo(item)}
                 >
                   {item}
@@ -350,7 +350,7 @@ const Footer = () => {
               {footerData.travelAndInsuranceTools.map((item, index) => (
                 <Typography
                   key={index}
-                  className="cursor-pointer hover:underline text-[#4479CEE5] !font-sarabun"
+                  className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
                   onClick={() => navigateTo(item)}
                 >
                   {item}
@@ -364,7 +364,7 @@ const Footer = () => {
               {footerData.financialPlanningTools.map((item, index) => (
                 <Typography
                   key={index}
-                  className="cursor-pointer hover:underline text-[#4479CEE5] !font-sarabun"
+                  className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
                   onClick={() => navigateTo(item)}
                 >
                   {item}
@@ -378,7 +378,7 @@ const Footer = () => {
               {footerData.utilitiesTools.map((item, index) => (
                 <Typography
                   key={index}
-                  className="cursor-pointer hover:underline text-[#4479CEE5] !font-sarabun"
+                  className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
                   onClick={() => navigateTo(item)}
                 >
                   {item}
@@ -397,7 +397,7 @@ const Footer = () => {
           {footerData.loanPartners.map((item, index) => (
             <Typography
               key={index}
-              className="cursor-pointer hover:underline text-[#4479CEE5] !font-sarabun"
+              className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
               onClick={() => router.push(`bank?name=${item.split(' ').join('-').toLowerCase()}`)}
             >
               {item}
@@ -411,7 +411,7 @@ const Footer = () => {
           {footerData.scholarships.map((item, index) => (
             <Typography
               key={index}
-              className="cursor-pointer hover:underline text-[#4479CEE5] !font-sarabun"
+              className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
               onClick={() => navigateTo(item)}
             >
               {item}
@@ -425,7 +425,7 @@ const Footer = () => {
           {footerData.destinations.map((item, index) => (
             <Typography
               key={index}
-              className="cursor-pointer hover:underline text-[#4479CEE5] !font-sarabun"
+              className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
               onClick={() => router.push(`country-page?name=${item.split(' ').join('-').toLowerCase()}`)}
             >
               {item}
@@ -439,7 +439,7 @@ const Footer = () => {
           {footerData.courses.map((item, index) => (
             <Typography
               key={index}
-              className="cursor-pointer hover:underline text-[#4479CEE5] !font-sarabun"
+              className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
               onClick={() => navigateTo(item)}
             >
               {item}
@@ -455,7 +455,7 @@ const Footer = () => {
               <FmdGoodOutlinedIcon /> {location.city}
             </Typography>
             <Typography
-              className="cursor-pointer hover:underline text-[#4479CEE5] !font-sarabun"
+              className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
               onClick={() => navigateTo("#")}
             >
               {location.address}
@@ -464,7 +464,7 @@ const Footer = () => {
         ))}
       </Grid>
       <hr className="bg-[#3A3A3A] my-12  wow animate__animated animate__fadeInUp"></hr>
-      <Grid item xs={12} sm={6} md={2} className="flex gap-6 text-[#4479CEE5] justify-center">
+      <Grid item xs={12} sm={6} md={2} className="flex gap-6 text-[#2458CC] justify-center">
         <Typography className="cursor-pointer hover:underline !font-sarabun  wow animate__animated animate__fadeInUp" onClick={() => navigateTo("Terms & Conditions")}>
           Terms & Conditions
         </Typography>
@@ -478,7 +478,7 @@ const Footer = () => {
           <p>©2024, All Rights Reserved</p>
         </div>
         <div className='my-2'>
-          <span className='text-secondary-75'>Powered by <span className='text-[#4479CEE5]'>Epischolar Edtech</span></span>
+          <span className='text-secondary-75'>Powered by <span className='text-[#2458CC]'>Epischolar Edtech</span></span>
         </div>
       </div>
     </Box >

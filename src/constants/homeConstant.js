@@ -147,12 +147,12 @@ export const countries = [
 ]
 
 export const loanPartners = [
-    { "name": "Auxilo Bank", "logo": "/bank-logo/auxilo.svg" },
-    { "name": "Avanse", "logo": "/bank-logo/avanse.svg" },
-    { "name": "IDFC", "logo": "/bank-logo/idfc.svg" },
-    { "name": "Propelld", "logo": "/bank-logo/propelld.svg" },
-    { "name": "Prodigy", "logo": "/bank-logo/prodigy.svg" },
-    { "name": "Bank Of Baroda", "logo": "/bank-logo/bob.svg" }
+    { "name": "Auxilo Bank", "logo": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/bank-logo/yoi8mxxirehskpdt32y7" },
+    { "name": "Avanse", "logo": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/bank-logo/xm4xnrsa8hwtmbz46q7d" },
+    { "name": "IDFC", "logo": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/bank-logo/hczrrfxcgmcslmuxgwt4" },
+    { "name": "Propelld", "logo": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/bank-logo/xs1byhytjxsurmfgwxdt" },
+    { "name": "Prodigy", "logo": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/bank-logo/epqu5pelmvivkuyz495h" },
+    { "name": "Bank Of Baroda", "logo": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/bank-logo/majnyirqxrtpush8yz2f" }
 ]
 
 export const toolCarousel = [

@@ -73,7 +73,7 @@ const OurTools: React.FC = () => {
                     <button className='bg-custom-effect hover:scale-105 transition-custom py-2 sm:py-3 px-4 sm:px-6 rounded-lg w-32 sm:w-44 z-50   text-white font-bold text-xs sm:text-sm lg:text-base'>Use Tool</button>
                 </div>
                 <div className='w-36 h-36 p-2 flex justify-center items-center bg-white border-gradient !rounded-full absolute top-1 left-1/2 transform -translate-x-1/2 -translate-y-1/2'>
-                    <Image src={item.icon} alt='icon' width={88} height={88} />
+                    <Image src={item.icon || "/default-icon.png"} alt='icon' width={88} height={88} />
                 </div>
                 <div >
                     <Image src={item.id % 2 === 0 ? BlueCircle : PinkCircle} alt='circle' className='absolute bottom-0 overflow-hidden rounded-[35px]' />
@@ -121,7 +121,7 @@ const OurTools: React.FC = () => {
                             <button onClick={() => navigateTo(selectedToolData.toolName)} className='bg-custom-effect hover:scale-105 transition-custom py-3 px-6 rounded-lg w-44 z-50   text-white font-bold'>Use Tool</button>
                         </div>
                         <div className='w-36 h-36 flex justify-center items-center bg-white border-gradient !rounded-full absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2'>
-                            <Image src={selectedToolData.icon} alt='icon' width={86} height={100} />
+                            <Image src={selectedToolData.icon || "/default-icon.png"} alt='icon' width={86} height={100} />
                         </div>
                         <div className='absolute bottom-0 overflow-hidden rounded-[35px]'>
                             <Image src={selectedToolData.id % 2 === 0 ? BlueCircle : PinkCircle} alt='circle' />

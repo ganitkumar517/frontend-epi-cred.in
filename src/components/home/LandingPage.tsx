@@ -34,7 +34,7 @@ export default function LandingPage() {
         </div>
       </div>
       <div className="relative mt-11 lg:mt-0 flex flex-col items-center lg:items-end">
-        <Image src={BannerImage} width={460} height={500} alt='banner' />
+        <Image src={BannerImage} width={460} height={500} alt='banner' priority />
         <div className="lg:hidden mt-20">
           <ContactFormDialog>
             <button className="shin bg-custom-effect p-3 px-9 rounded-10  text-white font-bold   hover:scale-105 transition-custom" >

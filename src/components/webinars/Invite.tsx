@@ -25,7 +25,7 @@ const Invite = () => {
           </p>
           <div className="py-12">
             <button
-              className="shin bg-custom-effect p-3 w-[200px] rounded-full text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom"
+              className="shin bg-custom-effect p-3 w-[200px] rounded-full text-white font-bold   hover:scale-105 transition-custom"
               onClick={shareClickHandler}
             >
               Share about the event

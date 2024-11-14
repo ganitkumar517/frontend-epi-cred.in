@@ -63,7 +63,7 @@ const SessionForm: React.FC = () => {
 
     return (
         <div className='max-w-[514px] sm:p-10 p-2 bg-white lg:rounded-xl lg:shadow-lg xl:rounded-xl xl:shadow-lg xl:border xl:border-[#E6E6E6] lg:border lg:border-[#E6E6E6] lg:style-[box-shadow: 0px 4px 16px 0px #0000001F;] xl:style-[box-shadow: 0px 4px 16px 0px #0000001F;]'>
-            <div className='text-center text-3xl  wow animate__animated animate__fadeInUp'>
+            <div className='text-center text-3xl  '>
                 <span className='font-bold text-2xl lg:text-4xl relative text-[#3A3A3A]'>
                     Book a live counselling session, for
                     <span className='text-gradient ml-2'>Free !</span>
@@ -72,7 +72,7 @@ const SessionForm: React.FC = () => {
             <Box component="form" onSubmit={handleSubmit} sx={{ mt: 3 }}>
                 <Grid container spacing={2}>
                     <Grid item xs={12}>
-                        <label className='mb-1 wow animate__animated animate__fadeInUp'>Name</label>
+                        <label className='mb-1  '>Name</label>
                         <TextField
                             required
                             fullWidth
@@ -85,7 +85,7 @@ const SessionForm: React.FC = () => {
                         />
                     </Grid>
                     <Grid item xs={12}>
-                        <label className='mb-1 wow animate__animated animate__fadeInUp'>Email</label>
+                        <label className='mb-1  '>Email</label>
                         <TextField
                             required
                             fullWidth
@@ -98,7 +98,7 @@ const SessionForm: React.FC = () => {
                         />
                     </Grid>
                     <Grid item xs={10}>
-                        <label className='wow animate__animated animate__fadeInUp -mb-4'>Mobile number</label>
+                        <label className='-mb-4' htmlFor="mobile" >Mobile number</label>
                     </Grid>
                     <Grid item xs={4} className="!pt-0">
                         <FormControl fullWidth>
@@ -108,6 +108,7 @@ const SessionForm: React.FC = () => {
                                 name="countryCode"
                                 value={formData.countryCode}
                                 onChange={(e: any) => handleChange(e)}
+                                aria-label="Country code"
                             >
                                 {currencies.map(renderMenuItem)}
                             </Select>
@@ -123,6 +124,7 @@ const SessionForm: React.FC = () => {
                             placeholder='Enter your Mobile Number'
                             value={formData.mobile}
                             onChange={(e: any) => handleChange(e)}
+                            aria-labelledby="country-code-label"
                         />
                     </Grid>
                 </Grid>
@@ -131,16 +133,16 @@ const SessionForm: React.FC = () => {
                 </div>
                 <Box className='mt-6 text-center'>
                     <div className="text-xs font-sarabun">
-                        By continuing, I have read Epicred’s <span className="text-[#3A71FF] cursor-pointer">terms</span> and <span className='text-[#3A71FF] cursor-pointer'  onClick={() => navigateTo('privacy policy')}>privacy policy.</span>
+                        By continuing, I have read Epicred’s <span className="text-[#1A54FF]">terms</span> and <span className='text-[#1A54FF] cursor-pointer'  onClick={() => navigateTo('privacy policy')}>privacy policy.</span>
                     </div>
-                    <Box className='flex gap-4 justify-center wow animate__animated animate__fadeInUp'>
+                    <Box className='flex gap-4 justify-center  '>
                         <button type="submit" className="bg-custom-effect hover:scale-105 transition-custom py-3 px-8 w-60 rounded-lg text-white my-2 font-bold">
                             Continue Booking
                         </button>
                     </Box>
-                    <Box className="xl:mt-14 lg:mt-14 mt-10 wow animate__animated animate__fadeInUp">
+                    <Box className="xl:mt-14 lg:mt-14 mt-10  ">
                         <div className='text-xs font-sarabun'>
-                            Already have an account? <span className='text-[#0099FF]'>Click here</span>
+                            Already have an account? <span className='text-[#0066CC]'>Click here</span>
                         </div>
                     </Box>
                 </Box>

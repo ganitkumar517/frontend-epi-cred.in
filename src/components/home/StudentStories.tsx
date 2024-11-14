@@ -39,6 +39,7 @@ const CustomLeftArrow: React.FC<ArrowProps> = ({ isDisabled, onClick }) => {
             onClick={isDisabled ? undefined : onClick}
             className='custom-arrow left-arrow  ml-2 sm:ml-4'
             disabled={isDisabled}
+            aria-label="Previous Slide"
         >
             <ArrowBackIos className='w-6 h-6 ml-2  text-[#DA00FF]' />
         </button>
@@ -51,6 +52,7 @@ const CustomRightArrow: React.FC<ArrowProps> = ({ isDisabled, onClick }) => {
             onClick={isDisabled ? undefined : onClick}
             className='custom-arrow right-arrow mr-2 sm:mr-4'
             disabled={isDisabled}
+            aria-label="Next Slide"
         >
             <ArrowForwardIos className='w-6 h-6 text-[#DA00FF]' />
         </button>

@@ -203,7 +203,7 @@ const ViewBlog = () => {
                                         <Box component="form" onSubmit={(event) => event.preventDefault()} sx={{ mt: 1 }}>
                                             <Grid container spacing={2}>
                                                 <Grid item xs={12}>
-                                                    <label className="mb-1 text-xs wow animate__animated animate__fadeInUp">Name</label>
+                                                    <label className="mb-1 text-xs  ">Name</label>
                                                     <TextField
                                                         required
                                                         fullWidth
@@ -216,7 +216,7 @@ const ViewBlog = () => {
                                                     />
                                                 </Grid>
                                                 <Grid item xs={12}>
-                                                    <label className="mb-1 text-xs wow animate__animated animate__fadeInUp">Email</label>
+                                                    <label className="mb-1 text-xs  ">Email</label>
                                                     <TextField
                                                         required
                                                         fullWidth
@@ -229,7 +229,7 @@ const ViewBlog = () => {
                                                     />
                                                 </Grid>
                                                 <Grid item xs={10}>
-                                                    <label className="wow animate__animated animate__fadeInUp -mb-4 text-xs">Mobile number</label>
+                                                    <label className="  -mb-4 text-xs">Mobile number</label>
                                                 </Grid>
                                                 <Grid item xs={4} className="!pt-0 ">
                                                     <FormControl fullWidth>
@@ -279,12 +279,12 @@ const ViewBlog = () => {
                                                 <div className="text-[11px] font-sarabun text-center">
                                                     By continuing, I have read Epicred’s <span className="text-[#3A71FF]">terms</span> and <span className="text-[#3A71FF]">privacy policy.</span>
                                                 </div>
-                                                <Box className="flex gap-4 justify-center mt-2 wow animate__animated animate__fadeInUp">
+                                                <Box className="flex gap-4 justify-center mt-2  ">
                                                     <button type="submit" className="bg-custom-effect hover:scale-105 transition-custom py-3 text-xs px-5 w-60 rounded-lg text-white my-2 font-bold">
                                                         Continue Booking
                                                     </button>
                                                 </Box>
-                                                <Box className="mt-4 wow animate__animated animate__fadeInUp">
+                                                <Box className="mt-4  ">
                                                     <div className=" text-[11px] font-sarabun text-center">
                                                         Already have an account? <span className="text-[#0099FF]">Click here</span>
                                                     </div>

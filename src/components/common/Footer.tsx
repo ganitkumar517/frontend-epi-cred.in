@@ -20,7 +20,7 @@ const Footer = () => {
   };
 
   return (
-    <Box className="bg-[#F5F6F7] text-black py-20 xl:px-16 lg:px-16 px-8 mt-8 pb-6 lg:pb-10 -mb-10">
+    <Box className="bg-[#ECEDEE] text-black py-20 xl:px-16 lg:px-16 px-8 mt-8 pb-6 lg:pb-10 -mb-10">
       <Grid container spacing={3}>
         <Grid item xs={12} sm={6} md={4} className="p-4 !pr-0">
           <div className="flex justify-center md:justify-start mb-6">
@@ -478,7 +478,7 @@ const Footer = () => {
           <p>©2024, All Rights Reserved</p>
         </div>
         <div className='my-2'>
-          <span className='text-secondary-75'>Powered by <span className='text-[#2458CC]'>Epischolar Edtech</span></span>
+          <span className='text-[#5a5a5a]'>Powered by <span className='text-[#2458CC]'>Epischolar Edtech</span></span>
         </div>
       </div>
     </Box >

@@ -14,7 +14,7 @@ export default function DreamDestination() {
         <div key={index} className='relative hover:scale-100 xl:hover:scale-105 lg:hover:scale-105 transition-custom lg:hover:shadow-large rounded-3xl overflow-hidden'>
             <Image
                 src={country.image}
-                alt={country.name}
+                alt={`Scenic view of ${country.name}`}
                 width={500}
                 height={500}
                 layout='responsive'

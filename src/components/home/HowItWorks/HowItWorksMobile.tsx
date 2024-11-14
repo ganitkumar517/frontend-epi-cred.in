@@ -129,7 +129,7 @@ const HowItWorksMobile: React.FC = () => {
                                 alt={alt}
                                 width={100}
                                 height={100}
-                                className={`w-[140px] h-[170px] mb-4`}
+                                className={`w-auto h-auto mb-4`}
                             />
                             <p className={`text-base font-bold`} style={{
                                 background: textGradient,

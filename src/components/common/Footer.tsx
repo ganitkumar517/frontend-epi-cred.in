@@ -2,7 +2,7 @@
 import React from 'react';
 import { Box, Typography, Grid } from '@mui/material';
 import { LinkedIn, Twitter, YouTube, Instagram, Facebook } from '@mui/icons-material';
-import FooterLogo from '../../../public/image/Logo_&_Tagline.svg';
+const FooterLogo = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731584312/HomePage/kgovgyoxxkjw23zngowt.svg";
 import Image from 'next/image';
 import ExpertLogo from '../../../public/image/FooterExpert.svg';
 import PhoneOutlinedIcon from '@mui/icons-material/PhoneOutlined';
@@ -24,7 +24,7 @@ const Footer = () => {
       <Grid container spacing={3}>
         <Grid item xs={12} sm={6} md={4} className="p-4 !pr-0">
           <div className="flex justify-center md:justify-start mb-6">
-            <Image src={FooterLogo} alt="Footer Logo" className=" " />
+            <Image src={FooterLogo} alt="Footer Logo" width={100} height={100} className=" w-auto h-auto" />
           </div>
           <div className="bg-white rounded-2xl w-full sm:w-[350px] md:mt-14 h-36 my-10 flex border p-6  " style={{ boxShadow: "0px 4px 4px 0px #0000001F" }}>
             <div className="flex flex-col justify-between h-full">

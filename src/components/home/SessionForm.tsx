@@ -96,6 +96,7 @@ const SessionForm: React.FC = () => {
                     </Grid>
                     <Grid item xs={4} className="!pt-0">
                         <FormControl fullWidth>
+                            <label id="country-code-label" className='hidden'>Country Code</label>
                             <Select
                                 labelId="country-code-label"
                                 id="outlined-select-currency"

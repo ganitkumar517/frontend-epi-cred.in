@@ -1,33 +1,34 @@
-'use client'
+'use client';
 import * as React from 'react';
-import { styled } from "@mui/material/styles";
 import Accordion from '@mui/material/Accordion';
 import AccordionDetails from '@mui/material/AccordionDetails';
 import AccordionSummary from '@mui/material/AccordionSummary';
 import Typography from '@mui/material/Typography';
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import AddIcon from '@mui/icons-material/Add'; // Import AddIcon
+import RemoveIcon from '@mui/icons-material/Remove'; // Import RemoveIcon
 
 interface Faq {
-  question: string,
-  answer: string,
+  question: string;
+  answer: string;
 }
 
 interface FAQAccordion {
-  data: any;
+  data: Faq[];
 }
+
 const FAQAccordion: React.FC<FAQAccordion> = ({ data }) => {
   const [expanded, setExpanded] = React.useState<string | false>(false);
 
-  const handleChange =
-    (panel: string) => (event: React.SyntheticEvent, isExpanded: boolean) => {
-      setExpanded(isExpanded ? panel : false);
-    };
+  const handleChange = (panel: string) => (event: React.SyntheticEvent, isExpanded: boolean) => {
+    setExpanded(isExpanded ? panel : false);
+  };
 
   React.useEffect(() => {
     setExpanded(false);
-  }, [data])
+  }, [data]);
+
   return (
-    <div className="flex flex-col gap-7">
+    <div className="flex flex-col gap-7 w-full  ">
       {data?.map((item: Faq, index: number) => (
         <Accordion
           disableGutters
@@ -36,30 +37,38 @@ const FAQAccordion: React.FC<FAQAccordion> = ({ data }) => {
           key={index}
           expanded={expanded === `panel${index}`}
           onChange={handleChange(`panel${index}`)}
-          className={` rounded-lg py-[7px] border border-secondary-50 xl:w-[700px] lg:w-[700px] w-full`}
+          className={`px-4 py-[4px] border border-secondary-50   w-full`}
         >
           <AccordionSummary
-            expandIcon={<ExpandMoreIcon />}
             aria-controls={`panel${index}bh-content`}
             id={`panel${index}bh-header`}
             sx={{
-              borderBottom: expanded === `panel${index}` ? '1px solid #e6e6e6' : 'none'
+              borderBottom: expanded === `panel${index}` ? '1px solid #e6e6e6' : 'none',
+              display: 'flex',
+              alignItems: 'start',
+              justifyContent: 'space-between',
             }}
-            className='  '
+            className='border border-secondary-50'
           >
             <Typography
-              className={`${expanded === `panel${index}` ? "!font-bold" : "font-normal"} text-[#3A3A3A] !font-sarabun `}
+              className={`${expanded === `panel${index}` ? "!font-bold" : "font-normal"} text-[#3A3A3A] text-[22px] !font-sarabun`}
               sx={{ width: "100%", flexShrink: 0 }}
             >
               {item.question}
             </Typography>
+            <span className="text-xl font-bold pr-2">
+              {expanded === `panel${index}` ? <RemoveIcon /> : <AddIcon />}
+            </span>
           </AccordionSummary>
-          <AccordionDetails >
-            <Typography className="text-[#3A3A3A] !font-sarabun     ">{item.answer}</Typography>
+          <AccordionDetails>
+            <Typography className="text-[#3A3A3A] !font-sarabun  ">
+              {item.answer}
+            </Typography>
           </AccordionDetails>
         </Accordion>
       ))}
     </div>
   );
 }
+
 export default FAQAccordion;

@@ -6,7 +6,7 @@ import { faqCategory } from '../../constants/homeConstant';
 import { useGetFaqsMutation } from '@/store/api/homeApi';
 
 export default function FAQ() {
-    const [getFaqs, isLoading] = useGetFaqsMutation()
+    const [getFaqs] = useGetFaqsMutation()
     const [selectFaqCategories, setSelectFaqCategories] = useState<string>(faqCategory[0]);
     const [faqs, setFaqs] = useState([])
 

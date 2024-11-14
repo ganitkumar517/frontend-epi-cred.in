@@ -2,9 +2,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import AliceCarousel from 'react-alice-carousel';
-// import AliceCarousel, { RenderPrevButtonProps, RenderNextButtonProps } from 'react-alice-carousel';
 import 'react-alice-carousel/lib/alice-carousel.css';
-import StudentPic from '../../../public/image/student.png';
 import StarIcon from '../../../public/vectors/star-icon.svg';
 import Heading from './Heading';
 import PlayIcon from '../../../public/vectors/playIcon.svg';
@@ -59,7 +57,7 @@ const CustomRightArrow: React.FC<ArrowProps> = ({ isDisabled, onClick }) => {
     );
 };
 export default function StudentStories() {
-    const { data: studentReviews, isLoading } = useGetAllTestimonialsQuery(null)
+    const { data: studentReviews } = useGetAllTestimonialsQuery(null)
     const [playingVideoIndex, setPlayingVideoIndex] = useState<number | null>(null);
     const [isFullScreen, setIsFullScreen] = useState(false);
     const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);

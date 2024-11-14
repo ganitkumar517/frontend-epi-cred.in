@@ -4,11 +4,9 @@ const BannerImage = "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_
 import Image from 'next/image';
 import { TypeAnimation } from 'react-type-animation';
 import { textSequenceLandingPage } from '../../constants/homeConstant';
-import { useRouter } from 'next/navigation';
 import ContactFormDialog from '../common/ContactFormDialog';
 
 export default function LandingPage() {
-  const router = useRouter();
 
   return (
     <div className="h-auto lg:h-[503px] px:1 lg:px-8 lg:pl-28 lg:pr-14 md:px-6 flex flex-col lg:flex-row justify-between items-center lg:mt-16 mt-14">

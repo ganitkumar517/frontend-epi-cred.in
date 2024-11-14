@@ -12,7 +12,6 @@ import HamburgerIcon from '../../../public/image/hamburgerIcon.svg';
 import { navContent } from '../../constants/navConstant';
 import DrawerContent from './DrawerContent';
 import { useRouter } from 'next/navigation';
-import ContactFormDialog from './ContactFormDialog';
 
 interface NavProps {
     children: ReactNode;
@@ -122,7 +121,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                                     }}
                                     onMouseLeave={handleClose}
                                 >
-                                    <div className={`${open === index ? "text-gradient" : ""} hover:text-gradient cursor-pointer text-[#3A3A3A] p-4 bg-transparent`}>{menuItem.name}</div>
+                                    <div className={`${open === index ? "text-gradient" : ""} hover:text-gradient cursor-pointer text-[#3A3A3A] lg:text-sm xl:text-base text-base p-4 bg-transparent`}>{menuItem.name}</div>
                                     <Popper id={id} open={open === index} anchorEl={anchorEl} transition placement={"bottom"} className='z-50 ' sx={{
                                         pr: '10px',
                                         pt: "10px",

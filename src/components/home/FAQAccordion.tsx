@@ -1,6 +1,5 @@
 'use client'
 import * as React from 'react';
-import { styled } from "@mui/material/styles";
 import Accordion from '@mui/material/Accordion';
 import AccordionDetails from '@mui/material/AccordionDetails';
 import AccordionSummary from '@mui/material/AccordionSummary';

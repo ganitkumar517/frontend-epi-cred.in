@@ -5,13 +5,6 @@ import { useRouter } from "next/navigation";
 import ContactFormDialog from "@/components/common/ContactFormDialog";
 import { document, experts, greenIcon, greyCoin1, greyCoin2, greyCoin3, greyCoin4, greyCoin5, loanApproval, loanEligible, lowestInterests } from "./constant";
 
-interface CardProps {
-    image: string;
-    title: string;
-    description: string;
-}
-
-
 
 const HowItWorksDesktop: React.FC = () => {
     const router = useRouter()

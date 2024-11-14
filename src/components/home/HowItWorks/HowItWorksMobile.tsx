@@ -5,11 +5,6 @@ import { document, experts, greenIcon, greyCoin1, greyCoin2, greyCoin3, greyCoin
 import { useRouter } from "next/navigation";
 import ContactFormDialog from "@/components/common/ContactFormDialog";
 
-interface CardProps {
-    image: string;
-    title: string;
-    description: string;
-}
 
 
 

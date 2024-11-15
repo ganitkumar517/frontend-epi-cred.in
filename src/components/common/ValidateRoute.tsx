@@ -1,10 +1,10 @@
 'use client';
 
-import React, { useContext, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import { validateRoutes } from '../../constants/validateRoutes';
 import ComingSoon from './ComingSoon';
-import { getAccessToken } from '../../utils/index'; 
+import { getAccessToken } from '../../utils/index';
 
 const ValidateRoute = ({ children }: { children: React.ReactNode }) => {
     const router = useRouter();

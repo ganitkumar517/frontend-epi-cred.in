@@ -2,10 +2,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import AliceCarousel from 'react-alice-carousel';
-// import AliceCarousel, { RenderPrevButtonProps, RenderNextButtonProps } from 'react-alice-carousel';
 import 'react-alice-carousel/lib/alice-carousel.css';
-import StudentPic from '../../../public/image/student.png';
-import StarIcon from '@mui/icons-material/Star';
+import StarIcon from '../../../public/vectors/star-icon.svg';
 import Heading from './Heading';
 import PlayIcon from '../../../public/vectors/playIcon.svg';
 import DoubleCotIcon from '../../../public/vectors/doubleCotIcon.svg';
@@ -39,6 +37,7 @@ const CustomLeftArrow: React.FC<ArrowProps> = ({ isDisabled, onClick }) => {
             onClick={isDisabled ? undefined : onClick}
             className='custom-arrow left-arrow  ml-2 sm:ml-4'
             disabled={isDisabled}
+            aria-label="Previous Slide"
         >
             <ArrowBackIos className='w-6 h-6 ml-2  text-[#DA00FF]' />
         </button>
@@ -51,13 +50,14 @@ const CustomRightArrow: React.FC<ArrowProps> = ({ isDisabled, onClick }) => {
             onClick={isDisabled ? undefined : onClick}
             className='custom-arrow right-arrow mr-2 sm:mr-4'
             disabled={isDisabled}
+            aria-label="Next Slide"
         >
             <ArrowForwardIos className='w-6 h-6 text-[#DA00FF]' />
         </button>
     );
 };
 export default function StudentStories() {
-    const { data: studentReviews, isLoading } = useGetAllTestimonialsQuery(null)
+    const { data: studentReviews } = useGetAllTestimonialsQuery(null)
     const [playingVideoIndex, setPlayingVideoIndex] = useState<number | null>(null);
     const [isFullScreen, setIsFullScreen] = useState(false);
     const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
@@ -125,7 +125,7 @@ export default function StudentStories() {
                         />
                         <div className='flex items-center text-base gap-1 absolute top-1 right-2'>
                             <span>4.8</span>
-                            <StarIcon className='text-yellow-300' />
+                            <Image src={StarIcon} alt='star-icon' />
                         </div>
                     </div>
                 )}

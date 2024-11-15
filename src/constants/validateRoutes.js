@@ -15,14 +15,9 @@ export const validateRoutes = [
     "University Compare",
     "Scholarship Predictor",
     "SOP Review",
-   
-
-    
     "International Sim Card & Internet Rates",
     "Study Visa Fee Calculator",
     "Health Insurance Comparison",
-    
-    "Budget Planner",
     "Abroad Education Loan",
     "Avanse Education Loan",
     "Incred Education Loan",

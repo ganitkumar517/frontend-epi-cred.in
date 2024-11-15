@@ -5,13 +5,6 @@ import { useRouter } from "next/navigation";
 import ContactFormDialog from "@/components/common/ContactFormDialog";
 import { document, experts, greenIcon, greyCoin1, greyCoin2, greyCoin3, greyCoin4, greyCoin5, loanApproval, loanEligible, lowestInterests } from "./constant";
 
-interface CardProps {
-    image: string;
-    title: string;
-    description: string;
-}
-
-
 
 const HowItWorksDesktop: React.FC = () => {
     const router = useRouter()
@@ -130,7 +123,7 @@ const HowItWorksDesktop: React.FC = () => {
                                 alt={alt}
                                 width={100}
                                 height={100}
-                                className={`w-[140px] h-[170px]  mb-4`}
+                                className={`w-auto h-auto  mb-4`}
                             />
                             <p className={`text-base font-bold ${textGradient}`}>{description}</p>
                         </div>

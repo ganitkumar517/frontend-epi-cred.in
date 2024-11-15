@@ -5,11 +5,6 @@ import { document, experts, greenIcon, greyCoin1, greyCoin2, greyCoin3, greyCoin
 import { useRouter } from "next/navigation";
 import ContactFormDialog from "@/components/common/ContactFormDialog";
 
-interface CardProps {
-  image: string;
-  title: string;
-  description: string;
-}
 
 const HowItWorksDesktop: React.FC = () => {
   const router = useRouter()
@@ -108,7 +103,7 @@ const HowItWorksDesktop: React.FC = () => {
               key={index}
               className={`flex flex-col items-center text-center textCheck ${divStyle}`}
             >
-              <Image src={image} alt={alt} width={100} height={100} className={`w-[140px] h-[170px] ${activeStep === index + 1 ? "scale-150 transition-custom" : ""} hover:scale-150 transition-custom`} />
+              <Image src={image} alt={alt} width={140} height={170} className={`w-auto h-auto ${activeStep === index + 1 ? "scale-150 transition-custom" : ""} hover:scale-150 transition-custom`} />
               <p className={`mt-36 text-base font-bold text-transparent bg-clip-text`} style={{ backgroundImage: textGradient }}>{description}</p>
             </div>
           ))}
@@ -116,7 +111,7 @@ const HowItWorksDesktop: React.FC = () => {
       </div>
 
       <div
-        className="flex items-center justify-evenly w-full max-w-6xl mt-12 mx-auto absolute top-[400px]"
+        className="flex items-center justify-evenly w-full max-w-6xl mt-12 mx-auto absolute top-[365px]"
         style={{ left: "calc(50% - 567px)" }}
       >
         <div className="relative w-full h-2">

@@ -9,7 +9,7 @@ import ListItemText from '@mui/material/ListItemText';
 import Collapse from '@mui/material/Collapse';
 import Typography from '@mui/material/Typography';
 import Image from 'next/image';
-import Logo from '../../../public/image/Logo_&_Tagline.svg';
+const Logo = "https://res.cloudinary.com/dydvnnl6r/image/upload/w_265,h_111,c_scale,q_auto:best,f_auto/HomePage/kgovgyoxxkjw23zngowt.svg";
 import ExpandLess from '@mui/icons-material/ExpandLess';
 import ExpandMore from '@mui/icons-material/ExpandMore';
 import CloseIcon from '@mui/icons-material/Close';
@@ -68,7 +68,7 @@ const DrawerContent: React.FC<DrawerContentProps> = ({ onClose }) => {
             onKeyDown={onClose}
         >
             <div className="py-12 px-14 flex justify-center items-center">
-                <Image src={Logo} alt="logo" className='h-24 w-48' />
+                <Image src={Logo} alt="logo" width={196} height={96} className='h-auto w-auto' />
                 <CloseIcon fontSize='large' className="text-neutral-400 w-6 h-6 border border-neutral-400 rounded-lg  absolute top-4 right-4" onClick={onClose} />
             </div>
             <hr></hr>

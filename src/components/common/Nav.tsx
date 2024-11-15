@@ -1,7 +1,7 @@
 'use client';
 import React, { ReactNode, useState, useEffect } from 'react';
 import Image from 'next/image';
-import Logo from '../../../public/image/Logo.svg';
+const Logo = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731586240/HomePage/qsnxylb2tv9oe3fs0e0c.svg";
 import ProgressBar from 'react-scroll-progress-bar';
 import Typography from '@mui/material/Typography';
 import Fade from '@mui/material/Fade';
@@ -12,7 +12,6 @@ import HamburgerIcon from '../../../public/image/hamburgerIcon.svg';
 import { navContent } from '../../constants/navConstant';
 import DrawerContent from './DrawerContent';
 import { useRouter } from 'next/navigation';
-import ContactFormDialog from './ContactFormDialog';
 
 interface NavProps {
     children: ReactNode;
@@ -107,7 +106,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
             <header id='nav' className={`sticky top-0 left-0 right-0 z-[50000] ${hasScrolled ? 'shadow-md' : ''} transition-all`}>
                 <div className='flex flex-wrap items-center justify-between lg:px-6 xl:px-20 px-4 md:px-12 h-[60px] bg-white'>
                     <a href="/" className="flex items-center space-x-3 rtl:space-x-reverse">
-                        <Image src={Logo} alt="Logo" className="h-8" />
+                        <Image src={Logo} alt="Logo" width={142} height={34} layout="intrinsic" />
                     </a>
                     <div className='flex items-center gap-4 md:gap-16 lg:gap-6 xl:gap-16'>
                         <ul className="hidden font-bold xl:flex lg:flex p-4 md:p-0 mt-4 border border-gray-100 rounded-lg bg-gray-50 md:flex-row gap-10 lg:gap-4 xl:gap-7 md:mt-0 md:border-0 md:bg-white">
@@ -122,7 +121,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                                     }}
                                     onMouseLeave={handleClose}
                                 >
-                                    <div className={`${open === index ? "text-gradient" : ""} hover:text-gradient cursor-pointer text-[#3A3A3A] p-4 bg-transparent`}>{menuItem.name}</div>
+                                    <div className={`${open === index ? "text-gradient" : ""} hover:text-gradient cursor-pointer text-[#3A3A3A] lg:text-sm xl:text-base text-base p-4 bg-transparent`}>{menuItem.name}</div>
                                     <Popper id={id} open={open === index} anchorEl={anchorEl} transition placement={"bottom"} className='z-50 ' sx={{
                                         pr: '10px',
                                         pt: "10px",

@@ -8,7 +8,7 @@ const page = () => {
   return (
     <div>
         <Nav>
-        <Banner title={<>Student Packing List <br/>Generator</>}
+        <Banner title={<>Student Packing List Generator</>}
                         description={<>Create a custom packing list for your study abroad trip.</>}
                         imageSrc="/services/packing-list.svg"
                     />

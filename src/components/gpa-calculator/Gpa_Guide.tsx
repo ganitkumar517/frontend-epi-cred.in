@@ -11,7 +11,7 @@ const Gpa_Guide: React.FC = () => {
                 <h2 className='font-semibold text-4xl'>GPA Calculator: How do we Calculate GPA?</h2>
                 <p className='text-xl'>Let us take the example of a student who would have 2 semesters. Let me demonstrate how to calculate the GPA.</p>
             </div>
-            <div className='flex flex-col lg:flex-row justify-between'>
+            <div className='flex flex-col xl:flex-row justify-between'>
                 <div className='mb-5 lg:mb-0 lg:mr-5'>
                     <SelectBar title={"Semester 1"} disabled={true} />
                     <ExampleTable1 rows={rows} />

@@ -229,14 +229,7 @@ const TimeZone: FC = () => {
           <div className="flex justify-center items-center text-center xl:px-9 py-2 gap-1 sm:text-lg text-[#3A3A3A] rounded-xl">
             <Autocomplete
               disablePortal
-              options={
-                countryList?.map(
-                  (ele: { country: string; timezone: string }) => ({
-                    label: ele.country,
-                    timezone: ele.timezone,
-                  })
-                ) || []
-              }
+              options={countryList}
               getOptionLabel={(option) => option?.label || ""}
               value={selectedCountry}
               onChange={handleCountryChange}

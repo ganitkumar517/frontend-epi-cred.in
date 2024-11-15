@@ -7,7 +7,7 @@
   ],
   "resources":["Blog", "Webinars", "Offline Events", "Forums", "FAQs"],
   "academicTools": [
-    "GPA Calculator", "University Compare Tool", "Admit Predictor", 
+    "GPA Calculator", "University Compare", "Admit Predictor", 
     "Scholarship Predictor", "SOP Generator", "SOP Review"
   ],
   "loanTools": [

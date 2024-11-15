@@ -178,7 +178,7 @@ const ProgramDetailsTab: React.FC<ProgramDetailsTabProps> = ({
                 }}
                 id="controllable-states-demo"
                 options={programList ? [...programList?.map((program) => program?.programDetails?.programName)] : []}
-                sx={{ width: 300, borderRadius: "10px" }}
+                sx={{ width: 260, borderRadius: "10px" }}
                 renderInput={(params) => (
                   <TextField {...params} />
                 )}
@@ -207,7 +207,7 @@ const ProgramDetailsTab: React.FC<ProgramDetailsTabProps> = ({
                 }}
                 id="controllable-states-demo"
                 options={getDurationOptions()}
-                sx={{ width: 300, borderRadius: "10px" }}
+                sx={{ width: 260, borderRadius: "10px" }}
                 renderInput={(params) => (
                   <TextField  {...params} />
                 )}
@@ -223,7 +223,7 @@ const ProgramDetailsTab: React.FC<ProgramDetailsTabProps> = ({
             placeholder="$ 1200"
             min={0}
             onChange={(e) => setProgramFee(parseInt(e.target.value))}
-            className="sm:w-[350px] w-[300px] p-3 border-2 rounded-2xl border-[#E6E6E6]"
+            className="sm:w-[350px] w-[260px] p-3 border-2 rounded-2xl border-[#E6E6E6]"
           />
         </div> 
       </div>

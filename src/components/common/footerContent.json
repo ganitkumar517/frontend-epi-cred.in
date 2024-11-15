@@ -7,7 +7,7 @@
   ],
   "resources":["Blog", "Webinars", "Offline Events", "Forums", "FAQs"],
   "academicTools": [
-    "GPA Calculator", "University Compare Tool", "Admit Predictor", 
+    "GPA Calculator", "University Compare", "Admit Predictor", 
     "Scholarship Predictor", "SOP Generator", "SOP Review"
   ],
   "loanTools": [
@@ -15,15 +15,15 @@
     "Loan Repayment Calculator", "Bank Comparison Tool", "Compare Loan Offers"
   ],
   "travelAndInsuranceTools": [
-    "Student Packing List", "International Sim Card & Internet Rates", 
-    "Study Visa Fee Calculator", "Health Insurance Comparison"
+    "Student Packing List", "International Sim Cards & Internet Rates", 
+    "Study Visa Fee Calculator", "Health Insurance Compare"
   ],
   "financialPlanningTools": [
     "Cost of Studying Abroad", "Living Calculator", "ROI Calculator", 
     "Estimate Future Earnings"
   ],
   "utilitiesTools": [
-    "Currency Converter", "Time Zone Converter", "Weather Abroad", "Budget Planner"
+    "Currency Converter", "Time Zone Converter", "Weather Abroad", "Budget Calculator"
   ],
   "loanPartners": [
     "Abroad Education Loan", "Avanse Education Loan", "Incred Education Loan", 

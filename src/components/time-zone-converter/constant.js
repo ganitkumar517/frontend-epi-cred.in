@@ -1,1682 +1,1682 @@
-export const countryList = [
+export const countryList =[
     {
-        "country": "Andorra",
-        "timezone": "Europe/Andorra"
+      "label": "Andorra, Europe/Andorra",
+      "timezone": "Europe/Andorra"
     },
     {
-        "country": "United Arab Emirates",
-        "timezone": "Asia/Dubai"
+      "label": "United Arab Emirates, Asia/Dubai",
+      "timezone": "Asia/Dubai"
     },
     {
-        "country": "Afghanistan",
-        "timezone": "Asia/Kabul"
+      "label": "Afghanistan, Asia/Kabul",
+      "timezone": "Asia/Kabul"
     },
     {
-        "country": "Antigua and Barbuda",
-        "timezone": "America/Puerto_Rico"
+      "label": "Antigua and Barbuda, America/Puerto_Rico",
+      "timezone": "America/Puerto_Rico"
     },
     {
-        "country": "Anguilla",
-        "timezone": "America/Puerto_Rico"
+      "label": "Anguilla, America/Puerto_Rico",
+      "timezone": "America/Puerto_Rico"
     },
     {
-        "country": "Albania",
-        "timezone": "Europe/Tirane"
+      "label": "Albania, Europe/Tirane",
+      "timezone": "Europe/Tirane"
     },
     {
-        "country": "Armenia",
-        "timezone": "Asia/Yerevan"
+      "label": "Armenia, Asia/Yerevan",
+      "timezone": "Asia/Yerevan"
     },
     {
-        "country": "Angola",
-        "timezone": "Africa/Lagos"
+      "label": "Angola, Africa/Lagos",
+      "timezone": "Africa/Lagos"
     },
     {
-        "country": "Antarctica",
-        "timezone": "Antarctica/Casey"
+      "label": "Antarctica, Antarctica/Casey",
+      "timezone": "Antarctica/Casey"
     },
     {
-        "country": "Antarctica",
-        "timezone": "Antarctica/Davis"
+      "label": "Antarctica, Antarctica/Davis",
+      "timezone": "Antarctica/Davis"
     },
     {
-        "country": "Antarctica",
-        "timezone": "Antarctica/Mawson"
+      "label": "Antarctica, Antarctica/Mawson",
+      "timezone": "Antarctica/Mawson"
     },
     {
-        "country": "Antarctica",
-        "timezone": "Antarctica/Palmer"
+      "label": "Antarctica, Antarctica/Palmer",
+      "timezone": "Antarctica/Palmer"
     },
     {
-        "country": "Antarctica",
-        "timezone": "Antarctica/Rothera"
+      "label": "Antarctica, Antarctica/Rothera",
+      "timezone": "Antarctica/Rothera"
     },
     {
-        "country": "Antarctica",
-        "timezone": "Antarctica/Troll"
+      "label": "Antarctica, Antarctica/Troll",
+      "timezone": "Antarctica/Troll"
     },
     {
-        "country": "Antarctica",
-        "timezone": "Antarctica/Vostok"
+      "label": "Antarctica, Antarctica/Vostok",
+      "timezone": "Antarctica/Vostok"
     },
     {
-        "country": "Antarctica",
-        "timezone": "Asia/Riyadh"
+      "label": "Antarctica, Asia/Riyadh",
+      "timezone": "Asia/Riyadh"
     },
     {
-        "country": "Antarctica",
-        "timezone": "Pacific/Auckland"
+      "label": "Antarctica, Pacific/Auckland",
+      "timezone": "Pacific/Auckland"
     },
     {
-        "country": "Antarctica",
-        "timezone": "Pacific/Port_Moresby"
+      "label": "Antarctica, Pacific/Port_Moresby",
+      "timezone": "Pacific/Port_Moresby"
     },
     {
-        "country": "Argentina",
-        "timezone": "America/Argentina/Buenos_Aires"
+      "label": "Argentina, America/Argentina/Buenos_Aires",
+      "timezone": "America/Argentina/Buenos_Aires"
     },
     {
-        "country": "Argentina",
-        "timezone": "America/Argentina/Catamarca"
+      "label": "Argentina, America/Argentina/Catamarca",
+      "timezone": "America/Argentina/Catamarca"
     },
     {
-        "country": "Argentina",
-        "timezone": "America/Argentina/Cordoba"
+      "label": "Argentina, America/Argentina/Cordoba",
+      "timezone": "America/Argentina/Cordoba"
     },
     {
-        "country": "Argentina",
-        "timezone": "America/Argentina/Jujuy"
+      "label": "Argentina, America/Argentina/Jujuy",
+      "timezone": "America/Argentina/Jujuy"
     },
     {
-        "country": "Argentina",
-        "timezone": "America/Argentina/La_Rioja"
+      "label": "Argentina, America/Argentina/La_Rioja",
+      "timezone": "America/Argentina/La_Rioja"
     },
     {
-        "country": "Argentina",
-        "timezone": "America/Argentina/Mendoza"
+      "label": "Argentina, America/Argentina/Mendoza",
+      "timezone": "America/Argentina/Mendoza"
     },
     {
-        "country": "Argentina",
-        "timezone": "America/Argentina/Rio_Gallegos"
+      "label": "Argentina, America/Argentina/Rio_Gallegos",
+      "timezone": "America/Argentina/Rio_Gallegos"
     },
     {
-        "country": "Argentina",
-        "timezone": "America/Argentina/Salta"
+      "label": "Argentina, America/Argentina/Salta",
+      "timezone": "America/Argentina/Salta"
     },
     {
-        "country": "Argentina",
-        "timezone": "America/Argentina/San_Juan"
+      "label": "Argentina, America/Argentina/San_Juan",
+      "timezone": "America/Argentina/San_Juan"
     },
     {
-        "country": "Argentina",
-        "timezone": "America/Argentina/San_Luis"
+      "label": "Argentina, America/Argentina/San_Luis",
+      "timezone": "America/Argentina/San_Luis"
     },
     {
-        "country": "Argentina",
-        "timezone": "America/Argentina/Tucuman"
+      "label": "Argentina, America/Argentina/Tucuman",
+      "timezone": "America/Argentina/Tucuman"
     },
     {
-        "country": "Argentina",
-        "timezone": "America/Argentina/Ushuaia"
+      "label": "Argentina, America/Argentina/Ushuaia",
+      "timezone": "America/Argentina/Ushuaia"
     },
     {
-        "country": "American Samoa",
-        "timezone": "Pacific/Pago_Pago"
+      "label": "American Samoa, Pacific/Pago_Pago",
+      "timezone": "Pacific/Pago_Pago"
     },
     {
-        "country": "Austria",
-        "timezone": "Europe/Vienna"
+      "label": "Austria, Europe/Vienna",
+      "timezone": "Europe/Vienna"
     },
     {
-        "country": "Australia",
-        "timezone": "Antarctica/Macquarie"
+      "label": "Australia, Antarctica/Macquarie",
+      "timezone": "Antarctica/Macquarie"
     },
     {
-        "country": "Australia",
-        "timezone": "Australia/Adelaide"
+      "label": "Australia, Australia/Adelaide",
+      "timezone": "Australia/Adelaide"
     },
     {
-        "country": "Australia",
-        "timezone": "Australia/Brisbane"
+      "label": "Australia, Australia/Brisbane",
+      "timezone": "Australia/Brisbane"
     },
     {
-        "country": "Australia",
-        "timezone": "Australia/Broken_Hill"
+      "label": "Australia, Australia/Broken_Hill",
+      "timezone": "Australia/Broken_Hill"
     },
     {
-        "country": "Australia",
-        "timezone": "Australia/Darwin"
+      "label": "Australia, Australia/Darwin",
+      "timezone": "Australia/Darwin"
     },
     {
-        "country": "Australia",
-        "timezone": "Australia/Eucla"
+      "label": "Australia, Australia/Eucla",
+      "timezone": "Australia/Eucla"
     },
     {
-        "country": "Australia",
-        "timezone": "Australia/Hobart"
+      "label": "Australia, Australia/Hobart",
+      "timezone": "Australia/Hobart"
     },
     {
-        "country": "Australia",
-        "timezone": "Australia/Lindeman"
+      "label": "Australia, Australia/Lindeman",
+      "timezone": "Australia/Lindeman"
     },
     {
-        "country": "Australia",
-        "timezone": "Australia/Lord_Howe"
+      "label": "Australia, Australia/Lord_Howe",
+      "timezone": "Australia/Lord_Howe"
     },
     {
-        "country": "Australia",
-        "timezone": "Australia/Melbourne"
+      "label": "Australia, Australia/Melbourne",
+      "timezone": "Australia/Melbourne"
     },
     {
-        "country": "Australia",
-        "timezone": "Australia/Perth"
+      "label": "Australia, Australia/Perth",
+      "timezone": "Australia/Perth"
     },
     {
-        "country": "Australia",
-        "timezone": "Australia/Sydney"
+      "label": "Australia, Australia/Sydney",
+      "timezone": "Australia/Sydney"
     },
     {
-        "country": "Aruba",
-        "timezone": "America/Puerto_Rico"
+      "label": "Aruba, America/Puerto_Rico",
+      "timezone": "America/Puerto_Rico"
     },
     {
-        "country": "Åland Islands",
-        "timezone": "Europe/Helsinki"
+      "label": "Åland Islands, Europe/Helsinki",
+      "timezone": "Europe/Helsinki"
     },
     {
-        "country": "Azerbaijan",
-        "timezone": "Asia/Baku"
+      "label": "Azerbaijan, Asia/Baku",
+      "timezone": "Asia/Baku"
     },
     {
-        "country": "Bosnia and Herzegovina",
-        "timezone": "Europe/Belgrade"
+      "label": "Bosnia and Herzegovina, Europe/Belgrade",
+      "timezone": "Europe/Belgrade"
     },
     {
-        "country": "Barbados",
-        "timezone": "America/Barbados"
+      "label": "Barbados, America/Barbados",
+      "timezone": "America/Barbados"
     },
     {
-        "country": "Bangladesh",
-        "timezone": "Asia/Dhaka"
+      "label": "Bangladesh, Asia/Dhaka",
+      "timezone": "Asia/Dhaka"
     },
     {
-        "country": "Belgium",
-        "timezone": "Europe/Brussels"
+      "label": "Belgium, Europe/Brussels",
+      "timezone": "Europe/Brussels"
     },
     {
-        "country": "Burkina Faso",
-        "timezone": "Africa/Abidjan"
+      "label": "Burkina Faso, Africa/Abidjan",
+      "timezone": "Africa/Abidjan"
     },
     {
-        "country": "Bulgaria",
-        "timezone": "Europe/Sofia"
+      "label": "Bulgaria, Europe/Sofia",
+      "timezone": "Europe/Sofia"
     },
     {
-        "country": "Bahrain",
-        "timezone": "Asia/Qatar"
+      "label": "Bahrain, Asia/Qatar",
+      "timezone": "Asia/Qatar"
     },
     {
-        "country": "Burundi",
-        "timezone": "Africa/Maputo"
+      "label": "Burundi, Africa/Maputo",
+      "timezone": "Africa/Maputo"
     },
     {
-        "country": "Benin",
-        "timezone": "Africa/Lagos"
+      "label": "Benin, Africa/Lagos",
+      "timezone": "Africa/Lagos"
     },
     {
-        "country": "Saint Barthélemy",
-        "timezone": "America/Puerto_Rico"
+      "label": "Saint Barthélemy, America/Puerto_Rico",
+      "timezone": "America/Puerto_Rico"
     },
     {
-        "country": "Bermuda",
-        "timezone": "Atlantic/Bermuda"
+      "label": "Bermuda, Atlantic/Bermuda",
+      "timezone": "Atlantic/Bermuda"
     },
     {
-        "country": "Brunei",
-        "timezone": "Asia/Kuching"
+      "label": "Brunei, Asia/Kuching",
+      "timezone": "Asia/Kuching"
     },
     {
-        "country": "Bolivia",
-        "timezone": "America/La_Paz"
+      "label": "Bolivia, America/La_Paz",
+      "timezone": "America/La_Paz"
     },
     {
-        "country": "Caribbean Netherlands",
-        "timezone": "America/Puerto_Rico"
+      "label": "Caribbean Netherlands, America/Puerto_Rico",
+      "timezone": "America/Puerto_Rico"
     },
     {
-        "country": "Brazil",
-        "timezone": "America/Araguaina"
+      "label": "Brazil, America/Araguaina",
+      "timezone": "America/Araguaina"
     },
     {
-        "country": "Brazil",
-        "timezone": "America/Bahia"
+      "label": "Brazil, America/Bahia",
+      "timezone": "America/Bahia"
     },
     {
-        "country": "Brazil",
-        "timezone": "America/Belem"
+      "label": "Brazil, America/Belem",
+      "timezone": "America/Belem"
     },
     {
-        "country": "Brazil",
-        "timezone": "America/Boa_Vista"
+      "label": "Brazil, America/Boa_Vista",
+      "timezone": "America/Boa_Vista"
     },
     {
-        "country": "Brazil",
-        "timezone": "America/Campo_Grande"
+      "label": "Brazil, America/Campo_Grande",
+      "timezone": "America/Campo_Grande"
     },
     {
-        "country": "Brazil",
-        "timezone": "America/Cuiaba"
+      "label": "Brazil, America/Cuiaba",
+      "timezone": "America/Cuiaba"
     },
     {
-        "country": "Brazil",
-        "timezone": "America/Eirunepe"
+      "label": "Brazil, America/Eirunepe",
+      "timezone": "America/Eirunepe"
     },
     {
-        "country": "Brazil",
-        "timezone": "America/Fortaleza"
+      "label": "Brazil, America/Fortaleza",
+      "timezone": "America/Fortaleza"
     },
     {
-        "country": "Brazil",
-        "timezone": "America/Maceio"
+      "label": "Brazil, America/Maceio",
+      "timezone": "America/Maceio"
     },
     {
-        "country": "Brazil",
-        "timezone": "America/Manaus"
+      "label": "Brazil, America/Manaus",
+      "timezone": "America/Manaus"
     },
     {
-        "country": "Brazil",
-        "timezone": "America/Noronha"
+      "label": "Brazil, America/Noronha",
+      "timezone": "America/Noronha"
     },
     {
-        "country": "Brazil",
-        "timezone": "America/Porto_Velho"
+      "label": "Brazil, America/Porto_Velho",
+      "timezone": "America/Porto_Velho"
     },
     {
-        "country": "Brazil",
-        "timezone": "America/Recife"
+      "label": "Brazil, America/Recife",
+      "timezone": "America/Recife"
     },
     {
-        "country": "Brazil",
-        "timezone": "America/Rio_Branco"
+      "label": "Brazil, America/Rio_Branco",
+      "timezone": "America/Rio_Branco"
     },
     {
-        "country": "Brazil",
-        "timezone": "America/Santarem"
+      "label": "Brazil, America/Santarem",
+      "timezone": "America/Santarem"
     },
     {
-        "country": "Brazil",
-        "timezone": "America/Sao_Paulo"
+      "label": "Brazil, America/Sao_Paulo",
+      "timezone": "America/Sao_Paulo"
     },
     {
-        "country": "Bahamas",
-        "timezone": "America/Toronto"
+      "label": "Bahamas, America/Toronto",
+      "timezone": "America/Toronto"
     },
     {
-        "country": "Bhutan",
-        "timezone": "Asia/Thimphu"
+      "label": "Bhutan, Asia/Thimphu",
+      "timezone": "Asia/Thimphu"
     },
     {
-        "country": "Botswana",
-        "timezone": "Africa/Maputo"
+      "label": "Botswana, Africa/Maputo",
+      "timezone": "Africa/Maputo"
     },
     {
-        "country": "Belarus",
-        "timezone": "Europe/Minsk"
+      "label": "Belarus, Europe/Minsk",
+      "timezone": "Europe/Minsk"
     },
     {
-        "country": "Belize",
-        "timezone": "America/Belize"
+      "label": "Belize, America/Belize",
+      "timezone": "America/Belize"
     },
     {
-        "country": "Canada",
-        "timezone": "America/Cambridge_Bay"
+      "label": "Canada, America/Cambridge_Bay",
+      "timezone": "America/Cambridge_Bay"
     },
     {
-        "country": "Canada",
-        "timezone": "America/Dawson"
+      "label": "Canada, America/Dawson",
+      "timezone": "America/Dawson"
     },
     {
-        "country": "Canada",
-        "timezone": "America/Dawson_Creek"
+      "label": "Canada, America/Dawson_Creek",
+      "timezone": "America/Dawson_Creek"
     },
     {
-        "country": "Canada",
-        "timezone": "America/Edmonton"
+      "label": "Canada, America/Edmonton",
+      "timezone": "America/Edmonton"
     },
     {
-        "country": "Canada",
-        "timezone": "America/Fort_Nelson"
+      "label": "Canada, America/Fort_Nelson",
+      "timezone": "America/Fort_Nelson"
     },
     {
-        "country": "Canada",
-        "timezone": "America/Glace_Bay"
+      "label": "Canada, America/Glace_Bay",
+      "timezone": "America/Glace_Bay"
     },
     {
-        "country": "Canada",
-        "timezone": "America/Goose_Bay"
+      "label": "Canada, America/Goose_Bay",
+      "timezone": "America/Goose_Bay"
     },
     {
-        "country": "Canada",
-        "timezone": "America/Halifax"
+      "label": "Canada, America/Halifax",
+      "timezone": "America/Halifax"
     },
     {
-        "country": "Canada",
-        "timezone": "America/Inuvik"
+      "label": "Canada, America/Inuvik",
+      "timezone": "America/Inuvik"
     },
     {
-        "country": "Canada",
-        "timezone": "America/Iqaluit"
+      "label": "Canada, America/Iqaluit",
+      "timezone": "America/Iqaluit"
     },
     {
-        "country": "Canada",
-        "timezone": "America/Moncton"
+      "label": "Canada, America/Moncton",
+      "timezone": "America/Moncton"
     },
     {
-        "country": "Canada",
-        "timezone": "America/Panama"
+      "label": "Canada, America/Panama",
+      "timezone": "America/Panama"
     },
     {
-        "country": "Canada",
-        "timezone": "America/Phoenix"
+      "label": "Canada, America/Phoenix",
+      "timezone": "America/Phoenix"
     },
     {
-        "country": "Canada",
-        "timezone": "America/Puerto_Rico"
+      "label": "Canada, America/Puerto_Rico",
+      "timezone": "America/Puerto_Rico"
     },
     {
-        "country": "Canada",
-        "timezone": "America/Rankin_Inlet"
+      "label": "Canada, America/Rankin_Inlet",
+      "timezone": "America/Rankin_Inlet"
     },
     {
-        "country": "Canada",
-        "timezone": "America/Regina"
+      "label": "Canada, America/Regina",
+      "timezone": "America/Regina"
     },
     {
-        "country": "Canada",
-        "timezone": "America/Resolute"
+      "label": "Canada, America/Resolute",
+      "timezone": "America/Resolute"
     },
     {
-        "country": "Canada",
-        "timezone": "America/St_Johns"
+      "label": "Canada, America/St_Johns",
+      "timezone": "America/St_Johns"
     },
     {
-        "country": "Canada",
-        "timezone": "America/Swift_Current"
+      "label": "Canada, America/Swift_Current",
+      "timezone": "America/Swift_Current"
     },
     {
-        "country": "Canada",
-        "timezone": "America/Toronto"
+      "label": "Canada, America/Toronto",
+      "timezone": "America/Toronto"
     },
     {
-        "country": "Canada",
-        "timezone": "America/Vancouver"
+      "label": "Canada, America/Vancouver",
+      "timezone": "America/Vancouver"
     },
     {
-        "country": "Canada",
-        "timezone": "America/Whitehorse"
+      "label": "Canada, America/Whitehorse",
+      "timezone": "America/Whitehorse"
     },
     {
-        "country": "Canada",
-        "timezone": "America/Winnipeg"
+      "label": "Canada, America/Winnipeg",
+      "timezone": "America/Winnipeg"
     },
     {
-        "country": "Cocos Islands",
-        "timezone": "Asia/Yangon"
+      "label": "Cocos Islands, Asia/Yangon",
+      "timezone": "Asia/Yangon"
     },
     {
-        "country": "Democratic Republic of the Congo",
-        "timezone": "Africa/Lagos"
+      "label": "Democratic Republic of the Congo, Africa/Lagos",
+      "timezone": "Africa/Lagos"
     },
     {
-        "country": "Democratic Republic of the Congo",
-        "timezone": "Africa/Maputo"
+      "label": "Democratic Republic of the Congo, Africa/Maputo",
+      "timezone": "Africa/Maputo"
     },
     {
-        "country": "Central African Republic",
-        "timezone": "Africa/Lagos"
+      "label": "Central African Republic, Africa/Lagos",
+      "timezone": "Africa/Lagos"
     },
     {
-        "country": "Republic of the Congo",
-        "timezone": "Africa/Lagos"
+      "label": "Republic of the Congo, Africa/Lagos",
+      "timezone": "Africa/Lagos"
     },
     {
-        "country": "Switzerland",
-        "timezone": "Europe/Zurich"
+      "label": "Switzerland, Europe/Zurich",
+      "timezone": "Europe/Zurich"
     },
     {
-        "country": "Ivory Coast",
-        "timezone": "Africa/Abidjan"
+      "label": "Ivory Coast, Africa/Abidjan",
+      "timezone": "Africa/Abidjan"
     },
     {
-        "country": "Cook Islands",
-        "timezone": "Pacific/Rarotonga"
+      "label": "Cook Islands, Pacific/Rarotonga",
+      "timezone": "Pacific/Rarotonga"
     },
     {
-        "country": "Chile",
-        "timezone": "America/Punta_Arenas"
+      "label": "Chile, America/Punta_Arenas",
+      "timezone": "America/Punta_Arenas"
     },
     {
-        "country": "Chile",
-        "timezone": "America/Santiago"
+      "label": "Chile, America/Santiago",
+      "timezone": "America/Santiago"
     },
     {
-        "country": "Chile",
-        "timezone": "Pacific/Easter"
+      "label": "Chile, Pacific/Easter",
+      "timezone": "Pacific/Easter"
     },
     {
-        "country": "Cameroon",
-        "timezone": "Africa/Lagos"
+      "label": "Cameroon, Africa/Lagos",
+      "timezone": "Africa/Lagos"
     },
     {
-        "country": "China",
-        "timezone": "Asia/Shanghai"
+      "label": "China, Asia/Shanghai",
+      "timezone": "Asia/Shanghai"
     },
     {
-        "country": "China",
-        "timezone": "Asia/Urumqi"
+      "label": "China, Asia/Urumqi",
+      "timezone": "Asia/Urumqi"
     },
     {
-        "country": "Colombia",
-        "timezone": "America/Bogota"
+      "label": "Colombia, America/Bogota",
+      "timezone": "America/Bogota"
     },
     {
-        "country": "Costa Rica",
-        "timezone": "America/Costa_Rica"
+      "label": "Costa Rica, America/Costa_Rica",
+      "timezone": "America/Costa_Rica"
     },
     {
-        "country": "Cuba",
-        "timezone": "America/Havana"
+      "label": "Cuba, America/Havana",
+      "timezone": "America/Havana"
     },
     {
-        "country": "Cabo Verde",
-        "timezone": "Atlantic/Cape_Verde"
+      "label": "Cabo Verde, Atlantic/Cape_Verde",
+      "timezone": "Atlantic/Cape_Verde"
     },
     {
-        "country": "Curaçao",
-        "timezone": "America/Puerto_Rico"
+      "label": "Curaçao, America/Puerto_Rico",
+      "timezone": "America/Puerto_Rico"
     },
     {
-        "country": "Christmas Island",
-        "timezone": "Asia/Bangkok"
+      "label": "Christmas Island, Asia/Bangkok",
+      "timezone": "Asia/Bangkok"
     },
     {
-        "country": "Cyprus",
-        "timezone": "Asia/Famagusta"
+      "label": "Cyprus, Asia/Famagusta",
+      "timezone": "Asia/Famagusta"
     },
     {
-        "country": "Cyprus",
-        "timezone": "Asia/Nicosia"
+      "label": "Cyprus, Asia/Nicosia",
+      "timezone": "Asia/Nicosia"
     },
     {
-        "country": "Czechia",
-        "timezone": "Europe/Prague"
+      "label": "Czechia, Europe/Prague",
+      "timezone": "Europe/Prague"
     },
     {
-        "country": "Germany",
-        "timezone": "Europe/Berlin"
+      "label": "Germany, Europe/Berlin",
+      "timezone": "Europe/Berlin"
     },
     {
-        "country": "Germany",
-        "timezone": "Europe/Zurich"
+      "label": "Germany, Europe/Zurich",
+      "timezone": "Europe/Zurich"
     },
     {
-        "country": "Djibouti",
-        "timezone": "Africa/Nairobi"
+      "label": "Djibouti, Africa/Nairobi",
+      "timezone": "Africa/Nairobi"
     },
     {
-        "country": "Denmark",
-        "timezone": "Europe/Berlin"
+      "label": "Denmark, Europe/Berlin",
+      "timezone": "Europe/Berlin"
     },
     {
-        "country": "Dominica",
-        "timezone": "America/Puerto_Rico"
+      "label": "Dominica, America/Puerto_Rico",
+      "timezone": "America/Puerto_Rico"
     },
     {
-        "country": "Dominican Republic",
-        "timezone": "America/Santo_Domingo"
+      "label": "Dominican Republic, America/Santo_Domingo",
+      "timezone": "America/Santo_Domingo"
     },
     {
-        "country": "Algeria",
-        "timezone": "Africa/Algiers"
+      "label": "Algeria, Africa/Algiers",
+      "timezone": "Africa/Algiers"
     },
     {
-        "country": "Ecuador",
-        "timezone": "America/Guayaquil"
+      "label": "Ecuador, America/Guayaquil",
+      "timezone": "America/Guayaquil"
     },
     {
-        "country": "Ecuador",
-        "timezone": "Pacific/Galapagos"
+      "label": "Ecuador, Pacific/Galapagos",
+      "timezone": "Pacific/Galapagos"
     },
     {
-        "country": "Estonia",
-        "timezone": "Europe/Tallinn"
+      "label": "Estonia, Europe/Tallinn",
+      "timezone": "Europe/Tallinn"
     },
     {
-        "country": "Egypt",
-        "timezone": "Africa/Cairo"
+      "label": "Egypt, Africa/Cairo",
+      "timezone": "Africa/Cairo"
     },
     {
-        "country": "Western Sahara",
-        "timezone": "Africa/El_Aaiun"
+      "label": "Western Sahara, Africa/El_Aaiun",
+      "timezone": "Africa/El_Aaiun"
     },
     {
-        "country": "Eritrea",
-        "timezone": "Africa/Nairobi"
+      "label": "Eritrea, Africa/Nairobi",
+      "timezone": "Africa/Nairobi"
     },
     {
-        "country": "Spain",
-        "timezone": "Africa/Ceuta"
+      "label": "Spain, Africa/Ceuta",
+      "timezone": "Africa/Ceuta"
     },
     {
-        "country": "Spain",
-        "timezone": "Atlantic/Canary"
+      "label": "Spain, Atlantic/Canary",
+      "timezone": "Atlantic/Canary"
     },
     {
-        "country": "Spain",
-        "timezone": "Europe/Madrid"
+      "label": "Spain, Europe/Madrid",
+      "timezone": "Europe/Madrid"
     },
     {
-        "country": "Ethiopia",
-        "timezone": "Africa/Nairobi"
+      "label": "Ethiopia, Africa/Nairobi",
+      "timezone": "Africa/Nairobi"
     },
     {
-        "country": "Finland",
-        "timezone": "Europe/Helsinki"
+      "label": "Finland, Europe/Helsinki",
+      "timezone": "Europe/Helsinki"
     },
     {
-        "country": "Fiji",
-        "timezone": "Pacific/Fiji"
+      "label": "Fiji, Pacific/Fiji",
+      "timezone": "Pacific/Fiji"
     },
     {
-        "country": "Falkland Islands",
-        "timezone": "Atlantic/Stanley"
+      "label": "Falkland Islands, Atlantic/Stanley",
+      "timezone": "Atlantic/Stanley"
     },
     {
-        "country": "Micronesia",
-        "timezone": "Pacific/Guadalcanal"
+      "label": "Micronesia, Pacific/Guadalcanal",
+      "timezone": "Pacific/Guadalcanal"
     },
     {
-        "country": "Micronesia",
-        "timezone": "Pacific/Kosrae"
+      "label": "Micronesia, Pacific/Kosrae",
+      "timezone": "Pacific/Kosrae"
     },
     {
-        "country": "Micronesia",
-        "timezone": "Pacific/Port_Moresby"
+      "label": "Micronesia, Pacific/Port_Moresby",
+      "timezone": "Pacific/Port_Moresby"
     },
     {
-        "country": "Faroe Islands",
-        "timezone": "Atlantic/Faroe"
+      "label": "Faroe Islands, Atlantic/Faroe",
+      "timezone": "Atlantic/Faroe"
     },
     {
-        "country": "France",
-        "timezone": "Europe/Paris"
+      "label": "France, Europe/Paris",
+      "timezone": "Europe/Paris"
     },
     {
-        "country": "Gabon",
-        "timezone": "Africa/Lagos"
+      "label": "Gabon, Africa/Lagos",
+      "timezone": "Africa/Lagos"
     },
     {
-        "country": "United Kingdom",
-        "timezone": "Europe/London"
+      "label": "United Kingdom, Europe/London",
+      "timezone": "Europe/London"
     },
     {
-        "country": "Grenada",
-        "timezone": "America/Puerto_Rico"
+      "label": "Grenada, America/Puerto_Rico",
+      "timezone": "America/Puerto_Rico"
     },
     {
-        "country": "Georgia",
-        "timezone": "Asia/Tbilisi"
+      "label": "Georgia, Asia/Tbilisi",
+      "timezone": "Asia/Tbilisi"
     },
     {
-        "country": "French Guiana",
-        "timezone": "America/Cayenne"
+      "label": "French Guiana, America/Cayenne",
+      "timezone": "America/Cayenne"
     },
     {
-        "country": "Guernsey",
-        "timezone": "Europe/London"
+      "label": "Guernsey, Europe/London",
+      "timezone": "Europe/London"
     },
     {
-        "country": "Ghana",
-        "timezone": "Africa/Abidjan"
+      "label": "Ghana, Africa/Abidjan",
+      "timezone": "Africa/Abidjan"
     },
     {
-        "country": "Gibraltar",
-        "timezone": "Europe/Gibraltar"
+      "label": "Gibraltar, Europe/Gibraltar",
+      "timezone": "Europe/Gibraltar"
     },
     {
-        "country": "Greenland",
-        "timezone": "America/Danmarkshavn"
+      "label": "Greenland, America/Danmarkshavn",
+      "timezone": "America/Danmarkshavn"
     },
     {
-        "country": "Greenland",
-        "timezone": "America/Nuuk"
+      "label": "Greenland, America/Nuuk",
+      "timezone": "America/Nuuk"
     },
     {
-        "country": "Greenland",
-        "timezone": "America/Scoresbysund"
+      "label": "Greenland, America/Scoresbysund",
+      "timezone": "America/Scoresbysund"
     },
     {
-        "country": "Greenland",
-        "timezone": "America/Thule"
+      "label": "Greenland, America/Thule",
+      "timezone": "America/Thule"
     },
     {
-        "country": "Gambia",
-        "timezone": "Africa/Abidjan"
+      "label": "Gambia, Africa/Abidjan",
+      "timezone": "Africa/Abidjan"
     },
     {
-        "country": "Guinea",
-        "timezone": "Africa/Abidjan"
+      "label": "Guinea, Africa/Abidjan",
+      "timezone": "Africa/Abidjan"
     },
     {
-        "country": "Guadeloupe",
-        "timezone": "America/Puerto_Rico"
+      "label": "Guadeloupe, America/Puerto_Rico",
+      "timezone": "America/Puerto_Rico"
     },
     {
-        "country": "Equatorial Guinea",
-        "timezone": "Africa/Lagos"
+      "label": "Equatorial Guinea, Africa/Lagos",
+      "timezone": "Africa/Lagos"
     },
     {
-        "country": "Greece",
-        "timezone": "Europe/Athens"
+      "label": "Greece, Europe/Athens",
+      "timezone": "Europe/Athens"
     },
     {
-        "country": "South Georgia and the South Sandwich Islands",
-        "timezone": "Atlantic/South_Georgia"
+      "label": "South Georgia and the South Sandwich Islands, Atlantic/South_Georgia",
+      "timezone": "Atlantic/South_Georgia"
     },
     {
-        "country": "Guatemala",
-        "timezone": "America/Guatemala"
+      "label": "Guatemala, America/Guatemala",
+      "timezone": "America/Guatemala"
     },
     {
-        "country": "Guam",
-        "timezone": "Pacific/Guam"
+      "label": "Guam, Pacific/Guam",
+      "timezone": "Pacific/Guam"
     },
     {
-        "country": "Guinea-Bissau",
-        "timezone": "Africa/Bissau"
+      "label": "Guinea-Bissau, Africa/Bissau",
+      "timezone": "Africa/Bissau"
     },
     {
-        "country": "Guyana",
-        "timezone": "America/Guyana"
+      "label": "Guyana, America/Guyana",
+      "timezone": "America/Guyana"
     },
     {
-        "country": "Hong Kong",
-        "timezone": "Asia/Hong_Kong"
+      "label": "Hong Kong, Asia/Hong_Kong",
+      "timezone": "Asia/Hong_Kong"
     },
     {
-        "country": "Honduras",
-        "timezone": "America/Tegucigalpa"
+      "label": "Honduras, America/Tegucigalpa",
+      "timezone": "America/Tegucigalpa"
     },
     {
-        "country": "Croatia",
-        "timezone": "Europe/Belgrade"
+      "label": "Croatia, Europe/Belgrade",
+      "timezone": "Europe/Belgrade"
     },
     {
-        "country": "Haiti",
-        "timezone": "America/Port-au-Prince"
+      "label": "Haiti, America/Port-au-Prince",
+      "timezone": "America/Port-au-Prince"
     },
     {
-        "country": "Hungary",
-        "timezone": "Europe/Budapest"
+      "label": "Hungary, Europe/Budapest",
+      "timezone": "Europe/Budapest"
     },
     {
-        "country": "Indonesia",
-        "timezone": "Asia/Jakarta"
+      "label": "Indonesia, Asia/Jakarta",
+      "timezone": "Asia/Jakarta"
     },
     {
-        "country": "Indonesia",
-        "timezone": "Asia/Jayapura"
+      "label": "Indonesia, Asia/Jayapura",
+      "timezone": "Asia/Jayapura"
     },
     {
-        "country": "Indonesia",
-        "timezone": "Asia/Makassar"
+      "label": "Indonesia, Asia/Makassar",
+      "timezone": "Asia/Makassar"
     },
     {
-        "country": "Indonesia",
-        "timezone": "Asia/Pontianak"
+      "label": "Indonesia, Asia/Pontianak",
+      "timezone": "Asia/Pontianak"
     },
     {
-        "country": "Ireland",
-        "timezone": "Europe/Dublin"
+      "label": "Ireland, Europe/Dublin",
+      "timezone": "Europe/Dublin"
     },
     {
-        "country": "Israel",
-        "timezone": "Asia/Jerusalem"
+      "label": "Israel, Asia/Jerusalem",
+      "timezone": "Asia/Jerusalem"
     },
     {
-        "country": "Isle of Man",
-        "timezone": "Europe/London"
+      "label": "Isle of Man, Europe/London",
+      "timezone": "Europe/London"
     },
     {
-        "country": "India",
-        "timezone": "Asia/Kolkata"
+      "label": "India, Asia/Kolkata",
+      "timezone": "Asia/Kolkata"
     },
     {
-        "country": "British Indian Ocean Territory",
-        "timezone": "Indian/Chagos"
+      "label": "British Indian Ocean Territory, Indian/Chagos",
+      "timezone": "Indian/Chagos"
     },
     {
-        "country": "Iraq",
-        "timezone": "Asia/Baghdad"
+      "label": "Iraq, Asia/Baghdad",
+      "timezone": "Asia/Baghdad"
     },
     {
-        "country": "Iran",
-        "timezone": "Asia/Tehran"
+      "label": "Iran, Asia/Tehran",
+      "timezone": "Asia/Tehran"
     },
     {
-        "country": "Iceland",
-        "timezone": "Africa/Abidjan"
+      "label": "Iceland, Africa/Abidjan",
+      "timezone": "Africa/Abidjan"
     },
     {
-        "country": "Italy",
-        "timezone": "Europe/Rome"
+      "label": "Italy, Europe/Rome",
+      "timezone": "Europe/Rome"
     },
     {
-        "country": "Jersey",
-        "timezone": "Europe/London"
+      "label": "Jersey, Europe/London",
+      "timezone": "Europe/London"
     },
     {
-        "country": "Jamaica",
-        "timezone": "America/Jamaica"
+      "label": "Jamaica, America/Jamaica",
+      "timezone": "America/Jamaica"
     },
     {
-        "country": "Jordan",
-        "timezone": "Asia/Amman"
+      "label": "Jordan, Asia/Amman",
+      "timezone": "Asia/Amman"
     },
     {
-        "country": "Japan",
-        "timezone": "Asia/Tokyo"
+      "label": "Japan, Asia/Tokyo",
+      "timezone": "Asia/Tokyo"
     },
     {
-        "country": "Kenya",
-        "timezone": "Africa/Nairobi"
+      "label": "Kenya, Africa/Nairobi",
+      "timezone": "Africa/Nairobi"
     },
     {
-        "country": "Kyrgyzstan",
-        "timezone": "Asia/Bishkek"
+      "label": "Kyrgyzstan, Asia/Bishkek",
+      "timezone": "Asia/Bishkek"
     },
     {
-        "country": "Cambodia",
-        "timezone": "Asia/Bangkok"
+      "label": "Cambodia, Asia/Bangkok",
+      "timezone": "Asia/Bangkok"
     },
     {
-        "country": "Kiribati",
-        "timezone": "Pacific/Kanton"
+      "label": "Kiribati, Pacific/Kanton",
+      "timezone": "Pacific/Kanton"
     },
     {
-        "country": "Kiribati",
-        "timezone": "Pacific/Kiritimati"
+      "label": "Kiribati, Pacific/Kiritimati",
+      "timezone": "Pacific/Kiritimati"
     },
     {
-        "country": "Kiribati",
-        "timezone": "Pacific/Tarawa"
+      "label": "Kiribati, Pacific/Tarawa",
+      "timezone": "Pacific/Tarawa"
     },
     {
-        "country": "Comoros",
-        "timezone": "Africa/Nairobi"
+      "label": "Comoros, Africa/Nairobi",
+      "timezone": "Africa/Nairobi"
     },
     {
-        "country": "Saint Kitts and Nevis",
-        "timezone": "America/Puerto_Rico"
+      "label": "Saint Kitts and Nevis, America/Puerto_Rico",
+      "timezone": "America/Puerto_Rico"
     },
     {
-        "country": "North Korea",
-        "timezone": "Asia/Pyongyang"
+      "label": "North Korea, Asia/Pyongyang",
+      "timezone": "Asia/Pyongyang"
     },
     {
-        "country": "South Korea",
-        "timezone": "Asia/Seoul"
+      "label": "South Korea, Asia/Seoul",
+      "timezone": "Asia/Seoul"
     },
     {
-        "country": "Kuwait",
-        "timezone": "Asia/Riyadh"
+      "label": "Kuwait, Asia/Riyadh",
+      "timezone": "Asia/Riyadh"
     },
     {
-        "country": "Cayman Islands",
-        "timezone": "America/Panama"
+      "label": "Cayman Islands, America/Panama",
+      "timezone": "America/Panama"
     },
     {
-        "country": "Kazakhstan",
-        "timezone": "Asia/Almaty"
+      "label": "Kazakhstan, Asia/Almaty",
+      "timezone": "Asia/Almaty"
     },
     {
-        "country": "Kazakhstan",
-        "timezone": "Asia/Aqtau"
+      "label": "Kazakhstan, Asia/Aqtau",
+      "timezone": "Asia/Aqtau"
     },
     {
-        "country": "Kazakhstan",
-        "timezone": "Asia/Aqtobe"
+      "label": "Kazakhstan, Asia/Aqtobe",
+      "timezone": "Asia/Aqtobe"
     },
     {
-        "country": "Kazakhstan",
-        "timezone": "Asia/Atyrau"
+      "label": "Kazakhstan, Asia/Atyrau",
+      "timezone": "Asia/Atyrau"
     },
     {
-        "country": "Kazakhstan",
-        "timezone": "Asia/Oral"
+      "label": "Kazakhstan, Asia/Oral",
+      "timezone": "Asia/Oral"
     },
     {
-        "country": "Kazakhstan",
-        "timezone": "Asia/Qostanay"
+      "label": "Kazakhstan, Asia/Qostanay",
+      "timezone": "Asia/Qostanay"
     },
     {
-        "country": "Kazakhstan",
-        "timezone": "Asia/Qyzylorda"
+      "label": "Kazakhstan, Asia/Qyzylorda",
+      "timezone": "Asia/Qyzylorda"
     },
     {
-        "country": "Laos",
-        "timezone": "Asia/Bangkok"
+      "label": "Laos, Asia/Bangkok",
+      "timezone": "Asia/Bangkok"
     },
     {
-        "country": "Lebanon",
-        "timezone": "Asia/Beirut"
+      "label": "Lebanon, Asia/Beirut",
+      "timezone": "Asia/Beirut"
     },
     {
-        "country": "Saint Lucia",
-        "timezone": "America/Puerto_Rico"
+      "label": "Saint Lucia, America/Puerto_Rico",
+      "timezone": "America/Puerto_Rico"
     },
     {
-        "country": "Liechtenstein",
-        "timezone": "Europe/Zurich"
+      "label": "Liechtenstein, Europe/Zurich",
+      "timezone": "Europe/Zurich"
     },
     {
-        "country": "Sri Lanka",
-        "timezone": "Asia/Colombo"
+      "label": "Sri Lanka, Asia/Colombo",
+      "timezone": "Asia/Colombo"
     },
     {
-        "country": "Liberia",
-        "timezone": "Africa/Monrovia"
+      "label": "Liberia, Africa/Monrovia",
+      "timezone": "Africa/Monrovia"
     },
     {
-        "country": "Lesotho",
-        "timezone": "Africa/Johannesburg"
+      "label": "Lesotho, Africa/Johannesburg",
+      "timezone": "Africa/Johannesburg"
     },
     {
-        "country": "Lithuania",
-        "timezone": "Europe/Vilnius"
+      "label": "Lithuania, Europe/Vilnius",
+      "timezone": "Europe/Vilnius"
     },
     {
-        "country": "Luxembourg",
-        "timezone": "Europe/Brussels"
+      "label": "Luxembourg, Europe/Brussels",
+      "timezone": "Europe/Brussels"
     },
     {
-        "country": "Latvia",
-        "timezone": "Europe/Riga"
+      "label": "Latvia, Europe/Riga",
+      "timezone": "Europe/Riga"
     },
     {
-        "country": "Libya",
-        "timezone": "Africa/Tripoli"
+      "label": "Libya, Africa/Tripoli",
+      "timezone": "Africa/Tripoli"
     },
     {
-        "country": "Morocco",
-        "timezone": "Africa/Casablanca"
+      "label": "Morocco, Africa/Casablanca",
+      "timezone": "Africa/Casablanca"
     },
     {
-        "country": "Monaco",
-        "timezone": "Europe/Paris"
+      "label": "Monaco, Europe/Paris",
+      "timezone": "Europe/Paris"
     },
     {
-        "country": "Moldova",
-        "timezone": "Europe/Chisinau"
+      "label": "Moldova, Europe/Chisinau",
+      "timezone": "Europe/Chisinau"
     },
     {
-        "country": "Montenegro",
-        "timezone": "Europe/Belgrade"
+      "label": "Montenegro, Europe/Belgrade",
+      "timezone": "Europe/Belgrade"
     },
     {
-        "country": "Saint Martin",
-        "timezone": "America/Puerto_Rico"
+      "label": "Saint Martin, America/Puerto_Rico",
+      "timezone": "America/Puerto_Rico"
     },
     {
-        "country": "Madagascar",
-        "timezone": "Africa/Nairobi"
+      "label": "Madagascar, Africa/Nairobi",
+      "timezone": "Africa/Nairobi"
     },
     {
-        "country": "Marshall Islands",
-        "timezone": "Pacific/Kwajalein"
+      "label": "Marshall Islands, Pacific/Kwajalein",
+      "timezone": "Pacific/Kwajalein"
     },
     {
-        "country": "Marshall Islands",
-        "timezone": "Pacific/Tarawa"
+      "label": "Marshall Islands, Pacific/Tarawa",
+      "timezone": "Pacific/Tarawa"
     },
     {
-        "country": "North Macedonia",
-        "timezone": "Europe/Belgrade"
+      "label": "North Macedonia, Europe/Belgrade",
+      "timezone": "Europe/Belgrade"
     },
     {
-        "country": "Mali",
-        "timezone": "Africa/Abidjan"
+      "label": "Mali, Africa/Abidjan",
+      "timezone": "Africa/Abidjan"
     },
     {
-        "country": "Myanmar",
-        "timezone": "Asia/Yangon"
+      "label": "Myanmar, Asia/Yangon",
+      "timezone": "Asia/Yangon"
     },
     {
-        "country": "Mongolia",
-        "timezone": "Asia/Hovd"
+      "label": "Mongolia, Asia/Hovd",
+      "timezone": "Asia/Hovd"
     },
     {
-        "country": "Mongolia",
-        "timezone": "Asia/Ulaanbaatar"
+      "label": "Mongolia, Asia/Ulaanbaatar",
+      "timezone": "Asia/Ulaanbaatar"
     },
     {
-        "country": "Macao",
-        "timezone": "Asia/Macau"
+      "label": "Macao, Asia/Macau",
+      "timezone": "Asia/Macau"
     },
     {
-        "country": "Northern Mariana Islands",
-        "timezone": "Pacific/Guam"
+      "label": "Northern Mariana Islands, Pacific/Guam",
+      "timezone": "Pacific/Guam"
     },
     {
-        "country": "Martinique",
-        "timezone": "America/Martinique"
+      "label": "Martinique, America/Martinique",
+      "timezone": "America/Martinique"
     },
     {
-        "country": "Mauritania",
-        "timezone": "Africa/Abidjan"
+      "label": "Mauritania, Africa/Abidjan",
+      "timezone": "Africa/Abidjan"
     },
     {
-        "country": "Montserrat",
-        "timezone": "America/Puerto_Rico"
+      "label": "Montserrat, America/Puerto_Rico",
+      "timezone": "America/Puerto_Rico"
     },
     {
-        "country": "Malta",
-        "timezone": "Europe/Malta"
+      "label": "Malta, Europe/Malta",
+      "timezone": "Europe/Malta"
     },
     {
-        "country": "Mauritius",
-        "timezone": "Indian/Mauritius"
+      "label": "Mauritius, Indian/Mauritius",
+      "timezone": "Indian/Mauritius"
     },
     {
-        "country": "Maldives",
-        "timezone": "Indian/Maldives"
+      "label": "Maldives, Indian/Maldives",
+      "timezone": "Indian/Maldives"
     },
     {
-        "country": "Malawi",
-        "timezone": "Africa/Maputo"
+      "label": "Malawi, Africa/Maputo",
+      "timezone": "Africa/Maputo"
     },
     {
-        "country": "Mexico",
-        "timezone": "America/Bahia_Banderas"
+      "label": "Mexico, America/Bahia_Banderas",
+      "timezone": "America/Bahia_Banderas"
     },
     {
-        "country": "Mexico",
-        "timezone": "America/Cancun"
+      "label": "Mexico, America/Cancun",
+      "timezone": "America/Cancun"
     },
     {
-        "country": "Mexico",
-        "timezone": "America/Chihuahua"
+      "label": "Mexico, America/Chihuahua",
+      "timezone": "America/Chihuahua"
     },
     {
-        "country": "Mexico",
-        "timezone": "America/Ciudad_Juarez"
+      "label": "Mexico, America/Ciudad_Juarez",
+      "timezone": "America/Ciudad_Juarez"
     },
     {
-        "country": "Mexico",
-        "timezone": "America/Hermosillo"
+      "label": "Mexico, America/Hermosillo",
+      "timezone": "America/Hermosillo"
     },
     {
-        "country": "Mexico",
-        "timezone": "America/Matamoros"
+      "label": "Mexico, America/Matamoros",
+      "timezone": "America/Matamoros"
     },
     {
-        "country": "Mexico",
-        "timezone": "America/Mazatlan"
+      "label": "Mexico, America/Mazatlan",
+      "timezone": "America/Mazatlan"
     },
     {
-        "country": "Mexico",
-        "timezone": "America/Merida"
+      "label": "Mexico, America/Merida",
+      "timezone": "America/Merida"
     },
     {
-        "country": "Mexico",
-        "timezone": "America/Mexico_City"
+      "label": "Mexico, America/Mexico_City",
+      "timezone": "America/Mexico_City"
     },
     {
-        "country": "Mexico",
-        "timezone": "America/Monterrey"
+      "label": "Mexico, America/Monterrey",
+      "timezone": "America/Monterrey"
     },
     {
-        "country": "Mexico",
-        "timezone": "America/Ojinaga"
+      "label": "Mexico, America/Ojinaga",
+      "timezone": "America/Ojinaga"
     },
     {
-        "country": "Mexico",
-        "timezone": "America/Tijuana"
+      "label": "Mexico, America/Tijuana",
+      "timezone": "America/Tijuana"
     },
     {
-        "country": "Malaysia",
-        "timezone": "Asia/Kuching"
+      "label": "Malaysia, Asia/Kuching",
+      "timezone": "Asia/Kuching"
     },
     {
-        "country": "Malaysia",
-        "timezone": "Asia/Singapore"
+      "label": "Malaysia, Asia/Singapore",
+      "timezone": "Asia/Singapore"
     },
     {
-        "country": "Mozambique",
-        "timezone": "Africa/Maputo"
+      "label": "Mozambique, Africa/Maputo",
+      "timezone": "Africa/Maputo"
     },
     {
-        "country": "Namibia",
-        "timezone": "Africa/Windhoek"
+      "label": "Namibia, Africa/Windhoek",
+      "timezone": "Africa/Windhoek"
     },
     {
-        "country": "New Caledonia",
-        "timezone": "Pacific/Noumea"
+      "label": "New Caledonia, Pacific/Noumea",
+      "timezone": "Pacific/Noumea"
     },
     {
-        "country": "Niger",
-        "timezone": "Africa/Lagos"
+      "label": "Niger, Africa/Lagos",
+      "timezone": "Africa/Lagos"
     },
     {
-        "country": "Norfolk Island",
-        "timezone": "Pacific/Norfolk"
+      "label": "Norfolk Island, Pacific/Norfolk",
+      "timezone": "Pacific/Norfolk"
     },
     {
-        "country": "Nigeria",
-        "timezone": "Africa/Lagos"
+      "label": "Nigeria, Africa/Lagos",
+      "timezone": "Africa/Lagos"
     },
     {
-        "country": "Nicaragua",
-        "timezone": "America/Managua"
+      "label": "Nicaragua, America/Managua",
+      "timezone": "America/Managua"
     },
     {
-        "country": "Netherlands",
-        "timezone": "Europe/Brussels"
+      "label": "Netherlands, Europe/Brussels",
+      "timezone": "Europe/Brussels"
     },
     {
-        "country": "Norway",
-        "timezone": "Europe/Berlin"
+      "label": "Norway, Europe/Berlin",
+      "timezone": "Europe/Berlin"
     },
     {
-        "country": "Nepal",
-        "timezone": "Asia/Kathmandu"
+      "label": "Nepal, Asia/Kathmandu",
+      "timezone": "Asia/Kathmandu"
     },
     {
-        "country": "Nauru",
-        "timezone": "Pacific/Nauru"
+      "label": "Nauru, Pacific/Nauru",
+      "timezone": "Pacific/Nauru"
     },
     {
-        "country": "Niue",
-        "timezone": "Pacific/Niue"
+      "label": "Niue, Pacific/Niue",
+      "timezone": "Pacific/Niue"
     },
     {
-        "country": "New Zealand",
-        "timezone": "Pacific/Auckland"
+      "label": "New Zealand, Pacific/Auckland",
+      "timezone": "Pacific/Auckland"
     },
     {
-        "country": "New Zealand",
-        "timezone": "Pacific/Chatham"
+      "label": "New Zealand, Pacific/Chatham",
+      "timezone": "Pacific/Chatham"
     },
     {
-        "country": "Oman",
-        "timezone": "Asia/Dubai"
+      "label": "Oman, Asia/Dubai",
+      "timezone": "Asia/Dubai"
     },
     {
-        "country": "Panama",
-        "timezone": "America/Panama"
+      "label": "Panama, America/Panama",
+      "timezone": "America/Panama"
     },
     {
-        "country": "Peru",
-        "timezone": "America/Lima"
+      "label": "Peru, America/Lima",
+      "timezone": "America/Lima"
     },
     {
-        "country": "French Polynesia",
-        "timezone": "Pacific/Gambier"
+      "label": "French Polynesia, Pacific/Gambier",
+      "timezone": "Pacific/Gambier"
     },
     {
-        "country": "French Polynesia",
-        "timezone": "Pacific/Marquesas"
+      "label": "French Polynesia, Pacific/Marquesas",
+      "timezone": "Pacific/Marquesas"
     },
     {
-        "country": "French Polynesia",
-        "timezone": "Pacific/Tahiti"
+      "label": "French Polynesia, Pacific/Tahiti",
+      "timezone": "Pacific/Tahiti"
     },
     {
-        "country": "Papua New Guinea",
-        "timezone": "Pacific/Bougainville"
+      "label": "Papua New Guinea, Pacific/Bougainville",
+      "timezone": "Pacific/Bougainville"
     },
     {
-        "country": "Papua New Guinea",
-        "timezone": "Pacific/Port_Moresby"
+      "label": "Papua New Guinea, Pacific/Port_Moresby",
+      "timezone": "Pacific/Port_Moresby"
     },
     {
-        "country": "Philippines",
-        "timezone": "Asia/Manila"
+      "label": "Philippines, Asia/Manila",
+      "timezone": "Asia/Manila"
     },
     {
-        "country": "Pakistan",
-        "timezone": "Asia/Karachi"
+      "label": "Pakistan, Asia/Karachi",
+      "timezone": "Asia/Karachi"
     },
     {
-        "country": "Poland",
-        "timezone": "Europe/Warsaw"
+      "label": "Poland, Europe/Warsaw",
+      "timezone": "Europe/Warsaw"
     },
     {
-        "country": "Saint Pierre and Miquelon",
-        "timezone": "America/Miquelon"
+      "label": "Saint Pierre and Miquelon, America/Miquelon",
+      "timezone": "America/Miquelon"
     },
     {
-        "country": "Pitcairn",
-        "timezone": "Pacific/Pitcairn"
+      "label": "Pitcairn, Pacific/Pitcairn",
+      "timezone": "Pacific/Pitcairn"
     },
     {
-        "country": "Puerto Rico",
-        "timezone": "America/Puerto_Rico"
+      "label": "Puerto Rico, America/Puerto_Rico",
+      "timezone": "America/Puerto_Rico"
     },
     {
-        "country": "Palestine",
-        "timezone": "Asia/Gaza"
+      "label": "Palestine, Asia/Gaza",
+      "timezone": "Asia/Gaza"
     },
     {
-        "country": "Palestine",
-        "timezone": "Asia/Hebron"
+      "label": "Palestine, Asia/Hebron",
+      "timezone": "Asia/Hebron"
     },
     {
-        "country": "Portugal",
-        "timezone": "Atlantic/Azores"
+      "label": "Portugal, Atlantic/Azores",
+      "timezone": "Atlantic/Azores"
     },
     {
-        "country": "Portugal",
-        "timezone": "Atlantic/Madeira"
+      "label": "Portugal, Atlantic/Madeira",
+      "timezone": "Atlantic/Madeira"
     },
     {
-        "country": "Portugal",
-        "timezone": "Europe/Lisbon"
+      "label": "Portugal, Europe/Lisbon",
+      "timezone": "Europe/Lisbon"
     },
     {
-        "country": "Palau",
-        "timezone": "Pacific/Palau"
+      "label": "Palau, Pacific/Palau",
+      "timezone": "Pacific/Palau"
     },
     {
-        "country": "Paraguay",
-        "timezone": "America/Asuncion"
+      "label": "Paraguay, America/Asuncion",
+      "timezone": "America/Asuncion"
     },
     {
-        "country": "Qatar",
-        "timezone": "Asia/Qatar"
+      "label": "Qatar, Asia/Qatar",
+      "timezone": "Asia/Qatar"
     },
     {
-        "country": "Réunion",
-        "timezone": "Asia/Dubai"
+      "label": "Réunion, Asia/Dubai",
+      "timezone": "Asia/Dubai"
     },
     {
-        "country": "Romania",
-        "timezone": "Europe/Bucharest"
+      "label": "Romania, Europe/Bucharest",
+      "timezone": "Europe/Bucharest"
     },
     {
-        "country": "Serbia",
-        "timezone": "Europe/Belgrade"
+      "label": "Serbia, Europe/Belgrade",
+      "timezone": "Europe/Belgrade"
     },
     {
-        "country": "Russia",
-        "timezone": "Asia/Anadyr"
+      "label": "Russia, Asia/Anadyr",
+      "timezone": "Asia/Anadyr"
     },
     {
-        "country": "Russia",
-        "timezone": "Asia/Barnaul"
+      "label": "Russia, Asia/Barnaul",
+      "timezone": "Asia/Barnaul"
     },
     {
-        "country": "Russia",
-        "timezone": "Asia/Chita"
+      "label": "Russia, Asia/Chita",
+      "timezone": "Asia/Chita"
     },
     {
-        "country": "Russia",
-        "timezone": "Asia/Irkutsk"
+      "label": "Russia, Asia/Irkutsk",
+      "timezone": "Asia/Irkutsk"
     },
     {
-        "country": "Russia",
-        "timezone": "Asia/Kamchatka"
+      "label": "Russia, Asia/Kamchatka",
+      "timezone": "Asia/Kamchatka"
     },
     {
-        "country": "Russia",
-        "timezone": "Asia/Khandyga"
+      "label": "Russia, Asia/Khandyga",
+      "timezone": "Asia/Khandyga"
     },
     {
-        "country": "Russia",
-        "timezone": "Asia/Krasnoyarsk"
+      "label": "Russia, Asia/Krasnoyarsk",
+      "timezone": "Asia/Krasnoyarsk"
     },
     {
-        "country": "Russia",
-        "timezone": "Asia/Magadan"
+      "label": "Russia, Asia/Magadan",
+      "timezone": "Asia/Magadan"
     },
     {
-        "country": "Russia",
-        "timezone": "Asia/Novokuznetsk"
+      "label": "Russia, Asia/Novokuznetsk",
+      "timezone": "Asia/Novokuznetsk"
     },
     {
-        "country": "Russia",
-        "timezone": "Asia/Novosibirsk"
+      "label": "Russia, Asia/Novosibirsk",
+      "timezone": "Asia/Novosibirsk"
     },
     {
-        "country": "Russia",
-        "timezone": "Asia/Omsk"
+      "label": "Russia, Asia/Omsk",
+      "timezone": "Asia/Omsk"
     },
     {
-        "country": "Russia",
-        "timezone": "Asia/Sakhalin"
+      "label": "Russia, Asia/Sakhalin",
+      "timezone": "Asia/Sakhalin"
     },
     {
-        "country": "Russia",
-        "timezone": "Asia/Srednekolymsk"
+      "label": "Russia, Asia/Srednekolymsk",
+      "timezone": "Asia/Srednekolymsk"
     },
     {
-        "country": "Russia",
-        "timezone": "Asia/Tomsk"
+      "label": "Russia, Asia/Tomsk",
+      "timezone": "Asia/Tomsk"
     },
     {
-        "country": "Russia",
-        "timezone": "Asia/Ust-Nera"
+      "label": "Russia, Asia/Ust-Nera",
+      "timezone": "Asia/Ust-Nera"
     },
     {
-        "country": "Russia",
-        "timezone": "Asia/Vladivostok"
+      "label": "Russia, Asia/Vladivostok",
+      "timezone": "Asia/Vladivostok"
     },
     {
-        "country": "Russia",
-        "timezone": "Asia/Yakutsk"
+      "label": "Russia, Asia/Yakutsk",
+      "timezone": "Asia/Yakutsk"
     },
     {
-        "country": "Russia",
-        "timezone": "Asia/Yekaterinburg"
+      "label": "Russia, Asia/Yekaterinburg",
+      "timezone": "Asia/Yekaterinburg"
     },
     {
-        "country": "Russia",
-        "timezone": "Europe/Astrakhan"
+      "label": "Russia, Europe/Astrakhan",
+      "timezone": "Europe/Astrakhan"
     },
     {
-        "country": "Russia",
-        "timezone": "Europe/Kaliningrad"
+      "label": "Russia, Europe/Kaliningrad",
+      "timezone": "Europe/Kaliningrad"
     },
     {
-        "country": "Russia",
-        "timezone": "Europe/Kirov"
+      "label": "Russia, Europe/Kirov",
+      "timezone": "Europe/Kirov"
     },
     {
-        "country": "Russia",
-        "timezone": "Europe/Moscow"
+      "label": "Russia, Europe/Moscow",
+      "timezone": "Europe/Moscow"
     },
     {
-        "country": "Russia",
-        "timezone": "Europe/Samara"
+      "label": "Russia, Europe/Samara",
+      "timezone": "Europe/Samara"
     },
     {
-        "country": "Russia",
-        "timezone": "Europe/Saratov"
+      "label": "Russia, Europe/Saratov",
+      "timezone": "Europe/Saratov"
     },
     {
-        "country": "Russia",
-        "timezone": "Europe/Simferopol"
+      "label": "Russia, Europe/Simferopol",
+      "timezone": "Europe/Simferopol"
     },
     {
-        "country": "Russia",
-        "timezone": "Europe/Ulyanovsk"
+      "label": "Russia, Europe/Ulyanovsk",
+      "timezone": "Europe/Ulyanovsk"
     },
     {
-        "country": "Russia",
-        "timezone": "Europe/Volgograd"
+      "label": "Russia, Europe/Volgograd",
+      "timezone": "Europe/Volgograd"
     },
     {
-        "country": "Rwanda",
-        "timezone": "Africa/Maputo"
+      "label": "Rwanda, Africa/Maputo",
+      "timezone": "Africa/Maputo"
     },
     {
-        "country": "Saudi Arabia",
-        "timezone": "Asia/Riyadh"
+      "label": "Saudi Arabia, Asia/Riyadh",
+      "timezone": "Asia/Riyadh"
     },
     {
-        "country": "Solomon Islands",
-        "timezone": "Pacific/Guadalcanal"
+      "label": "Solomon Islands, Pacific/Guadalcanal",
+      "timezone": "Pacific/Guadalcanal"
     },
     {
-        "country": "Seychelles",
-        "timezone": "Asia/Dubai"
+      "label": "Seychelles, Asia/Dubai",
+      "timezone": "Asia/Dubai"
     },
     {
-        "country": "Sudan",
-        "timezone": "Africa/Khartoum"
+      "label": "Sudan, Africa/Khartoum",
+      "timezone": "Africa/Khartoum"
     },
     {
-        "country": "Sweden",
-        "timezone": "Europe/Berlin"
+      "label": "Sweden, Europe/Berlin",
+      "timezone": "Europe/Berlin"
     },
     {
-        "country": "Singapore",
-        "timezone": "Asia/Singapore"
+      "label": "Singapore, Asia/Singapore",
+      "timezone": "Asia/Singapore"
     },
     {
-        "country": "Saint Helena, Ascension and Tristan da Cunha",
-        "timezone": "Africa/Abidjan"
+      "label": "Saint Helena, Ascension and Tristan da Cunha, Africa/Abidjan",
+      "timezone": "Africa/Abidjan"
     },
     {
-        "country": "Slovenia",
-        "timezone": "Europe/Belgrade"
+      "label": "Slovenia, Europe/Belgrade",
+      "timezone": "Europe/Belgrade"
     },
     {
-        "country": "Svalbard and Jan Mayen",
-        "timezone": "Europe/Berlin"
+      "label": "Svalbard and Jan Mayen, Europe/Berlin",
+      "timezone": "Europe/Berlin"
     },
     {
-        "country": "Slovakia",
-        "timezone": "Europe/Prague"
+      "label": "Slovakia, Europe/Prague",
+      "timezone": "Europe/Prague"
     },
     {
-        "country": "Sierra Leone",
-        "timezone": "Africa/Abidjan"
+      "label": "Sierra Leone, Africa/Abidjan",
+      "timezone": "Africa/Abidjan"
     },
     {
-        "country": "San Marino",
-        "timezone": "Europe/Rome"
+      "label": "San Marino, Europe/Rome",
+      "timezone": "Europe/Rome"
     },
     {
-        "country": "Senegal",
-        "timezone": "Africa/Abidjan"
+      "label": "Senegal, Africa/Abidjan",
+      "timezone": "Africa/Abidjan"
     },
     {
-        "country": "Somalia",
-        "timezone": "Africa/Nairobi"
+      "label": "Somalia, Africa/Nairobi",
+      "timezone": "Africa/Nairobi"
     },
     {
-        "country": "Suriname",
-        "timezone": "America/Paramaribo"
+      "label": "Suriname, America/Paramaribo",
+      "timezone": "America/Paramaribo"
     },
     {
-        "country": "South Sudan",
-        "timezone": "Africa/Juba"
+      "label": "South Sudan, Africa/Juba",
+      "timezone": "Africa/Juba"
     },
     {
-        "country": "Sao Tome and Principe",
-        "timezone": "Africa/Sao_Tome"
+      "label": "Sao Tome and Principe, Africa/Sao_Tome",
+      "timezone": "Africa/Sao_Tome"
     },
     {
-        "country": "El Salvador",
-        "timezone": "America/El_Salvador"
+      "label": "El Salvador, America/El_Salvador",
+      "timezone": "America/El_Salvador"
     },
     {
-        "country": "Sint Maarten",
-        "timezone": "America/Puerto_Rico"
+      "label": "Sint Maarten, America/Puerto_Rico",
+      "timezone": "America/Puerto_Rico"
     },
     {
-        "country": "Syria",
-        "timezone": "Asia/Damascus"
+      "label": "Syria, Asia/Damascus",
+      "timezone": "Asia/Damascus"
     },
     {
-        "country": "Eswatini",
-        "timezone": "Africa/Johannesburg"
+      "label": "Eswatini, Africa/Johannesburg",
+      "timezone": "Africa/Johannesburg"
     },
     {
-        "country": "Turks and Caicos Islands",
-        "timezone": "America/Grand_Turk"
+      "label": "Turks and Caicos Islands, America/Grand_Turk",
+      "timezone": "America/Grand_Turk"
     },
     {
-        "country": "Chad",
-        "timezone": "Africa/Ndjamena"
+      "label": "Chad, Africa/Ndjamena",
+      "timezone": "Africa/Ndjamena"
     },
     {
-        "country": "French Southern Territories",
-        "timezone": "Asia/Dubai"
+      "label": "French Southern Territories, Asia/Dubai",
+      "timezone": "Asia/Dubai"
     },
     {
-        "country": "French Southern Territories",
-        "timezone": "Indian/Maldives"
+      "label": "French Southern Territories, Indian/Maldives",
+      "timezone": "Indian/Maldives"
     },
     {
-        "country": "Togo",
-        "timezone": "Africa/Abidjan"
+      "label": "Togo, Africa/Abidjan",
+      "timezone": "Africa/Abidjan"
     },
     {
-        "country": "Thailand",
-        "timezone": "Asia/Bangkok"
+      "label": "Thailand, Asia/Bangkok",
+      "timezone": "Asia/Bangkok"
     },
     {
-        "country": "Tajikistan",
-        "timezone": "Asia/Dushanbe"
+      "label": "Tajikistan, Asia/Dushanbe",
+      "timezone": "Asia/Dushanbe"
     },
     {
-        "country": "Tokelau",
-        "timezone": "Pacific/Fakaofo"
+      "label": "Tokelau, Pacific/Fakaofo",
+      "timezone": "Pacific/Fakaofo"
     },
     {
-        "country": "Timor-Leste",
-        "timezone": "Asia/Dili"
+      "label": "Timor-Leste, Asia/Dili",
+      "timezone": "Asia/Dili"
     },
     {
-        "country": "Turkmenistan",
-        "timezone": "Asia/Ashgabat"
+      "label": "Turkmenistan, Asia/Ashgabat",
+      "timezone": "Asia/Ashgabat"
     },
     {
-        "country": "Tunisia",
-        "timezone": "Africa/Tunis"
+      "label": "Tunisia, Africa/Tunis",
+      "timezone": "Africa/Tunis"
     },
     {
-        "country": "Tonga",
-        "timezone": "Pacific/Tongatapu"
+      "label": "Tonga, Pacific/Tongatapu",
+      "timezone": "Pacific/Tongatapu"
     },
     {
-        "country": "Türkiye",
-        "timezone": "Europe/Istanbul"
+      "label": "Türkiye, Europe/Istanbul",
+      "timezone": "Europe/Istanbul"
     },
     {
-        "country": "Trinidad and Tobago",
-        "timezone": "America/Puerto_Rico"
+      "label": "Trinidad and Tobago, America/Puerto_Rico",
+      "timezone": "America/Puerto_Rico"
     },
     {
-        "country": "Tuvalu",
-        "timezone": "Pacific/Tarawa"
+      "label": "Tuvalu, Pacific/Tarawa",
+      "timezone": "Pacific/Tarawa"
     },
     {
-        "country": "Taiwan",
-        "timezone": "Asia/Taipei"
+      "label": "Taiwan, Asia/Taipei",
+      "timezone": "Asia/Taipei"
     },
     {
-        "country": "Tanzania",
-        "timezone": "Africa/Nairobi"
+      "label": "Tanzania, Africa/Nairobi",
+      "timezone": "Africa/Nairobi"
     },
     {
-        "country": "Ukraine",
-        "timezone": "Europe/Kyiv"
+      "label": "Ukraine, Europe/Kyiv",
+      "timezone": "Europe/Kyiv"
     },
     {
-        "country": "Ukraine",
-        "timezone": "Europe/Simferopol"
+      "label": "Ukraine, Europe/Simferopol",
+      "timezone": "Europe/Simferopol"
     },
     {
-        "country": "Uganda",
-        "timezone": "Africa/Nairobi"
+      "label": "Uganda, Africa/Nairobi",
+      "timezone": "Africa/Nairobi"
     },
     {
-        "country": "United States Minor Outlying Islands",
-        "timezone": "Pacific/Pago_Pago"
+      "label": "United States Minor Outlying Islands, Pacific/Pago_Pago",
+      "timezone": "Pacific/Pago_Pago"
     },
     {
-        "country": "United States Minor Outlying Islands",
-        "timezone": "Pacific/Tarawa"
+      "label": "United States Minor Outlying Islands, Pacific/Tarawa",
+      "timezone": "Pacific/Tarawa"
     },
     {
-        "country": "United States of America",
-        "timezone": "America/Adak"
+      "label": "United States of America, America/Adak",
+      "timezone": "America/Adak"
     },
     {
-        "country": "United States of America",
-        "timezone": "America/Anchorage"
+      "label": "United States of America, America/Anchorage",
+      "timezone": "America/Anchorage"
     },
     {
-        "country": "United States of America",
-        "timezone": "America/Boise"
+      "label": "United States of America, America/Boise",
+      "timezone": "America/Boise"
     },
     {
-        "country": "United States of America",
-        "timezone": "America/Chicago"
+      "label": "United States of America, America/Chicago",
+      "timezone": "America/Chicago"
     },
     {
-        "country": "United States of America",
-        "timezone": "America/Denver"
+      "label": "United States of America, America/Denver",
+      "timezone": "America/Denver"
     },
     {
-        "country": "United States of America",
-        "timezone": "America/Detroit"
+      "label": "United States of America, America/Detroit",
+      "timezone": "America/Detroit"
     },
     {
-        "country": "United States of America",
-        "timezone": "America/Indiana/Indianapolis"
+      "label": "United States of America, America/Indiana/Indianapolis",
+      "timezone": "America/Indiana/Indianapolis"
     },
     {
-        "country": "United States of America",
-        "timezone": "America/Indiana/Knox"
+      "label": "United States of America, America/Indiana/Knox",
+      "timezone": "America/Indiana/Knox"
     },
     {
-        "country": "United States of America",
-        "timezone": "America/Indiana/Marengo"
+      "label": "United States of America, America/Indiana/Marengo",
+      "timezone": "America/Indiana/Marengo"
     },
     {
-        "country": "United States of America",
-        "timezone": "America/Indiana/Petersburg"
+      "label": "United States of America, America/Indiana/Petersburg",
+      "timezone": "America/Indiana/Petersburg"
     },
     {
-        "country": "United States of America",
-        "timezone": "America/Indiana/Tell_City"
+      "label": "United States of America, America/Indiana/Tell_City",
+      "timezone": "America/Indiana/Tell_City"
     },
     {
-        "country": "United States of America",
-        "timezone": "America/Indiana/Vevay"
+      "label": "United States of America, America/Indiana/Vevay",
+      "timezone": "America/Indiana/Vevay"
     },
     {
-        "country": "United States of America",
-        "timezone": "America/Indiana/Vincennes"
+      "label": "United States of America, America/Indiana/Vincennes",
+      "timezone": "America/Indiana/Vincennes"
     },
     {
-        "country": "United States of America",
-        "timezone": "America/Indiana/Winamac"
+      "label": "United States of America, America/Indiana/Winamac",
+      "timezone": "America/Indiana/Winamac"
     },
     {
-        "country": "United States of America",
-        "timezone": "America/Juneau"
+      "label": "United States of America, America/Juneau",
+      "timezone": "America/Juneau"
     },
     {
-        "country": "United States of America",
-        "timezone": "America/Kentucky/Louisville"
+      "label": "United States of America, America/Kentucky/Louisville",
+      "timezone": "America/Kentucky/Louisville"
     },
     {
-        "country": "United States of America",
-        "timezone": "America/Kentucky/Monticello"
+      "label": "United States of America, America/Kentucky/Monticello",
+      "timezone": "America/Kentucky/Monticello"
     },
     {
-        "country": "United States of America",
-        "timezone": "America/Los_Angeles"
+      "label": "United States of America, America/Los_Angeles",
+      "timezone": "America/Los_Angeles"
     },
     {
-        "country": "United States of America",
-        "timezone": "America/Menominee"
+      "label": "United States of America, America/Menominee",
+      "timezone": "America/Menominee"
     },
     {
-        "country": "United States of America",
-        "timezone": "America/Metlakatla"
+      "label": "United States of America, America/Metlakatla",
+      "timezone": "America/Metlakatla"
     },
     {
-        "country": "United States of America",
-        "timezone": "America/New_York"
+      "label": "United States of America, America/New_York",
+      "timezone": "America/New_York"
     },
     {
-        "country": "United States of America",
-        "timezone": "America/Nome"
+      "label": "United States of America, America/Nome",
+      "timezone": "America/Nome"
     },
     {
-        "country": "United States of America",
-        "timezone": "America/North_Dakota/Beulah"
+      "label": "United States of America, America/North_Dakota/Beulah",
+      "timezone": "America/North_Dakota/Beulah"
     },
     {
-        "country": "United States of America",
-        "timezone": "America/North_Dakota/Center"
+      "label": "United States of America, America/North_Dakota/Center",
+      "timezone": "America/North_Dakota/Center"
     },
     {
-        "country": "United States of America",
-        "timezone": "America/North_Dakota/New_Salem"
+      "label": "United States of America, America/North_Dakota/New_Salem",
+      "timezone": "America/North_Dakota/New_Salem"
     },
     {
-        "country": "United States of America",
-        "timezone": "America/Phoenix"
+      "label": "United States of America, America/Phoenix",
+      "timezone": "America/Phoenix"
     },
     {
-        "country": "United States of America",
-        "timezone": "America/Sitka"
+      "label": "United States of America, America/Sitka",
+      "timezone": "America/Sitka"
     },
     {
-        "country": "United States of America",
-        "timezone": "America/Yakutat"
+      "label": "United States of America, America/Yakutat",
+      "timezone": "America/Yakutat"
     },
     {
-        "country": "United States of America",
-        "timezone": "Pacific/Honolulu"
+      "label": "United States of America, Pacific/Honolulu",
+      "timezone": "Pacific/Honolulu"
     },
     {
-        "country": "Uruguay",
-        "timezone": "America/Montevideo"
+      "label": "Uruguay, America/Montevideo",
+      "timezone": "America/Montevideo"
     },
     {
-        "country": "Uzbekistan",
-        "timezone": "Asia/Samarkand"
+      "label": "Uzbekistan, Asia/Samarkand",
+      "timezone": "Asia/Samarkand"
     },
     {
-        "country": "Uzbekistan",
-        "timezone": "Asia/Tashkent"
+      "label": "Uzbekistan, Asia/Tashkent",
+      "timezone": "Asia/Tashkent"
     },
     {
-        "country": "Holy See",
-        "timezone": "Europe/Rome"
+      "label": "Holy See, Europe/Rome",
+      "timezone": "Europe/Rome"
     },
     {
-        "country": "Saint Vincent and the Grenadines",
-        "timezone": "America/Puerto_Rico"
+      "label": "Saint Vincent and the Grenadines, America/Puerto_Rico",
+      "timezone": "America/Puerto_Rico"
     },
     {
-        "country": "Venezuela",
-        "timezone": "America/Caracas"
+      "label": "Venezuela, America/Caracas",
+      "timezone": "America/Caracas"
     },
     {
-        "country": "Virgin Islands (UK)",
-        "timezone": "America/Puerto_Rico"
+      "label": "Virgin Islands (UK), America/Puerto_Rico",
+      "timezone": "America/Puerto_Rico"
     },
     {
-        "country": "Virgin Islands (US)",
-        "timezone": "America/Puerto_Rico"
+      "label": "Virgin Islands (US), America/Puerto_Rico",
+      "timezone": "America/Puerto_Rico"
     },
     {
-        "country": "Vietnam",
-        "timezone": "Asia/Bangkok"
+      "label": "Vietnam, Asia/Bangkok",
+      "timezone": "Asia/Bangkok"
     },
     {
-        "country": "Vietnam",
-        "timezone": "Asia/Ho_Chi_Minh"
+      "label": "Vietnam, Asia/Ho_Chi_Minh",
+      "timezone": "Asia/Ho_Chi_Minh"
     },
     {
-        "country": "Vanuatu",
-        "timezone": "Pacific/Efate"
+      "label": "Vanuatu, Pacific/Efate",
+      "timezone": "Pacific/Efate"
     },
     {
-        "country": "Wallis and Futuna",
-        "timezone": "Pacific/Tarawa"
+      "label": "Wallis and Futuna, Pacific/Tarawa",
+      "timezone": "Pacific/Tarawa"
     },
     {
-        "country": "Samoa",
-        "timezone": "Pacific/Apia"
+      "label": "Samoa, Pacific/Apia",
+      "timezone": "Pacific/Apia"
     },
     {
-        "country": "Yemen",
-        "timezone": "Asia/Riyadh"
+      "label": "Yemen, Asia/Riyadh",
+      "timezone": "Asia/Riyadh"
     },
     {
-        "country": "Mayotte",
-        "timezone": "Africa/Nairobi"
+      "label": "Mayotte, Africa/Nairobi",
+      "timezone": "Africa/Nairobi"
     },
     {
-        "country": "South Africa",
-        "timezone": "Africa/Johannesburg"
+      "label": "South Africa, Africa/Johannesburg",
+      "timezone": "Africa/Johannesburg"
     },
     {
-        "country": "Zambia",
-        "timezone": "Africa/Maputo"
+      "label": "Zambia, Africa/Maputo",
+      "timezone": "Africa/Maputo"
     },
     {
-        "country": "Zimbabwe",
-        "timezone": "Africa/Maputo"
+      "label": "Zimbabwe, Africa/Maputo",
+      "timezone": "Africa/Maputo"
     }
-]
+  ]

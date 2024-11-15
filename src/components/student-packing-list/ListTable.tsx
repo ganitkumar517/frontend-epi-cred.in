@@ -182,7 +182,7 @@ const ListTable: React.FC<ListTableProps> = ({ items, selectedCategory }) => {
 
 
   return (
-    <div className="mt-4 lg:px-20 md:px-10  px-4 flex flex-col lg:flex-row lg:justify-between lg:gap-0 gap-10 ">
+    <div className="mt-4 lg:px-20 md:px-10  px-4 flex flex-col xl:flex-row lg:justify-between xl:gap-0 gap-10 ">
       <div>
         <div className="flex justify-between items-center py-2">
           <h1 className='text-[20px] text-[#0F0D1C]  px-2'>Your Packing List</h1>

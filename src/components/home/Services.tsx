@@ -249,8 +249,8 @@ export default function Services() {
           </ HandleOnClick>
         </div>
       </div>
-      <div className='xl:hidden lg:hidden md:hidden !text-sm scale-[85%]'>
-        <div className="grid grid-cols-2 gap-4  ">
+      <div className='xl:hidden lg:hidden sm:hidden !text-sm scale-[85%]'>
+        <div className="grid grid-cols-2 gap-5  ">
           <HandleOnClick route="Abroad Education Loan">
             <div className="rounded-2xl    relative h-[200px] max-w-[180px] py-6 px-10 hover:scale-105 transition-custom hover:shadow-large" style={{ background: 'linear-gradient(180deg, #B568C8 0%, #7D271B 100%)' }}>
               <div className="flex flex-col justify-between h-full w-full">

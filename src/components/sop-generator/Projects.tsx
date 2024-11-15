@@ -125,7 +125,7 @@ const Projects = ({ onNext, onPrevious, setData, data }: { onNext: () => void; o
               className="shin bg-white border-gradient p-2 w-full sm:w-[180px] rounded-lg text-gradient font-bold hover:scale-105 transition-custom"
               onClick={onPrevious}
             >
-              <div className="text-gradient">Previous</div>
+              <div className="text-gradient">Back</div>
             </button>
             <button
               type="submit"

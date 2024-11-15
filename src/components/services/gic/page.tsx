@@ -60,7 +60,7 @@ const page = () => {
                     <StepGic />
                     <GicWorking />
                     <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="GIC (Canada)!" isLoading={isLoading} />
-                    <FAQ />
+                    <FAQ topic='services/gic' />
                 </div>
                 <Footer />
             </Nav>

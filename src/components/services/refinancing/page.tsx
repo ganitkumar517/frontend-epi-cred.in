@@ -74,7 +74,7 @@ export default function page() {
                     />
                     <BalanceTransfer />
                     <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Refinancing (Balance Transfer)!" isLoading={isLoading} />
-                    <FAQ />
+                    <FAQ topic='services/refinancing' />
                 </div>
                 <Footer />
             </Nav>

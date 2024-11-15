@@ -58,7 +58,7 @@ const page = () => {
           <FeaturesDomesticLoan />
           <HowToFind />
           <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Domestic Education Loan!" isLoading={isLoading} />
-          <FAQ />
+          <FAQ topic='services/domestic-loan' />
           <ReadyApply />
         </div>
         <Footer />

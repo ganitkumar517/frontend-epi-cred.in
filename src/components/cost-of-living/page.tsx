@@ -9,9 +9,9 @@ export default function page() {
         <div>
             <Nav>
 
-            <CoastOfLiving />
-            <FAQ/>
-            <Footer/>
+                <CoastOfLiving />
+                <FAQ topic='living-calculator' />
+                <Footer />
             </Nav>
         </div>
     )

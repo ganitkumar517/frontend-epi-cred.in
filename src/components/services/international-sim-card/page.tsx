@@ -62,7 +62,7 @@ const page = () => {
           <OurPartners />
           <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="International Sim Card!" isLoading={isLoading} />
           <Review />
-          <FAQ />
+          <FAQ topic='services/international-sim-card' />
         </div>
         <Footer />
       </Nav>

@@ -41,7 +41,7 @@ const AccommodationCard: React.FC<AccommodationCardProps> = ({
 }) => (
   <div
     className={`border ${selected ? "border-gradient" : "border-[#E6E6E6]"
-      } rounded-10 p-2 md:w-52 sm:w-60 w-72  text-center flex justify-between flex-col shrink-0 py-3 relative cursor-pointer overflow-hidden`}
+      } rounded-10 p-2 md:w-52 sm:w-60 w-60  text-center flex justify-between flex-col shrink-0 py-3 relative cursor-pointer overflow-hidden`}
     onClick={
       title === "Shared Apartments" || title === "Private Apartments"
         ? () => { }

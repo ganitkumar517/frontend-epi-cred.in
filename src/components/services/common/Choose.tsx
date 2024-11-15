@@ -26,7 +26,7 @@ const Choose: React.FC<ChooseProps> = ({ cardData, heading, paragraph, highlight
     >
       <p className='text-xl text-[#3A3A3A] text-center py-4 font-semibold'>{card.title}</p>
       <Image src={card.imageSrc} alt={card.title} width={100} height={100} />
-      <p className='text-base text-[#3A3A3A] py-3 text-center'>{card.description}</p>
+      <p className='text-base text-[#3A3A3A] py-3 text-justify'>{card.description}</p>
     </div>
   )
   const responsive = {

@@ -23,24 +23,21 @@ export default function page() {
 
 
   return (
-    <div >
-      <Nav>
-        <div className='home-page'>
-          <LandingPage />
-          <HowItWorks />
-          <DreamDestination />
-          <OurLoanPartners />
-          <ImpactNumbers />
-          <OurTools />
-          <StudentStories />
-          <Services />
-          <FAQ topic='home-page' />
-          <BookSession />
-          <ReferPage />
-        </div>
-        <Footer />
-      </Nav >
-    </div >
-
+    <Nav>
+      <div className='home-page'>
+        <LandingPage />
+        <HowItWorks />
+        <DreamDestination />
+        <OurLoanPartners />
+        <ImpactNumbers />
+        <OurTools />
+        <StudentStories />
+        <Services />
+        <FAQ topic='home-page' />
+        <BookSession />
+        <ReferPage />
+      </div>
+      <Footer />
+    </Nav >
   )
 }

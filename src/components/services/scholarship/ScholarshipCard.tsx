@@ -19,9 +19,8 @@ interface ScholarshipCardProps {
 const ScholarshipCard: React.FC<ScholarshipCardProps> = ({ selectedFilters, onFilterRemove, scholarships, isLoading }) => {
   const router = useRouter();
 
-  // Pagination state
   const [currentPage, setCurrentPage] = useState(1);
-  const scholarshipsPerPage = 10; // Number of scholarships per page
+  const scholarshipsPerPage = 10; 
 
   // Calculate the number of pages
   const pageCount = Math.ceil(scholarships.length / scholarshipsPerPage);
@@ -76,7 +75,7 @@ const ScholarshipCard: React.FC<ScholarshipCardProps> = ({ selectedFilters, onFi
               className="md:w-[380px] w-[280px] h-[36px] p-2 lg:p-[6px_196px_6px_20px] gap-0 rounded-[8px_0px_45px_0px] shadow-[0px_8px_32px_0px_rgba(0,0,0,0.08)]"
               style={{ background: 'linear-gradient(89.66deg, #AE8625 0.27%, #F7EF8A 28.8%, #D2AC47 82.48%, #EDC967 112.98%)' }}
             >
-              <p className='text-[#3A3A3A] text-base font-semibold'>Provided by University</p>
+              <p className='text-[#3A3A3A] text-base font-semibold whitespace-nowrap'>Provided by University</p>
             </div>
 
             <div className="sm:p-6 p-4 flex flex-col justify-between ">

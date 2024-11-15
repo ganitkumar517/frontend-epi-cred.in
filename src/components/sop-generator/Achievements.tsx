@@ -56,7 +56,7 @@ const Achievements = ({ data, setAchievementDetails }: { data: any, setAchieveme
         </ul>
       )}
 
-      <div className="flex gap-3 mb-4">
+      <div className="flex gap-3 mb-4 pt-3">
         <input
           type="text"
           value={inputValue}
@@ -65,10 +65,10 @@ const Achievements = ({ data, setAchievementDetails }: { data: any, setAchieveme
           className="p-2 w-[750px] h-[50px] border border-[#E6E6E6] rounded-xl "
 
         />
-        <Image
+        {/* <Image
           src={Delete}
           alt="delete"
-        />
+        /> */}
       </div>
       <button
         onClick={addSkill}

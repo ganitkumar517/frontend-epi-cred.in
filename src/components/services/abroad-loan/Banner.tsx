@@ -37,11 +37,6 @@ export default function Banner() {
             />
           </div>
         </div>
-        <div className="hidden lg:block">
-          <button className="shin bg-custom-effect p-3 px-9 rounded-10 mt-24 text-white font-bold   hover:scale-105 transition-custom" >
-            Explore Best Loan Offers
-          </button>
-        </div>
       </div>
       <div className="flex justify-center">
         <Image
@@ -57,9 +52,7 @@ export default function Banner() {
             "
         />
       </div>
-      <button className="lg:hidden shin bg-custom-effect p-3 px-9 rounded-10 mt-16 text-white font-bold   hover:scale-105 transition-custom" >
-        Explore Best Loan Offers
-      </button>
+     
     </div>
 
   );

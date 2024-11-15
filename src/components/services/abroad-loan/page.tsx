@@ -61,7 +61,7 @@ const page = () => {
           <KeyFeatures />
           <SpecialBenefits />
           <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Abroad Loan!" isLoading={isLoading} />
-          <FAQ />
+          <FAQ topic='services/abroad-loan' />
           <ReadyApply />
         </div>
         <Footer />

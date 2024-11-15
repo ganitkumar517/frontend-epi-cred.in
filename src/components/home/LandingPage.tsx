@@ -9,7 +9,7 @@ import ContactFormDialog from '../common/ContactFormDialog';
 export default function LandingPage() {
 
   return (
-    <div className="h-auto lg:h-[503px] px:1 lg:px-8 lg:pl-28 lg:pr-14 md:px-6 flex flex-col lg:flex-row justify-between items-center lg:mt-16 mt-14">
+    <div className="h-auto lg:h-[503px] px:2 lg:px-8 lg:pl-28 lg:pr-14 md:px-6 flex flex-col lg:flex-row justify-between items-center lg:mt-16 mt-14">
       <div className="lg:text-left mb-8 lg:mb-0">
         <div className='font-bold text-2xl sm:text-2xl md:text-3xl xl:text-5xl lg:text-2xl text-[#091E42]  '>
           Fund your study abroad dream {" "}

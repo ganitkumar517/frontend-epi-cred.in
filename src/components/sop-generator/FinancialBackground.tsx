@@ -85,7 +85,7 @@ const FinancialBackground = ({ onNext, onPrevious, setData, data }: { onNext: ()
               className="shin bg-white border-gradient p-2 w-full md:w-[180px] rounded-10 text-linear-gradient font-bold hover:scale-105 transition-custom"
               onClick={onPrevious}
             >
-              <div className="text-gradient">Previous</div>
+              <div className="text-gradient">Back</div>
             </button>
             <button
               type="submit"

@@ -28,7 +28,7 @@ const FAQAccordion: React.FC<FAQAccordion> = ({ data }) => {
   }, [data]);
 
   return (
-    <div className="flex flex-col gap-7 w-full px-4 md:px-24">
+    <div className="flex flex-col gap-7 w-full  ">
       {data?.map((item: Faq, index: number) => (
         <Accordion
           disableGutters
@@ -37,18 +37,18 @@ const FAQAccordion: React.FC<FAQAccordion> = ({ data }) => {
           key={index}
           expanded={expanded === `panel${index}`}
           onChange={handleChange(`panel${index}`)}
-          className={`px-4 py-[7px] border-b border-secondary-50   w-full`}
+          className={`px-4 py-[4px] border border-secondary-50   w-full`}
         >
           <AccordionSummary
             aria-controls={`panel${index}bh-content`}
             id={`panel${index}bh-header`}
             sx={{
-              borderBottom: expanded === `panel${index}` ? '' : 'none',
+              borderBottom: expanded === `panel${index}` ? '1px solid #e6e6e6' : 'none',
               display: 'flex',
-              alignItems: 'center',
+              alignItems: 'start',
               justifyContent: 'space-between',
             }}
-            className=' '
+            className='border border-secondary-50'
           >
             <Typography
               className={`${expanded === `panel${index}` ? "!font-bold" : "font-normal"} text-[#3A3A3A] text-[22px] !font-sarabun`}

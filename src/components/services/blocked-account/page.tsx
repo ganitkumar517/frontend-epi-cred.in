@@ -64,7 +64,7 @@ const page = () => {
                     <WhyUsBlocked />
                     <StepBlocked />
                     <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Block Account (Germany)!" isLoading={isLoading} />
-                    <FAQ />
+                    <FAQ topic='services/blocked-account' />
                 </div>
                 <Footer />
             </Nav>

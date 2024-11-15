@@ -174,7 +174,7 @@ const Page = () => {
                             isLoading={isLoadingScholarships}
                         />
                     </div>
-                    <FAQ />
+                    <FAQ topic='services/scholarship' />
                     <Services handleSubmitToggle={handleSubmitToggle} title="Scholarship" isLoading={isLoading} />
                 </div>
                 <Footer />

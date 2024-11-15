@@ -9,12 +9,12 @@ export default function page() {
     return (
         <Nav>
             <div className='home-page'>
-            <Banner title={<>Currency Converter</>}
-                        description={<>Convert currencies for accurate international transactions.</>}
-                        imageSrc="/services/currency-converter.svg"
-                    />
+                <Banner title={<>Currency Converter</>}
+                    description={<>Convert currencies for accurate international transactions.</>}
+                    imageSrc="/services/currency-converter.svg"
+                />
                 <CurrencyConverter />
-                <FAQ />
+                <FAQ topic='currency-converter' />
             </div>
             <Footer />
         </Nav>

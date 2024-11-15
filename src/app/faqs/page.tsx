@@ -5,6 +5,7 @@ import { faqCategory } from '../../constants/homeConstant';
 import FAQAccordions from './FAQAccordians';
 import Nav from '@/components/common/Nav';
 import { useGetFaqsMutation } from '@/store/api/homeApi';
+import Image from 'next/image';
 
 
 const page = () => {
@@ -15,7 +16,7 @@ const page = () => {
 
     useEffect(() => {
         (async () => {
-            const res = await getFaqs({ category: selectFaqCategories })
+            const res = await getFaqs({ category: selectFaqCategories, forTopic: 'home-page' })
             setFaqs(res?.data?.data)
         })()
     }, [selectFaqCategories])
@@ -32,7 +33,7 @@ const page = () => {
                 </div>
 
                 <div className="xl:px-14 lg:px-14 px-2.5 xl:text-xl lg:text-xl text-base flex flex-col gap-10 justify-center">
-                    <div className="flex  justify-between md:justify-evenly gap-7 overflow-auto h-[48px]  ">
+                    <div className="flex  justify-between md:justify-evenly gap-7 overflow-auto h-[48px] py-0.5  ">
                         {faqCategory.map((ele, index) => (
                             <div
                                 key={index}
@@ -46,8 +47,15 @@ const page = () => {
                             </div>
                         ))}
                     </div>
-                    <div className='w-full flex items-center justify-center '>
+                    <div className='w-full flex flex-col lg:flex-row lg:items-start items-center justify-center'>
+                        <div className='flex flex-col justify-center items-center lg:w-1/2 lg:order-1 order-2 '>
+                        <p className='text-gradient text-sm sm:text-xl whitespace-nowrap'>Still have doubts? Scan this QR to reach us.</p>
+                        <Image src='/tools/faq.gif.gif' alt="faq-gif" width={500} height={512}/>
+                        </div>
+                        <div className='lg:w-1/2 lg:order-2 order-1 py-6 lg:py-0'>
+
                         <FAQAccordions data={faqs} />
+                        </div>
                     </div>
                 </div>
             </div>

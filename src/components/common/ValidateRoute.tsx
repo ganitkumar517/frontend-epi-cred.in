@@ -65,7 +65,7 @@ const ValidateRoute = ({ children }: { children: React.ReactNode }) => {
     }
 
     // Render children if everything is valid
-    return <div>{children}</div>;
+    return children;
 };
 
 export default ValidateRoute;

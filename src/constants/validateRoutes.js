@@ -12,8 +12,7 @@ export const validateRoutes = [
     "GIC/Block Account/Bank Account",
     "Forums",
 
-    "University Compare Tool",
-    "Admit Predictor",
+    "University Compare",
     "Scholarship Predictor",
     "SOP Review",
     "International Sim Card & Internet Rates",

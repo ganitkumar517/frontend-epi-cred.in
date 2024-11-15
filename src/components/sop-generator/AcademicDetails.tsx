@@ -8,7 +8,19 @@ const validationSchema = Yup.object({
   highestEducation: Yup.string().required('Highest Education is required'),
   fieldOfStudy: Yup.string().required('Field of Study is required'),
   university: Yup.string().required('University/College Name is required'),
-  gpa: Yup.number().required('GPA is required').min(0, 'GPA must be a positive number').max(4, 'GPA cannot exceed 4'),
+  gpa: Yup.number()
+  .when('gradingScale', {
+    is: 'Out of 4',
+    then: (schema) => schema.min(0).max(4).required('GPA is required'),
+  })
+  .when('gradingScale', {
+    is: 'Out of 10',
+    then: (schema) => schema.min(0).max(10).required('GPA is required'),
+  })
+  .when('gradingScale', {
+    is: 'Percentage',
+    then: (schema) => schema.min(0).max(100).required('Percentage is required'),
+  }),
 });
 
 const AcademicDetails = ({ onNext, onPrevious, setData, data }: { onNext: () => void, onPrevious: () => void, setData: any, data: any }) => {
@@ -19,6 +31,7 @@ const AcademicDetails = ({ onNext, onPrevious, setData, data }: { onNext: () => 
       fieldOfStudy: data?.AcademicDetails?.fieldOfStudy || '',
       relevantCourses: data?.AcademicDetails?.relevantCourses || '',
       university: data?.AcademicDetails?.university || '',
+      gradingScale: data?.AcademicDetails?.gradingScale || '',
       gpa: data?.AcademicDetails?.gpa || '',
     },
     validationSchema,
@@ -71,15 +84,47 @@ const AcademicDetails = ({ onNext, onPrevious, setData, data }: { onNext: () => 
                 helperText={formik.touched.fieldOfStudy && formik.errors.fieldOfStudy as string}
               />
             </div>
-            <div className="h-20">
-              <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Relevant Courses</label>
-              <TextField
+            
+            <FormControl fullWidth error={formik.touched.gradingScale && Boolean(formik.errors.gradingScale)} className="h-20">
+              <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Grading Scale<span className="text-red-700">*</span></label>
+              <Select
                 className="w-full"
-                placeholder="Relevant Courses"
-                variant="outlined"
-                {...formik.getFieldProps('relevantCourses')}
-              />
+                {...formik.getFieldProps('gradingScale')}
+                value={formik.values.gradingScale || 'select'}
+              >
+                <MenuItem value="select" disabled>Select Grading Scale</MenuItem>
+                <MenuItem value="Out of 4">Out of 4</MenuItem>
+                <MenuItem value="Out of 10">Out of 10</MenuItem>
+                <MenuItem value="Percentage">Percentage</MenuItem>
+              </Select>
+              <FormHelperText>
+  {formik.touched.gradingScale && typeof formik.errors.gradingScale === 'string' ? formik.errors.gradingScale : ''}
+</FormHelperText>
+            </FormControl>
+            <div className='lg:hidden block'>
+            {formik.values.gradingScale && (
+              <div className="h-20">
+                <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">{formik.values.gradingScale === 'Percentage' ? 'Percentage' : 'GPA'}<span className="text-red-700">*</span></label>
+                <TextField
+                  placeholder={formik.values.gradingScale === 'Percentage' ? 'Enter Percentage' : 'Enter GPA'}
+                  className="w-full"
+                  variant="outlined"
+                  {...formik.getFieldProps('gpa')}
+                  error={formik.touched.gpa && Boolean(formik.errors.gpa)}
+                  helperText={formik.touched.gpa ? formik.errors.gpa?.toString() : ''}
+                  type="number"
+                  inputProps={{
+                    step: '0.01',
+                    min: formik.values.gradingScale === 'Percentage' ? '0' : '0',
+                    max: formik.values.gradingScale === 'Out of 4' ? '4' : formik.values.gradingScale === 'Out of 10' ? '10' : '100',
+                  }}
+                />
+              </div>
+            )}
+
             </div>
+           
+           
           </div>
 
           <div className="flex flex-col gap-6 py-4 w-full lg:w-[350px]">
@@ -94,18 +139,37 @@ const AcademicDetails = ({ onNext, onPrevious, setData, data }: { onNext: () => 
                 helperText={formik.touched.university && formik.errors.university as string}
               />
             </div>
-            <div className="h-20">
-              <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">GPA<span className="text-red-700">*</span></label>
+           
+             <div className="h-20">
+              <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Relevant Courses</label>
               <TextField
-                placeholder="GPA"
                 className="w-full"
+                placeholder="Relevant Courses"
                 variant="outlined"
-                {...formik.getFieldProps('gpa')}
-                error={formik.touched.gpa && Boolean(formik.errors.gpa)}
-                helperText={formik.touched.gpa && formik.errors.gpa as string}
-                type="number"
-                inputProps={{ step: '0.01', min: '0', max: '4' }}
+                {...formik.getFieldProps('relevantCourses')}
               />
+            </div>
+            <div className='hidden lg:block'>
+            {formik.values.gradingScale && (
+              <div className="h-20">
+                <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">{formik.values.gradingScale === 'Percentage' ? 'Percentage' : 'GPA'}<span className="text-red-700">*</span></label>
+                <TextField
+                  placeholder={formik.values.gradingScale === 'Percentage' ? 'Enter Percentage' : 'Enter GPA'}
+                  className="w-full"
+                  variant="outlined"
+                  {...formik.getFieldProps('gpa')}
+                  error={formik.touched.gpa && Boolean(formik.errors.gpa)}
+                  helperText={formik.touched.gpa ? formik.errors.gpa?.toString() : ''}
+                  type="number"
+                  inputProps={{
+                    step: '0.01',
+                    min: formik.values.gradingScale === 'Percentage' ? '0' : '0',
+                    max: formik.values.gradingScale === 'Out of 4' ? '4' : formik.values.gradingScale === 'Out of 10' ? '10' : '100',
+                  }}
+                />
+              </div>
+            )}
+
             </div>
           </div>
         </div>

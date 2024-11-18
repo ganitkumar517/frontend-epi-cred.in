@@ -66,12 +66,23 @@ const ContactFormDialog = ({ children }: { children: React.ReactNode }) => {
         },
     });
 
+    // const renderMenuItem = (currency: any) => (
+    //     <MenuItem key={currency.code} value={currency.countryCode}>
+    //         <img
+    //             src={`https://flagsapi.com/${currency.code.toUpperCase()}/flat/24.png`}
+    //             alt={`${currency.countryCode} flag`}
+    //             style={{ marginRight: "10px", width: "24px", height: "24px" }}
+               
+    //         />
+    //         {currency.countryCode}
+    //     </MenuItem>
+    // );
     const renderMenuItem = (currency: any) => (
         <MenuItem key={currency.code} value={currency.countryCode}>
             <img
                 src={`https://flagsapi.com/${currency.code.toUpperCase()}/flat/24.png`}
                 alt={`${currency.countryCode} flag`}
-                style={{ marginRight: "10px", width: "24px", height: "24px" }}
+                className="mr-0.5 sm:mr-4 xs:mr-1.5  w-6 h-6"
             />
             {currency.countryCode}
         </MenuItem>
@@ -114,7 +125,7 @@ const ContactFormDialog = ({ children }: { children: React.ReactNode }) => {
                                         name="countryCode"
                                         value={formikPersonal.values.countryCode}
                                         onChange={formikPersonal.handleChange}
-                                        className='w-36'
+                                        className='sm:w-36 w-48 xs:w-40 '
                                         error={formikPersonal.touched.countryCode && Boolean(formikPersonal.errors.countryCode)}
                                     >
                                         {currencies.map(renderMenuItem)}

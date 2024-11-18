@@ -26,8 +26,8 @@ const CreditCardNeed = () => {
 
     return (
         <div className='flex flex-col justify-center items-center pt-8 text-center px-4'>
-            <h1 className='text-3xl text-[#3A3A3A] py-4 font-bold'>Why Do You Need a <span className='text-gradient'>Credit Card </span> in the U.S. ?</h1>
-            <p className='text-xl text-[#3A3A3A]'>A credit card helps you in doing multiple functions in U.S. -</p>
+            <h1 className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold'>Why Do You Need a <span className='text-gradient'>Credit Card </span> in the U.S. ?</h1>
+            <p className='md:text-xl text-base text-[#3A3A3A]'>A credit card helps you in doing multiple functions in U.S. -</p>
             <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 py-10 '>
                 {cardData.map((card, index) => (
                     <div

@@ -59,8 +59,7 @@ const ServicesForm: React.FC<ServicesFormProps> = ({ handleSubmitToggle, title, 
                 <img
                     src={`https://flagsapi.com/${currency.code.toUpperCase()}/flat/24.png`}
                     alt={`${currency.countryCode} flag`}
-                    className="lg:mr-2.5 mr-1"
-                    style={{ width: "24px", height: "24px" }}
+                   className='mr-0.5 sm:mr-4 xs:mr-1.5 lg:mr-1.5 xl:mr-4  w-6 h-6'
                 />
                 {currency.countryCode}
             </div>
@@ -68,7 +67,7 @@ const ServicesForm: React.FC<ServicesFormProps> = ({ handleSubmitToggle, title, 
     );
 
     return (
-        <div className='max-w-[514px] p-10 bg-white lg:rounded-xl lg:shadow-lg xl:rounded-xl xl:shadow-lg xl:border xl:border-[#E6E6E6] lg:border lg:border-[#E6E6E6]'>
+        <div className='max-w-[514px] sm:p-10 lg:p-6 xl:p-10 p-2 bg-white lg:rounded-xl lg:shadow-lg xl:rounded-xl xl:shadow-lg xl:border xl:border-[#E6E6E6] lg:border lg:border-[#E6E6E6]'>
             <div className='text-center text-3xl'>
                 <span className='font-bold text-2xl lg:text-4xl relative text-[#3A3A3A]'>
                     Fill this form to apply for

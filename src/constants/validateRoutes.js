@@ -4,7 +4,7 @@ export const validateRoutes = [
     "Scholarships",
     "Credit Card",
     "Forex Card",
-    "Flight Tickets",
+    "Services/Flight Tickets",
     "Insurance",
     "Forex Transfers",
     "Sim Card",
@@ -15,7 +15,6 @@ export const validateRoutes = [
     "University Compare",
     "Scholarship Predictor",
     "SOP Review",
-    "International Sim Card & Internet Rates",
     "Study Visa Fee Calculator",
     "Health Insurance Comparison",
     "Abroad Education Loan",
@@ -63,5 +62,8 @@ export const validateRoutes = [
     "Education Loan for PG/Masters/MBA",
     "Education Loan for PG Diploma",
     "Terms & Conditions",
+    "visa fee calculator",
+    "international sim cards & internet rates",
+    "health insurance compare"
 ];
 

@@ -11,7 +11,8 @@ export const validateRoutes = [
     "Accommodations",
     "GIC/Block Account/Bank Account",
     "Forums",
-
+    "admit predictor",
+    "scholarship predictor",
     "University Compare",
     "Scholarship Predictor",
     "SOP Review",

@@ -1,11 +1,11 @@
 'use client'
-import OtpMobile from '@/components/auth/OtpMobile'
+import VerifyDetails from '@/components/auth/VerifyDetails'
 import React from 'react'
 
 export default function page() {
   return (
     <div>
-    <OtpMobile/>  
+      <VerifyDetails />
     </div>
   )
 }

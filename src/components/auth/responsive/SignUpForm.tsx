@@ -18,6 +18,7 @@ import Image from "next/image";
 import { useReferUserMutation, useSignupMutation } from "../../../store/api/authApi";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
+import OtpResponsiveCustom from "./OtpResponsiveCustom";
 
 const SignupSchema = Yup.object().shape({
     name: Yup.string()
@@ -44,6 +45,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ setType }) => {
     const [signup, { isLoading }] = useSignupMutation();
     const [postRefer] = useReferUserMutation()
     const router = useRouter();
+    const [isOtpStep, setIsOtpStep] = useState(false); 
 
     const formik = useFormik({
         initialValues: {
@@ -107,6 +109,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ setType }) => {
                 onSubmit={formik.handleSubmit}
                 className="h-screen overflow-scroll scroll-hide flex flex-col justify-center items-center"
             >
+                {!isOtpStep ?
                 <div className="flex flex-col gap-6 scale-75">
                     <div className="flex flex-col gap-6 text-center">
                         <div className="text-[#525252] flex flex-col gap-3">
@@ -242,13 +245,19 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ setType }) => {
                     </Grid>
                     <button
                         className="py-3 bg-custom-effect text-white w-full rounded-lg font-bold"
-                        type="submit"
+                        onClick={()=> setIsOtpStep(true)}
                         color="primary"
                         disabled={isLoading}
                     >
                         {isLoading ? <>Loading...</> : <>SIGN UP</>}
                     </button>
                 </div>
+                 :
+                 <div className="">
+         
+                   <OtpResponsiveCustom/>
+                 </div>
+}
             </form>
         </div>
     );

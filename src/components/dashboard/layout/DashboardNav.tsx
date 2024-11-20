@@ -19,6 +19,11 @@ export default function DashboardNav() {
     const [open, setOpen] = useState<boolean | null>(false);
     const { data: profileData, isLoading } = useGetUserProfileDetailQuery(null);
 
+    useEffect(() => {
+        if (profileData !== undefined && (!profileData?.isPhoneverified || !profileData?.isEmailverified)) {
+            window.location.href = `/verify?userId=${profileData?._id}&isPhoneverified=${profileData?.isPhoneverified}&isEmailverified=${profileData?.isEmailverified}`
+        }
+    }, [profileData])
 
     const handleProfileMouseEnter = (event: React.MouseEvent<HTMLElement>) => {
         setAnchorEl(event.currentTarget);

@@ -20,9 +20,9 @@ const HowToFind = () => {
         <Image
           src={HowToFinds}
           alt="How to find domestic education loan"
-          width={800} // Width scales for smaller screens
-          height={300} // Adjust height proportionally
-          className='w-full h-auto'
+          width={800} 
+          height={300} 
+          className='w-full h-auto md:scale-125 scale-100'
         />
       </div>
     </div>

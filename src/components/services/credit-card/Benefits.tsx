@@ -115,8 +115,8 @@ const Benefits = () => {
     ));
     return (
         <div className='flex flex-col justify-center items-center pt-8 px-4'>
-            <h1 className='text-3xl text-[#3A3A3A] py-4 font-bold text-center'>Benefits of <span className='text-gradient'> Zolve Credit Card</span></h1>
-            <p className='text-xl text-[#3A3A3A] px-0 md:px-10 lg:px-36 text-justify'>
+            <h1 className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center'>Benefits of <span className='text-gradient'> Zolve Credit Card</span></h1>
+            <p className='md:text-xl text-base text-[#3A3A3A] px-0 md:px-10 lg:px-36 text-justify'>
                 The Zolve credit card through EpiCred offers ample benefits for students planning to study in the U.S. without a U.S. credit score.
             </p>
 

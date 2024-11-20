@@ -34,7 +34,7 @@ const WhyUsFeatures: React.FC<ChooseProps> = ({ cardData, heading, paragraph, hi
             <p className='text-base text-[#02347D] text-center py-4 font-semibold'>
               {card.title}
             </p>
-            <p className='text-sm text-[#DA00FF] text-center '>
+            <p className='text-sm text-[#DA00FF] text-justify px-2 '>
               {card.description}
             </p>
           </div>

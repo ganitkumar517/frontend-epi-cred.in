@@ -25,7 +25,7 @@ export default function Banner() {
   return (
     <div className=" py-10 h-auto lg:h-[503px] px:1 lg:px-20 md:px-6 flex flex-col lg:flex-row justify-between items-center " style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}>
       <div className="lg:text-left mb-8 lg:mb-0 lg:block flex justify-center w-full">
-        <div className='mb-6 text-start font-bold flex flex-col text-2xl sm:text-2xl md:text-3xl xl:text-5xl lg:text-2xl text-[#091E42]  '>
+        <div className='mb-6 text-start font-bold flex flex-col text-xl  xs:text-2xl md:text-3xl xl:text-5xl lg:text-4xl  text-[#091E42]  '>
           Abroad Study Loan without {" "}
           <div>
             <TypeAnimation

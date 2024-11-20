@@ -19,7 +19,7 @@ export default function FAQ({ topic }: { topic: string }) {
     }, [selectFaqCategories])
 
     return (
-        <div className="mt-36 mb-28">
+        <div className="mt-20 mb-28">
             <div className=" lg:mb-20 mb-6 text-center   ">
                 <Heading startText={"Frequently Asked "} endText={"Questions"} />
             </div>

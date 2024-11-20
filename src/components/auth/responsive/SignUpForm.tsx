@@ -45,7 +45,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ setType }) => {
     const [signup, { isLoading }] = useSignupMutation();
     const [postRefer] = useReferUserMutation()
     const router = useRouter();
-    const [isOtpStep, setIsOtpStep] = useState(true);
+    const [isOtpStep, setIsOtpStep] = useState(false);
     const [verifyEmail] = useVerifyEmailMutation();
     const [verifyPhoneNumber] = useVerifyPhoneNumberMutation();
 

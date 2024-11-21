@@ -1,8 +1,9 @@
 import React from 'react'
-import Watch from '../../../public/webinar/watch.svg';
-import Read from '../../../public/webinar/read.svg';
-import Use from '../../../public/webinar/use.svg';
+const Watch = "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/webinar/s1ticzeo8hltwcsnxze1";
+const Read = "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/webinar/l2iew9htpvqcqovuhnl9";
+const Use = 'https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/webinar/r3j1mprok4vo2ks5rjdy';
 import Image from 'next/image';
+import ArrowRightAltIcon from '@mui/icons-material/ArrowRightAlt';
 
 const CheckoutResources = () => {
 
@@ -52,7 +53,7 @@ const CheckoutResources = () => {
                 className="w-[330px] h-[220px]  object-cover"
               />
               <a href={card.link}>
-                <h5 className="text-3xl font-bold tracking-tight text-[#3A3A3A]">{card.title}</h5>
+                <h2 className="text-3xl font-bold tracking-tight text-[#3A3A3A]">{card.title}</h2>
               </a>
               <p className="px-16 font-normal text-sm text-center text-[#3A3A3A]">
                 {card.description}
@@ -62,21 +63,7 @@ const CheckoutResources = () => {
                 className="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-blue-700"
               >
                 {card.readText}
-                <svg
-                  className="rtl:rotate-180 w-3.5 h-3.5 ms-2"
-                  aria-hidden="true"
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 14 10"
-                >
-                  <path
-                    stroke="currentColor"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M1 5h12m0 0L9 1m4 4L9 9"
-                  />
-                </svg>
+                <ArrowRightAltIcon className="rtl:rotate-180 w-3.5 h-3.5 ms-2 text-blue-700" />
               </a>
             </div>
           </div>

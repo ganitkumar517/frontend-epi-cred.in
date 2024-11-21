@@ -1,5 +1,5 @@
 import React from 'react';
-import WebinarPage from '../../../public/webinar/webinar-page.svg';
+const WebinarPage = "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/webinar/l8uoczetufsxu55amp84";
 import Image from 'next/image';
 
 const Webinar = () => {
@@ -15,7 +15,7 @@ const Webinar = () => {
           Educational Loans{' '}
           <span className="text-gradient">Webinar</span>
         </h1>
-        <p className="text-lg sm:text-xl md:text-2xl text-[#969696] text-center px-4 md:px-0">
+        <p className="text-lg sm:text-xl md:text-2xl text-[#4A4A4A] text-center px-4 md:px-0">
           Discover How to Fund Your Dreams Without the Financial Stress
         </p>
         <div className="flex gap-4 mt-10">
@@ -36,6 +36,7 @@ const Webinar = () => {
           alt="webinar"
           height={400}
           width={1240}
+          priority
           className="w-full max-w-[95%] sm:max-w-[80%] lg:max-w-[1240px] flex justify-center items-center mt-6"
         />
       </div>

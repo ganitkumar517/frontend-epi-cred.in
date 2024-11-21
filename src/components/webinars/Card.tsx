@@ -1,6 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
-import Founders from '../../../public/image/Founders.svg';
+const Founders = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1732174571/image/kfj5qatsw01qustxbkhi.svg";
 import { LinkedIn } from '@mui/icons-material';
 
 const Card = () => {

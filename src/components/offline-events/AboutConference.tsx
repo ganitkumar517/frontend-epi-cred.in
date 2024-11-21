@@ -1,7 +1,7 @@
 'use client'
 import Image from 'next/image';
 import React from 'react';
-import AboutImage from '../../../public/image/About-conference.svg';
+const AboutImage = "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/image/y8coxjpza6ofrdoezr97";
 
 export default function AboutConference() {
     return (

@@ -30,10 +30,10 @@ const createPassword: React.FC<ForgotPasswordFormProps> = ({ onBack }) => {
         createPassword({ password: values.newPassword, confirmPassword: values.confirmPassword, token: token }).unwrap()
             .then((res) => {
                 toast.success(res?.message)
-                console.log(res, "this is res")
+               
                 router.push('/auth')
             }).catch((err) => {
-                console.log(err, "this is err")
+               
                 toast.error(err?.data?.message)
             })
     };

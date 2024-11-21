@@ -101,10 +101,10 @@ What are your career goals after completing this program? ${data.careerGoal || "
 
 
     sopGenerator({ data: resultPrompt }).then((res) => {
-      console.log(res, "data")
+     
       setResponseData(res?.data?.data)
     }).catch((err) => {
-      console.log(err, "this is error")
+     
     })
   };
 

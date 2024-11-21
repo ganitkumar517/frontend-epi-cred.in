@@ -107,7 +107,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
         }
       })
       .catch((error) => {
-        console.log(error);
+       
         toast.error(error?.data?.message);
       });
 

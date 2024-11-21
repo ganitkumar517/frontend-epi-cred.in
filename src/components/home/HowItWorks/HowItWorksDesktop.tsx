@@ -103,7 +103,7 @@ const HowItWorksDesktop: React.FC = () => {
               key={index}
               className={`flex flex-col items-center text-center textCheck ${divStyle}`}
             >
-              <Image src={image} alt={alt} width={140} height={170} className={`w-auto h-auto ${activeStep === index + 1 ? "scale-150 transition-custom" : ""} hover:scale-150 transition-custom`} />
+              <Image src={image} alt={alt} width={140} height={170} className={`w-[150px] h-[150px] ${activeStep === index + 1 ? "scale-150 transition-custom" : ""} hover:scale-150 transition-custom`} />
               <p className={`mt-36 text-base font-bold text-transparent bg-clip-text`} style={{ backgroundImage: textGradient }}>{description}</p>
             </div>
           ))}

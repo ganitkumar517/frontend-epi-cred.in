@@ -35,7 +35,7 @@ const Projects = ({ onNext, onPrevious, setData, data }: { onNext: () => void; o
         }))
       }
       onNext()
-      console.log('Form data:', values);
+     
 
     },
   });

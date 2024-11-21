@@ -141,10 +141,10 @@ export default function Wizard() {
       calculateCost({ ...location, ...payload })
         .then((res: any) => {
           setCostData(res?.data);
-          console.log("res", res?.data)
+         
         })
         .catch(({ err }: any) => console.log(err));
-      console.log(payload);
+    
     }
   }, [payload, location]);
 
@@ -153,7 +153,7 @@ export default function Wizard() {
       setActiveStep((prevActiveStep) => prevActiveStep + 1);
     }
     if (activeStep == 6) {
-      console.log("moved to apply for loan");
+     
     }
   };
 

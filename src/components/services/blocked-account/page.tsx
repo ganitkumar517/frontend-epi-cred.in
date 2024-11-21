@@ -25,7 +25,7 @@ const page = () => {
         applyService({ ...values, service: 'blocked-account', number: values.countryCode + values.number })
             .unwrap()
             .then(res => {
-                console.log(res)
+              
                 toast.success('blocked-account service apply successfully!', {
                     style: {
                         marginTop: '80px'

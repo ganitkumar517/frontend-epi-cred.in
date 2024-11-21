@@ -140,11 +140,7 @@ const SessionForm: React.FC = () => {
                             Continue Booking
                         </button>
                     </Box>
-                    <Box className="xl:mt-14 lg:mt-14 mt-10  ">
-                        <div className='text-xs font-sarabun'>
-                            Already have an account? <span className='text-[#0066CC]'>Click here</span>
-                        </div>
-                    </Box>
+                   
                 </Box>
             </Box>
         </div >

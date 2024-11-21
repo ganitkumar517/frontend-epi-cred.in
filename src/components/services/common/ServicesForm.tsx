@@ -145,12 +145,6 @@ const ServicesForm: React.FC<ServicesFormProps> = ({ handleSubmitToggle, title, 
                             {isLoading ? <>loading...</> : <>Submit</>}
                         </button>
                     </Box>
-
-                    <Box className="mt-10">
-                        <div className='text-xs'>
-                            Already have an account? <span className='text-[#0099FF]'>Click here</span>
-                        </div>
-                    </Box>
                 </Box>
             </form>
         </div>

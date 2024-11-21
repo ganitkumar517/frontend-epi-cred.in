@@ -59,7 +59,7 @@ const ContactFormDialog = ({ children }: { children: React.ReactNode }) => {
                 setOpen(false);
                 resetForm();
             })).catch((err => {
-                console.log(err)
+               
             }))
 
             // Add your form submission logic here, such as sending data to an API.

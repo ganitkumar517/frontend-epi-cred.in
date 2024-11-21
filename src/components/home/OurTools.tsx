@@ -70,7 +70,7 @@ const OurTools: React.FC = () => {
                         <h5 className='font-bold text-base sm:text-xl lg:text-2xl  '>{item.toolName || 'Tool Name'}</h5>
                         <span className='text-xs sm:text-sm lg:text-base mx-2 sm:mx-3  '>{item.description || 'Description not available.'}</span>
                     </div>
-                    <button className='bg-custom-effect hover:scale-105 transition-custom py-2 sm:py-3 px-4 sm:px-6 rounded-lg w-32 sm:w-44 z-50   text-white font-bold text-xs sm:text-sm lg:text-base'>Use Tool</button>
+                    <button  onClick={() => navigateTo(selectedToolData.toolName)} className='bg-custom-effect hover:scale-105 transition-custom py-2 sm:py-3 px-4 sm:px-6 rounded-lg w-32 sm:w-44 z-50   text-white font-bold text-xs sm:text-sm lg:text-base'>Use Tool</button>
                 </div>
                 <div className='w-36 h-36 p-2 flex justify-center items-center bg-white border-gradient !rounded-full absolute top-1 left-1/2 transform -translate-x-1/2 -translate-y-1/2'>
                     <Image src={item.icon || "/default-icon.png"} alt='icon' width={88} height={88} />

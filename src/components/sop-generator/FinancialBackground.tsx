@@ -20,7 +20,7 @@ const FinancialBackground = ({ onNext, onPrevious, setData, data }: { onNext: ()
         ...prev,
         FinancialBackground: { ...values }
       }))
-      console.log('Form data:', values);
+     
       onNext();
     },
   });

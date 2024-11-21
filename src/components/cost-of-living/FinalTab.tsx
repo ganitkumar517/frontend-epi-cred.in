@@ -12,7 +12,7 @@ const FinalTab: React.FC<FinalTabProps> = ({ costData, step }) => {
   
   if (!costData || !costData?.data) {
     return <div>Loading...</div>;
-    console.log() 
+  
   }
 
  

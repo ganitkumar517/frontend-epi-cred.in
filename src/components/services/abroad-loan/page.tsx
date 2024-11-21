@@ -29,7 +29,7 @@ const page = () => {
     applyService({ ...values, service: 'Abroad-loan', number: values.countryCode + values.number })
       .unwrap()
       .then(res => {
-        console.log(res)
+       
         toast.success('Abroad Loan service apply successfully!', {
           style: {
             marginTop: '80px'
@@ -60,9 +60,9 @@ const page = () => {
           <ChooseLoanAbroad />
           <KeyFeatures />
           <SpecialBenefits />
+          <ReadyApply />
           <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Abroad Loan!" isLoading={isLoading} />
           <FAQ topic='services/abroad-loan' />
-          <ReadyApply />
         </div>
         <Footer />
       </Nav>

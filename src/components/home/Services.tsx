@@ -284,7 +284,7 @@ export default function Services() {
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-between items-center h-full flex-col gap-7">
                   <Image className=' ' width={80} height={80} alt='serviceIcons' src={BlockAccountIcon} />
-                  <p className="font-bold    text-[#3A3A3A] text-center">
+                  <p className="font-bold text-xl   text-[#3A3A3A] text-center">
                     Block Account (Germany)
                   </p>
                 </div>
@@ -297,7 +297,7 @@ export default function Services() {
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-between items-center h-full flex-col gap-7">
                   <Image className=' ' width={80} height={80} alt='serviceIcons' src={Bank_AccountIcon} />
-                  <p className="font-bold   text-[#3A3A3A] text-center">
+                  <p className="font-bold text-xl  text-[#3A3A3A] text-center">
                     Bank Account
                   </p>
                 </div>
@@ -429,7 +429,7 @@ export default function Services() {
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-between items-center flex-col gap-7 ">
                   <Image className='  w-28 h-28' width={112} height={112} alt='serviceIcons' src={AbroadEducationLoanIcon} />
-                  <p className="font-bold   text-white w-[170px] text-center">
+                  <p className="font-bold px-4  text-white w-[170px] text-center">
                     Abroad Education Loan
                   </p>
                 </div>
@@ -463,7 +463,7 @@ export default function Services() {
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-between items-center flex-col gap-3 ">
                   <Image className='  w-20 h-[67px]' width={112} height={112} alt='serviceIcons' src={Forex_CardIcon} />
-                  <p className="font-bold   text-[#3A3A3A] text-center">
+                  <p className="font-bold text-xs  text-[#3A3A3A] text-center">
                     Forex Card
                   </p>
                 </div>
@@ -513,7 +513,7 @@ export default function Services() {
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-between items-center flex-col gap-3 ">
                   <Image className='  w-[67px] h-[67px]' width={112} height={112} alt='serviceIcons' src={InsuranceIcon} />
-                  <p className="font-bold   text-[#3A3A3A] text-center">
+                  <p className="font-bold text-xs  text-[#3A3A3A] text-center">
                     Health Insurance
                   </p>
                 </div>
@@ -545,7 +545,7 @@ export default function Services() {
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-between items-center flex-col gap-3 ">
                   <Image className='  w-20 h-14' width={112} height={112} alt='serviceIcons' src={Credit_CardIcon} />
-                  <p className="font-bold   text-[#3A3A3A] text-center">
+                  <p className="font-bold text-xs  text-[#3A3A3A] text-center">
                     Credit Card
                   </p>
                 </div>
@@ -561,7 +561,7 @@ export default function Services() {
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-between items-center flex-col gap-3">
                   <Image className='  w-[67px] h-[67px]' width={112} height={112} alt='serviceIcons' src={Forex_TransfersIcon} />
-                  <p className="font-bold   text-[#3A3A3A] text-center">
+                  <p className="font-bold  text-xs text-[#3A3A3A] text-center">
                     Travel Insurance
                   </p>
                 </div>
@@ -577,7 +577,7 @@ export default function Services() {
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-between items-center flex-col gap-3">
                   <Image className='  w-14 h-14' width={112} height={112} alt='serviceIcons' src={Bank_AccountIcon} />
-                  <p className="font-bold   text-[#3A3A3A] text-center">
+                  <p className="font-bold text-xs  text-[#3A3A3A] text-center">
                     Bank Account
                   </p>
                 </div>
@@ -610,11 +610,11 @@ export default function Services() {
             <div className="rounded-2xl hover:shadow-large    relative bg-[#E4F6D7] border border-[#61E35F] w-[157px] h-[72px] pl-3 pr-1 hover:scale-105 transition-custom">
               <div className="flex justify-between items-center h-full w-full">
                 <div className="flex justify-evenly items-start flex-col ">
-                  <p className="font-bold   text-[8px] text-[#3A3A3A] text-start">
+                  <p className="font-bold   text-[10px] text-[#3A3A3A] text-start">
                     Flight Tickets
                   </p>
                   <div className="flex gap-3 item-center cursor-pointer text-[#02347D]" onClick={() => null}>
-                    <span className=" hover:underline  text-[8px] font-bold">Book Now</span>
+                    <span className=" hover:underline  text-[8px] whitespace-nowrap font-bold">Book Now</span>
                     <ArrowForwardIcon className="h-3 w-3" />
                   </div>
                 </div>
@@ -626,7 +626,7 @@ export default function Services() {
             <div className="rounded-2xl hover:shadow-large    relative bg-[#F9D9FF] border border-[#ED8AFF] w-[157px] h-[84px] pl-3 pr-1 hover:scale-105 transition-custom">
               <div className="flex justify-between items-center h-full w-full">
                 <div className="flex justify-evenly items-start flex-col  ">
-                  <p className="font-bold   text-[8px] text-[#3A3A3A] text-start">
+                  <p className="font-bold   text-[10px] text-[#3A3A3A] text-start">
                     Sim Card
                   </p>
                   <div className="flex items-center gap-3 cursor-pointer text-[#02347D]" onClick={() => null}>

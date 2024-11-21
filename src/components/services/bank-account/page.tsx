@@ -26,7 +26,7 @@ export default function page() {
         applyService({ ...values, service: 'bank-account', number: values.countryCode + values.number })
             .unwrap()
             .then(res => {
-                console.log(res)
+               
                 toast.success('bank-account service apply successfully!', {
                     style: {
                         marginTop: '80px'

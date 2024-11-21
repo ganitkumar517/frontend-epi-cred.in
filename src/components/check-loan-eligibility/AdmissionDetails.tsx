@@ -36,7 +36,7 @@ const AdmissionDetails = ({ onNext, details, setDetails }: { onNext: () => void,
     initialValues,
     validationSchema,
     onSubmit: (values) => {
-      console.log('Form values:', values);
+    
       setDetails((prev: any) => ({
         ...prev,
         ...values,

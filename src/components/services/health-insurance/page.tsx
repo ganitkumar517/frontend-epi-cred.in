@@ -25,7 +25,7 @@ const page = () => {
         applyService({ ...values, service: 'health-insurance', number: values.countryCode + values.number })
             .unwrap()
             .then(res => {
-                console.log(res)
+              
                 toast.success('Health Insurance service apply successfully!', {
                     style: {
                         marginTop: '80px'

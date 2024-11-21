@@ -40,7 +40,7 @@ const AcademicDetails = ({ onNext, details, setDetails }: { onNext: () => void; 
     initialValues: initialValues,
     validationSchema,
     onSubmit: (values) => {
-      console.log(values);
+     
       setDetails((prev: any) => ({
         ...prev,
         ...values,

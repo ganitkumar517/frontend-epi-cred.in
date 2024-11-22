@@ -62,7 +62,6 @@ export const validateRoutes = [
     "Education Loan for UG/Bachelors/Diploma",
     "Education Loan for PG/Masters/MBA",
     "Education Loan for PG Diploma",
-    "Terms & Conditions",
     "visa fee calculator",
     "international sim cards & internet rates",
     "health insurance compare"

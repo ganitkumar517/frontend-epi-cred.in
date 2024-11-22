@@ -10,22 +10,39 @@ const Motivation = ({ onNext, onPrevious, setData, data }: { onNext: () => void,
   const [universityOption, setUniversityOption] = useState<string>('');
   const [programInput, setProgramInput] = useState<string>('');
   const [universityInput, setUniversityInput] = useState<string>('');
+  const [errors, setErrors] = useState<{ programOption?: string; universityOption?: string }>({});
 
   useEffect(() => {
-    setProgramOption(data?.Motivation?.programOption || '')
-    setUniversityOption(data?.Motivation?.universityOption || '')
-    setProgramInput(data?.Motivation?.programInput || '')
-    setUniversityInput(data?.Motivation?.universityInput || '')
-  }, [])
+    setProgramOption(data?.Motivation?.programOption || '');
+    setUniversityOption(data?.Motivation?.universityOption || '');
+    setProgramInput(data?.Motivation?.programInput || '');
+    setUniversityInput(data?.Motivation?.universityInput || '');
+  }, [data]);
+
+  const validate = () => {
+    const newErrors: any = {};
+    if (!programOption) {
+      newErrors.programOption = 'This field is required';
+    }
+    if (!universityOption) {
+      newErrors.universityOption = 'This field is required';
+    }
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
   const handleNext = () => {
-    setData((prev: any) => ({
-      ...prev,
-      Motivation: { programOption, universityOption, programInput, universityInput }
-    }))
-    onNext()
-  }
+    if (validate()) {
+      setData((prev: any) => ({
+        ...prev,
+        Motivation: { programOption, universityOption, programInput, universityInput },
+      }));
+      onNext();
+    }
+  };
+
   return (
-    <div className="py-8 sm:py-12 md:py-16 px-4 sm:px-8 ">
+    <div className="py-8 sm:py-12 md:py-16 px-4 sm:px-8">
       <div className="flex flex-col md:flex-row justify-center items-center gap-6 md:gap-24">
         <h1 className="text-2xl sm:text-3xl md:text-4xl text-[#020238] font-bold text-center md:text-left">Motivation for the Program</h1>
         <p className="text-[#DA00FF] text-sm sm:text-base pl-0 md:pl-12 pt-1 sm:pt-3 font-semibold text-center md:text-left">
@@ -49,6 +66,7 @@ const Motivation = ({ onNext, onPrevious, setData, data }: { onNext: () => void,
             <option value="Research">Research interests</option>
             <option value="Other">Other (explain below)</option>
           </select>
+          {errors.programOption && <p className="text-red-700 text-xs">{errors.programOption}</p>}
         </div>
 
         {programOption === 'Other' && (
@@ -79,6 +97,7 @@ const Motivation = ({ onNext, onPrevious, setData, data }: { onNext: () => void,
             <option value="Research Opportunities">Research Opportunities</option>
             <option value="Other">Other (explain below)</option>
           </select>
+          {errors.universityOption && <p className="text-red-700 text-xs">{errors.universityOption}</p>}
         </div>
 
         {universityOption === 'Other' && (
@@ -95,10 +114,14 @@ const Motivation = ({ onNext, onPrevious, setData, data }: { onNext: () => void,
       </div>
 
       <div className="flex flex-col md:flex-row gap-6 justify-between mt-8 px-4 sm:px-12 md:px-32">
-        <button className="shin bg-white border-gradient p-2 w-full sm:w-[180px] rounded-10 text-linear-gradient font-bold hover:scale-105 transition-custom" onClick={onPrevious}>
+        <button
+          className="shin bg-white border-gradient p-2 w-full sm:w-[180px] rounded-10 text-linear-gradient font-bold hover:scale-105 transition-custom"
+          onClick={onPrevious}
+        >
           <div className="text-gradient">Back</div>
         </button>
-        <button className="shin bg-custom-effect p-2 w-full sm:w-[180px] rounded-10 text-white font-bold hover:scale-105 transition-custom"
+        <button
+          className="shin bg-custom-effect p-2 w-full sm:w-[180px] rounded-10 text-white font-bold hover:scale-105 transition-custom"
           onClick={handleNext}
         >
           Next

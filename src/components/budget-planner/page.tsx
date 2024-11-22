@@ -83,7 +83,7 @@ export default function Page() {
         <div className="home-page">
           <Banner
             title={<>Budget Calculator</>}
-            description={<>Plan your study abroad budget efficiently</>}
+            description={<>Plan your study abroad budget efficiently.</>}
             imageSrc="/tools/budget-calculator.svg"
           />
           <div className="flex flex-col lg:flex-row">

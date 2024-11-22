@@ -1,9 +1,9 @@
-'use client'
+'use client';
 
 import React from 'react';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
-import Delete from '../../../public/tools/delete.svg'
+import Delete from '../../../public/tools/delete.svg';
 import AddIcon from '@mui/icons-material/Add';
 import Image from 'next/image';
 
@@ -16,34 +16,27 @@ const Projects = ({ onNext, onPrevious, setData, data }: { onNext: () => void; o
     },
     validationSchema: Yup.object({
       significantProjects: Yup.string().required('Required'),
-      projectDescription: Yup.string(),
-    }),
+      projectDescription: Yup.string()
+      .when('significantProjects', {
+        is: 'Yes',
+        then: (schema) => schema.required('At least one project description is required'), // Required if 'Yes'
+      }),  
+      }),
+    
     enableReinitialize: true,
     onSubmit: (values) => {
-      if (values.projectDescription.trim()) {
-        setData((prev: any) => ({
-          ...prev,
-          projectDetails: {
-            ...values,
-            projects: [...values.projects, values.projectDescription.trim()]
-          }
-        }))
-      } else {
-        setData((prev: any) => ({
-          ...prev,
-          projectDetails: { ...values }
-        }))
-      }
-      onNext()
-     
-
+      setData((prev: any) => ({
+        ...prev,
+        projectDetails: { ...values },
+      }));
+      onNext();
     },
   });
 
   const addProject = () => {
     if (formik.values.projectDescription.trim()) {
       formik.setFieldValue('projects', [...formik.values.projects, formik.values.projectDescription.trim()]);
-      formik.setFieldValue('projectDescription', '')
+      formik.setFieldValue('projectDescription', '');
     }
   };
 
@@ -53,7 +46,7 @@ const Projects = ({ onNext, onPrevious, setData, data }: { onNext: () => void; o
   };
 
   return (
-    <div className="py-10  px-4 md:px-16 lg:px-32 max-w-full">
+    <div className="py-10 px-4 md:px-16 lg:px-32 max-w-full">
       <div className="flex flex-col items-center sm:flex-row justify-center gap-8 sm:gap-24">
         <h1 className="text-2xl sm:text-4xl text-[#020238] font-bold text-center sm:text-left">Project and Research Development</h1>
         <p className="text-[#DA00FF] text-sm sm:text-base font-semibold">Step 3 <span className="text-[#E6E6E6]">of 10</span></p>
@@ -108,6 +101,9 @@ const Projects = ({ onNext, onPrevious, setData, data }: { onNext: () => void; o
                   placeholder="Eg: Created a web app to predict traffic."
                   className={`p-2 w-full h-[50px] border border-[#E6E6E6] rounded-xl ${formik.touched.projectDescription && formik.errors.projectDescription ? 'border-red-500' : ''}`}
                 />
+                {formik.touched.projectDescription && formik.errors.projectDescription && (
+                  <div className="text-red-500 text-sm">{formik.errors.projectDescription as string}</div>
+                )}
               </div>
               <button
                 type="button"
@@ -118,6 +114,9 @@ const Projects = ({ onNext, onPrevious, setData, data }: { onNext: () => void; o
                 Add Project
               </button>
             </>
+          )}
+          {formik.touched.projects && formik.errors.projects && (
+            <div className="text-red-500 text-sm mt-3">{formik.errors.projects as string}</div>
           )}
           <div className="flex flex-col md:flex-row gap-6 justify-between mt-8 sm:px-32">
             <button

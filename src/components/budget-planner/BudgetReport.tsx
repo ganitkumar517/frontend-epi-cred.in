@@ -52,7 +52,6 @@ const BudgetReport: React.FC<BudgetReportProps> = ({ expenses, incomes, setDateF
     },
   ];
 
-  // Use dummy data if no real data is available
   const effectiveExpenses = expenses.length > 0 ? expenses : dummyExpenses;
   const effectiveIncomes = incomes.length > 0 ? incomes : dummyIncomes;
 

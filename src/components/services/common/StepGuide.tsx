@@ -54,7 +54,7 @@ const StepGuide: React.FC<ChooseProps> = ({ cardData, heading, highlight }) => {
   ));
   return (
     <div className='flex flex-col justify-center items-center pt-8 '>
-      <h1 className='text-3xl md:text-4xl text-[#3A3A3A] py-4 font-bold text-center'>
+      <h1 className='text-3xl  text-[#3A3A3A] py-4 font-bold text-center'>
         {heading}{' '}
         <span className='text-gradient'>{highlight}</span>
       </h1>

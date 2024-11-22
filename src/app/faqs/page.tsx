@@ -27,7 +27,7 @@ const page = () => {
             <div className='home-page'>
                 <div
                     className="bg-white flex flex-col gap-12 py-20 items-center text-center md:text-start"
-                    style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}>
+                    style={{ backgroundImage: "url('https://res.cloudinary.com/dydvnnl6r/image/upload/v1732174565/image/rcf4vmmntezruyawxumc.svg" }}>
                     <h1 className='text-6xl font-bold text-gradient'>Frequently Asked Questions</h1>
                     <p>Have any questions? We're here to assist you.</p>
                 </div>
@@ -49,12 +49,12 @@ const page = () => {
                     </div>
                     <div className='w-full flex flex-col lg:flex-row lg:items-start items-center justify-center'>
                         <div className='flex flex-col justify-center items-center lg:w-1/2 lg:order-1 order-2 '>
-                        <p className='text-gradient text-sm sm:text-xl whitespace-nowrap'>Still have doubts? Scan this QR to reach us.</p>
-                        <Image src='/tools/faq.gif.gif' alt="faq-gif" width={500} height={512}/>
+                            <p className='text-gradient text-sm sm:text-xl whitespace-nowrap'>Still have doubts? Scan this QR to reach us.</p>
+                            <Image src='/tools/faq.gif.gif' alt="faq-gif" width={500} height={512} />
                         </div>
                         <div className='lg:w-1/2 lg:order-2 order-1 py-6 lg:py-0'>
 
-                        <FAQAccordions data={faqs} />
+                            <FAQAccordions data={faqs} />
                         </div>
                     </div>
                 </div>

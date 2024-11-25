@@ -49,6 +49,8 @@ export default function Page() {
     }
   };
 
+  
+
   const handleAddIncome = async (newIncome: Income) => {
     try {
       await addIncome({ ...newIncome, target: newIncome.targetAmount, amount: newIncome.income, category: newIncome.title }).unwrap();
@@ -101,7 +103,7 @@ export default function Page() {
             </div>
           </div>
           <IncomeAdd incomes={incomes} onAddIncome={handleAddIncome} categories={categories} />
-          <Expenses expenses={expenses} setExpenses={setExpenses} categories={categories} />
+          <Expenses expenses={expenses} setExpenses={setExpenses} categories={categories}  onAddExpense={handleAddExpense} />
         </div>
         <Footer />
       </Nav>

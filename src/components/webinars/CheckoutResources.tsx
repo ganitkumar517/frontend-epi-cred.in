@@ -32,7 +32,7 @@ const CheckoutResources = () => {
       altText: 'webinar',
       title: 'Use',
       description: 'Explore various loan options tailored to your needs and find the best one.',
-      link: '#',
+      link: 'https://epicred.in/budget-calculator',
       readText: 'Use tools',
     },
   ];

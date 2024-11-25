@@ -25,7 +25,7 @@ const Page = () => {
             description={<>Calculate your education loan EMI instantly.</>}
             imageSrc="/calculator/person.svg"
           />
-          <div className="flex lg:flex-row flex-col lg:justify-between lg:mx-20  lg:gap-4 gap-4 items-start pt-10  ">
+          <div className="flex lg:flex-row flex-col lg:justify-between lg:mx-20   gap-4 items-start pt-10  ">
             <SliderForms setEmiResult={setEmiResult}  />
          
 

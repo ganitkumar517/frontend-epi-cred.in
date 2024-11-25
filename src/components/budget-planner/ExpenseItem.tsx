@@ -12,7 +12,7 @@ interface ExpenseItemProps {
 const ExpenseItem: React.FC<ExpenseItemProps> = ({ expense }) => {
   const categoryIcon = categories.find(cat => cat.name === expense.category)?.svg || "/category/others.svg";
   return (
-    <div className="flex items-center justify-between w-full border-b border-gray-200">
+    <div className="flex items-center justify-between max-w-full border-b border-gray-200">
       <div className="flex items-center">
         <span className="text-2xl mr-4">
           {categoryIcon && <img src={categoryIcon} alt={expense.category} className="w-[48px] h-[48px]" />}

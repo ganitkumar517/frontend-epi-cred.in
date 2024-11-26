@@ -76,7 +76,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
     ) => {
         login({ email: values.email, password: values.password }).unwrap()
             .then((res) => {
-                console.log(res);
+               
                 toast.success('Login Successfully');
 
                 if (res?.token) {
@@ -103,7 +103,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
                 }
             })
             .catch((error) => {
-                console.log(error);
+              
                 toast.error(error?.data?.message);
             });
         setSubmitting(false);

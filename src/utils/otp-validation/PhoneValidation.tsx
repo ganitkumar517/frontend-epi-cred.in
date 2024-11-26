@@ -16,7 +16,7 @@ const PhoneValidation: React.FC<PhoneValidationProps> = ({ setMobileVerified, fo
             const { user_json_url } = userObj;
             fetch(user_json_url).then((res) => res.json())  // Convert the response to JSON
                 .then((response) => {
-                    console.log(response, "this is data");
+                  
                     setMobileVerified(true);
                     formik.setValues((prev: any) => ({
                         ...prev,
@@ -24,7 +24,7 @@ const PhoneValidation: React.FC<PhoneValidationProps> = ({ setMobileVerified, fo
                     }))
                 })
                 .catch((err) => {
-                    console.log("Error fetching data:", err);
+                   
                     alert("Error fetching data");
                 });
         };

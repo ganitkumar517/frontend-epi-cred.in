@@ -6,6 +6,7 @@ import History from '../common/History';
 import CreditCardNeed from './CreditCardNeed';
 import CreditChoose from './CreditChoose';
 import Benefits from './Benefits';
+import FAQ from '@/components/home/FAQ';
 import GetStarted from './GetStarted';
 import Services from '../common/Services';
 import Review from '../common/Review';
@@ -27,7 +28,7 @@ const page = () => {
         applyService({ ...values, service: 'credit-card', number: values.countryCode + values.number })
             .unwrap()
             .then(res => {
-                console.log(res)
+               
                 toast.success('credit-card service apply successfully!', {
                     style: {
                         marginTop: '80px'
@@ -63,6 +64,7 @@ const page = () => {
                     <GetStarted />
                     <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Credit Card!" isLoading={isLoading} />
                     <Review />
+                    <FAQ topic='services/credit-card'/>
                 </div>
                 <Footer />
             </Nav>

@@ -1,9 +1,9 @@
 import React from 'react';
 import Choose from '../common/Choose';
-import Approval from '../../../../public/services/approval.svg';
-import Hassle from '../../../../public/services/hassle.svg';
-import Offers from '../../../../public/services/offers.svg';
-import Quick from '../../../../public/services/quick.svg';
+import Approval from '../../../../public/services/easy-comparison.svg';
+import Hassle from '../../../../public/services/Trusted-partner.svg';
+import Offers from '../../../../public/services/home-delivery.svg';
+import Quick from '../../../../public/services/support.svg';
 
 const cardData = [
   {

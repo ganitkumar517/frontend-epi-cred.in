@@ -10,7 +10,7 @@ interface BannerProps {
 const Banner: React.FC<BannerProps> = ({ title, description, imageSrc }) => {
   return (
     <div className="bg-white flex flex-col py-10"
-      style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}>
+      style={{ backgroundImage: "url('https://res.cloudinary.com/dydvnnl6r/image/upload/v1732174565/image/rcf4vmmntezruyawxumc.svg" }}>
       <div className="flex flex-col sm:flex-row-reverse justify-between items-center lg:px-16 sm:px-8 px-6">
         {/* Image First on Mobile, Right on Tablet/Desktop */}
         <div className="flex justify-center mb-4 md:mb-0">

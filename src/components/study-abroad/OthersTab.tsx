@@ -49,7 +49,7 @@ const OthersTab: React.FC<OthersTabProps> = ({ setPayload, costData }) => {
           (e: any) => e?.name === selectedExamination
         ).fee.amount
         : 0;
-      console.log("fee");
+    
       setPayload((prev: any) => ({
         ...prev,
         other: {

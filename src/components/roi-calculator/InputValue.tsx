@@ -335,7 +335,7 @@ const InputValue = () => {
         // After course: Add full-time projected salary with annual growth
         const increasePercentage = Math.random() * (15 - 5) + 5;
         projectedSalary += projectedSalary + (projectedSalary * (increasePercentage / 100));
-        console.log(projectedSalary, "this is salary")
+       
         PendingAmount -= projectedSalary;
       }
 
@@ -352,7 +352,7 @@ const InputValue = () => {
 
     // Set the result
     setResult({ yearWiseData: salaryProjection, country });
-    console.log(salaryProjection, "Salary Projection");
+  
   };
 
 

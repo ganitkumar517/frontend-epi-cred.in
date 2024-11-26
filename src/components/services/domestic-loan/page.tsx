@@ -27,7 +27,7 @@ const page = () => {
     applyService({ ...values, service: 'domestic-education-loan', number: values.countryCode + values.number })
       .unwrap()
       .then(res => {
-        console.log(res)
+      
         toast.success('Domestic Education Loan service apply successfully!', {
           style: {
             marginTop: '80px'

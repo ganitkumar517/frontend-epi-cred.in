@@ -92,8 +92,8 @@ const Results: React.FC<ResultsProps> = ({ emiResult, type }) => {
   }, [emiResult]);
 
   return (
-    <div className='w-full lg:w-auto bg-cover bg-no-repeat' style={{ backgroundImage: "url('/image/ResultsBackground.svg')" }}>
-      <div className='px-8 pt-4'>
+    <div className='w-full lg:w-full bg-cover ' style={{ backgroundImage: "url('/image/ResultsBackground.svg')" }}>
+      <div className='px-6 pt-4'>
         <h1 className='font-bold text-3xl text-[#DA00FF] text-center pb-3'>RESULTS</h1>
         <div className='flex flex-col md:flex-row justify-between md:gap-6 pt-10 items-center'>
           <div className=' md:mb-28 mb-8'>

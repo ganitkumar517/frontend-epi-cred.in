@@ -64,7 +64,7 @@ const AccommodationForm = ({ setStepCount }: { setStepCount: any }) => {
         },
         validationSchema: validationSchemaAccommodation,
         onSubmit: (values) => {
-            console.log('Form Values:', values);
+           
             // Handle final form submission here
         },
     });

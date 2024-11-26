@@ -13,14 +13,14 @@ const FinancialBackground = ({ onNext, onPrevious, setData, data }: { onNext: ()
     enableReinitialize: true,
     validationSchema: Yup.object({
       financialChallenges: Yup.string().required('Required'),
-      managementStrategies: Yup.string()
+      managementStrategies: Yup.string().required('Required'),
     }),
     onSubmit: (values) => {
       setData((prev: any) => ({
         ...prev,
         FinancialBackground: { ...values }
       }))
-      console.log('Form data:', values);
+     
       onNext();
     },
   });
@@ -35,8 +35,8 @@ const FinancialBackground = ({ onNext, onPrevious, setData, data }: { onNext: ()
           Step 4 <span className="text-[#E6E6E6]">of 10</span>
         </p>
       </div>
-      <div className="py-7 rounded-2xl w-full max-w-[900px] mx-auto mt-8 px-6 md:px-14" style={{ boxShadow: '0px 8px 32px 0px rgba(68, 121, 206, 0.16)' }}>
         <form onSubmit={formik.handleSubmit}>
+      <div className="py-7 rounded-2xl w-full max-w-[900px] mx-auto mt-8 px-6 md:px-14" style={{ boxShadow: '0px 8px 32px 0px rgba(68, 121, 206, 0.16)' }}>
           <div className="py-5">
             <label className="block mb-6 text-base font-semibold text-[#02347D]">
               Have you faced financial challenges in pursuing your education?<span className="text-red-700">*</span>
@@ -79,6 +79,7 @@ const FinancialBackground = ({ onNext, onPrevious, setData, data }: { onNext: ()
               )}
             </div>
           )}
+      </div>
           <div className="flex flex-col md:flex-row justify-between mt-8 gap-4 px-6 md:px-32">
             <button
               type="button"
@@ -95,7 +96,6 @@ const FinancialBackground = ({ onNext, onPrevious, setData, data }: { onNext: ()
             </button>
           </div>
         </form>
-      </div>
     </div>
   );
 };

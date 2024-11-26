@@ -3,6 +3,7 @@ import Footer from '@/components/common/Footer'
 import React, { useEffect, useState } from 'react'
 import { faqCategory } from '../../constants/homeConstant';
 import FAQAccordions from './FAQAccordians';
+import Banner from '../../components/common/Banner';
 import Nav from '@/components/common/Nav';
 import { useGetFaqsMutation } from '@/store/api/homeApi';
 import Image from 'next/image';
@@ -25,12 +26,10 @@ const page = () => {
         <Nav>
 
             <div className='home-page'>
-                <div
-                    className="bg-white flex flex-col gap-12 py-20 items-center text-center md:text-start"
-                    style={{ backgroundImage: "url('https://res.cloudinary.com/dydvnnl6r/image/upload/v1732174565/image/rcf4vmmntezruyawxumc.svg" }}>
-                    <h1 className='text-6xl font-bold text-gradient'>Frequently Asked Questions</h1>
-                    <p>Have any questions? We're here to assist you.</p>
-                </div>
+                <Banner title={<>Frequently Asked Questions</>}
+                    description={<>Have any questions? We're here to assist you.</>}
+                    imageSrc="/services/faq.svg"
+                />
 
                 <div className="xl:px-14 lg:px-14 px-2.5 xl:text-xl lg:text-xl text-base flex flex-col gap-10 justify-center">
                     <div className="flex  justify-between md:justify-evenly gap-7 overflow-auto h-[48px] py-0.5  ">

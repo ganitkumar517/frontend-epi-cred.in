@@ -3,7 +3,6 @@ import React from 'react';
 import Image from 'next/image';
 import CallMadeIcon from '@mui/icons-material/CallMade';
 import { Chip, Stack, ChipProps } from '@mui/material';
-import { useRouter } from 'next/navigation';
 import { formatDate } from '@/utils/formatDate';
 import { useGetAllBlogQuery } from '@/store/api/blogApi';
 
@@ -20,9 +19,16 @@ type blog = {
 
 export default function RecentBlog() {
     const { data: recentBlogs, isLoading } = useGetAllBlogQuery(null);
-    const colors: Array<ChipProps['color']> = ['primary', 'secondary', 'error', 'info', 'success', 'warning'];
-    const router = useRouter();
-
+    const colors = [
+        '#91450f', // Deep Orange - High Contrast
+        '#2E7D32', // Dark Green - High Contrast
+        '#0D47A1', // Dark Blue - High Contrast
+        '#6A1B9A', // Dark Purple - High Contrast
+        '#FBC02D', // Yellow - High Contrast
+        '#0288D1', // Cyan - High Contrast
+        '#E65100', // Amber - High Contrast
+        '#33691E', // Olive Green - High Contrast
+    ];
     return (
         <div className='flex justify-center items-center'>
             <div className='w-full max-w-[1216px]'>
@@ -36,8 +42,7 @@ export default function RecentBlog() {
                             <div
                                 key={index}
                                 className="p-4 space-y-3 border rounded-lg lg:h-[524px] cursor-pointer"
-                                onClick={() => router.push(`/blog/${blog._id}`)}
-                            >
+                                onClick={() => (window.location.href = `/blog/${blog._id}`)}                            >
                                 <Image
                                     src={blog.thumbnail_url}
                                     width={560}
@@ -59,7 +64,10 @@ export default function RecentBlog() {
                                             <Chip
                                                 key={tagIndex}
                                                 label={tag.topic}
-                                                color={colors[tagIndex % colors.length]}
+                                                style={{
+                                                    border: `1px solid ${colors[tagIndex % colors.length]}`,
+                                                    color: colors[tagIndex % colors.length],
+                                                }}
                                                 variant="outlined"
                                                 className="mr-1 text-xs !h-6"
                                             />
@@ -75,7 +83,7 @@ export default function RecentBlog() {
                             <div
                                 key={index}
                                 className="p-4 border rounded-lg flex flex-col lg:flex-row w-full lg:h-[250px] gap-4 cursor-pointer"
-                                onClick={() => router.push(`/blog/${blog._id}`)}
+                                onClick={() => (window.location.href = `/blog/${blog._id}`)}
                             >
                                 <Image
                                     src={blog.thumbnail_url}
@@ -98,7 +106,10 @@ export default function RecentBlog() {
                                                 <Chip
                                                     key={tagIndex}
                                                     label={tag.topic}
-                                                    color={colors[tagIndex % colors.length]}
+                                                    style={{
+                                                        border: `1px solid ${colors[tagIndex % colors.length]}`,
+                                                        color: colors[tagIndex % colors.length],
+                                                    }}
                                                     variant="outlined"
                                                     className="mr-1 text-xs h-6"
                                                 />

@@ -36,7 +36,7 @@ export default function ImpactNumbers() {
     return (
         <div className='py-20 lg:px-20 xl:px-20 px-2 flex flex-col justify-center items-center'>
             <div className='text-center mb-28'>
-                <Heading startText={"Impactful Numbers of"} endText={"EpiCred"} HighLighterComponent={<Image src={HighLighter} className='absolute lg:-right-6 -right-2 -top-14 lg:-top-20 h-24 w-24 lg:h-auto lg:w-auto' alt='highlighter' />} />
+                <Heading startText={"Impactful Numbers of"} endText={"EpiCred"} HighLighterComponent={<Image src={HighLighter} className='absolute lg:-right-6 -right-2 -top-16 lg:-top-20 h-24 w-24 lg:h-auto lg:w-auto' alt='highlighter' />} />
                 <p className='text-base lg:text-xl mt-4  '>Turning your study abroad dream into reality </p>
             </div>
             <div className='hidden xl:flex lg:flex justify-center flex-col items-center text-center' ref={sectionRef}>

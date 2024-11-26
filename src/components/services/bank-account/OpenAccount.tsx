@@ -36,7 +36,7 @@ const OpenAccount = () => {
     return (
         <div>
             <WhyUsFeatures
-                heading="Open Your ICICI Bank UK Account!  "
+                heading="Open Your ICICI Bank  "
                 highlight="UK Account!"
                 paragraph="ICICI Bank UK has a special account called the Home Vantage Current Account just for students. Here are some amazing features:"
                 cardData={cardData}

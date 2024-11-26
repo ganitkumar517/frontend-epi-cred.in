@@ -5,11 +5,12 @@ import React, { useEffect, useState } from 'react';
 const Program = ({ onNext, onPrevious, setData, data }: { onNext: () => void, onPrevious: () => void, setData: any, data: any }) => {
   const [inputValue, setInputValue] = useState<string>('');
   const [selectedOption, setSelectedOption] = useState<string>('');
+  
   useEffect(() => {
     setSelectedOption(data?.program?.selectedOption || '')
     setInputValue(data?.program?.inputValue || '')
+  }, [data]);
 
-  }, [])
   const handleSelectChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
     setSelectedOption(event.target.value);
   };
@@ -18,9 +19,13 @@ const Program = ({ onNext, onPrevious, setData, data }: { onNext: () => void, on
     setData((prev: any) => ({
       ...prev,
       program: { selectedOption, inputValue }
-    }))
-    onNext()
+    }));
+    onNext();
   }
+
+  // Check if both the input and select fields are valid
+  const isNextButtonEnabled = selectedOption && inputValue.trim().length > 0;
+
   return (
     <div className='py-8 lg:py-16 px-4 md:px-8'>
       <div className='flex flex-col lg:flex-row items-center gap-6 lg:gap-24 text-center lg:text-left'>
@@ -41,6 +46,7 @@ const Program = ({ onNext, onPrevious, setData, data }: { onNext: () => void, on
             value={selectedOption}
             onChange={handleSelectChange}
             className="border border-gray-300 text-[#969696] text-sm lg:text-base block w-full lg:w-[750px] h-[50px] outline-none px-2 rounded-2xl"
+            required
           >
             <option value="">Select an option</option>
             <option value="Academically">Academically</option>
@@ -60,6 +66,7 @@ const Program = ({ onNext, onPrevious, setData, data }: { onNext: () => void, on
             onChange={(e) => setInputValue(e.target.value)}
             placeholder="Eg: Created a web app to predict traffic."
             className="p-2 w-full lg:w-[750px] h-[50px] border border-[#E6E6E6] rounded-xl"
+            required
           />
         </div>
       </div>
@@ -72,8 +79,9 @@ const Program = ({ onNext, onPrevious, setData, data }: { onNext: () => void, on
         </button>
 
         <button
-          className="shin bg-custom-effect p-2 w-full md:w-[180px] rounded-10 text-white font-bold hover:scale-105 transition-custom"
+          className={`shin bg-custom-effect p-2 w-full md:w-[180px] rounded-10 text-white font-bold hover:scale-105 transition-custom ${isNextButtonEnabled ? '' : 'opacity-50 cursor-not-allowed'}`}
           onClick={handleNext}
+          disabled={!isNextButtonEnabled} 
         >
           Next
         </button>

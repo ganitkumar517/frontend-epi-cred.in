@@ -26,7 +26,7 @@ export default function page() {
         applyService({ ...values, service: 'bank-account', number: values.countryCode + values.number })
             .unwrap()
             .then(res => {
-                console.log(res)
+               
                 toast.success('bank-account service apply successfully!', {
                     style: {
                         marginTop: '80px'
@@ -53,7 +53,7 @@ export default function page() {
                     />
                     <History
                         heading="Gateway to "
-                        highlight="hassle-free banking"
+                        highlight="Hassle-free banking"
                         description1="A bank account in the UK is a safe place where you can store your money. It allows you to deposit money, withdraw cash, and manage your finances easily. There are different types of bank accounts, like current accounts for everyday transactions and savings accounts for saving money. With EpiCred, you can open a bank account while you are still in India. This way, you will be ready to use your money as soon as you arrive in the UK."
                         description2=" "
                     />
@@ -61,12 +61,6 @@ export default function page() {
                         heading="Why Do You Need a "
                         highlight="Bank Account?"
                         description1="Having a bank account is very important. It helps you manage your money easily. You can pay for things, receive money, and send money home without any hassle. With a bank account, you can apply for loans, mortgages, and other financial products, which can help you achieve your goals. Plus, you can do all of this online!"
-                        description2=" "
-                    />
-                    <History
-                        heading="Open Your ICICI Bank "
-                        highlight="UK Account!"
-                        description1="ICICI Bank UK has a special account called the Home Vantage Current Account just for students. Here are some amazing features:"
                         description2=" "
                     />
                     <OpenAccount />

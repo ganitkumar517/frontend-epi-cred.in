@@ -12,7 +12,7 @@ const travelinsuranceData = [
                         name: "Accident & Sickness Medical Expenses",
                         tableContent: [
                             {
-                                headerName: " ",
+                                headerName: "",
                                 context: "Covers unplanned and emergency medical expenses for the treatment of any illness or injuries that can occur while travelling abroad"
                             }
                         ]
@@ -20,7 +20,7 @@ const travelinsuranceData = [
                         name: "Baggage Loss",
                         tableContent: [
                             {
-                                headerName: " ",
+                                headerName: "",
                                 context: "Compensates you if the airlines loses your check-in bag"
                             }
                         ]

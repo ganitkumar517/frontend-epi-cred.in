@@ -117,13 +117,13 @@ const HowItWorksDesktop: React.FC = () => {
                             }`}
                     >
                         <div className={`${divStyle}  ${activeStep === index + 1 ? "scale-150 transition-custom" : ""
-                            } hover:scale-150 transition-custom w-1/2 flex flex-col items-center`}>
+                            } hover:scale-125 transition-custom w-1/2 flex flex-col items-center`}>
                             <Image
                                 src={image}
                                 alt={alt}
                                 width={100}
                                 height={100}
-                                className={`w-auto h-auto  mb-4`}
+                                className={`w-[108px] h-[108px]  mb-4`}
                             />
                             <p className={`text-base font-bold ${textGradient}`}>{description}</p>
                         </div>

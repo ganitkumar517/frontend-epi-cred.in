@@ -5,6 +5,7 @@ import { useApplyServicesMutation } from '@/store/api/servicesApi';
 import toast from 'react-hot-toast';
 import Nav from '@/components/common/Nav';
 import History from '../common/History';
+import FAQ from '@/components/home/FAQ';
 import ForexChoose from './ForexChoose';
 import ForexTable from './ForexTable';
 import Services from '../common/Services';
@@ -25,7 +26,7 @@ const page = () => {
         applyService({ ...values, service: 'forex-card', number: values.countryCode + values.number })
             .unwrap()
             .then(res => {
-                console.log(res)
+               
                 toast.success('credit-card service apply successfully!', {
                     style: {
                         marginTop: '80px'
@@ -60,6 +61,7 @@ const page = () => {
                     <ForexTable />
                     <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Forex Card!" isLoading={isLoading}/>
                     <Review />
+                    <FAQ topic='services/forex-card'/>
                 </div>
                 <Footer />
             </Nav>

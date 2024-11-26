@@ -69,7 +69,7 @@ const ServicesForm: React.FC<ServicesFormProps> = ({ handleSubmitToggle, title, 
     return (
         <div className='max-w-[514px] sm:p-10 lg:p-6 xl:p-10 p-2 bg-white lg:rounded-xl lg:shadow-lg xl:rounded-xl xl:shadow-lg xl:border xl:border-[#E6E6E6] lg:border lg:border-[#E6E6E6]'>
             <div className='text-center text-3xl'>
-                <span className='font-bold text-2xl lg:text-4xl relative text-[#3A3A3A]'>
+                <span className='font-bold text-2xl lg:text-3xl relative text-[#3A3A3A]'>
                     Fill this form to apply for
                     <span className='text-gradient ml-2'>{title}</span>
                 </span>
@@ -144,12 +144,6 @@ const ServicesForm: React.FC<ServicesFormProps> = ({ handleSubmitToggle, title, 
                         <button disabled={isLoading} type="submit" className="bg-custom-effect hover:scale-105 transition-custom py-3 px-8 w-60 rounded-lg text-white my-2 font-bold">
                             {isLoading ? <>loading...</> : <>Submit</>}
                         </button>
-                    </Box>
-
-                    <Box className="mt-10">
-                        <div className='text-xs'>
-                            Already have an account? <span className='text-[#0099FF]'>Click here</span>
-                        </div>
                     </Box>
                 </Box>
             </form>

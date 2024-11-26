@@ -9,7 +9,7 @@ const page = () => {
     <div>
         <Nav>
         <Banner title={<>Compare Loan Offers</>}
-                        description={<>Understanding Credit Cards in the USA: Your Financial Powerhouse</>}
+                        description={<>Compare Student loan options from various lenders.</>}
                         imageSrc="/tools/Compare-loan.svg"
                     />
             <CompareTable/>

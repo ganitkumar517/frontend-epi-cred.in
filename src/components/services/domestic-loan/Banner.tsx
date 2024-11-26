@@ -1,6 +1,6 @@
 'use client'
 import React from 'react';
-import AbroadLoan from '../../../../public/services/abroad-loan.svg';
+import DomesticLoan from '../../../../public/services/domestic-loan2.svg';
 import Image from 'next/image';
 import { TypeAnimation } from 'react-type-animation';
 
@@ -43,7 +43,7 @@ export default function Banner() {
       </div>
       <div className="flex justify-center">
         <Image
-          src={AbroadLoan}
+          src={DomesticLoan}
           alt="banner"
           width={500}
           height={500}

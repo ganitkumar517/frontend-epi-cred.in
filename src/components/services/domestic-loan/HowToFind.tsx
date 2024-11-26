@@ -1,6 +1,7 @@
 import React from 'react'
 import Image from 'next/image'
 import HowToFinds from '../../../../public/services/How-to-find.svg'
+import HowToFindTab from '../../../../public/services/howtofindtab.svg'
 
 
 
@@ -16,15 +17,26 @@ const HowToFind = () => {
       <p className='text-base sm:text-lg md:text-xl text-[#3A3A3A] text-center px-4 sm:px-12 md:px-36'>
         We Compare, You Choose
       </p>
-      <div className='flex py-6 sm:py-10 justify-center'>
+      <div className='flex py-6 sm:py-10 justify-center lg:block'>
         <Image
           src={HowToFinds}
           alt="How to find domestic education loan"
           width={800} 
           height={300} 
-          className='w-full h-auto md:scale-125 scale-100'
+          className='w-full max-w-[600px] sm:max-w-[800px] md:max-w-[916px] lg:max-w-auto h-auto py-3 hidden lg:block'
         />
-      </div>
+          </div>
+          <div className='flex py-6 sm:py-10 justify-center  lg:hidden '>
+            <Image
+              src={HowToFindTab}
+              alt="How to find domestic education loan"
+              width={400} 
+              height={900} 
+              className='w-full  py-3'
+            />
+
+          </div>
+
     </div>
   )
 }

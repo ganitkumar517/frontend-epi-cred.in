@@ -14,8 +14,14 @@ const validationSchema = Yup.object({
     .required('12th Marks are required')
     .positive('Marks must be positive')
     .max(100, 'Cannot exceed 100'),
-  ugMarks: Yup.number(),
-  pgMarks: Yup.number(),
+  ugMarks: Yup.number()
+  .required('10th Marks are required')
+  .positive('Marks must be positive')
+  .max(100, 'Cannot exceed 100'),
+  pgMarks: Yup.number()
+  .required('10th Marks are required')
+  .positive('Marks must be positive')
+  .max(100, 'Cannot exceed 100'),
 });
 
 interface AcademicDetailsFormValues {
@@ -40,7 +46,7 @@ const AcademicDetails = ({ onNext, details, setDetails }: { onNext: () => void; 
     initialValues: initialValues,
     validationSchema,
     onSubmit: (values) => {
-      console.log(values);
+     
       setDetails((prev: any) => ({
         ...prev,
         ...values,

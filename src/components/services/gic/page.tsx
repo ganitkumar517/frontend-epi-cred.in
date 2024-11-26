@@ -26,7 +26,7 @@ const page = () => {
         applyService({ ...values, service: 'Gic', number: values.countryCode + values.number })
             .unwrap()
             .then(res => {
-                console.log(res)
+               
                 toast.success('credit-card service apply successfully!', {
                     style: {
                         marginTop: '80px'

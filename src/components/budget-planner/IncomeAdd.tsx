@@ -71,7 +71,7 @@ const IncomeAdd: React.FC<IncomeAddProps> = ({ incomes, onAddIncome, categories 
     const remaining = incomeData.targetAmount - incomeData.amount;
 
     return (
-      <div key={index} className="border border-[#DBE9FF] p-4 max-w-[320px] mx-auto rounded-2xl xl:shadow-[0px_32px_64px_0px_#4479CE29]">
+      <div key={index} className="border border-[#DBE9FF] p-4 w-[320px]  rounded-2xl xl:shadow-[0px_32px_64px_0px_#4479CE29]">
         <div className="flex justify-between mb-14">
           <h3 className="font-bold text-[#3A3A3A] text-2xl">{category || 'Others'}</h3>
         </div>
@@ -94,7 +94,7 @@ const IncomeAdd: React.FC<IncomeAddProps> = ({ incomes, onAddIncome, categories 
         <div className='flex justify-between md:flex-col w-full md:w-auto'>
           <h1 className="sm:text-4xl text-3xl font-bold mb-4">Income</h1>
           <button onClick={() => setModalOpen(true)} className="flex items-center justify-center">
-            <span className="text-2xl mx-1 border-2 border-dotted border-gray-400 w-10 h-10 rounded-lg">+</span> Add New
+            <span className="text-2xl mx-1 border-2 border-dotted border-gray-400 w-10 h-10 pt-1 rounded-lg">+</span> Add New
           </button>
         </div>
         <div className="flex items-center">
@@ -117,7 +117,7 @@ const IncomeAdd: React.FC<IncomeAddProps> = ({ incomes, onAddIncome, categories 
         />
       )}
 
-      <div className="flex flex-col xl:flex-row lg:justify-between justify-center items-center">
+      <div className="flex flex-col xl:flex-row lg:justify-between items-center">
         {/* AliceCarousel for tablet and mobile */}
         <div className="xl:hidden w-full h-full">
           <AliceCarousel
@@ -129,14 +129,14 @@ const IncomeAdd: React.FC<IncomeAddProps> = ({ incomes, onAddIncome, categories 
         </div>
 
         {/* Grid layout for desktop */}
-        <div className="hidden xl:grid grid-cols-3 gap-7 py-9">
+        <div className="hidden xl:grid grid-cols-3 gap-9 py-9">
           {carouselItems}
         </div>
 
         {/* ECharts Pie Chart */}
         <div className="mt-6 w-1/4 flex flex-col justify-center items-center lg:order-last order-first">
           <div ref={chartRef} style={{ width: '250px', height: '300px' }} />
-          <h2 className="text-lg font-bold mt-4">Income Progress</h2>
+          <h2 className="text-lg font-bold my-4">Income Progress</h2>
         </div>
       </div>
     </div>

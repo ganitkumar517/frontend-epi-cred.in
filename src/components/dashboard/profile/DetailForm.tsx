@@ -88,7 +88,7 @@ const DetailForm = ({ personalInitialData, academicInitialData, profileData }: P
     };
 
     const personalInitialValues = useMemo(() => {
-        console.log(profileData, "this is data")
+      
         const defaultPersonalValues = {
             name: profileData?.name || '',
             email: profileData?.email || '',
@@ -133,10 +133,10 @@ const DetailForm = ({ personalInitialData, academicInitialData, profileData }: P
         validationSchema: validationSchemaPersonal,
         enableReinitialize: true,
         onSubmit: (values) => {
-            console.log(values);
+         
             editPersonalDetails(values)
                 .then((res) => {
-                    console.log(res)
+                  
                     toast.success('Personal Details Updated successfully')
                     setEditMode(!editMode)
                 })
@@ -151,10 +151,9 @@ const DetailForm = ({ personalInitialData, academicInitialData, profileData }: P
         validationSchema: validationSchemaAcademic,
         enableReinitialize: true,
         onSubmit: (values) => {
-            console.log(values);
             editAcademicDetails(values)
                 .then((res) => {
-                    console.log(res)
+                   
                     toast.success('Academic Details Updated successfully')
                     setEditMode(!editMode)
                 })

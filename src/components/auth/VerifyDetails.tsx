@@ -29,7 +29,7 @@ const VerifyDetails = () => {
             phoneNumber: "",
         },
         onSubmit: (values) => {
-            console.log("Form Submitted", values);
+           
             if (userId) {
                 if (!isPhoneverified) {
                     verifyPhoneNumber({ userId, phoneNumber: values.phoneNumber });

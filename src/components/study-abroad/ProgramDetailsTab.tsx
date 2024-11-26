@@ -61,8 +61,7 @@ const ProgramDetailsTab: React.FC<ProgramDetailsTabProps> = ({
   }, [programListPayload]);
 
   useEffect(() => {
-    console.log(programLevel)
-    console.log(allPrograms)
+   
     if (programLevel === "UG") {
 
       setProgramList(allPrograms?.UG)
@@ -70,7 +69,7 @@ const ProgramDetailsTab: React.FC<ProgramDetailsTabProps> = ({
       setProgramList(allPrograms?.PG)
     }
 
-    console.log("programList", programList)
+   
   }, [programLevel, allPrograms])
 
   useEffect(() => {
@@ -79,7 +78,7 @@ const ProgramDetailsTab: React.FC<ProgramDetailsTabProps> = ({
         (program) => program.programDetails.programName === programName
       );
       if (programData.length && selectedDurationIndex > -1) {
-        console.log(selectedDurationIndex)
+       
         setProgramFee(programData[selectedDurationIndex].programDetails.programFee);
         setProgramDuration(programData[selectedDurationIndex].programDetails.programDuration);
 
@@ -88,10 +87,7 @@ const ProgramDetailsTab: React.FC<ProgramDetailsTabProps> = ({
   }, [programList, selectedDurationIndex, programName]);
 
   useEffect(() => {
-    console.log("prograFee", programFee)
-    console.log("programDuration", programDuration)
-    console.log("programName", programName)
-    console.log("programLevel", programLevel)
+   
     setProgramListPayload((prev: any) => ({
       ...prev,
       branchName: programLevel,
@@ -107,7 +103,7 @@ const ProgramDetailsTab: React.FC<ProgramDetailsTabProps> = ({
   const getDurationOptions = () => {
     if (programList && programName) {
       const list = programList.filter((program) => program.programDetails.programName === programName).map(e => e.programDetails.programDuration)
-      console.log("durationlist", list)
+    
       return list
     }
     return [];
@@ -197,12 +193,12 @@ const ProgramDetailsTab: React.FC<ProgramDetailsTabProps> = ({
                   const selectedIndex = details
                     ? getDurationOptions().indexOf(details)
                     : -1;
-                  console.log(selectedIndex, "thhthtthh")
+                 
 
                   setSelectedDurationIndex(selectedIndex);
                 }}
                 onInputChange={(event, newInputValue) => {
-                  console.log(newInputValue, "newINputr")
+                
                   setProgramDuration(newInputValue);
                 }}
                 id="controllable-states-demo"

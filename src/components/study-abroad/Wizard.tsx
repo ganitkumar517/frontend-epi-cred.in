@@ -178,7 +178,7 @@ export default function Wizard() {
       })
         .then((res: any) => setCostData(res?.data))
         .catch((err: any) => console.log(err));
-      console.log(payload);
+     
     }
   }, [payload, programListPayload.branchName, programListPayload.programFee]);
 
@@ -187,7 +187,7 @@ export default function Wizard() {
       setActiveStep((prevActiveStep) => prevActiveStep + 1);
     }
     if (activeStep == 6) {
-      console.log("moved to apply for loan");
+    
     }
   };
 

@@ -51,7 +51,7 @@ const PersonDetails = ({ onNext, details, setDetails }: { onNext: () => void, de
     initialValues: initialValues,
     validationSchema,
     onSubmit: (values) => {
-      console.log('Form Values:', values);
+     
       setDetails((prev: any) => ({
         ...prev,
         ...values,

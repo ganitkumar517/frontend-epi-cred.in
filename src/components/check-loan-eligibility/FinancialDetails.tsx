@@ -122,7 +122,7 @@ const FinancialDetails = ({ onNext, details, setDetails, result }: { onNext: () 
         <div className='flex flex-col gap-6 w-full '>
           {/* Loan Tenure */}
           <FormControl fullWidth variant="outlined">
-            <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Loan Tenure</label>
+            <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Loan Tenure(in years)</label>
             <TextField
               fullWidth
               id="loanTenure"

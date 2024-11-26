@@ -28,7 +28,7 @@ export default function page() {
         applyService({ ...values, service: 'refinancing', number: values.countryCode + values.number })
             .unwrap()
             .then(res => {
-                console.log(res)
+               
                 toast.success('refinancing service apply successfully!', {
                     style: {
                         marginTop: '80px'

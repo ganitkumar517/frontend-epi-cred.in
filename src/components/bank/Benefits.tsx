@@ -104,7 +104,7 @@ const CircularLayout: React.FC<CircularLayoutProps> = ({ benefits, bankName }) =
             }
         }, 1000);
     };
-    console.log(numbers, "this js")
+   
 
     return (
         <div>

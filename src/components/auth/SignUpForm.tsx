@@ -82,7 +82,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ setType }) => {
           }
         })
         .catch((error) => {
-          console.log(error)
+         
           toast.error(error?.data?.message);
         });
       setSubmitting(false);

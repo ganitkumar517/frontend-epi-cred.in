@@ -84,6 +84,7 @@ const Steps = () => {
     const nextStep = currentStep + 1;
     if (nextStep <= 10) {
       router.push(`/sop-generator?step=${nextStep}`, undefined);
+      setCurrentStep(nextStep);
     }
   };
 
@@ -91,6 +92,7 @@ const Steps = () => {
     const prevStep = currentStep - 1;
     if (prevStep > 0) {
       router.push(`/sop-generator?step=${prevStep}`, undefined);
+      setCurrentStep(prevStep);
     }
   };
 

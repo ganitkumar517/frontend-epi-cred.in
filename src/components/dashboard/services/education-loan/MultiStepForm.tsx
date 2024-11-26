@@ -97,7 +97,7 @@ const MultiStepForm: React.FC = () => {
         onSubmit: (values) => {
             editAcademicDetails(values).unwrap()
                 .then((res) => {
-                    console.log(res)
+                  
                     navigate.push(`?step=1`)
                 })
                 .catch((err) => console.log(err))
@@ -132,7 +132,7 @@ const MultiStepForm: React.FC = () => {
             const type = values.loanType == "Collateral / Secured loan" ? 'collateral' : values.loanType == "Non-collateral / Unsecured loan" ? "nonCollateral" : values.loanType == 'No collateral & Co-applicant' ? "unSecured" : ""
             setLoanType({ loanAmount: values.loanAmount, loanType: type })
                 .then((res) => {
-                    console.log(res)
+                   
                     if (values.loanType == 'No collateral & Co-applicant') {
                         setConfirmDialogOpen(true)
                     } else {
@@ -198,7 +198,7 @@ const MultiStepForm: React.FC = () => {
 
             })
                 .then((res) => {
-                    console.log(res)
+                  
                     setConfirmDialogOpen(true)
                     // navigate.push(`?step=3&loanType=Collateral / Secured loan`)
                 })
@@ -248,7 +248,7 @@ const MultiStepForm: React.FC = () => {
                 pincode: values.coApplicantPincode,
             }).unwrap()
                 .then((res) => {
-                    console.log(res)
+                   
                     setConfirmDialogOpen(true)
                     // navigate.push(`?step=3&loanType=Non-collateral / Unsecured loan`)
                 })

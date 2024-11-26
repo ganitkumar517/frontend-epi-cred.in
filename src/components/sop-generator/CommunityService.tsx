@@ -9,10 +9,16 @@ const CommunityService = ({ onNext, onPrevious, setData, data }: { onNext: () =>
   const [skills, setSkills] = useState<string[]>([]);
   const [inputValue, setInputValue] = useState<string>('');
   const [participated, setParticipated] = useState<string | null>(data?.CommunityService?.participated ? 'Yes' : 'No');
+  
+  const [isNextDisabled, setIsNextDisabled] = useState<boolean>(true); 
 
   useEffect(() => {
-    setSkills(data?.CommunityService?.skills || [])
-  }, [])
+    setSkills(data?.CommunityService?.skills || []);
+  }, [data]);
+
+  useEffect(() => {
+    setIsNextDisabled(!(skills.length > 0 || participated === 'No')); 
+  }, [skills, participated]); 
 
   const addSkill = () => {
     if (inputValue.trim()) {
@@ -21,14 +27,13 @@ const CommunityService = ({ onNext, onPrevious, setData, data }: { onNext: () =>
     }
   };
 
-
   const deleteSkill = (index: number) => {
     const updatedSkills = skills.filter((_, i) => i !== index);
     setSkills(updatedSkills);
   };
 
   const handleNext = () => {
-    if (skills.length > 0 || inputValue.trim()) {
+    if (skills.length > 0 || participated === 'No') {
       setData((prev: any) => ({
         ...prev,
         CommunityService: {
@@ -39,6 +44,7 @@ const CommunityService = ({ onNext, onPrevious, setData, data }: { onNext: () =>
     }
     onNext();
   };
+
   return (
     <div className='py-16 px-4 sm:px-8 lg:px-16'>
       <div className='flex flex-col lg:flex-row justify-center items-center gap-6 lg:gap-24'>
@@ -68,7 +74,7 @@ const CommunityService = ({ onNext, onPrevious, setData, data }: { onNext: () =>
               {skills.length > 0 && (
                 <ul className="list-disc list-inside">
                   {skills.map((skill, index) => (
-                    <li key={index} className="flex items-center mb-2">
+                    <li key={index} className="flex items-center mb-2 ">
                       <span className="flex-grow border border-[#E6E6E6] py-3 px-2 mr-3 rounded-xl">{skill}</span>
                       <Image
                         src={Delete}
@@ -89,6 +95,7 @@ const CommunityService = ({ onNext, onPrevious, setData, data }: { onNext: () =>
                 onChange={(e) => setInputValue(e.target.value)}
                 placeholder="Eg: Worked with an NGO which provides free education for poor children.."
                 className="p-2 w-full  h-[50px] border border-[#E6E6E6] rounded-xl"
+                required={participated === 'Yes'}
               />
               <button
                 onClick={addSkill}
@@ -102,21 +109,22 @@ const CommunityService = ({ onNext, onPrevious, setData, data }: { onNext: () =>
       </div>
 
       <div className="flex flex-col md:flex-row justify-between mt-8 gap-4 px-6 md:px-32">
-            <button
-              type="button"
-              className="shin bg-white border-gradient p-2 w-full md:w-[180px] rounded-10 text-linear-gradient font-bold hover:scale-105 transition-custom"
-              onClick={onPrevious}
-            >
-              <div className="text-gradient">Back</div>
-            </button>
-            <button
-              type="submit"
-              onClick={onNext}
-              className="shin bg-custom-effect p-2 w-full md:w-[180px] rounded-10 text-white font-bold hover:scale-105 transition-custom"
-            >
-              Next
-            </button>
-          </div>
+        <button
+          type="button"
+          className="shin bg-white border-gradient p-2 w-full md:w-[180px] rounded-10 text-linear-gradient font-bold hover:scale-105 transition-custom"
+          onClick={onPrevious}
+        >
+          <div className="text-gradient">Back</div>
+        </button>
+        <button
+          type="submit"
+          onClick={handleNext}
+          className={`shin bg-custom-effect p-2 w-full md:w-[180px] rounded-10 text-white font-bold hover:scale-105 transition-custom ${isNextDisabled ? 'opacity-50 cursor-not-allowed' : ''}`}
+          disabled={isNextDisabled}
+        >
+          Next
+        </button>
+      </div>
     </div>
   );
 };

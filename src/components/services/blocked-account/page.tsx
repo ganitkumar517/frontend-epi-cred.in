@@ -25,7 +25,7 @@ const page = () => {
         applyService({ ...values, service: 'blocked-account', number: values.countryCode + values.number })
             .unwrap()
             .then(res => {
-              
+
                 toast.success('blocked-account service apply successfully!', {
                     style: {
                         marginTop: '80px'
@@ -47,7 +47,7 @@ const page = () => {
                 <div className='home-page'>
                     <Banner title={<>Block Account (Germany)</>}
                         description={<>Get your German account Fast, Easy, Hassle-Free</>}
-                        imageSrc="/services/block-account.svg"
+                        imageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/services/lpqfq8k94e8vyk581w6k.svg"
                     />
                     <History
                         heading="What is "

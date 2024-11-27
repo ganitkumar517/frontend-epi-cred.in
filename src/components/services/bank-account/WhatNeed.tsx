@@ -12,10 +12,10 @@ const WhatNeed = () => {
             <div className='flex flex-col justify-start items-start'>
                 <div className='py-5 md:px-10 lg:px-36'>
                     <p className='text-xl text-[#3A3A3A] '>To open your account, you need these simple things:</p>
-                    <div className='text-xl text-[#3A3A3A] py-4 text-justify'>
+                    <ul className="text-xl text-[#3A3A3A] py-4 text-justify list-disc list-inside">
                         <li>A valid passport (from India or the UK)</li>
                         <li>A selfie of yourself</li>
-                    </div>
+                    </ul>
                 </div>
             </div>
         </div>

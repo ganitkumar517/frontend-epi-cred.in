@@ -77,18 +77,27 @@ const Footer = () => {
                 <Facebook style={{ color: "#3b5998" }} />
               </Typography>
             </div>
-            <div className="  mt-16">
+            <div className="mt-16">
               <Typography className="font-bold mb-6 text-base !font-sarabun">
                 Contact Us
               </Typography>
+
               <span className="flex items-center gap-2 text-[#A906C5]">
-                <a href={`mailto:${footerData.contact.email}`} className="text-[#A906C5]">
+                <a
+                  href={`mailto:${footerData.contact.email}`}
+                  className="text-[#A906C5] py-1 rounded-md"
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
+                >
                   <EmailOutlinedIcon /> {footerData.contact.email}
                 </a>
               </span>
 
               <span className="flex items-center gap-2 text-[#A906C5]">
-                <a href={`tel:+91${footerData.contact.phone}`} className="text-[#A906C5]">
+                <a
+                  href={`tel:+91${footerData.contact.phone}`}
+                  className="text-[#A906C5] py-1 rounded-md"
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
+                >
                   <PhoneOutlinedIcon /> +91 {footerData.contact.phone}
                 </a>
               </span>

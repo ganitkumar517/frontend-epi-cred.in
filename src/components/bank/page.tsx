@@ -16,6 +16,7 @@ import LoanInterestCards from './LoanInterestCards';
 import ComingSoon from '../common/ComingSoon';
 import { useEffect, useState } from 'react';
 import Loading from '@/app/bank/loading';
+import Banner from '../common/Banner';
 
 export default function Page(): JSX.Element {
     const searchParam = useSearchParams();
@@ -48,7 +49,11 @@ export default function Page(): JSX.Element {
     return (
         <div>
             <Nav>
-                <Bankpage name={bankDetails.name} image={bankDetails.Image} />
+                <Banner
+                    description="See all the info about how you can get educational loan, benefits, eligibility, documents required and much more."
+                    title={bankDetails.name}
+                    imageSrc={bankDetails.Image}
+                />
                 <About data={bankDetails} />
                 <Types data={bankDetails} />
                 <LoanInterestCards />

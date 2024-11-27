@@ -3,25 +3,25 @@ import React from 'react';
 const expenses = [
   {
     percentage: '100%',
-    color: '#FFC727',
+    color: '#5d6bd3',
     title: 'TUITION FEES',
     description: 'Includes all the amount of the tuition fees.',
   },
   {
     percentage: '100%',
-    color: '#FF6752',
+    color: '#ce4532',
     title: 'ACCOMMODATION COST',
     description: 'As long as it does not exceed 20% of tuition fees.',
   },
   {
     percentage: '100%',
-    color: '#68C877',
+    color: '#467d4f',
     title: 'ACADEMIC SUPPLIES',
     description: 'Cost of purchasing of academic supplies, equipment, and books.',
   },
   {
     percentage: '100%',
-    color: '#E86EB7',
+    color: '#b64f8d',
     title: 'EXAM & LIBRARY FEES',
     description: 'Examination, test, and library fees.',
   },

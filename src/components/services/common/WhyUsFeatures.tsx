@@ -1,10 +1,10 @@
+import Image from 'next/image';
 import React from 'react';
-import Image, { StaticImageData } from 'next/image';
 
 // Define the types of the props
 interface CardData {
   title: string;
-  imageSrc: StaticImageData;
+  imageSrc: string;
   description: string;
 }
 
@@ -34,7 +34,7 @@ const WhyUsFeatures: React.FC<ChooseProps> = ({ cardData, heading, paragraph, hi
             <p className='text-base text-[#02347D] text-center py-4 font-semibold'>
               {card.title}
             </p>
-            <p className='text-sm text-[#DA00FF] text-justify px-2 '>
+            <p className='text-sm text-[#c605e7] text-justify px-2 '>
               {card.description}
             </p>
           </div>

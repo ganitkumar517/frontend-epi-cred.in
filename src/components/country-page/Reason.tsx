@@ -1,9 +1,9 @@
 import React from 'react';
-import Teaching from '../../../public/country-page/teaching.svg';
-import Scholar from '../../../public/country-page/scholar.svg';
-import Books from '../../../public/country-page/books.svg';
-import Infra from '../../../public/country-page/infra.svg';
-import People from '../../../public/country-page/people.svg';
+const Teaching = "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto,w_120,h_120/v1/country-page/ekfansfqq6dafqytaerb";
+const Scholar = "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto,w_120,h_120/v1/country-page/p0to1jwxxvaaibpg2wwd";
+const Books = "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto,w_120,h_120/v1/country-page/aclwszgna8vd1xo0blkv";
+const Infra = "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto,w_120,h_120/v1/country-page/z8ldrqlgjlufsjgb6xxo";
+const People = "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto,w_120,h_120/v1/country-page/hw7u8bxdfiupxy701xdb";
 import Image from 'next/image';
 
 const reasons = [
@@ -61,20 +61,20 @@ const Reason = ({ data }: { data: any }) => {
             key={index}
             className="relative max-w-sm p-6 bg-[#FDF1FF] border w-full sm:w-[300px] h-[230px] border-gray-200 shadow-2xl rounded-2xl "
           >
-            <h5 className="mb-2 text-xl font-bold tracking-tight text-[#4479CE] ">
+            <h2 className="mb-2 text-xl font-bold tracking-tight text-[#4479CE] ">
               {reason.title
                 .split(' ')
                 .map((word: any, i: any) =>
                   i === 1 ? (
-                    <>
+                    <React.Fragment key={i} >
                       <br key={i} />
                       {word}
-                    </>
+                    </React.Fragment>
                   ) : (
                     word
                   )
                 )}
-            </h5>
+            </h2>
             <p className="font-normal text-gray-700  mt-3">
               {reason.description}
             </p>

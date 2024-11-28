@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import React from 'react';
 import Image1 from '../../../public/image/picture-profile-demo.svg';
-import Image2 from '../../../public/image/simran.svg';
+const Image2 = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1732174571/image/wknftbrahcedt3vqvrwj.svg";
 
 const Speakers = () => {
     return (
@@ -42,6 +42,8 @@ const Speakers = () => {
                                 <div className='h-28 w-28 md:h-32 md:w-32'>
                                     <Image
                                         src={Image2}
+                                        width={112}
+                                        height={112}
                                         alt='speaker-image'
                                         className='rounded-full bg-white object-cover h-full w-full shadow-md'
                                     />

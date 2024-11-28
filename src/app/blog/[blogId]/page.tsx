@@ -165,7 +165,7 @@ const ViewBlog = () => {
                                         <CalendarTodayIcon fontSize='small' className='text-secondary-50' />
                                         {dayjs(blog?.createdAt).format('dddd, D MMMM, YYYY')}
                                     </div>
-                                    <div className='text-success-300 flex items-center gap-1'>
+                                    <div className='text-[#006400] flex items-center gap-1'>
                                         <AccessTimeIcon fontSize='small' className='text-secondary-50' />
                                         {blog?.readTime + " min"}
                                     </div>
@@ -173,13 +173,13 @@ const ViewBlog = () => {
                                         <DescriptionIcon fontSize='small' className='text-secondary-50' />
                                         {"Written by: " + blog?.userName.split(' ')[0]}
                                     </div>
-                                    <div className='text-success-300 flex items-center gap-1'>
+                                    <div className='text-[#006400] flex items-center gap-1'>
                                         <VisibilityIcon fontSize='small' className='text-secondary-50' />
                                         {blog?.views + "+ reads"}
                                     </div>
                                 </div>
                                 <div className='my-12'>
-                                    <Image alt='BLog Thumbnail' src={blog?.thumbnail_url} width={800} height={500} className='object-cover w-full' />
+                                    <Image alt='BLog Thumbnail' src={blog?.thumbnail_url || "https://res.cloudinary.com/dydvnnl6r/image/upload/v1727241978/Blog/ohbndroceggjmofgmlzy.png"} width={800} height={500} className='object-cover w-full' priority layout="responsive" />
                                 </div>
                                 {contentWithIds &&
                                     <div

@@ -26,7 +26,7 @@ const page = () => {
         applyService({ ...values, service: 'Gic', number: values.countryCode + values.number })
             .unwrap()
             .then(res => {
-               
+
                 toast.success('credit-card service apply successfully!', {
                     style: {
                         marginTop: '80px'
@@ -48,7 +48,7 @@ const page = () => {
                 <div className='home-page'>
                     <Banner title={<>GIC (Canada)</>}
                         description={<>Secure your GIC with EpiCred's expert guidance</>}
-                        imageSrc="/services/gic.svg"
+                        imageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/services/w17prfdokaf5czimddkd.svg"
                     />
                     <History
                         heading="What is "

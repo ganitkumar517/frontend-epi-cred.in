@@ -27,7 +27,7 @@ const page = () => {
     applyService({ ...values, service: 'international-sim-card', number: values.countryCode + values.number })
       .unwrap()
       .then(res => {
-       
+
         toast.success('credit-card service apply successfully!', {
           style: {
             marginTop: '80px'
@@ -49,7 +49,7 @@ const page = () => {
         <div className='home-page'>
           <Banner title={<>International Sim Cards</>}
             description={<>This tool is to explore sim cards which can be used internationally without interruption.</>}
-            imageSrc="/services/international-sim.svg"
+            imageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/v1/services/kxg96wscm5ewsv1esylp"
           />
           <History
             heading="Choose the Best SIM Card for Your "

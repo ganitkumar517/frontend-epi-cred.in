@@ -43,7 +43,7 @@ export default function LoanInterestCards() {
                 // style={{ boxShadow: '0px 12px 32px 0px #4479CE52' }}
                 >
                     <div className='flex items-end gap-2'>
-                        <h3 className=" font-semibold">{card.title}</h3>
+                        <h2 className=" font-semibold">{card.title}</h2>
                         <card.Icon fontSize='small' />
                     </div>
                     <h3 className="text-sm">{card.subHeading}</h3>

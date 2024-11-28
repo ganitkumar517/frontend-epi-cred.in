@@ -98,6 +98,7 @@ const SideAccordion: React.FC<SideAccordionProps> = ({ onFilterChange, onClearAl
         </div>
 
         {/* Grouped Select */}
+        <label className='hidden' htmlFor="checkboxes-tags-demo" id="select-filter-label">Add Filter</label>
         <Select
           fullWidth
           displayEmpty
@@ -109,6 +110,8 @@ const SideAccordion: React.FC<SideAccordionProps> = ({ onFilterChange, onClearAl
           onClose={() => setOpenDialog(false)}
           id="checkboxes-tags-demo"
           placeholder='Select filter'
+          labelId="select-filter-label"
+          name="filter"
           renderValue={(selected) => {
             // Custom rendering to show placeholder when nothing is selected
             if (selected.length === 0 || (selected.length === 1 && selected[0] === "")) {
@@ -124,7 +127,7 @@ const SideAccordion: React.FC<SideAccordionProps> = ({ onFilterChange, onClearAl
             <div className="text-[#3A3A3A] flex items-center justify-center gap-2 pr-4" onClick={() => setOpenDialog(false)} ><Cancel /> Close</div>
           </div>
           {accordionData.map((accordion) => (
-            <React.Fragment key={accordion.id}>
+            <div key={accordion.id}>
               <ListSubheader>{accordion.title}</ListSubheader>
               {accordion.content.map((label) => (
                 <MenuItem key={label} value={label} selected={isFilterChecked(accordion.title, label)} onClick={() => handleCheckboxChange(accordion.title, label)}>
@@ -137,7 +140,7 @@ const SideAccordion: React.FC<SideAccordionProps> = ({ onFilterChange, onClearAl
                   {label}
                 </MenuItem>
               ))}
-            </React.Fragment>
+            </div>
           ))}
         </Select>
       </div>

@@ -25,7 +25,7 @@ const Card = () => {
             In her role at EpiCred, Simran oversees product management, business development, and strategic initiatives, ensuring that our platform effectively addresses the needs of students seeking financial support. She plays a pivotal role in communicating our vision and engaging with our community through various channels, including social media.
           </p>
           <p>
-            Connect with Simran Jakhar on LinkedIn<a  href="https://www.linkedin.com/in/simran-jakhar"
+            Connect with Simran Jakhar on LinkedIn<a href="https://www.linkedin.com/in/simran-jakhar"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn Profile" className='text-blue-400'> (https://www.linkedin.com/in/simran-jakhar)</a> to learn more about our initiatives and how we are working to make education financing more accessible.

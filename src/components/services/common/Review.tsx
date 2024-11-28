@@ -62,7 +62,7 @@ const Review = () => {
                 <Image src={card.profilePic} alt="" width={64} height={64} className='mr-3 rounded-full' />
                 <div>
                     <p className="text-[#3A3A3A] font-semibold">{card.name}</p>
-                    <p className="text-[#7A7A7A]">{card.designation}</p>
+                    <p className="text-[#6c6969]">{card.designation}</p>
                 </div>
             </div>
         </div>
@@ -95,7 +95,7 @@ const Review = () => {
                             <Image src={card.profilePic} alt="" width={64} height={64} className='mr-3 rounded-full' />
                             <div>
                                 <p className="text-[#3A3A3A] font-semibold">{card.name}</p>
-                                <p className="text-[#7A7A7A]">{card.designation}</p>
+                                <p className="text-[#6c6969]">{card.designation}</p>
                             </div>
                         </div>
                     </div>

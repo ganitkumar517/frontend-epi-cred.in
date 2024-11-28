@@ -62,11 +62,17 @@ const GpaCalculator: React.FC = () => {
             <div className="flex flex-col lg:flex-row justify-between gap-6">
                 <div className="flex flex-col gap-2 font-sarabun lg:w-1/2">
                     <div className="border-gradient rounded-10 px-4">
+                        <label id="grading-scale-label" htmlFor='grading-scale' className="text-sm font-medium text-gray-700 hidden">
+                            Select grading scale
+                        </label>
                         <Select
                             value={selectedScale}
                             onChange={handleScaleChange}
                             className='w-full outline-none bg-transparent'
                             sx={{ boxShadow: 'none', '.MuiOutlinedInput-notchedOutline': { border: 'none', } }}
+                            id='grading-scale'
+                            labelId="grading-scale-label"
+                            name="scale"
                         >
                             <MenuItem value="4.0">4.0 GPA</MenuItem>
                             <MenuItem value="10.0">CGPA to GPA</MenuItem>

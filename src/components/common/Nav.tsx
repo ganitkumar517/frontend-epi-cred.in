@@ -8,7 +8,7 @@ import Fade from '@mui/material/Fade';
 import Paper from '@mui/material/Paper';
 import { Popper } from '@mui/material';
 import SwipeableDrawer from '@mui/material/SwipeableDrawer';
-import HamburgerIcon from '../../../public/image/hamburgerIcon.svg';
+const HamburgerIcon = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1732174561/image/kjsqu0yj0xh1whvkadih.svg";
 import { navContent } from '../../constants/navConstant';
 import DrawerContent from './DrawerContent';
 import { useRouter } from 'next/navigation';
@@ -184,7 +184,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                                     onClick={toggleDrawer(true)}
 
                                 >
-                                    <Image src={HamburgerIcon} alt='menuIcon' />
+                                    <Image src={HamburgerIcon} width={24} height={24} alt='menuIcon' />
                                 </button>
                                 <SwipeableDrawer
                                     anchor='left'

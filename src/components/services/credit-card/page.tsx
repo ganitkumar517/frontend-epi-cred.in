@@ -28,7 +28,7 @@ const page = () => {
         applyService({ ...values, service: 'credit-card', number: values.countryCode + values.number })
             .unwrap()
             .then(res => {
-               
+
                 toast.success('credit-card service apply successfully!', {
                     style: {
                         marginTop: '80px'
@@ -50,7 +50,7 @@ const page = () => {
                 <div className='home-page'>
                     <Banner title={<>Credit Card USA</>}
                         description={<>Understanding Credit Cards in the USA: Your Financial Powerhouse</>}
-                        imageSrc="/services/credit-card.svg"
+                        imageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/v1/services/ry9sjinamhtse4meez5g"
                     />
                     <History
                         heading="Indian Credit History to U.S."
@@ -64,7 +64,7 @@ const page = () => {
                     <GetStarted />
                     <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Credit Card!" isLoading={isLoading} />
                     <Review />
-                    <FAQ topic='services/credit-card'/>
+                    <FAQ topic='services/credit-card' />
                 </div>
                 <Footer />
             </Nav>

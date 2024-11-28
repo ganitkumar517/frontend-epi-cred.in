@@ -41,7 +41,18 @@ const CompareTable: React.FC = () => {
 
     return (
         <div className='lg:px-36 px-4 py-12 relative'>
-            <div className="overflow-x-auto"> {/* Enable horizontal scrolling */}
+            <div className="overflow-x-auto non-copy"> {/* Enable horizontal scrolling */}
+                {!isLoggedIn && (
+                    <div className="absolute top-0 left-0 right-0 bottom-0 w-full h-32 mx-auto my-auto bg-opacity-70 flex flex-col items-center justify-center">
+                        <p className="text-[#3A3A3A] text-xl text-center md:text-3xl" >SignUp/SignIn to view full list</p>
+                        <button
+                            onClick={() => router.push('/auth')}
+                            className="shin bg-custom-effect p-2 w-[180px] rounded-10 mt-6 text-white font-bold hover:scale-105 transition-custom"
+                        >
+                            SignUp/SignIn
+                        </button>
+                    </div>
+                )}
                 <TableContainer component={Paper}>
                     <Table sx={{ minWidth: 400 }} aria-label="customized table">
                         <TableHead>
@@ -57,7 +68,7 @@ const CompareTable: React.FC = () => {
                             {dummyData.map((row, index) => {
                                 const isBlurred = !isLoggedIn && index >= 5;
                                 return (
-                                    <StyledTableRow key={index} >
+                                    <StyledTableRow key={index}>
                                         <StyledTableCell component="th" scope="row" className={isBlurred ? 'blur-sm' : ''}>
                                             {row.subject}
                                         </StyledTableCell>
@@ -68,17 +79,6 @@ const CompareTable: React.FC = () => {
                                     </StyledTableRow>
                                 );
                             })}
-                            {!isLoggedIn && (
-                                <div className="absolute top-0 left-0 right-0 bottom-0 w-full h-32 mx-auto my-auto bg-opacity-70 flex flex-col items-center justify-center">
-                                    <p className="text-[#3A3A3A] text-xl text-center md:text-3xl" >SignUp/SignIn to view full list</p>
-                                    <button
-                                      onClick={() => router.push('/auth')}
-                                      className="shin bg-custom-effect p-2 w-[180px] rounded-10 mt-6 text-white font-bold hover:scale-105 transition-custom"
-                                    >
-                                        SignUp/SignIn
-                                    </button>
-                                </div>
-                            )}
                         </TableBody>
                     </Table>
                 </TableContainer>

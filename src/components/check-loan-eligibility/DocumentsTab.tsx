@@ -10,12 +10,24 @@ import { useTheme } from '@mui/material/styles';
 
 function a11yProps(index: number) {
     return {
-        id: `full-width-tab-${index}`,
-        'aria-controls': `full-width-tabpanel-${index}`,
+        id: `full-width-tab-${index}`, // ID of the tab
+        'aria-controls': `full-width-tabpanel-${index}`, // Links to the tabpanel
     };
 }
 
-const DocumentsTabs = ({ categories, onChangeTab, currentStep, items, setItems }: { categories: string[], onChangeTab: (index: number) => void, currentStep: number, items: any, setItems: any }) => {
+const DocumentsTabs = ({
+    categories,
+    onChangeTab,
+    currentStep,
+    items,
+    setItems,
+}: {
+    categories: string[];
+    onChangeTab: (index: number) => void;
+    currentStep: number;
+    items: number[];
+    setItems: any;
+}) => {
     const [value, setValue] = React.useState(currentStep);
     const theme = useTheme();
     const isMobile = useMediaQuery(theme.breakpoints.down('sm')); // Mobile detection
@@ -33,19 +45,26 @@ const DocumentsTabs = ({ categories, onChangeTab, currentStep, items, setItems }
 
     return (
         <Box sx={{ bgcolor: 'background.paper', width: '100%' }}>
-            <AppBar position="static" className='!bg-[#02347D]'>
-                <div className='overflow-x-auto w-full'>
+            <AppBar position="static" className="!bg-[#02347D]">
+                <div className="overflow-x-auto w-full">
                     <Tabs
                         value={value}
                         onChange={handleChange}
                         indicatorColor="secondary"
                         textColor="inherit"
-                        variant={isMobile ? "scrollable" : "fullWidth"}
+                        variant={isMobile ? 'scrollable' : 'fullWidth'}
                         scrollButtons="auto"
-                        aria-label="full width tabs example"
+                        aria-label="Document tabs"
                     >
                         {categories.map((category, index) => (
-                            <Tab key={index} label={category} className='!font-sarabun !font-normal' {...a11yProps(index)} />
+                            <Tab
+                                key={index}
+                                label={category}
+                                className="!font-sarabun !font-normal"
+                                id={`full-width-tabpanel-${index}`}
+                                aria-labelledby={`full-width-tab-${index}`}
+                            // {...a11yProps(index)}
+                            />
                         ))}
                     </Tabs>
                 </div>

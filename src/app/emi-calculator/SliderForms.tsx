@@ -163,7 +163,7 @@ export default function LoanTenureSlider({ setEmiResult }: LoanTenureSliderProps
               min={6}
               max={72}
               onChange={courseDurationHandleSliderChange}
-              aria-labelledby="input-slider"
+              aria-label="input-slider"
               valueLabelDisplay="auto"
               className="flex-grow mx-2"
             />
@@ -198,7 +198,7 @@ export default function LoanTenureSlider({ setEmiResult }: LoanTenureSliderProps
               min={100000}
               max={50000000}
               onChange={amounthandleSliderChange}
-              aria-labelledby="input-slider"
+              aria-label="input-slider"
               valueLabelDisplay="auto"
               className="flex-grow mx-2"
             />
@@ -212,7 +212,7 @@ export default function LoanTenureSlider({ setEmiResult }: LoanTenureSliderProps
       <ThemeProvider theme={theme}>
         <Box className="p-4 items-center">
           <div className="flex justify-between items-center mb-4">
-            <label htmlFor="Interest-rate" className="mr-4 text-lg font-bold">Interest rate</label>
+            <label htmlFor="interest-rate" className="mr-4 text-lg font-bold">Interest rate</label>
             <TextField
               id="interest-rate"
               // label="Interest Rate (%)"
@@ -235,7 +235,7 @@ export default function LoanTenureSlider({ setEmiResult }: LoanTenureSliderProps
               min={8}
               max={20}
               onChange={ratehandleSliderChange}
-              aria-labelledby="input-slider"
+              aria-label="input-slider"
               valueLabelDisplay="auto"
               className="flex-grow mx-2"
             />
@@ -272,7 +272,7 @@ export default function LoanTenureSlider({ setEmiResult }: LoanTenureSliderProps
               min={6}
               max={72}
               onChange={tenurehandleSliderChange}
-              aria-labelledby="input-slider"
+              aria-label="input-slider"
               valueLabelDisplay="auto"
               className="flex-grow mx-2"
             />

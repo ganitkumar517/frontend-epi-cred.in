@@ -73,7 +73,7 @@ export default function UniversityTab({
 
   return (
     <div className="font-montserrat">
-      <h5 className="text-3xl font-bold mb-12">University</h5>
+      <h2 className="text-3xl font-bold mb-12">University</h2>
       <div className="flex flex-col gap-12">
         {/* Autocomplete for selecting a country */}
         <div className="flex flex-col gap-6">

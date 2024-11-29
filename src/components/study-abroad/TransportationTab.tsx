@@ -1,11 +1,11 @@
 import React, { useState } from "react";
-import Image, { StaticImageData } from "next/image";
+import Image from "next/image";
 
 // image imports
-import walkingImage from "../../../public/coast-of-living/TransportationTab/walkingImage.svg";
-import bycycleImage from "../../../public/coast-of-living/TransportationTab/bycycleImage.svg";
-import publicTransportImage from "../../../public/coast-of-living/TransportationTab/publicTransitImage.svg";
-import uberTaxiImage from "../../../public/coast-of-living/TransportationTab/uberTaxiImage.svg";
+const walkingImage = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1732863449/coast-of-living/TransportationTab/djkqk5dbh4nohgwamaoq.svg";
+const bycycleImage = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1732863456/coast-of-living/TransportationTab/f0ixpdfexmpdadilxnda.svg";
+const publicTransportImage = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1732863460/coast-of-living/TransportationTab/gjuo567nljjv0yhsghiq.svg";
+const uberTaxiImage = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1732863459/coast-of-living/TransportationTab/r9sg4qm9cf84csa90f9t.svg";
 import CalculatorDialogue from "./CalculatorDialogue";
 
 // icon imports
@@ -17,7 +17,7 @@ import taxiIcon from "../../../public/coast-of-living/TransportationTab/mdi_hail
 // Define types for transportation options and selections
 interface TransportationOption {
   label: string;
-  image: StaticImageData;
+  image: string;
   value: string;
   icon: string;
 }
@@ -95,6 +95,8 @@ const TransportationTab: React.FC<{
                 <Image
                   src={option.image}
                   alt={`image-${option.label.toLowerCase()}`}
+                  height={208}
+                  width={208}
                   className="w-full sm:h-[208px] rounded-md mb-2"
                 />
                 <p className="font-montserrat text-base font-bold leading-[30px] pl-1 mb-2 text-[#02347D] flex">
@@ -113,8 +115,8 @@ const TransportationTab: React.FC<{
                         handleFrequencyClick(option.value, frequency)
                       }
                       className={`cursor-pointer ${selections[option.value] === frequency
-                          ? "border-gradient border-2"
-                          : "border-[#e6e6e6] border"
+                        ? "border-gradient border-2"
+                        : "border-[#e6e6e6] border"
                         } text-center p-2 rounded-lg`}
                     >
                       {capitalizeFirstLetter(frequency)}

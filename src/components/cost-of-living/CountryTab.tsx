@@ -86,7 +86,7 @@ const CountryTab: React.FC<{
 
   return (
     <div className="font-montserrat">
-      <h5 className="text-3xl font-bold mb-12">Country</h5>
+      <h2 className="text-3xl font-bold mb-12">Country</h2>
       <div className="flex flex-col gap-12">
         {/* Autocomplete for selecting countries */}
         <div className="flex flex-col gap-6">
@@ -102,7 +102,7 @@ const CountryTab: React.FC<{
             value={selectedCountry}
             onChange={handleCountryChange}
             getOptionLabel={(option: Country) => option?.name}
-            className=" sm:w-[60%] w-[100%] rounded-10 outline-none border border-gradient"
+            className=" sm:w-[60%] w-[100%] rounded-10 outline-none "
             renderOption={(props, option: Country) => (
               <Box
                 component="li"
@@ -129,7 +129,7 @@ const CountryTab: React.FC<{
             renderInput={(params) => (
               <TextField
                 {...params}
-                label=""
+                label="Select country"
                 className="outline-none flex justify-between"
                 inputProps={{
                   ...params.inputProps,

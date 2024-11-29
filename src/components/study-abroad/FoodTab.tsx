@@ -2,10 +2,10 @@ import React, { useEffect, useState } from "react";
 import Image, { StaticImageData } from "next/image";
 
 // image imports for this section
-import budgetFood from "../../../public/coast-of-living/FoodTab/budgetFoodImage.svg";
-import moderateFood from "../../../public/coast-of-living/FoodTab/moderateFoodImage.svg";
-import premiumFood from "../../../public/coast-of-living/FoodTab/premiumFoodImage.svg";
-import luxuryFoodImage from "../../../public/coast-of-living/FoodTab/luxuryFoodImage.svg";
+const budgetFood = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1732863456/coast-of-living/FoodTab/rqj7zglbxsuvcyktierg.svg";
+const moderateFood = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1732863457/coast-of-living/FoodTab/zd7tzjyrvvdd34wksnlf.svg";
+const premiumFood = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1732863476/coast-of-living/FoodTab/euaqo5guadaxpx6isrcz.svg";
+const luxuryFoodImage = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1732863492/coast-of-living/FoodTab/taeuhdk4ch6b7p3nkvsp.svg";
 import CalculatorDialogue from "./CalculatorDialogue";
 
 // Interface for Foodtab component
@@ -94,6 +94,8 @@ const FoodTab: React.FC<FoodTabProps> = ({ setPayload, costData }) => {
                 <Image
                   src={foodType.image}
                   alt={`${foodType.label.toLowerCase()}-food-image`}
+                  width={202}
+                  height={140}
                   className="sm:h-[140px]  sm:w-[202px] w-full rounded-md"
                 />
                 <p className="font-montserrat text-base font-normal leading-7 text-center mt-1.5 text-[#4479CE]">

@@ -5,10 +5,10 @@ import ShoePrint from "../../../public/coast-of-living/shoe-print.svg";
 import Image, { StaticImageData } from "next/image";
 
 // import images
-import OnCampusImage from "../../../public/coast-of-living/accommodation/on-campus.svg";
-import sharedApartmentImage from "../../../public/coast-of-living/accommodation/shared-apartment.svg";
-import privateApartmentImage from "../../../public/coast-of-living/accommodation/private-apartment.svg";
-import othersImage from "../../../public/coast-of-living/accommodation/others.svg";
+const OnCampusImage = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1732863456/coast-of-living/accommodation/dgf6ofm0b82ucaticmv8.svg";
+const sharedApartmentImage = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1732863459/coast-of-living/accommodation/dgwlml2eh1raxw4cbn5t.svg";
+const privateApartmentImage = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1732863449/coast-of-living/accommodation/mej27ww9tj5n0v5iazn1.svg";
+const othersImage = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1732863458/coast-of-living/accommodation/fsj58gvgbrevtjyqc2za.svg";
 
 // import icons
 import OnCampusIcon from "../../../public/coast-of-living/accommodation/fa_university.svg";
@@ -21,7 +21,7 @@ import MobileCalculatorDialogue from "./MobileCalculatorDialogue";
 
 // Interface for accomodation card component
 interface AccommodationCardProps {
-  imageSrc: StaticImageData;
+  imageSrc: string;
   iconSrc: StaticImageData;
   title: string;
   details: React.ReactNode;
@@ -51,6 +51,8 @@ const AccommodationCard: React.FC<AccommodationCardProps> = ({
     <Image
       src={imageSrc}
       alt={title}
+      width={202}
+      height={160}
       className="rounded-10 md:h-[160px] md:w-[202px] w-full "
     />
     <span className="font-bold flex gap-2 items-center text-sm my-2 text-[#02347D]">
@@ -149,14 +151,14 @@ const AccommodationTab: React.FC<{ setPayload: React.Dispatch<React.SetStateActi
   };
 
   return (
-    
+
 
     <div className="font-montserrat ">
       <h5 className="text-3xl font-bold mb-12">Accommodation</h5>
       <div className="flex flex-col gap-10">
-        
+
         <CalculatorDialogue step={0} costData={costData?.data} />
-       
+
 
         <div className="flex flex-col gap-6">
           <p className="font-bold text-xl text-[#02347D]">Accommodation Type</p>
@@ -428,7 +430,7 @@ const AccommodationTab: React.FC<{ setPayload: React.Dispatch<React.SetStateActi
         </div>
       </div>
     </div>
-    
+
   );
 };
 

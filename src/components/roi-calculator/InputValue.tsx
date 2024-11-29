@@ -335,7 +335,7 @@ const InputValue = () => {
         // After course: Add full-time projected salary with annual growth
         const increasePercentage = Math.random() * (15 - 5) + 5;
         projectedSalary += projectedSalary + (projectedSalary * (increasePercentage / 100));
-       
+
         PendingAmount -= projectedSalary;
       }
 
@@ -352,7 +352,7 @@ const InputValue = () => {
 
     // Set the result
     setResult({ yearWiseData: salaryProjection, country });
-  
+
   };
 
 
@@ -395,14 +395,14 @@ const InputValue = () => {
               min={0}
               max={20000000}
               onChange={amounthandleSliderChange}
-              aria-labelledby="input-slider"
+              aria-label="input-slider"
               valueLabelDisplay="auto"
               className="flex-grow mx-auto"
               marks={marks}
               step={100000}
 
             />
-            <div className="flex justify-between text-[#ABAFB1] ">
+            <div className="flex justify-between text-neutral-600 ">
               <span className="mr-2">0</span>
               <span className="">20000000</span>
             </div>
@@ -444,11 +444,11 @@ const InputValue = () => {
               min={0}
               max={20}
               onChange={ratehandleSliderChange}
-              aria-labelledby="input-slider"
+              aria-label="input-slider"
               valueLabelDisplay="auto"
               className="flex-grow mx-auto"
             />
-            <div className="flex justify-between text-[#ABAFB1] ">
+            <div className="flex justify-between text-neutral-600 ">
               <span className="mr-2">0%</span>
               <span className="">20%</span>
             </div>
@@ -493,13 +493,13 @@ const InputValue = () => {
               min={0}
               max={20000000}
               onChange={selfFundedHandleSliderChange}
-              aria-labelledby="input-slider"
+              aria-label="input-slider"
               valueLabelDisplay="auto"
               className="flex-grow mx-auto"
               marks={marks}
               step={100000}
             />
-            <div className="flex justify-between text-[#ABAFB1] ">
+            <div className="flex justify-between text-neutral-600">
               <span className="mr-2">0</span>
               <span className="">20000000</span>
             </div>
@@ -541,13 +541,13 @@ const InputValue = () => {
               min={0}
               max={20000000}
               onChange={scholarshipAmountHandleSliderChange}
-              aria-labelledby="input-slider"
+              aria-label="input-slider"
               valueLabelDisplay="auto"
               className="flex-grow mx-auto"
               marks={marks}
               step={100000}
             />
-            <div className="flex justify-between text-[#ABAFB1] ">
+            <div className="flex justify-between text-neutral-600 ">
               <span className="mr-2">0</span>
               <span className="">20000000</span>
             </div>
@@ -591,11 +591,11 @@ const InputValue = () => {
               min={0}
               max={180}
               onChange={loanPeriodHandleSliderChange}
-              aria-labelledby="input-slider"
+              aria-label="input-slider"
               valueLabelDisplay="auto"
               className="flex-grow mx-auto"
             />
-            <div className="flex justify-between text-[#ABAFB1] ">
+            <div className="flex justify-between text-neutral-600 ">
               <span className="mr-2">0 Month</span>
               <span className="">180 Months</span>
             </div>

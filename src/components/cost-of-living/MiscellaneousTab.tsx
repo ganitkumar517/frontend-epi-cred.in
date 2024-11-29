@@ -1,11 +1,11 @@
 import React, { useState } from "react";
-import Image, { StaticImageData } from "next/image";
+import Image from "next/image";
 
 // image imports
-import entertainmentImage from "../../../public/coast-of-living/Miscellaneous/entertainmentImage.svg";
-import clothingImage from "../../../public/coast-of-living/Miscellaneous/clothingImage.svg";
-import mobInternetImage from "../../../public/coast-of-living/Miscellaneous/mobInternetImage.svg";
-import fitnessImage from "../../../public/coast-of-living/Miscellaneous/fitnessImage.svg";
+const entertainmentImage = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1732863458/coast-of-living/Miscellaneous/oqnuridcwzmrpoucsegt.svg";
+const clothingImage = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1732863460/coast-of-living/Miscellaneous/rhqnxu3orprxkgyo4rga.svg";
+const mobInternetImage = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1732863460/coast-of-living/Miscellaneous/j0t7jcw4ov0jfy6oxjh1.svg";
+const fitnessImage = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1732863467/coast-of-living/Miscellaneous/lqrxt2m76hqaj9yfdjfx.svg";
 import CalculatorDialogue from "./CalculatorDialogue";
 
 // icons import
@@ -19,7 +19,7 @@ import MobileCalculatorDialogue from "./MobileCalculatorDialogue";
 // Define types for transportation options and selections
 interface MiscellaneousOption {
   label: string;
-  image: StaticImageData;
+  image: string;
   value: string;
   icon: string
 }
@@ -76,7 +76,7 @@ const MiscellaneousTab: React.FC<{
       <h5 className="sm:text-3xl text-xl font-bold sm:mb-12 mb-6">Miscellaneous</h5>
       <div className="flex flex-col gap-12">
         <CalculatorDialogue step={0} costData={costData?.data} />
-    
+
         <div className="flex flex-col gap-6 lg:max-w-[1000px]">
           <p className="font-bold sm:text-xl space-y-6 sm:space-y-0 text-[#02347D]">
             What will be expense ranges in these categories?
@@ -87,6 +87,8 @@ const MiscellaneousTab: React.FC<{
                 <Image
                   src={option.image}
                   alt={`image-${option.label.toLowerCase()}`}
+                  height={208}
+                  width={208}
                   className="w-full sm:h-[208px] rounded-md mb-2"
                 />
                 <p className="font-montserrat text-base font-semibold leading-[30px] mb-3 align-middle flex text-[#02347D]">
@@ -105,8 +107,8 @@ const MiscellaneousTab: React.FC<{
                         handleFrequencyClick(option.value, frequency)
                       }
                       className={`cursor-pointer ${selections[option.value] === frequency
-                          ? "border-gradient border-2"
-                          : "border-[e6e6e6] border"
+                        ? "border-gradient border-2"
+                        : "border-[e6e6e6] border"
                         } text-center p-2 rounded-lg`}
                     >
                       {capitalizeFirstLetter(frequency)}

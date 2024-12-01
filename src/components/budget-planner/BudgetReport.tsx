@@ -160,6 +160,8 @@ const BudgetReport: React.FC<BudgetReportProps> = ({ expenses, incomes, setDateF
     setDateFilter(selectedOption);
   }, [selectedOption]);
 
+  console.log(monthlyData , 'yaeee');
+
   return (
     <div className="lg:bg-[#FEF9FF] sm:p-12 p-4">
       <div className="flex flex-col sm:flex-row sm:gap-0 gap-5 justify-between py-14">

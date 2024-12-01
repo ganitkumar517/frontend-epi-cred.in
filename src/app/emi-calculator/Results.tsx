@@ -92,11 +92,14 @@ const Results: React.FC<ResultsProps> = ({ emiResult, type }) => {
   }, [emiResult]);
 
   return (
-    <div className='w-full lg:w-full bg-cover ' style={{ backgroundImage: "url('/image/ResultsBackground.svg')" }}>
+    <div className='w-full  bg-cover bg-[#f5fffa] ' >
       <div className='px-6 pt-4'>
         <h1 className='font-bold text-3xl text-[#DA00FF] text-center pb-3'>RESULTS</h1>
-        <div className='flex flex-col md:flex-row justify-between md:gap-6 pt-10 items-center'>
-          <div className=' md:mb-28 mb-8'>
+        <div className='flex flex-col justify-between  pt-4 items-center'>
+        <div className='sm:w-[500px] w-[380px] flex flex-col justify-center items-center'>
+              <div id='main' className='' style={{ maxWidth: '400px', width: '100%', height: '450px' }}></div>
+            </div>
+          <div className=' mb-4'>
             {type === 'emi' && (
               <div className='text-center'>
                 <h1 className='font-bold text-4xl whitespace-nowrap text-[#DA00FF]'>{`₹ ${Math.round(emiResult.emi).toLocaleString('en-IN')}`}</h1>
@@ -112,9 +115,7 @@ const Results: React.FC<ResultsProps> = ({ emiResult, type }) => {
           </div>
 
           <div className=' sm:order-2 order-1 flex flex-col'>
-            <div className='sm:w-[500px] w-[380px]'>
-              <div id='main' className='lg:pr-6' style={{ maxWidth: '400px', width: '100%', height: '450px' }}></div>
-            </div>
+           
             <div className='sm:order-1 order-2 text-center flex md:flex-row flex-col justify-center md:gap-10 gap-5 items-center pb-12'>
               <div>
                 <h1 className='text-2xl font-bold whitespace-nowrap'>{`₹ ${Math.abs(Math.round(emiResult.totalPayment - emiResult.totalInterest)).toLocaleString('en-IN')}`}</h1>

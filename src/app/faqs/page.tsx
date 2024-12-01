@@ -49,7 +49,7 @@ const page = () => {
                     <div className='w-full flex flex-col lg:flex-row lg:items-start items-center justify-center'>
                         <div className='flex flex-col justify-center items-center lg:w-1/2 lg:order-1 order-2 '>
                         <p className='text-gradient text-sm sm:text-xl whitespace-nowrap'>Still have doubts? Scan this QR to reach us.</p>
-                        <Image src='/tools/faq.gif.gif' alt="faq-gif" width={500} height={512}/>
+                        <Image src='/tools/faq.gif' alt="faq-gif" width={500} height={512}/>
                         </div>
                         <div className='lg:w-1/2 lg:order-2 order-1 py-6 lg:py-0'>
 

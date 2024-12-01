@@ -21,6 +21,7 @@ interface City {
   tz_id: string;
   localtime_epoch: number;
   localtime: string;
+  [key: string]: any;
 }
 
 interface Location {
@@ -188,13 +189,21 @@ const TimeZone: FC = () => {
               options={
                 searchData?.data?.map((ele: any) => ({
                   ...ele,
-                  label: ele.name,
+                  label: ele.name || "Unknown City",
                 })) || []
               }
               value={selectedCity}
               onChange={handleCityChange}
-              inputValue={searchQuery}
+              inputValue={searchQuery || ""}
               className="w-full lg:w-64 xl:w-[375px]"
+              getOptionLabel={(option) => option?.label || "Unknown"}
+              filterOptions={(options, state) =>
+                options.filter((option) =>
+                  option?.label
+                    ?.toLowerCase()
+                    .includes(state.inputValue.toLowerCase())
+                )
+              }
               renderOption={(props, option) => (
                 <Box
                   component="li"
@@ -207,12 +216,10 @@ const TimeZone: FC = () => {
                   }}
                   {...props}
                 >
-                  <div className="w-full p-2 text-start ">
+                  <div className="w-full p-2 text-start">
                     {option?.name +
-                      ", " +
-                      option?.region +
-                      ", " +
-                      option?.country}
+                      (option?.region ? ", " + option.region : "") +
+                      (option?.country ? ", " + option.country : "")}
                   </div>
                 </Box>
               )}
@@ -234,25 +241,8 @@ const TimeZone: FC = () => {
               value={selectedCountry}
               onChange={handleCountryChange}
               className="w-full lg:w-64 xl:w-[375px]"
-            //   renderOption={(props, option) => (
-            //     <Box
-            //       component="li"
-            //       className="outline-none"
-            //       sx={{
-            //         "&": {
-            //           flexShrink: 0,
-            //           flexDirection: "column",
-            //         },
-            //       }}
-            //       {...props}
-            //     >
-            //       <div className="w-full p-2 text-start">
-            //         {option?.label + ", " + option?.timezone}
-            //       </div>
-            //     </Box>
-            //   )}
               renderInput={(params) => (
-                <TextField {...params} label="Select Country"  />
+                <TextField {...params} label="Select Country" />
               )}
             />
           </div>

@@ -12,14 +12,16 @@ import CalculatorDialogue from "./CalculatorDialogue";
 interface FoodTabProps {
   setPayload: (payload: any) => void;
   costData: { data: number } | null;
+  payload:(any)
 }
 
-const FoodTab: React.FC<FoodTabProps> = ({ setPayload, costData }) => {
+const FoodTab: React.FC<FoodTabProps> = ({ setPayload, costData , payload }) => {
   // State for selected days and selected food outlet
-  const [selectedDays, setSelectedDays] = useState<string[]>(["Mon"]);
-  const [selectedFoodType, setSelectedFoodType] = useState<string | null>("Budget");
+  const [selectedDays, setSelectedDays] = useState<string[]>(payload?.selectedDays || [ "Mon"]);
+  const [selectedFoodType, setSelectedFoodType] = useState<string | null>(payload?.selectedFoodType || "Budget");
 
   useEffect(() => {
+    
     setPayload((prev: any) => ({
       ...prev,
       numOfDaysEat: selectedDays.length,
@@ -33,6 +35,7 @@ const FoodTab: React.FC<FoodTabProps> = ({ setPayload, costData }) => {
         ? prevSelected.filter((d) => d !== day)
         : [...prevSelected, day]
     );
+    
   };
   // Function to handle click on food outlet types
   const handleFoodTypeClick = (foodType: string) => {
@@ -40,7 +43,7 @@ const FoodTab: React.FC<FoodTabProps> = ({ setPayload, costData }) => {
       prevType === foodType ? null : foodType
     );
   };
-
+    console.log(payload , "data of payload")
   // Function to check if a day is selected
   const isDaySelected = (day: string) => selectedDays.includes(day);
 

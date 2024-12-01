@@ -74,8 +74,8 @@ export default function UniversityTab({
   return (
     <div className="font-montserrat">
       <h5 className="text-3xl font-bold mb-12">University</h5>
-      <div className="flex flex-col gap-12">
-        {/* Autocomplete for selecting a country */}
+      <div className="flex  items-center gap-12">
+        <div className="w-full ">
         <div className="flex flex-col gap-6">
           <p className="font-bold text-xl text-[#02347D]">Select a country</p>
           <Autocomplete
@@ -109,37 +109,8 @@ export default function UniversityTab({
           />
         </div>
 
-        {/* Display selected countries in the scrollable list */}
-        {/* <div className="flex flex-col gap-6">
-          <p className="font-bold text-xl text-[#02347D]">Or choose a country from the list</p>
-          <div className="flex max-w-full overflow-x-auto">
-            {countries?.map((country: CountryType, index: number) => (
-              <div
-                key={index}
-                className="p-2 flex justify-start cursor-pointer"
-                onClick={() => setSelectedCountryId(country?.countryId)}
-              >
-                <div
-                  className={`${
-                    selectedCountryId === country?.countryId
-                      ? "border-2 border-neutral-600 bg-green-100"
-                      : "border-2 border-[#E34731]"
-                  } rounded-[24px] overflow-hidden text-center md:mx-2 flex md:p-2 p-1 px-3 md:px-5 w-max`}
-                >
-                  <p className="m-2">{country?.name}</p>
-                  <img
-                    src={country?.flag}
-                    alt={country?.name}
-                    className="w-[30px] h-auto"
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
-        </div> */}
-
         {/* University Selection Section */}
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-6 pt-4">
           <p className="font-bold text-xl">
             Which university/college are you planning to attend?
           </p>
@@ -195,13 +166,15 @@ export default function UniversityTab({
                 />
               )}
             />
+          </div>
+        </div>
+
+        </div>
             <Image
               src={flightImage}
               alt="bannerImage"
-              className="w-[250px] hidden sm:block h-auto"
+              className="w-[550px] hidden sm:block h-auto"
             />
-          </div>
-        </div>
       </div>
     </div>
   );

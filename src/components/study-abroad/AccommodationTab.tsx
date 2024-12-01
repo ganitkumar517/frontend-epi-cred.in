@@ -221,7 +221,7 @@ const AccommodationTab: React.FC<AccommodationTabProps> = ({ setPayload, costDat
                       />{" "}
                       2 Roommates
                     </div>
-                    <div className="text-xs flex justify-evenly align-middle">
+                    <div className="text-xs md:text-[10px] flex justify-evenly align-middle">
                       <input
                         type="radio"
                         name="roommates"

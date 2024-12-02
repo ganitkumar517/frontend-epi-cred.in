@@ -16,6 +16,8 @@ const ExpenseModal: React.FC<ExpenseModalProps> = ({ categories, modalType, onCl
   const [targetAmount, setTargetAmount] = useState('');
   const [date, setDate] = useState(new Date().toISOString().split('T')[0]);
 
+  const maxLetters = 15;
+
   const handleConfirm = () => {
     const selectedCat = categories.find(cat => cat.name === selectedCategory);
     
@@ -40,6 +42,13 @@ const ExpenseModal: React.FC<ExpenseModalProps> = ({ categories, modalType, onCl
 
     onConfirm(entry);
     onClose();
+  };
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const input = e.target.value;
+    if (input.length <= maxLetters) {
+      setTitle(input);
+    }
   };
 
   return (
@@ -70,8 +79,11 @@ const ExpenseModal: React.FC<ExpenseModalProps> = ({ categories, modalType, onCl
             required
             className="border border-gray-300 rounded-lg w-full p-2 shadow-[0px_0px_14px_0px_#00000021]"
             value={title}
-            onChange={(e) => setTitle(e.target.value)}
+            onChange={handleInputChange}
           />
+          <p className="text-sm text-gray-500">
+          {title.length}/{maxLetters} characters
+      </p>
         </div>
 
         <div className="mb-4">

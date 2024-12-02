@@ -15,6 +15,20 @@ interface BudgetReportProps {
   totalBalances: any;
 }
 
+type IncomeExpenseDetails = {
+  amount: number;
+};
+
+type MonthDetails = {
+  income?: Record<string, IncomeExpenseDetails[]>;
+  expenses?: Record<string, IncomeExpenseDetails[]>;
+};
+
+type YearDetails = {
+  months: Record<string, MonthDetails>;
+};
+
+
 const BudgetReport: React.FC<BudgetReportProps> = ({ expenses, incomes, setDateFilter, data, totalBalances }) => {
   const [monthOptions, setMonthOptions] = useState<string[]>([]);
   const [selectedOption, setSelectedOption] = useState('');
@@ -52,29 +66,37 @@ const BudgetReport: React.FC<BudgetReportProps> = ({ expenses, incomes, setDateF
     },
   ];
 
-  const effectiveExpenses = expenses.length > 0 ? expenses : dummyExpenses;
-  const effectiveIncomes = incomes.length > 0 ? incomes : dummyIncomes;
+  const effectiveExpenses = (expenses.length > 0 ? expenses : dummyExpenses).map((expense) => ({
+    ...expense,
+    month: expense.month || "Unknown",
+  }));
+  
+  const effectiveIncomes = (incomes.length > 0 ? incomes : dummyIncomes).map((income) => ({
+    ...income,
+    month: income.month || "Unknown",
+  }));
 
   const totalIncome = effectiveIncomes.reduce((sum, income) => sum + income.amount, 0);
   const totalExpense = effectiveExpenses.reduce((sum, expense) => sum + expense.amount, 0);
 
-  const monthlyData = useMemo(() => {
-    const monthMap = effectiveIncomes.reduce((acc, income) => {
-      acc[income.month] = acc[income.month] || [0, 0];
-      acc[income.month][0] += income.amount;
-      return acc;
-    }, {} as Record<string, [number, number]>);
+  
 
-    effectiveExpenses.forEach((expense) => {
-      monthMap[expense.month] = monthMap[expense.month] || [0, 0];
-      monthMap[expense.month][1] += expense.amount;
+  const monthlyData = useMemo(() => {
+    if (!data || !data.years) return [];
+  
+    const yearData = data.years as Record<string, YearDetails>;
+  
+    const flattenedData = Object.entries(yearData).flatMap(([year, yearDetails]) => {
+      const months = yearDetails.months;
+      return Object.entries(months).map(([month, monthDetails]) => ({
+        month: month.charAt(0).toUpperCase() + month.slice(1), 
+        income: Object.values(monthDetails.income || {}).flat().reduce((sum, income) => sum + income.amount, 0),
+        expense: Object.values(monthDetails.expenses || {}).flat().reduce((sum, expense) => sum + expense.amount, 0),
+      }));
     });
-    return Object.entries(monthMap).map(([month, [income, expense]]) => ({
-      month,
-      income,
-      expense,
-    }));
-  }, [effectiveIncomes, effectiveExpenses]);
+  
+    return flattenedData;
+  }, [data]);
 
   useEffect(() => {
     const options = getMonthOptions(data);
@@ -84,7 +106,7 @@ const BudgetReport: React.FC<BudgetReportProps> = ({ expenses, incomes, setDateF
   const barOption = {
     legend: { data: ["Income", "Expense"] },
     tooltip: {},
-    xAxis: { type: "category", data: monthlyData.map((data) => data.month) },
+    xAxis: { type:'category' , data: monthlyData.map((data) => data.month) },
     yAxis: {},
     series: [
       {
@@ -109,6 +131,9 @@ const BudgetReport: React.FC<BudgetReportProps> = ({ expenses, incomes, setDateF
       },
     ],
   };
+
+  console.log("Effective Expenses:", effectiveExpenses);
+console.log("Effective Incomes:", effectiveIncomes);
 
   useEffect(() => {
     const expenseData = effectiveExpenses.reduce((acc, expense) => {
@@ -160,7 +185,7 @@ const BudgetReport: React.FC<BudgetReportProps> = ({ expenses, incomes, setDateF
     setDateFilter(selectedOption);
   }, [selectedOption]);
 
-  console.log(monthlyData , 'yaeee');
+ 
 
   return (
     <div className="lg:bg-[#FEF9FF] sm:p-12 p-4">

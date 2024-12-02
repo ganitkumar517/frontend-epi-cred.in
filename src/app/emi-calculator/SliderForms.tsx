@@ -39,12 +39,14 @@ export default function LoanTenureSlider({ setEmiResult }: LoanTenureSliderProps
   const [gracePeriod, setGracePeriod] = React.useState<any>(6);
   const [psi, setPsi] = React.useState<number>(0);
   const [maxPsi, setMaxPsi] = React.useState<number>(0);
+  const [error, setError] = React.useState<string>('');
 
   const amounthandleSliderChange = (event: Event, newValue: number | number[]) => {
     setLoanAmount(newValue as number);
   };
 
   const amounthandleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    
     setLoanAmount(event.target.value === '' ? 0 : Number(event.target.value));
   };
 
@@ -61,7 +63,15 @@ export default function LoanTenureSlider({ setEmiResult }: LoanTenureSliderProps
   };
 
   const courseDurationHandleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setCourseDuration(event.target.value === '' ? 0 : Number(event.target.value));
+    const inputValue = event.target.value;
+    const validValue = inputValue.replace(/^0+/, ''); 
+
+    if (validValue === '' || (Number(validValue) >= 6 && Number(validValue) <= 72)) {
+      setCourseDuration(Number(validValue));
+      setError('');
+    } else {
+      setError('Please enter a value between 6 and 72');
+    }
   };
 
   const handleChange = (event: SelectChangeEvent<string>) => {
@@ -138,39 +148,41 @@ export default function LoanTenureSlider({ setEmiResult }: LoanTenureSliderProps
 
   return (
     <div className=" ">
-      <ThemeProvider theme={theme}>
-        <Box className="p-4 items-center">
-          <div className="flex justify-between items-center mb-4 ">
-            <label htmlFor="loan-tenure" className="mr-4 text-lg font-bold">Course Duration</label>
-            <TextField
-              id="loan-tenure"
-              value={courseDuration}
-              onChange={courseDurationHandleInputChange}
-              variant="outlined"
-              size="small"
-              className="w-40  h-[32px]"
-              inputProps={{
-                min: 6,
-                max: 72,
-                type: 'number',
-              }}
-            />
-          </div>
-          <div className="flex items-center">
-            <span className="mr-2">6 months</span>
-            <Slider
-              value={courseDuration}
-              min={6}
-              max={72}
-              onChange={courseDurationHandleSliderChange}
-              aria-labelledby="input-slider"
-              valueLabelDisplay="auto"
-              className="flex-grow mx-2"
-            />
-            <span className="ml-2">72 months</span>
-          </div>
-        </Box>
-      </ThemeProvider>
+     <ThemeProvider theme={theme}>
+      <Box className="p-4 items-center">
+        <div className="flex justify-between items-center mb-4">
+          <label htmlFor="course-duration" className="mr-4 text-lg font-bold">Course Duration</label>
+          <TextField
+            id="course-duration"
+            value={courseDuration}
+            onChange={courseDurationHandleInputChange}
+            variant="outlined"
+            size="small"
+            className="w-40 h-[32px]"
+            inputProps={{
+              min: 6,
+              max: 72,
+              type: 'number',
+            }}
+            error={!!error}
+            helperText={error}
+          />
+        </div>
+        <div className="flex items-center">
+          <span className="mr-2">6 months</span>
+          <Slider
+            value={courseDuration}
+            min={6}
+            max={72}
+            onChange={courseDurationHandleSliderChange}
+            aria-labelledby="input-slider"
+            valueLabelDisplay="auto"
+            className="flex-grow mx-2"
+          />
+          <span className="ml-2">72 months</span>
+        </div>
+      </Box>
+    </ThemeProvider>
       {/* // loan Amount // */}
       <ThemeProvider theme={theme}>
         <Box className="p-4 items-center">
@@ -215,7 +227,6 @@ export default function LoanTenureSlider({ setEmiResult }: LoanTenureSliderProps
             <label htmlFor="Interest-rate" className="mr-4 text-lg font-bold">Interest rate</label>
             <TextField
               id="interest-rate"
-              // label="Interest Rate (%)"
               value={interestRate}
               onChange={ratehandleInputChange}
               variant="outlined"

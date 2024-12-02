@@ -46,8 +46,8 @@ export default function LoanTenureSlider({ setEmiResult }: LoanTenureSliderProps
   };
 
   const amounthandleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    
-    setLoanAmount(event.target.value === '' ? 0 : Number(event.target.value));
+    const inputValue = event.target.value.replace(/^0+/, ''); // Remove leading zeros
+    setLoanAmount(inputValue === '' ? 0 : Number(inputValue));
   };
 
   const ratehandleSliderChange = (event: Event, newValue: number | number[]) => {
@@ -55,7 +55,8 @@ export default function LoanTenureSlider({ setEmiResult }: LoanTenureSliderProps
   };
 
   const ratehandleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setInterestRate(event.target.value === '' ? 0 : Number(event.target.value));
+    const inputValue = event.target.value.replace(/^0+/, ''); // Remove leading zeros
+    setInterestRate(inputValue === '' ? 0 : Number(inputValue));
   };
 
   const courseDurationHandleSliderChange = (event: Event, newValue: number | number[]) => {
@@ -87,7 +88,8 @@ export default function LoanTenureSlider({ setEmiResult }: LoanTenureSliderProps
   };
 
   const tenurehandleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setTenure(event.target.value === '' ? 0 : Number(event.target.value));
+    const inputValue = event.target.value.replace(/^0+/, ''); // Remove leading zeros
+    setTenure(inputValue === '' ? 0 : Number(inputValue));
   };
 
   const calculateEMI = (principal: number, rate: number, time: number) => {

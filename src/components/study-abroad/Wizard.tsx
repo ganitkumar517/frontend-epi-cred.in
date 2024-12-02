@@ -136,13 +136,13 @@ const StepContent = ({
         />
       );
     case 2:
-      return <AccommodationTab setPayload={setPayload}  costData={costData} />;
+      return <AccommodationTab setPayload={setPayload}  payload={payload}  costData={costData} />;
     case 3:
       return <FoodTab setPayload={setPayload} payload={payload} costData={costData} />;
     case 4:
-      return <TransportationTab setPayload={setPayload} costData={costData} />;
+      return <TransportationTab setPayload={setPayload} payload={payload} costData={costData} />;
     case 5:
-      return <MiscellaneousTab setPayload={setPayload} costData={costData} />;
+      return <MiscellaneousTab setPayload={setPayload} payload={payload} costData={costData} />;
     // case 6:
     //   return <OthersTab setPayload={setPayload} costData={costData} />;
     case 6:

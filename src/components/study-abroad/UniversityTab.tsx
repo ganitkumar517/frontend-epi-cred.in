@@ -173,7 +173,7 @@ export default function UniversityTab({
             <Image
               src={flightImage}
               alt="bannerImage"
-              className="w-[550px] hidden sm:block h-auto"
+              className="lg:w-[550px] w-[400px] hidden sm:block h-auto"
             />
       </div>
     </div>

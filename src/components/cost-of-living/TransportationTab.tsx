@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Image, { StaticImageData } from "next/image";
 
 // image imports
@@ -60,24 +60,31 @@ const capitalizeFirstLetter = (string: string) =>
 const TransportationTab: React.FC<{
   setPayload: React.Dispatch<React.SetStateAction<any>>;
   costData: any;
-}> = ({ setPayload, costData }) => {
+  payload: { transportationType: Selections };
+}> = ({ setPayload, costData, payload }) => {
   // State management of selected option and sub options for transportations
-  const [selections, setSelections] = useState<Selections>({
-    walking: "never",
-    bicycle: "never",
-    publicTransport: "never",
-    uberTaxiServices: "never",
-  });
+  const [selections, setSelections] = useState<Selections>(
+    payload?.transportationType || {
+      walking: "never",
+      bicycle: "never",
+      publicTransport: "never",
+      uberTaxiServices: "never",
+    }
+  );
+
 
   // Function for click handlers on every sub option to fire payload
+  useEffect(() => {
+    setPayload((prev: any) => ({
+      ...prev,
+      transportationType: selections,
+    }));
+  }, [selections]);
+
+  // Function for click handlers on every sub-option to update selections
   const handleFrequencyClick = (value: string, frequency: string) => {
     const updatedSelections: Selections = { ...selections, [value]: frequency };
     setSelections(updatedSelections);
-
-    setPayload((prev: any) => ({
-      ...prev,
-      transportationType: updatedSelections,
-    }));
   };
 
   return (

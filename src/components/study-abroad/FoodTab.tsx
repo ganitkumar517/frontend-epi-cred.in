@@ -1,49 +1,50 @@
 import React, { useEffect, useState } from "react";
-import Image, { StaticImageData } from "next/image";
+import Image from "next/image";
 
-// image imports for this section
+// Image imports
 import budgetFood from "../../../public/coast-of-living/FoodTab/budgetFoodImage.svg";
 import moderateFood from "../../../public/coast-of-living/FoodTab/moderateFoodImage.svg";
 import premiumFood from "../../../public/coast-of-living/FoodTab/premiumFoodImage.svg";
 import luxuryFoodImage from "../../../public/coast-of-living/FoodTab/luxuryFoodImage.svg";
 import CalculatorDialogue from "./CalculatorDialogue";
 
-// Interface for Foodtab component
+// Interface for FoodTab component
 interface FoodTabProps {
   setPayload: (payload: any) => void;
   costData: { data: number } | null;
-  payload:(any)
+  payload: any;
 }
 
-const FoodTab: React.FC<FoodTabProps> = ({ setPayload, costData , payload }) => {
-  // State for selected days and selected food outlet
-  const [selectedDays, setSelectedDays] = useState<string[]>(payload?.selectedDays || [ "Mon"]);
+const FoodTab: React.FC<FoodTabProps> = ({ setPayload, costData, payload }) => {
+  // State for selected days and selected food outlet, pulling from the payload if available
+  const [selectedDays, setSelectedDays] = useState<string[]>(payload?.selectedDays || ["Mon"]);
   const [selectedFoodType, setSelectedFoodType] = useState<string | null>(payload?.selectedFoodType || "Budget");
 
   useEffect(() => {
-    
+    // Update payload whenever selectedDays or selectedFoodType changes
     setPayload((prev: any) => ({
       ...prev,
+      selectedDays, // Persist selected days in payload
+      selectedFoodType, // Persist selected food type in payload
       numOfDaysEat: selectedDays.length,
       foodOutletType: selectedFoodType,
-    }))
-  }, [selectedDays, selectedFoodType])
-  // Function to handle click on a day
+    }));
+  }, [selectedDays, selectedFoodType, setPayload]);
+
+  // Handle day click
   const handleDayClick = (day: string) => {
     setSelectedDays((prevSelected) =>
       prevSelected.includes(day)
         ? prevSelected.filter((d) => d !== day)
         : [...prevSelected, day]
     );
-    
   };
-  // Function to handle click on food outlet types
+
+  // Handle food type click
   const handleFoodTypeClick = (foodType: string) => {
-    setSelectedFoodType((prevType) =>
-      prevType === foodType ? null : foodType
-    );
+    setSelectedFoodType(foodType === selectedFoodType ? null : foodType);
   };
-    console.log(payload , "data of payload")
+
   // Function to check if a day is selected
   const isDaySelected = (day: string) => selectedDays.includes(day);
 
@@ -56,29 +57,27 @@ const FoodTab: React.FC<FoodTabProps> = ({ setPayload, costData , payload }) => 
           <p className="font-bold sm:text-xl text-[#02347D]">
             How often do you eat out each week?
           </p>
-          {/* rendering all days in form of clickable buttons */}
+          {/* Rendering all days as clickable buttons */}
           <div className="flex xl:flex-nowrap sm:flex-wrap xl:gap-10 gap-5 py-3 sm:w-full  w-[310px] overflow-x-scroll no-scrollbar xl:justify-evenly xl:max-w-[1000px] text-[#4479CE]">
-            {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(
-              (day, index) => (
-                <div
-                  key={index}
-                  onClick={() => handleDayClick(day)}
-                  className={`border-2 rounded-lg px-6 py-2 text-base max-w-[100px] max-h-[50px] cursor-pointer ${isDaySelected(day)
-                    ? "border-gradient border-2"
-                    : "border-[#E6E6E6]"
-                    }`}
-                >
-                  {day}
-                </div>
-              )
-            )}
+            {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((day, index) => (
+              <div
+                key={index}
+                onClick={() => handleDayClick(day)}
+                className={`border-2 rounded-lg px-6 py-2 text-base max-w-[100px] max-h-[50px] cursor-pointer ${isDaySelected(day)
+                  ? "border-gradient border-2"
+                  : "border-[#E6E6E6]"
+                  }`}
+              >
+                {day}
+              </div>
+            ))}
           </div>
         </div>
         <div className="flex flex-col gap-6">
           <p className="font-bold sm:text-xl text-[#02347D]">
             What type of restaurants do you usually visit?
           </p>
-          {/* rendering all food outlets as selectable cards */}
+          {/* Rendering food outlet types as selectable cards */}
           <div className="flex lg:flex-nowrap flex-wrap gap-10  py-3 overflow-x-scroll no-scrollbar">
             {[
               { type: "Budget", image: budgetFood, label: "Budget-$" },
@@ -110,4 +109,5 @@ const FoodTab: React.FC<FoodTabProps> = ({ setPayload, costData , payload }) => 
     </div>
   );
 };
+
 export default FoodTab;

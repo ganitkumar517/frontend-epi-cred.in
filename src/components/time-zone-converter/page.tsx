@@ -13,7 +13,7 @@ const page = () => {
                     <Banner
                         title={<>Time Zone Converter</>}
                         description={<>Convert time zones easily for global coordination.</>}
-                        imageSrc="/tools/time-zone.svg"
+                        imageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/tools/our-tools/j5m03ugjxty6drobnonb.svg"
                     />
                     <div>
                         <TimeZone />

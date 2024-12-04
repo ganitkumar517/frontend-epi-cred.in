@@ -1,12 +1,12 @@
 "use client";
 
-import React, { useState, FC } from "react";
+import React, { useState, FC, useEffect } from "react";
 import AddIcon from "@mui/icons-material/Add";
 import Image from "next/image";
 import { Autocomplete, Box, Slider, TextField } from "@mui/material";
 import {
-  useWeatherSearchCityQuery,
   useLazyGetTimeZoneDataQuery,
+  useLazyWeatherSearchCityQuery,
 } from "@/store/api/toolsApi";
 import useDebounce from "@/utils/_debounce";
 import { countryList } from "./constant";
@@ -21,6 +21,7 @@ interface City {
   tz_id: string;
   localtime_epoch: number;
   localtime: string;
+  [key: string]: any;
 }
 
 interface Location {
@@ -119,15 +120,19 @@ const TimeZone: FC = () => {
   const [selectedCountry, setSelectedCountry] = useState<any | null>(null);
   const [searchQuery, setSearchQuery] = useState<string>("");
   const debounceSearch = useDebounce({ inputValue: searchQuery, delay: 300 });
-  const { data: searchData, isLoading } = useWeatherSearchCityQuery({
-    search: debounceSearch || undefined,
-  });
+  const [triggerWeatherSearch, { data: searchData, isLoading }] = useLazyWeatherSearchCityQuery();
   const [
     addForeCastWeather,
     { data: forecastData, isLoading: addForecastLoading },
   ] = useLazyGetTimeZoneDataQuery<WeatherResponse>();
 
   const [cities, setCities] = useState<City[]>([]);
+
+  useEffect(() => {
+    if (debounceSearch.trim()) {
+      triggerWeatherSearch({ search: debounceSearch });
+    }
+  }, [debounceSearch])
 
   const handleCityChange = (event: any, newValue: any) => {
     if (newValue) {
@@ -151,9 +156,8 @@ const TimeZone: FC = () => {
     try {
       const res = await addForeCastWeather({
         q:
-          `${
-            selectedCountry?.label ||
-            selectedCity?.lat + "," + selectedCity?.lon
+          `${selectedCountry?.label ||
+          selectedCity?.lat + "," + selectedCity?.lon
           }` || undefined,
       });
       if (res && res.data) {
@@ -188,13 +192,21 @@ const TimeZone: FC = () => {
               options={
                 searchData?.data?.map((ele: any) => ({
                   ...ele,
-                  label: ele.name,
+                  label: ele.name || "Unknown City",
                 })) || []
               }
               value={selectedCity}
               onChange={handleCityChange}
-              inputValue={searchQuery}
+              inputValue={searchQuery || ""}
               className="w-full lg:w-64 xl:w-[375px]"
+              getOptionLabel={(option) => option?.label || "Unknown"}
+              filterOptions={(options, state) =>
+                options.filter((option) =>
+                  option?.label
+                    ?.toLowerCase()
+                    .includes(state.inputValue.toLowerCase())
+                )
+              }
               renderOption={(props, option) => (
                 <Box
                   component="li"
@@ -207,12 +219,10 @@ const TimeZone: FC = () => {
                   }}
                   {...props}
                 >
-                  <div className="w-full p-2 text-start ">
+                  <div className="w-full p-2 text-start">
                     {option?.name +
-                      ", " +
-                      option?.region +
-                      ", " +
-                      option?.country}
+                      (option?.region ? ", " + option.region : "") +
+                      (option?.country ? ", " + option.country : "")}
                   </div>
                 </Box>
               )}
@@ -234,25 +244,8 @@ const TimeZone: FC = () => {
               value={selectedCountry}
               onChange={handleCountryChange}
               className="w-full lg:w-64 xl:w-[375px]"
-            //   renderOption={(props, option) => (
-            //     <Box
-            //       component="li"
-            //       className="outline-none"
-            //       sx={{
-            //         "&": {
-            //           flexShrink: 0,
-            //           flexDirection: "column",
-            //         },
-            //       }}
-            //       {...props}
-            //     >
-            //       <div className="w-full p-2 text-start">
-            //         {option?.label + ", " + option?.timezone}
-            //       </div>
-            //     </Box>
-            //   )}
               renderInput={(params) => (
-                <TextField {...params} label="Select Country"  />
+                <TextField {...params} label="Select Country" />
               )}
             />
           </div>
@@ -274,6 +267,7 @@ const TimeZone: FC = () => {
           min={0} // 0 minutes
           max={1439} // 23 hours and 59 minutes
           step={1} // increment by 1 minute
+          aria-label="time-slider"
           valueLabelDisplay="auto"
           valueLabelFormat={(value) => {
             const hours = Math.floor(value / 60);

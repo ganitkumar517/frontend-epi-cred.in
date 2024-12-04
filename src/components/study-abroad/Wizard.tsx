@@ -115,12 +115,14 @@ const StepContent = ({
   programListPayload,
   setPayload,
   costData,
+  payload
 }: {
   step: number;
   setProgramListPayload: any;
   programListPayload: any;
   setPayload: any;
   costData: any;
+  payload: any
 }) => {
   switch (step) {
     case 0:
@@ -134,13 +136,13 @@ const StepContent = ({
         />
       );
     case 2:
-      return <AccommodationTab setPayload={setPayload} costData={costData} />;
+      return <AccommodationTab setPayload={setPayload}  payload={payload}  costData={costData} />;
     case 3:
-      return <FoodTab setPayload={setPayload} costData={costData} />;
+      return <FoodTab setPayload={setPayload} payload={payload} costData={costData} />;
     case 4:
-      return <TransportationTab setPayload={setPayload} costData={costData} />;
+      return <TransportationTab setPayload={setPayload} payload={payload} costData={costData} />;
     case 5:
-      return <MiscellaneousTab setPayload={setPayload} costData={costData} />;
+      return <MiscellaneousTab setPayload={setPayload} payload={payload} costData={costData} />;
     // case 6:
     //   return <OthersTab setPayload={setPayload} costData={costData} />;
     case 6:
@@ -237,6 +239,7 @@ export default function Wizard() {
             programListPayload={programListPayload}
             setPayload={setPayload}
             costData={costData}
+            payload={payload}
           />
         </div>
         <div className="lg:hidden block">
@@ -260,7 +263,7 @@ export default function Wizard() {
               color="primary"
               onClick={handleNext}
               // disabled={activeStep === steps.length - 1}
-              className="shin bg-custom-effect  rounded-10 flex items-center gap-2 py-2 px-5"
+              className="shin bg-custom-effect  text-white rounded-10 flex items-center gap-2 py-2 px-5"
             >
               {activeStep === steps.length - 1 ? "Apply For Loan " : "Next"}
               <ArrowRightIcon />

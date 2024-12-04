@@ -11,7 +11,7 @@ const page = () => {
       <Nav>
         <Banner title={<>SOP Generator</>}
           description={<>Easily generate a statement of purpose for University applications</>}
-          imageSrc="/tools/sop-generator.svg"
+          imageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/tools/our-tools/f7tpb1z6735qmxoozxij.svg"
         />
         <div className='`block lg:flex justify-center`'>
           <div className='mx-auto'><Steps /></div>

@@ -26,7 +26,7 @@ export default function page() {
         applyService({ ...values, service: 'bank-account', number: values.countryCode + values.number })
             .unwrap()
             .then(res => {
-               
+
                 toast.success('bank-account service apply successfully!', {
                     style: {
                         marginTop: '80px'
@@ -49,7 +49,7 @@ export default function page() {
                 <div className='home-page'>
                     <Banner title={<>UK Bank Account</>}
                         description={<>Cheap Travel Insurance Solutions for Every Indian Student!</>}
-                        imageSrc="/services/Bank-acc-icon.svg"
+                        imageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/services/sxf9hf0oggqs0fg8pjax.svg"
                     />
                     <History
                         heading="Gateway to "

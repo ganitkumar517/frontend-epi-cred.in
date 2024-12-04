@@ -25,7 +25,7 @@ const page = () => {
         applyService({ ...values, service: 'health-insurance', number: values.countryCode + values.number })
             .unwrap()
             .then(res => {
-              
+
                 toast.success('Health Insurance service apply successfully!', {
                     style: {
                         marginTop: '80px'
@@ -47,7 +47,7 @@ const page = () => {
                 <div className='home-page'>
                     <Banner title={<>Health Insurance</>}
                         description={<>Cheap Insurance Solutions for Every Indian Student!</>}
-                        imageSrc="/services/insurance.svg"
+                        imageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/v1/services/nmqvch2reaecltg5kq8p"
                     />
                     <Compare />
 

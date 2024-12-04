@@ -11,7 +11,7 @@ const page = () => {
             <Nav>
                 <Banner title={<>Check Loan Eligibility</>}
                     description={<>Find out which student loans you're eligible for.</>}
-                    imageSrc="/tools/check-loan.svg"
+                    imageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/tools/our-tools/t5aunrdekoq53vipz5c0.svg"
                 />
                 <div className='flex flex-col justify-center items-center'>
                     <Documents />

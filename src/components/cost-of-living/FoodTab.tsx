@@ -2,25 +2,32 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 
 // image imports for this section
-import budgetFood from "../../../public/coast-of-living/FoodTab/budgetFoodImage.svg";
-import moderateFood from "../../../public/coast-of-living/FoodTab/moderateFoodImage.svg";
-import premiumFood from "../../../public/coast-of-living/FoodTab/premiumFoodImage.svg";
-import luxuryFoodImage from "../../../public/coast-of-living/FoodTab/luxuryFoodImage.svg";
+const budgetFood = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1732863456/coast-of-living/FoodTab/rqj7zglbxsuvcyktierg.svg";
+const moderateFood = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1732863457/coast-of-living/FoodTab/zd7tzjyrvvdd34wksnlf.svg";
+const premiumFood = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1732863476/coast-of-living/FoodTab/euaqo5guadaxpx6isrcz.svg";
+const luxuryFoodImage = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1732863492/coast-of-living/FoodTab/taeuhdk4ch6b7p3nkvsp.svg";
 import CalculatorDialogue from "./CalculatorDialogue";
 import MobileCalculatorDialogue from "./MobileCalculatorDialogue";
 
-const FoodTab: React.FC<{ setPayload: React.Dispatch<React.SetStateAction<any>>, costData: any }> = ({ setPayload, costData }) => {
+const FoodTab: React.FC<{
+  setPayload: React.Dispatch<React.SetStateAction<any>>;
+  costData: any;
+  payload: any;
+}> = ({ setPayload, costData, payload }) => {
   // State for selected days and selected food outlet
-  const [selectedDays, setSelectedDays] = useState<string[]>(["Mon"]);
-  const [selectedFoodType, setSelectedFoodType] = useState<string | null>("Budget");
+  const [selectedDays, setSelectedDays] = useState<string[]>(payload?.selectedDays || ["Mon"]);
+  const [selectedFoodType, setSelectedFoodType] = useState<string | null>(payload?.selectedFoodType || "Budget");
 
   useEffect(() => {
+    // Update payload whenever selectedDays or selectedFoodType changes
     setPayload((prev: any) => ({
       ...prev,
+      selectedDays, // Persist selected days in payload
+      selectedFoodType, // Persist selected food type in payload
       numOfDaysEat: selectedDays.length,
       foodOutletType: selectedFoodType,
-    }))
-  }, [selectedDays, selectedFoodType])
+    }));
+  }, [selectedDays, selectedFoodType, setPayload]);
   // Function to handle click on a day
   const handleDayClick = (day: string) => {
     setSelectedDays((prevSelected) =>
@@ -43,7 +50,6 @@ const FoodTab: React.FC<{ setPayload: React.Dispatch<React.SetStateAction<any>>,
       <h5 className="sm:text-3xl text-xl font-bold sm:mb-12">Food</h5>
       <div className="flex flex-col gap-12">
         <CalculatorDialogue step={0} costData={costData?.data} />
-       
 
         <div className="flex flex-col gap-6">
           <p className="font-bold sm:text-xl text-[#02347D]">
@@ -57,8 +63,8 @@ const FoodTab: React.FC<{ setPayload: React.Dispatch<React.SetStateAction<any>>,
                   key={index}
                   onClick={() => handleDayClick(day)}
                   className={`border-2 rounded-lg px-6 py-2 text-base max-w-[100px] max-h-[50px] cursor-pointer ${isDaySelected(day)
-                    ? "border-gradient border-2"
-                    : "border-[#E6E6E6]"
+                      ? "border-gradient border-2"
+                      : "border-[#E6E6E6]"
                     }`}
                 >
                   {day}
@@ -83,13 +89,15 @@ const FoodTab: React.FC<{ setPayload: React.Dispatch<React.SetStateAction<any>>,
                 key={index}
                 onClick={() => handleFoodTypeClick(foodType.type)}
                 className={`p-2.5 border-[1px] w-full sm:w-auto rounded-xl cursor-pointer ${selectedFoodType === foodType.type
-                  ? "border-gradient border-2"
-                  : ""
+                    ? "border-gradient border-2"
+                    : ""
                   }`}
               >
                 <Image
                   src={foodType.image}
                   alt={`${foodType.label.toLowerCase()}-food-image`}
+                  width={202}
+                  height={140}
                   className="sm:h-[140px]  sm:w-[202px] w-full rounded-md"
                 />
                 <p className="font-montserrat text-base font-normal leading-7 text-center mt-1.5 text-[#4479CE]">

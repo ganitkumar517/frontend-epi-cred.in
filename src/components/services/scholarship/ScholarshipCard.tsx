@@ -1,11 +1,6 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
-import Australia from '../../../../public/country-flag/Australia.svg';
-import Canada from '../../../../public/country-flag/Canada.svg';
-import France from '../../../../public/country-flag/France.svg';
-import Germany from '../../../../public/country-flag/Germany.svg';
 import CloseIcon from '@mui/icons-material/Close';
-import { useRouter } from 'next/navigation';
 import Pagination from '@mui/material/Pagination';
 import NotFoundImage from '../../../../public/icons/no-item-found.svg';
 
@@ -17,10 +12,9 @@ interface ScholarshipCardProps {
 }
 
 const ScholarshipCard: React.FC<ScholarshipCardProps> = ({ selectedFilters, onFilterRemove, scholarships, isLoading }) => {
-  const router = useRouter();
 
   const [currentPage, setCurrentPage] = useState(1);
-  const scholarshipsPerPage = 10; 
+  const scholarshipsPerPage = 10;
 
   // Calculate the number of pages
   const pageCount = Math.ceil(scholarships.length / scholarshipsPerPage);
@@ -33,9 +27,10 @@ const ScholarshipCard: React.FC<ScholarshipCardProps> = ({ selectedFilters, onFi
 
   const handleViewDetails = (title: string) => {
     const universitySlug = title.toLowerCase().replace(/ /g, '-');
-    router.push(`/services/scholarships/${universitySlug}`);
+    if (typeof window !== 'undefined') {
+      window.location.href = `/services/scholarships/${universitySlug}`;
+    }
   };
-
   // Handle pagination change
   const handlePageChange = (event: React.ChangeEvent<unknown>, value: number) => {
     setCurrentPage(value);
@@ -55,7 +50,8 @@ const ScholarshipCard: React.FC<ScholarshipCardProps> = ({ selectedFilters, onFi
         <div className='flex flex-wrap gap-2 mb-4'>
           {Object.keys(selectedFilters).map((category) => (
             selectedFilters[category].map((filter: string, index: number) => (
-              <div key={index} className='border px-3 py-1 rounded-full flex items-center text-sm md:text-base'>
+              <div key={`${category}-${filter}`}
+                className='border px-3 py-1 rounded-full flex items-center text-sm md:text-base'>
                 <span className='text-[#3A3A3A] mr-1'>{category}:</span>
                 <span className='text-[#3A3A3A]'>{filter}</span>
                 <button className='ml-2 text-sm font-bold' onClick={() => onFilterRemove(category, filter)}>
@@ -66,9 +62,9 @@ const ScholarshipCard: React.FC<ScholarshipCardProps> = ({ selectedFilters, onFi
           ))}
         </div>
 
-        {displayedScholarships.length > 0 && !isLoading ? displayedScholarships.map((scholarship) => (
+        {displayedScholarships.length > 0 && !isLoading ? displayedScholarships.map((scholarship, index) => (
           <div
-            key={scholarship.id}
+            key={index}
             className="rounded-2xl border border-[#E6E6E6] hover:bg-[#F7FAFF] lg:mt-16 mt-8 hover:shadow-[0px_8px_32px_8px_#00000014] transition duration-300 ease-in-out"
           >
             <div
@@ -84,32 +80,32 @@ const ScholarshipCard: React.FC<ScholarshipCardProps> = ({ selectedFilters, onFi
               </div>
               <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-28 items-start pt-4 font-bold">
                 <div className='w-full md:w-52 text-start'>
-                  <p className="text-sm md:text-base text-[#969696]">Benefits Worth</p>
+                  <p className="text-sm md:text-base text-[#757575]">Benefits Worth</p>
                   <p className="text-base md:text-xl text-[#3A3A3A]">{scholarship.benefits}</p>
                 </div>
                 <div className='w-full md:w-52 text-start'>
-                  <p className="text-sm md:text-base text-[#969696]">Deadline</p>
+                  <p className="text-sm md:text-base text-[#757575]">Deadline</p>
                   <p className="text-base md:text-xl text-[#3A3A3A]">{scholarship.deadline}</p>
                 </div>
                 <div className='w-full md:w-52 text-start'>
-                  <p className="text-sm md:text-base text-[#969696]">Special Restriction</p>
+                  <p className="text-sm md:text-base text-[#757575]">Special Restriction</p>
                   <p className="text-base md:text-xl text-[#3A3A3A]">{scholarship.specialRestrictions}</p>
                 </div>
               </div>
 
               <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-28 items-start pt-4 font-bold">
                 <div className='w-full md:w-52 text-start'>
-                  <p className="text-sm md:text-base text-[#969696]">Scholarship Type</p>
+                  <p className="text-sm md:text-base text-[#757575]">Scholarship Type</p>
                   <p className="text-base md:text-xl text-[#3A3A3A]">{scholarship.scholarshipType}</p>
                 </div>
                 <div className='w-full md:w-52 text-start'>
-                  <p className="text-sm md:text-base text-[#969696]">Course Level</p>
+                  <p className="text-sm md:text-base text-[#757575]">Course Level</p>
                   <p className="text-base md:text-xl text-[#3A3A3A]">{scholarship.courseLevel}</p>
                 </div>
               </div>
 
               <div className="flex flex-col justify-between items-end pt-3">
-                <p className="text-sm md:text-base text-[#969696]">Country</p>
+                <p className="text-sm md:text-base text-[#757575]">Country</p>
                 <div className="text-base md:text-xl text-[#3A3A3A] font-semibold">
                   {scholarship.country}
                 </div>

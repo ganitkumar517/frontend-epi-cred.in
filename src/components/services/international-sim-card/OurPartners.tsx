@@ -17,11 +17,11 @@ export default function OurPartners() {
   }, []);
 
   const loanPartners = [
-    { "name": "yesim", "logo": "/services/yesim.svg" },
-    { "name": "sim-local", "logo": "/services/sim-local.svg" },
-    { "name": "tello", "logo": "/services/tello.svg" },
-    { "name": "ubigi", "logo": "/services/ubigi.svg" },
-    { "name": "Prodigy", "logo": "/services/sim-to-fly.svg" }
+    { "name": "yesim", "logo": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_170,h_60/services/xieg25qfnbwcdnyyerwv.svg" },
+    { "name": "sim-local", "logo": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_170,h_60/services/yc4kpjjggsvc0qo9sefn.svg" },
+    { "name": "tello", "logo": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_170,h_60/services/vaprio72smvfxq4k5dec.svg" },
+    { "name": "ubigi", "logo": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_170,h_60/services/bnuz4oobpr6wlcyb6njp.svg" },
+    { "name": "Prodigy", "logo": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_170,h_60/services/f2dsadhfrycqi2rjbfkq.svg" }
 
   ]
 

@@ -26,10 +26,10 @@ const page = () => {
         <Nav>
 
             <div className='home-page'>
-            <Banner title={<>Frequently Asked Questions</>}
-            description={<>Have any questions? We're here to assist you.</>}
-            imageSrc="/services/faq.svg"
-          />
+                <Banner title={<>Frequently Asked Questions</>}
+                    description={<>Have any questions? We're here to assist you.</>}
+                    imageSrc="/services/faq.svg"
+                />
 
                 <div className="xl:px-14 lg:px-14 px-2.5 xl:text-xl lg:text-xl text-base flex flex-col gap-10 justify-center">
                     <div className="flex  justify-between md:justify-evenly gap-7 overflow-auto h-[48px] py-0.5  ">
@@ -48,12 +48,12 @@ const page = () => {
                     </div>
                     <div className='w-full flex flex-col lg:flex-row lg:items-start items-center justify-center'>
                         <div className='flex flex-col justify-center items-center lg:w-1/2 lg:order-1 order-2 '>
-                        <p className='text-gradient text-sm sm:text-xl whitespace-nowrap'>Still have doubts? Scan this QR to reach us.</p>
-                        <Image src='/tools/faq.gif.gif' alt="faq-gif" width={500} height={512}/>
+                            <p className='text-gradient text-sm sm:text-xl whitespace-nowrap'>Still have doubts? Scan this QR to reach us.</p>
+                            <Image src='/tools/faq.gif' alt="faq-gif" width={500} height={512} />
                         </div>
                         <div className='lg:w-1/2 lg:order-2 order-1 py-6 lg:py-0'>
 
-                        <FAQAccordions data={faqs} />
+                            <FAQAccordions data={faqs} />
                         </div>
                     </div>
                 </div>

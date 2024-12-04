@@ -53,8 +53,9 @@ export default function CurrencyConverter() {
                     <form onSubmit={handleConvert}>
                         <div className='flex lg:flex-row flex-col lg:justify-between justify-center items-center md:gap-10 gap-4'>
                             <div className='w-full text-start'>
-                                <label>From</label>
+                                <label id="currency-select-label">From</label>
                                 <Select
+                                    labelId="currency-select-label"
                                     id="outlined-select-currency"
                                     value={currentCurrency}
                                     onChange={(e: any) => setCurrentCurrency(e.target.value)}
@@ -71,8 +72,9 @@ export default function CurrencyConverter() {
                                 </div>
                             </div>
                             <div className='w-full text-start'>
-                                <label>To</label>
+                                <label id="to-currency-select-label">To</label>
                                 <Select
+                                    labelId="to-currency-select-label"
                                     id="outlined-select-currency"
                                     value={selectedCurrency}
                                     onChange={(e: any) => setSelectedCurrency(e.target.value)}

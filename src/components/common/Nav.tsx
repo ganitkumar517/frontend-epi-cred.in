@@ -8,7 +8,7 @@ import Fade from '@mui/material/Fade';
 import Paper from '@mui/material/Paper';
 import { Popper } from '@mui/material';
 import SwipeableDrawer from '@mui/material/SwipeableDrawer';
-import HamburgerIcon from '../../../public/image/hamburgerIcon.svg';
+const HamburgerIcon = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1732174561/image/kjsqu0yj0xh1whvkadih.svg";
 import { navContent } from '../../constants/navConstant';
 import DrawerContent from './DrawerContent';
 import { useRouter } from 'next/navigation';
@@ -55,7 +55,9 @@ const Nav: React.FC<NavProps> = ({ children }) => {
         document.body.style.overflowY = 'scroll';
         setDrawerOpen(false)
         const route = name.split(" ").join("-").toLowerCase();
-        router.push(`/${route}`)
+        if (typeof window !== "undefined") {
+            window.location.href = `/${route}`
+        }
     }
 
     const handleContactToggle = (index: number) => {
@@ -174,7 +176,11 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                             ))}
                         </ul>
                         <div className='flex items-center gap-4 md:gap-16 lg:gap-16'>
-                            <button className="shin bg-custom-effect hover:scale-105 transition-custom rounded-lg text-white text-base h-10 nav-apply-now-button w-28 lg:w-36 font-bold" onClick={() => router.push('/auth')}>
+                            <button className="shin bg-custom-effect hover:scale-105 transition-custom rounded-lg text-white text-base h-10 nav-apply-now-button w-28 lg:w-36 font-bold" onClick={() => {
+                                if (typeof window !== "undefined") {
+                                    window.location.href = '/auth'
+                                }
+                            }}>
                                 Apply Now
                             </button>
                             <div className='relative lg:hidden xl:hidden'>
@@ -184,7 +190,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                                     onClick={toggleDrawer(true)}
 
                                 >
-                                    <Image src={HamburgerIcon} alt='menuIcon' />
+                                    <Image src={HamburgerIcon} width={24} height={24} alt='menuIcon' />
                                 </button>
                                 <SwipeableDrawer
                                     anchor='left'

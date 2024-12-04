@@ -60,7 +60,7 @@ const ForgotPasswordForm: React.FC<ForgotPasswordFormProps> = ({ onBack }) => {
                             </div>
                             <div className='flex flex-col gap-14'>
                                 <Grid item xs={12} className='w-full text-start h-20'>
-                                    <label className='mb-1   text-[#828282]'>Email</label>
+                                    <label className='mb-1   text-neutral-600'>Email</label>
                                     <Field
                                         as={TextField}
                                         fullWidth
@@ -80,11 +80,11 @@ const ForgotPasswordForm: React.FC<ForgotPasswordFormProps> = ({ onBack }) => {
                                 </button>
                             </div>
                             <div>
-                                <span className='text-sm text-[#828282]'>Remember your password? </span>
+                                <span className='text-sm text-neutral-600'>Remember your password? </span>
                                 <button
                                     type="button"
                                     onClick={onBack}
-                                    className='text-[#4479CE] font-semibold text-sm'
+                                    className='text-[#1A54FF] font-semibold text-sm'
                                 >
                                     Sign In
                                 </button>
@@ -104,7 +104,7 @@ const ForgotPasswordForm: React.FC<ForgotPasswordFormProps> = ({ onBack }) => {
                             </div>
                             <div className='flex flex-col gap-14'>
                                 <Grid item xs={12} className='w-full text-start h-20'>
-                                    <label className='mb-1   text-[#828282]'>Email</label>
+                                    <label className='mb-1   text-neutral-600'>Email</label>
                                     <Field
                                         as={TextField}
                                         fullWidth
@@ -124,7 +124,7 @@ const ForgotPasswordForm: React.FC<ForgotPasswordFormProps> = ({ onBack }) => {
                                 </button>
                             </div>
                             <div>
-                                <span className='text-sm text-[#828282]'>Remember your password? </span>
+                                <span className='text-sm text-neutral-600'>Remember your password? </span>
                                 <button
                                     type="button"
                                     onClick={onBack}
@@ -161,13 +161,13 @@ const ForgotPasswordForm: React.FC<ForgotPasswordFormProps> = ({ onBack }) => {
                             <div>Click on the below button to open your inbox </div>
                         </div>
                         <div className='flex flex-col gap-10'>
-                            <button
-                                className='py-3 bg-custom-effect text-white w-[420px] rounded-lg font-bold'
-                                type="submit"
-                                onClick={() => router.push('https://mail.google.com/mail')}
-                            >
-                                Open Email
-                            </button>
+                        <button
+  className='py-3 bg-custom-effect text-white w-[420px] rounded-lg font-bold'
+  type="button"
+  onClick={() => window.open('https://mail.google.com/mail', '_blank')}
+>
+  Open Email
+</button>
                         </div>
                     </div>
                 </Form>

@@ -9,9 +9,9 @@ export default function page() {
         <div>
             <Nav>
                 <div className='home-page'>
-                <Banner title={<>Bank Comparison</>}
+                    <Banner title={<>Bank Comparison</>}
                         description={<>Compare loan offers from different banks.</>}
-                        imageSrc="/bank-logo/bank.svg"
+                        imageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/h_320,w_320/tools/our-tools/cx2v61mecnuzerx9lehz.svg"
                     />
                     <Loan_Comparison />
                 </div>

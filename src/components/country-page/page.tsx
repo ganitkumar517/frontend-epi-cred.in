@@ -14,6 +14,7 @@ import { countryData } from './countryData';
 import { useSearchParams } from 'next/navigation';
 import ComingSoon from '../common/ComingSoon';
 import Loading from '@/app/bank/loading';
+import Banner from '../common/Banner';
 
 const Page = () => {
     const searchParam = useSearchParams();
@@ -46,7 +47,11 @@ const Page = () => {
     return (
         <div>
             <Nav>
-                <Countrypage name={countryDetails.name} image={countryDetails.Image} />
+                <Banner
+                    description="See all the info about how you can get educational loan, benefits, eligibility, documents required and much more."
+                    title={countryDetails.name + " Educational Loans"}
+                    imageSrc={countryDetails.Image}
+                />
                 <About data={countryDetails} />
                 <Reason data={countryDetails} />
                 <Carousel />

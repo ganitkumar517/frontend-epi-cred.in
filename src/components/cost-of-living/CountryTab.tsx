@@ -33,27 +33,27 @@ const CountryTab: React.FC<{
       ? useGetCitiesQuery({})
       : useGetCitiesQuery({ country: selectedCountry?.name });
 
-  useEffect(() => {
-    if (!isCountryLoading && countries && countries.length > 0) {
-      setSelectedCountry(countries[0]);
-      setLocation((prev: any) => ({
-        ...prev,
-        countryName: countries[0].name,
-        countryId: countries[0].countryId,
-      }));
-    }
-  }, [isCountryLoading, countries, setLocation]);
+  // useEffect(() => {
+  //   if (!isCountryLoading && countries && countries.length > 0) {
+  //     setSelectedCountry(countries[0]);
+  //     setLocation((prev: any) => ({
+  //       ...prev,
+  //       countryName: countries[0].name,
+  //       countryId: countries[0].countryId,
+  //     }));
+  //   }
+  // }, [isCountryLoading, countries, setLocation]);
 
-  useEffect(() => {
-    if (!isCitiesLoading && cities && cities.length > 0) {
-      setSelectedCity(cities[0]);
-      setLocation((prev: any) => ({
-        ...prev,
-        cityName: cities[0].name,
-        cityId: cities[0].cityId,
-      }));
-    }
-  }, [isCitiesLoading, cities, setLocation]);
+  // useEffect(() => {
+  //   if (!isCitiesLoading && cities && cities.length > 0) {
+  //     setSelectedCity(cities[0]);
+  //     setLocation((prev: any) => ({
+  //       ...prev,
+  //       cityName: cities[0].name,
+  //       cityId: cities[0].cityId,
+  //     }));
+  //   }
+  // }, [isCitiesLoading, cities, setLocation]);
 
   const handleCountryChange = (event: any, newValue: Country | null) => {
     if (newValue) {
@@ -86,7 +86,7 @@ const CountryTab: React.FC<{
 
   return (
     <div className="font-montserrat">
-      <h5 className="text-3xl font-bold mb-12">Country</h5>
+      <h2 className="text-3xl font-bold mb-12">Country</h2>
       <div className="flex flex-col gap-12">
         {/* Autocomplete for selecting countries */}
         <div className="flex flex-col gap-6">
@@ -102,7 +102,7 @@ const CountryTab: React.FC<{
             value={selectedCountry}
             onChange={handleCountryChange}
             getOptionLabel={(option: Country) => option?.name}
-            className=" sm:w-[60%] w-[100%] rounded-10 outline-none border border-gradient"
+            className=" sm:w-[60%] w-[100%] rounded-10 outline-none "
             renderOption={(props, option: Country) => (
               <Box
                 component="li"
@@ -129,7 +129,7 @@ const CountryTab: React.FC<{
             renderInput={(params) => (
               <TextField
                 {...params}
-                label=""
+                label="Select country"
                 className="outline-none flex justify-between"
                 inputProps={{
                   ...params.inputProps,

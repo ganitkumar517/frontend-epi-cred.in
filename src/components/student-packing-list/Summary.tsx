@@ -48,21 +48,21 @@ const Summary: React.FC<SummaryProps> = ({ needToBuyCount, ownedCount, totalItem
         <div className="py-6 border-b border-gray-200">
           <div className="flex items-center justify-between gap-4 mb-5">
             <div className='flex gap-2'>
-              <Image src={Cart} alt=" " width={48} height={48} />
+              <Image src={Cart} alt="cart-icon" width={48} height={48} />
               <p className="font-semibold mt-3 text-[16px] text-[#0F0D1C]">Need To Buy</p>
             </div>
             <p className="font-semibold text-[16px] text-[#0F0D1C]">{needToBuyCount}</p>
           </div>
           <div className="flex items-center justify-between gap-4 mb-5">
             <div className='flex gap-2'>
-              <Image src={Owned} alt=" " width={48} height={48} />
+              <Image src={Owned} alt="check-icon" width={48} height={48} />
               <p className="font-semibold mt-3 text-[16px] text-[#0F0D1C]">Already Owned</p>
             </div>
             <p className="font-semibold text-[16px] text-[#0F0D1C]">{ownedCount}</p>
           </div>
           <div className="flex items-center justify-between gap-4">
             <div className='flex gap-2'>
-              <Image src={Hamburger} alt=" " width={48} height={48} />
+              <Image src={Hamburger} alt="hamburger-icon" width={48} height={48} />
               <p className="font-semibold mt-3 text-[16px] text-[#0F0D1C]">Total Items</p>
             </div>
             <p className="font-semibold text-[16px] text-[#0F0D1C]">{totalItems}</p>
@@ -79,7 +79,7 @@ const Summary: React.FC<SummaryProps> = ({ needToBuyCount, ownedCount, totalItem
             className='border-gradient p-2 w-full h-[40px]   rounded-10'
             onClick={onReset}
           >
-            <div className='text-gradient font-bold'>
+            <div className='text-gradient font-bold w-[280px]'>
               Reset
             </div>
           </button>

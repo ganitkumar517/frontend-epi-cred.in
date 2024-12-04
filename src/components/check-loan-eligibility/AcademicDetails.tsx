@@ -14,20 +14,30 @@ const validationSchema = Yup.object({
     .required('12th Marks are required')
     .positive('Marks must be positive')
     .max(100, 'Cannot exceed 100'),
-  ugMarks: Yup.number()
-  .required('10th Marks are required')
-  .positive('Marks must be positive')
-  .max(100, 'Cannot exceed 100'),
+    ugMarks: Yup.number()
+    .nullable() 
+    .notRequired() 
+    .test(
+      'is-positive-or-null',
+      'Marks must be positive',
+      (value) => value === null || (value !== undefined && value > 0) 
+    )
+    .max(100, 'Cannot exceed 100'),
   pgMarks: Yup.number()
-  .required('10th Marks are required')
-  .positive('Marks must be positive')
-  .max(100, 'Cannot exceed 100'),
+    .nullable() 
+    .notRequired() 
+    .test(
+      'is-positive-or-null',
+      'Marks must be positive',
+      (value) => value === null || (value !== undefined && value > 0) 
+    )
+    .max(100, 'Cannot exceed 100'),
 });
 
 interface AcademicDetailsFormValues {
   tenthMarks: number;
   twelfthMarks: number;
-  ugMarks: number;
+  ugMarks: string;
   pgMarks: number;
 }
 
@@ -104,7 +114,10 @@ const AcademicDetails = ({ onNext, details, setDetails }: { onNext: () => void; 
           </FormControl>
 
           {/* UG Marks */}
-          <FormControl fullWidth>
+         
+        </div>
+        <div className='flex flex-col gap-6 py-4 w-full'>
+        <FormControl fullWidth>
             <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">
               UG Marks (Percentage)
             </label>
@@ -146,12 +159,11 @@ const AcademicDetails = ({ onNext, details, setDetails }: { onNext: () => void; 
               <p className="text-[#d32f2f] pl-4 text-xs">{formik.errors.pgMarks}</p>
             )}
           </FormControl>
-        </div>
-
         <div className='pt-3 w-full '>
           <Link href="/gpa-calculator">
             <p className='underline text-blue-700'>Click to GPA/CGPA to Percentage calculator</p>
           </Link>
+        </div>
         </div>
       </div>
 

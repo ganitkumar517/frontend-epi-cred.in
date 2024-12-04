@@ -12,7 +12,7 @@ export default function page() {
             <div className='home-page'>
                 <Banner title={<>Estimate Future Earnings</>}
                     description={<>Predict future earnings after completing your degree.</>}
-                    imageSrc="/services/roi-calculator.svg"
+                    imageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/tools/our-tools/ru56jofa300126fxdp0i.svg"
                 />
                 <InputValue />
             </div>

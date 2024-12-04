@@ -235,15 +235,16 @@ const CreateBlog: React.FC = () => {
                                                 multiple
                                                 id="checkboxes-tags-demo"
                                                 options={topics?.data || []}
+                                                defaultValue={[]}
                                                 disableCloseOnSelect
                                                 getOptionLabel={(option: any) => option?.topic}
-                                                onChange={(event, value) => setFieldValue('topics', value.map(v => v?.id))}
+                                                onChange={(event: any, value: any) => setFieldValue('topics', value.map((v: any) => v?.id))}
                                                 sx={{
                                                     borderRadius: '16px',
                                                 }}
                                                 renderOption={(props, option, { selected }) => {
                                                     return (
-                                                        <li {...props}>
+                                                        <li {...props} key={option?._id || option?.topic}>
                                                             <Checkbox
                                                                 icon={icon}
                                                                 checkedIcon={checkedIcon}

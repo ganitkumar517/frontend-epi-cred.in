@@ -11,7 +11,7 @@ export default function page() {
             <div className='home-page'>
                 <Banner title={<>Currency Converter</>}
                     description={<>Convert currencies for accurate international transactions.</>}
-                    imageSrc="/services/currency-converter.svg"
+                    imageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/tools/our-tools/cxa99ldjfvvvnulwaahr.svg"
                 />
                 <CurrencyConverter />
                 <FAQ topic='currency-converter' />

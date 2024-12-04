@@ -1,6 +1,6 @@
 'use client'
 import React from 'react';
-import DomesticLoan from '../../../../public/services/domestic-loan2.svg';
+const DomesticLoan = "https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/v1/services/o3prfk1av8codagwzuej";
 import Image from 'next/image';
 import { TypeAnimation } from 'react-type-animation';
 
@@ -39,21 +39,18 @@ export default function Banner() {
             />
           </div>
         </div>
-        
+
       </div>
       <div className="flex justify-center">
-        <Image
-          src={DomesticLoan}
-          alt="banner"
-          width={500}
-          height={500}
-          className="
-              w-56 h-56
-              md:w-64 md:h-64
-              lg:w-72 lg:h-72
-              xl:w-80 xl:h-80
-            "
-        />
+        <div className="relative w-56 h-56 sm:w-64 sm:h-64 md:w-72 md:h-72 lg:w-80 lg:h-80">
+          <Image
+            src={DomesticLoan}
+            alt="flag"
+            layout="fill" // Dynamically fills the container
+            objectFit="contain" // Maintains aspect ratio
+            className="rounded-lg" // Optional: adds rounded corners
+          />
+        </div>
       </div>
       <button className="lg:hidden shin bg-custom-effect p-3 px-9 rounded-10 mt-16 text-white font-bold   hover:scale-105 transition-custom" >
         Explore Best Loan Offers

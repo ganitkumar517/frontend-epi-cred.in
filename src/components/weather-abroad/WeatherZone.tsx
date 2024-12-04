@@ -1,12 +1,7 @@
 "use client";
 
-import React, { useState, FC } from 'react';
+import React, { useState, FC, useEffect } from 'react';
 import AddIcon from '@mui/icons-material/Add';
-import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
-import ImportExportIcon from '@mui/icons-material/ImportExport';
-import ClearSky from '../../../public/tools/clear-sky.svg';
-import Cloudy from '../../../public/tools/cloudy.svg';
-import OverCast from '../../../public/tools/overcast.svg';
 import Temperature from '../../../public/tools/temperature.svg';
 import Precipitation from '../../../public/tools/precipitation.svg';
 import Humidity from '../../../public/tools/humidity.svg';
@@ -17,7 +12,7 @@ import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { DateTimePicker } from '@mui/x-date-pickers/DateTimePicker';
 import dayjs, { Dayjs } from 'dayjs';
-import { useLazyGetWeatherForecastDataQuery, useWeatherSearchCityQuery } from '@/store/api/toolsApi';
+import { useLazyGetWeatherForecastDataQuery, useLazyWeatherSearchCityQuery } from '@/store/api/toolsApi';
 import useDebounce from '@/utils/_debounce';
 
 interface City {
@@ -100,9 +95,16 @@ const WeatherZone: FC = () => {
     const [selectedCity, setSelectedCity] = useState<any | null>(null);
     const [searchQuery, setSearchQuery] = useState<string>('');
     const debounceSearch = useDebounce({ inputValue: searchQuery, delay: 300 });
-    const { data: searchData, isLoading } = useWeatherSearchCityQuery({ search: debounceSearch || undefined });
+    const [triggerWeatherSearch, { data: searchData, isLoading }] = useLazyWeatherSearchCityQuery();
     const [addForeCastWeather, { data: forecastData, isLoading: addForecastLoading }] = useLazyGetWeatherForecastDataQuery();
     const [cities, setCities] = useState<City[]>([]);
+
+
+    useEffect(() => {
+        if (debounceSearch.trim()) {
+            triggerWeatherSearch({ search: debounceSearch });
+        }
+    }, [debounceSearch])
 
     const handleDateTimeChange = (newDateTime: Dayjs | null) => {
         setSelectedDateTime(newDateTime);

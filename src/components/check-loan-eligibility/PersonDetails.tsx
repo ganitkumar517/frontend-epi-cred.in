@@ -51,7 +51,7 @@ const PersonDetails = ({ onNext, details, setDetails }: { onNext: () => void, de
     initialValues: initialValues,
     validationSchema,
     onSubmit: (values) => {
-     
+
       setDetails((prev: any) => ({
         ...prev,
         ...values,
@@ -115,6 +115,7 @@ const PersonDetails = ({ onNext, details, setDetails }: { onNext: () => void, de
         <div className='h-20'>
           <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Mobile Number</label>
           <div className='flex gap-2'>
+            <label id="country-code-label" className='hidden'>Country Code</label>
             <Select
               labelId="country-code-label"
               id="outlined-select-currency"
@@ -156,9 +157,9 @@ const PersonDetails = ({ onNext, details, setDetails }: { onNext: () => void, de
               />
             }
             label={
-              <span className="text-base font-medium text-gray-900 dark:text-gray-300">
+              <span className="text-base font-medium text-gray-500 ">
                 I agree with the{' '}
-                <a href="#" className="text-[#02347D] hover:underline dark:text-blue-500">
+                <a href="#" className="text-[#1A54FF] hover:underline ">
                   terms and conditions
                 </a>.
               </span>

@@ -42,7 +42,7 @@ const GicWorking = () => {
                             height={240}
                             className='py-3'
                         />
-                        <p className='text-sm md:text-base text-[#8D8D8D] pt-4 text-center'>
+                        <p className='text-sm md:text-base text-[#777474] pt-4 text-center'>
                             {card.description}
                         </p>
                     </div>

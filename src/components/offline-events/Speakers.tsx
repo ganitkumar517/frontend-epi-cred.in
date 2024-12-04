@@ -1,7 +1,8 @@
 import Image from 'next/image';
 import React from 'react';
 import Image1 from '../../../public/image/picture-profile-demo.svg';
-const Image2 = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1732174571/image/wknftbrahcedt3vqvrwj.svg";
+import Image2 from '../../../public/image/simran.svg';
+import CoFounders from '../../../public/image/CoFounders.jpeg';
 
 const Speakers = () => {
     return (
@@ -41,9 +42,7 @@ const Speakers = () => {
                             <div className='absolute -mt-16 w-full flex justify-center'>
                                 <div className='h-28 w-28 md:h-32 md:w-32'>
                                     <Image
-                                        src={Image2}
-                                        width={112}
-                                        height={112}
+                                        src={CoFounders}
                                         alt='speaker-image'
                                         className='rounded-full bg-white object-cover h-full w-full shadow-md'
                                     />

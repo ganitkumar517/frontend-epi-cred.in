@@ -47,7 +47,7 @@ const GpaCalculator: React.FC = () => {
             <div className="lg:w-1/2  sm:mx-10">
                 <div className='flex justify-between border-gradient mb-2 px-3 py-4 text-start font-sarabun w-full'>
                     <div>4-point Grading Scale Chart</div>
-                    <ArrowDropDown />
+                   
                 </div>
                 <div>
                     <GradingScaleTable data={fourGradingTable} />

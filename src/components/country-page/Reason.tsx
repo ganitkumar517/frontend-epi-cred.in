@@ -61,20 +61,14 @@ const Reason = ({ data }: { data: any }) => {
             key={index}
             className="relative max-w-sm p-6 bg-[#FDF1FF] border w-full sm:w-[300px] h-[230px] border-gray-200 shadow-2xl rounded-2xl "
           >
-            <h2 className="mb-2 text-xl font-bold tracking-tight text-[#4479CE] ">
-              {reason.title
-                .split(' ')
-                .map((word: any, i: any) =>
-                  i === 1 ? (
-                    <React.Fragment key={i} >
-                      <br key={i} />
-                      {word}
-                    </React.Fragment>
-                  ) : (
-                    word
-                  )
-                )}
-            </h2>
+            <h5 className="mb-2 text-lg font-bold tracking-tight text-[#4479CE] ">
+              {reason.title.split(' ').map((word: string, i: number) => (
+                <React.Fragment key={i}>
+                  {i === 1 && <br />}
+                  {word + (i < reason.title.split(' ').length - 1 ? ' ' : '')}
+                </React.Fragment>
+              ))}
+            </h5>
             <p className="font-normal text-gray-700  mt-3">
               {reason.description}
             </p>

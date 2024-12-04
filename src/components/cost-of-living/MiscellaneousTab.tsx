@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Image, { StaticImageData } from "next/image";
 
 // image imports
@@ -51,24 +51,29 @@ const capitalizeFirstLetter = (string: string) =>
 const MiscellaneousTab: React.FC<{
   setPayload: React.Dispatch<React.SetStateAction<any>>;
   costData: any;
-}> = ({ setPayload, costData }) => {
+  payload: { miscellaneous: Selections };
+}> = ({ setPayload, costData , payload }) => {
   // State management of selected option and sub options for miscellaneous services
-  const [selections, setSelections] = useState<Selections>({
+  const [selections, setSelections] = useState<Selections>(
+    payload?.miscellaneous || {
     entertainment: "never",
     clothing: "never",
     mobileInternetPlan: "never",
     fitness: "never",
   });
 
+  useEffect(() => {
+    setPayload((prev: any) => ({
+      ...prev,
+      miscellaneous: selections,
+    }));
+  }, [selections]);
+
   // Function for click handlers on every sub option to fire payload
   const handleFrequencyClick = (value: string, frequency: string) => {
     const updatedSelections: Selections = { ...selections, [value]: frequency };
     setSelections(updatedSelections);
 
-    setPayload((prev: any) => ({
-      ...prev,
-      miscellaneous: updatedSelections,
-    }));
   };
 
   return (

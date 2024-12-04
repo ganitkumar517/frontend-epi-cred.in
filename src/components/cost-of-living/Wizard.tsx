@@ -100,6 +100,7 @@ interface StepContentProps {
   setPayload: React.Dispatch<React.SetStateAction<any>>;
   costData: any;
   setLocation: React.Dispatch<React.SetStateAction<any>>;
+  payload: any
 }
 
 const StepContent: React.FC<StepContentProps> = ({
@@ -107,18 +108,19 @@ const StepContent: React.FC<StepContentProps> = ({
   setPayload,
   setLocation,
   costData,
+  payload
 }) => {
   switch (step) {
     case 0:
       return <CountryTab setLocation={setLocation} />;
     case 1:
-      return <AccommodationTab setPayload={setPayload} costData={costData} />;
+      return <AccommodationTab setPayload={setPayload}  payload={payload} costData={costData} />;
     case 2:
-      return <FoodTab setPayload={setPayload} costData={costData} />;
+      return <FoodTab setPayload={setPayload}  payload={payload} costData={costData} />;
     case 3:
-      return <TransportationTab setPayload={setPayload} costData={costData} />;
+      return <TransportationTab setPayload={setPayload}  payload={payload} costData={costData} />;
     case 4:
-      return <MiscellaneousTab setPayload={setPayload} costData={costData} />;
+      return <MiscellaneousTab setPayload={setPayload}  payload={payload} costData={costData} />;
     case 5:
       return <FinalTab costData={costData} step={step + 1} />;
     default:
@@ -203,6 +205,7 @@ export default function Wizard() {
             setPayload={setPayload}
             costData={costData}
             setLocation={setLocation}
+            payload={payload}
           />
         </div>
         <div className="lg:hidden block">

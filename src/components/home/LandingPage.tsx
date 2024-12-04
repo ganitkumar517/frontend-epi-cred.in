@@ -1,6 +1,6 @@
 'use client'
 import React from 'react';
-const BannerImage = "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/HomePage/nrkv3gnud6yhue802mpi.svg";
+const BannerImage = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731318566/HomePage/nrkv3gnud6yhue802mpi.svg";
 import Image from 'next/image';
 import { TypeAnimation } from 'react-type-animation';
 import { textSequenceLandingPage } from '../../constants/homeConstant';

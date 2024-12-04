@@ -18,7 +18,7 @@ export default function Services() {
                     <div key={card.id} >
                         {card.label === "Abroad Education Loan" ? (
                             <div
-                                className={`rounded-2xl cursor-pointer   relative py-6 px-10 hover:scale-105 transition-custom hover:shadow-large w-[180px] h-[200px] scale-95`}
+                                className={`rounded-2xl cursor-pointer   relative py-6 px-4 hover:scale-105 transition-custom hover:shadow-large max-w-[180px] h-[200px] scale-95`}
                                 style={card.bgStyle}
                                 onClick={() => {
                                     navigate.push(location + card.onclick);
@@ -37,7 +37,7 @@ export default function Services() {
                         ) : (
                             <ContactFormDialog>
                                 <div
-                                    className={`rounded-2xl cursor-pointer   relative py-6 px-10 hover:scale-105 transition-custom hover:shadow-large w-[180px] h-[200px] scale-95`}
+                                    className={`rounded-2xl cursor-pointer   relative py-6 px-6 hover:scale-105 transition-custom hover:shadow-large max-w-[180px] h-[200px] scale-95`}
                                     style={card.bgStyle}
                                 >
                                     <div className="flex flex-col justify-between h-full w-full">

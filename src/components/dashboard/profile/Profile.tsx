@@ -75,7 +75,7 @@ export default function Profile() {
                     </div>
                     <div className='pb-9'>
                         <p className='text-[#3A3A3A] text-2xl font-bold'>{profileData?.name}</p>
-                        <p className='text-secondary-75'>{profileData?.email}</p>
+                        <p className='text-secondary-100'>{profileData?.email}</p>
                     </div>
                 </div>
                 <Image src={ProfileBanner} alt="banner-image" className="absolute top-0 -z-50 right-0 left-0 w-full hidden md:block" />

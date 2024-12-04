@@ -33,27 +33,27 @@ const CountryTab: React.FC<{
       ? useGetCitiesQuery({})
       : useGetCitiesQuery({ country: selectedCountry?.name });
 
-  useEffect(() => {
-    if (!isCountryLoading && countries && countries.length > 0) {
-      setSelectedCountry(countries[0]);
-      setLocation((prev: any) => ({
-        ...prev,
-        countryName: countries[0].name,
-        countryId: countries[0].countryId,
-      }));
-    }
-  }, [isCountryLoading, countries, setLocation]);
+  // useEffect(() => {
+  //   if (!isCountryLoading && countries && countries.length > 0) {
+  //     setSelectedCountry(countries[0]);
+  //     setLocation((prev: any) => ({
+  //       ...prev,
+  //       countryName: countries[0].name,
+  //       countryId: countries[0].countryId,
+  //     }));
+  //   }
+  // }, [isCountryLoading, countries, setLocation]);
 
-  useEffect(() => {
-    if (!isCitiesLoading && cities && cities.length > 0) {
-      setSelectedCity(cities[0]);
-      setLocation((prev: any) => ({
-        ...prev,
-        cityName: cities[0].name,
-        cityId: cities[0].cityId,
-      }));
-    }
-  }, [isCitiesLoading, cities, setLocation]);
+  // useEffect(() => {
+  //   if (!isCitiesLoading && cities && cities.length > 0) {
+  //     setSelectedCity(cities[0]);
+  //     setLocation((prev: any) => ({
+  //       ...prev,
+  //       cityName: cities[0].name,
+  //       cityId: cities[0].cityId,
+  //     }));
+  //   }
+  // }, [isCitiesLoading, cities, setLocation]);
 
   const handleCountryChange = (event: any, newValue: Country | null) => {
     if (newValue) {

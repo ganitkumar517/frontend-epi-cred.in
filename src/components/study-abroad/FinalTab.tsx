@@ -4,7 +4,7 @@ import CalculatorDialogue from "./CalculatorDialogue";
 
 interface CostData {
   data: {
-    programPercentage: string;
+    programCoastPercentage: string;
     accommodationPercentage: string;
     foodPercentage: string;
     transportationPercentage: string;
@@ -27,7 +27,7 @@ const FinalTab: React.FC<FinalTabProps> = ({ costData, step }) => {
     colors: ["#FDE220", "#031B65", "#E20725", "#318341", "#B2B2B2", "#B00B72"],
     values: [
       {
-        value: parseInt(costData.data.programPercentage),
+        value: parseInt(costData.data.programCoastPercentage),
         name: "Program Fees",
       },
       {
@@ -51,6 +51,8 @@ const FinalTab: React.FC<FinalTabProps> = ({ costData, step }) => {
   const chartOption = {
     tooltip: {
       trigger: "item",
+      formatter: (value: any) =>
+        `${value.name + " " + value.value + "%"}`,
     },
     legend: {
       show: false,
@@ -95,7 +97,7 @@ const FinalTab: React.FC<FinalTabProps> = ({ costData, step }) => {
     <div className="font-montserrat">
       <div className="sm:py-10 lg:py-0">
 
-      <CalculatorDialogue costData={costData?.data} step={step} />
+        <CalculatorDialogue costData={costData?.data} step={step} />
       </div>
       <div
         className="flex md:flex-row flex-col justify-between md:gap-12 p-4 rounded-[12px]"

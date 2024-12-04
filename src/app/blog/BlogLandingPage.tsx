@@ -7,7 +7,7 @@ import RecentBlog from './RecentBlog'
 import Topics from './Topics'
 import AllBlogPosts from './AllBlogPosts'
 import WantToWrite from './WantToWrite'
-import BlogBanner from './BlogBanner'
+import Banner from '@/components/common/Banner'
 
 interface ISelectedChips {
     id: string,
@@ -22,7 +22,10 @@ export default function BlogHomePage() {
         <div className='flex flex-col gap-20'>
             {/* Banner Section */}
             <div>
-                <BlogBanner />
+                <Banner title={<>EpiCred Blogs</>}
+                    description={<> Smart Financing Solutions for Students. Learn, Grow, and Achieve Without Financial Barriers.</>}
+                    imageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/image/zfc6vkhnsln7t5dkhr94.svg"
+                />
                 {/* Breadcrumb Section */}
                 <div className='p-4 md:p-9'>
                     <NavBreadcrumbs blogName='' />
@@ -31,9 +34,9 @@ export default function BlogHomePage() {
                 {/* Subscribe Section */}
                 <div className='flex flex-col gap-6 items-center text-center px-4'>
                     <p className='text-[#7F56D9] text-lg md:text-xl'>Our blog</p>
-                    <h3 className='text-[#101828] text-2xl md:text-3xl lg:text-4xl'>
+                    <h2 className='text-[#101828] text-2xl md:text-3xl lg:text-4xl'>
                         Make your study abroad dream real.
-                    </h3>
+                    </h2>
                     <p className='text-[#667085] text-base md:text-lg lg:text-xl max-w-full md:max-w-[700px]'>
                         Subscribe to learn about abroad study options, educational loans, new products, solutions, and updates.
                     </p>

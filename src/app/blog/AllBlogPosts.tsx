@@ -33,7 +33,16 @@ type blog = {
 export default function AllBlogPosts({ selectedChips, setSelectedChips }: { selectedChips: ISelectedChips[], setSelectedChips: any }) {
     const { data: fetchedBlog, isLoading } = useGetAllBlogQuery(null);
     const [allBlogs, setAllBlogs] = useState<blog[]>(fetchedBlog?.data);
-    const colors: Array<ChipProps['color']> = ['primary', 'secondary', 'error', 'info', 'success', 'warning'];
+    const colors = [
+        '#91450f', // Deep Orange - High Contrast
+        '#2E7D32', // Dark Green - High Contrast
+        '#0D47A1', // Dark Blue - High Contrast
+        '#6A1B9A', // Dark Purple - High Contrast
+        '#FBC02D', // Yellow - High Contrast
+        '#0288D1', // Cyan - High Contrast
+        '#E65100', // Amber - High Contrast
+        '#33691E', // Olive Green - High Contrast
+    ];
     const router = useRouter();
     const [currentPage, setCurrentPage] = useState(1);
     const blogsPerPage = 6;
@@ -79,7 +88,10 @@ export default function AllBlogPosts({ selectedChips, setSelectedChips }: { sele
                                 <Chip
                                     key={tagIndex}
                                     label={item.name}
-                                    color={item.color as ChipColor}
+                                    style={{
+                                        border: `1px solid ${item.color}`,
+                                        color: item.color,
+                                    }}
                                     variant="outlined"
                                     className="mr-1 text-xs"
                                     onDelete={() => handleDelete(item.id)}
@@ -101,7 +113,12 @@ export default function AllBlogPosts({ selectedChips, setSelectedChips }: { sele
                             <div>
                                 <div className='w-full overflow-scroll scroll-hide flex gap-2 cursor-default'>
                                     {blog?.topic?.map((tag: { topic: string }, tagIndex: number) => (
-                                        <Chip key={tagIndex} label={tag.topic} color={colors[tagIndex % colors.length]} variant="outlined" className="mr-1 text-xs !h-6" />
+                                        <Chip key={tagIndex} label={tag.topic}
+                                            style={{
+                                                border: `1px solid ${colors[tagIndex % colors.length]}`,
+                                                color: colors[tagIndex % colors.length],
+                                            }}
+                                            variant="outlined" className="mr-1 text-xs !h-6" />
                                     ))}
                                 </div>
                             </div>

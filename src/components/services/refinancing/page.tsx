@@ -28,7 +28,7 @@ export default function page() {
         applyService({ ...values, service: 'refinancing', number: values.countryCode + values.number })
             .unwrap()
             .then(res => {
-               
+
                 toast.success('refinancing service apply successfully!', {
                     style: {
                         marginTop: '80px'
@@ -51,7 +51,7 @@ export default function page() {
                 <div className='home-page'>
                     <Banner title={<>Refinancing (Balance Transfer)</>}
                         description={<>Refinance your education loan to lower interest rates and payments.</>}
-                        imageSrc="/services/refinancing-icon.svg"
+                        imageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/h_320,w_320/v1/services/yvpo5tmxqwpmnw4r3sz6"
                     />
                     <History
                         heading="What is "

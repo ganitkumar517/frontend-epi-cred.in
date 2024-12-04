@@ -270,7 +270,7 @@ const ForexTable = () => {
               {tableData.map((row, index) => {
                 const isEvenRow = index % 2 === 0;
                 const rowBgColor = isEvenRow ? '#FDEEFF' : '#F7FAFF';
-                const textColor = isEvenRow ? '#DA00FF' : '#4479CE';
+                const textColor = isEvenRow ? '#bc00dc' : '#366dc4';
 
                 return (
                   <TableRow

@@ -103,8 +103,9 @@ const OrbitDocuments = () => {
           <OrbitItemFreezeOnMouseOver><div style={{ boxShadow: '0px 4px 48px 0px #DA00FF1F inset' }} className="rounded-full bg-white shadow-inner-custom px-8 py-8 text-[#02347D]">
             <div className=' text-center'>
               <p className='text-[16px] whitespace-nowrap font-bold'>Photographs</p>
-              <li className='text-xs list-disc'>Passport size photographs of the applicant and co-applicant (if any).</li>
-
+              <ul className="list-disc text-left">
+                <li className='text-xs list-disc'>Passport size photographs of the applicant and co-applicant (if any).</li>
+              </ul>
             </div>
           </div></OrbitItemFreezeOnMouseOver>
           <OrbitItem
@@ -116,8 +117,10 @@ const OrbitDocuments = () => {
             <div style={{ boxShadow: '0px 4px 48px 0px #DA00FF1F inset' }} className="rounded-full bg-white shadow-inner-custom px-6 py-12 text-[#02347D]">
               <div className=' text-center'>
                 <p className='text-[16px] whitespace-nowrap font-bold'>Academic Records</p>
-                <li className='text-xs list-disc'>Mark sheets and certificates of qualifying exams.</li>
-                <li className='text-xs list-disc'> Admission letter.</li>
+                <ul className="list-disc text-left">
+                  <li className='text-xs list-disc'>Mark sheets and certificates of qualifying exams.</li>
+                  <li className='text-xs list-disc'> Admission letter.</li>
+                </ul>
               </div>
             </div>
           </OrbitItem>
@@ -130,7 +133,9 @@ const OrbitDocuments = () => {
             <div style={{ boxShadow: '0px 4px 48px 0px #DA00FF1F inset' }} className="rounded-full bg-white shadow-inner-custom px-6 py-10 text-[#02347D]">
               <div className='text-center '>
                 <p className='text-[16px] whitespace-nowrap font-bold'>Bank Statement</p>
-                <li className='text-xs list-disc'>For the last 6 months (both applicant and co-applicant).</li>
+                <ul className="list-disc text-left">
+                  <li className='text-xs list-disc'>For the last 6 months (both applicant and co-applicant).</li>
+                </ul>
               </div>
             </div>
           </OrbitItem>
@@ -143,7 +148,9 @@ const OrbitDocuments = () => {
             <div style={{ boxShadow: '0px 4px 48px 0px #DA00FF1F inset' }} className="rounded-full bg-white shadow-inner-custom px-8 py-10 text-[#02347D]">
               <div className=' text-center'>
                 <p className='text-[16px] whitespace-nowrap font-bold'>Properties Docs</p>
-                <li className='text-xs list-disc list-outside'>If applicable as collateral, documents related to the property being pledged.</li>
+                <ul className="list-disc text-left">
+                  <li className='text-xs list-disc list-outside'>If applicable as collateral, documents related to the property being pledged.</li>
+                </ul>
               </div>
             </div>
           </OrbitItem>
@@ -164,7 +171,9 @@ const OrbitDocuments = () => {
             <div style={{ boxShadow: '0px 4px 48px 0px #DA00FF1F inset' }} className="rounded-full bg-white shadow-inner-custom px-6 py-12 text-[#02347D]">
               <div className=' '>
                 <p className='text-[16px] whitespace-nowrap font-bold'> Additional Docs</p>
-                <li className='text-xs list-disc'>PAN card (Permanent Account Number)</li>
+                <ul className="list-disc text-left">
+                  <li className='text-xs list-disc'>PAN card (Permanent Account Number)</li>
+                </ul>
               </div>
             </div>
 
@@ -180,7 +189,9 @@ const OrbitDocuments = () => {
             <div style={{ boxShadow: '0px 4px 48px 0px #DA00FF1F inset' }} className="rounded-full bg-white shadow-inner-custom px-6 py-14 text-[#02347D]">
               <div className=' '>
                 <p className='text-[16px] whitespace-nowrap font-bold'> Application Form</p>
-                <li className='text-xs list-disc'>Completed and signed application form.</li>
+                <ul className="list-disc text-left">
+                  <li className='text-xs list-disc'>Completed and signed application form.</li>
+                </ul>
               </div>
             </div>
 
@@ -196,10 +207,13 @@ const OrbitDocuments = () => {
             <div style={{ boxShadow: '0px 4px 48px 0px #DA00FF1F inset' }} className="rounded-full bg-white shadow-inner-custom px-8 py-8 text-[#02347D]">
               <div className=' '>
                 <p className='text-[16px] whitespace-nowrap font-bold'> Identity Proof</p>
-                <li className='text-xs list-none'>Anyone of the following</li>
-                <li className='text-xs list-disc'>Passport</li>
-                <li className='text-xs list-disc'>Adhaar</li>
-                <li className='text-xs list-disc'>Voter ID</li>
+                <ul className="list-disc text-left">
+
+                  <li className='text-xs list-none'>Anyone of the following</li>
+                  <li className='text-xs list-disc'>Passport</li>
+                  <li className='text-xs list-disc'>Adhaar</li>
+                  <li className='text-xs list-disc'>Voter ID</li>
+                </ul>
               </div>
             </div>
           </OrbitItem>
@@ -212,10 +226,12 @@ const OrbitDocuments = () => {
             <div style={{ boxShadow: '0px 4px 48px 0px #DA00FF1F inset' }} className="rounded-full bg-white shadow-inner-custom px-8 py-8 text-[#02347D]">
               <div className=' '>
                 <p className='text-[16px] whitespace-nowrap font-bold'>ResidenceProof</p>
-                <li className='text-xs list-none'>Anyone of the following</li>
-                <li className='text-xs list-disc'>Passport</li>
-                <li className='text-xs list-disc'>Adhaar</li>
-                <li className='text-xs list-disc'>Voter ID</li>
+                <ul className="list-disc text-left">
+                  <li className='text-xs list-none'>Anyone of the following</li>
+                  <li className='text-xs list-disc'>Passport</li>
+                  <li className='text-xs list-disc'>Adhaar</li>
+                  <li className='text-xs list-disc'>Voter ID</li>
+                </ul>
               </div>
             </div>
           </OrbitItem>
@@ -235,7 +251,9 @@ const OrbitDocuments = () => {
             <div style={{ boxShadow: '0px 4px 48px 0px #DA00FF1F inset' }} className="rounded-full bg-white shadow-inner-custom px-6 py-12 text-[#02347D]">
               <div className=' '>
                 <p className='text-[16px] whitespace-nowrap font-bold'> Guarantor Form</p>
-                <li className='text-xs list-disc'>If required, duly filled and signed.</li>
+                <ul className="list-disc text-left">
+                  <li className='text-xs list-disc'>If required, duly filled and signed.</li>
+                </ul>
               </div>
             </div>
           </OrbitItem>
@@ -244,8 +262,10 @@ const OrbitDocuments = () => {
         <div className="relative ">
           <div style={{ boxShadow: '0px 4px 48px 0px #DA00FF1F inset' }} className="absolute inset-0 flex flex-col items-center justify-center  text-center p-3  text-[#02347D] w-55 h-55 rounded-full shadow-inner-custom bg-white">
             <h1 className=" text-lg font-semibold">Income Proof</h1>
-            <li className='text-xs list-disc'>For salaried individuals: Salary slips of the last 3 months, Form 16, and/or Income Tax Returns (ITR)</li>
-            <li className='text-xs list-disc'>For self-employed individuals: ITR, Profit & Loss account, Balance Sheet, and/or Business Proof</li>
+            <ul className="list-disc text-left">
+              <li className='text-xs list-disc'>For salaried individuals: Salary slips of the last 3 months, Form 16, and/or Income Tax Returns (ITR)</li>
+              <li className='text-xs list-disc'>For self-employed individuals: ITR, Profit & Loss account, Balance Sheet, and/or Business Proof</li>
+            </ul>
           </div>
           <div className="w-56 h-56  rounded-full blur-3xl"></div>
         </div>
@@ -281,7 +301,7 @@ const OrbitDocuments = () => {
               <AccordionDetails>
                 <ol className='list-disc mx-10'>
                   {item.details.map((detail, i) => (
-                    <li className="text-[#3A3A3A] !font-sarabun     ">{detail}</li>
+                    <li className="text-[#3A3A3A] !font-sarabun" key={i}>{detail}</li>
                   ))}
                 </ol>
               </AccordionDetails>

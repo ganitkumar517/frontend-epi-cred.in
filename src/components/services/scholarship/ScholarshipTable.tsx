@@ -34,7 +34,7 @@ const ScholarshipTable = ({ scholarships }: { scholarships: any }) => {
           <TableBody>
             {scholarships.scrapedDetails.table.map((row: any, index: number) => (
               <TableRow
-                key={row.category}
+                key={index}
                 sx={{
                   background: index % 2 === 0 ? 'white' : '#DA00FF06',
                 }}

@@ -17,13 +17,14 @@ const Compare = () => {
     return (
         <div className='flex flex-col justify-center items-center px-4 md:px-8 lg:px-16'>
             <form className="py-4 w-full max-w-[1024px]">
-                <label className="block mb-2 text-sm sm:text-base font-sarabun font-semibold text-[#02347D]">Select Country</label>
+                <label htmlFor="select-country" id="select-country-label" className="block mb-2 text-sm sm:text-base font-sarabun font-semibold text-[#02347D]">Select Country</label>
                 <Select
                     labelId="select-country-label"
                     id="select-country"
                     value={selectedCountry.countryName}
                     onChange={handleCountryChange}
                     className="w-full h-[50px] !rounded-lg"
+                    name="country"
                 >
                     {travelinsuranceData.map(country => (
                         <MenuItem key={country.countryName} value={country.countryName}>

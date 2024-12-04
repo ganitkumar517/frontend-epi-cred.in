@@ -31,10 +31,10 @@ const ChooseLoan: React.FC<ChooseProps> = ({ cardData, heading, paragraph, highl
             className='flex flex-col justify-center w-full sm:w-[260px] md:w-[300px] h-auto border border-[#E6E6E6] p-6 items-center rounded-xl transition-shadow duration-300 ease-in-out shadow-[0_4px_32px_0px_#D5E3FA] hover:shadow-lg'
           >
             <Image src={card.imageSrc} alt={card.title} width={100} height={100} />
-            <p className='text-lg sm:text-xl text-[#E4A321] text-center py-3 font-semibold'>
+            <p className='text-lg sm:text-xl text-[#a16b00] text-center py-3 font-semibold'>
               {card.title}
             </p>
-            <p className='text-sm sm:text-base text-[#8D8D8D] text-center py-2'>
+            <p className='text-sm sm:text-base text-[#757575] text-center py-2'>
               {card.description}
             </p>
           </div>

@@ -10,6 +10,7 @@ import {
 } from '@mui/material';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
+import { useRouter } from 'next/navigation';
 
 interface Currency {
     code: string;
@@ -53,13 +54,19 @@ const ServicesForm: React.FC<ServicesFormProps> = ({ handleSubmitToggle, title, 
         onSubmit: (values) => handleSubmitToggle(values),
     });
 
+    const router = useRouter();
+    const navigateTo = (item: string): void => {
+        const path = `/${item.split(' ').join('-').toLowerCase()}`;
+        router.push(path);
+    };
+
     const renderMenuItem = (currency: Currency) => (
         <MenuItem key={currency.countryCode} value={currency.countryCode}>
             <div className="flex">
                 <img
                     src={`https://flagsapi.com/${currency.code.toUpperCase()}/flat/24.png`}
                     alt={`${currency.countryCode} flag`}
-                   className='mr-0.5 sm:mr-4 xs:mr-1.5 lg:mr-1.5 xl:mr-4  w-6 h-6'
+                    className='mr-0.5 sm:mr-4 xs:mr-1.5 lg:mr-1.5 xl:mr-4  w-6 h-6'
                 />
                 {currency.countryCode}
             </div>
@@ -109,6 +116,7 @@ const ServicesForm: React.FC<ServicesFormProps> = ({ handleSubmitToggle, title, 
 
                     <Grid item xs={4} className="!pt-0 h-24">
                         <FormControl fullWidth>
+                            <label id="country-code-label" className='hidden'>Country Code</label>
                             <Select
                                 labelId="country-code-label"
                                 id="countryCode"
@@ -137,7 +145,7 @@ const ServicesForm: React.FC<ServicesFormProps> = ({ handleSubmitToggle, title, 
 
                 <Box className='mt-10 text-center'>
                     <div className="text-xs">
-                        By continuing, I have read Epicred’s <span className="text-[#3A71FF]">terms</span> and <span className='text-[#3A71FF]'>privacy policy.</span>
+                        By continuing, I have read Epicred’s <span className="text-[#1A54FF]">terms</span> and <span className='text-[#1A54FF]' onClick={() => navigateTo('privacy policy')}>privacy policy.</span>
                     </div>
 
                     <Box className='flex gap-4 justify-center'>

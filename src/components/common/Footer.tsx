@@ -77,18 +77,27 @@ const Footer = () => {
                 <Facebook style={{ color: "#3b5998" }} />
               </Typography>
             </div>
-            <div className="  mt-16">
+            <div className="mt-16">
               <Typography className="font-bold mb-6 text-base !font-sarabun">
                 Contact Us
               </Typography>
+
               <span className="flex items-center gap-2 text-[#A906C5]">
-                <a href={`mailto:${footerData.contact.email}`} className="text-[#A906C5]">
+                <a
+                  href={`mailto:${footerData.contact.email}`}
+                  className="text-[#A906C5] py-1 rounded-md"
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
+                >
                   <EmailOutlinedIcon /> {footerData.contact.email}
                 </a>
               </span>
 
               <span className="flex items-center gap-2 text-[#A906C5]">
-                <a href={`tel:+91${footerData.contact.phone}`} className="text-[#A906C5]">
+                <a
+                  href={`tel:+91${footerData.contact.phone}`}
+                  className="text-[#A906C5] py-1 rounded-md"
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
+                >
                   <PhoneOutlinedIcon /> +91 {footerData.contact.phone}
                 </a>
               </span>
@@ -106,7 +115,7 @@ const Footer = () => {
             }
           }}>
           <Grid item xs={12} className='  ' sm={6} md={4} >
-            <Typography variant="h6" className="font-bold mb-2 !font-sarabun text-[#3A3A3A] ">
+            <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A] ">
               Company
             </Typography>
             {footerData.company.map((item, index) => (
@@ -120,7 +129,7 @@ const Footer = () => {
             ))}
           </Grid>
           <Grid item xs={12} className='  ' sm={6} md={4}>
-            <Typography variant="h6" className="font-bold mb-2 !font-sarabun text-[#3A3A3A] ">
+            <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A] ">
               Services
             </Typography>
             {footerData.services.map((item, index) => (
@@ -134,7 +143,7 @@ const Footer = () => {
             ))}
           </Grid>
           <Grid item xs={12} className='  ' sm={6} md={4}>
-            <Typography variant="h6" className="font-bold mb-2 !font-sarabun text-[#3A3A3A] ">
+            <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A] ">
               Resources
             </Typography>
             {footerData.resources.map((item, index) => (
@@ -148,7 +157,7 @@ const Footer = () => {
             ))}
           </Grid>
           <Grid item xs={12} className='  ' sm={6} md={4}>
-            <Typography variant="h6" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
+            <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
               Academic Tools
             </Typography>
             {footerData.academicTools.map((item, index) => (
@@ -162,7 +171,7 @@ const Footer = () => {
             ))}
           </Grid>
           <Grid item xs={12} className='  ' sm={6} md={4}>
-            <Typography variant="h6" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
+            <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
               Loan Tools
             </Typography>
             {footerData.loanTools.map((item, index) => (
@@ -176,7 +185,7 @@ const Footer = () => {
             ))}
           </Grid>
           <Grid item xs={12} className='  ' sm={6} md={4}>
-            <Typography variant="h6" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
+            <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
               Travel & Insurance Tools
             </Typography>
             {footerData.travelAndInsuranceTools.map((item, index) => (
@@ -190,7 +199,7 @@ const Footer = () => {
             ))}
           </Grid>
           <Grid item xs={12} className='  ' sm={6} md={4}>
-            <Typography variant="h6" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
+            <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
               Financial Planning Tools
             </Typography>
             {footerData.financialPlanningTools.map((item, index) => (
@@ -204,7 +213,7 @@ const Footer = () => {
             ))}
           </Grid>
           <Grid item xs={12} className='  ' sm={6} md={4}>
-            <Typography variant="h6" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
+            <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
               Utilities Tools
             </Typography>
             {footerData.utilitiesTools.map((item, index) => (
@@ -274,7 +283,7 @@ const Footer = () => {
           </div>
           <Grid item xs={12} sm={6} md={8} container spacing={3}>
             <Grid item xs={12} className='  ' sm={6} md={4} >
-              <Typography variant="h6" className="font-bold mb-2 !font-sarabun text-[#3A3A3A] ">
+              <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A] ">
                 Company
               </Typography>
               {footerData.company.map((item, index) => (
@@ -288,7 +297,7 @@ const Footer = () => {
               ))}
             </Grid>
             <Grid item xs={12} className='  ' sm={6} md={4}>
-              <Typography variant="h6" className="font-bold mb-2 !font-sarabun text-[#3A3A3A] ">
+              <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A] ">
                 Services
               </Typography>
               {footerData.services.map((item, index) => (
@@ -302,7 +311,7 @@ const Footer = () => {
               ))}
             </Grid>
             <Grid item xs={12} className='  ' sm={6} md={4}>
-              <Typography variant="h6" className="font-bold mb-2 !font-sarabun text-[#3A3A3A] ">
+              <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A] ">
                 Resources
               </Typography>
               {footerData.resources.map((item, index) => (
@@ -316,7 +325,7 @@ const Footer = () => {
               ))}
             </Grid>
             <Grid item xs={12} className='  ' sm={6} md={4}>
-              <Typography variant="h6" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
+              <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
                 Academic Tools
               </Typography>
               {footerData.academicTools.map((item, index) => (
@@ -330,7 +339,7 @@ const Footer = () => {
               ))}
             </Grid>
             <Grid item xs={12} className='  ' sm={6} md={4}>
-              <Typography variant="h6" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
+              <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
                 Loan Tools
               </Typography>
               {footerData.loanTools.map((item, index) => (
@@ -344,7 +353,7 @@ const Footer = () => {
               ))}
             </Grid>
             <Grid item xs={12} className='  ' sm={6} md={4}>
-              <Typography variant="h6" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
+              <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
                 Travel & Insurance Tools
               </Typography>
               {footerData.travelAndInsuranceTools.map((item, index) => (
@@ -358,7 +367,7 @@ const Footer = () => {
               ))}
             </Grid>
             <Grid item xs={12} className='  ' sm={6} md={4}>
-              <Typography variant="h6" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
+              <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
                 Financial Planning Tools
               </Typography>
               {footerData.financialPlanningTools.map((item, index) => (
@@ -372,7 +381,7 @@ const Footer = () => {
               ))}
             </Grid>
             <Grid item xs={12} className='  ' sm={6} md={4}>
-              <Typography variant="h6" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
+              <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
                 Utilities Tools
               </Typography>
               {footerData.utilitiesTools.map((item, index) => (
@@ -391,7 +400,7 @@ const Footer = () => {
       <hr className=" bg-[#3A3A3A] my-12   "></hr>
       <Grid container spacing={4}>
         <Grid item xs={12} className='  ' sm={6} md={3}>
-          <Typography variant="h6" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
+          <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
             Our Loan Partners
           </Typography>
           {footerData.loanPartners.map((item, index) => (
@@ -405,7 +414,7 @@ const Footer = () => {
           ))}
         </Grid>
         <Grid item xs={12} className='  ' sm={6} md={3}>
-          <Typography variant="h6" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
+          <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
             Top Scholarships
           </Typography>
           {footerData.scholarships.map((item, index) => (
@@ -419,7 +428,7 @@ const Footer = () => {
           ))}
         </Grid>
         <Grid item xs={12} className='  ' sm={6} md={3}>
-          <Typography variant="h6" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
+          <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
             Top Dream Destinations
           </Typography>
           {footerData.destinations.map((item, index) => (
@@ -433,7 +442,7 @@ const Footer = () => {
           ))}
         </Grid>
         <Grid item xs={12} className='  ' sm={6} md={3}>
-          <Typography variant="h6" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
+          <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
             Most Popular Courses
           </Typography>
           {footerData.courses.map((item, index) => (
@@ -451,7 +460,7 @@ const Footer = () => {
       <Grid container spacing={4}>
         {footerData.locations.map((location, index) => (
           <Grid item xs={12} sm={6} md={3} key={index} className='  '>
-            <Typography variant="h6" className="font-bold mb-2 !font-sarabun text-[#3A3A3A] flex items-center">
+            <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A] flex items-center">
               <FmdGoodOutlinedIcon /> {location.city}
             </Typography>
             <Typography

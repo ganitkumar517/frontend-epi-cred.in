@@ -26,7 +26,7 @@ const page = () => {
         applyService({ ...values, service: 'forex-card', number: values.countryCode + values.number })
             .unwrap()
             .then(res => {
-               
+
                 toast.success('credit-card service apply successfully!', {
                     style: {
                         marginTop: '80px'
@@ -49,7 +49,7 @@ const page = () => {
                 <div className='home-page'>
                     <Banner title={<>Forex Cards</>}
                         description={<>Understanding Forex Cards: Your Global Money Companion</>}
-                        imageSrc="/services/forex-card.svg"
+                        imageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/v1/services/ydqknsubkmgryr7xnry2"
                     />
                     <History
                         heading="Compare and Get the Best Forex Card for Study Abroad"
@@ -59,9 +59,9 @@ const page = () => {
                     />
                     <ForexChoose />
                     <ForexTable />
-                    <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Forex Card!" isLoading={isLoading}/>
+                    <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Forex Card!" isLoading={isLoading} />
                     <Review />
-                    <FAQ topic='services/forex-card'/>
+                    <FAQ topic='services/forex-card' />
                 </div>
                 <Footer />
             </Nav>

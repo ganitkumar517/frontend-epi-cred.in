@@ -155,14 +155,14 @@ const Eaccordion: React.FC<EaccordionProps> = ({ title, children, index }) => {
                         </div>
                     </AccordionSummary>
                     <AccordionDetails>
-                        <Typography className='sm:w-full'>
+                        <div className='sm:w-full'>
                             <GradeTable
                                 headers={headers}
                                 initialData={semester.data.map(course => ({ credits: course.credits, grade: course.grade }))}
                                 onTableDataChange={(newData) => updateSemesterData(semester.id, newData as Course[])}
                                 semesterId={semester.id}
                             />
-                        </Typography>
+                        </div>
                     </AccordionDetails>
                 </Accordion>
             ))}

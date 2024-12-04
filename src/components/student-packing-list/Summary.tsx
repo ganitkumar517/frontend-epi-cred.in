@@ -79,7 +79,7 @@ const Summary: React.FC<SummaryProps> = ({ needToBuyCount, ownedCount, totalItem
             className='border-gradient p-2 w-full h-[40px]   rounded-10'
             onClick={onReset}
           >
-            <div className='text-gradient font-bold'>
+            <div className='text-gradient font-bold w-[280px]'>
               Reset
             </div>
           </button>

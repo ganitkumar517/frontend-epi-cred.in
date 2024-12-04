@@ -55,13 +55,13 @@ const CompareTable: React.FC = () => {
                 )}
                 <TableContainer component={Paper}>
                     <Table sx={{ minWidth: 400 }} aria-label="customized table">
-                        <TableHead>
+                        <TableHead  >
                             <TableRow>
-                                <StyledTableCell>Bank Name</StyledTableCell>
-                                <StyledTableCell>Loan Amount</StyledTableCell>
-                                <StyledTableCell>Interest Rate</StyledTableCell>
-                                <StyledTableCell>Processing Time</StyledTableCell>
-                                <StyledTableCell>Processing Fee</StyledTableCell>
+                                <StyledTableCell className='!font-bold'>Bank Name</StyledTableCell>
+                                <StyledTableCell className='!font-bold'>Loan Amount</StyledTableCell>
+                                <StyledTableCell className='!font-bold'>Interest Rate</StyledTableCell>
+                                <StyledTableCell className='!font-bold'>Processing Time</StyledTableCell>
+                                <StyledTableCell className='!font-bold'>Processing Fee</StyledTableCell>
                             </TableRow>
                         </TableHead>
                         <TableBody>

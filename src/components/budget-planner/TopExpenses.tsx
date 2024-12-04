@@ -19,10 +19,10 @@ const TopExpenses: React.FC<TopExpensesProps> = ({ expenses }) => {
     const categoryIcon = categories.find(cat => cat.name === expense.category)?.svg || "/category/others.svg";
 
     return (
-      <div className='w-full mx-auto flex justify-center'>
+      <div className='w-full mx-auto flex justify-center '>
         <div
           key={index}
-          className="p-2 rounded-lg border w-[160px] h-[160px] border-[#DBE9FF] bg-white "
+          className="p-2 rounded-lg border w-full  h-auto border-[#DBE9FF] bg-white "
         >
           <p className="text-gray-500 text-xs flex justify-end">{expense.category || 'Others'}</p>
           <div className="flex flex-col items-center gap-2 py-1">

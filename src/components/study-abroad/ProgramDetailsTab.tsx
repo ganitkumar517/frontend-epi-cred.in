@@ -43,14 +43,14 @@ const ProgramDetailsTab: React.FC<ProgramDetailsTabProps> = ({
   setProgramListPayload,
   costData,
 }) => {
-  const [programLevel, setProgramLevel] = useState("UG");
+  const [programLevel, setProgramLevel] = useState(programListPayload?.branchName || "UG");
   const [allPrograms, setAllPrograms] = useState<IAllProgram>()
-  const [programName, setProgramName] = useState<string>("");
+  const [programName, setProgramName] = useState<string>(programListPayload?.programName);
   const [postProgram, { isLoading }] = useStudyAbroadProgramListMutation();
   const [programList, setProgramList] = useState<IProgram[]>();
   const [selectedDurationIndex, setSelectedDurationIndex] = useState<number>(0);
-  const [programFee, setProgramFee] = useState<number>(0);
-  const [programDuration, setProgramDuration] = useState<string>('0');
+  const [programFee, setProgramFee] = useState<number>(programListPayload?.programFee);
+  const [programDuration, setProgramDuration] = useState<string>(programListPayload?.programDuration);
 
   useEffect(() => {
     postProgram({ branchName: programLevel, ...programListPayload })

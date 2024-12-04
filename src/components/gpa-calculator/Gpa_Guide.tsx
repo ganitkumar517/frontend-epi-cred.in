@@ -13,11 +13,11 @@ const Gpa_Guide: React.FC = () => {
             </div>
             <div className='flex flex-col xl:flex-row justify-between'>
                 <div className='mb-5 lg:mb-0 lg:mr-5'>
-                    <SelectBar title={"Semester 1"} disabled={true} />
+                   <p className='text-2xl  font-bold py-2'>Semester 1</p>
                     <ExampleTable1 rows={rows} />
                 </div>
-                <div>
-                    <SelectBar title={"Semester 2"} disabled={true} />
+                <div className='pt-4'>
+                <p className='text-2xl  font-bold py-2'>Semester 2</p>
                     <ExampleTable1 rows={rows2} />
                 </div>
             </div>

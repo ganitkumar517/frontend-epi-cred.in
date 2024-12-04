@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 
 // image imports
@@ -49,39 +49,47 @@ const transportationOptions: TransportationOption[] = [
   },
 ];
 
-// Array for sub options in each option
+// Array for sub-options in each option
 const frequencyOptions = ["never", "rarely", "sometimes", "often"];
 
-// Function to capitalize the first letter of a frequencies in display
+// Function to capitalize the first letter of a string
 const capitalizeFirstLetter = (string: string) =>
   string.charAt(0).toUpperCase() + string.slice(1).toLowerCase();
 
 const TransportationTab: React.FC<{
   setPayload: React.Dispatch<React.SetStateAction<any>>;
   costData: any;
-}> = ({ setPayload, costData }) => {
-  // State management of selected option and sub options for transportations
-  const [selections, setSelections] = useState<Selections>({
-    walking: "never",
-    bicycle: "never",
-    publicTransport: "never",
-    uberTaxiServices: "never",
-  });
+  payload: { transportationType: Selections };
+}> = ({ setPayload, costData, payload }) => {
+  // Initialize selections from payload or use default values
+  const [selections, setSelections] = useState<Selections>(
+    payload?.transportationType || {
+      walking: "never",
+      bicycle: "never",
+      publicTransport: "never",
+      uberTaxiServices: "never",
+    }
+  );
 
-  // Function for click handlers on every sub option to fire payload
+  // Update the payload whenever selections change
+  useEffect(() => {
+    setPayload((prev: any) => ({
+      ...prev,
+      transportationType: selections,
+    }));
+  }, [selections]);
+
+  // Function for click handlers on every sub-option to update selections
   const handleFrequencyClick = (value: string, frequency: string) => {
     const updatedSelections: Selections = { ...selections, [value]: frequency };
     setSelections(updatedSelections);
-
-    setPayload((prev: any) => ({
-      ...prev,
-      transportationType: updatedSelections,
-    }));
   };
 
   return (
     <div className="font-montserrat">
-      <h5 className="sm:text-3xl text-xl font-bold sm:mb-12 mb-6">Transportation</h5>
+      <h5 className="sm:text-3xl text-xl font-bold sm:mb-12 mb-6">
+        Transportation
+      </h5>
       <div className="flex flex-col gap-12">
         <CalculatorDialogue step={0} costData={costData?.data} />
         <div className="flex flex-col gap-6">
@@ -89,7 +97,7 @@ const TransportationTab: React.FC<{
             What would be your regular modes of commute to your University?
           </p>
           <div className="md:grid md:grid-cols-2 gap-4 space-y-6 sm:space-y-0 lg:max-w-[1000px]">
-            {/* rendering every option for transportation here */}
+            {/* Rendering every option for transportation */}
             {transportationOptions.map((option, index) => (
               <div key={index} className="lg:p-10 rounded-lg">
                 <Image
@@ -100,7 +108,7 @@ const TransportationTab: React.FC<{
                   className="w-full sm:h-[208px] rounded-md mb-2"
                 />
                 <p className="font-montserrat text-base font-bold leading-[30px] pl-1 mb-2 text-[#02347D] flex">
-                  {option.label}{" "}
+                  {option.label}
                   <Image
                     className="ml-3"
                     src={option.icon}

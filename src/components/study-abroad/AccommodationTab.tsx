@@ -102,17 +102,21 @@ const LocationOption: React.FC<LocationOptionProps> = ({
 interface AccommodationTabProps {
   setPayload: (payload: any) => void;
   costData: { data: number } | null;
+  payload: any
 }
 
 // Accomodation Tab component (parent component)
-const AccommodationTab: React.FC<AccommodationTabProps> = ({ setPayload, costData }) => {
+const AccommodationTab: React.FC<AccommodationTabProps> = ({ setPayload, costData , payload }) => {
   // State management for accomodatioType and distance and time
   const [accommodationType, setAccommodationType] = useState<{
     name: string;
     value: string;
-  }>({ name: "onCampus", value: "none" });
-  const [distance, setDistance] = useState<number | string>(3);
-  const [time, setTime] = useState<number | string>(40);
+  }>({
+    name: payload?.accommodationType?.name || "onCampus", 
+    value: payload?.accommodationType?.value || "none", 
+  });
+  const [distance, setDistance] = useState<number | string>(payload?.distance || 3);
+  const [time, setTime] = useState<number | string>(payload?.time || 40);
 
 
   useEffect(() => {
@@ -223,7 +227,7 @@ const AccommodationTab: React.FC<AccommodationTabProps> = ({ setPayload, costDat
                       />{" "}
                       2 Roommates
                     </div>
-                    <div className="text-xs flex justify-evenly align-middle">
+                    <div className="text-xs md:text-[10px] flex justify-evenly align-middle">
                       <input
                         type="radio"
                         name="roommates"

@@ -161,13 +161,13 @@ const ForgotPasswordForm: React.FC<ForgotPasswordFormProps> = ({ onBack }) => {
                             <div>Click on the below button to open your inbox </div>
                         </div>
                         <div className='flex flex-col gap-10'>
-                            <button
-                                className='py-3 bg-custom-effect text-white w-[420px] rounded-lg font-bold'
-                                type="submit"
-                                onClick={() => router.push('https://mail.google.com/mail')}
-                            >
-                                Open Email
-                            </button>
+                        <button
+  className='py-3 bg-custom-effect text-white w-[420px] rounded-lg font-bold'
+  type="button"
+  onClick={() => window.open('https://mail.google.com/mail', '_blank')}
+>
+  Open Email
+</button>
                         </div>
                     </div>
                 </Form>

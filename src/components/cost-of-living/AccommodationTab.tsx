@@ -104,14 +104,14 @@ const LocationOption: React.FC<LocationOptionProps> = ({
 );
 
 // Accomodation Tab component (parent component)
-const AccommodationTab: React.FC<{ setPayload: React.Dispatch<React.SetStateAction<any>>, costData: any }> = ({ setPayload, costData }) => {
+const AccommodationTab: React.FC<{ setPayload: React.Dispatch<React.SetStateAction<any>>, costData: any , payload:any }> = ({ setPayload, costData, payload }) => {
   // State management for accomodatioType and distance and time
   const [accommodationType, setAccommodationType] = useState<{
     name: string;
     value: string;
   }>({ name: "onCampus", value: "none" });
-  const [distance, setDistance] = useState<number | string>(3);
-  const [time, setTime] = useState<number | string>(0);
+  const [distance, setDistance] = useState<number | string>(payload?.distance || 3);
+  const [time, setTime] = useState<number | string>(payload?.time || 0);
 
 
   useEffect(() => {

@@ -32,7 +32,7 @@ const HowToFind = () => {
               alt="How to find domestic education loan"
               width={400} 
               height={900} 
-              className='w-full  py-3'
+              className='sm:w-full  w-auto py-3'
             />
 
           </div>

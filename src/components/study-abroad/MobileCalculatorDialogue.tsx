@@ -85,7 +85,7 @@ const MobileCalculatorDialogue: React.FC<MobileCalculatorDialogueProps> = ({
 
             <div className="flex sm:p-2 p-5 rounded-lg items-center h-[55px] whitespace-nowrap sm:gap-4 gap-2 bg-[#E6E6E6] text-[#3A3A3A]">
               <img
-                src={costData?.flagURL || " "}
+                src={costData?.flagURL || "/services/indian-flag.svg "}
                 alt=" Icon"
                 width={28}
                 height={28}

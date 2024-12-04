@@ -103,7 +103,7 @@ const CalculatorDialogue: React.FC<CalculatorDialogueProps> = ({
             <span className="font-bold text-lg">
               {isLoadingConversion || isFetching
                 ? "Loading..."
-                : (convertedValue?.convertedAmount || 'NaN') +
+                : (convertedValue?.convertedAmount || ' 0') +
                 " " +
                 currenciesList.find(
                   (currency) => currency.code === selectedCountryCode

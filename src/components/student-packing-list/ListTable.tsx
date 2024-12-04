@@ -262,9 +262,9 @@ const ListTable: React.FC<ListTableProps> = ({ items, selectedCategory }) => {
                 <td className="md:pr-0 pr-7 sm:px-6 text-center">
                   <div
                     className={`${ownedItems.includes(item)
-                      ? "bg-[#B1F1B0]"
-                      : "bg-[#E8E8F2]"
-                      } px-4 py-1.5 hidden sm:block text-[#3A3A3A] text-[12px]  rounded-full cursor-pointer whitespace-nowrap w-[130px] h-[35px]`}
+                        ? "bg-[#B1F1B0]"
+                        : "bg-[#E8E8F2]"
+                      } px-4 py-2 hidden sm:block text-[#3A3A3A] text-[12px] text-center  rounded-full cursor-pointer whitespace-nowrap w-[130px] h-[35px]`}
                     onClick={() => toggleOwned(item)}
                   >
                     {ownedItems.includes(item) ? (

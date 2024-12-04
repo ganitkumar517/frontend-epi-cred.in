@@ -25,8 +25,8 @@ interface LoanEligibilityDetails {
   admissionStatus: string; // e.g., "Waiting for Admission Letter"
   tenthMarks: number;
   twelfthMarks: number;
-  ugMarks: number;
-  pgMarks: number;
+  ugMarks:  number | null;
+  pgMarks: number | null;
   loanAmount: number;
   loanType: string; // e.g., "Secured", "Unsecured"
   loanTenure: number; // in months
@@ -56,8 +56,8 @@ const Documents = () => {
     admissionStatus: '',
     tenthMarks: 0,
     twelfthMarks: 0,
-    ugMarks: 0,
-    pgMarks: 0,
+    ugMarks: null,
+    pgMarks: null,
     loanAmount: 0,
     loanType: '',
     loanTenure: 0,
@@ -108,14 +108,15 @@ const Documents = () => {
     // Marks scoring (max of 9 points total)
     score += Math.min(
       9,
-      scoreForMarks(details.tenthMarks) + scoreForMarks(details.twelfthMarks) + scoreForMarks(details.ugMarks)
+      scoreForMarks(details.tenthMarks) +
+        scoreForMarks(details.twelfthMarks) +
+        scoreForMarks(details.ugMarks ?? 0) // Default to 0 if ugMarks is null
     );
-
+    
     // If PG marks are provided, add their score (max 3 points)
-    if (details.pgMarks > 0) {
+    if (details.pgMarks && details.pgMarks > 0) { // Check if pgMarks is not null and positive
       score += Math.min(3, scoreForMarks(details.pgMarks));
     }
-
     // Loan type scoring (max 2 points)
     score += details.loanType === 'Secured' ? 2 : 1;
 

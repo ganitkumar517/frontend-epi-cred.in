@@ -25,15 +25,15 @@ const Page = () => {
         <div className='home-page'>
           <Banner title={<>Interest Calculator</>}
             description={<>Calculate your loan interest to understand payment terms. </>}
-            imageSrc="/calculator/interest-calculator.svg"
+            imageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/tools/our-tools/xovtj5romhv6jev7eyxj.svg"
           />
-         <div className="flex lg:flex-row flex-col lg:justify-between lg:mx-20   gap-4 items-start pt-10  ">
-            <SliderForms setEmiResult={setEmiResult}  />
-         
+          <div className="flex lg:flex-row flex-col lg:justify-between lg:mx-20   gap-4 items-start pt-10  ">
+            <SliderForms setEmiResult={setEmiResult} />
+
 
             {emiResult && <Results type="interest" emiResult={emiResult} />}
           </div>
-          </div>
+        </div>
         <Footer />
       </Nav>
     </div>

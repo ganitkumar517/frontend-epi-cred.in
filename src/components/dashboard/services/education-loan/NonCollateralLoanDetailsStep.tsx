@@ -38,9 +38,12 @@ const NonCollateralLoanDetailsStep: React.FC<NonCollateralLoanDetailsStepProps> 
                             error={formik.touched.coApplicantRelation && Boolean(formik.errors.coApplicantRelation)}
                             helperText={formik.touched.coApplicantRelation && formik.errors.coApplicantRelation as string}
                             fullWidth
+                            inputProps={{
+                                'aria-label': 'coApplicantRelation',
+                            }}
                         >
                             <MenuItem value='default' disabled >
-                                <div className='text-[#969696] opacity-30'>
+                                <div className='text-[#757575] opacity-30'>
                                     Select Co-applicant Relation
                                 </div>
                             </MenuItem>
@@ -64,6 +67,9 @@ const NonCollateralLoanDetailsStep: React.FC<NonCollateralLoanDetailsStepProps> 
                             error={formik.touched.coApplicantEmployment && Boolean(formik.errors.coApplicantEmployment)}
                             helperText={formik.touched.coApplicantEmployment && formik.errors.coApplicantEmployment as string}
                             fullWidth
+                            inputProps={{
+                                'aria-label': 'coApplicantEmployment',
+                            }}
                         >
                             <MenuItem value="true">Salaried</MenuItem>
                             <MenuItem value="false">Self Employed</MenuItem>

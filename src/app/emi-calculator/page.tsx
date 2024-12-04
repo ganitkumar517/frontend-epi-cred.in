@@ -23,11 +23,11 @@ const Page = () => {
         <div className='home-page'>
           <Banner title={<>EMI Calculator</>}
             description={<>Calculate your education loan EMI instantly.</>}
-            imageSrc="/calculator/person.svg"
+            imageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/tools/our-tools/tso2pknei9zxxiuttifo.svg"
           />
           <div className="flex lg:flex-row flex-col lg:justify-between lg:mx-20   gap-4 items-start pt-10  ">
-            <SliderForms setEmiResult={setEmiResult}  />
-         
+            <SliderForms setEmiResult={setEmiResult} />
+
 
             {emiResult && <Results type="emi" emiResult={emiResult} />}
           </div>

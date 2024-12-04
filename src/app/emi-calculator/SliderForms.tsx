@@ -65,7 +65,7 @@ export default function LoanTenureSlider({ setEmiResult }: LoanTenureSliderProps
 
   const courseDurationHandleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const inputValue = event.target.value;
-    const validValue = inputValue.replace(/^0+/, ''); 
+    const validValue = inputValue.replace(/^0+/, '');
 
     if (validValue === '' || (Number(validValue) >= 6 && Number(validValue) <= 72)) {
       setCourseDuration(Number(validValue));
@@ -150,41 +150,41 @@ export default function LoanTenureSlider({ setEmiResult }: LoanTenureSliderProps
 
   return (
     <div className=" ">
-     <ThemeProvider theme={theme}>
-      <Box className="p-4 items-center">
-        <div className="flex justify-between items-center mb-4">
-          <label htmlFor="course-duration" className="mr-4 text-lg font-bold">Course Duration</label>
-          <TextField
-            id="course-duration"
-            value={courseDuration}
-            onChange={courseDurationHandleInputChange}
-            variant="outlined"
-            size="small"
-            className="w-40 h-[32px]"
-            inputProps={{
-              min: 6,
-              max: 72,
-              type: 'number',
-            }}
-            error={!!error}
-            helperText={error}
-          />
-        </div>
-        <div className="flex items-center">
-          <span className="mr-2">6 months</span>
-          <Slider
-            value={courseDuration}
-            min={6}
-            max={72}
-            onChange={courseDurationHandleSliderChange}
-            aria-labelledby="input-slider"
-            valueLabelDisplay="auto"
-            className="flex-grow mx-2"
-          />
-          <span className="ml-2">72 months</span>
-        </div>
-      </Box>
-    </ThemeProvider>
+      <ThemeProvider theme={theme}>
+        <Box className="p-4 items-center">
+          <div className="flex justify-between items-center mb-4">
+            <label htmlFor="course-duration" className="mr-4 text-lg font-bold">Course Duration</label>
+            <TextField
+              id="course-duration"
+              value={courseDuration}
+              onChange={courseDurationHandleInputChange}
+              variant="outlined"
+              size="small"
+              className="w-40 h-[32px]"
+              inputProps={{
+                min: 6,
+                max: 72,
+                type: 'number',
+              }}
+              error={!!error}
+              helperText={error}
+            />
+          </div>
+          <div className="flex items-center">
+            <span className="mr-2">6 months</span>
+            <Slider
+              value={courseDuration}
+              min={6}
+              max={72}
+              onChange={courseDurationHandleSliderChange}
+              aria-label="input-slider"
+              valueLabelDisplay="auto"
+              className="flex-grow mx-2"
+            />
+            <span className="ml-2">72 months</span>
+          </div>
+        </Box>
+      </ThemeProvider>
       {/* // loan Amount // */}
       <ThemeProvider theme={theme}>
         <Box className="p-4 items-center">
@@ -212,7 +212,7 @@ export default function LoanTenureSlider({ setEmiResult }: LoanTenureSliderProps
               min={100000}
               max={50000000}
               onChange={amounthandleSliderChange}
-              aria-labelledby="input-slider"
+              aria-label="input-slider"
               valueLabelDisplay="auto"
               className="flex-grow mx-2"
             />
@@ -226,7 +226,7 @@ export default function LoanTenureSlider({ setEmiResult }: LoanTenureSliderProps
       <ThemeProvider theme={theme}>
         <Box className="p-4 items-center">
           <div className="flex justify-between items-center mb-4">
-            <label htmlFor="Interest-rate" className="mr-4 text-lg font-bold">Interest rate</label>
+            <label htmlFor="interest-rate" className="mr-4 text-lg font-bold">Interest rate</label>
             <TextField
               id="interest-rate"
               value={interestRate}
@@ -248,7 +248,7 @@ export default function LoanTenureSlider({ setEmiResult }: LoanTenureSliderProps
               min={8}
               max={20}
               onChange={ratehandleSliderChange}
-              aria-labelledby="input-slider"
+              aria-label="input-slider"
               valueLabelDisplay="auto"
               className="flex-grow mx-2"
             />
@@ -285,7 +285,7 @@ export default function LoanTenureSlider({ setEmiResult }: LoanTenureSliderProps
               min={6}
               max={72}
               onChange={tenurehandleSliderChange}
-              aria-labelledby="input-slider"
+              aria-label="input-slider"
               valueLabelDisplay="auto"
               className="flex-grow mx-2"
             />

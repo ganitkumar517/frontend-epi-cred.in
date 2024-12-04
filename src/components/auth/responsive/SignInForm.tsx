@@ -76,7 +76,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
     ) => {
         login({ email: values.email, password: values.password }).unwrap()
             .then((res) => {
-               
+
                 toast.success('Login Successfully');
 
                 if (res?.token) {
@@ -103,7 +103,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
                 }
             })
             .catch((error) => {
-              
+
                 toast.error(error?.data?.message);
             });
         setSubmitting(false);
@@ -159,13 +159,13 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
                                         <Image src={GoogleIcon} alt="googleIcon" />
                                         Continue with Google
                                     </button>
-                                    <div className="text-[#A1A1A1]">
+                                    <div className="text-neutral-600">
                                         ------------- or Log in with Email -------------
                                     </div>
                                 </div>
                             </div>
                             <Grid item xs={12} className="w-full text-start h-20">
-                                <label className="mb-1 text-[#828282]">Email</label>
+                                <label className="mb-1 text-neutral-600">Email</label>
                                 <Field
                                     as={TextField}
                                     fullWidth
@@ -177,7 +177,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
                                 />
                             </Grid>
                             <Grid item xs={12} className="w-full text-start h-20">
-                                <label className="mb-1 text-[#828282]">Password</label>
+                                <label className="mb-1 text-neutral-600">Password</label>
                                 <Field
                                     as={TextField}
                                     fullWidth
@@ -193,6 +193,8 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
                                                 <IconButton
                                                     onClick={() => setShowPassword(!showPassword)}
                                                     edge="end"
+                                                    title={showPassword ? "Hide password" : "Show password"}
+
                                                 >
                                                     {showPassword ? <VisibilityOff /> : <Visibility />}
                                                 </IconButton>
@@ -201,7 +203,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
                                     }}
                                 />
                             </Grid>
-                            <div className="w-full text-center flex justify-between text-[#828282] !text-xs">
+                            <div className="w-full text-center flex justify-between text-neutral-600 !text-xs">
                                 <FormControlLabel
                                     control={
                                         <Field as={Checkbox} name="rememberMe" color="primary" />
@@ -212,7 +214,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
                                 <button
                                     type="button"
                                     onClick={toggolForgotPassword}
-                                    className="text-[#4479CE] font-semibold"
+                                    className="text-[#1A54FF] font-semibold"
                                 >
                                     Forgot Password?
                                 </button>

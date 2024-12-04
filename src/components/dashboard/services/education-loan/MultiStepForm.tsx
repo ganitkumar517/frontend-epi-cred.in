@@ -97,7 +97,7 @@ const MultiStepForm: React.FC = () => {
         onSubmit: (values) => {
             editAcademicDetails(values).unwrap()
                 .then((res) => {
-                  
+
                     navigate.push(`?step=1`)
                 })
                 .catch((err) => console.log(err))
@@ -132,7 +132,7 @@ const MultiStepForm: React.FC = () => {
             const type = values.loanType == "Collateral / Secured loan" ? 'collateral' : values.loanType == "Non-collateral / Unsecured loan" ? "nonCollateral" : values.loanType == 'No collateral & Co-applicant' ? "unSecured" : ""
             setLoanType({ loanAmount: values.loanAmount, loanType: type })
                 .then((res) => {
-                   
+
                     if (values.loanType == 'No collateral & Co-applicant') {
                         setConfirmDialogOpen(true)
                     } else {
@@ -198,7 +198,7 @@ const MultiStepForm: React.FC = () => {
 
             })
                 .then((res) => {
-                  
+
                     setConfirmDialogOpen(true)
                     // navigate.push(`?step=3&loanType=Collateral / Secured loan`)
                 })
@@ -248,7 +248,7 @@ const MultiStepForm: React.FC = () => {
                 pincode: values.coApplicantPincode,
             }).unwrap()
                 .then((res) => {
-                   
+
                     setConfirmDialogOpen(true)
                     // navigate.push(`?step=3&loanType=Non-collateral / Unsecured loan`)
                 })
@@ -290,7 +290,7 @@ const MultiStepForm: React.FC = () => {
                 <div className='py-16'>
                     <div>
                         <span className=' text-4xl font-bold text-[#3A3A3A] mr-8'>{step === "0" ? <>Academic Details</> : step === "1" ? <>Loan Types</> : step === '2' && loanType === 'Collateral / Secured loan' ? <>Collateral loan details</> : step === '2' && loanType === 'Non-collateral / Unsecured loan' ? <>Non-collateral loan details</> : <></>}</span>
-                        <span className='text-2xl text-secondary-50'><span className='text-secondary-75'>Step{+step + 1} </span> of {step === "0" || step === "1" ? <>Step2</> : <>Step3</>}</span>
+                        <span className='text-2xl text-secondary-100'><span className='text-[#3a3a3a] font-semibold'>Step{+step + 1} </span> of {step === "0" || step === "1" ? <>Step2</> : <>Step3</>}</span>
                     </div>
                 </div>
             }
@@ -321,8 +321,8 @@ const MultiStepForm: React.FC = () => {
                     font-family: Sarabun, sans-serif !important;
                 }
                 .detailForm label {
-                    color: #969696;
-                    font-weight: 600;
+                    color: #747474;
+
               }
 
                 .detailForm .MuiOutlinedInput-root .MuiInputBase-input {
@@ -333,7 +333,7 @@ const MultiStepForm: React.FC = () => {
                     align-items: center;
               }
                 .detailForm .MuiInputBase-input::placeholder {
-                    color: #969696 !important;
+                    color: #757575 !important;
               }
 
                 .detailForm .MuiOutlinedInput-root .MuiOutlinedInput-notchedOutline {

@@ -2,10 +2,10 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 
 // image imports for this section
-import budgetFood from "../../../public/coast-of-living/FoodTab/budgetFoodImage.svg";
-import moderateFood from "../../../public/coast-of-living/FoodTab/moderateFoodImage.svg";
-import premiumFood from "../../../public/coast-of-living/FoodTab/premiumFoodImage.svg";
-import luxuryFoodImage from "../../../public/coast-of-living/FoodTab/luxuryFoodImage.svg";
+const budgetFood = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1732863456/coast-of-living/FoodTab/rqj7zglbxsuvcyktierg.svg";
+const moderateFood = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1732863457/coast-of-living/FoodTab/zd7tzjyrvvdd34wksnlf.svg";
+const premiumFood = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1732863476/coast-of-living/FoodTab/euaqo5guadaxpx6isrcz.svg";
+const luxuryFoodImage = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1732863492/coast-of-living/FoodTab/taeuhdk4ch6b7p3nkvsp.svg";
 import CalculatorDialogue from "./CalculatorDialogue";
 import MobileCalculatorDialogue from "./MobileCalculatorDialogue";
 
@@ -62,11 +62,10 @@ const FoodTab: React.FC<{
                 <div
                   key={index}
                   onClick={() => handleDayClick(day)}
-                  className={`border-2 rounded-lg px-6 py-2 text-base max-w-[100px] max-h-[50px] cursor-pointer ${
-                    isDaySelected(day)
+                  className={`border-2 rounded-lg px-6 py-2 text-base max-w-[100px] max-h-[50px] cursor-pointer ${isDaySelected(day)
                       ? "border-gradient border-2"
                       : "border-[#E6E6E6]"
-                  }`}
+                    }`}
                 >
                   {day}
                 </div>
@@ -89,15 +88,16 @@ const FoodTab: React.FC<{
               <div
                 key={index}
                 onClick={() => handleFoodTypeClick(foodType.type)}
-                className={`p-2.5 border-[1px] w-full sm:w-auto rounded-xl cursor-pointer ${
-                  selectedFoodType === foodType.type
+                className={`p-2.5 border-[1px] w-full sm:w-auto rounded-xl cursor-pointer ${selectedFoodType === foodType.type
                     ? "border-gradient border-2"
                     : ""
-                }`}
+                  }`}
               >
                 <Image
                   src={foodType.image}
                   alt={`${foodType.label.toLowerCase()}-food-image`}
+                  width={202}
+                  height={140}
                   className="sm:h-[140px]  sm:w-[202px] w-full rounded-md"
                 />
                 <p className="font-montserrat text-base font-normal leading-7 text-center mt-1.5 text-[#4479CE]">

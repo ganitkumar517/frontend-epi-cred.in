@@ -82,7 +82,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ setType }) => {
           }
         })
         .catch((error) => {
-         
+
           toast.error(error?.data?.message);
         });
       setSubmitting(false);
@@ -134,13 +134,13 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ setType }) => {
                   <Image src={GoogleIcon} alt="googleIcon" />
                   Continue with Google
                 </button>
-                <div className="text-[#A1A1A1]">
+                <div className="text-neutral-600">
                   ------------- or Log in with Email -------------
                 </div>
               </div>
             </div>
             <Grid item xs={12} className="w-full text-start h-20">
-              <label className="mb-1 text-[#828282]">Name</label>
+              <label className="mb-1 text-neutral-600">Name</label>
               <TextField
                 fullWidth
                 margin="normal"
@@ -154,7 +154,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ setType }) => {
               />
             </Grid>
             <Grid item xs={12} className="w-full text-start h-20">
-              <label className="mb-1 text-[#828282]">Email</label>
+              <label className="mb-1 text-neutral-600">Email</label>
               <TextField
                 fullWidth
                 margin="normal"
@@ -168,7 +168,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ setType }) => {
               />
             </Grid>
             <Grid item xs={12} className="w-full text-start h-20">
-              <label className="mb-1 text-[#828282]">Password</label>
+              <label className="mb-1 text-neutral-600">Password</label>
               <TextField
                 fullWidth
                 margin="normal"
@@ -186,6 +186,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ setType }) => {
                       <IconButton
                         onClick={() => setShowPassword(!showPassword)}
                         edge="end"
+                        title={showPassword ? "Hide password" : "Show password"}
                       >
                         {showPassword ? <VisibilityOff /> : <Visibility />}
                       </IconButton>
@@ -196,11 +197,12 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ setType }) => {
             </Grid>
             <div className="h-20 w-full">
               <Grid item xs={10} className="text-start w-full">
-                <label className="text-[#828282]">Mobile number</label>
+                <label className="text-neutral-600">Mobile number</label>
               </Grid>
               <div className="flex gap-2 w-full">
                 <Grid item xs={4} className="!pt-0 w-40">
                   <FormControl fullWidth>
+                    <label id="country-code-label" className='hidden'>Country Code</label>
                     <Select
                       labelId="country-code-label"
                       id="outlined-select-currency"

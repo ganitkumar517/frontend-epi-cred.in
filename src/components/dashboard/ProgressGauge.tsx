@@ -17,8 +17,8 @@ export default function ArcDesign({ value = 100 }: { value: number }) {
         width: 200,
         height: 200,
         value: currentValue,
-        minValue: 0,
-        maxValue: 100,
+        // minValue: 0,
+        // maxValue: 100,
     };
 
     React.useEffect(() => {
@@ -40,7 +40,7 @@ export default function ArcDesign({ value = 100 }: { value: number }) {
     }, [value]);
 
     const circumference = 2 * Math.PI * 98;
-    const progress = settings.value / settings.maxValue;
+    const progress = settings.value / 100;
 
     // Generate a unique ID for the gradient
     const gradientId = React.useId();
@@ -77,6 +77,7 @@ export default function ArcDesign({ value = 100 }: { value: number }) {
                 })}
             </svg>
             <Gauge
+                aria-label={`Progress is ${currentValue}%`}
                 {...settings}
                 className='gauge'
                 text={({ value }) => `${currentValue}%`}

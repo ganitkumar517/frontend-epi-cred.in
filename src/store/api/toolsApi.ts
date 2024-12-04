@@ -183,4 +183,5 @@ export const {
     useBudgetCalculatorAddIncomeMutation,
     usePostCheckLoanEligibilityMutation,
     useSopGeneratorMutation,
+    useLazyWeatherSearchCityQuery,
 } = toolsApi;

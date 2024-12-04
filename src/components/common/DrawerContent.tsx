@@ -35,7 +35,9 @@ const DrawerContent: React.FC<DrawerContentProps> = ({ onClose }) => {
     const handleOnClickToggle = (event: React.MouseEvent, name: string) => {
         onClose(event);
         const route = name.split(" ").join("-").toLowerCase();
-        router.push(`/${route}`)
+        if (typeof window !== "undefined") {
+            window.location.href = `/${route}`
+        }
     }
 
     const handleContactToggle = (event: React.MouseEvent, index: number) => {
@@ -58,7 +60,9 @@ const DrawerContent: React.FC<DrawerContentProps> = ({ onClose }) => {
     }
     const handleServiceClick = (event: React.MouseEvent, name: string) => {
         onClose(event);
-        router.push(`/services/${name.split(' ').join('-').toLowerCase()}`)
+        if (typeof window !== "undefined") {
+            window.location.href = `/services/${name.split(' ').join('-').toLowerCase()}`
+        }
     }
     return (
         <Box

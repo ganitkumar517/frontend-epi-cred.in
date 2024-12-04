@@ -29,9 +29,12 @@ const CollateralLoanDetailsStep: React.FC<CollateralLoanDetailsProps> = ({ formi
                                 onChange={formik.handleChange}
                                 error={formik.touched.collateralType && Boolean(formik.errors.collateralType)}
                                 helperText={formik.touched.collateralType && formik.errors.collateralType}
+                                inputProps={{
+                                    'aria-label': 'collateralType',
+                                }}
                             >
                                 <MenuItem value='default' disabled >
-                                    <div className='text-[#969696] opacity-30'>
+                                    <div className='text-[#757575] opacity-30'>
                                         Select Collateral Type
                                     </div>
                                 </MenuItem>
@@ -81,6 +84,9 @@ const CollateralLoanDetailsStep: React.FC<CollateralLoanDetailsProps> = ({ formi
                                 onChange={formik.handleChange}
                                 error={formik.touched.existingLoan && Boolean(formik.errors.existingLoan)}
                                 helperText={formik.touched.existingLoan && formik.errors.existingLoan}
+                                inputProps={{
+                                    'aria-label': 'existing-loan',
+                                }}
                             >
                                 <MenuItem value="Yes">Yes</MenuItem>
                                 <MenuItem value="No">No</MenuItem>
@@ -110,9 +116,12 @@ const CollateralLoanDetailsStep: React.FC<CollateralLoanDetailsProps> = ({ formi
                                 onChange={formik.handleChange}
                                 error={formik.touched.coApplicantRelation && Boolean(formik.errors.coApplicantRelation)}
                                 helperText={formik.touched.coApplicantRelation && formik.errors.coApplicantRelation}
+                                inputProps={{
+                                    'aria-label': 'Co-applicant-Relation',
+                                }}
                             >
                                 <MenuItem value='default' disabled >
-                                    <div className='text-[#969696] opacity-30'>
+                                    <div className='text-[#757575] opacity-30'>
                                         Select Co-applicant Relation
                                     </div>
                                 </MenuItem>
@@ -135,9 +144,12 @@ const CollateralLoanDetailsStep: React.FC<CollateralLoanDetailsProps> = ({ formi
                                 }}
                                 error={formik.touched.coApplicantEmployment && Boolean(formik.errors.coApplicantEmployment)}
                                 helperText={formik.touched.coApplicantEmployment && formik.errors.coApplicantEmployment}
+                                inputProps={{
+                                    'aria-label': 'coApplicantEmployment',
+                                }}
                             >
                                 <MenuItem value='default' disabled >
-                                    <div className='text-[#969696] opacity-30'>
+                                    <div className='text-[#757575] opacity-30'>
                                         Select Option
                                     </div>
                                 </MenuItem>

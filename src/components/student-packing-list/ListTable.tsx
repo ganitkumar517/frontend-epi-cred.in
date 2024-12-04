@@ -232,11 +232,10 @@ const ListTable: React.FC<ListTableProps> = ({ items, selectedCategory }) => {
                 </td>
                 <td className="sm:px-6 md:pr-0 pr-7 py-3 text-center">
                   <button
-                    className={`${
-                      notNeededItems.includes(item)
-                        ? "bg-[#FB9F9F]"
-                        : "bg-[#E8E8F2]"
-                    } px-4 hidden sm:block py-1.5 text-[#3A3A3A] text-[12px]  rounded-full whitespace-nowrap w-[130px] h-[35px]`}
+                    className={`${notNeededItems.includes(item)
+                      ? "bg-[#FB9F9F]"
+                      : "bg-[#E8E8F2]"
+                      } px-4 hidden sm:block py-1.5 text-[#3A3A3A] text-[12px]  rounded-full whitespace-nowrap w-[130px] h-[35px]`}
                     onClick={() => toggleNotNeeded(item)}
                   >
                     {notNeededItems.includes(item) ? (
@@ -248,11 +247,10 @@ const ListTable: React.FC<ListTableProps> = ({ items, selectedCategory }) => {
                     )}
                   </button>
                   <button
-                    className={`${
-                      notNeededItems.includes(item)
-                        ? "bg-[#FB9F9F]"
-                        : "bg-[#E8E8F2]"
-                    } w-[36px] h-[36px] block sm:hidden  md:py-1.5 text-[#3A3A3A]  rounded-full  `}
+                    className={`${notNeededItems.includes(item)
+                      ? "bg-[#FB9F9F]"
+                      : "bg-[#E8E8F2]"
+                      } w-[36px] h-[36px] block sm:hidden  md:py-1.5 text-[#3A3A3A]  rounded-full  `}
                     onClick={() => toggleNotNeeded(item)}
                   >
                     <div>
@@ -263,11 +261,10 @@ const ListTable: React.FC<ListTableProps> = ({ items, selectedCategory }) => {
                 </td>
                 <td className="md:pr-0 pr-7 sm:px-6 text-center">
                   <div
-                    className={`${
-                      ownedItems.includes(item)
+                    className={`${ownedItems.includes(item)
                         ? "bg-[#B1F1B0]"
                         : "bg-[#E8E8F2]"
-                    } px-4 py-2 hidden sm:block text-[#3A3A3A] text-[12px] text-center  rounded-full cursor-pointer whitespace-nowrap w-[130px] h-[35px]`}
+                      } px-4 py-2 hidden sm:block text-[#3A3A3A] text-[12px] text-center  rounded-full cursor-pointer whitespace-nowrap w-[130px] h-[35px]`}
                     onClick={() => toggleOwned(item)}
                   >
                     {ownedItems.includes(item) ? (
@@ -279,11 +276,10 @@ const ListTable: React.FC<ListTableProps> = ({ items, selectedCategory }) => {
                     )}
                   </div>
                   <div
-                    className={`${
-                      ownedItems.includes(item)
-                        ? "bg-[#B1F1B0]"
-                        : "bg-[#E8E8F2]"
-                    } w-[36px] h-[36px] text-[#3A3A3A] text-center block sm:hidden  rounded-full  `}
+                    className={`${ownedItems.includes(item)
+                      ? "bg-[#B1F1B0]"
+                      : "bg-[#E8E8F2]"
+                      } w-[36px] h-[36px] text-[#3A3A3A] text-center block sm:hidden  rounded-full  `}
                     onClick={() => toggleOwned(item)}
                   >
                     {ownedItems.includes(item) ? (
@@ -299,11 +295,10 @@ const ListTable: React.FC<ListTableProps> = ({ items, selectedCategory }) => {
                 </td>
                 <td className="md:px-10 px-3 py-3 text-center">
                   <div
-                    className={`flex items-center justify-center text-center w-[36px] h-[36px] ${
-                      selectedCategory === "Documents"
-                        ? "opacity-50 cursor-not-allowed"
-                        : ""
-                    }`}
+                    className={`flex items-center justify-center text-center w-[36px] h-[36px] ${selectedCategory === "Documents"
+                      ? "opacity-50 cursor-not-allowed"
+                      : ""
+                      }`}
                   >
                     {cartItems[item] ? (
                       <>
@@ -329,12 +324,13 @@ const ListTable: React.FC<ListTableProps> = ({ items, selectedCategory }) => {
                       </>
                     ) : (
                       <button
-                      onClick={() => selectedCategory !== 'Documents' && toggleCartItem(item)}
-                      disabled={selectedCategory === 'Documents'}
+                        onClick={() => selectedCategory !== 'Documents' && toggleCartItem(item)}
+                        disabled={selectedCategory === 'Documents'}
                         className="px-o.5 py-0.5"
+                        aria-label="Add to cart"
                       >
-                        
-                        <Image src={CartIcon} alt="" />
+
+                        <Image src={CartIcon} alt="cart-icon" />
                       </button>
                     )}
                   </div>

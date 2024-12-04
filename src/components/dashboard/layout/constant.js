@@ -115,7 +115,7 @@ export const steps = [
         textColor: "text-[#3AB2BB]",
         cardStyle: "linear-gradient(89.86deg, #C6ECEF 0.11%, #DCFBFF 98.79%)",
         buttonStyle: "0px 4px 24px 0px #20ADB8",
-        buttonColor: "bg-[#3AB2BB]",
+        buttonColor: "bg-[#005F65]",
     },
     {
         label: 'Accommodation',
@@ -123,7 +123,7 @@ export const steps = [
         textColor: "text-[#8376D5]",
         cardStyle: "linear-gradient(89.86deg, #BED0FF 0.11%, #C0C2FF 98.79%)",
         buttonStyle: "0px 4px 24px 0px #6252CB",
-        buttonColor: "bg-[#8376D5]",
+        buttonColor: "bg-[#5A4DB2]",
     },
     {
         label: 'Credit Card',
@@ -131,7 +131,7 @@ export const steps = [
         textColor: "text-[#D7A208]",
         cardStyle: "linear-gradient(89.86deg, #FEF3E8 0.11%, #FEE5C9 98.79%)",
         buttonStyle: "0px 4px 24px 0px #D7A208",
-        buttonColor: "bg-[#D7A208]",
+        buttonColor: "bg-[#A47B06]",
     },
     {
         label: 'Sim Card',
@@ -139,6 +139,6 @@ export const steps = [
         textColor: "text-[#C63673]",
         cardStyle: "linear-gradient(89.86deg, #FBDAE8 0.11%, #F4C2D7 98.79%)",
         buttonStyle: "0px 4px 24px 0px #C63673",
-        buttonColor: "bg-[#C63673]",
+        buttonColor: "bg-[#992757]",
     },
 ];

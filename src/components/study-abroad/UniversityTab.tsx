@@ -73,108 +73,108 @@ export default function UniversityTab({
 
   return (
     <div className="font-montserrat">
-      <h5 className="text-3xl font-bold mb-12">University</h5>
+      <h2 className="text-3xl font-bold mb-12">University</h2>
       <div className="flex  items-center gap-12">
         <div className="w-full ">
-        <div className="flex flex-col gap-6">
-          <p className="font-bold text-xl text-[#02347D]">Select a country</p>
-          <Autocomplete
-            id="country-select-autocomplete"
-            options={countries || []} // Use countries data as options
-            getOptionLabel={(option: CountryType) => option?.name} // Display country name
-            value={selectedCountry}
-            onChange={handleCountrySelect}
-            className=" sm:w-[60%] w-[100%] rounded-10 outline-none "
-            renderOption={(props, option: CountryType) => (
-              <Box
-                component="li"
-                sx={{ display: "flex", alignItems: "center" }}
-                {...props}
-              >
-                <img
-                  src={option?.flag}
-                  alt={option?.name}
-                  style={{ width: "30px", marginRight: "10px" }}
-                />
-                {option?.name}
-              </Box>
-            )}
-            renderInput={(params) => (
-              <TextField
-                {...params}
-                label="Select Country"
-                className="sm:mx-auto sm:w-[60%] w-[100%]"
-              />
-            )}
-          />
-        </div>
-
-        {/* University Selection Section */}
-        <div className="flex flex-col gap-6 pt-4">
-          <p className="font-bold text-xl">
-            Which university/college are you planning to attend?
-          </p>
-          <div className="flex flex-row align-top overflow-visible">
+          <div className="flex flex-col gap-6">
+            <p className="font-bold text-xl text-[#02347D]">Select a country</p>
             <Autocomplete
-              id="university-select-demo"
-              options={universityList?.data || []}
-              autoHighlight
-              disableClearable={!selectedUniversity}
-              value={selectedUniversity}
-              onChange={(event: any, newValue: UniversityType | null) => {
-                if (newValue) {
-                  setSelectedUniversity(newValue);
-                }
-              }}
-              getOptionLabel={(option: any) => option?.universityName}
-              className="sm:mr-auto sm:w-[60%] w-[100%] rounded-10 outline-none"
-              renderOption={(props: any, option: any) => (
+              id="country-select-autocomplete"
+              options={countries || []} // Use countries data as options
+              getOptionLabel={(option: CountryType) => option?.name} // Display country name
+              value={selectedCountry}
+              onChange={handleCountrySelect}
+              className=" sm:w-[60%] w-[100%] rounded-10 outline-none "
+              renderOption={(props, option: CountryType) => (
                 <Box
                   component="li"
-                  className="outline-none"
-                  sx={{
-                    "& > img": {
-                      mr: 2,
-                      flexShrink: 0,
-                      flexDirection: "column",
-                    },
-                  }}
+                  sx={{ display: "flex", alignItems: "center" }}
                   {...props}
                 >
                   <img
-                    src={option?.universitySymbol}
-                    alt={option?.universityName}
-                    className="w-[30px] h-auto mr-2"
+                    src={option?.flag}
+                    alt={option?.name}
+                    style={{ width: "30px", marginRight: "10px" }}
                   />
-                  <div className="flex flex-col">
-                    <div>{option?.universityName}</div>
-                    <div className="text-neutral-400 text-xs">
-                      {option?.location}
-                    </div>
-                  </div>
+                  {option?.name}
                 </Box>
               )}
               renderInput={(params) => (
                 <TextField
                   {...params}
-                  label="Select college/university"
-                  className="outline-none flex justify-between"
-                  inputProps={{
-                    ...params.inputProps,
-                    autoComplete: "new-password",
-                  }}
+                  label="Select Country"
+                  className="sm:mx-auto sm:w-[60%] w-[100%]"
                 />
               )}
             />
           </div>
-        </div>
+
+          {/* University Selection Section */}
+          <div className="flex flex-col gap-6 pt-4">
+            <p className="font-bold text-xl">
+              Which university/college are you planning to attend?
+            </p>
+            <div className="flex flex-row align-top overflow-visible">
+              <Autocomplete
+                id="university-select-demo"
+                options={universityList?.data || []}
+                autoHighlight
+                disableClearable={!selectedUniversity}
+                value={selectedUniversity}
+                onChange={(event: any, newValue: UniversityType | null) => {
+                  if (newValue) {
+                    setSelectedUniversity(newValue);
+                  }
+                }}
+                getOptionLabel={(option: any) => option?.universityName}
+                className="sm:mr-auto sm:w-[60%] w-[100%] rounded-10 outline-none"
+                renderOption={(props: any, option: any) => (
+                  <Box
+                    component="li"
+                    className="outline-none"
+                    sx={{
+                      "& > img": {
+                        mr: 2,
+                        flexShrink: 0,
+                        flexDirection: "column",
+                      },
+                    }}
+                    {...props}
+                  >
+                    <img
+                      src={option?.universitySymbol}
+                      alt={option?.universityName}
+                      className="w-[30px] h-auto mr-2"
+                    />
+                    <div className="flex flex-col">
+                      <div>{option?.universityName}</div>
+                      <div className="text-neutral-400 text-xs">
+                        {option?.location}
+                      </div>
+                    </div>
+                  </Box>
+                )}
+                renderInput={(params) => (
+                  <TextField
+                    {...params}
+                    label="Select college/university"
+                    className="outline-none flex justify-between"
+                    inputProps={{
+                      ...params.inputProps,
+                      autoComplete: "new-password",
+                    }}
+                  />
+                )}
+              />
+            </div>
+          </div>
 
         </div>
-            <Image
-              src={flightImage}
-              alt="bannerImage"
-              className="lg:w-[550px] w-[400px] hidden sm:block h-auto"
-            />
+        <Image
+          src={flightImage}
+          alt="bannerImage"
+          className="lg:w-[550px] w-[400px] hidden sm:block h-auto"
+        />
       </div>
     </div>
   );

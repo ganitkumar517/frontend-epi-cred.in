@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image';
-import React, { useState } from 'react';
+import React from 'react';
 import ProfilePic from '../../../../public/dashboard/profile-pic.svg';
 import PhotoCameraIcon from '@mui/icons-material/PhotoCamera';
 import ProfileBanner from '../../../../public/dashboard/profile-banner.svg';

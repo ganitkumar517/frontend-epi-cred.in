@@ -6,6 +6,7 @@ import TopExpenses from "./TopExpenses";
 import ReactECharts from 'echarts-for-react';
 import { Expense, Income } from "./types";
 import { getMonthOptions } from "./constant";
+import Profile from "./Profile";
 
 interface BudgetReportProps {
   expenses: Expense[];
@@ -190,6 +191,9 @@ console.log("Effective Incomes:", effectiveIncomes);
   return (
     <div className="lg:bg-[#FEF9FF] sm:p-12 p-4">
       <div className="flex flex-col sm:flex-row sm:gap-0 gap-5 justify-between py-14">
+        <div>
+          <Profile/>
+        </div>
         <div className="flex justify-between flex-col xl:flex-row gap-5">
           <div className="bg-[#E4E4FF] text-center text-[#02347D] p-2 sm:p-3 shadow-[0px_2px_6px_0px_#00008814] rounded-lg">
             <p className="sm:text-4xl text-2xl font-bold">₹ {totalBalances?.prevMonthBalance?.toFixed(2) || '00.00'}</p>

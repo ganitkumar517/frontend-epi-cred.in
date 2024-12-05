@@ -7,7 +7,7 @@ import React from 'react'
 const page = () => {
   return (
     <div>
-        <Nav>
+      <Nav>
         <Banner title={<>Compare Loan Offers</>}
                         description={<>Compare Student loan options from various lenders for Master's</>}
                         imageSrc="/tools/Compare-loan.svg"

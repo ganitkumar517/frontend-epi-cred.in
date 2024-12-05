@@ -30,21 +30,21 @@ export const documentData: { [category: string]: string[] } = {
     ]
 };
 export const documentExample: Record<string, string> = {
-    "10th Certificate": "/documents/10th-certificate.svg",
-    "12th Certificate": "/documents/12th-certificate.svg",
-    "GRE/GMAT/SAT/ACT Score Card": "/documents/GMAT.svg",
-    "IELTS/TOEFL/Duo Score Card": "/documents/IELTS.svg",
-    "Offer Letter": "/documents/Offer-Letter.svg",
-    "Scholarship Documents (optional)": "/documents/Scholarship.svg",
-    "Graduation Certificate (optional)": "/documents/UG-certificate.svg",
-    "Bachelor’s Transcript (optional)": "/documents/Transcript.svg",
-    "PAN Card": "/documents/PAN-card.svg",
-    "Aadhar Card (Front & Back)": "/documents/Aadhar-card.svg",
-    "Passport Size Photo": "/documents/Photo.svg",
-    "Passport (Front & Back)": "/documents/Passport.svg",
-    "Six Months Bank Statement": "/documents/Statement.svg",
-    "ITRs": "/documents/ITR.svg",
-    "Salary Slips/Business Proof": "/documents/Salary-slip.svg",
-    "Registry/Collateral": "/documents/Collateral.svg"
+    "10th Certificate": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1733209990/documents/knadgrrvbak1m8qmwsjd.svg",
+    "12th Certificate": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1733209996/documents/krwtct4ykmcrhkmywtvh.svg",
+    "GRE/GMAT/SAT/ACT Score Card": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1733209995/documents/bky1sniqoqpb9vdseixc.svg",
+    "IELTS/TOEFL/Duo Score Card": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1733209996/documents/e9knrfelbwr85rmdt9en.svg",
+    "Offer Letter": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1733209993/documents/uuowvjo1tffp0ytyvjfn.svg",
+    "Scholarship Documents (optional)": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1733209990/documents/ls9t1nifgh2dpvxlz4xv.svg",
+    "Graduation Certificate (optional)": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1733209996/documents/pd38lob313zjttkugzrc.svg",
+    "Bachelor’s Transcript (optional)": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1733209996/documents/ahsuzoxwc0jhutrmwpga.svg",
+    "PAN Card": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1733209990/documents/xa68nar2xb7qnchg2jje.svg",
+    "Aadhar Card (Front & Back)": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1733209989/documents/uaps2tzcntrpv2j9zgck.svg",
+    "Passport Size Photo": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1733209993/documents/lregtgidpkteutptajch.svg",
+    "Passport (Front & Back)": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1733209993/documents/nh27osuk8dieyfszzlcy.svg",
+    "Six Months Bank Statement": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1733209992/documents/ph7iqrbiknk9toaun6rk.svg",
+    "ITRs": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1733209994/documents/flatzcpu3jnwngxuioy7.svg",
+    "Salary Slips/Business Proof": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1733209993/documents/agh476a6r1dykgk8g7mc.svg",
+    "Registry/Collateral": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1733209990/documents/puxslyv0hysmwawwcm04.svg"
 };
 

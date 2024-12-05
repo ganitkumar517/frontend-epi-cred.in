@@ -33,6 +33,7 @@ export default function SideBarNav({ children }: { children: React.ReactNode }) 
                             color="inherit"
                             edge="start"
                             onClick={() => toggleDrawer(true)}
+                            aria-label='menu button'
                         >
                             <MenuIcon />
                         </IconButton>
@@ -118,7 +119,7 @@ export default function SideBarNav({ children }: { children: React.ReactNode }) 
             <div className='flex-grow lg:ml-80 mt-6 relative'>
                 {children}
                 <div className='fixed bottom-4 right-10'>
-                    <span className='text-secondary-75'>Powered by <span className='text-[#4479CE]'>Epischolar Edtech</span></span>
+                    <span className='text-secondary-100'>Powered by <span className='text-[#4273c3]'>Epischolar Edtech</span></span>
                 </div>
             </div>
             <style>{`

@@ -50,6 +50,7 @@ const ColorModeToggle: React.FC<ColorModeToggleProps> = ({ type, setType }) => {
         <input
           type="checkbox"
           name="mode"
+          aria-label="Mode toggle"
           id="mode"
           checked={isSignUp}
           onChange={handleModeChange}

@@ -121,9 +121,9 @@ const HowItWorksDesktop: React.FC = () => {
                             <Image
                                 src={image}
                                 alt={alt}
-                                width={100}
-                                height={100}
-                                className={`w-[108px] h-[108px]  mb-4`}
+                                width={128}
+                                height={160}
+                                className={`  mb-4`}
                             />
                             <p className={`text-base font-bold ${textGradient}`}>{description}</p>
                         </div>

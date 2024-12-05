@@ -86,7 +86,7 @@ const CountryTab: React.FC<{
 
   return (
     <div className="font-montserrat">
-      <h5 className="text-3xl font-bold mb-12">Country</h5>
+      <h2 className="text-3xl font-bold mb-12">Country</h2>
       <div className="flex flex-col gap-12">
         {/* Autocomplete for selecting countries */}
         <div className="flex flex-col gap-6">
@@ -102,7 +102,7 @@ const CountryTab: React.FC<{
             value={selectedCountry}
             onChange={handleCountryChange}
             getOptionLabel={(option: Country) => option?.name}
-            className=" sm:w-[60%] w-[100%] rounded-10 outline-none border border-gradient"
+            className=" sm:w-[60%] w-[100%] rounded-10 outline-none "
             renderOption={(props, option: Country) => (
               <Box
                 component="li"
@@ -129,7 +129,7 @@ const CountryTab: React.FC<{
             renderInput={(params) => (
               <TextField
                 {...params}
-                label=""
+                label="Select country"
                 className="outline-none flex justify-between"
                 inputProps={{
                   ...params.inputProps,
@@ -140,42 +140,10 @@ const CountryTab: React.FC<{
           />
         </div>
 
-        {/* Map function for countries */}
-        {/* <div className="flex flex-col gap-6">
-          <p className="font-bold text-xl text-[#02347D]">
-            Or select a country by clicking on a button
-          </p>
-          <div className="flex max-w-full overflow-x-auto">
-            {countries?.map((country: Country, index: number) => (
-              <div
-                key={index}
-                className={`p-2 flex justify-start cursor-pointer`}
-                onClick={() =>
-                  handleCountryChange(null, country)
-                }
-              >
-                <div
-                  className={`${selectedCountry?.name === country?.name
-                    ? "border-2 border-neutral-600 bg-green-100"
-                    : "border-2 border-[#E34731]"
-                    } rounded-[24px] overflow-hidden text-center md:mx-2 flex md:p-2 p-1 px-3 md:px-5 w-max`}
-                >
-                  <p className="m-2">{country?.name}</p>
-                  <img
-                    src={country.flag}
-                    alt={country.name}
-                    className="w-[30px] h-auto"
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
-        </div> */}
-
         {/* Autocomplete for selecting cities */}
         <div className="flex flex-col gap-6">
           <p className="font-bold text-xl text-[#02347D]">
-            Select a city of your choice (Optional)
+            Select a city of your choice 
           </p>
           <Autocomplete
             id="city-select-demo"

@@ -9,13 +9,13 @@ interface FinalTabProps {
 }
 
 const FinalTab: React.FC<FinalTabProps> = ({ costData, step }) => {
-  
+
   if (!costData || !costData?.data) {
     return <div>Loading...</div>;
-  
+
   }
 
- 
+
   let constants = {
     colors: ["#031B65", "#FDE220", "#E20725", "#B00B72"],
     values: [
@@ -35,10 +35,12 @@ const FinalTab: React.FC<FinalTabProps> = ({ costData, step }) => {
     ],
   };
 
-  
+
   const chartOption = {
     tooltip: {
       trigger: "item",
+      formatter: (value: any) =>
+        `${value.name + " " + value.value + "%"}`,
     },
     legend: {
       show: false,
@@ -63,7 +65,8 @@ const FinalTab: React.FC<FinalTabProps> = ({ costData, step }) => {
           fontSize: 20,
           fontWeight: "bold",
           formatter: () =>
-            `${costData.data.totalCost + " " + costData.data.symbol}`,
+            `${costData.data.totalCost + " " + costData.data.symbol
+            }`,
         },
         emphasis: {
           label: {
@@ -86,7 +89,7 @@ const FinalTab: React.FC<FinalTabProps> = ({ costData, step }) => {
       </p>
       <div className="sm:py-10 lg:py-0">
         <CalculatorDialogue costData={costData?.data} step={step} />
-       
+
       </div>
       <div className="flex md:flex-row flex-col justify-between md:gap-12 p-4 border-[#D4DCEF] border rounded-10 lg:max-w-[80%]">
         <div className="flex flex-col sm:gap-6 md:w-[40%] md:p-20">

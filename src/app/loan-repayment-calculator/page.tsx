@@ -9,7 +9,7 @@ import Results from '../emi-calculator/Results';
 
 
 const Page = () => {
- const [emiResult, setEmiResult] = useState<{
+  const [emiResult, setEmiResult] = useState<{
     emi: number;
     totalInterest: number;
     totalPayment: number;
@@ -22,15 +22,15 @@ const Page = () => {
         <div className='home-page'>
           <Banner title={<>Loan Repayment  Calculator</>}
             description={<> Estimate monthly repayments for your student loan.</>}
-            imageSrc="/calculator/repayment-calculator.svg"
+            imageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/tools/our-tools/sznfdyvy4vmqu0ltk9gx.svg"
           />
           <div className="flex lg:flex-row flex-col lg:justify-between lg:mx-20   gap-4  items-start pt-10  ">
-            <SliderForms setEmiResult={setEmiResult}  />
-         
+            <SliderForms setEmiResult={setEmiResult} />
+
 
             {emiResult && <Results type="emi" emiResult={emiResult} />}
           </div>
-          </div>
+        </div>
         <Footer />
       </Nav>
     </div>

@@ -88,7 +88,7 @@ const DetailForm = ({ personalInitialData, academicInitialData, profileData }: P
     };
 
     const personalInitialValues = useMemo(() => {
-      
+
         const defaultPersonalValues = {
             name: profileData?.name || '',
             email: profileData?.email || '',
@@ -133,10 +133,10 @@ const DetailForm = ({ personalInitialData, academicInitialData, profileData }: P
         validationSchema: validationSchemaPersonal,
         enableReinitialize: true,
         onSubmit: (values) => {
-         
+
             editPersonalDetails(values)
                 .then((res) => {
-                  
+
                     toast.success('Personal Details Updated successfully')
                     setEditMode(!editMode)
                 })
@@ -153,7 +153,7 @@ const DetailForm = ({ personalInitialData, academicInitialData, profileData }: P
         onSubmit: (values) => {
             editAcademicDetails(values)
                 .then((res) => {
-                   
+
                     toast.success('Academic Details Updated successfully')
                     setEditMode(!editMode)
                 })
@@ -186,7 +186,7 @@ const DetailForm = ({ personalInitialData, academicInitialData, profileData }: P
                         <Image src={EditIcon} alt='editIcon' />
                     </div>
                     <div>
-                        <span className='text-[#E6E6E6] font-sarabun'>last updated: <span className='text-[#969696]'>{dayjs(profileData?.updatedAt).format('DD/MM/YY')}</span></span>
+                        <span className='text-secondary-100 font-sarabun'>last updated: <span className='text-[#4B5563]'>{dayjs(profileData?.updatedAt).format('DD/MM/YY')}</span></span>
                     </div>
                 </div>
                 {tabValue === 0 && (
@@ -233,11 +233,12 @@ const DetailForm = ({ personalInitialData, academicInitialData, profileData }: P
                             </div>
                             <div >
                                 <Grid item xs={10} className='text-start w-full'>
-                                    <label className='-mb-4'>Mobile number</label>
+                                    <label className='-mb-2' id='phone-number' htmlFor='phoneNumber'>Mobile number</label>
                                 </Grid>
                                 <div className='flex gap-2 w-full'>
                                     <Grid item xs={4} className="!pt-0 w-40">
                                         <FormControl fullWidth>
+                                            <label id="country-code-label" className='hidden'>Country Code</label>
                                             <Select
                                                 disabled={!editMode}
                                                 labelId="country-code-label"
@@ -255,6 +256,7 @@ const DetailForm = ({ personalInitialData, academicInitialData, profileData }: P
                                             fullWidth
                                             id="phoneNumber"
                                             name="phoneNumber"
+                                            aria-label='phone-number'
                                             value={formikPersonal.values.phoneNumber}
                                             onChange={formikPersonal.handleChange}
                                             error={formikPersonal.touched.phoneNumber && Boolean(formikPersonal.errors.phoneNumber)}
@@ -279,12 +281,13 @@ const DetailForm = ({ personalInitialData, academicInitialData, profileData }: P
                                 />
                             </div>
                             <div >
-                                <label htmlFor="gender">Gender</label>
+                                <label htmlFor="gender" id='gender-select'>Gender</label>
                                 <Select
                                     disabled={!editMode}
                                     fullWidth
                                     id="gender"
                                     name="gender"
+                                    labelId='gender-select'
                                     value={formikPersonal.values.gender}
                                     onChange={formikPersonal.handleChange}
                                     error={formikPersonal.touched.gender && Boolean(formikPersonal.errors.gender)}
@@ -296,12 +299,13 @@ const DetailForm = ({ personalInitialData, academicInitialData, profileData }: P
                                 </Select>
                             </div>
                             <div >
-                                <label htmlFor="educationLevel">Education Level</label>
+                                <label htmlFor="educationLevel" id='education-select'>Education Level</label>
                                 <Select
                                     disabled={!editMode}
                                     fullWidth
                                     id="educationLevel"
                                     name="educationLevel"
+                                    labelId='education-select'
                                     value={formikPersonal.values.educationLevel}
                                     onChange={formikPersonal.handleChange}
                                     // helperText={formikPersonal.touched.educationLevel && formikPersonal.errors.educationLevel}
@@ -313,12 +317,13 @@ const DetailForm = ({ personalInitialData, academicInitialData, profileData }: P
                                 </Select>
                             </div>
                             <div >
-                                <label htmlFor="country">Country</label>
+                                <label htmlFor="country" id='country-select'>Country</label>
                                 <Select
                                     disabled={!editMode}
                                     fullWidth
                                     id="country"
                                     name="country"
+                                    labelId='country-select'
                                     value={formikPersonal.values.country}
                                     onChange={formikPersonal.handleChange}
                                     error={formikPersonal.touched.country && Boolean(formikPersonal.errors.country)}
@@ -484,8 +489,7 @@ const DetailForm = ({ personalInitialData, academicInitialData, profileData }: P
                     font-family: Sarabun, sans-serif !important;
                 }
                 .detailForm label {
-                    color: #969696;
-                    font-weight: 600;
+                    color: #747474;
               }
              .detailForm .MuiOutlinedInput-root .MuiInputBase-input {
                     color: #4479CE !important;

@@ -9,13 +9,13 @@ const page = () => {
     <div>
       <Nav>
         <Banner title={<>Compare Loan Offers</>}
-          description={<>Compare Student loan options from various lenders.</>}
-          imageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/h_320,w_320/tools/nyi4g7sumtji3as4fnry.svg"
-        />
-        <CompareTable />
-        <Footer />
-      </Nav>
-
+                        description={<>Compare Student loan options from various lenders for Master's</>}
+                        imageSrc="/tools/Compare-loan.svg"
+                    />
+            <CompareTable/>
+            <Footer/>
+        </Nav>
+      
     </div>
   )
 }

@@ -5,6 +5,7 @@ import Calendar from "react-calendar";
 import 'react-calendar/dist/Calendar.css';
 import { Expense, Income } from './types';
 import dayjs from "dayjs";
+import Profile from "./Profile";
 
 interface ExpenseAddProps {
   expenses: Expense[];

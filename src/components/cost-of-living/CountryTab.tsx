@@ -33,27 +33,27 @@ const CountryTab: React.FC<{
       ? useGetCitiesQuery({})
       : useGetCitiesQuery({ country: selectedCountry?.name });
 
-  // useEffect(() => {
-  //   if (!isCountryLoading && countries && countries.length > 0) {
-  //     setSelectedCountry(countries[0]);
-  //     setLocation((prev: any) => ({
-  //       ...prev,
-  //       countryName: countries[0].name,
-  //       countryId: countries[0].countryId,
-  //     }));
-  //   }
-  // }, [isCountryLoading, countries, setLocation]);
+  useEffect(() => {
+    if (!isCountryLoading && countries && countries.length > 0) {
+      setSelectedCountry(countries[0]);
+      setLocation((prev: any) => ({
+        ...prev,
+        countryName: countries[0].name,
+        countryId: countries[0].countryId,
+      }));
+    }
+  }, [isCountryLoading, countries, setLocation]);
 
-  // useEffect(() => {
-  //   if (!isCitiesLoading && cities && cities.length > 0) {
-  //     setSelectedCity(cities[0]);
-  //     setLocation((prev: any) => ({
-  //       ...prev,
-  //       cityName: cities[0].name,
-  //       cityId: cities[0].cityId,
-  //     }));
-  //   }
-  // }, [isCitiesLoading, cities, setLocation]);
+  useEffect(() => {
+    if (!isCitiesLoading && cities && cities.length > 0) {
+      setSelectedCity(cities[0]);
+      setLocation((prev: any) => ({
+        ...prev,
+        cityName: cities[0].name,
+        cityId: cities[0].cityId,
+      }));
+    }
+  }, [isCitiesLoading, cities, setLocation]);
 
   const handleCountryChange = (event: any, newValue: Country | null) => {
     if (newValue) {
@@ -140,42 +140,10 @@ const CountryTab: React.FC<{
           />
         </div>
 
-        {/* Map function for countries */}
-        {/* <div className="flex flex-col gap-6">
-          <p className="font-bold text-xl text-[#02347D]">
-            Or select a country by clicking on a button
-          </p>
-          <div className="flex max-w-full overflow-x-auto">
-            {countries?.map((country: Country, index: number) => (
-              <div
-                key={index}
-                className={`p-2 flex justify-start cursor-pointer`}
-                onClick={() =>
-                  handleCountryChange(null, country)
-                }
-              >
-                <div
-                  className={`${selectedCountry?.name === country?.name
-                    ? "border-2 border-neutral-600 bg-green-100"
-                    : "border-2 border-[#E34731]"
-                    } rounded-[24px] overflow-hidden text-center md:mx-2 flex md:p-2 p-1 px-3 md:px-5 w-max`}
-                >
-                  <p className="m-2">{country?.name}</p>
-                  <img
-                    src={country.flag}
-                    alt={country.name}
-                    className="w-[30px] h-auto"
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
-        </div> */}
-
         {/* Autocomplete for selecting cities */}
         <div className="flex flex-col gap-6">
           <p className="font-bold text-xl text-[#02347D]">
-            Select a city of your choice (Optional)
+            Select a city of your choice 
           </p>
           <Autocomplete
             id="city-select-demo"

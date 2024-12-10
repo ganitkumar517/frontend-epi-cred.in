@@ -16,12 +16,19 @@ const Projects = ({ onNext, onPrevious, setData, data }: { onNext: () => void; o
     },
     validationSchema: Yup.object({
       significantProjects: Yup.string().required('Required'),
-      projectDescription: Yup.string()
-      .when('significantProjects', {
+      projectDescription: Yup.string().when('significantProjects', {
         is: 'Yes',
-        then: (schema) => schema.required('At least one project description is required'), // Required if 'Yes'
-      }),  
+        then: (schema) =>
+          schema.test(
+            'at-least-one-project',
+            'At least one project description is required',
+            function () {
+              const { projects, projectDescription } = this.parent;
+              return (projectDescription?.trim() || '') !== '' || (projects && projects.length > 0);
+            }
+          ),
       }),
+    }),
     
     enableReinitialize: true,
     onSubmit: (values) => {

@@ -87,7 +87,7 @@ const Review = () => {
                 {cardsData.map((card, index) => (
                     <div
                         key={card.id}
-                        className={`w-full max-w-sm bg-[#EAECFF] rounded-lg p-4 flex flex-col justify-between 
+                        className={`w-full max-w-sm bg-[#EAECFF] rounded-lg p-4 flex flex-col justify-between cursor-default
                     ${(index + 1) % 3 === 2 ? 'lg:transform lg:translate-y-4' : ''}`}
                     >
                         <p className="text-[#3A3A3A] text-base pt-5">{card.description}</p>

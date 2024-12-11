@@ -140,7 +140,7 @@ const InsuranceComparisonTable: React.FC<InsuranceComparisonTableProps> = ({ sel
                               padding: '16px',
                             }}
                           >
-                            {company?.content[featureIndex]?.tableContent[rowIndex]?.context || ''}
+                            {company?.content[featureIndex]?.tableContent[rowIndex]?.context || 'N/A'}
                           </TableCell>
                         ))}
                       </TableRow>

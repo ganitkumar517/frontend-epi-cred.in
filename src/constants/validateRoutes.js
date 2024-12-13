@@ -17,7 +17,6 @@ export const validateRoutes = [
     "Scholarship Predictor",
     "SOP Review",
     "Study Visa Fee Calculator",
-    "Health Insurance Comparison",
     "Abroad Education Loan",
     "Avanse Education Loan",
     "Incred Education Loan",
@@ -64,6 +63,5 @@ export const validateRoutes = [
     "Education Loan for PG Diploma",
     "visa fee calculator",
     "international sim cards & internet rates",
-    "health insurance compare"
 ];
 

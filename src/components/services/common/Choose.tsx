@@ -48,11 +48,11 @@ const Choose: React.FC<ChooseProps> = ({ cardData, heading, paragraph, highlight
       <p className='md:text-xl text-base text-[#3A3A3A] px-4 md:px-10 lg:px-36 text-justify'>{paragraph}</p>
 
       {/* Adjust the grid layout based on screen size */}
-      <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 py-10'>
+      <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 py-10 cursor-default'>
         {cardData.map((card, index) => (
           <div
             key={index}
-            className='flex flex-col justify-center w-full max-w-[300px] h-auto border border-[#E6E6E6] p-6 items-center rounded-xl transition-shadow duration-300 ease-in-out hover:shadow-[0_4px_32px_0px_#D5E3FA] border-gradient-hover hover:rounded-xl mx-auto'
+            className='flex flex-col justify-center w-full max-w-[300px] h-auto border border-[#E6E6E6] p-6 items-center rounded-xl transition-shadow duration-300 ease-in-out hover:shadow-[0_4px_32px_0px_#D5E3FA] border-grad-hover hover:rounded-xl mx-auto'
           >
             <p className='text-xl text-[#3A3A3A] text-center py-4 font-semibold'>{card.title}</p>
             <Image src={card.imageSrc} alt={card.title} width={100} height={100} />

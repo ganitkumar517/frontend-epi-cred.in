@@ -54,7 +54,7 @@ const page = () => {
           <History
             heading="Choose the Best SIM Card for Your "
             highlight="Global Studies"
-            description1="Traveling abroad? Stay connected with our most affordable and reliable international SIM cards designed specifically for Indian students planning to study abroad. We offer a range of options to suit needs of every student. Enjoy seamless communication, internet access, and affordable rates across the globe through EpiCred"
+            description1="Traveling abroad? Stay connected with our most affordable and reliable international SIM cards designed specifically for Indian students planning to study abroad. We offer a range of options to suit needs of every student. Enjoy seamless communication, internet access, and affordable rates across the globe through EpiCred."
             description2=" "
           />
           <WhyUsSimCard />

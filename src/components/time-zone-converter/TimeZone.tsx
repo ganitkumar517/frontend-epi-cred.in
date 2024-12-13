@@ -129,18 +129,19 @@ const TimeZone: FC = () => {
   const [cities, setCities] = useState<City[]>([]);
 
   useEffect(() => {
-    if (debounceSearch.trim()) {
+    if (debounceSearch?.trim()) {
       triggerWeatherSearch({ search: debounceSearch });
     }
-  }, [debounceSearch])
-
+  }, [debounceSearch]);
+  
   const handleCityChange = (event: any, newValue: any) => {
     if (newValue) {
       setSelectedCity(newValue);
-      setSearchQuery(newValue.name);
+      setSearchQuery(newValue.name || ''); // Ensure newValue.name is handled safely
     }
   };
 
+ 
   const handleCountryChange = (event: any, newValue: any) => {
     if (newValue) {
       setSelectedCountry(newValue);

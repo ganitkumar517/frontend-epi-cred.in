@@ -64,14 +64,15 @@ export default function LoanTenureSlider({ setEmiResult }: LoanTenureSliderProps
   };
 
   const courseDurationHandleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const inputValue = event.target.value;
-    const validValue = inputValue.replace(/^0+/, '');
-
-    if (validValue === '' || (Number(validValue) >= 6 && Number(validValue) <= 72)) {
-      setCourseDuration(Number(validValue));
-      setError('');
+    const inputValue = Number(event.target.value);
+  
+    // Enforce min and max values
+    if (inputValue < 6) {
+      setCourseDuration(6); // Set to minimum value
+    } else if (inputValue > 72) {
+      setCourseDuration(72); // Set to maximum value
     } else {
-      setError('Please enter a value between 6 and 72');
+      setCourseDuration(inputValue);
     }
   };
 
@@ -156,7 +157,7 @@ export default function LoanTenureSlider({ setEmiResult }: LoanTenureSliderProps
             <label htmlFor="course-duration" className="mr-4 text-lg font-bold">Course Duration</label>
             <TextField
               id="course-duration"
-              value={courseDuration}
+              value={courseDuration === 5 ? "" : courseDuration}
               onChange={courseDurationHandleInputChange}
               variant="outlined"
               size="small"
@@ -166,8 +167,6 @@ export default function LoanTenureSlider({ setEmiResult }: LoanTenureSliderProps
                 max: 72,
                 type: 'number',
               }}
-              error={!!error}
-              helperText={error}
             />
           </div>
           <div className="flex items-center">

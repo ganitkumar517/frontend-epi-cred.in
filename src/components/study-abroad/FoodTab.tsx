@@ -58,7 +58,7 @@ const FoodTab: React.FC<FoodTabProps> = ({ setPayload, costData, payload }) => {
             How often do you eat out each week?
           </p>
           {/* Rendering all days as clickable buttons */}
-          <div className="flex xl:flex-nowrap sm:flex-wrap xl:gap-10 gap-5 py-3 sm:w-full  w-[310px] overflow-x-scroll no-scrollbar xl:justify-evenly xl:max-w-[1000px] text-[#4479CE]">
+          <div className="flex xl:flex-nowrap sm:flex-wrap xl:gap-10 gap-5 py-3 sm:w-full  xs:w-[310px] overflow-x-scroll no-scrollbar xl:justify-evenly xl:max-w-[1000px] text-[#4479CE]">
             {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((day, index) => (
               <div
                 key={index}

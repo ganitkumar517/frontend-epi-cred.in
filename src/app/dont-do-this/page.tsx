@@ -6,7 +6,7 @@ import {
   useLazyGetAllLoanApplicationQuery,
   useLazyGetAllServicesApplicationQuery,
 } from '@/store/api/homeApi';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import * as XLSX from 'xlsx';
 import {
   CircularProgress,
@@ -19,6 +19,8 @@ import {
   Paper,
   Button,
 } from '@mui/material';
+import { useSearchParams } from 'next/navigation';
+import NotFound from '../not-found';
 
 const Page = () => {
   const [getAllServicesApplication, { isLoading: servicesLoading }] = useLazyGetAllServicesApplicationQuery();
@@ -27,6 +29,8 @@ const Page = () => {
   const [downloadFilename, setDownloadFilename] = useState<string>('');
   const [tableData, setTableData] = useState<any[]>([]);
   const [headers, setHeaders] = useState<string[]>([]);
+  const searchParams = useSearchParams();
+  const id = searchParams.get('id')
 
   const flattenObject = (obj: any, parentKey = '', separator = '.') => {
     const flattened: any = {};
@@ -80,6 +84,9 @@ const Page = () => {
       </TableRow>
     ));
 
+  if (id !== 'why-not' || !id) {
+    return <NotFound />;
+  }
   return (
     <Nav>
       <div className="flex justify-between px-8 pt-20">

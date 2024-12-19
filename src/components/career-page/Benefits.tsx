@@ -9,7 +9,7 @@ import Upgrade from'../../../public/career-page/upgrade.svg'
 
 const Benefits = () => {
   return (
-    <div className='flex  items-start py-20'>
+    <div className='flex  items-start py-36'>
       <div className='px-20 flex flex-col gap-5'>
         <p className='text-xl text-[#DA00FF] font-bold '>BENEFITS</p>
          <h1 className='text-4xl text-[#02347D] font-bold'>Why you Should Join Our Awesome Team</h1>

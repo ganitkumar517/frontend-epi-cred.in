@@ -4,17 +4,16 @@ import React from 'react'
 import JobDetailBanner from '../../../components/career-page/JobDetailBanner'
 import jobDetailsData from "../../../constants/jobDetails.json";
 import JobSummary from '../../../components/career-page/JobSummary';
-import { useRouter } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import Nav from '@/components/common/Nav';
 import Footer from '@/components/common/Footer';
 
 
 const JobDetail = () => {
   const router = useRouter();
-  const searchParams = new URLSearchParams(window.location.search);
-  const id = searchParams.get("id");
+  const { Id } = useParams()
 
-  const job = jobDetailsData.find((job) => job.id === id);
+  const job = jobDetailsData.find((job) => job.id === Id);
 
   if (!job) {
     return <div>Job not found</div>;
@@ -24,8 +23,8 @@ const JobDetail = () => {
     <div>
       <Nav>
       
-      <JobDetailBanner jobDetails={job}/>
-      <div className='flex justify-between px-52 pt-10 '>
+      <JobDetailBanner job={job}/>
+      <div className='flex justify-between px-52 pt-10'>
         <div >
           <h1 className='text-4xl font-bold text-[#4479CE] pb-16'>{job.title}</h1>
           {job.headers.map((header, index) => (
@@ -41,13 +40,13 @@ const JobDetail = () => {
         </div>
       ))}
        <button className="shin bg-custom-effect hover:scale-105 transition-custom rounded-lg text-white text-base h-10 nav-apply-now-button w-28 lg:w-36 font-bold"
-       onClick={() => router.push(`/career-page/apply-form?id=${id}`)}
+       onClick={() => router.push(`/career-page/apply-form?id=${Id}`)}
 >
         Apply Now
       </button>
         </div>
         <div>
-          <JobSummary/>
+          <JobSummary />
         </div>
       </div>
   <Footer/>

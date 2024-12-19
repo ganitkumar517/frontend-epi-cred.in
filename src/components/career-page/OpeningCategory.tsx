@@ -33,11 +33,12 @@ export default function OpeningCategory() {
   const router = useRouter();
   const [selectedCategory, setSelectedCategory] = useState<string>("engineering");
 
+  const jobs = cardsData[selectedCategory] || [];
+
   return (
-    <div className="flex  gap-8">
+    <div className="flex jsutify-center items-center gap-8">
       {/* Sidebar */}
-      <div className="   p-4">
-        
+      <div className="p-4">
         <ul>
           {categories.map((category) => (
             <li
@@ -56,29 +57,43 @@ export default function OpeningCategory() {
       </div>
 
       {/* Cards Section */}
-      <div className=" p-6">
-        {cardsData[selectedCategory]?.map((card, index) => (
-          <div
-            key={index}
-            className="bg-white w-[800px] font-sarabun p-4 px-8 mb-4 rounded-full shadow-md flex justify-between  items-center"
-          >
-          
+      <div className="p-6 flex flex-col items-center w-full">
+        {jobs.length > 0 ? (
+          jobs.map((card, index) => (
+            <div
+              key={index}
+              className="bg-white w-[800px] font-sarabun p-4 px-8 mb-4 rounded-full shadow-md flex justify-between items-center"
+            >
               <h3 className="text-base w-[230px] text-left font-semibold text-blue-600">{card.title}</h3>
-           
               <div className="text-left">
-              <p className="text-[#969696] text-base">Experience</p>
-              <p className="text-[#3A3A3A] text-base">{card.experience}</p>
-
+                <p className="text-[#969696] text-base">Experience</p>
+                <p className="text-[#3A3A3A] text-base">{card.experience}</p>
               </div>
-            <div  className="text-left">
-              <p className="text-[#969696] text-base">Deadline</p>
-              <p className="text-[#3A3A3A] text-base">{card.deadline}</p>
+              <div className="text-left">
+                <p className="text-[#969696] text-base">Deadline</p>
+                <p className="text-[#3A3A3A] text-base">{card.deadline}</p>
+              </div>
+              <div>
+                <span
+                  className="text-[#DA00FF] text-xl cursor-pointer"
+                  onClick={() => router.push(`/career-page/${card.id}`)}
+                >
+                  <ArrowForwardIcon />
+                </span>
+              </div>
             </div>
-            <div>
-              <span className="text-[#DA00FF] text-xl cursor-pointer"  onClick={() => router.push(`/career-page/job-detail?id=${card.id}`)} ><ArrowForwardIcon/></span>
-            </div>
+          ))
+        ) : (
+          <div className="text-center  w-[800px]">
+            <img
+              src="/career-page/not-hiring.svg" 
+              alt="Currently not hiring"
+              className="w-[400px] h-[450px] mx-auto"
+            />
+            <p className="text-[#2B2B2B] text-lg font-bold mt-">Currently not hiring</p>
+            <p className="text-[#6B6B6B] text-sm font-bold mt-4">Check Again after few days </p>
           </div>
-        ))}
+        )}
       </div>
     </div>
   );

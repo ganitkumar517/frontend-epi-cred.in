@@ -79,8 +79,9 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
 
                 toast.success('Login Successfully');
 
-                if (res?.token) {
-                    localStorage.setItem("token", res?.token);
+                if (res?.accessToken) {
+                    localStorage.setItem("token", res?.accessToken);
+                    localStorage.setItem("refresh", res?.refreshToken);
                     localStorage.setItem('userImage', res?.user?.profilePicUrl);
                     localStorage.setItem('user', JSON.stringify(res));
 

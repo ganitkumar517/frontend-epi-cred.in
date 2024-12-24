@@ -34,6 +34,7 @@ const updateProfilePic = (url: string): void => {
 const logOut = (): void => {
     if (isBrowser) {
         localStorage.removeItem("token");
+        localStorage.removeItem("refresh");
         localStorage.removeItem("userImage");
         localStorage.removeItem("user");
         toast.success('Logout successfully')
@@ -41,6 +42,16 @@ const logOut = (): void => {
     }
 };
 
+const logOutAccess = (): void => {
+    if (isBrowser) {
+        localStorage.removeItem("token");
+        localStorage.removeItem("refresh");
+        localStorage.removeItem("userImage");
+        localStorage.removeItem("user");
+        toast.success('Logout successfully')
+        window.location.href = "/"
+    }
+};
 // Interface for decoded token data
 interface TokenData {
     sub: string;
@@ -69,4 +80,4 @@ const getDataByToken = (token: string | null): { decoded?: TokenData; isError: b
     }
 };
 
-export { isLoggedIn, logOut, getTokenData, getDataByToken, getAccessToken, getProfilePic, updateProfilePic };
+export { isLoggedIn, logOut, getTokenData, getDataByToken, getAccessToken, getProfilePic, updateProfilePic, logOutAccess };

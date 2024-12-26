@@ -39,6 +39,13 @@ const JobSummary = ({ isFixed = false }) => {
           <p> Intern </p>
           </div>
         </div>
+        <div className="flex items-start space-x-2">
+          <span><BusinessCenterIcon/></span>
+          <div>
+          <p className="text-[#969696] py-1">Job Title:</p>
+          <p> Full Stack Developer </p>
+          </div>
+        </div>
 
         {/* Date Posted */}
         <div className="flex items-start space-x-2">
@@ -55,25 +62,6 @@ const JobSummary = ({ isFixed = false }) => {
           <div>
           <p className="text-[#969696] py-1">Experience:</p>
           <p> 1-3 years</p>
-          </div>
-        </div>
-
-        {/* Working Hours */}
-        <div className="flex items-start space-x-2">
-          <span><AccessTimeIcon/></span>
-          <div>
-          <p className="text-[#969696] py-1">Working Hours:</p>
-          <p> 9 AM - 6 PM</p>
-          </div>
-        </div>
-
-        {/* Working Days */}
-        <div className="flex items-start space-x-2">
-          <span><TodayIcon/></span>
-          <div>
-          <p className="text-[#969696] py-1">Working Days:</p>
-          <p>Weekly :5 days</p>
-          <p>Weekends : Saturday, Sunday</p>
           </div>
         </div>
 

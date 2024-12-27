@@ -9,16 +9,16 @@ const CommunityService = ({ onNext, onPrevious, setData, data }: { onNext: () =>
   const [skills, setSkills] = useState<string[]>([]);
   const [inputValue, setInputValue] = useState<string>('');
   const [participated, setParticipated] = useState<string | null>(data?.CommunityService?.participated ? 'Yes' : 'No');
-  
-  const [isNextDisabled, setIsNextDisabled] = useState<boolean>(true); 
+
+  const [isNextDisabled, setIsNextDisabled] = useState<boolean>(true);
 
   useEffect(() => {
     setSkills(data?.CommunityService?.skills || []);
   }, [data]);
 
   useEffect(() => {
-    setIsNextDisabled(!(skills.length > 0 || participated === 'No')); 
-  }, [skills, participated]); 
+    setIsNextDisabled(!(skills.length > 0 || participated === 'No' || !inputValue.trim()));
+  }, [skills, participated, inputValue]);
 
   const addSkill = () => {
     if (inputValue.trim()) {
@@ -33,14 +33,24 @@ const CommunityService = ({ onNext, onPrevious, setData, data }: { onNext: () =>
   };
 
   const handleNext = () => {
-    if (skills.length > 0 || participated === 'No') {
-      setData((prev: any) => ({
-        ...prev,
-        CommunityService: {
-          skills: [...skills, inputValue.trim()],
-          participated,
-        }
-      }));
+    if (skills.length > 0 || participated === 'Yes') {
+      if (inputValue.trim()) {
+        setData((prev: any) => ({
+          ...prev,
+          CommunityService: {
+            skills: [...skills, inputValue.trim()],
+            participated,
+          }
+        }));
+      } else {
+        setData((prev: any) => ({
+          ...prev,
+          CommunityService: {
+            skills: [...skills],
+            participated,
+          }
+        }));
+      }
     }
     onNext();
   };

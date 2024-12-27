@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { Button, MenuItem, Select, Typography, CircularProgress } from "@mui/material";
 import { useSopGeneratorMutation } from "@/store/api/toolsApi";
 import { jsPDF } from "jspdf";
+import { convert } from 'html-to-text';
 
 // Import React Quill dynamically to support SSR
 const ReactQuill = dynamic(() => import("react-quill"), { ssr: false });
@@ -12,7 +13,7 @@ import "react-quill/dist/quill.snow.css";
 
 const SopEditor = ({ onBack, data }: { onBack: () => void; data: any }) => {
   const [sopText, setSopText] = useState<string>("");
-  const [downloadFormat, setDownloadFormat] = useState<"txt" | "pdf">("txt");
+  const [downloadFormat, setDownloadFormat] = useState<"txt" | "pdf" | "doc">("txt");
   const [sopGenerator] = useSopGeneratorMutation();
   const [loading, setLoading] = useState<boolean>(false);
 
@@ -93,9 +94,13 @@ What are your career goals after completing this program? ${data.careerGoal || "
     fetchSopText();
   }, [sopGenerator]);
 
-  
 
-  const downloadFile = (type: "txt" | "pdf") => {
+
+  const downloadFile = (type: "txt" | "pdf" | "doc") => {
+    const plainText = convert(sopText, {
+      wordwrap: 130
+    });
+
     if (type === "pdf") {
       const doc = new jsPDF({
         orientation: "portrait",
@@ -111,7 +116,7 @@ What are your career goals after completing this program? ${data.careerGoal || "
       const maxLineWidth = pageWidth - marginLeft - marginRight;
       let y = 60;
 
-      const contentLines = doc.splitTextToSize(sopText, maxLineWidth);
+      const contentLines = doc.splitTextToSize(plainText, maxLineWidth);
 
       contentLines.forEach((line: string) => {
         if (y + lineHeight > pageHeight - 40) {
@@ -123,8 +128,18 @@ What are your career goals after completing this program? ${data.careerGoal || "
       });
 
       doc.save("Statement_of_Purpose.pdf");
+    } else if (type === "doc") {
+      const blob = new Blob([plainText], { type: "application/msword;charset=utf-8" });
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.setAttribute("download", "Statement_of_Purpose.doc");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
     } else {
-      const blob = new Blob([sopText], { type: "text/plain;charset=utf-8" });
+      const blob = new Blob([plainText], { type: "text/plain;charset=utf-8" });
       const url = window.URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
@@ -142,20 +157,21 @@ What are your career goals after completing this program? ${data.careerGoal || "
         Edit Your SOP
       </Typography>
       {loading ? (
-        <CircularProgress />
+        <CircularProgress className="ml-16" />
       ) : (
         <>
-        <div className="">
-          <Select
-            value={downloadFormat}
-            onChange={(e) => setDownloadFormat(e.target.value as "txt" | "pdf")}
-            className="mb-4"
-          >
-            <MenuItem value="txt">Download as TXT</MenuItem>
-            <MenuItem value="pdf">Download as PDF</MenuItem>
-          </Select>
+          <div className="">
+            <Select
+              value={downloadFormat}
+              onChange={(e) => setDownloadFormat(e.target.value as "txt" | "pdf" | "doc")}
+              className="mb-4"
+            >
+              <MenuItem value="txt">Download as TXT</MenuItem>
+              <MenuItem value="pdf">Download as PDF</MenuItem>
+              <MenuItem value="doc">Download as DOC</MenuItem>
+            </Select>
 
-        </div>
+          </div>
           <ReactQuill
             theme="snow"
             value={sopText}
@@ -163,21 +179,21 @@ What are your career goals after completing this program? ${data.careerGoal || "
             className="h-full mb-4"
           />
           <div className="flex flex-col md:flex-row justify-between mt-8 px-4 lg:px-48 gap-4 lg:gap-0">
-        <button
-          className="shin bg-white border-gradient p-2 w-full md:w-[180px] rounded-10 text-linear-gradient font-bold hover:scale-105 transition-custom"
-          onClick={onBack}
-        >
-          <div className="text-gradient">Back</div>
-        </button>
+            <button
+              className="shin bg-white border-gradient p-2 w-full md:w-[180px] rounded-10 text-linear-gradient font-bold hover:scale-105 transition-custom"
+              onClick={onBack}
+            >
+              <div className="text-gradient">Back</div>
+            </button>
 
-        <button
-          className="shin bg-custom-effect p-2 w-full md:w-[180px] rounded-10 text-white font-bold hover:scale-105 transition-custom "
-          onClick={() => downloadFile(downloadFormat)}
-         
-        >
-         Download
-        </button>
-      </div>
+            <button
+              className="shin bg-custom-effect p-2 w-full md:w-[180px] rounded-10 text-white font-bold hover:scale-105 transition-custom "
+              onClick={() => downloadFile(downloadFormat)}
+
+            >
+              Download
+            </button>
+          </div>
         </>
       )}
     </div>

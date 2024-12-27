@@ -66,14 +66,18 @@ const Motivation = ({ onNext, onPrevious, setData, data }: { onNext: () => void,
             onChange={(event, newValue) => setProgramOptions(newValue)}
             renderTags={(value: string[], getTagProps) =>
               value.map((option, index) => (
-                <Chip  variant="outlined"
-                color='success' label={option} {...getTagProps({ index })} key={index} />
+                <Chip variant="outlined"
+                  color='success' label={option} {...getTagProps({ index })} key={index} />
               ))
             }
             renderInput={(params) => (
-              <TextField {...params} placeholder="You can choose multiple options.." variant="outlined"  sx={{
+              <TextField {...params} placeholder="You can choose multiple options.." variant="outlined" sx={{
                 '& .MuiOutlinedInput-root': {
-                  borderRadius: '16px', // Add border radius here
+                  borderRadius: '16px',
+                  width: '100%',
+                  '@media (min-width: 1024px)': {
+                    width: '750px',
+                  },
                 },
               }} />
             )}
@@ -89,7 +93,7 @@ const Motivation = ({ onNext, onPrevious, setData, data }: { onNext: () => void,
               value={programInput}
               onChange={(e) => setProgramInput(e.target.value)}
               placeholder="Explain your reason for choosing this program."
-              className="p-2 w-full h-[50px] border border-[#E6E6E6] rounded-xl"
+              className="p-2 w-full lg:w-[750px] h-[50px] border border-[#E6E6E6] rounded-xl"
             />
           </div>
         )}
@@ -106,14 +110,18 @@ const Motivation = ({ onNext, onPrevious, setData, data }: { onNext: () => void,
             onChange={(event, newValue) => setUniversityOptions(newValue)}
             renderTags={(value: string[], getTagProps) =>
               value.map((option, index) => (
-                <Chip  variant="outlined"
-                color='success' label={option} {...getTagProps({ index })} key={index} />
+                <Chip variant="outlined"
+                  color='success' label={option} {...getTagProps({ index })} key={index} />
               ))
             }
             renderInput={(params) => (
-              <TextField {...params} placeholder="You can choose multiple options.." variant="outlined"  sx={{
+              <TextField {...params} placeholder="You can choose multiple options.." variant="outlined" sx={{
                 '& .MuiOutlinedInput-root': {
-                  borderRadius: '16px', 
+                  borderRadius: '16px',
+                  width: '100%',
+                  '@media (min-width: 1024px)': {
+                    width: '750px',
+                  },
                 },
               }} />
             )}
@@ -129,7 +137,7 @@ const Motivation = ({ onNext, onPrevious, setData, data }: { onNext: () => void,
               value={universityInput}
               onChange={(e) => setUniversityInput(e.target.value)}
               placeholder="Explain your motivation for choosing this university."
-              className="p-2 w-full h-[50px] border border-[#E6E6E6] rounded-xl"
+              className="p-2 w-full lg:w-[750px] h-[50px] border border-[#E6E6E6] rounded-xl"
             />
           </div>
         )}

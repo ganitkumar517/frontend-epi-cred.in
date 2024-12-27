@@ -21,7 +21,7 @@ const Program: React.FC<ProgramProps> = ({ onNext, onPrevious, setData, data }) 
   }, [data]);
 
   const handleNext = () => {
-    setData((prev:any) => ({
+    setData((prev: any) => ({
       ...prev,
       program: { selectedOptions, inputValue },
     }));
@@ -55,17 +55,21 @@ const Program: React.FC<ProgramProps> = ({ onNext, onPrevious, setData, data }) 
             renderTags={(value: string[], getTagProps) =>
               value.map((option, index) => (
                 <Chip
-                label={option} {...getTagProps({ index })} key={index}
+                  label={option} {...getTagProps({ index })} key={index}
                   variant="outlined"
                   color='success'
-                 
+
                 />
               ))
             }
             renderInput={(params) => (
-              <TextField {...params} placeholder="Select options" variant="outlined"  sx={{
+              <TextField {...params} placeholder="Select options" variant="outlined" sx={{
                 '& .MuiOutlinedInput-root': {
                   borderRadius: '16px', // Add border radius here
+                  width: '100%',
+                  '@media (min-width: 1024px)': {
+                    width: '750px',
+                  },
                 },
               }} />
             )}
@@ -95,9 +99,8 @@ const Program: React.FC<ProgramProps> = ({ onNext, onPrevious, setData, data }) 
         </button>
 
         <button
-          className={`shin bg-custom-effect p-2 w-full md:w-[180px] rounded-10 text-white font-bold hover:scale-105 transition-custom ${
-            isNextButtonEnabled ? '' : 'opacity-50 cursor-not-allowed'
-          }`}
+          className={`shin bg-custom-effect p-2 w-full md:w-[180px] rounded-10 text-white font-bold hover:scale-105 transition-custom ${isNextButtonEnabled ? '' : 'opacity-50 cursor-not-allowed'
+            }`}
           onClick={handleNext}
           disabled={!isNextButtonEnabled}
         >

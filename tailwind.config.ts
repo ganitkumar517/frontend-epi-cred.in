@@ -8,6 +8,15 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      animation: {
+        'bounce-3s': 'bounce 1s infinite 6s',
+      },
+      keyframes: {
+        bounce: {
+          '0%, 100%': { transform: 'translateY(-10%)', animationTimingFunction: 'cubic-bezier(0.8, 0, 1, 1)' },
+          '50%': { transform: 'translateY(0)', animationTimingFunction: 'cubic-bezier(0.2, 0, 0.2, 1)' },
+        },
+      },
       screens: {
         xs: "350px", 
       },

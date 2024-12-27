@@ -66,11 +66,16 @@ const Motivation = ({ onNext, onPrevious, setData, data }: { onNext: () => void,
             onChange={(event, newValue) => setProgramOptions(newValue)}
             renderTags={(value: string[], getTagProps) =>
               value.map((option, index) => (
-                <Chip variant="outlined" label={option} {...getTagProps({ index })} key={index} />
+                <Chip  variant="outlined"
+                color='success' label={option} {...getTagProps({ index })} key={index} />
               ))
             }
             renderInput={(params) => (
-              <TextField {...params} placeholder="You can choose multiple options.." variant="outlined" />
+              <TextField {...params} placeholder="You can choose multiple options.." variant="outlined"  sx={{
+                '& .MuiOutlinedInput-root': {
+                  borderRadius: '16px', // Add border radius here
+                },
+              }} />
             )}
           />
           {errors.programOptions && <p className="text-red-700 text-xs">{errors.programOptions}</p>}
@@ -101,11 +106,16 @@ const Motivation = ({ onNext, onPrevious, setData, data }: { onNext: () => void,
             onChange={(event, newValue) => setUniversityOptions(newValue)}
             renderTags={(value: string[], getTagProps) =>
               value.map((option, index) => (
-                <Chip variant="outlined" label={option} {...getTagProps({ index })} key={index} />
+                <Chip  variant="outlined"
+                color='success' label={option} {...getTagProps({ index })} key={index} />
               ))
             }
             renderInput={(params) => (
-              <TextField {...params} placeholder="You can choose multiple options.." variant="outlined" />
+              <TextField {...params} placeholder="You can choose multiple options.." variant="outlined"  sx={{
+                '& .MuiOutlinedInput-root': {
+                  borderRadius: '16px', 
+                },
+              }} />
             )}
           />
           {errors.universityOptions && <p className="text-red-700 text-xs">{errors.universityOptions}</p>}

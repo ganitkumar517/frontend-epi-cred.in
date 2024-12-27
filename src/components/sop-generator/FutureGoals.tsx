@@ -67,7 +67,7 @@ const FutureGoals = ({
               value={formik.values.careerGoal}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
-              className="border border-gray-300 text-[#969696] text-sm md:text-base block w-full md:max-w-[735px] h-[50px] outline-none px-2 rounded-2xl"
+              className="border border-gray-300 text-[#969696] text-sm md:text-base block w-full lg:w-[700px] h-[50px] outline-none px-2 rounded-2xl"
             >
               <option value="">Select an option</option>
               <option value="Research">Research</option>

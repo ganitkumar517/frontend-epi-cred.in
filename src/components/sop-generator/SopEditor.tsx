@@ -93,10 +93,7 @@ What are your career goals after completing this program? ${data.careerGoal || "
     fetchSopText();
   }, [sopGenerator]);
 
-  const handleSave = () => {
-    console.log("SOP saved:", sopText);
-    // Implement save logic here
-  };
+  
 
   const downloadFile = (type: "txt" | "pdf") => {
     if (type === "pdf") {
@@ -140,7 +137,7 @@ What are your career goals after completing this program? ${data.careerGoal || "
   };
 
   return (
-    <div className="p-4 flex flex-col justify-center items-center">
+    <div className="p-4 flex flex-col ">
       <Typography variant="h5" gutterBottom>
         Edit Your SOP
       </Typography>
@@ -148,6 +145,7 @@ What are your career goals after completing this program? ${data.careerGoal || "
         <CircularProgress />
       ) : (
         <>
+        <div className="">
           <Select
             value={downloadFormat}
             onChange={(e) => setDownloadFormat(e.target.value as "txt" | "pdf")}
@@ -156,26 +154,30 @@ What are your career goals after completing this program? ${data.careerGoal || "
             <MenuItem value="txt">Download as TXT</MenuItem>
             <MenuItem value="pdf">Download as PDF</MenuItem>
           </Select>
+
+        </div>
           <ReactQuill
             theme="snow"
             value={sopText}
             onChange={setSopText}
             className="h-full mb-4"
           />
-          <div className="flex gap-4 pt-10">
-            <Button variant="contained" onClick={handleSave}>
-              Save
-            </Button>
-            <Button
-              variant="outlined"
-              onClick={() => downloadFile(downloadFormat)}
-            >
-              Download
-            </Button>
-            <Button variant="text" onClick={onBack}>
-              Back
-            </Button>
-          </div>
+          <div className="flex flex-col md:flex-row justify-between mt-8 px-4 lg:px-48 gap-4 lg:gap-0">
+        <button
+          className="shin bg-white border-gradient p-2 w-full md:w-[180px] rounded-10 text-linear-gradient font-bold hover:scale-105 transition-custom"
+          onClick={onBack}
+        >
+          <div className="text-gradient">Back</div>
+        </button>
+
+        <button
+          className="shin bg-custom-effect p-2 w-full md:w-[180px] rounded-10 text-white font-bold hover:scale-105 transition-custom "
+          onClick={() => downloadFile(downloadFormat)}
+         
+        >
+         Download
+        </button>
+      </div>
         </>
       )}
     </div>
@@ -183,3 +185,5 @@ What are your career goals after completing this program? ${data.careerGoal || "
 };
 
 export default SopEditor;
+
+

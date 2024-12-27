@@ -63,7 +63,11 @@ const Program: React.FC<ProgramProps> = ({ onNext, onPrevious, setData, data }) 
               ))
             }
             renderInput={(params) => (
-              <TextField {...params} placeholder="Select options" variant="outlined" />
+              <TextField {...params} placeholder="Select options" variant="outlined"  sx={{
+                '& .MuiOutlinedInput-root': {
+                  borderRadius: '16px', // Add border radius here
+                },
+              }} />
             )}
           />
         </div>

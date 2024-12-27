@@ -77,6 +77,7 @@ const Steps = () => {
       const parsedStep = parseInt(stepParam, 10);
       if (!isNaN(parsedStep)) {
         setCurrentStep(parsedStep);
+        window.scrollTo(0, 400);
       }
     }
   }, [stepParam]);

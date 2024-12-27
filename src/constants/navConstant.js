@@ -138,7 +138,7 @@ export const navContent = [
         "name": "Contact",
         "subItems": [
             { "name": "WhatsApp", "icon": "/vectors/whatsapp-icon.svg" },
-            { "name": "+91 9877889609", "icon": "/vectors/call-icon.svg" },
+            { "name": "+91 8968839609", "icon": "/vectors/call-icon.svg" },
             { "name": "info@epicred.in", "icon": "/vectors/mail-icon.svg" }
         ]
     },

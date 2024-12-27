@@ -199,7 +199,7 @@ export default function LoanTenureSlider({ setEmiResult }: LoanTenureSliderProps
               className=" w-40"
               inputProps={{
                 min: 100000,
-                max: 50000000,
+                max: 30000000,
                 type: 'number',
               }}
             />
@@ -209,13 +209,13 @@ export default function LoanTenureSlider({ setEmiResult }: LoanTenureSliderProps
             <Slider
               value={loanAmount}
               min={100000}
-              max={50000000}
+              max={30000000}
               onChange={amounthandleSliderChange}
               aria-label="input-slider"
               valueLabelDisplay="auto"
               className="flex-grow mx-2"
             />
-            <span className="ml-2">50,000,000</span>
+            <span className="ml-2">30,000,000</span>
           </div>
         </Box>
       </ThemeProvider>

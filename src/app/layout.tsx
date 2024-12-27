@@ -5,7 +5,8 @@ import { Provider } from "react-redux";
 import { store } from "../store/Store";
 import { useEffect, useState } from "react";
 import ValidateRoute from "@/components/common/ValidateRoute";
-import { Toaster } from 'react-hot-toast';
+import { Toaster } from "react-hot-toast";
+import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -30,6 +31,11 @@ export default function RootLayout({
     return () => window.removeEventListener("resize", getZoomLevel);
   }, []);
 
+  const handleWhatsAppClick = () => {
+    const whatsappMessage = `https://wa.me/918968839609?text=Hello%20Epicred%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services.`;
+    window.location.href = whatsappMessage;
+  };
+
   return (
     <html lang="en" style={{ zoom: screenSize >= 125 ? "80%" : "" }}>
       <head>
@@ -49,6 +55,17 @@ export default function RootLayout({
         <Toaster position="top-right" />
         <Provider store={store}>
           <ValidateRoute>{children}</ValidateRoute>
+          {/* WhatsApp Floating Icon */}
+          <button
+            onClick={handleWhatsAppClick}
+            className="fixed bottom-4 right-4 animate-bounce-3s w-[64px] h-[64px] bg-green-500 rounded-full p-3 shadow-lg hover:bg-green-600 transition-all"
+            aria-label="Chat on WhatsApp"
+          >
+            <div className="text-white ">
+
+           <WhatsAppIcon style={{ fontSize: '36px' }} />
+            </div>
+          </button>
         </Provider>
       </body>
     </html>

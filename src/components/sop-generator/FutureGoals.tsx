@@ -1,27 +1,20 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import {
-  Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogActions,
-  Button,
-  IconButton,
-  LinearProgress,
-  Typography,
-} from "@mui/material";
-import CloseIcon from "@mui/icons-material/Close";
-import { useSopGeneratorMutation } from "@/store/api/toolsApi";
+import React, { useState } from "react";
 import { useFormik } from "formik";
 import * as Yup from "yup";
-import { jsPDF } from "jspdf";
+import SopEditor from "./SopEditor";
 
-const FutureGoals = ({ onPrevious, setData, data }: { onPrevious: () => void; setData: any; data: any }) => {
-  const [progress, setProgress] = useState<number>(0);
-  const [isDialogOpen, setIsDialogOpen] = useState<boolean>(false);
-  const [sopGenerator] = useSopGeneratorMutation();
-  const [responseData, setResponseData] = useState("");
+const FutureGoals = ({
+  onPrevious,
+  setData,
+  data,
+}: {
+  onPrevious: () => void;
+  setData: any;
+  data: any;
+}) => {
+  const [showSopEditor, setShowSopEditor] = useState(false);
 
   const formik = useFormik({
     initialValues: {
@@ -30,92 +23,30 @@ const FutureGoals = ({ onPrevious, setData, data }: { onPrevious: () => void; se
     validationSchema: Yup.object({
       careerGoal: Yup.string().required("This field is required"),
     }),
-    onSubmit: () => {
-      handleSubmitData();
+    onSubmit: (values) => {
+      // Update the data with form values
+      setData({ ...data, ...values });
+      // Navigate to the next step (if applicable)
+      setShowSopEditor(true);
     },
   });
 
-  const handleSubmitData = () => {
-    setData((prevData: any) => ({
-      ...prevData,
-      careerGoal: formik.values.careerGoal,
-    }));
-    handleSubmitSop();
-    handleDialogOpen();
-  };
-
-  const handleSubmitSop = () => {
-    const resultPrompt = `...`; // Prompt content truncated for brevity
-
-    sopGenerator({ data: resultPrompt })
-      .then((res) => {
-        setResponseData(res?.data?.data);
-      })
-      .catch((err) => {
-        console.error(err);
-      });
-  };
-
-  const handleDialogOpen = () => {
-    setIsDialogOpen(true);
-    setProgress(0);
-
-    const interval = setInterval(() => {
-      setProgress((prev) => {
-        if (prev >= 100) {
-          clearInterval(interval);
-          return 100;
-        }
-        return prev + 10;
-      });
-    }, 1000);
-  };
-
-  const downloadFile = (type: "doc" | "txt" | "pdf") => {
-    if (type === "pdf") {
-      const doc = new jsPDF({
-        orientation: "portrait",
-        unit: "pt",
-        format: "a4",
-      });
-
-      const lineHeight = 14;
-      const marginLeft = 40;
-      const marginRight = 40;
-      const pageWidth = doc.internal.pageSize.width;
-      const pageHeight = doc.internal.pageSize.height;
-      const maxLineWidth = pageWidth - marginLeft - marginRight;
-      let y = 60;
-
-      const contentLines = doc.splitTextToSize(responseData, maxLineWidth);
-
-      contentLines.forEach((line: any) => {
-        if (y + lineHeight > pageHeight - 40) {
-          doc.addPage();
-          y = 60;
-        }
-        doc.text(line, marginLeft, y);
-        y += lineHeight;
-      });
-
-      doc.save("Statement_of_Purpose.pdf");
-    } else {
-      const blob = new Blob([responseData], { type: "text/plain;charset=utf-8" });
-      const url = window.URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.setAttribute("download", `Statement_of_Purpose.${type}`);
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      window.URL.revokeObjectURL(url);
+  const handleShowResults = () => {
+    if (formik.isValid) {
+      formik.handleSubmit();
     }
   };
+
+  if (showSopEditor) {
+    return <SopEditor data={data} onBack={() => setShowSopEditor(false)} />;
+  }
 
   return (
     <div className="py-16 px-4 md:px-8">
       <div className="flex flex-col md:flex-row justify-center items-center gap-6 md:gap-24">
-        <h1 className="text-2xl md:text-4xl text-[#020238] font-bold">Future Goals</h1>
+        <h1 className="text-2xl md:text-4xl text-[#020238] font-bold">
+          Future Goals
+        </h1>
         <p className="text-[#DA00FF] text-sm md:text-base pt-3 font-semibold">
           Step 10 <span className="text-[#E6E6E6]">of 10</span>
         </p>
@@ -160,53 +91,14 @@ const FutureGoals = ({ onPrevious, setData, data }: { onPrevious: () => void; se
             <div className="text-gradient">Back</div>
           </button>
           <button
-            type="submit"
-            disabled={!formik.isValid || !formik.dirty}
-            className={`shin p-2 w-full md:w-[180px] rounded-10 text-white font-bold hover:scale-105 transition-custom md:order-2 order-1 ${
-              formik.isValid && formik.dirty ? "bg-custom-effect" : "bg-gray-300 cursor-not-allowed"
-            }`}
+            type="button"
+            className="p-2 w-full md:w-[180px] rounded-10 bg-custom-effect text-white font-bold hover:scale-105 transition-custom"
+            onClick={handleShowResults}
           >
             Show Results
           </button>
         </div>
       </form>
-      <Dialog open={isDialogOpen} onClose={() => setIsDialogOpen(false)}>
-        <DialogTitle>
-          Generating SOP
-          <IconButton
-            aria-label="close"
-            onClick={() => setIsDialogOpen(false)}
-            sx={{
-              position: "absolute",
-              right: 8,
-              top: 8,
-              color: (theme) => theme.palette.grey[500],
-            }}
-          >
-            <CloseIcon />
-          </IconButton>
-        </DialogTitle>
-        <DialogContent className="w-full max-w-[600px] h-auto md:h-[100px]">
-          {progress < 100 ? (
-            <>
-              <Typography>Generating your SOP document...</Typography>
-              <LinearProgress variant="determinate" value={progress} />
-              <Typography align="center" mt={2}>
-                {progress}%
-              </Typography>
-            </>
-          ) : (
-            <>
-              <Typography>Your SOP is ready for download!</Typography>
-              <div className="flex flex-col md:flex-row gap-2 py-4">
-                <Button onClick={() => downloadFile("doc")}>Download as DOC</Button>
-                <Button onClick={() => downloadFile("txt")}>Download as TXT</Button>
-                <Button onClick={() => downloadFile("pdf")}>Download as PDF</Button>
-              </div>
-            </>
-          )}
-        </DialogContent>
-      </Dialog>
     </div>
   );
 };

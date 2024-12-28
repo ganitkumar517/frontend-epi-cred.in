@@ -8,7 +8,6 @@ import toast from 'react-hot-toast';
 import Services from '../../../../components/services/common/Services';
 import ScholarshipCard from '../../../../components/services/scholarship/ScholarshipCard';
 import AboutScholarship from '@/components/services/scholarship/AboutScholarship';
-import ScholarshipTable from '@/components/services/scholarship/ScholarshipTable';
 import ScholarshipShowCard from '@/components/services/scholarship/ScholarshipShowCard';
 import scholarshipData from '../../../../constants/scholarshipsData.json'
 import { useParams } from 'next/navigation';
@@ -61,7 +60,7 @@ const page = () => {
                             <ScholarshipShowCard scholarships={scholarshipDetails} />
                         </div>
                         <AboutScholarship scholarships={scholarshipDetails} />
-                        <ScholarshipTable scholarships={scholarshipDetails} />
+                        
 
                         <FAQ topic='services/scholarship' />
                         <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Scholarship" isLoading={isLoading} />

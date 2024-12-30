@@ -1,0 +1,64 @@
+import React from 'react'
+import Step1 from '../../../public/explore-more/Step1.svg'
+import Step2 from '../../../public/explore-more/Step2.svg'
+import Step3 from '../../../public/explore-more/Step3.svg'
+import Step4 from '../../../public/explore-more/Step4.svg'
+import Step5 from '../../../public/explore-more/Step5.svg'
+import Image from 'next/image'
+
+export default function SpinContent() {
+    const rewardData = [
+        {
+            heading: "Reward Claim After Loan Disbursement:",
+            description: "Users will only receive their reward after the successful disbursement of their education loan. This ensures users complete the loan process to be eligible for the rewards.",
+            stepIcon: Step1
+        },
+        {
+            heading: "Single Reward Per Loan Disbursement:",
+            description: "Users can only claim one reward per loan disbursement. Even if they spin the wheel multiple times, only the first reward after each disbursement is valid.",
+            stepIcon: Step2
+        },
+        {
+            heading: "Spin Cooldown Period:",
+            description: "After each spin, users must wait 2 days before they can spin the wheel again.",
+            stepIcon: Step3
+        },
+        {
+            heading: "Unique Reward System:",
+            description: "Users cannot receive the same reward twice. If a user lands on a reward they have already received, they will automatically be re-spun to ensure a different reward.",
+            stepIcon: Step4
+        },
+        {
+            heading: "Referral Bonus:",
+            description: "Users who refer a friend to apply for a loan and get their loan successfully disbursed will earn an additional spin. This additional spin can only be used after the friend's loan.",
+            stepIcon: Step5
+        }
+    ];
+
+    return (
+        <div>
+            <div>
+                <h1 className='text-4xl font-bold text-gradient'> Spin the Wheel, Get the Reward </h1>
+            </div>
+            <div className='flex items-center gap-16'>
+                <div>
+
+                </div>
+                <div className='max-w-[600px]'>
+                    <p className='text-3xl text-[#02347D] font-bold text-center mb-11'>Terms and conditions:-</p>
+                    <div>
+                        {rewardData.map((item, index) => (
+                            <div key={index} className='flex items-center gap-6'>
+                                <Image src={item.stepIcon} alt='stepIcon' width={60} height={60} className='pb-7' />
+                                <div className='mb-6 flex flex-col gap-4'>
+                                    <h2 className=' text-[#3A3A3A] font-semibold'>{item.heading}</h2>
+                                    <p className='text-sm'>{item.description}</p>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </div>
+        </div>
+    )
+}

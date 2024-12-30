@@ -42,7 +42,7 @@ export default function SpinContent() {
                 <h1 className='text-4xl font-bold text-gradient text-center mb-16'> Spin the Wheel, Get the Reward </h1>
             </div>
             <div className='flex items-center gap-16'>
-                <div className='scale-75'>
+                <div className='scale-90'>
                     <Spinner />
                 </div>
                 <div className='max-w-[600px]'>

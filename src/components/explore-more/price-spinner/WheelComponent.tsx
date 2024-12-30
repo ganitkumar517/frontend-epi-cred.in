@@ -220,7 +220,7 @@ const WheelComponent: React.FC<WheelComponentProps> = ({
     };
 
     return (
-        <div style={{ position: 'relative' }}>
+        <div style={{ position: 'relative', transform: 'rotate(-1.5deg)' }}>
             <Image
                 src={tagSvg}
                 alt="Tag"

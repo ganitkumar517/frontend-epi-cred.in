@@ -78,21 +78,21 @@ const Spinner: React.FC = () => {
                         <div className="text-center flex justify-between flex-col h-full">
                             {show === 'Better luck next time' ? (
                                 <h2 className="font-bold text-lg text-black">
-                                    !!!!!!!!!!!!!!
+                                    Better luck next time! Don't give up, keep trying!
                                 </h2>
                             ) : (
                                 <h2 className="font-bold text-lg text-black">
                                     CONGRATULATIONS!!! YOU HAVE WON!!!
                                 </h2>
                             )}
-                            <p className="text-4xl font-bold text-black text-center">{show}</p>
+                            <p className="text-xl font-bold text-black text-center">{show}</p>
                             <div className="">
-                                <Button
-                                    className=" bg-primary-300 py-4 w-full rounded-10 text-black font-bold text-xl hover:bg-blue-500"
+                                <button
+                                    className='bg-custom-effect text-white py-3 px-6 w-full rounded-lg font-bold' color="primary"
                                     onClick={() => setShow(false)}
                                 >
                                     OK
-                                </Button>
+                                </button>
                             </div>
                         </div>
                     </DialogContentText>

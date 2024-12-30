@@ -1,10 +1,22 @@
 'use client'
 import React, { useEffect, useState, useRef } from "react";
-import playSvg from '../../../public/price-spinner/PlayIcon.svg';
-import tagSvg from '../../../public/price-spinner/TagNavigator.svg';
+import playSvg from '../../../../public/price-spinner/PlayIcon.svg';
+import tagSvg from '../../../../public/price-spinner/TagNavigator.svg';
 import Image from "next/image";
 
-const WheelComponent = ({
+interface WheelComponentProps {
+    segments: string[];
+    segColors: [string, string][];
+    winningSegment: string;
+    onFinished: (segment: string) => void;
+    primaryColor?: string;
+    contrastColor?: string[];
+    buttonText: string;
+    isOnlyOnce: boolean;
+    textColor?: string[];
+}
+
+const WheelComponent: React.FC<WheelComponentProps> = ({
     segments,
     segColors,
     winningSegment,
@@ -18,9 +30,9 @@ const WheelComponent = ({
     let currentSegment = "";
     let isStarted = false;
     const [isFinished, setFinished] = useState(false);
-    const canvasRef = useRef(null);
-    const [canvasContext, setCanvasContext] = useState(null);
-    let timerHandle = 0;
+    const canvasRef = useRef<HTMLCanvasElement | null>(null);
+    const [canvasContext, setCanvasContext] = useState<CanvasRenderingContext2D | null>(null);
+    let timerHandle: NodeJS.Timeout | undefined = undefined;
     const timerDelay = segments.length;
     let angleCurrent = 0;
     let angleDelta = 0;
@@ -51,14 +63,11 @@ const WheelComponent = ({
 
         if (navigator.appVersion.indexOf("MSIE") !== -1) {
             canvas = document.createElement("canvas");
-            canvas.setAttribute("width", 1000);
-            canvas.setAttribute("height", 600);
+            canvas.setAttribute("width", String(1000));
+            canvas.setAttribute("height", String(600));
             canvas.setAttribute("id", "canvas");
-            document.getElementById("wheel").appendChild(canvas);
+            document.getElementById("wheel")?.appendChild(canvas);
         }
-
-        // Adding click event listener to the canvas
-        // canvas.addEventListener("click", spin, false);
 
         const context = canvas.getContext("2d");
         setCanvasContext(context);
@@ -72,7 +81,7 @@ const WheelComponent = ({
         if (isStarted && isOnlyOnce) return;
 
         isStarted = true;
-        if (timerHandle === 0) {
+        if (timerHandle === undefined) {
             spinStart = new Date().getTime();
             maxSpeed = Math.PI / segments.length;
             frames = 0;
@@ -114,7 +123,7 @@ const WheelComponent = ({
             setFinished(true);
             onFinished(currentSegment);
             clearInterval(timerHandle);
-            timerHandle = 0;
+            timerHandle = undefined;
             angleDelta = 0;
             setTimeout(() => {
                 isStarted = false; // Reset isStarted after a short delay
@@ -122,7 +131,7 @@ const WheelComponent = ({
         }
     };
 
-    const wheelDraw = (ctx) => {
+    const wheelDraw = (ctx: CanvasRenderingContext2D) => {
         clear(ctx);
         drawWheel(ctx);
         drawNeedle(ctx);
@@ -137,7 +146,7 @@ const WheelComponent = ({
         drawNeedle(ctx);
     };
 
-    const drawSegment = (ctx, key, lastAngle, angle) => {
+    const drawSegment = (ctx: CanvasRenderingContext2D, key: number, lastAngle: number, angle: number) => {
         const value = segments[key];
         ctx.save();
         ctx.beginPath();
@@ -162,7 +171,7 @@ const WheelComponent = ({
         ctx.restore();
     };
 
-    const drawWheel = (ctx) => {
+    const drawWheel = (ctx: CanvasRenderingContext2D) => {
         let lastAngle = angleCurrent;
         const len = segments.length;
         const PI2 = Math.PI * 2;
@@ -181,7 +190,7 @@ const WheelComponent = ({
         ctx.arc(centerX, centerY, 40, 0, PI2, false);
         ctx.closePath();
         ctx.fillStyle = "#4459CC";
-        ctx.strokeStyle = contrastColor || "white";
+        ctx.strokeStyle = "white";
         ctx.fill();
 
         ctx.beginPath();
@@ -199,14 +208,14 @@ const WheelComponent = ({
         ctx.stroke();
     };
 
-    const drawNeedle = (ctx) => {
+    const drawNeedle = (ctx: CanvasRenderingContext2D) => {
         const change = angleCurrent + Math.PI / 2;
         let i = segments.length - Math.floor((change / (Math.PI * 2)) * segments.length) - 1;
         if (i < 0) i = i + segments.length;
         currentSegment = segments[i];
     };
 
-    const clear = (ctx) => {
+    const clear = (ctx: CanvasRenderingContext2D) => {
         ctx.clearRect(0, 0, 1000, 500);
     };
 

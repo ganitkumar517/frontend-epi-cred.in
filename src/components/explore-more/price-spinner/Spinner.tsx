@@ -67,7 +67,7 @@ const Spinner: React.FC = () => {
                 isOnlyOnce={false}
             />
             <Dialog
-                open={show}
+                open={!!show}
                 onClose={() => setShow(false)}
                 aria-labelledby="alert-dialog-title"
                 aria-describedby="alert-dialog-description"

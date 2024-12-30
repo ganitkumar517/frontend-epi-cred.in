@@ -5,6 +5,7 @@ import Step3 from '../../../public/explore-more/Step3.svg'
 import Step4 from '../../../public/explore-more/Step4.svg'
 import Step5 from '../../../public/explore-more/Step5.svg'
 import Image from 'next/image'
+import Spinner from './price-spinner/Spinner'
 
 export default function SpinContent() {
     const rewardData = [
@@ -36,13 +37,13 @@ export default function SpinContent() {
     ];
 
     return (
-        <div>
-            <div>
-                <h1 className='text-4xl font-bold text-gradient'> Spin the Wheel, Get the Reward </h1>
+        <div className='py-16'>
+            <div className=''>
+                <h1 className='text-4xl font-bold text-gradient text-center mb-16'> Spin the Wheel, Get the Reward </h1>
             </div>
             <div className='flex items-center gap-16'>
-                <div>
-
+                <div className='scale-75'>
+                    <Spinner />
                 </div>
                 <div className='max-w-[600px]'>
                     <p className='text-3xl text-[#02347D] font-bold text-center mb-11'>Terms and conditions:-</p>

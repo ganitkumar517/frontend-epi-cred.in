@@ -58,7 +58,7 @@ export default function RootLayout({
           {/* WhatsApp Floating Icon */}
           <button
             onClick={handleWhatsAppClick}
-            className="fixed bottom-4 right-4 animate-bounce-3s w-[64px] h-[64px] bg-green-500 rounded-full p-3 shadow-lg hover:bg-green-600 transition-all"
+            className="fixed bottom-4 right-4 animate-bounce-3s w-[48px] h-[48px] bg-green-500 rounded-full p-1 shadow-lg hover:bg-green-600 transition-all"
             aria-label="Chat on WhatsApp"
           >
             <div className="text-white ">

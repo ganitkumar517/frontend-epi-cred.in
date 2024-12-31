@@ -128,7 +128,7 @@ const OurTools: React.FC = () => {
                         </div>
                     </div>
                     <div className='border  '>
-                        <Image src={ToolScreenShot} alt="screen-shot" />
+                        <Image src={selectedToolData.screenshotImage} alt="screen-shot" width={590} height={460}/>
                     </div>
                 </div>
                 <div className='xl:hidden lg:hidden'>

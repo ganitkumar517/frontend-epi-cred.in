@@ -14,6 +14,7 @@ import "react-quill/dist/quill.snow.css";
 const SopEditor = ({ onBack, data }: { onBack: () => void; data: any }) => {
   const [sopText, setSopText] = useState<string>("");
   const [downloadFormat, setDownloadFormat] = useState<"txt" | "pdf" | "doc">("txt");
+  const [fontFamily, setFontFamily] = useState<string>("Helvetica");
   const [sopGenerator] = useSopGeneratorMutation();
   const [loading, setLoading] = useState<boolean>(false);
 
@@ -95,11 +96,13 @@ What are your career goals after completing this program? ${data.careerGoal || "
   }, [sopGenerator]);
 
 
-
   const downloadFile = (type: "txt" | "pdf" | "doc") => {
-    const plainText = convert(sopText, {
-      wordwrap: 130
+    const sopContent=sopText.replace(/#/g, "")
+    const plainText = convert(sopContent, {
+      wordwrap: 100,
     });
+
+    const heading = "Statement of Purpose";
 
     if (type === "pdf") {
       const doc = new jsPDF({
@@ -108,13 +111,18 @@ What are your career goals after completing this program? ${data.careerGoal || "
         format: "a4",
       });
 
-      const lineHeight = 14;
+      doc.setFont(fontFamily);
+      doc.setFontSize(16);
+      doc.text(heading, 40, 40); 
+      doc.setFontSize(12);
+
+      const lineHeight = 20; 
       const marginLeft = 40;
       const marginRight = 40;
       const pageWidth = doc.internal.pageSize.width;
       const pageHeight = doc.internal.pageSize.height;
       const maxLineWidth = pageWidth - marginLeft - marginRight;
-      let y = 60;
+      let y = 80;
 
       const contentLines = doc.splitTextToSize(plainText, maxLineWidth);
 
@@ -129,7 +137,7 @@ What are your career goals after completing this program? ${data.careerGoal || "
 
       doc.save("Statement_of_Purpose.pdf");
     } else if (type === "doc") {
-      const blob = new Blob([plainText], { type: "application/msword;charset=utf-8" });
+      const blob = new Blob([`${heading}\n\n${plainText}`], { type: "application/msword;charset=utf-8" });
       const url = window.URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
@@ -139,7 +147,7 @@ What are your career goals after completing this program? ${data.careerGoal || "
       document.body.removeChild(link);
       window.URL.revokeObjectURL(url);
     } else {
-      const blob = new Blob([plainText], { type: "text/plain;charset=utf-8" });
+      const blob = new Blob([`${heading}\n\n${plainText}`], { type: "text/plain;charset=utf-8" });
       const url = window.URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
@@ -150,7 +158,7 @@ What are your career goals after completing this program? ${data.careerGoal || "
       window.URL.revokeObjectURL(url);
     }
   };
-
+ 
   return (
     <div className="p-4 flex flex-col ">
       <Typography variant="h5" gutterBottom>
@@ -160,15 +168,23 @@ What are your career goals after completing this program? ${data.careerGoal || "
         <CircularProgress className="ml-16" />
       ) : (
         <>
-          <div className="">
+          <div className="flex gap-5 mb-5">
             <Select
               value={downloadFormat}
               onChange={(e) => setDownloadFormat(e.target.value as "txt" | "pdf" | "doc")}
-              className="mb-4"
+              className=" "
             >
               <MenuItem value="txt">Download as TXT</MenuItem>
               <MenuItem value="pdf">Download as PDF</MenuItem>
               <MenuItem value="doc">Download as DOC</MenuItem>
+            </Select>
+            <Select
+              value={fontFamily}
+              onChange={(e) => setFontFamily(e.target.value)}
+            >
+              <MenuItem value="Helvetica">Font Helvetica</MenuItem>
+              <MenuItem value="Times">Font Times New Roman</MenuItem>
+              <MenuItem value="Courier">Courier</MenuItem>
             </Select>
 
           </div>

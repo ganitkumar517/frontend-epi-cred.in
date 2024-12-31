@@ -404,14 +404,15 @@ const Footer = () => {
             Our Loan Partners
           </Typography>
           {footerData.loanPartners.map((item, index) => (
-            <Typography
-              key={index}
-              className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-              onClick={() => router.push(`bank?name=${item.split(' ').join('-').toLowerCase()}`)}
-            >
-              {item}
-            </Typography>
-          ))}
+  <Typography
+    key={index}
+    className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
+    onClick={() => router.push(`/bank?name=${item.split(' ').join('-').toLowerCase()}`)}
+  >
+    {item}
+  </Typography>
+))}
+
         </Grid>
         <Grid item xs={12} className='  ' sm={6} md={3}>
           <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
@@ -421,7 +422,7 @@ const Footer = () => {
             <Typography
               key={index}
               className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-              onClick={() => navigateTo(item)}
+              onClick={() =>  router.push(`/services/scholarships/${item.split(' ').join('-').toLowerCase()}`)}
             >
               {item}
             </Typography>
@@ -435,7 +436,7 @@ const Footer = () => {
             <Typography
               key={index}
               className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-              onClick={() => router.push(`country-page?name=${item.split(' ').join('-').toLowerCase()}`)}
+              onClick={() => router.push(`/country-page?name=${item.split(' ').join('-').toLowerCase()}`)}
             >
               {item}
             </Typography>

@@ -7,10 +7,17 @@ import DialogContentText from '@mui/material/DialogContentText';
 import "./styles.css";
 import Confetti from "react-confetti";
 import { Button } from "@mui/material";
+import ClaimFormDialog from "../ClaimFormDialog";
 
 const Spinner: React.FC = () => {
     const [portal, setPortal] = useState(false);
     const [show, setShow] = useState<string | false>(false);
+    const [dialogOpen, setDialogOpen] = useState<boolean | false>(false);
+
+    const claimPrice = () => {
+        setShow(false)
+        setDialogOpen(true)
+    }
 
     const segments = [
         'Better luck next time',
@@ -66,6 +73,7 @@ const Spinner: React.FC = () => {
                 buttonText="Play"
                 isOnlyOnce={false}
             />
+            <ClaimFormDialog isShow={dialogOpen} />
             <Dialog
                 open={!!show}
                 onClose={() => setShow(false)}
@@ -87,12 +95,21 @@ const Spinner: React.FC = () => {
                             )}
                             <p className="text-xl font-bold text-black text-center">{show}</p>
                             <div className="">
-                                <button
-                                    className='bg-custom-effect text-white py-3 px-6 w-full rounded-lg font-bold' color="primary"
-                                    onClick={() => setShow(false)}
-                                >
-                                    OK
-                                </button>
+                                {show && show === 'Better luck next time' ? (
+                                    <button
+                                        className='bg-custom-effect text-white py-3 px-6 w-full rounded-lg font-bold' color="primary"
+                                        onClick={() => setShow(false)}
+                                    >
+                                        OK
+                                    </button>
+                                ) : (
+                                    <button
+                                        className='bg-custom-effect text-white py-3 px-6 w-full rounded-lg font-bold  hover:scale-105 transition-custom' color="primary"
+                                        onClick={claimPrice}
+                                    >
+                                        Claim
+                                    </button>
+                                )}
                             </div>
                         </div>
                     </DialogContentText>

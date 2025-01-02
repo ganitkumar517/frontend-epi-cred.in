@@ -9,15 +9,25 @@ import ContactFormDialog from '../common/ContactFormDialog';
 export default function LandingPage() {
 
   const buttonRef = useRef<HTMLButtonElement | null>(null); // Create a ref for the button
+  const [hasClicked, setHasClicked] = useState(false); // State to track if button has been clicked
 
   useEffect(() => {
     const handleUserActivity = () => {
-
       clearTimeout(timeoutId); // Clear the timeout on user activity
-      timeoutId = setTimeout(() => { handleButtonClick() }, 10000); // Set timeout for 5 seconds
+      timeoutId = setTimeout(() => {
+        if (!hasClicked) { // Only run handleButtonClick if it hasn't been clicked yet
+          handleButtonClick();
+          setHasClicked(true); // Set to true after first click
+        }
+      }, 5000); // Set timeout for 10 seconds
     };
 
-    let timeoutId = setTimeout(() => { handleButtonClick() }, 10000); // Initial timeout
+    let timeoutId = setTimeout(() => {
+      if (!hasClicked) { // Only run handleButtonClick if it hasn't been clicked yet
+        handleButtonClick();
+        setHasClicked(true); // Set to true after first click
+      }
+    }, 5000); // Initial timeout
 
     window.addEventListener('click', handleUserActivity);
     window.addEventListener('keypress', handleUserActivity);
@@ -31,7 +41,7 @@ export default function LandingPage() {
       window.removeEventListener('mousemove', handleUserActivity);
       window.removeEventListener('scroll', handleUserActivity);
     };
-  }, []);
+  }, [hasClicked]);
 
   const handleButtonClick = () => {
     if (buttonRef.current) {

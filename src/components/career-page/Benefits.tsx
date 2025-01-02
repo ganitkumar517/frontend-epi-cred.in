@@ -9,13 +9,13 @@ import Upgrade from'../../../public/career-page/upgrade.svg'
 
 const Benefits = () => {
   return (
-    <div className='flex  items-start py-36'>
-      <div className='px-20 flex flex-col gap-5'>
+    <div className='flex flex-col lg:flex-row  items-start sm:py-36 py-12'>
+      <div className='sm:px-20 px-10 flex flex-col gap-5'>
         <p className='text-xl text-[#DA00FF] font-bold '>BENEFITS</p>
-         <h1 className='text-4xl text-[#02347D] font-bold'>Why you Should Join Our Awesome Team</h1>
+         <h1 className='sm:text-4xl text-2xl text-[#02347D] font-bold'>Why you Should Join Our Awesome Team</h1>
          <p className='text-sm text-[#3A3A3A] '>We want to feel like home when you are working at <span className='font-bold text-gradient'>EpiCred</span> & for that we have curated a great set of benefits for you.It all starts with the free lunch!</p>
       </div>
-      <div className='flex gap-7'>
+      <div className='flex flex-col sm:flex-row gap-7 sm:px-20 px-10 lg:px-0 pt-10 lg:pt-0'>
         <div className='flex flex-col gap-8'>
         <div className='space-y-4'>
        <Image width={74} src={Team} height={74} alt='team' className=''/>

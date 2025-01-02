@@ -29,7 +29,34 @@ export const homeApi = createApi({
               body,
             }),
           }),    
+          createCareer: builder.mutation({
+            query: (body) => ({
+              method: "post",
+              url: "/career/create-career",
+              body,
+            }),
+          }),    
+          SubmitApplication: builder.mutation({
+            query: (body) => ({
+              method: "post",
+              url: "/career/submit-application",
+              body,
+            }),
+          }),    
+          getAllJobs: builder.query({
+            query: () => ({
+              method: "get",
+              url: "/career/get-all-jobs",
+            }),
+          }),    
+          getJobsById: builder.query({
+            query: (params) => ({
+              method: "get",
+              url: "/career/get-job-detailbyid",
+              params,
+            }),
+          }),    
     }),
 });
 
-export const { useGetAllTestimonialsQuery,useContactFormMutation, useGetFaqsMutation } = homeApi;
+export const { useGetAllTestimonialsQuery,useContactFormMutation, useGetFaqsMutation , useGetAllJobsQuery , useSubmitApplicationMutation, useCreateCareerMutation , useGetJobsByIdQuery } = homeApi;

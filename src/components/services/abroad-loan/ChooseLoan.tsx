@@ -34,7 +34,7 @@ const ChooseLoan: React.FC<ChooseProps> = ({ cardData, heading, paragraph, highl
             <p className='text-lg sm:text-xl text-[#a16b00] text-center py-3 font-semibold'>
               {card.title}
             </p>
-            <p className='text-sm sm:text-base text-[#757575] text-center py-2'>
+            <p className='text-sm sm:text-sm text-justify text-[#757575] py-2'>
               {card.description}
             </p>
           </div>

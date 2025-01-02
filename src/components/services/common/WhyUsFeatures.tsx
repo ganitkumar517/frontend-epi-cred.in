@@ -18,7 +18,7 @@ interface ChooseProps {
 const WhyUsFeatures: React.FC<ChooseProps> = ({ cardData, heading, paragraph, highlight }) => {
   return (
     <div className='flex flex-col justify-center items-center pt-8 px-4 md:px-8'>
-      <h1 className='text-2xl md:text-3xl text-[#3A3A3A] py-4 font-bold text-center'>
+      <h1 className='text-2xl md:text-4xl text-[#3A3A3A] py-4 font-bold text-center'>
         {heading} <span className='text-gradient'>{highlight}</span>
       </h1>
       <p className='text-base md:text-xl text-[#3A3A3A] text-center px-4 md:px-36'>
@@ -34,7 +34,7 @@ const WhyUsFeatures: React.FC<ChooseProps> = ({ cardData, heading, paragraph, hi
             <p className='text-base text-[#02347D] text-center py-4 font-semibold'>
               {card.title}
             </p>
-            <p className='text-sm text-[#c605e7] text-justify px-2 '>
+            <p className='text-sm text-[#c605e7] h-16 text-justify px-2 '>
               {card.description}
             </p>
           </div>

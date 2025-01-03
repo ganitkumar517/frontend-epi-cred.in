@@ -7,7 +7,6 @@ import WhyUsSimCard from './WhyUsSimCard';
 import HowItWorks from './HowItWorks';
 import OurPartners from './OurPartners';
 import Services from '../common/Services';
-import Review from '../common/Review';
 import FAQ from '@/components/home/FAQ';
 import Footer from '@/components/common/Footer';
 import { useApplyServicesMutation } from '@/store/api/servicesApi';
@@ -54,14 +53,13 @@ const page = () => {
           <History
             heading="Choose the Best SIM Card for Your "
             highlight="Global Studies"
-            description1="Traveling abroad? Stay connected with our most affordable and reliable international SIM cards designed specifically for Indian students planning to study abroad. We offer a range of options to suit needs of every student. Enjoy seamless communication, internet access, and affordable rates across the globe through EpiCred."
-            description2=" "
+            description1="Stay Connected Anywhere, Anytime with Student-Friendly Plans"
+            description2="Traveling abroad? Stay connected with our most affordable and reliable international SIM cards designed specifically for Indian students planning to study abroad. We offer a range of options to suit needs of every student. Enjoy seamless communication, internet access, and affordable rates across the globe through EpiCred."
           />
           <WhyUsSimCard />
           <HowItWorks />
           <OurPartners />
           <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="International Sim Card!" isLoading={isLoading} />
-          <Review />
           <FAQ topic='services/international-sim-card' />
         </div>
         <Footer />

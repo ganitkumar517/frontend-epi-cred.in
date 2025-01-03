@@ -10,7 +10,7 @@ const cardData = [
       id: 'panel1',
       title: 'Wide Selection of Lenders',
       imageSrc: Selection, 
-      description: 'Access a diverse range of loan options from top banks and financial institutions all in one place. Compare features and benefits to make an informed choice.'
+      description: 'Access a diverse range of loan options from top banks and financial institutions all in one place.'
     },
     {
       id: 'panel2',
@@ -38,7 +38,7 @@ const WhyChooseDomestic = () => {
       <WhyUsFeatures 
         heading="Why Choose Epicred for  " 
         highlight="Domestic Education Loans?"
-        paragraph=""
+        paragraph="Empowering Your Education, Right Here at Home"
         cardData={cardData} 
       />
     </div>

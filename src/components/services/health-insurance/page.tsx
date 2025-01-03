@@ -4,7 +4,6 @@ import Banner from '../../../components/common/Banner';
 import Nav from '@/components/common/Nav';
 import InsuranceComparisonTable from './InsuranceComparisonTable';
 import Services from '../common/Services';
-import Review from '../common/Review';
 import FAQ from '@/components/home/FAQ';
 import Footer from '@/components/common/Footer';
 import Compare from './Compare';
@@ -53,7 +52,6 @@ const page = () => {
 
 
                     <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Health Insurance!" isLoading={isLoading} />
-                    <Review />
                     <FAQ topic='services/health-insurance' />
                 </div>
                 <Footer />

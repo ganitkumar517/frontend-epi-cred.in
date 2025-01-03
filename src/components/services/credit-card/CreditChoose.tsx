@@ -34,7 +34,7 @@ const CreditChoose = () => {
       <Choose 
         heading="Why Choose" 
         highlight="EpiCred?"
-        paragraph="EpiCred makes it simple for students from India who are planning to study in U.S. to get a credit card, even without a U.S. credit history. Here’s why EpiCred is the best choice:"
+        paragraph="Simplifying U.S. Credit Cards for Indian Students Abroad"  
         cardData={cardData} 
       />
     </div>

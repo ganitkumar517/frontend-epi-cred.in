@@ -53,7 +53,7 @@ const page = () => {
           <History
             heading="What We  "
             highlight="Do?"
-            description1="We Compare, You Choose"
+            description1="Bringing Global Education Within Reach"
             description2="As an education loan marketplace, we bring you the best education loan offers from leading banks, NBFCs and international lenders. Whether you're planning to study in India or abroad, find the loan that fits your needs. "
           />
           <HowItWorks />

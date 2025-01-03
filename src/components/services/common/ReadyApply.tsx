@@ -3,7 +3,7 @@ import React from 'react'
 const ReadyApply = () => {
   return (
     <div className='flex flex-col justify-center items-center py-16 px-4 md:px-8'>
-      <h1 className='text-2xl sm:text-3xl md:text-4xl text-[#3A3A3A] font-bold text-center'>
+      <h1 className='text-2xl  md:text-3xl text-[#3A3A3A] font-bold text-center'>
         Ready To <span className='text-gradient'>Apply?</span>
       </h1>
       <p className='text-base sm:text-lg md:text-xl text-[#3A3A3A] pt-3 text-center px-6 sm:px-12 md:px-36'>

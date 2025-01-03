@@ -7,50 +7,51 @@ import 'react-alice-carousel/lib/alice-carousel.css';
 
 const Review = () => {
 
-    const cardsData = [
+    const cardsData =[
         {
             id: 1,
-            description: "The SIM card worked flawlessly during my semester abroad. The loan process was straightforward, though interest rates were a bit high. Overall, a reliable service for students.",
+            description: "Epicred helped me find the best forex card with zero hassle. The process was smooth, and I felt secure using it while studying in the UK. Highly recommend!",
             profilePic: Review1,
-            name: "John Doe",
-            designation: "Software Engineer",
+            name: "Vishal Sharma",
+            designation: "Studying in the UK",
         },
         {
             id: 2,
-            description: "The SIM card worked flawlessly during my semester abroad. The loan process was straightforward, though interest rates were a bit high. Overall, a reliable service for students.",
+            description: "I got my forex card through Epicred, and it's been great for managing expenses abroad. The service was quick, and customer support was very helpful.",
             profilePic: Review2,
-            name: "Jane Smith",
-            designation: "Product Manager",
+            name: "Ravi Kumar",
+            designation: "Studying in Australia",
         },
         {
             id: 3,
-            description: "The SIM card worked flawlessly during my semester abroad. The loan process was straightforward, though interest rates were a bit high. Overall, a reliable service for students.",
+            description: "Epicred made it easy for me to get a forex card with great benefits. The process was clear, and now I can focus on my studies without worrying about payments.",
             profilePic: Review1,
-            name: "Alice Brown",
-            designation: "UX Designer",
+            name: "Amit Verma",
+            designation: "Studying in Canada",
         },
         {
             id: 4,
-            description: "The SIM card worked flawlessly during my semester abroad. The loan process was straightforward, though interest rates were a bit high. Overall, a reliable service for students.",
+            description: "Thanks to Epicred, I found the perfect forex card for my study abroad experience. The process was simple, and it helped me save money on currency exchange.",
             profilePic: Review2,
-            name: "Bob Martin",
-            designation: "Data Scientist",
+            name: "Priya Desai",
+            designation: "Studying in Germany",
         },
         {
             id: 5,
-            description: "The SIM card worked flawlessly during my semester abroad. The loan process was straightforward, though interest rates were a bit high. Overall, a reliable service for students.",
+            description: "I couldn't have asked for a smoother forex card experience. Epicred guided me through the entire process, making sure I got the best rates for my time in the US.",
             profilePic: Review1,
-            name: "Charlie Adams",
-            designation: "DevOps Engineer",
+            name: "Anjali Patel",
+            designation: "Studying in the USA",
         },
         {
             id: 6,
-            description: "The SIM card worked flawlessly during my semester abroad. The loan process was straightforward, though interest rates were a bit high. Overall, a reliable service for students.",
+            description: "Epicred’s forex card made my stay in Australia much easier. I could access funds in multiple currencies without any issues, making my life as a student more manageable.",
             profilePic: Review2,
-            name: "Eve Turner",
-            designation: "Marketing Manager",
+            name: "Neha Reddy",
+            designation: "Studying in Australia",
         },
     ];
+    ;
 
     const renderCard = (card: any, index: number) => (
         <div
@@ -82,7 +83,8 @@ const Review = () => {
 
     return (
         <div className='flex flex-col justify-center items-center pt-8 px-4'>
-            <h1 className='text-3xl text-gradient py-4 font-bold text-center'>Review</h1>
+            <h1 className='text-3xl text-gradient py-4 font-bold text-center'>Reviews</h1>
+            <p className='md:text-xl text-base text-[#3A3A3A]  text-center'>Hear from Our Satisfied Students Who Trusted EpiCred for Their  Needs</p>
             <div className="hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 pt-6">
                 {cardsData.map((card, index) => (
                     <div

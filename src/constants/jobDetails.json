@@ -1,0 +1,84 @@
+[
+    {
+      "id": "wordpress-developer",
+      "title": "WordPress Developer",
+      "location": "Gurgaon, Haryana | Technology",
+      "headers": [
+        {
+          "heading": "Who are we looking for?",
+          "points": [
+            "A passionate developer with problem-solving skills.",
+            "Experience in WordPress and PHP development.",
+            "A team player with strong communication skills."
+          ]
+        },
+        {
+          "heading": "What you will be doing?",
+          "points": [
+            "Develop and maintain WordPress websites.",
+            "Collaborate with cross-functional teams to deliver new features.",
+            "Write clean, efficient, and well-documented code."
+          ]
+        },
+        {
+          "heading": "Bonus Points",
+          "points": [
+            "Experience with WooCommerce.",
+            "Contributions to WordPress plugins or themes.",
+            "Knowledge of JavaScript and React."
+          ]
+        },
+        {
+          "heading": "Salary",
+          "points": ["Competitive salary based on experience."]
+        }
+      ]
+    },
+    {
+      "id": "JavaScript-developer",
+      "title": "JavaScript Developer",
+      "location": "Gurgaon, Haryana | Technology",
+      "headers": [
+        {
+          "heading": "Who are we looking for?",
+          "points": [
+            "A JavaScript expert with a deep understanding of web technologies.",
+            "Experience with modern frameworks like React or Vue.",
+            "Strong problem-solving and debugging skills."
+          ]
+        },
+        {
+          "heading": "What you will be doing?",
+          "points": [
+            "Build dynamic web applications.",
+            "Optimize performance and user experience.",
+            "Collaborate with designers and backend developers."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "technical-support",
+      "title": "Technical Support",
+      "location": "Remote | Support",
+      "headers": [
+        {
+          "heading": "Who are we looking for?",
+          "points": [
+            "An empathetic communicator with a technical background.",
+            "Experience with customer support tools and processes.",
+            "Ability to troubleshoot and resolve issues effectively."
+          ]
+        },
+        {
+          "heading": "What you will be doing?",
+          "points": [
+            "Provide top-notch technical support to customers.",
+            "Document and escalate issues as needed.",
+            "Contribute to a knowledge base of common issues."
+          ]
+        }
+      ]
+    }
+  ]
+  

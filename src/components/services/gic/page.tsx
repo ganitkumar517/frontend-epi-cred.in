@@ -53,8 +53,8 @@ const page = () => {
                     <History
                         heading="What is "
                         highlight="GIC?"
-                        description1="A GIC (Guaranteed Investment Certificate) is a financial instrument required by Canadian immigration authorities to prove sufficient funds for your studies. We help Indian students secure their GICs quickly and easily. Get expert advice, fast processing, and comprehensive support throughout the application process."
-                        description2="Apply now and start your Canadian adventure"
+                        description1="Your Path to Financial Security in Canada"  
+                        description2="A GIC (Guaranteed Investment Certificate) is a financial instrument required by Canadian immigration authorities to prove sufficient funds for your studies. We help Indian students secure their GICs quickly and easily. Get expert advice, fast processing, and comprehensive support throughout the application process.Apply now and start your Canadian adventure."
                     />
                     <WhyUsGic />
                     <StepGic />

@@ -54,14 +54,14 @@ export default function page() {
                     <History
                         heading="Gateway to "
                         highlight="Hassle-free banking"
-                        description1="A bank account in the UK is a safe place where you can store your money. It allows you to deposit money, withdraw cash, and manage your finances easily. There are different types of bank accounts, like current accounts for everyday transactions and savings accounts for saving money. With EpiCred, you can open a bank account while you are still in India. This way, you will be ready to use your money as soon as you arrive in the UK."
-                        description2=" "
+                        description1="Simplify Money Management During Your UK Journey"
+                        description2="A bank account in the UK is a safe place where you can store your money. It allows you to deposit money, withdraw cash, and manage your finances easily. There are different types of bank accounts, like current accounts for everyday transactions and savings accounts for saving money. With EpiCred, you can open a bank account while you are still in India. This way, you will be ready to use your money as soon as you arrive in the UK. "
                     />
                     <History
                         heading="Why Do You Need a "
                         highlight="Bank Account?"
-                        description1="Having a bank account is very important. It helps you manage your money easily. You can pay for things, receive money, and send money home without any hassle. With a bank account, you can apply for loans, mortgages, and other financial products, which can help you achieve your goals. Plus, you can do all of this online!"
-                        description2=" "
+                        description1="Secure, Manage, and Access Funds Effortlessly in the UK"
+                        description2="Having a bank account is very important. It helps you manage your money easily. You can pay for things, receive money, and send money home without any hassle. With a bank account, you can apply for loans, mortgages, and other financial products, which can help you achieve your goals. Plus, you can do all of this online! "
                     />
                     <OpenAccount />
                     <WhatNeed />

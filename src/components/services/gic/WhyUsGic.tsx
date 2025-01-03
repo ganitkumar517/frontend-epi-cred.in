@@ -46,6 +46,7 @@ const WhyUsGic = () => {
       <WhyUs
       heading="Why " 
       highlight="Us?"
+      description1=" Trusted Support for a Smooth GIC Application Process  "
       processData={processData} />
     </div>
   )

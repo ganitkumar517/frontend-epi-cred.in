@@ -83,7 +83,7 @@ const MobileCalculatorDialogue: React.FC<MobileCalculatorDialogueProps> = ({
         >
           <div className="flex sm:gap-9 gap-3">
 
-            <div className="flex sm:p-2 p-5 rounded-lg items-center h-[55px] whitespace-nowrap sm:gap-4 gap-2 bg-[#E6E6E6] text-[#3A3A3A]">
+            <div className="flex xs:p-2 p-6 rounded-lg items-center h-[55px]  text-start  sm:gap-4 gap-2 bg-[#E6E6E6] text-[#3A3A3A]">
               <img
                 src={costData?.flagURL || "/services/indian-flag.svg "}
                 alt=" Icon"
@@ -92,8 +92,8 @@ const MobileCalculatorDialogue: React.FC<MobileCalculatorDialogueProps> = ({
 
               />
               {/* <span className="sm:text-lg text-sm">{costData?.countryName}</span> */}
-              <div className="text-left  sm:pt-1">
-                <span className="font-bold sm:text-lg text-sm">
+              <div className="  sm:pt-1 pr-2">
+                <span className="font-bold sm:text-lg text-sm whitespace-nowrap">
                   {costData?.symbol || "$"}  {costData?.totalCost || "0"}
                 </span>
               </div>

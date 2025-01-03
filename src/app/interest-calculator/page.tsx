@@ -14,6 +14,7 @@ const Page = () => {
     emi: number;
     totalInterest: number;
     totalPayment: number;
+    loanTenure: number;
   } | null>(null);
 
 

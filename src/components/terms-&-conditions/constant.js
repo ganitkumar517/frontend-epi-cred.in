@@ -101,7 +101,7 @@ export const termsAndConditionsData = {
             title: "13. Contact Information",
             content: [
                 "Email: info@epicred.in",
-                "Phone: 9877889609",
+                "Phone: 8968839609",
                 "Hours: Monday to Friday, 10 am to 6 pm",
             ],
         },

@@ -27,19 +27,19 @@ const theme = createTheme({
 });
 
 interface LoanTenureSliderProps {
-  setEmiResult: (result: { emi: number; totalInterest: number; totalPayment: number }) => void;
+  setEmiResult: (result: { emi: number; totalInterest: number; totalPayment: number; loanTenure: number }) => void;
 }
 
 export default function LoanTenureSlider({ setEmiResult }: LoanTenureSliderProps) {
   const [courseDuration, setCourseDuration] = React.useState<number>(6);
-  const [tenure, setTenure] = React.useState<number>(6);
+  const [tenure, setTenure] = React.useState<number>(1);
   const [loanAmount, setLoanAmount] = React.useState<number>(100000);
   const [interestRate, setInterestRate] = React.useState<number>(8);
   const [moratoriumPeriodPayment, setMoratoriumPeriodPayment] = React.useState<string>('none');
   const [gracePeriod, setGracePeriod] = React.useState<any>(6);
   const [psi, setPsi] = React.useState<number>(0);
   const [maxPsi, setMaxPsi] = React.useState<number>(0);
-  const [error, setError] = React.useState<string>('');
+  
 
   const amounthandleSliderChange = (event: Event, newValue: number | number[]) => {
     setLoanAmount(newValue as number);
@@ -93,9 +93,9 @@ export default function LoanTenureSlider({ setEmiResult }: LoanTenureSliderProps
     setTenure(inputValue === '' ? 0 : Number(inputValue));
   };
 
-  const calculateEMI = (principal: number, rate: number, time: number) => {
-    const r = rate / (12 * 100);
-    const t = time;
+  const calculateEMI = (principal: number, rate: number, timeInYears: number) => {
+    const r = rate / (12 * 100); 
+    const t = timeInYears * 12; 
     return Math.ceil(principal * r * Math.pow(1 + r, t) / (Math.pow(1 + r, t) - 1));
   };
 
@@ -106,7 +106,7 @@ export default function LoanTenureSlider({ setEmiResult }: LoanTenureSliderProps
 
   const recalculateEMI = () => {
     const totalMonths = courseDuration + gracePeriod;
-    const repaymentMonths = tenure;
+    const repaymentMonths = tenure * 12; // Convert tenure from years to months
     const monthlyInterestRate = interestRate / (12 * 100);
 
     let calculatedEMI = 0;
@@ -114,7 +114,7 @@ export default function LoanTenureSlider({ setEmiResult }: LoanTenureSliderProps
     let totalInterestValue = 0;
 
     if (moratoriumPeriodPayment === 'fullEMI') {
-      calculatedEMI = calculateEMI(loanAmount, interestRate, totalMonths + repaymentMonths);
+      calculatedEMI = calculateEMI(loanAmount, interestRate, (totalMonths + repaymentMonths) / 12);
       totalPaymentValue = calculatedEMI * (totalMonths + repaymentMonths);
     } else {
       let principalAtRepayment = loanAmount;
@@ -129,7 +129,7 @@ export default function LoanTenureSlider({ setEmiResult }: LoanTenureSliderProps
         principalAtRepayment += Math.round(loanAmount * monthlyInterestRate * totalMonths);
       }
 
-      calculatedEMI = calculateEMI(principalAtRepayment, interestRate, repaymentMonths);
+      calculatedEMI = calculateEMI(principalAtRepayment, interestRate, repaymentMonths / 12);
       totalPaymentValue += calculatedEMI * repaymentMonths;
     }
 
@@ -138,6 +138,7 @@ export default function LoanTenureSlider({ setEmiResult }: LoanTenureSliderProps
       emi: calculatedEMI,
       totalInterest: Math.round(totalInterestValue),
       totalPayment: Math.round(totalPaymentValue),
+      loanTenure: tenure,
     });
   };
 
@@ -148,7 +149,6 @@ export default function LoanTenureSlider({ setEmiResult }: LoanTenureSliderProps
   React.useEffect(() => {
     recalculateEMI();
   }, [loanAmount, interestRate, tenure, courseDuration, moratoriumPeriodPayment, gracePeriod, psi]);
-
   return (
     <div className=" ">
       <ThemeProvider theme={theme}>
@@ -271,24 +271,24 @@ export default function LoanTenureSlider({ setEmiResult }: LoanTenureSliderProps
               size="small"
               className=" w-40 h-[32px]"
               inputProps={{
-                min: 6,
-                max: 72,
+                min: 1,
+                max: 20,
                 type: 'number',
               }}
             />
           </div>
           <div className="flex items-center">
-            <span className="mr-2">6months</span>
+            <span className="mr-2">1 year</span>
             <Slider
               value={tenure}
-              min={6}
-              max={72}
+              min={1}
+              max={20}
               onChange={tenurehandleSliderChange}
               aria-label="input-slider"
               valueLabelDisplay="auto"
               className="flex-grow mx-2"
             />
-            <span className="ml-2">72months</span>
+            <span className="ml-2">20 years</span>
           </div>
         </Box>
       </ThemeProvider>

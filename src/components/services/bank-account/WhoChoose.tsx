@@ -71,7 +71,7 @@ const WhoChoose = () => {
             <ChooseLoan
                 heading="Why Choose "
                 highlight="ICICI Bank UK?"
-                paragraph=""
+                paragraph="Tailored Banking Solutions for Indian Students in the UK"
                 cardData={cardData}
             />
         </div>

@@ -52,14 +52,14 @@ const page = () => {
                     <History
                         heading="What is "
                         highlight="blocked account?"
-                        description1="A blocked account is a type of bank account that is restricted in terms of how the funds can be used. It's often required by foreign governments, like Germany and Belgium, for students who wish to obtain a visa to study in their country. EpiCred is your trusted partner for securing a blocked account in Germany. We simplify the process, providing expert guidance and support to Indian students. Partnered with Coracle, a leading provider of blocked account services, we offer comprehensive solutions for your German study visa. Let us handle the complexities, so you can focus on your academic goals."
-                        description2=" "
+                        description1="Your Financial Proof for Studying in Germany"
+                        description2="A blocked account is a type of bank account that is restricted in terms of how the funds can be used. It's often required by foreign governments, like Germany and Belgium, for students who wish to obtain a visa to study in their country. EpiCred is your trusted partner for securing a blocked account in Germany. We simplify the process, providing expert guidance and support to Indian students. Partnered with Coracle, a leading provider of blocked account services, we offer comprehensive solutions for your German study visa. Let us handle the complexities, so you can focus on your academic goals. "
                     />
                     <History
                         heading="Why is a"
                         highlight="blocked account required??"
-                        description1="The primary purpose of a blocked account is to demonstrate to the foreign government that you have sufficient financial resources to support yourself during your studies. It helps to prevent students from becoming a financial burden on the host country."
-                        description2=" "
+                        description1="Essential for Visa Approval and Living Expenses"
+                        description2="The primary purpose of a blocked account is to demonstrate to the foreign government that you have sufficient financial resources to support yourself during your studies. It helps to prevent students from becoming a financial burden on the host country. "
                     />
                     <WhyUsBlocked />
                     <StepBlocked />

@@ -15,7 +15,7 @@ export default function Banner() {
     1000,
     'with zero hidden charges',
     1000,
-    'with best interest upto 9.2%',
+    'with best interest upto 9.25%',
     1000,
     'without collateral',
     1000,

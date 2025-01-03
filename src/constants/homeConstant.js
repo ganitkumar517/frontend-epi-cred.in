@@ -290,7 +290,7 @@ export const toolCategory = {
         "University Compare Tool": {
             "id": 2,
             "toolName": "University Compare",
-           "screenshotImage": "/screen-shot/coming-soon.svg",
+            "screenshotImage": "/screen-shot/coming-soon.svg",
             "styleClassName": "university-compare",
             "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/qkirv1i3did9blegxpa9",
             "description": "Compare university with easy steps. ",
@@ -326,7 +326,7 @@ export const toolCategory = {
         "SOP Review": {
             "id": 6,
             "toolName": "SOP Review",
-           "screenshotImage": "/screen-shot/coming-soon.svg",
+            "screenshotImage": "/screen-shot/coming-soon.svg",
             "styleClassName": "sop-review",
             "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/cpxetsy0oir2zsg7oeu7",
             "description": "Get your Statement of Purpose reviewed by experts.",
@@ -454,7 +454,7 @@ export const textSequenceLandingPage = [
     1000,
     'with zero hidden charges',
     1000,
-    'with best interest upto 9.2%',
+    'with best interest upto 9.25%',
     1000,
     'without collateral',
     1000,

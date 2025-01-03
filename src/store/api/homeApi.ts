@@ -2,7 +2,6 @@ import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
 const baseURl = process.env.NEXT_PUBLIC_BASE_URL;
 
-
 export const homeApi = createApi({
   reducerPath: "homeApi",
   baseQuery: fetchBaseQuery({
@@ -29,6 +28,34 @@ export const homeApi = createApi({
         body,
       }),
     }),
+    createCareer: builder.mutation({
+      query: (body) => ({
+        method: "post",
+        url: "/career/create-career",
+        body,
+      }),
+    }),
+    SubmitApplication: builder.mutation({
+      query: (body) => ({
+        method: "post",
+        url: "/career/submit-application",
+        body,
+      }),
+    }),
+    getAllJobs: builder.query({
+      query: () => ({
+        method: "get",
+        url: "/career/get-all-jobs",
+      }),
+    }),
+    getJobsById: builder.query({
+      query: (params) => ({
+        method: "get",
+        url: "/career/get-job-detailbyid",
+        params,
+      }),
+    }),
+
     getAllServicesApplication: builder.query({
       query: () => ({
         method: "get",
@@ -63,4 +90,8 @@ export const {
   useLazyGetAllContactFormQuery,
   useLazyGetAllLoanApplicationQuery,
   useLazyGetAllServicesApplicationQuery,
+  useGetAllJobsQuery,
+  useSubmitApplicationMutation,
+  useCreateCareerMutation,
+  useGetJobsByIdQuery,
 } = homeApi;

@@ -21,11 +21,14 @@ export default function ExploreChat() {
     };
     return (
         <div
-            className="bg-white flex justify-between items-center gap-20 px-20 py-16"
+            className="bg-white flex lg:flex-row flex-col justify-between items-center sm:gap-20 gap-6 sm:px-20 px-7 py-16"
             style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}
         >
-            <Content contentData={contentData} />
-            <Image className='!w-auto !h-auto' width={200} height={200} alt='EpiCred-chat-icon' src={ChatIcon} />
+            <Image className='w-[300px] h-[300px] order-1 lg:order-2' width={200} height={200} alt='EpiCred-chat-icon' src={ChatIcon} />
+            <div className="order-2 lg:order-1">
+
+            <Content contentData={contentData}   />
+            </div>
         </div>
     )
 }

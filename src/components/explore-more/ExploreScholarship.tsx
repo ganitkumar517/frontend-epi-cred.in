@@ -22,9 +22,9 @@ export default function ExploreScholarship() {
     };
     return (
         <div
-            className="bg-white flex justify-between items-center gap-20 px-20 py-16"
+            className="bg-white flex lg:flex-row flex-col justify-between items-center sm:gap-20 gap-6 sm:px-20 px-7 py-16"
         >
-            <Image className='!w-auto !h-auto' width={200} height={200} alt='scholarship-icon' src={ScholarshipIcon} />
+            <Image className='sm:w-[300px] sm:h-[300px] w-[200px] h-[200px]' width={300} height={300} alt='scholarship-icon' src={ScholarshipIcon} />
             <Content contentData={contentData} />
         </div>
     )

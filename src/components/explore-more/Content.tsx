@@ -16,7 +16,7 @@ export default function Content({ contentData }: { contentData: any }) {
                     </div>
                 ))}
             </div>
-            <div className="flex gap-12">
+            <div className="flex sm:flex-row flex-col sm:gap-12 gap-4">
                 {contentData.buttons[0] &&
                     <button type="submit" className='bg-custom-effect text-white py-3 px-6 rounded-lg font-bold' color="primary" >
                         {contentData.buttons[0]}

@@ -22,11 +22,14 @@ export default function BestDeals() {
     };
     return (
         <div
-            className="bg-white flex justify-between items-center gap-20 px-20 py-16"
+            className="bg-white flex flex-col lg:flex-row justify-between items-center sm:gap-20 gap-6 sm:px-20 px-7 py-16"
             style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}
         >
-            <Content contentData={contentData} />
-            <Image className='!w-auto !h-auto' width={200} height={200} alt='abroadEducationLoan-icon' src={AbroadEducationLoanIcon} />
+            <Image className='sm:w-[300px] sm:h-[300px] w-[200px] h-[200px] order-1 lg:order-2' width={300} height={300} alt='abroadEducationLoan-icon' src={AbroadEducationLoanIcon} />
+            <div className="order-2 lg:order-1">
+           
+                       <Content contentData={contentData}   />
+                       </div>
         </div>
     )
 }

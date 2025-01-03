@@ -12,7 +12,7 @@ export default function page() {
     return (
         <Nav>
             <div className='home-page'>
-                <div className='h-8 bg-[#02347D] text-white font-bold  flex justify-center items-center'>Need Help? Talk to us at +91 8968839609 Or Request a Callback?</div>
+                <div className='h-8 bg-[#02347D] text-white font-bold sm:text-base text-xs  flex justify-center items-center'>Need Help? Talk to us at +91 8968839609 Or Request a Callback?</div>
                 <SpinContent />
                 <BestDeals />
                 <ExploreScholarship />

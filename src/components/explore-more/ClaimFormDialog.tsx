@@ -17,6 +17,12 @@ import CloseIcon from '@mui/icons-material/Close';
 import { useContactFormMutation } from '@/store/api/homeApi';
 import toast from 'react-hot-toast';
 
+type ClaimFormDialogProps = {
+    isShow: boolean;
+    onClose: (formSubmitted: boolean) => void; 
+    prize:any
+};
+
 // Mocked currencies data
 const currencies = [
     { code: 'IN', countryCode: '+91' },
@@ -36,7 +42,7 @@ const validationSchemaPersonal = Yup.object({
     countryCode: Yup.string().required('Required'),
 });
 
-const ClaimFormDialog = ({ isShow }: { isShow: boolean }) => {
+const ClaimFormDialog = ({ isShow, onClose , prize}: ClaimFormDialogProps) => {
     const [open, setOpen] = useState(false);
     const [contactForm, { isLoading }] = useContactFormMutation();
     useEffect(() => {
@@ -46,8 +52,9 @@ const ClaimFormDialog = ({ isShow }: { isShow: boolean }) => {
         setOpen(true);
     };
 
-    const handleClose = () => {
+    const handleClose = (formSubmitted: boolean = false) => {
         setOpen(false);
+        onClose(formSubmitted); 
     };
 
     const formikPersonal = useFormik({
@@ -67,6 +74,7 @@ const ClaimFormDialog = ({ isShow }: { isShow: boolean }) => {
                             marginTop: "80px",
                         },
                     })
+                    handleClose(true);
                     setOpen(false);
                     resetForm();
                 })).catch((err => {
@@ -116,11 +124,11 @@ const ClaimFormDialog = ({ isShow }: { isShow: boolean }) => {
     return (
         <div>
             {/* <div onClick={handleClickOpen}>{children}</div> */}
-            <Dialog open={open} onClose={handleClose} fullWidth maxWidth="sm">
+            <Dialog open={open}  onClose={() => handleClose(false)} fullWidth maxWidth="sm">
                 <DialogTitle>
                     <div className="flex justify-between items-center">
                         <span className="text-lg font-semibold">Fill this form to apply</span>
-                        <IconButton edge="end" color="inherit" onClick={handleClose} aria-label="close">
+                        <IconButton edge="end" color="inherit"  onClick={() => handleClose(false)} aria-label="close">
                             <CloseIcon />
                         </IconButton>
                     </div>
@@ -128,6 +136,20 @@ const ClaimFormDialog = ({ isShow }: { isShow: boolean }) => {
                 <DialogContent dividers>
                     <form className='detailForm' onSubmit={formikPersonal.handleSubmit}>
                         <div className="flex flex-col space-y-4">
+                        <div className='w-full h-20'>
+    <label htmlFor="prize">Claim Prize</label>
+    <TextField
+        id="prize"
+        name="prize"
+        placeholder="Prize"
+        fullWidth
+        value={prize} 
+        InputProps={{
+            readOnly: true, 
+        }}
+        disabled 
+    />
+</div>
                             <div className='w-full h-20'>
                                 <label htmlFor="name">Full Name</label>
                                 <TextField
@@ -211,7 +233,7 @@ const ClaimFormDialog = ({ isShow }: { isShow: boolean }) => {
                             </div>
                         </div>
                         <DialogActions>
-                            <button type="button" className='border-gradient py-2 w-32 rounded-lg' onClick={handleClose}>
+                            <button type="button" className='border-gradient py-2 w-32 rounded-lg' onClick={() => handleClose(false)}>
                                 <div className='text-gradient font-bold'>
                                     Cancel
                                 </div>

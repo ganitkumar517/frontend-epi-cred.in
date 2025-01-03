@@ -1,37 +1,74 @@
-'use client'
-import React, { useState } from "react";
-import WheelComponent from "./WheelComponent"
+'use client';
+import React, { useState, useEffect } from "react";
+import WheelComponent from "./WheelComponent";
 import Dialog from '@mui/material/Dialog';
 import DialogContent from '@mui/material/DialogContent';
 import DialogContentText from '@mui/material/DialogContentText';
-import "./styles.css";
 import Confetti from "react-confetti";
-import { Button } from "@mui/material";
 import ClaimFormDialog from "../ClaimFormDialog";
+import Image from "next/image";
 
 const Spinner: React.FC = () => {
-    const [portal, setPortal] = useState(false);
-    const [show, setShow] = useState<string | false>(false);
-    const [dialogOpen, setDialogOpen] = useState<boolean | false>(false);
+    const [prize, setPrize] = useState<string | null>(null);
+    const [showPrizeDialog, setShowPrizeDialog] = useState<boolean>(false);
+    const [formDialogOpen, setFormDialogOpen] = useState<boolean>(false);
+    const [canSpin, setCanSpin] = useState<boolean>(true);
 
-    const claimPrice = () => {
-        setShow(false)
-        setDialogOpen(true)
-    }
+    
+    useEffect(() => {
+        const storedPrize = localStorage.getItem("prize");
+        const storedDate = localStorage.getItem("spinDate");
+
+        if (storedPrize && storedDate) {
+            const spinDate = new Date(storedDate);
+            const currentDate = new Date();
+            const diffInDays = (currentDate.getTime() - spinDate.getTime()) / (1000 * 60 * 60 * 24);
+
+            if (diffInDays < 2) {
+                setPrize(storedPrize);
+                setCanSpin(false);
+            }
+        }
+    }, []);
+
+    const handleSpinFinish = (winner: string) => {
+        setPrize(winner);
+        setShowPrizeDialog(true);
+        setCanSpin(false);
+        localStorage.setItem("prize", winner);
+        localStorage.setItem("spinDate", new Date().toISOString());
+    };
+
+    const handleClaimClick = () => {
+        setShowPrizeDialog(false);
+        setFormDialogOpen(true);
+    };
+
+    const handleFormClose = (formSubmitted: boolean) => {
+        setFormDialogOpen(false);
+
+        // If form is submitted, clear localStorage and reset state
+        if (formSubmitted) {
+            localStorage.removeItem("prize");
+            localStorage.removeItem("spinDate");
+            setPrize(null);
+            setCanSpin(true); 
+        }
+    };
 
     const segments = [
         'Better luck next time',
-        '10% subsidy on loan amount',
-        'Noise cancellation earphones worth ₹2,999',
-        'Jackpot',
-        'Free visa assistance',
-        'Better luck next time',
-        '3 months Netflix subscription',
-        'Sunglasses worth ₹2,999',
-        'Free guidance Travel bag',
+        'Spotify subscription',
+        'Earphones',
+        'Free Loan guidance',
+        'Free Visa assistance',
+        'Smart Watch',
+        'Netflix subscription',
+        'Sunglasses',
+        'Travel bag',
         '₹1000 off on Air tickets',
-        'Amazon gift card worth ₹500',
-        'Jackpot'
+        'Amazon gift card',
+        'Study Table',
     ];
 
     const weelColors = () => {
@@ -50,72 +87,88 @@ const Spinner: React.FC = () => {
 
     const segColors = weelColors();
 
-    const onFinished = (winner: string) => {
-        setPortal(false);
-        setShow(winner);
-    };
-
     return (
-        <div
-            style={{
-                display: "flex",
-                justifyContent: "center",
-            }}
-        >
-            <WheelComponent
-                segments={segments}
-                segColors={segColors}
-                winningSegment={"8"}
-                onFinished={onFinished}
-                primaryColor="#1028A4"
-                contrastColor={["white"]}
-                textColor={["white", 'black']}
-                buttonText="Play"
-                isOnlyOnce={false}
-            />
-            <ClaimFormDialog isShow={dialogOpen} />
+        <div className="flex flex-col items-center">
+            {canSpin ? (
+                <WheelComponent
+                    segments={segments}
+                    segColors={segColors}
+                    winningSegment={"8"}
+                    onFinished={handleSpinFinish}
+                    primaryColor="#1028A4"
+                    contrastColor={["white"]}
+                    textColor={["white", "black"]}
+                    buttonText="Spin"
+                    isOnlyOnce={false}
+                />
+            ) : (
+                <div className="flex justify-center items-center w-[400px] mt-4">
+                    {prize === 'Better luck next time' ? (
+                        <div className="flex flex-col gap-4 items-center text-lg font-bold text-black">
+                           <Image src='/category/better-luck.svg' width={300} height={300} alt="betterluck" />
+                            <p>Better luck next time! You can try again now.</p>
+                            <button
+                                className="mt-4 bg-custom-effect text-white py-2 px-4 rounded-lg font-semibold hover:scale-105 transition-custom"
+                                onClick={() => setCanSpin(true)}
+                            >
+                                Spin Again
+                            </button>
+                        </div>
+                    ) : (
+                        <div className="flex flex-col gap-4 items-center text-lg font-bold text-black">
+                             <Image src='/category/reward.svg' width={300} height={300} alt="reward" />
+                            <p>You won: {prize}</p>
+                            <button
+                                        className="bg-custom-effect text-white py-3 px-6 w-full rounded-lg font-bold hover:scale-105 transition-custom"
+                                        onClick={handleClaimClick}
+                                    >
+                                        Claim 
+                                    </button>
+                        </div>
+                    )}
+                </div>
+            )}
+
             <Dialog
-                open={!!show}
-                onClose={() => setShow(false)}
-                aria-labelledby="alert-dialog-title"
-                aria-describedby="alert-dialog-description"
-                className="z-[100002]"
+                open={showPrizeDialog}
+                onClose={() => setShowPrizeDialog(false)}
+                aria-labelledby="prize-dialog-title"
+                aria-describedby="prize-dialog-description"
             >
-                <DialogContent className='' sx={{ height: 300, width: 600 }} >
-                    <DialogContentText id="alert-dialog-description" className="h-full">
-                        <div className="text-center flex justify-between flex-col h-full">
-                            {show === 'Better luck next time' ? (
-                                <h2 className="font-bold text-lg text-black">
+                <DialogContent>
+                    <DialogContentText id="prize-dialog-description">
+                        <div className="text-center">
+                            {prize === 'Better luck next time' ? (
+                                <h2 className="font-bold text-lg text-black py-3">
                                     Better luck next time! Don't give up, keep trying!
                                 </h2>
                             ) : (
-                                <h2 className="font-bold text-lg text-black">
-                                    CONGRATULATIONS!!! YOU HAVE WON!!!
-                                </h2>
-                            )}
-                            <p className="text-xl font-bold text-black text-center">{show}</p>
-                            <div className="">
-                                {show && show === 'Better luck next time' ? (
+                                <div className="">
+                                    <h2 className="font-bold text-lg text-black py-2">
+                                        CONGRATULATIONS!!! YOU HAVE WON!!!
+                                    </h2>
+                                    <p className="text-lg py-2">You won: {prize}</p>
                                     <button
-                                        className='bg-custom-effect text-white py-3 px-6 w-full rounded-lg font-bold' color="primary"
-                                        onClick={() => setShow(false)}
-                                    >
-                                        OK
-                                    </button>
-                                ) : (
-                                    <button
-                                        className='bg-custom-effect text-white py-3 px-6 w-full rounded-lg font-bold  hover:scale-105 transition-custom' color="primary"
-                                        onClick={claimPrice}
+                                        className="bg-custom-effect text-white py-3 px-6 w-full rounded-lg font-bold hover:scale-105 transition-custom"
+                                        onClick={handleClaimClick}
                                     >
                                         Claim
                                     </button>
-                                )}
-                            </div>
+                                </div>
+                            )}
                         </div>
                     </DialogContentText>
                 </DialogContent>
             </Dialog>
-            {show && show !== 'Better luck next time' && (
+
+            {/* Claim Form Dialog */}
+            <ClaimFormDialog
+                isShow={formDialogOpen}
+                onClose={handleFormClose}
+                prize={prize}
+            />
+
+            {showPrizeDialog && prize !== 'Better luck next time' && (
                 <div className="fixed top-0 left-0 w-full h-full z-[100003] pointer-events-none">
                     <Confetti width={window.innerWidth} height={window.innerHeight} numberOfPieces={300} />
                 </div>

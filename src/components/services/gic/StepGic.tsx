@@ -43,6 +43,7 @@ const StepGic = () => {
    <StepGuide
           heading="Step by Step "
           highlight="Guide"
+          description1="Navigate Your GIC Application with Ease" 
           cardData={cardData} />
   )
 }

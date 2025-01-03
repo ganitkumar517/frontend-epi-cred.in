@@ -46,6 +46,7 @@ const StepBlocked = () => {
       <StepGuide
         heading="How it "
         highlight="works?"
+        description1="Simple Steps to Secure Your Blocked Account in Minutes"
         cardData={cardData} />
       <p className='text-2xl py-3 text-center px-3'><span className='text-gradient'>That’s it!</span> Let us handle the complexities while you focus on your studies.  </p>
     </div>

@@ -51,7 +51,7 @@ const page = () => {
           <History
             heading="What We  "
             highlight="Do?"
-            description1=""
+            description1="Bringing Global Education Within Reach"
             description2="At Epicred, we are committed to helping students finance their education in India through our comprehensive marketplace for Domestic Education Loans. With multiple options available, you can find the perfect loan to cover your tuition, living expenses, and other educational costs. "
           />
           <WhyChooseDomestic />

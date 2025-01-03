@@ -69,6 +69,7 @@ export default function HowOpen() {
             <StepGuide
                 heading="How to Open Your Account in  "
                 highlight="Easy Steps?"
+                description1="Quick and Simple Process for Students Abroad"
                 cardData={cardData} />
         </div>
     )

@@ -9,7 +9,6 @@ import Benefits from './Benefits';
 import FAQ from '@/components/home/FAQ';
 import GetStarted from './GetStarted';
 import Services from '../common/Services';
-import Review from '../common/Review';
 import Footer from '@/components/common/Footer';
 import { useApplyServicesMutation } from '@/store/api/servicesApi';
 import toast from 'react-hot-toast';
@@ -55,15 +54,15 @@ const page = () => {
                     <History
                         heading="Indian Credit History to U.S."
                         highlight="Credit Card"
-                        description1="When you move to the U.S., you need a credit card to do many important things like renting a house, buying a car, getting a phone plan, or even getting a job. EpiCred, in partnership with Zolve, helps you use your Indian credit history to get a U.S. credit card with just few simple steps."
-                        description2="Get a head start on your financial journey and build a strong U.S. credit score right from the beginning."
+                        description1="Seamlessly Transition Your Credit Profile Across Borders"  
+                        description2="When you move to the U.S., you need a credit card to do many important things like renting a house, buying a car, getting a phone plan, or even getting a job. EpiCred, in partnership with Zolve, helps you use your Indian credit history to get a U.S. credit card with just few simple steps.Get a head start on your financial journey and build a strong U.S. credit score right from the beginning."
                     />
                     <CreditCardNeed />
                     <CreditChoose />
                     <Benefits />
                     <GetStarted />
                     <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Credit Card!" isLoading={isLoading} />
-                    <Review />
+                   
                     <FAQ topic='services/credit-card' />
                 </div>
                 <Footer />

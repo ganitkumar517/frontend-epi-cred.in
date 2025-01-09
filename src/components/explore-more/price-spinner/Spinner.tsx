@@ -14,7 +14,7 @@ const Spinner: React.FC = () => {
     const [formDialogOpen, setFormDialogOpen] = useState<boolean>(false);
     const [canSpin, setCanSpin] = useState<boolean>(true);
 
-    
+
     useEffect(() => {
         const storedPrize = localStorage.getItem("prize");
         const storedDate = localStorage.getItem("spinDate");
@@ -52,7 +52,7 @@ const Spinner: React.FC = () => {
             localStorage.removeItem("prize");
             localStorage.removeItem("spinDate");
             setPrize(null);
-            setCanSpin(true); 
+            setCanSpin(true);
         }
     };
 
@@ -90,22 +90,25 @@ const Spinner: React.FC = () => {
     return (
         <div className="flex flex-col items-center">
             {canSpin ? (
-                <WheelComponent
-                    segments={segments}
-                    segColors={segColors}
-                    winningSegment={"8"}
-                    onFinished={handleSpinFinish}
-                    primaryColor="#1028A4"
-                    contrastColor={["white"]}
-                    textColor={["white", "black"]}
-                    buttonText="Spin"
-                    isOnlyOnce={false}
-                />
+                <div className="my-[-150px] sm:my-0">
+                    <WheelComponent
+                        segments={segments}
+                        segColors={segColors}
+                        winningSegment={"8"}
+                        onFinished={handleSpinFinish}
+                        primaryColor="#1028A4"
+                        contrastColor={["white"]}
+                        textColor={["white", "black"]}
+                        buttonText="Spin"
+                        isOnlyOnce={false}
+                    />
+
+                </div>
             ) : (
-                <div className="flex justify-center items-center w-[400px] mt-4">
+                <div className="scale-150 md:scale-100 mb-6 flex justify-center items-center  mt-4 my-[-130px] sm:my-0 ">
                     {prize === 'Better luck next time' ? (
                         <div className="flex flex-col gap-4 items-center text-lg font-bold text-black">
-                           <Image src='/category/better-luck.svg' width={300} height={300} alt="betterluck" />
+                            <Image src='/category/better-luck.svg' width={300} height={300} alt="betterluck" />
                             <p>Better luck next time! You can try again now.</p>
                             <button
                                 className="mt-4 bg-custom-effect text-white py-2 px-4 rounded-lg font-semibold hover:scale-105 transition-custom"
@@ -116,14 +119,14 @@ const Spinner: React.FC = () => {
                         </div>
                     ) : (
                         <div className="flex flex-col gap-4 items-center text-lg font-bold text-black">
-                             <Image src='/category/reward.svg' width={300} height={300} alt="reward" />
+                            <Image src='/category/reward.svg' width={300} height={300} alt="reward" />
                             <p>You won: {prize}</p>
                             <button
-                                        className="bg-custom-effect text-white py-3 px-6 w-full rounded-lg font-bold hover:scale-105 transition-custom"
-                                        onClick={handleClaimClick}
-                                    >
-                                        Claim 
-                                    </button>
+                                className="bg-custom-effect text-white py-3 px-6 w-full rounded-lg font-bold hover:scale-105 transition-custom"
+                                onClick={handleClaimClick}
+                            >
+                                Claim
+                            </button>
                         </div>
                     )}
                 </div>
@@ -165,7 +168,8 @@ const Spinner: React.FC = () => {
             <ClaimFormDialog
                 isShow={formDialogOpen}
                 onClose={handleFormClose}
-                prize={prize}
+                prize={prize || undefined}
+                leadBySource="spin-wheel"
             />
 
             {showPrizeDialog && prize !== 'Better luck next time' && (

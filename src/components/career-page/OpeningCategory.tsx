@@ -37,7 +37,7 @@ export default function JobList() {
   return (
     <div className="p-6 flex flex-col items-center w-full">
       {/* Branch Filter */}
-      <div className="mb-6 w-full lg:w-[800px]">
+      <div className="mb-6 w-full sm:w-[700px] lg:w-[800px]">
         <label
           htmlFor="branch"
           className="block text-sm font-medium text-gray-700"
@@ -64,7 +64,7 @@ export default function JobList() {
         ? filteredJobs.map((job: any) => (
             <div
               key={job._id}
-              className="bg-white sm:w-[700px] lg:w-[800px] font-sarabun p-6 mb-4 rounded-full shadow-md flex justify-between items-center"
+              className="bg-white w-full sm:w-[700px] lg:w-[800px] font-sarabun p-6 mb-4 rounded-full shadow-md flex justify-between items-center"
             >
               {/* Job Details */}
               <div className="flex flex-row justify-between w-full items-center">

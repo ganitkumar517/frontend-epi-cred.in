@@ -91,125 +91,125 @@ const ClaimFormDialog = ({
   ];
 
   return (
-    <Dialog open={open}  onClose={() => handleClose(false)} fullWidth maxWidth="md" className="mt-10">
+    <Dialog open={open} onClose={() => handleClose(false)} fullWidth maxWidth="md" className="mt-10">
 
-    <div
-    className="flex flex-col sm:flex-row items-start justify-center p-6 "
-    style={{
-      backgroundImage: "url('/icons/blue-img.svg')",
-      backgroundSize: "cover",
-    }}
-  >
-  <div className='sm:px-8 text-start'>
-     <Image src='/icons/white-logo.svg' alt='' width={217} height={64} />
-     <h1 className='text-white text-lg sm:text-3xl font-semibold py-4 sm:py-8 '>Your Study Dreams Start Here!</h1>
-     <p className='text-white text-xs sm:text-lg text-justify py-2 sm:py-4  '>Fill in your details and take the first step toward securing your education loan with EpiCred. </p>
-     <p className='text-white text-xs sm:text-lg text-justify py-4 sm:pt-44 '>Let’s make it happen—together!</p>
-    </div>
-    <div className="bg-[#F5F6F7] p-6 px-4 rounded-lg shadow-lg w-full sm:w-[600px] ">
-      <h2 className="text-2xl font-bold mb-4">Fill your details to apply</h2>
-      <form onSubmit={formikPersonal.handleSubmit}>
-        <div className="mb-2">
-          <label htmlFor="prize" className="block text-sm font-medium text-gray-700 mb-1">
-           Type
-          </label>
-          <input
-            id="prize"
-            name="prize"
-            type="text"
-            className="w-full p-2 border border-gray-300 rounded-lg"
-            value={prize || "Download Brochure"}
-            disabled
-          />
+      <div
+        className="flex flex-col sm:flex-row items-start justify-center p-6 "
+        style={{
+          backgroundImage: "url('/icons/blue-img.svg')",
+          backgroundSize: "cover",
+        }}
+      >
+        <div className='sm:px-8 text-start'>
+          <Image src='/icons/white-logo.svg' alt='' width={217} height={64} />
+          <h1 className='text-white text-lg sm:text-3xl font-semibold py-4 sm:py-8 '>Your Study Dreams Start Here!</h1>
+          <p className='text-white text-xs sm:text-lg text-justify py-2 sm:py-4  '>Fill in your details and take the first step toward securing your education loan with EpiCred. </p>
+          <p className='text-white text-xs sm:text-lg text-justify py-4 sm:pt-44 '>Let’s make it happen—together!</p>
         </div>
-        <div className="mb-2">
-          <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
-            Name
-          </label>
-          <input
-            id="name"
-            name="name"
-            type="text"
-            className="w-full p-2 border border-gray-300 rounded-lg"
-            value={formikPersonal.values.name}
-            onChange={formikPersonal.handleChange}
-          />
-          {formikPersonal.touched.name && formikPersonal.errors.name && (
-            <p className="text-sm text-red-500 mt-1">{formikPersonal.errors.name}</p>
-          )}
+        <div className="bg-[#F5F6F7] p-6 px-4 rounded-lg shadow-lg w-full sm:w-[600px] ">
+          <h2 className="text-2xl font-bold mb-4">Fill your details to apply</h2>
+          <form onSubmit={formikPersonal.handleSubmit}>
+            <div className="mb-2">
+              <label htmlFor="prize" className="block text-sm font-medium text-gray-700 mb-1">
+                Type
+              </label>
+              <input
+                id="prize"
+                name="prize"
+                type="text"
+                className="w-full p-2 border border-gray-300 rounded-lg"
+                value={prize || "Download Brochure"}
+                disabled
+              />
+            </div>
+            <div className="mb-2">
+              <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
+                Full Name
+              </label>
+              <input
+                id="name"
+                name="name"
+                type="text"
+                className="w-full p-2 border border-gray-300 rounded-lg"
+                value={formikPersonal.values.name}
+                onChange={formikPersonal.handleChange}
+              />
+              {formikPersonal.touched.name && formikPersonal.errors.name && (
+                <p className="text-sm text-red-500 mt-1">{formikPersonal.errors.name}</p>
+              )}
+            </div>
+            <div className="mb-2">
+              <label htmlFor="phoneNumber" className="block text-sm font-medium text-gray-700 mb-1">
+                Mobile number
+              </label>
+              <input
+                id="phoneNumber"
+                name="phoneNumber"
+                type="text"
+                className="w-full p-2 border border-gray-300 rounded-lg"
+                value={formikPersonal.values.phoneNumber}
+                onChange={formikPersonal.handleChange}
+              />
+              {formikPersonal.touched.phoneNumber && formikPersonal.errors.phoneNumber && (
+                <p className="text-sm text-red-500 mt-1">{formikPersonal.errors.phoneNumber}</p>
+              )}
+            </div>
+            <div className="mb-2">
+              <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
+                Email
+              </label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                className="w-full p-2 border border-gray-300 rounded-lg"
+                value={formikPersonal.values.email}
+                onChange={formikPersonal.handleChange}
+              />
+              {formikPersonal.touched.email && formikPersonal.errors.email && (
+                <p className="text-sm text-red-500 mt-1">{formikPersonal.errors.email}</p>
+              )}
+            </div>
+            <div className="mb-2">
+              <label htmlFor="country" className="block text-sm font-medium text-gray-700 mb-1">
+                Target Country
+              </label>
+              <select
+                id="country"
+                name="country"
+                className="w-full p-2 border border-gray-300 rounded-lg"
+                value={formikPersonal.values.country}
+                onChange={formikPersonal.handleChange}
+              >
+                {popularCountries.map((country) => (
+                  <option key={country.code} value={country.name}>
+                    {country.name}
+                  </option>
+                ))}
+              </select>
+              {formikPersonal.touched.country && formikPersonal.errors.country && (
+                <p className="text-sm text-red-500 mt-1">{formikPersonal.errors.country}</p>
+              )}
+            </div>
+            <div className="flex justify-between space-x-4 pt-2">
+              <button
+                type="button"
+                className="border-gradient py-2 w-32 rounded-lg"
+                onClick={() => handleClose(false)}
+              >
+                <div className="text-gradient font-bold">Cancel</div>
+              </button>
+              <button
+                type="submit"
+                className="font-bold bg-custom-effect text-white py-2 w-32 rounded-lg"
+              >
+                Submit
+              </button>
+            </div>
+          </form>
         </div>
-        <div className="mb-2">
-          <label htmlFor="phoneNumber" className="block text-sm font-medium text-gray-700 mb-1">
-            Mobile number
-          </label>
-          <input
-            id="phoneNumber"
-            name="phoneNumber"
-            type="text"
-            className="w-full p-2 border border-gray-300 rounded-lg"
-            value={formikPersonal.values.phoneNumber}
-            onChange={formikPersonal.handleChange}
-          />
-          {formikPersonal.touched.phoneNumber && formikPersonal.errors.phoneNumber && (
-            <p className="text-sm text-red-500 mt-1">{formikPersonal.errors.phoneNumber}</p>
-          )}
-        </div>
-        <div className="mb-2">
-          <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
-            Email
-          </label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            className="w-full p-2 border border-gray-300 rounded-lg"
-            value={formikPersonal.values.email}
-            onChange={formikPersonal.handleChange}
-          />
-          {formikPersonal.touched.email && formikPersonal.errors.email && (
-            <p className="text-sm text-red-500 mt-1">{formikPersonal.errors.email}</p>
-          )}
-        </div>
-        <div className="mb-2">
-          <label htmlFor="country" className="block text-sm font-medium text-gray-700 mb-1">
-            Target Country
-          </label>
-          <select
-            id="country"
-            name="country"
-            className="w-full p-2 border border-gray-300 rounded-lg"
-            value={formikPersonal.values.country}
-            onChange={formikPersonal.handleChange}
-          >
-            {popularCountries.map((country) => (
-              <option key={country.code} value={country.name}>
-                {country.name}
-              </option>
-            ))}
-          </select>
-          {formikPersonal.touched.country && formikPersonal.errors.country && (
-            <p className="text-sm text-red-500 mt-1">{formikPersonal.errors.country}</p>
-          )}
-        </div>
-        <div className="flex justify-between space-x-4 pt-2">
-          <button
-            type="button"
-            className="border-gradient py-2 w-32 rounded-lg"
-            onClick={() => handleClose(false)}
-          >
-            <div className="text-gradient font-bold">Cancel</div>
-          </button>
-          <button
-            type="submit"
-            className="font-bold bg-custom-effect text-white py-2 w-32 rounded-lg"
-          >
-            Submit
-          </button>
-        </div>
-      </form>
-    </div>
-</div>
-</Dialog>
+      </div>
+    </Dialog>
   );
 };
 

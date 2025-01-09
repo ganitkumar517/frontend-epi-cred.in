@@ -13,10 +13,10 @@ import ClaimFormDialog from './ClaimFormDialog'
 
 export default function page() {
     const [isDialogOpen, setDialogOpen] = useState(false);
-    
+
 
     const handleButtonClick = () => {
-            setDialogOpen(true);
+        setDialogOpen(true);
     };
 
     const handleFormClose = () => {
@@ -28,19 +28,19 @@ export default function page() {
     const handleWhatsAppClick = () => {
         const whatsappMessage = `https://wa.me/918968839609?text=Hello%20Epicred%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services.`;
         window.location.href = whatsappMessage;
-      }; 
+    };
 
     return (
         <Nav>
             <div className='home-page'>
-                <div className='h-8 bg-[#02347D] text-white font-bold sm:text-base text-xs whitespace-nowrap  flex justify-center items-center'>Need Help? Talk to us at <span className='cursor-pointer px-1 underline whitespace-nowrap'  onClick={handleWhatsAppClick}>+91 8968839609 </span>  Or <span className='cursor-pointer px-1 underline whitespace-nowrap' onClick={handleButtonClick}>Request a Callback?</span> </div>
+                <div className='h-8 bg-[#02347D] text-white font-bold sm:text-base text-[10px] whitespace-nowrap  flex justify-center items-center'>Need Help? Talk to us at <span className='cursor-pointer px-1 underline whitespace-nowrap' onClick={handleWhatsAppClick}>+91 8968839609 </span>  Or <span className='cursor-pointer px-1 underline whitespace-nowrap' onClick={handleButtonClick}>Request a Callback?</span> </div>
                 <ClaimFormDialog
-                isShow={isDialogOpen}
-                onClose={handleFormClose}
-                prize="Request Callback"
-                leadBySource = "Request Callback"
+                    isShow={isDialogOpen}
+                    onClose={handleFormClose}
+                    prize="Request Callback"
+                    leadBySource="Request Callback"
 
-            />
+                />
                 <SpinContent />
                 <BestDeals />
                 <ExploreScholarship />

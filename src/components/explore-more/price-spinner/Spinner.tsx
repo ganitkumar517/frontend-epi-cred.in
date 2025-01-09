@@ -14,7 +14,7 @@ const Spinner: React.FC = () => {
     const [formDialogOpen, setFormDialogOpen] = useState<boolean>(false);
     const [canSpin, setCanSpin] = useState<boolean>(true);
 
-    
+
     useEffect(() => {
         const storedPrize = localStorage.getItem("prize");
         const storedDate = localStorage.getItem("spinDate");
@@ -52,7 +52,7 @@ const Spinner: React.FC = () => {
             localStorage.removeItem("prize");
             localStorage.removeItem("spinDate");
             setPrize(null);
-            setCanSpin(true); 
+            setCanSpin(true);
         }
     };
 
@@ -105,10 +105,10 @@ const Spinner: React.FC = () => {
 
                 </div>
             ) : (
-                <div className="flex justify-center items-center lg:w-[400px] xl:w-[600px] mt-4 my-[-130px] sm:my-0 ">
+                <div className="scale-150 md:scale-100 mb-6 flex justify-center items-center  mt-4 my-[-130px] sm:my-0 ">
                     {prize === 'Better luck next time' ? (
                         <div className="flex flex-col gap-4 items-center text-lg font-bold text-black">
-                           <Image src='/category/better-luck.svg' width={300} height={300} alt="betterluck" />
+                            <Image src='/category/better-luck.svg' width={300} height={300} alt="betterluck" />
                             <p>Better luck next time! You can try again now.</p>
                             <button
                                 className="mt-4 bg-custom-effect text-white py-2 px-4 rounded-lg font-semibold hover:scale-105 transition-custom"
@@ -119,14 +119,14 @@ const Spinner: React.FC = () => {
                         </div>
                     ) : (
                         <div className="flex flex-col gap-4 items-center text-lg font-bold text-black">
-                             <Image src='/category/reward.svg' width={300} height={300} alt="reward" />
+                            <Image src='/category/reward.svg' width={300} height={300} alt="reward" />
                             <p>You won: {prize}</p>
                             <button
-                                        className="bg-custom-effect text-white py-3 px-6 w-full rounded-lg font-bold hover:scale-105 transition-custom"
-                                        onClick={handleClaimClick}
-                                    >
-                                        Claim 
-                                    </button>
+                                className="bg-custom-effect text-white py-3 px-6 w-full rounded-lg font-bold hover:scale-105 transition-custom"
+                                onClick={handleClaimClick}
+                            >
+                                Claim
+                            </button>
                         </div>
                     )}
                 </div>
@@ -176,7 +176,7 @@ const Spinner: React.FC = () => {
                 <div className="fixed top-0 left-0 w-full h-full z-[100003] pointer-events-none">
                     <Confetti width={window.innerWidth} height={window.innerHeight} numberOfPieces={300} />
                 </div>
-            )}        
+            )}
         </div>
     );
 };

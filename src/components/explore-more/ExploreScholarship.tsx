@@ -1,9 +1,39 @@
-import React from 'react'
-import Content from './Content'
+'use client';
+
+import React, { useState } from 'react';
+import Content from './Content';
+import ClaimFormDialog from './ClaimFormDialog'; // Adjust the path based on your structure
 import Image from 'next/image';
-const ScholarshipIcon = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731404769/services/fnc5s5zlozf1dpsnz1mx.svg"
+import { useRouter } from 'next/navigation';
+
+const ScholarshipIcon = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731404769/services/fnc5s5zlozf1dpsnz1mx.svg";
 
 export default function ExploreScholarship() {
+    const [isDialogOpen, setDialogOpen] = useState(false);
+    const router = useRouter();
+
+   
+
+
+    const handleButtonClick = (route: string) => {
+        if (route === 'download') {
+            setDialogOpen(true);
+        } else {
+            router.push(route);
+        }
+    };
+
+    const handleFormClose = (formSubmitted: boolean) => {
+        setDialogOpen(false);
+        if (formSubmitted) {
+           
+            const link = document.createElement('a');
+            link.href = '/scholarships.xlsx'; 
+            link.download = 'scholarship.xlsx';
+            link.click();
+        }
+    };
+
     const contentData = {
         headings: {
             heading1: "Scholarships that",
@@ -16,16 +46,30 @@ export default function ExploreScholarship() {
             "Guidance on eligibility and applications"
         ],
         buttons: [
-            "Explore Scholarships",
-            "Download All Scholarships List"
+            {
+                text: "Explore Scholarships",
+                onClick: () => handleButtonClick('/services/scholarships'),
+            },
+            {
+                text: "Download All Scholarships List",
+                onClick: () => handleButtonClick('download'),
+            },
         ]
     };
+
     return (
         <div
             className="bg-white flex lg:flex-row flex-col justify-between items-center sm:gap-20 gap-6 sm:px-20 px-7 py-16"
         >
             <Image className='sm:w-[300px] sm:h-[300px] w-[200px] h-[200px]' width={300} height={300} alt='scholarship-icon' src={ScholarshipIcon} />
             <Content contentData={contentData} />
+            <ClaimFormDialog
+                isShow={isDialogOpen}
+                onClose={handleFormClose}
+                prize={undefined}
+                leadBySource = "download brochure"
+
+            />
         </div>
-    )
+    );
 }

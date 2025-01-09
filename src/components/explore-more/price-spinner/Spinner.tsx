@@ -90,19 +90,22 @@ const Spinner: React.FC = () => {
     return (
         <div className="flex flex-col items-center">
             {canSpin ? (
-                <WheelComponent
-                    segments={segments}
-                    segColors={segColors}
-                    winningSegment={"8"}
-                    onFinished={handleSpinFinish}
-                    primaryColor="#1028A4"
-                    contrastColor={["white"]}
-                    textColor={["white", "black"]}
-                    buttonText="Spin"
-                    isOnlyOnce={false}
-                />
+                <div className="my-[-150px] sm:my-0">
+                    <WheelComponent
+                        segments={segments}
+                        segColors={segColors}
+                        winningSegment={"8"}
+                        onFinished={handleSpinFinish}
+                        primaryColor="#1028A4"
+                        contrastColor={["white"]}
+                        textColor={["white", "black"]}
+                        buttonText="Spin"
+                        isOnlyOnce={false}
+                    />
+
+                </div>
             ) : (
-                <div className="flex justify-center items-center w-[400px] mt-4">
+                <div className="flex justify-center items-center lg:w-[400px] xl:w-[600px] mt-4 my-[-130px] sm:my-0 ">
                     {prize === 'Better luck next time' ? (
                         <div className="flex flex-col gap-4 items-center text-lg font-bold text-black">
                            <Image src='/category/better-luck.svg' width={300} height={300} alt="betterluck" />
@@ -165,14 +168,15 @@ const Spinner: React.FC = () => {
             <ClaimFormDialog
                 isShow={formDialogOpen}
                 onClose={handleFormClose}
-                prize={prize}
+                prize={prize || undefined}
+                leadBySource="spin-wheel"
             />
 
             {showPrizeDialog && prize !== 'Better luck next time' && (
                 <div className="fixed top-0 left-0 w-full h-full z-[100003] pointer-events-none">
                     <Confetti width={window.innerWidth} height={window.innerHeight} numberOfPieces={300} />
                 </div>
-            )}
+            )}        
         </div>
     );
 };

@@ -6,7 +6,9 @@ import { store } from "../store/Store";
 import { useEffect, useState } from "react";
 import ValidateRoute from "@/components/common/ValidateRoute";
 import { Toaster } from "react-hot-toast";
-import WhatsAppIcon from '@mui/icons-material/WhatsApp';
+import WhatsAppIcon from "@mui/icons-material/WhatsApp";
+import Image from "next/image";
+import { useRouter } from "next/navigation";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -16,6 +18,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const [screenSize, setScreenSize] = useState(100);
+  const router = useRouter();
 
   useEffect(() => {
     function getZoomLevel() {
@@ -56,15 +59,22 @@ export default function RootLayout({
         <Provider store={store}>
           <ValidateRoute>{children}</ValidateRoute>
           {/* WhatsApp Floating Icon */}
+
           <button
             onClick={handleWhatsAppClick}
             className="fixed bottom-4 right-4 animate-bounce-3s w-[48px] h-[48px] bg-green-500 rounded-full p-1 shadow-lg hover:bg-green-600 transition-all"
             aria-label="Chat on WhatsApp"
           >
             <div className="text-white ">
-
-           <WhatsAppIcon style={{ fontSize: '36px' }} />
+              <WhatsAppIcon style={{ fontSize: "36px" }} />
             </div>
+          </button>
+          <button
+            onClick={() => router.push("/explore-more")}
+            className="fixed bottom-20 right-2 w-[64px] h-[64px]    "
+            aria-label="Chat on WhatsApp"
+          >
+            <Image src="/icons/gift.gif" alt="" width={64} height={64} />
           </button>
         </Provider>
       </body>

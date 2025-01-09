@@ -1,289 +1,216 @@
-'use client';
-import React, { useEffect, useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
-import {
-    Button,
-    TextField,
-    MenuItem,
-    Select,
-    Dialog,
-    DialogTitle,
-    DialogContent,
-    DialogActions,
-    IconButton
-} from '@mui/material';
-import CloseIcon from '@mui/icons-material/Close';
-import { useContactFormMutation } from '@/store/api/homeApi';
-import toast from 'react-hot-toast';
+import { useContactFormMutation } from "@/store/api/homeApi";
+import toast from "react-hot-toast";
+import Image from 'next/image';
+import { Dialog } from '@mui/material';
 
 type ClaimFormDialogProps = {
-    isShow: boolean;
-    onClose: (formSubmitted: boolean) => void; 
-    prize:any
+  isShow: boolean;
+  onClose: (formSubmitted: boolean) => void;
+  prize: string | undefined; // Use lowercase `string`
+  leadBySource: string; // Use lowercase `string`
 };
 
-// Mocked currencies data
 const currencies = [
-    { code: 'IN', countryCode: '+91' },
-    { code: 'US', countryCode: '+1' },
-    { code: 'GB', countryCode: '+44' },
-    // Add more as needed
+  { code: "IN", countryCode: "+91" },
+  { code: "US", countryCode: "+1" },
+  { code: "GB", countryCode: "+44" },
 ];
 
-// Validation Schemas
 const validationSchemaPersonal = Yup.object({
-    name: Yup.string().required('Required'),
-    email: Yup.string().email('Invalid email').required('Required'),
-    phoneNumber: Yup.string()
-        .required('Required')
-        .matches(/^(?![1-5])\d{10}$/, 'Phone number invalid'),
-    country: Yup.string().required('Required'),
-    countryCode: Yup.string().required('Required'),
+  name: Yup.string().required("Required"),
+  email: Yup.string().email("Invalid email").required("Required"),
+  phoneNumber: Yup.string()
+    .required("Required")
+    .matches(/^(?![1-5])\d{10}$/, "Phone number invalid"),
+  country: Yup.string().required("Required"),
+  countryCode: Yup.string().required("Required"),
 });
 
-const ClaimFormDialog = ({ isShow, onClose , prize}: ClaimFormDialogProps) => {
-    const [open, setOpen] = useState(false);
-    const [contactForm, { isLoading }] = useContactFormMutation();
-    useEffect(() => {
-        setOpen(isShow || false);
-    }, [isShow])
-    const handleClickOpen = () => {
-        setOpen(true);
-    };
+const ClaimFormDialog = ({
+  isShow,
+  onClose,
+  prize,
+  leadBySource,
+}: ClaimFormDialogProps) => {
+  const [open, setOpen] = useState(false);
+  const [contactForm, { isLoading }] = useContactFormMutation();
 
-    const handleClose = (formSubmitted: boolean = false) => {
-        setOpen(false);
-        onClose(formSubmitted); 
-    };
+  useEffect(() => {
+    setOpen(isShow || false);
+  }, [isShow]);
 
-    const formikPersonal = useFormik({
-        initialValues: {
-            name: '',
-            email: '',
-            phoneNumber: '',
-            country: 'United States',
-            countryCode: '+91', // Initialize countryCode
-        },
-        validationSchema: validationSchemaPersonal,
-        onSubmit: (values, { resetForm }) => {
-            contactForm({ name: values.name, number: values.countryCode + "-" + values.phoneNumber, email: values.email, targetCountry: values.country, leadBySource: "website-homepages" })
-                .then((res => {
-                    toast.success("Submit successfully!", {
-                        style: {
-                            marginTop: "80px",
-                        },
-                    })
-                    handleClose(true);
-                    setOpen(false);
-                    resetForm();
-                })).catch((err => {
+  const handleClose = (formSubmitted: boolean = false) => {
+    setOpen(false);
+    onClose(formSubmitted);
+  };
 
-                }))
+  const formikPersonal = useFormik({
+    initialValues: {
+      name: "",
+      email: "",
+      phoneNumber: "",
+      country: "United States",
+      countryCode: "+91",
+    },
+    validationSchema: validationSchemaPersonal,
+    onSubmit: async (values, { resetForm }) => {
+      try {
+        await contactForm({
+          name: values.name,
+          number: `${values.countryCode}-${values.phoneNumber}`,
+          email: values.email,
+          targetCountry: values.country,
+          leadBySource,
+          price: prize,
+        }).unwrap();
+        toast.success("Submit successfully!", {
+          style: { marginTop: "80px" },
+        });
+        handleClose(true);
+        resetForm();
+      } catch (error) {
+        toast.error("Failed to submit the form.");
+      }
+    },
+  });
 
-            // Add your form submission logic here, such as sending data to an API.
-        },
-    });
 
-    // const renderMenuItem = (currency: any) => (
-    //     <MenuItem key={currency.code} value={currency.countryCode}>
-    //         <img
-    //             src={`https://flagsapi.com/${currency.code.toUpperCase()}/flat/24.png`}
-    //             alt={`${currency.countryCode} flag`}
-    //             style={{ marginRight: "10px", width: "24px", height: "24px" }}
+  const popularCountries = [
+    { code: "US", name: "United States" },
+    { code: "CA", name: "Canada" },
+    { code: "GB", name: "United Kingdom" },
+    { code: "AU", name: "Australia" },
+    { code: "DE", name: "Germany" },
+    { code: "FR", name: "France" },
+    { code: "JP", name: "Japan" },
+    { code: "IRE", name: "Ireland" },
+    { code: "OTH", name: "Others" },
+  ];
 
-    //         />
-    //         {currency.countryCode}
-    //     </MenuItem>
-    // );
+  return (
+    <Dialog open={open}  onClose={() => handleClose(false)} fullWidth maxWidth="md" className="mt-10">
 
-    const popularCountries = [
-        { code: 'US', name: 'United States' },
-        { code: 'CA', name: 'Canada' },
-        { code: 'GB', name: 'United Kingdom' },
-        { code: 'AU', name: 'Australia' },
-        { code: 'DE', name: 'Germany' },
-        { code: 'FR', name: 'France' },
-        { code: 'JP', name: 'Japan' },
-        { code: 'IRE', name: 'Ireland' },
-        { code: 'OTH', name: 'Others' },
-
-    ];
-
-    const renderMenuItem = (currency: any) => (
-        <MenuItem key={currency.code} value={currency.countryCode}>
-            <img
-                src={`https://flagsapi.com/${currency.code.toUpperCase()}/flat/24.png`}
-                alt={`${currency.countryCode} flag`}
-                className="mr-0.5 sm:mr-4 xs:mr-1.5  w-6 h-6"
-            />
-            {currency.countryCode}
-        </MenuItem>
-    );
-
-    return (
-        <div>
-            {/* <div onClick={handleClickOpen}>{children}</div> */}
-            <Dialog open={open}  onClose={() => handleClose(false)} fullWidth maxWidth="sm">
-                <DialogTitle>
-                    <div className="flex justify-between items-center">
-                        <span className="text-lg font-semibold">Fill this form to apply</span>
-                        <IconButton edge="end" color="inherit"  onClick={() => handleClose(false)} aria-label="close">
-                            <CloseIcon />
-                        </IconButton>
-                    </div>
-                </DialogTitle>
-                <DialogContent dividers>
-                    <form className='detailForm' onSubmit={formikPersonal.handleSubmit}>
-                        <div className="flex flex-col space-y-4">
-                        <div className='w-full h-20'>
-    <label htmlFor="prize">Claim Prize</label>
-    <TextField
-        id="prize"
-        name="prize"
-        placeholder="Prize"
-        fullWidth
-        value={prize} 
-        InputProps={{
-            readOnly: true, 
-        }}
-        disabled 
-    />
+    <div
+    className="flex flex-col sm:flex-row items-start justify-center p-6 "
+    style={{
+      backgroundImage: "url('/icons/blue-img.svg')",
+      backgroundSize: "cover",
+    }}
+  >
+  <div className='sm:px-8 text-start'>
+     <Image src='/icons/white-logo.svg' alt='' width={217} height={64} />
+     <h1 className='text-white text-lg sm:text-3xl font-semibold py-4 sm:py-8 '>Your Study Dreams Start Here!</h1>
+     <p className='text-white text-xs sm:text-lg text-justify py-2 sm:py-4  '>Fill in your details and take the first step toward securing your education loan with EpiCred. </p>
+     <p className='text-white text-xs sm:text-lg text-justify py-4 sm:pt-44 '>Let’s make it happen—together!</p>
+    </div>
+    <div className="bg-[#F5F6F7] p-6 px-4 rounded-lg shadow-lg w-full sm:w-[600px] ">
+      <h2 className="text-2xl font-bold mb-4">Fill your details to apply</h2>
+      <form onSubmit={formikPersonal.handleSubmit}>
+        <div className="mb-2">
+          <label htmlFor="prize" className="block text-sm font-medium text-gray-700 mb-1">
+           Type
+          </label>
+          <input
+            id="prize"
+            name="prize"
+            type="text"
+            className="w-full p-2 border border-gray-300 rounded-lg"
+            value={prize || "Download Brochure"}
+            disabled
+          />
+        </div>
+        <div className="mb-2">
+          <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
+            Name
+          </label>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            className="w-full p-2 border border-gray-300 rounded-lg"
+            value={formikPersonal.values.name}
+            onChange={formikPersonal.handleChange}
+          />
+          {formikPersonal.touched.name && formikPersonal.errors.name && (
+            <p className="text-sm text-red-500 mt-1">{formikPersonal.errors.name}</p>
+          )}
+        </div>
+        <div className="mb-2">
+          <label htmlFor="phoneNumber" className="block text-sm font-medium text-gray-700 mb-1">
+            Mobile number
+          </label>
+          <input
+            id="phoneNumber"
+            name="phoneNumber"
+            type="text"
+            className="w-full p-2 border border-gray-300 rounded-lg"
+            value={formikPersonal.values.phoneNumber}
+            onChange={formikPersonal.handleChange}
+          />
+          {formikPersonal.touched.phoneNumber && formikPersonal.errors.phoneNumber && (
+            <p className="text-sm text-red-500 mt-1">{formikPersonal.errors.phoneNumber}</p>
+          )}
+        </div>
+        <div className="mb-2">
+          <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
+            Email
+          </label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            className="w-full p-2 border border-gray-300 rounded-lg"
+            value={formikPersonal.values.email}
+            onChange={formikPersonal.handleChange}
+          />
+          {formikPersonal.touched.email && formikPersonal.errors.email && (
+            <p className="text-sm text-red-500 mt-1">{formikPersonal.errors.email}</p>
+          )}
+        </div>
+        <div className="mb-2">
+          <label htmlFor="country" className="block text-sm font-medium text-gray-700 mb-1">
+            Target Country
+          </label>
+          <select
+            id="country"
+            name="country"
+            className="w-full p-2 border border-gray-300 rounded-lg"
+            value={formikPersonal.values.country}
+            onChange={formikPersonal.handleChange}
+          >
+            {popularCountries.map((country) => (
+              <option key={country.code} value={country.name}>
+                {country.name}
+              </option>
+            ))}
+          </select>
+          {formikPersonal.touched.country && formikPersonal.errors.country && (
+            <p className="text-sm text-red-500 mt-1">{formikPersonal.errors.country}</p>
+          )}
+        </div>
+        <div className="flex justify-between space-x-4 pt-2">
+          <button
+            type="button"
+            className="border-gradient py-2 w-32 rounded-lg"
+            onClick={() => handleClose(false)}
+          >
+            <div className="text-gradient font-bold">Cancel</div>
+          </button>
+          <button
+            type="submit"
+            className="font-bold bg-custom-effect text-white py-2 w-32 rounded-lg"
+          >
+            Submit
+          </button>
+        </div>
+      </form>
+    </div>
 </div>
-                            <div className='w-full h-20'>
-                                <label htmlFor="name">Full Name</label>
-                                <TextField
-                                    id="name"
-                                    name="name"
-                                    placeholder="Full Name"
-                                    fullWidth
-                                    value={formikPersonal.values.name}
-                                    onChange={formikPersonal.handleChange}
-                                    error={formikPersonal.touched.name && Boolean(formikPersonal.errors.name)}
-                                    helperText={formikPersonal.touched.name && formikPersonal.errors.name}
-                                />
-                            </div>
-                            <div className='w-full h-20'>
-                                <label htmlFor="phoneNumber">Phone Number</label>
-                                <div className="flex items-center">
-                                    <Select
-                                        labelId="country-code-label"
-                                        id="countryCode"
-                                        name="countryCode"
-                                        value={formikPersonal.values.countryCode}
-                                        onChange={formikPersonal.handleChange}
-                                        className='sm:w-36 w-48 xs:w-40 '
-                                        error={formikPersonal.touched.countryCode && Boolean(formikPersonal.errors.countryCode)}
-                                    >
-                                        {currencies.map(renderMenuItem)}
-                                    </Select>
-                                    <TextField
-                                        id="phoneNumber"
-                                        name="phoneNumber"
-                                        placeholder="Phone number"
-                                        fullWidth
-                                        value={formikPersonal.values.phoneNumber}
-                                        onChange={formikPersonal.handleChange}
-                                        error={formikPersonal.touched.phoneNumber && Boolean(formikPersonal.errors.phoneNumber)}
-                                        // helperText={formikPersonal.touched.phoneNumber && formikPersonal.errors.phoneNumber}
-                                        style={{ marginLeft: "10px" }}
-                                    />
-                                </div>
-                                {formikPersonal.touched.phoneNumber && formikPersonal.errors.phoneNumber && (
-                                    <div className="text-red-600 text-xs ml-3.5 mt-1">
-                                        {formikPersonal.errors.phoneNumber}
-                                    </div>
-                                )}
-                            </div>
-                            <div className='w-full h-20'>
-                                <label htmlFor="email">Email</label>
-                                <TextField
-                                    id="email"
-                                    name="email"
-                                    placeholder="xyz@gmail.com"
-                                    type="email"
-                                    fullWidth
-                                    value={formikPersonal.values.email}
-                                    onChange={formikPersonal.handleChange}
-                                    error={formikPersonal.touched.email && Boolean(formikPersonal.errors.email)}
-                                    helperText={formikPersonal.touched.email && formikPersonal.errors.email}
-                                />
-                            </div>
-                            <div className='w-full h-20'>
-                                <label htmlFor="country">Target Country</label>
-                                <Select
-                                    id="country"
-                                    name="country"
-                                    value={formikPersonal.values.country}
-                                    onChange={formikPersonal.handleChange}
-                                    fullWidth
-                                    error={formikPersonal.touched.country && Boolean(formikPersonal.errors.country)}
-                                >
-                                    {popularCountries.map((country) => (
-                                        <MenuItem key={country.code} value={country.name}>
-                                            {country.name}
-                                        </MenuItem>
-                                    ))}
-                                </Select>
-                                {formikPersonal.touched.country && formikPersonal.errors.country && (
-                                    <div className="text-red-600 text-xs ml-3.5 mt-1">
-                                        {formikPersonal.errors.country}
-                                    </div>
-                                )}
-                            </div>
-                        </div>
-                        <DialogActions>
-                            <button type="button" className='border-gradient py-2 w-32 rounded-lg' onClick={() => handleClose(false)}>
-                                <div className='text-gradient font-bold'>
-                                    Cancel
-                                </div>
-                            </button>
-                            <button type="submit" className='font-bold bg-custom-effect text-white py-2 w-32 rounded-lg'>
-                                Submit
-                            </button>
-                        </DialogActions>
-                    </form>
-                </DialogContent>
-            </Dialog>
-            <style>{`
-                .MuiButtonBase-root.MuiMenuItem-root {
-                    font-family: Sarabun, sans-serif !important;
-                }
-                .detailForm label {
-                    color: #969696;
-                    font-weight: 600;
-                }
-                .detailForm .MuiOutlinedInput-root .MuiInputBase-input {
-                    color: #4479CE !important;
-                    height: 15px !important;
-                    min-height: 0px;
-                    display: flex;
-                    align-items: center;
-                }
-                .detailForm .MuiInputBase-input::placeholder {
-                    color: #969696 !important;
-                }
-                .detailForm .MuiOutlinedInput-root .MuiOutlinedInput-notchedOutline {
-                    border: none;
-                    box-shadow: 2px 2px 2px 0px #DA00FF1A, -1px -1px 2px 0px #DA00FF33;
-                    border-radius: 8px;
-                    font-family: Sarabun, sans-serif !important;
-                }
-                .detailForm .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
-                    border: "1px solid #DA00FF";
-                    box-shadow: 2px 2px 4px 0px #DA00FF1A, -1px -1px 4px 0px #DA00FF33;
-                    border-radius: 8px;
-                    font-family: Sarabun, sans-serif !important;
-                }
-                .detailForm .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
-                    border: "1px solid #DA00FF";
-                    box-shadow: 2px 2px 4px 0px #DA00FF1A, -1px -1px 4px 0px #DA00FF33;
-                    border-radius: 8px;
-                    font-family: Sarabun, sans-serif !important;
-                }
-            `}</style>
-        </div >
-    );
+</Dialog>
+  );
 };
 
 export default ClaimFormDialog;

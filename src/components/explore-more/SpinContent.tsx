@@ -41,12 +41,12 @@ export default function SpinContent() {
             <div className=''>
                 <h1 className='sm:text-4xl text-xl font-bold text-gradient text-center sm:mb-16 mb-3 '> Spin the Wheel, Get the Reward </h1>
             </div>
-            <div className='flex flex-col lg:flex-row items-center sm:gap-16 gap-4'>
-                <div className='sm:scale-90 scale-50 my-[-150px] sm:my-0'>
+            <div className='flex flex-col lg:flex-row items-center lg:gap-6 xl:gap-16 gap-4'>
+                <div className='sm:scale-90 scale-50 '>
                     <Spinner />
                 </div>
                 <div className='sm:max-w-[600px] w-auto px-5 sm:px-0'>
-                    <p className='text-3xl text-[#02347D] font-bold text-center mb-11'>Terms and conditions:-</p>
+                    <p className='sm:text-3xl text-2xl text-[#02347D] font-bold text-center mb-11'>Terms and conditions:-</p>
                     <div>
                         {rewardData.map((item, index) => (
                             <div key={index} className='flex items-center gap-6'>

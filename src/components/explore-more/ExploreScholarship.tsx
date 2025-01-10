@@ -5,12 +5,14 @@ import Content from './Content';
 import ClaimFormDialog from './ClaimFormDialog'; // Adjust the path based on your structure
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
+import { Skeleton } from '@mui/material';
 
-const ScholarshipIcon = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731404769/services/fnc5s5zlozf1dpsnz1mx.svg";
+const ScholarshipIcon = "https://res.cloudinary.com/dydvnnl6r/image/upload/q_auto,f_auto/services/fnc5s5zlozf1dpsnz1mx.svg";
 
 export default function ExploreScholarship() {
     const [isDialogOpen, setDialogOpen] = useState(false);
     const router = useRouter();
+    const [imageLoaded, setImageLoaded] = useState(false);
 
 
 
@@ -61,7 +63,19 @@ export default function ExploreScholarship() {
         <div
             className="bg-white flex lg:flex-row flex-col justify-between items-center sm:gap-20 gap-6 sm:px-20 px-7 py-16"
         >
-            <Image className='sm:w-[300px] sm:h-[300px] w-[200px] h-[200px]' width={300} height={300} alt='scholarship-icon' src={ScholarshipIcon} priority />
+            {!imageLoaded && (
+                <Skeleton
+                    sx={{ bgcolor: 'grey.300' }}
+                    variant="rounded"
+                    width={300}
+                    height={300}
+                    animation="wave"
+                />
+            )}
+            <Image className='sm:w-[300px] sm:h-[300px] w-[200px] h-[200px]' width={300} height={300} alt='scholarship-icon' src={ScholarshipIcon} priority
+                onLoadingComplete={() => setImageLoaded(true)}
+                style={{ display: imageLoaded ? 'block' : 'none' }}
+            />
             <Content contentData={contentData} />
             <ClaimFormDialog
                 isShow={isDialogOpen}

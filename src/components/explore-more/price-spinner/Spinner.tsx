@@ -7,12 +7,14 @@ import DialogContentText from '@mui/material/DialogContentText';
 import Confetti from "react-confetti";
 import ClaimFormDialog from "../ClaimFormDialog";
 import Image from "next/image";
+import { Skeleton } from "@mui/material";
 
 const Spinner = ({ setShowConfetti }: { setShowConfetti: any }) => {
     const [prize, setPrize] = useState<string | null>(null);
     const [showPrizeDialog, setShowPrizeDialog] = useState<boolean>(false);
     const [formDialogOpen, setFormDialogOpen] = useState<boolean>(false);
     const [canSpin, setCanSpin] = useState<boolean>(true);
+    const [imageLoaded, setImageLoaded] = useState(false);
 
     useEffect(() => {
         const storedPrize = localStorage.getItem("prize");
@@ -112,7 +114,18 @@ const Spinner = ({ setShowConfetti }: { setShowConfetti: any }) => {
                 <div className="scale-150 md:scale-100 mb-6 flex justify-center items-center  mt-4 my-[-130px] sm:my-0 ">
                     {prize === 'Better luck next time' ? (
                         <div className="flex flex-col gap-4 items-center text-lg font-bold text-black">
-                            <Image src='/category/better-luck.svg' width={300} height={300} alt="betterluck" />
+                            {!imageLoaded && (
+                                <Skeleton
+                                    sx={{ bgcolor: 'grey.300' }}
+                                    variant="rounded"
+                                    width={300}
+                                    height={300}
+                                    animation="wave"
+                                />
+                            )}
+                            <Image src='https://res.cloudinary.com/dydvnnl6r/image/upload/q_auto,f_auto/HomePage/h9zensur6geov5uarleu.svg' width={300} height={300} alt="betterluck" priority
+                                onLoadingComplete={() => setImageLoaded(true)}
+                                style={{ display: imageLoaded ? 'block' : 'none' }} />
                             <p>Better luck next time! You can try again now.</p>
                             <button
                                 className="mt-4 bg-custom-effect text-white py-2 px-4 rounded-lg font-semibold hover:scale-105 transition-custom"
@@ -123,7 +136,19 @@ const Spinner = ({ setShowConfetti }: { setShowConfetti: any }) => {
                         </div>
                     ) : (
                         <div className="flex flex-col gap-4 items-center text-lg font-bold text-black">
-                            <Image src='/category/reward.svg' width={300} height={300} alt="reward" />
+                            {!imageLoaded && (
+                                <Skeleton
+                                    sx={{ bgcolor: 'grey.300' }}
+                                    variant="rounded"
+                                    width={300}
+                                    height={300}
+                                    animation="wave"
+                                />
+                            )}
+                            <Image src='https://res.cloudinary.com/dydvnnl6r/image/upload/q_auto,f_auto/HomePage/t2ndnaayvgyro7pjqqb3.svg' width={300} height={300} alt="reward" priority
+                                onLoadingComplete={() => setImageLoaded(true)}
+                                style={{ display: imageLoaded ? 'block' : 'none' }}
+                            />
                             <p>You won: {prize}</p>
                             <button
                                 className="bg-custom-effect text-white py-3 px-6 w-full rounded-lg font-bold hover:scale-105 transition-custom"

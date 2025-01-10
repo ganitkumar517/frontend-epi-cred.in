@@ -230,6 +230,7 @@ const WheelComponent: React.FC<WheelComponentProps> = ({
                     top: 43,
                     transform: 'translateY(-50%)'
                 }}
+                priority
             />
             <Image
                 src={playSvg}
@@ -242,6 +243,7 @@ const WheelComponent: React.FC<WheelComponentProps> = ({
                 }}
                 className="cursor-pointer"
                 onClick={spin}
+                priority
             />
             <canvas
                 ref={canvasRef}

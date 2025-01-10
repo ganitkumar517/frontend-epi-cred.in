@@ -1,9 +1,9 @@
 import React from 'react'
-import Step1 from '../../../public/explore-more/Step1.svg'
-import Step2 from '../../../public/explore-more/Step2.svg'
-import Step3 from '../../../public/explore-more/Step3.svg'
-import Step4 from '../../../public/explore-more/Step4.svg'
-import Step5 from '../../../public/explore-more/Step5.svg'
+const Step1 = 'https://res.cloudinary.com/dydvnnl6r/image/upload/v1736488556/HomePage/cta-steps/seafoodf0hmxyg6flnwj.svg'
+const Step2 = 'https://res.cloudinary.com/dydvnnl6r/image/upload/v1736488556/HomePage/cta-steps/dkyb5awqcwqviz9toscx.svg'
+const Step3 = 'https://res.cloudinary.com/dydvnnl6r/image/upload/v1736488555/HomePage/cta-steps/dfcqbavfdhgbqvrqplog.svg'
+const Step4 = 'https://res.cloudinary.com/dydvnnl6r/image/upload/v1736488556/HomePage/cta-steps/yoyqs7d2p7zzcmdl7k0f.svg'
+const Step5 = 'https://res.cloudinary.com/dydvnnl6r/image/upload/v1736488557/HomePage/cta-steps/j36fwbikvlt2axzuldby.svg'
 import Image from 'next/image'
 import Spinner from './price-spinner/Spinner'
 
@@ -50,8 +50,8 @@ export default function SpinContent() {
                     <div>
                         {rewardData.map((item, index) => (
                             <div key={index} className='flex items-center gap-6'>
-                                <Image src={item.stepIcon} alt='stepIcon' width={60} height={60} className='pb-7' />
-                                <div className='mb-6 flex flex-col gap-4'>
+                                <Image src={item.stepIcon} alt='stepIcon' width={60} height={60} className='pb-7 ' />
+                                <div className='mb-6 flex flex-col gap-4 max-w-[500px]'>
                                     <h2 className=' text-[#3A3A3A] font-semibold'>{item.heading}</h2>
                                     <p className='text-sm'>{item.description}</p>
                                 </div>

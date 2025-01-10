@@ -36,9 +36,9 @@ export default function ExploreChat() {
       style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}
     >
       <Image
-        className="w-[300px] h-[300px] order-1 lg:order-2"
-        width={200}
-        height={200}
+        className=" order-1 lg:order-2"
+        width={500}
+        height={500}
         alt="EpiCred-chat-icon"
         src={ChatIcon}
       />

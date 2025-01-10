@@ -8,12 +8,11 @@ import Confetti from "react-confetti";
 import ClaimFormDialog from "../ClaimFormDialog";
 import Image from "next/image";
 
-const Spinner: React.FC = () => {
+const Spinner = ({ setShowConfetti }: { setShowConfetti: any }) => {
     const [prize, setPrize] = useState<string | null>(null);
     const [showPrizeDialog, setShowPrizeDialog] = useState<boolean>(false);
     const [formDialogOpen, setFormDialogOpen] = useState<boolean>(false);
     const [canSpin, setCanSpin] = useState<boolean>(true);
-
 
     useEffect(() => {
         const storedPrize = localStorage.getItem("prize");
@@ -87,6 +86,11 @@ const Spinner: React.FC = () => {
 
     const segColors = weelColors();
 
+    useEffect(() => {
+
+        setShowConfetti(showPrizeDialog && prize !== 'Better luck next time' && !formDialogOpen)
+
+    }, [showPrizeDialog, formDialogOpen])
     return (
         <div className="flex flex-col items-center">
             {canSpin ? (
@@ -142,9 +146,17 @@ const Spinner: React.FC = () => {
                     <DialogContentText id="prize-dialog-description">
                         <div className="text-center">
                             {prize === 'Better luck next time' ? (
-                                <h2 className="font-bold text-lg text-black py-3">
-                                    Better luck next time! Don't give up, keep trying!
-                                </h2>
+                                <div>
+                                    <h2 className="font-bold text-lg text-black py-3">
+                                        Better luck next time! Don't give up, keep trying!
+                                    </h2>
+                                    <button
+                                        className="mt-4 bg-custom-effect text-white py-2 px-4 rounded-lg font-semibold hover:scale-105 transition-custom"
+                                        onClick={() => setShowPrizeDialog(false)}
+                                    >
+                                        Close
+                                    </button>
+                                </div>
                             ) : (
                                 <div className="">
                                     <h2 className="font-bold text-lg text-black py-2">
@@ -172,11 +184,6 @@ const Spinner: React.FC = () => {
                 leadBySource="spin-wheel"
             />
 
-            {showPrizeDialog && prize !== 'Better luck next time' && (
-                <div className="fixed top-0 left-0 w-full h-full z-[100003] pointer-events-none">
-                    <Confetti width={window.innerWidth} height={window.innerHeight} numberOfPieces={300} />
-                </div>
-            )}
         </div>
     );
 };

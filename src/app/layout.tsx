@@ -8,7 +8,7 @@ import ValidateRoute from "@/components/common/ValidateRoute";
 import { Toaster } from "react-hot-toast";
 import WhatsAppIcon from "@mui/icons-material/WhatsApp";
 import Image from "next/image";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -18,7 +18,6 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const [screenSize, setScreenSize] = useState(100);
-  const router = useRouter();
   const pathName = usePathname();
 
   useEffect(() => {
@@ -73,7 +72,7 @@ export default function RootLayout({
           {/* Conditional Button for Explore More */}
           {pathName !== "/explore-more" && (
             <button
-              onClick={() => router.push("/explore-more")}
+              onClick={() => window.location.href = "/explore-more"}
               className="fixed bottom-20 right-2 w-[64px] h-[64px]    "
               aria-label="Explore More"
             >

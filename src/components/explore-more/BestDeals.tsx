@@ -48,6 +48,7 @@ export default function BestDeals() {
                 height={300}
                 alt="abroadEducationLoan-icon"
                 src={AbroadEducationLoanIcon}
+                priority
             />
             <div className="order-2 lg:order-1">
                 <Content contentData={contentData} />

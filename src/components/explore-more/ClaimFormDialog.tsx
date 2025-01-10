@@ -94,19 +94,19 @@ const ClaimFormDialog = ({
     <Dialog open={open} onClose={() => handleClose(false)} fullWidth maxWidth="md" className="mt-10">
 
       <div
-        className="flex flex-col sm:flex-row items-start justify-center p-6 "
+        className="flex flex-col sm:flex-row lg:bg-[#02347D] items-start justify-center md:px-6 p-0 md:py-4 lg:py-8"
         style={{
-          backgroundImage: "url('/icons/blue-img.svg')",
+          backgroundImage: "url('https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/HomePage/q8ccsxkaixleuysefc8i')",
           backgroundSize: "cover",
         }}
       >
-        <div className='sm:px-8 text-start'>
+        <div className='lg:px-8 hidden md:block text-start'>
           <Image src='/icons/white-logo.svg' alt='' width={217} height={64} />
           <h1 className='text-white text-lg sm:text-3xl font-semibold py-4 sm:py-8 '>Your Study Dreams Start Here!</h1>
           <p className='text-white text-xs sm:text-lg text-justify py-2 sm:py-4  '>Fill in your details and take the first step toward securing your education loan with EpiCred. </p>
           <p className='text-white text-xs sm:text-lg text-justify py-4 sm:pt-44 '>Let’s make it happen—together!</p>
         </div>
-        <div className="bg-[#F5F6F7] p-6 px-4 rounded-lg shadow-lg w-full sm:w-[600px] ">
+        <div className="bg-[#F5F6F7] p-6 px-4 md:rounded-lg shadow-lg w-full lg:w-[600px] ">
           <h2 className="text-2xl font-bold mb-4">Fill your details to apply</h2>
           <form onSubmit={formikPersonal.handleSubmit}>
             <div className="mb-2">

@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import SpinContent from './SpinContent'
 import BestDeals from './BestDeals'
 import ExploreScholarship from './ExploreScholarship'
@@ -10,9 +10,13 @@ import BookSession from '../home/BookSession'
 import Nav from '../common/Nav'
 import Footer from '../common/Footer'
 import ClaimFormDialog from './ClaimFormDialog'
+import Confetti from "react-confetti";
+
+
 
 export default function page() {
     const [isDialogOpen, setDialogOpen] = useState(false);
+    const [showConfetti, setShowConfetti] = useState(false);
 
 
     const handleButtonClick = () => {
@@ -41,12 +45,17 @@ export default function page() {
                     leadBySource="Request Callback"
 
                 />
-                <SpinContent />
+                <SpinContent setShowConfetti={setShowConfetti} />
                 <BestDeals />
                 <ExploreScholarship />
                 <ExploreChat />
                 <FAQ topic='home-page' />
                 <BookSession />
+                {showConfetti && (
+                    <div className="fixed top-0 left-0 w-full h-full z-[100003] pointer-events-none">
+                        <Confetti width={window.innerWidth} height={window.innerHeight} numberOfPieces={300} />
+                    </div>
+                )}
             </div>
             <Footer />
         </Nav>

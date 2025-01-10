@@ -1,4 +1,10 @@
 import React from 'react'
+import { Dispatch, SetStateAction } from 'react'
+
+interface SpinContentProps {
+    setShowConfetti: Dispatch<SetStateAction<boolean>>;
+}
+
 const Step1 = 'https://res.cloudinary.com/dydvnnl6r/image/upload/v1736488556/HomePage/cta-steps/seafoodf0hmxyg6flnwj.svg'
 const Step2 = 'https://res.cloudinary.com/dydvnnl6r/image/upload/v1736488556/HomePage/cta-steps/dkyb5awqcwqviz9toscx.svg'
 const Step3 = 'https://res.cloudinary.com/dydvnnl6r/image/upload/v1736488555/HomePage/cta-steps/dfcqbavfdhgbqvrqplog.svg'
@@ -7,7 +13,7 @@ const Step5 = 'https://res.cloudinary.com/dydvnnl6r/image/upload/v1736488557/Hom
 import Image from 'next/image'
 import Spinner from './price-spinner/Spinner'
 
-export default function SpinContent() {
+const SpinContent: React.FC<SpinContentProps> = ({ setShowConfetti }) => {
     const rewardData = [
         {
             heading: "Reward Claim After Loan Disbursement:",
@@ -43,7 +49,7 @@ export default function SpinContent() {
             </div>
             <div className='flex flex-col lg:flex-row items-center justify-between lg:px-32 gap-4 px-4'>
                 <div className='sm:scale-90 scale-[.4] '>
-                    <Spinner />
+                    <Spinner setShowConfetti={setShowConfetti} />
                 </div>
                 <div className='sm:max-w-[600px] w-auto px-5 sm:px-0'>
                     <p className='sm:text-3xl text-2xl text-[#02347D] font-bold text-center mb-11'>Terms and conditions:-</p>
@@ -63,3 +69,5 @@ export default function SpinContent() {
         </div>
     )
 }
+
+export default SpinContent

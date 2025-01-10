@@ -12,7 +12,7 @@ export default function ExploreScholarship() {
     const [isDialogOpen, setDialogOpen] = useState(false);
     const router = useRouter();
 
-   
+
 
 
     const handleButtonClick = (route: string) => {
@@ -26,9 +26,9 @@ export default function ExploreScholarship() {
     const handleFormClose = (formSubmitted: boolean) => {
         setDialogOpen(false);
         if (formSubmitted) {
-           
+
             const link = document.createElement('a');
-            link.href = '/scholarships.xlsx'; 
+            link.href = '/scholarships.xlsx';
             link.download = 'scholarship.xlsx';
             link.click();
         }
@@ -61,13 +61,13 @@ export default function ExploreScholarship() {
         <div
             className="bg-white flex lg:flex-row flex-col justify-between items-center sm:gap-20 gap-6 sm:px-20 px-7 py-16"
         >
-            <Image className='sm:w-[300px] sm:h-[300px] w-[200px] h-[200px]' width={300} height={300} alt='scholarship-icon' src={ScholarshipIcon} />
+            <Image className='sm:w-[300px] sm:h-[300px] w-[200px] h-[200px]' width={300} height={300} alt='scholarship-icon' src={ScholarshipIcon} priority />
             <Content contentData={contentData} />
             <ClaimFormDialog
                 isShow={isDialogOpen}
                 onClose={handleFormClose}
                 prize={undefined}
-                leadBySource = "download brochure"
+                leadBySource="download brochure"
 
             />
         </div>

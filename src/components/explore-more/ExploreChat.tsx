@@ -41,6 +41,7 @@ export default function ExploreChat() {
         height={500}
         alt="EpiCred-chat-icon"
         src={ChatIcon}
+        priority
       />
       <div className="order-2 lg:order-1">
         <Content contentData={contentData} />

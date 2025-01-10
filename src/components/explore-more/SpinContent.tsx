@@ -58,7 +58,7 @@ const SpinContent: React.FC<SpinContentProps> = ({ setShowConfetti }) => {
                             <div key={index} className='flex items-center gap-6'>
                                 <Image src={item.stepIcon} alt='stepIcon' width={60} height={60} className='pb-7 ' priority />
                                 <div className='mb-6 flex flex-col gap-4 max-w-[500px]'>
-                                    <h2 className=' text-[#3A3A3A] font-semibold'>{item.heading}</h2>
+                                    <h2 className=' text-[#3A3A3A] font-bold'>{item.heading}</h2>
                                     <p className='text-sm'>{item.description}</p>
                                 </div>
                             </div>

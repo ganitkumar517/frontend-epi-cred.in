@@ -80,6 +80,7 @@ export default function JobList() {
                   <p className=" ">{job.location}</p>
                 </div>
               </div>
+            
 
               {/* Action Button */}
               <div className="ml-6">
@@ -90,23 +91,23 @@ export default function JobList() {
                   <ArrowForwardIcon />
                 </span>
               </div>
-            </div>
-          ))
+              </div>
+            ))
         : !isLoading && (
-            <div className="text-center w-[800px]">
-              <img
-                src="/career-page/not-hiring.svg"
-                alt="Currently not hiring"
-                className="w-[400px] h-[450px] mx-auto"
-              />
-              <p className="text-[#2B2B2B] text-lg font-bold mt-">
-                Currently not hiring
-              </p>
-              <p className="text-[#6B6B6B] text-sm font-bold mt-4">
-                Check again after a few days.
-              </p>
-            </div>
-          )}
+          <div className="text-center lg:w-[800px]">
+            <img
+              src="/career-page/not-hiring.svg"
+              alt="Currently not hiring"
+              className="w-[400px] h-[450px] mx-auto"
+            />
+            <p className="text-[#2B2B2B] text-lg font-bold mt-">
+              Currently not hiring
+            </p>
+            <p className="text-[#6B6B6B] text-sm font-bold mt-4">
+              Check again after a few days.
+            </p>
+          </div>
+        )}
     </div>
   );
 }

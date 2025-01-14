@@ -166,8 +166,8 @@ const WheelComponent: React.FC<WheelComponentProps> = ({
         ctx.translate(centerX, centerY);
         ctx.rotate((lastAngle + angle) / 2);
         ctx.fillStyle = segColors[key][0] === '#FFFFFF' ? 'black' : "white";
-        ctx.font = "bold 16px Montserrat";
-        ctx.fillText(value.substr(0, 21), size / 2 + 20, 0);
+        ctx.font = "bold 16px 'Sarabun', sans-serif"; // Ensure Sarabun is used with a fallback
+        ctx.fillText(value.substr(0, 25), size / 2 + 20, 0);
         ctx.restore();
     };
 
@@ -230,6 +230,7 @@ const WheelComponent: React.FC<WheelComponentProps> = ({
                     top: 43,
                     transform: 'translateY(-50%)'
                 }}
+                priority
             />
             <Image
                 src={playSvg}
@@ -242,6 +243,7 @@ const WheelComponent: React.FC<WheelComponentProps> = ({
                 }}
                 className="cursor-pointer"
                 onClick={spin}
+                priority
             />
             <canvas
                 ref={canvasRef}

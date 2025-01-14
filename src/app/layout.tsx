@@ -8,7 +8,7 @@ import ValidateRoute from "@/components/common/ValidateRoute";
 import { Toaster } from "react-hot-toast";
 import WhatsAppIcon from "@mui/icons-material/WhatsApp";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -18,7 +18,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const [screenSize, setScreenSize] = useState(100);
-  const router = useRouter();
+  const pathName = usePathname();
 
   useEffect(() => {
     function getZoomLevel() {
@@ -69,13 +69,16 @@ export default function RootLayout({
               <WhatsAppIcon style={{ fontSize: "36px" }} />
             </div>
           </button>
-          <button
-            onClick={() => router.push("/explore-more")}
-            className="fixed bottom-20 right-2 w-[64px] h-[64px]    "
-            aria-label="Chat on WhatsApp"
-          >
-            <Image src="/icons/gift.gif" alt="" width={64} height={64} />
-          </button>
+          {/* Conditional Button for Explore More */}
+          {pathName !== "/explore-more" && (
+            <button
+              onClick={() => window.location.href = "/explore-more"}
+              className="fixed bottom-20 right-2 w-[64px] h-[64px]    "
+              aria-label="Explore More"
+            >
+              <Image src="/icons/gift.gif" alt="" width={64} height={64} />
+            </button>
+          )}
         </Provider>
       </body>
     </html>

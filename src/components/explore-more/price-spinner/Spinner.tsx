@@ -7,14 +7,15 @@ import DialogContentText from '@mui/material/DialogContentText';
 import Confetti from "react-confetti";
 import ClaimFormDialog from "../ClaimFormDialog";
 import Image from "next/image";
+import { Skeleton } from "@mui/material";
 
-const Spinner: React.FC = () => {
+const Spinner = ({ setShowConfetti }: { setShowConfetti: any }) => {
     const [prize, setPrize] = useState<string | null>(null);
     const [showPrizeDialog, setShowPrizeDialog] = useState<boolean>(false);
     const [formDialogOpen, setFormDialogOpen] = useState<boolean>(false);
     const [canSpin, setCanSpin] = useState<boolean>(true);
+    const [imageLoaded, setImageLoaded] = useState(false);
 
-    
     useEffect(() => {
         const storedPrize = localStorage.getItem("prize");
         const storedDate = localStorage.getItem("spinDate");
@@ -52,7 +53,7 @@ const Spinner: React.FC = () => {
             localStorage.removeItem("prize");
             localStorage.removeItem("spinDate");
             setPrize(null);
-            setCanSpin(true); 
+            setCanSpin(true);
         }
     };
 
@@ -87,6 +88,11 @@ const Spinner: React.FC = () => {
 
     const segColors = weelColors();
 
+    useEffect(() => {
+
+        setShowConfetti(showPrizeDialog && prize !== 'Better luck next time' && !formDialogOpen)
+
+    }, [showPrizeDialog, formDialogOpen])
     return (
         <div className="flex flex-col items-center">
             {canSpin ? (
@@ -105,10 +111,21 @@ const Spinner: React.FC = () => {
 
                 </div>
             ) : (
-                <div className="flex justify-center items-center lg:w-[400px] xl:w-[600px] mt-4 my-[-130px] sm:my-0 ">
+                <div className="scale-150 md:scale-100 mb-6 flex justify-center items-center  mt-4 my-[-130px] sm:my-0 ">
                     {prize === 'Better luck next time' ? (
                         <div className="flex flex-col gap-4 items-center text-lg font-bold text-black">
-                           <Image src='/category/better-luck.svg' width={300} height={300} alt="betterluck" />
+                            {!imageLoaded && (
+                                <Skeleton
+                                    sx={{ bgcolor: 'grey.300' }}
+                                    variant="rounded"
+                                    width={300}
+                                    height={300}
+                                    animation="wave"
+                                />
+                            )}
+                            <Image src='https://res.cloudinary.com/dydvnnl6r/image/upload/q_auto,f_auto/HomePage/h9zensur6geov5uarleu.svg' width={300} height={300} alt="betterluck" priority
+                                onLoadingComplete={() => setImageLoaded(true)}
+                                style={{ display: imageLoaded ? 'block' : 'none' }} />
                             <p>Better luck next time! You can try again now.</p>
                             <button
                                 className="mt-4 bg-custom-effect text-white py-2 px-4 rounded-lg font-semibold hover:scale-105 transition-custom"
@@ -119,14 +136,26 @@ const Spinner: React.FC = () => {
                         </div>
                     ) : (
                         <div className="flex flex-col gap-4 items-center text-lg font-bold text-black">
-                             <Image src='/category/reward.svg' width={300} height={300} alt="reward" />
+                            {!imageLoaded && (
+                                <Skeleton
+                                    sx={{ bgcolor: 'grey.300' }}
+                                    variant="rounded"
+                                    width={300}
+                                    height={300}
+                                    animation="wave"
+                                />
+                            )}
+                            <Image src='https://res.cloudinary.com/dydvnnl6r/image/upload/q_auto,f_auto/HomePage/t2ndnaayvgyro7pjqqb3.svg' width={300} height={300} alt="reward" priority
+                                onLoadingComplete={() => setImageLoaded(true)}
+                                style={{ display: imageLoaded ? 'block' : 'none' }}
+                            />
                             <p>You won: {prize}</p>
                             <button
-                                        className="bg-custom-effect text-white py-3 px-6 w-full rounded-lg font-bold hover:scale-105 transition-custom"
-                                        onClick={handleClaimClick}
-                                    >
-                                        Claim 
-                                    </button>
+                                className="bg-custom-effect text-white py-3 px-6 w-full rounded-lg font-bold hover:scale-105 transition-custom"
+                                onClick={handleClaimClick}
+                            >
+                                Claim
+                            </button>
                         </div>
                     )}
                 </div>
@@ -142,9 +171,17 @@ const Spinner: React.FC = () => {
                     <DialogContentText id="prize-dialog-description">
                         <div className="text-center">
                             {prize === 'Better luck next time' ? (
-                                <h2 className="font-bold text-lg text-black py-3">
-                                    Better luck next time! Don't give up, keep trying!
-                                </h2>
+                                <div>
+                                    <h2 className="font-bold text-lg text-black py-3">
+                                        Better luck next time! Don't give up, keep trying!
+                                    </h2>
+                                    <button
+                                        className="mt-4 bg-custom-effect text-white py-2 px-4 rounded-lg font-semibold hover:scale-105 transition-custom"
+                                        onClick={() => setShowPrizeDialog(false)}
+                                    >
+                                        Close
+                                    </button>
+                                </div>
                             ) : (
                                 <div className="">
                                     <h2 className="font-bold text-lg text-black py-2">
@@ -172,11 +209,6 @@ const Spinner: React.FC = () => {
                 leadBySource="spin-wheel"
             />
 
-            {showPrizeDialog && prize !== 'Better luck next time' && (
-                <div className="fixed top-0 left-0 w-full h-full z-[100003] pointer-events-none">
-                    <Confetti width={window.innerWidth} height={window.innerHeight} numberOfPieces={300} />
-                </div>
-            )}        
         </div>
     );
 };

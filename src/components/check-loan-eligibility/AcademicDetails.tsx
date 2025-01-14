@@ -71,7 +71,7 @@ const AcademicDetails = ({ onNext, details, setDetails }: { onNext: () => void; 
         <div className='flex flex-col gap-6 py-4 w-full'>
           {/* 10th Marks */}
           <FormControl fullWidth>
-            <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">
+            <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">
               10th Marks (Percentage)
             </label>
             <TextField
@@ -80,7 +80,7 @@ const AcademicDetails = ({ onNext, details, setDetails }: { onNext: () => void; 
               placeholder="10th Marks (Percentage)"
               variant="outlined"
               type='number'
-              className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base rounded-lg outline-none px-2"
+              className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base rounded-lg outline-none "
               value={formik.values.tenthMarks || ''}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
@@ -93,7 +93,7 @@ const AcademicDetails = ({ onNext, details, setDetails }: { onNext: () => void; 
 
           {/* 12th Marks */}
           <FormControl fullWidth>
-            <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">
+            <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">
               12th Marks (Percentage)
             </label>
             <TextField
@@ -102,7 +102,7 @@ const AcademicDetails = ({ onNext, details, setDetails }: { onNext: () => void; 
               placeholder="12th Marks (Percentage)"
               variant="outlined"
               type='number'
-              className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base rounded-lg outline-none px-2"
+              className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base rounded-lg outline-none "
               value={formik.values.twelfthMarks || ''}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
@@ -118,7 +118,7 @@ const AcademicDetails = ({ onNext, details, setDetails }: { onNext: () => void; 
         </div>
         <div className='flex flex-col gap-6 py-4 w-full'>
         <FormControl fullWidth>
-            <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">
+            <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">
               UG Marks (Percentage)
             </label>
             <TextField
@@ -127,7 +127,7 @@ const AcademicDetails = ({ onNext, details, setDetails }: { onNext: () => void; 
               type='number'
               placeholder="UG Marks (Percentage)"
               variant="outlined"
-              className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base rounded-lg outline-none px-2"
+              className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base rounded-lg outline-none "
               value={formik.values.ugMarks || ''}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
@@ -140,7 +140,7 @@ const AcademicDetails = ({ onNext, details, setDetails }: { onNext: () => void; 
 
           {/* PG Marks */}
           <FormControl fullWidth>
-            <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">
+            <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">
               PG Marks (Percentage)
             </label>
             <TextField
@@ -149,7 +149,7 @@ const AcademicDetails = ({ onNext, details, setDetails }: { onNext: () => void; 
               type='number'
               placeholder="PG Marks (Percentage)"
               variant="outlined"
-              className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base rounded-lg outline-none px-2"
+              className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base rounded-lg outline-none f"
               value={formik.values.pgMarks || ''}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}

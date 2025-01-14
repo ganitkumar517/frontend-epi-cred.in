@@ -260,7 +260,7 @@ const OrbitDocuments = () => {
         </OrbitPath>
 
         <div className="relative ">
-          <div style={{ boxShadow: '0px 4px 48px 0px #DA00FF1F inset' }} className="absolute inset-0 flex flex-col items-center justify-center  text-center p-3  text-[#02347D] w-55 h-55 rounded-full shadow-inner-custom bg-white">
+          <div style={{ boxShadow: '0px 4px 48px 0px #DA00FF1F inset' }} className="absolute inset-0 flex flex-col items-center justify-center  text-center p-4  text-[#02347D] w-56 h-56 rounded-full shadow-inner-custom bg-white">
             <h1 className=" text-lg font-semibold">Income Proof</h1>
             <ul className="list-disc text-left">
               <li className='text-xs list-disc'>For salaried individuals: Salary slips of the last 3 months, Form 16, and/or Income Tax Returns (ITR)</li>

@@ -1,7 +1,7 @@
 export const countryData = [
     {
         "title": "US Student Loans",
-        "name": "United State",
+        "name": "United States",
         "Image": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/county-flag/p9xgpa27jzgapooairjv.svg",
         "about": "Studying in the USA offers international students unparalleled opportunities, making it the world’s top destination for higher education. Many students from around the world come to the US for their higher education in some of the world’s top-ranked universities. The USA has some of the best schools with diverse academic programs where students can study wide range of subjects, like science, art, and math. In these schools, students have the flexibility to choose what they want to study. If they want to try something different later, they can change their choice, allowing students to explore various disciplines before making a commitment. This helps them find what they really like! Additionally, schools in the USA help students get real world practical experience. They can do internships, which are like practice jobs, and attend workshops to learn about different careers. This way, students can get the skills they need to find good jobs in the future in competitive job market. However, studying in the USA can be expensive. Tuition fees for international students can range from $20,000 to $60,000 per year, and living expenses can add another $10,000 to $20,000 annually. To help manage these costs, various banks and financial institutions offer educational loans specifically for studying in the USA. These loans can cover both tuition and living expenses, making it easier for you to afford your education.",
         "reasons": [

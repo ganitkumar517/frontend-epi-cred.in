@@ -5,11 +5,22 @@ import Image from 'next/image';
 import { TypeAnimation } from 'react-type-animation';
 import { textSequenceLandingPage } from '../../constants/homeConstant';
 import ContactFormDialog from '../common/ContactFormDialog';
+import ClaimFormDialog from '../explore-more/ClaimFormDialog';
 
 export default function LandingPage() {
 
   const buttonRef = useRef<HTMLButtonElement | null>(null); // Create a ref for the button
-  const [hasClicked, setHasClicked] = useState(false); // State to track if button has been clicked
+  const [hasClicked, setHasClicked] = useState(false);
+  const [isDialogOpen, setDialogOpen] = useState(false);
+        
+    
+        const handleButtonClicked = () => {
+                setDialogOpen(true);
+        };
+    
+        const handleFormClose = () => {
+            setDialogOpen(false);
+        }; // State to track if button has been clicked
 
   useEffect(() => {
     const handleUserActivity = () => {
@@ -65,27 +76,32 @@ export default function LandingPage() {
           </div>
         </div>
         <div className="hidden lg:block">
-          <ContactFormDialog>
             <button
               ref={buttonRef}
+              onClick={handleButtonClicked}
               className="shin bg-custom-effect p-3 px-9 rounded-10 mt-24 text-white font-bold hover:scale-105 transition-custom"
-            >
+              >
               Explore Best Loan Offers
             </button>
-          </ContactFormDialog>
+              <ClaimFormDialog isShow={isDialogOpen}
+                onClose={handleFormClose}
+                prize=' '
+                leadBySource="website landing page"/>
+          
         </div>
       </div>
       <div className="relative mt-11 lg:mt-0 flex flex-col items-center lg:items-end">
         <Image src={BannerImage} width={460} height={500} alt='banner' priority />
         <div className="lg:hidden mt-20">
-          <ContactFormDialog>
+         
             <button
               ref={buttonRef}
+              onClick={handleButtonClicked}
               className="shin bg-custom-effect p-3 px-9 rounded-10 text-white font-bold hover:scale-105 transition-custom"
             >
               Explore Best Loan Offers
             </button>
-          </ContactFormDialog>
+          
         </div>
       </div>
     </div>

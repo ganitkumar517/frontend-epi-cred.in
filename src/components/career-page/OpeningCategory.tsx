@@ -73,7 +73,7 @@ export default function JobList() {
                 </h3>
                 <div className=" w-1/3 sm:text-sm xs:text-xs text-[8px] text-[#969696] text-center">
                   <p className=" ">Experience</p>
-                  <p className=" ">{job.experience} months</p>
+                  <p className=" ">{job.experience}</p>
                 </div>
                 <div className=" w-1/3 sm:text-sm xs:text-xs text-[8px] text-[#969696] text-center">
                   <p className=" ">Location</p>
@@ -85,7 +85,7 @@ export default function JobList() {
               <div className="ml-6">
                 <span
                   className="text-[#DA00FF] text-2xl cursor-pointer hover:scale-110 transition-transform"
-                  onClick={() => router.push(`/career-page/${job._id}`)}
+                  onClick={() => router.push(`/career/${job._id}`)}
                 >
                   <ArrowForwardIcon />
                 </span>

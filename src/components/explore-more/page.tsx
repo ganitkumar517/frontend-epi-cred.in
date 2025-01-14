@@ -33,7 +33,7 @@ export default function page() {
     return (
         <Nav>
             <div className='home-page'>
-                <div className='h-8 bg-[#02347D] text-white font-bold sm:text-base text-xs whitespace-nowrap  flex justify-center items-center'>Need Help? Talk to us at <span className='cursor-pointer px-1 underline whitespace-nowrap'  onClick={handleWhatsAppClick}>+91 8968839609 </span>  Or <span className='cursor-pointer px-1 underline whitespace-nowrap' onClick={handleButtonClick}>Request a Callback?</span> </div>
+                <div className='h-8 w-[100%] bg-[#02347D] text-white font-bold sm:text-base text-xs whitespace-nowrap  flex justify-center items-center fixed z-10 '>Need Help? Talk to us at <span className='cursor-pointer px-1 underline whitespace-nowrap'  onClick={handleWhatsAppClick}>+91 8968839609 </span>  Or <span className='cursor-pointer px-1 underline whitespace-nowrap' onClick={handleButtonClick}>Request a Callback?</span> </div>
                 <ClaimFormDialog
                 isShow={isDialogOpen}
                 onClose={handleFormClose}

@@ -8,14 +8,9 @@ import { useParams, useRouter } from "next/navigation";
 import Nav from "@/components/common/Nav";
 import Footer from "@/components/common/Footer";
 
-interface JobDescriptionProps {
-  job: {
-    title: string;
-    description: string;
-  };
-}
 
-const JobDetail: React.FC<JobDescriptionProps> = () => {
+
+const JobDetail= () => {
   const router = useRouter();
   const { Id } = useParams();
 

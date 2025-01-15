@@ -8,7 +8,7 @@ import ExpertLogo from '../../../public/image/FooterExpert.svg';
 import PhoneOutlinedIcon from '@mui/icons-material/PhoneOutlined';
 import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined';
 import FmdGoodOutlinedIcon from '@mui/icons-material/FmdGoodOutlined';
-import footerData from '../common/footerContent.json';
+import footerData from './footerData.json';
 import { useRouter } from 'next/navigation';
 import ContactFormDialog from '../common/ContactFormDialog';
 
@@ -142,20 +142,7 @@ const FooterSection = () => {
                             </Typography>
                         ))}
                     </Grid>
-                    <Grid item xs={12} className='  ' sm={6} md={4}>
-                        <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A] ">
-                            Resources
-                        </Typography>
-                        {footerData.resources.map((item, index) => (
-                            <Typography
-                                key={index}
-                                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-                                onClick={() => navigateTo(item)}
-                            >
-                                {item}
-                            </Typography>
-                        ))}
-                    </Grid>
+
                     <Grid item xs={12} className='  ' sm={6} md={4}>
                         <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
                             Academic Tools
@@ -310,20 +297,7 @@ const FooterSection = () => {
                                 </Typography>
                             ))}
                         </Grid>
-                        <Grid item xs={12} className='  ' sm={6} md={4}>
-                            <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A] ">
-                                Resources
-                            </Typography>
-                            {footerData.resources.map((item, index) => (
-                                <Typography
-                                    key={index}
-                                    className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-                                    onClick={() => navigateTo(item)}
-                                >
-                                    {item}
-                                </Typography>
-                            ))}
-                        </Grid>
+
                         <Grid item xs={12} className='  ' sm={6} md={4}>
                             <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
                                 Academic Tools

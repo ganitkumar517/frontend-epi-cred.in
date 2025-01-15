@@ -1,0 +1,73 @@
+{
+    "company": ["Home", "About Us"],
+    "services": [
+       "Abroad Education Loan","Scholarships", "Domestic Education Loan", "Credit Card", "Forex Card", "Flight Tickets", 
+      "Health Insurance", "Travel Insurance", "Sim Card", "Refinancing", 
+      "GIC","Block Account","Bank Account"
+    ],
+    "academicTools": [
+      "GPA Calculator", "SOP Generator"
+    ],
+    "loanTools": [
+      "Check Loan Eligibility", "EMI Calculator", "Interest Calculator", 
+      "Loan Repayment Calculator", "Bank Comparison Tool", "Compare Loan Offers"
+    ],
+    "travelAndInsuranceTools": [
+      "Student Packing List", "Study Visa Fee Calculator", "Health Insurance Compare"
+    ],
+    "financialPlanningTools": [
+      "Cost of Studying Abroad", "Living Calculator", "ROI Calculator", 
+      "Estimate Future Earnings"
+    ],
+    "utilitiesTools": [
+      "Currency Converter", "Time Zone Converter", "Weather Abroad", "Budget Calculator"
+    ],
+    "loanPartners": [
+      "Abroad Education Loan", "Avanse Education Loan", "Incred Education Loan", 
+      "HDFC Credila Education Loan", "Axis Bank Education Loan", "Auxilo Education Loan", 
+      "Leap Finance Education Loan", "ICICI Bank Study Abroad Loan", "Bank Of Baroda Education Loan", 
+      "Prodigy Finance Education Loan", "IDFC Education Loan",  "Union Bank Of India Education Loan"
+    ],
+    "scholarships": [
+      "Chevening Scholarship", "Eramus Mundus Scholarship", "Rhode Scholarships", 
+      "Inlaks Scholarship", "DAAD Scholarship Germany", "JN Tata Endowment Scholarship", 
+      "Gates Cambridge Scholarship", "Narotam Sekhsaria Scholarship", "Felix Scholarship", 
+      "Aga Khan Foundation Scholarship", "Fulbright-Nehru Master’s Fellowship"
+    ],
+    "destinations": [
+      "US Student Loans", "Student Loan UK", "Student Loan Germany", 
+      "Student Loan Australia", "Student Loan France", "Education Loan for Ireland", 
+      "Student Loan Canada", "Education Loan New Zealand"
+    ],
+    "courses": [
+      "Education Loan for Pilot Training", "Education Loan for BCA", 
+      "Education Loan for Hotel Management", "Education Loan for BDS", 
+      "Education Loan for BDA", "Education Loan for MBBS", "Education Loan for MBA", 
+      "Education Loan for BTech", "Education Loan for Bsc Nursing", "Education Loan for CA", 
+      "Education Loan for UG/Bachelors/Diploma", "Education Loan for PG/Masters/MBA", 
+      "Education Loan for PG Diploma"
+    ],
+    "contact": {
+      "email": "info@epicred.in",
+      "phone": "8968839609"
+    },
+    "locations": [
+      {
+        "city": "Gurugram, Haryana",
+        "address": "F12/8A, Golf Crse Rd, DLF Phase 1, Sector 26, Gurugram, Haryana 122009"
+      },
+      {
+        "city": "New Delhi, Delhi",
+        "address": "55, Lane-2, Westend Marg, Saket, New Delhi, Delhi 110030"
+      },
+      {
+        "city": "Fatehabad, Haryana",
+        "address": "Near ICICI Bank, Chandigarh Road Tohana Distt. Fatehabad, Haryana 125120"
+      },
+      {
+        "city": "Chandigarh, Punjab",
+        "address": "SCO 436, Jubilee Walk, Sector 70, Mohali, Punjab 160071"
+      }
+    ]
+  }
+  

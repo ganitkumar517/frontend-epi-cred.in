@@ -15,7 +15,7 @@ import Testimonials from './Testimonials'
 export default function page() {
     return (
         <Nav>
-            <div>
+            <div className='home-page'>
                 <BannerPage />
                 <Challenges />
                 <Country />

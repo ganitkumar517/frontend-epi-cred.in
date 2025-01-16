@@ -67,9 +67,9 @@ const ResultDialog: React.FC<EdialogProps> = ({ value, isOpen, setIsOpen }) => {
                                 <div className='sm:text-2xl text-xl text-center text-[#3A3A3A]'>Your loan eligibility score is </div>
                                 <div className='sm:relative h-[350px] md:h-[250px]'>
                                     <Image src={GpaRambo} alt="GPA Result" />
-                                    <div className='text-center relative md:top-[-120px] top-[-140px] left-2'>
-                                        <h2 className='font-bold text-[#3A3A3A] text-5xl'>{displayedValue.toFixed(2)}</h2>
-                                        <p className='text-neutral-500 text-3xl'>out of 10</p>
+                                    <div className='text-center relative md:top-[-120px] xs:top-[-140px] top-[-100px] left-2'>
+                                        <h2 className='font-bold text-[#3A3A3A] sm:text-5xl text-3xl'>{displayedValue.toFixed(2)}</h2>
+                                        <p className='text-neutral-500 sm:text-3xl text-xl'>out of 10</p>
                                     </div>
                                 </div>
                                 <div className='text-center'>

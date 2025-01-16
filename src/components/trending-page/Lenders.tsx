@@ -26,7 +26,7 @@ const bankData = [
 
 export default function Lenders() {
     return (
-        <div className="bg-[#EBEDF0] py-16 px-4 sm:px-8 lg:px-20 flex flex-col gap-16">
+        <div className="bg-[#EBEDF0] lg:py-16 py-10 px-4 sm:px-8 lg:px-20 flex flex-col gap-6 lg:gap-16">
             {/* Header Section */}
             <div className="text-[28px] sm:text-[40px] leading-[120%] font-bold text-center">
                 15+ Trusted <span className="text-gradient">Lenders</span>
@@ -79,7 +79,7 @@ export default function Lenders() {
                                 >
                                     <td className="px-2 sm:px-6 py-4 rounded-l-lg">
                                         <div className="flex items-center gap-2">
-                                            <Image src={bank.image} alt={bank.name} width={120} height={36} />
+                                            <Image src={bank.image} alt={bank.name} width={120} height={36} className='md:w-[120px] md:h-[36px] h-[24px] w-[80px]' />
                                         </div>
                                     </td>
                                     <td className="px-2 sm:px-6 py-4">{bank.loanAmount}</td>
@@ -98,7 +98,7 @@ export default function Lenders() {
                 Check loan eligibility
             </button>
             {/* Footer Section */}
-            <p className="text-secondary-75 text-[8px] lg:text-sm text-center">
+            <p className="text-secondary-200 text-[8px] lg:text-sm text-center">
                 **Strict data privacy policy: Your personal information remains confidential. Share your documents only
                 with the lenders of your choice.
             </p>

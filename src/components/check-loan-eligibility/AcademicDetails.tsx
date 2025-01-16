@@ -3,6 +3,7 @@ import { useFormik } from 'formik';
 import * as Yup from 'yup';
 import { TextField, FormControl } from '@mui/material';
 import Link from 'next/link';
+import ExamField from './ExamField';
 
 // Validation schema using Yup
 const validationSchema = Yup.object({
@@ -165,6 +166,10 @@ const AcademicDetails = ({ onNext, details, setDetails }: { onNext: () => void; 
           </Link>
         </div>
         </div>
+      </div>
+
+      <div>
+        <ExamField/>
       </div>
 
       {/* Submit Button */}

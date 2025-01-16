@@ -108,7 +108,7 @@ export default function Testimonials() {
                 borderTop: '8px solid #9800B2',
                 background: 'linear-gradient(180deg, #01012F 0%, #003684 100%)'
             }}>
-            <div className='z-10 h-full relative md:w-[300px] w-[150px] cursor-pointer rounded-lg transition-all'>
+            <div className='z-10 h-full relative md:w-[300px] w-full cursor-pointer rounded-lg transition-all'>
                 <video
                     ref={(el: any) => videoRefs.current[index] = el}
                     id={`video-${index}`}
@@ -142,7 +142,7 @@ export default function Testimonials() {
                     </div>
                 )}
             </div>
-            <div className='flex flex-col text-white md:w-[300px] w-[150px] justify-between gap-8 h-full'>
+            <div className='flex flex-col text-white md:w-[300px] w-1/2 justify-between gap-8 h-full'>
                 <div className='flex flex-col justify-between h-full gap-8'>
                     <div className='flex flex-col gap-8 text-center mt-4 md:mt-0'>
                         <Image src={DoubleCotIcon} alt="cots" />
@@ -192,7 +192,7 @@ export default function Testimonials() {
     ))
 
     return (
-        <div className='py-16 px-4 lg:px-20 flex flex-col gap-8'>
+        <div className='py-10 lg:py-16 px-4 lg:px-20 flex flex-col gap-8'>
             <div className='md:text-4xl text-2xl font-bold text-center'>Trusted by 1,000+  <span className='text-gradient'>Indian Student</span></div>
             <p className='text-center text-[10px] md:text-base'>Since 2023, EpiCred, India’s trusted education loan marketplace, connects students with the right lenders to help them save more. We simplify the process, offering no-collateral loans and negotiating the best deals—at no cost to you. Our goal is simple: no student should ever give up on their dreams due to financial challenges.</p>
             {screenWidth >= 1440 ? (

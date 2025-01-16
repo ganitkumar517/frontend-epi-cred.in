@@ -9,7 +9,7 @@ export default function Challenges() {
         setDialogOpen(false);
     }
     return (
-        <div className='pb-16 pt-[50px] px-3 lg:px-0 ' style={{ background: 'linear-gradient(180deg, #390342 0%, #021339 100%)' }}>
+        <div className='lg:pb-16 lg:pt-[50px] py-10 px-3 lg:px-0 ' style={{ background: 'linear-gradient(180deg, #390342 0%, #021339 100%)' }}>
             <div className='flex flex-col md:gap-8 gap-4 justify-center items-center'>
                 <h2
                     className="md:text-5xl text-xl font-bold text-center md:h-28 h-auto"

@@ -20,7 +20,8 @@ const Banner: React.FC<BannerProps> = ({ title, description, imageSrc }) => {
               alt="flag"
               layout="fill" // Dynamically fills the container
               objectFit="contain" // Maintains aspect ratio
-              className="rounded-lg" // Optional: adds rounded corners
+              className="rounded-lg"
+              priority // Optional: adds rounded corners
             />
           </div>
         </div>

@@ -71,7 +71,7 @@ const PersonDetails = ({ onNext, details, setDetails }: { onNext: () => void, de
   );
 
   return (
-    <div className='flex flex-col justify-center items-center w-full px-4'>
+    <div className='flex flex-col justify-center items-center w-full sm:px-4 xs:px-2 '>
       <form onSubmit={formik.handleSubmit} className='flex flex-col gap-6 py-4 px-2 w-full max-w-md'>
 
         {/* Name */}
@@ -120,7 +120,7 @@ const PersonDetails = ({ onNext, details, setDetails }: { onNext: () => void, de
               labelId="country-code-label"
               id="outlined-select-currency"
               name="countryCode"
-              className='md:w-2/5 w-2/4 h-[56px]'
+              className='md:w-2/5 xs:w-2/4 w-[170px] h-[56px]'
               value={formik.values.countryCode}
               onChange={formik.handleChange}
             >
@@ -157,7 +157,7 @@ const PersonDetails = ({ onNext, details, setDetails }: { onNext: () => void, de
               />
             }
             label={
-              <span className="text-base font-medium text-gray-500 ">
+              <span className="sm:text-base text-sm font-medium text-gray-500 ">
                 I agree with the{' '}
                 <a href="/terms-&-conditions" className="text-[#1A54FF] hover:underline ">
                   terms and conditions

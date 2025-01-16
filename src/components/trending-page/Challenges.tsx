@@ -1,6 +1,13 @@
-import React from 'react'
+'use client'
+import React, { useState } from 'react'
 import ErrorIcon from '@mui/icons-material/Error';
+import ClaimFormDialog from './ClaimFormDialog';
 export default function Challenges() {
+    const [isDialogOpen, setDialogOpen] = useState(false);
+
+    const handleFormClose = () => {
+        setDialogOpen(false);
+    }
     return (
         <div className='pb-16 pt-[50px] px-3 lg:px-0 ' style={{ background: 'linear-gradient(180deg, #390342 0%, #021339 100%)' }}>
             <div className='flex flex-col md:gap-8 gap-4 justify-center items-center'>
@@ -31,8 +38,16 @@ export default function Challenges() {
                     </p>
                 </div>
                 <p className='text-[#F3ABFF] italic md:text-base lg:text-xl text-[10px] font-light text-center lg:px-20'>“ We believe no student should give up on their dreams due to financial barriers. We simplify the loan process, connect you with trusted lenders, and help you save more. Let’s solve these challenges together! “</p>
-                <button className='rounded-full bg-white py-3 px-8 mt-6 font-bold' style={{ boxShadow: '0px 6px 32px 0px rgba(255, 255, 255, 0.40)' }}>Get Free Loan Advice</button>
+                <button className='rounded-full bg-white py-3 px-8 mt-6 font-bold' style={{ boxShadow: '0px 6px 32px 0px rgba(255, 255, 255, 0.40)' }} onClick={() => setDialogOpen(true)}>Get Free Loan Advice</button>
             </div>
+            {isDialogOpen && (
+                <ClaimFormDialog
+                    isShow={isDialogOpen}
+                    onClose={handleFormClose}
+                    prize={undefined || "Free Loan Advice"}
+                    leadBySource="new-cta-page"
+                />
+            )}
         </div>
     )
 }

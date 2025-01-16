@@ -51,6 +51,8 @@ export default function Mission() {
                 <button
                     className="rounded-full px-8 max-w-64 font-bold text-white py-3 lg:mt-8"
                     style={{ background: 'linear-gradient(180deg, #390342 0%, #021339 100%)' }}
+                    onClick={() => window.location.href = "https://epicred.in/services/scholarships"}
+
                 >
                     Explore Scholarships
                 </button>

@@ -1,3 +1,4 @@
+'use client'
 import React from 'react'
 import BannerPage from './BannerPage'
 import Nav from '../common/Nav'

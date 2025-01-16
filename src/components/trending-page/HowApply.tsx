@@ -8,7 +8,7 @@ export default function HowApply() {
             <h3 className='text-xl md:text-[40px] font-bold leading-10 text-white text-center'>How to Apply ?</h3>
             <Image src={HowApplyImage} alt='apply-processing' className='hidden md:block w-full h-auto object-contain' />
             <Image src={HowApplyMobileImage} alt='apply-processing' className='md:hidden w-full h-auto object-contain' />
-            <button className='rounded-full bg-white py-3 px-8 mt-6 font-bold' style={{ boxShadow: '0px 6px 32px 0px rgba(255, 255, 255, 0.40)' }}>Apply Now</button>
+            <button className='rounded-full bg-white py-3 px-8 mt-6 font-bold' style={{ boxShadow: '0px 6px 32px 0px rgba(255, 255, 255, 0.40)' }} onClick={() => window.location.href = "https://epicred.in/auth"}>Apply Now</button>
         </div>
     )
 }

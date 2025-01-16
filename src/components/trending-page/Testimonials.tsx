@@ -226,6 +226,16 @@ export default function Testimonials() {
                     />
                 </div>
             </div>
+            <div className='flex justify-center items-center flex-col gap-6 mt-6'>
+                <p className='md:text-2xl text-sm font-bold'>Ready to Fund Your Dream Education?</p>
+                <button
+                    className="  rounded-full px-6 sm:px-8 flex self-center  max-w-64 font-bold text-white py-3 "
+                    style={{ background: 'linear-gradient(180deg, #390342 0%, #021339 100%)' }}
+                    onClick={() => window.location.href = "https://epicred.in/auth"}
+                >
+                    Apply Now
+                </button>
+            </div>
         </div>
     )
 }

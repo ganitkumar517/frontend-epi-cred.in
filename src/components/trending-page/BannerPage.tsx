@@ -3,8 +3,8 @@ import React from 'react'
 
 export default function BannerPage() {
     return (
-        <div className='flex gap-32 flex-col pb-28 border-t border-neutral-300'>
-            <div className='flex flex-col lg:flex-row justify-between lg:px-20 md:px-6 px-4 pt-16'>
+        <div className='flex gap-7 lg:gap-32 flex-col lg:pb-28 pb-9 border-t border-neutral-300'>
+            <div className='flex flex-col lg:flex-row justify-between lg:px-20 md:px-6 px-4 pt-12 lg:pt-16'>
                 <div className='flex gap-5 ld:gap-12 flex-col lg:max-w-[700px]'>
                     <div>
                         <h1 className='md:text-[55px] text-2xl text-center lg:text-start font-bold md:leading-[60px] '>We make Education Loans Easy & Transparent </h1>
@@ -14,7 +14,7 @@ export default function BannerPage() {
                     <button className='hidden lg:block rounded-full px-8 max-w-64 font-bold text-white py-3' style={{ background: 'linear-gradient(180deg, #390342 0%, #021339 100%)' }} onClick={() => window.location.href = "https://epicred.in/check-loan-eligibility"}>Check loan eligibility</button>
                 </div>
                 <div className='mt-[61px] lg:mt-0 flex  flex-col items-center gap-8' >
-                    <Image src={"https://res.cloudinary.com/dydvnnl6r/image/upload/v1736834994/explore-more/efogezpcxbakhisukngy.svg"} width={500} height={432} alt='banner-image' />
+                    <Image src={"https://res.cloudinary.com/dydvnnl6r/image/upload/v1736834994/explore-more/efogezpcxbakhisukngy.svg"} width={500} height={432} alt='banner-image' priority />
                     <button className='lg:hidden rounded-full px-8 max-w-64 font-bold text-white py-3' style={{ background: 'linear-gradient(180deg, #390342 0%, #021339 100%)' }} onClick={() => window.location.href = "https://epicred.in/check-loan-eligibility"}>Check loan eligibility</button>
                 </div>
             </div>

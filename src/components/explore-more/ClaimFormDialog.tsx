@@ -5,6 +5,7 @@ import { useContactFormMutation } from "@/store/api/homeApi";
 import toast from "react-hot-toast";
 import Image from 'next/image';
 import { Dialog } from '@mui/material';
+import CloseIcon from '@mui/icons-material/Close';
 
 type ClaimFormDialogProps = {
   isShow: boolean;
@@ -100,13 +101,16 @@ const ClaimFormDialog = ({
           backgroundSize: "cover",
         }}
       >
+        <div className='absolute md:right-2 lg:right-4 right-1 top-1 md:top-2' onClick={() => handleClose(false)}>
+          <CloseIcon className='text-black md:text-white cursor-pointer hover:scale-125' />
+        </div>
         <div className='lg:px-8 hidden md:block text-start'>
           <Image src='/icons/white-logo.svg' alt='' width={217} height={64} />
           <h1 className='text-white text-lg sm:text-3xl font-semibold py-4 sm:py-8 '>Your Study Dreams Start Here!</h1>
           <p className='text-white text-xs sm:text-lg text-justify py-2 sm:py-4  '>Fill in your details and take the first step toward securing your education loan with EpiCred. </p>
           <p className='text-white text-xs sm:text-lg text-justify py-4 sm:pt-44 '>Let’s make it happen—together!</p>
         </div>
-        <div className="bg-[#F5F6F7] p-6 px-4 md:rounded-lg shadow-lg w-full lg:w-[600px] ">
+        <div className="bg-[#F5F6F7] p-6 px-4 md:rounded-lg shadow-lg w-full lg:w-[600px] md:scale-95">
           <h2 className="text-2xl font-bold mb-4">Fill your details to apply</h2>
           <form onSubmit={formikPersonal.handleSubmit}>
             <div className="mb-2">

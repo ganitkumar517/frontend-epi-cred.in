@@ -103,15 +103,15 @@ export default function UniversityTab({
                 <TextField
                   {...params}
                   label="Select Country"
-                  className="sm:mx-auto sm:w-[60%] w-[100%]"
+                  className="outline-none flex justify-between"
                 />
               )}
             />
           </div>
 
           {/* University Selection Section */}
-          <div className="flex flex-col gap-6 pt-4">
-            <p className="font-bold text-xl">
+          <div className="flex flex-col gap-6 pt-4 mt-10">
+            <p className="font-bold text-xl text-[#02347D]">
               Which university/college are you planning to attend?
             </p>
             <div className="flex flex-row align-top overflow-visible">

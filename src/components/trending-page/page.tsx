@@ -14,20 +14,22 @@ import Testimonials from './Testimonials'
 
 export default function page() {
     return (
-        <Nav>
-            <div className='home-page'>
-                <BannerPage />
-                <Challenges />
-                <Country />
-                <Lenders />
-                <HowApply />
-                <Mission />
-                <YoutubeSection />
-                <WhyChoose />
-                <Testimonials />
-                <TryOut />
+        <div className='min-w-80'>
+            <Nav>
+                <div className=''>
+                    <BannerPage />
+                    <Challenges />
+                    <Country />
+                    <Lenders />
+                    <HowApply />
+                    <Mission />
+                    <YoutubeSection />
+                    <WhyChoose />
+                    <Testimonials />
+                    <TryOut />
+                </div>
                 <FooterSection />
-            </div>
-        </Nav>
+            </Nav>
+        </div>
     )
 }

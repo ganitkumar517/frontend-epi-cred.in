@@ -102,13 +102,13 @@ export default function Testimonials() {
 
 
     const videoContent = studentReviews?.data?.slice(0, 1).map((item: review, index: number) => (
-        <div key={index} className='relative overflow-hidden h-[453px] w-full max-w-[682px] flex justify-between gap-10 items-center text-black p-8 pr-6 pl-4 mx-auto'
+        <div key={index} className='relative overflow-hidden h-[453px] w-full max-w-[682px] flex justify-between md:gap-10 gap-4 items-center text-black md:p-8 p-2 md:pr-6 md:pl-4 pl-2 pr-2 mx-auto'
             style={{
                 borderRadius: '16px',
                 borderTop: '8px solid #9800B2',
                 background: 'linear-gradient(180deg, #01012F 0%, #003684 100%)'
             }}>
-            <div className='z-10 h-full relative w-[300px] cursor-pointer rounded-lg transition-all'>
+            <div className='z-10 h-full relative md:w-[300px] w-[150px] cursor-pointer rounded-lg transition-all'>
                 <video
                     ref={(el: any) => videoRefs.current[index] = el}
                     id={`video-${index}`}
@@ -142,21 +142,21 @@ export default function Testimonials() {
                     </div>
                 )}
             </div>
-            <div className='flex flex-col text-white w-[300px] justify-between gap-8 h-full'>
+            <div className='flex flex-col text-white md:w-[300px] w-[150px] justify-between gap-8 h-full'>
                 <div className='flex flex-col justify-between h-full gap-8'>
-                    <div className='flex flex-col gap-8 text-center '>
+                    <div className='flex flex-col gap-8 text-center mt-4 md:mt-0'>
                         <Image src={DoubleCotIcon} alt="cots" />
-                        <p className='text-base text-start '>{item.desc}</p>
+                        <p className='md:text-base text-xs text-start '>{item.desc}</p>
                     </div>
                     <div>
-                        <div className='text-sm lg:text-base'>Loan amount</div>
-                        <div className='text-gradient font-bold text-xl'>{item.amount}</div>
+                        <div className='text-[10px] md:text-sm lg:text-base'>Loan amount</div>
+                        <div className='text-gradient font-bold md:text-xl text-xs'>{item.amount}</div>
                     </div>
                 </div>
                 <div className='flex justify-between items-center gap-10 z-10'>
-                    <div className='flex items-center gap-4'>
-                        <Image width={40} height={40} src={item.studentPicUrl} alt='pic' className='rounded-full object-cover w-10 h-10' />
-                        <div className='flex flex-col'>
+                    <div className='flex items-center md:gap-4 gap-1'>
+                        <Image width={40} height={40} src={item.studentPicUrl} alt='pic' className='rounded-full object-cover md:w-10 md:h-10 h-6 w-6' />
+                        <div className='flex flex-col md:text-base text-[8px]'>
                             <p className='font-bold '>{item.studentName}</p>
                             <span className='font-bold text-[#DA00FF]'>Pursuing {item.currentStudy} from {item.country}</span>
                         </div>
@@ -168,7 +168,7 @@ export default function Testimonials() {
     ));
 
     const carouselContent = studentsReviewList.map((item: any, index: number) => (
-        <div className='w-[420px] h-[453px] mx-auto py-8 px-12 text-white flex flex-col gap-4 justify-between text-start' style={{
+        <div className='xl:max-w-[420px] lg:mx-auto md:max-w-[682px] max-w-[420px] h-[453px] py-8 mx-4 lg:px-12 px-4 text-white flex flex-col gap-4 justify-between text-start' style={{
             borderRadius: '16px',
             borderTop: '8px solid #9800B2',
             background: 'linear-gradient(180deg, #01012F 0%, #003684 100%)'
@@ -192,10 +192,10 @@ export default function Testimonials() {
     ))
 
     return (
-        <div className='py-16 px-20 flex flex-col gap-8'>
-            <div className='text-4xl font-bold text-center'>Trusted by 1,000+  <span className='text-gradient'>Indian Student</span></div>
-            <p className='text-center'>Since 2023, EpiCred, India’s trusted education loan marketplace, connects students with the right lenders to help them save more. We simplify the process, offering no-collateral loans and negotiating the best deals—at no cost to you. Our goal is simple: no student should ever give up on their dreams due to financial challenges.</p>
-            <div className='flex justify-between mx-auto gap-20'>
+        <div className='py-16 px-4 lg:px-20 flex flex-col gap-8'>
+            <div className='md:text-4xl text-2xl font-bold text-center'>Trusted by 1,000+  <span className='text-gradient'>Indian Student</span></div>
+            <p className='text-center text-[10px] md:text-base'>Since 2023, EpiCred, India’s trusted education loan marketplace, connects students with the right lenders to help them save more. We simplify the process, offering no-collateral loans and negotiating the best deals—at no cost to you. Our goal is simple: no student should ever give up on their dreams due to financial challenges.</p>
+            <div className='hidden xl:flex justify-between mx-auto gap-20'>
                 <div>
                     {videoContent}
                 </div>
@@ -206,6 +206,20 @@ export default function Testimonials() {
                         autoPlay={true}
                         autoPlayInterval={2000}
                         infinite={true}
+                        disableDotsControls={false}
+                        disableButtonsControls={true}
+                        mouseTracking={true}
+                    />
+                </div>
+            </div>
+            <div className='xl:hidden'>
+                <div className='min-w-[290px] mx-auto'>
+                    <AliceCarousel
+                        items={studentReviews ? [videoContent, ...carouselContent] : carouselContent}
+                        responsive={responsive}
+                        // autoPlay={true}
+                        // autoPlayInterval={2000}
+                        // infinite={true}
                         disableDotsControls={false}
                         disableButtonsControls={true}
                         mouseTracking={true}

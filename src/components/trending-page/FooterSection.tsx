@@ -129,13 +129,13 @@ const FooterSection = () => {
                         ))}
                     </Grid>
                     <Grid item xs={12} className='  ' sm={6} md={4}>
-                        <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A] ">
+                        <Typography variant="h6" component="h2" className="font-bold mb-2  !font-sarabun text-[#3A3A3A] ">
                             Services
                         </Typography>
                         {footerData.services.map((item, index) => (
                             <Typography
                                 key={index}
-                                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
+                                className="cursor-pointer hover:underline text-[#2458CC] w-auto !font-sarabun"
                                 onClick={() => router.push(`/services/${item.split(' ').join('-').toLowerCase()}`)}
                             >
                                 {item}
@@ -214,7 +214,7 @@ const FooterSection = () => {
                         ))}
                     </Grid>
                 </Grid>
-                <div className='flex flex-row-reverse items-start px-5 tools-div'>
+                <div className='flex flex-row-reverse items-start pl-5 tools-div'>
                     <div className="mb-16 mt-1">
                         <Typography className="font-bold mb-6 !text-sm !font-sarabun   ">
                             Follow us on social media

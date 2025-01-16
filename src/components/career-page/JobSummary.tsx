@@ -5,6 +5,7 @@ import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
 import MenuBookIcon from "@mui/icons-material/MenuBook";
 import EventSeatIcon from "@mui/icons-material/EventSeat";
 import { useParams, useRouter } from "next/navigation";
+import dayjs from "dayjs";
 
 const JobSummary = ({ isFixed = false, job }: any) => {
   const router = useRouter();
@@ -55,7 +56,7 @@ const JobSummary = ({ isFixed = false, job }: any) => {
           </span>
           <div>
             <p className="text-[#969696] py-1">Date Posted:</p>
-            <p>{job.datePosted}</p>
+            <p>{dayjs(job.datePosted).format("DD MMMM YYYY")}</p>
           </div>
         </div>
 
@@ -66,7 +67,7 @@ const JobSummary = ({ isFixed = false, job }: any) => {
           </span>
           <div>
             <p className="text-[#969696] py-1">Experience:</p>
-            <p>{job.experience} months</p>
+            <p>{job.experience} </p>
           </div>
         </div>
 
@@ -86,7 +87,7 @@ const JobSummary = ({ isFixed = false, job }: any) => {
       <div className="mt-12 text-center">
         <button
           className="shin bg-custom-effect hover:scale-105 transition-custom rounded-lg text-white text-base h-10  w-[150px] lg:w-36 font-bold"
-          onClick={() => router.push(`/career-page/apply-form?id=${Id}`)}
+          onClick={() => router.push(`/career/apply-form?id=${Id}`)}
         >
           Apply Now
         </button>
@@ -96,7 +97,7 @@ const JobSummary = ({ isFixed = false, job }: any) => {
       <div className="mt-6 text-center cursor-pointer">
         <a
           className="text-blue-500 hover:underline text-sm"
-          onClick={() => router.push("/career-page")}
+          onClick={() => router.push("/career")}
         >
           View all jobs
         </a>

@@ -91,7 +91,7 @@ const FinancialDetails = ({
         <div className="flex flex-col gap-6 w-full">
           {/* Loan Amount */}
           <FormControl fullWidth variant="outlined">
-            <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Loan Amount</label>
+            <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">Loan Amount</label>
             <TextField
               fullWidth
               id="loanAmount"
@@ -99,7 +99,7 @@ const FinancialDetails = ({
               placeholder="Loan Amount"
               type="number"
               variant="outlined"
-              className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base !rounded-lg outline-none px-2"
+              className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base !rounded-lg outline-none "
               value={formik.values.loanAmount || ''}
               onChange={formik.handleChange}
               error={formik.touched.loanAmount && Boolean(formik.errors.loanAmount)}
@@ -111,12 +111,12 @@ const FinancialDetails = ({
 
           {/* Loan Type */}
           <FormControl fullWidth variant="outlined">
-            <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Loan Type</label>
+            <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">Loan Type</label>
             <Select
               labelId="loanType-label"
               id="loanType"
               name="loanType"
-              className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base !rounded-lg outline-none px-2"
+              className="bg-gray-50  text-[#3A3A3A] text-base !rounded-lg outline-none px-2"
               value={formik.values.loanType}
               onChange={handleLoanTypeChange}
               error={formik.touched.loanType && Boolean(formik.errors.loanType)}
@@ -136,7 +136,7 @@ const FinancialDetails = ({
           {/* Collateral Value */}
           {loanType === 'Secured' && (
             <FormControl fullWidth variant="outlined">
-              <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Collateral Value</label>
+              <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">Collateral Value</label>
               <TextField
                 fullWidth
                 id="collateralValue"
@@ -158,12 +158,12 @@ const FinancialDetails = ({
           {/* Collateral Type */}
           {loanType === 'Secured' && (
             <FormControl fullWidth variant="outlined">
-              <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Collateral Type</label>
+              <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">Collateral Type</label>
               <Select
                 labelId="collateralType-label"
                 id="collateralType"
                 name="collateralType"
-                className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base !rounded-lg outline-none px-2"
+                className="bg-gray-50 text-[#3A3A3A] text-base !rounded-lg outline-none px-2"
                 value={formik.values.collateralType}
                 onChange={formik.handleChange}
                 error={formik.touched.collateralType && Boolean(formik.errors.collateralType)}
@@ -186,28 +186,37 @@ const FinancialDetails = ({
         <div className="flex flex-col gap-6 w-full">
           {/* Loan Tenure */}
           <FormControl fullWidth variant="outlined">
-            <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Loan Tenure (in years)</label>
-            <TextField
-              fullWidth
-              id="loanTenure"
-              name="loanTenure"
-              placeholder="Loan Tenure"
-              type="number"
-              variant="outlined"
-              className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base !rounded-lg outline-none px-2"
-              value={formik.values.loanTenure}
-              onChange={formik.handleChange}
-              error={formik.touched.loanTenure && Boolean(formik.errors.loanTenure)}
-            />
-            {formik.touched.loanTenure && formik.errors.loanTenure && (
-              <p className="text-[#d32f2f] pl-4 text-xs">{formik.errors.loanTenure}</p>
-            )}
-          </FormControl>
+  <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">
+    Loan Tenure (in years)
+  </label>
+  <TextField
+    fullWidth
+    id="loanTenure"
+    name="loanTenure"
+    placeholder="Loan Tenure"
+    type="number"
+    variant="outlined"
+    className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base !rounded-lg outline-none"
+    value={formik.values.loanTenure}
+    onChange={(e) => {
+      const value = Math.max(1, Math.min(20, Number(e.target.value))); // Ensure value is within range
+      formik.setFieldValue('loanTenure', value);
+    }}
+    inputProps={{
+      min: 1,
+      max: 20,
+    }}
+    error={formik.touched.loanTenure && Boolean(formik.errors.loanTenure)}
+  />
+  {formik.touched.loanTenure && formik.errors.loanTenure && (
+    <p className="text-[#d32f2f] pl-4 text-xs">{formik.errors.loanTenure}</p>
+  )}
+</FormControl>
 
           {/* Co-applicant Income */}
           {loanType === 'Unsecured' && (
             <FormControl fullWidth variant="outlined">
-              <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Co-applicant Income</label>
+              <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">Co-applicant Income</label>
               <TextField
                 fullWidth
                 id="coApplicantIncome"
@@ -215,7 +224,7 @@ const FinancialDetails = ({
                 placeholder="Co-applicant Income"
                 type="number"
                 variant="outlined"
-                className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base !rounded-lg outline-none px-2"
+                className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base !rounded-lg outline-none "
                 value={formik.values.coApplicantIncome || ''}
                 onChange={formik.handleChange}
                 error={formik.touched.coApplicantIncome && Boolean(formik.errors.coApplicantIncome)}

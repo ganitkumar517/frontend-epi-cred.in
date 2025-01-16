@@ -90,7 +90,7 @@ const CareerTextField = () => {
           value={description}
           onChange={setDescription}
         />
-        <div className="flex flex-col md:flex-row flex-wrap lg:justify-center gap-6 py-6 mt-20 w-full rounded-2xl shadow-lg" style={{ boxShadow: '0px 8px 32px 0px rgba(68, 121, 206, 0.16)' }}>
+        <div className="flex flex-col md:flex-row flex-wrap lg:justify-center gap-6 py-6 mt-20 w-full rounded-2xl shadow-lg px-6" style={{ boxShadow: '0px 8px 32px 0px rgba(68, 121, 206, 0.16)' }}>
           {/* Left Section */}
           <div className="flex flex-col gap-6 py-4 w-full lg:w-[350px]">
             <div className="h-20">
@@ -109,16 +109,18 @@ const CareerTextField = () => {
     Experience<span className="text-red-700">*</span>
   </label>
   <select
-    className="w-full border border-gray-300 rounded-md py-2 px-3 text-base text-[#02347D] focus:outline-none focus:ring-2 focus:ring-[#02347D] focus:border-transparent"
+    className="w-full border border-gray-300 rounded-md py-4 h-[56px] px-3 text-base text-[#02347D] focus:outline-none focus:ring-2 focus:ring-[#02347D] focus:border-transparent"
     {...formik.getFieldProps('experience')}
   >
     <option value="" disabled>
       Select Experience
     </option>
-    <option value="1">1</option>
-    <option value="2">2</option>
-    <option value="3">3</option>
-    <option value="4">4</option>
+    <option value="fresher">Fresher</option>
+    <option value="1 year">1 year</option>
+    <option value="2 year">2 year</option>
+    <option value="3 year">3 year</option>
+    <option value="4 year">4 year</option>
+    <option value="4+ year">4+ year</option>
   </select>
   {formik.touched.experience && formik.errors.experience && (
     <span className="text-red-700 text-sm">{formik.errors.experience}</span>
@@ -156,7 +158,7 @@ const CareerTextField = () => {
     No. of Vacancy<span className="text-red-700">*</span>
   </label>
   <select
-    className="w-full border border-gray-300 rounded-md py-2 px-3 text-base text-[#02347D] focus:outline-none focus:ring-2 focus:ring-[#02347D] focus:border-transparent"
+    className="w-full border border-gray-300 rounded-md py-2 px-3  h-[56px] text-base text-[#02347D] focus:outline-none focus:ring-2 focus:ring-[#02347D] focus:border-transparent"
     {...formik.getFieldProps('vacancy')}
   >
     <option value="" disabled>
@@ -178,7 +180,7 @@ const CareerTextField = () => {
    branch<span className="text-red-700">*</span>
   </label>
   <select
-    className="w-full border border-gray-300 rounded-md py-2 px-3 text-base text-[#02347D] focus:outline-none focus:ring-2 focus:ring-[#02347D] focus:border-transparent"
+    className="w-full border border-gray-300 rounded-md py-2  h-[56px] px-3 text-base text-[#02347D] focus:outline-none focus:ring-2 focus:ring-[#02347D] focus:border-transparent"
     {...formik.getFieldProps('branch')}
   >
     <option value="" disabled>

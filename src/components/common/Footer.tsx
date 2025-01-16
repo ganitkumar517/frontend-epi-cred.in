@@ -1,5 +1,5 @@
 'use client'
-import React from 'react';
+import React, {useState} from 'react';
 import { Box, Typography, Grid } from '@mui/material';
 import { LinkedIn, Twitter, YouTube, Instagram, Facebook } from '@mui/icons-material';
 const FooterLogo = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731584312/HomePage/kgovgyoxxkjw23zngowt.svg";
@@ -10,10 +10,20 @@ import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined';
 import FmdGoodOutlinedIcon from '@mui/icons-material/FmdGoodOutlined';
 import footerData from './footerContent.json';
 import { useRouter } from 'next/navigation';
-import ContactFormDialog from './ContactFormDialog';
+import ClaimFormDialog from '../explore-more/ClaimFormDialog';
 
 const Footer = () => {
   const router = useRouter();
+   const [isDialogOpen, setDialogOpen] = useState(false);
+      
+  
+      const handleButtonClick = () => {
+              setDialogOpen(true);
+      };
+  
+      const handleFormClose = () => {
+          setDialogOpen(false);
+      };
   const navigateTo = (item: string): void => {
     const path = `/${item.split(' ').join('-').toLowerCase()}`; // Ensure absolute path by adding '/'
     router.push(path);
@@ -31,11 +41,14 @@ const Footer = () => {
               <p className="text-xs !font-sarabun">
                 Know more about our loan options. Book a free counselling session
               </p>
-              <ContactFormDialog>
-                <button className="bg-custom-effect p-2 rounded-full max-w-44 text-xs text-white !font-sarabun">
+              <ClaimFormDialog isShow={isDialogOpen}
+                onClose={handleFormClose}
+                prize='Speak to Expert'
+                leadBySource="speak to expert">
+              </ClaimFormDialog>
+                <button onClick={handleButtonClick} className="bg-custom-effect p-2 rounded-full max-w-44 text-xs text-white !font-sarabun">
                   Speak to an expert
                 </button>
-              </ContactFormDialog>
             </div>
             <div className="flex justify-center items-center ml-4">
               <Image src={ExpertLogo} alt="Expert Logo" />
@@ -227,7 +240,7 @@ const Footer = () => {
             ))}
           </Grid>
         </Grid>
-        <div className='flex flex-row-reverse items-start px-5 tools-div'>
+        <div className='flex flex-row-reverse items-start pl-5 tools-div'>
           <div className="mb-16 mt-1">
             <Typography className="font-bold mb-6 !text-sm !font-sarabun   ">
               Follow us on social media

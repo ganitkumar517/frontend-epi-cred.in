@@ -4,10 +4,22 @@ import Image from "next/image";
 import { document, experts, greenIcon, greyCoin1, greyCoin2, greyCoin3, greyCoin4, greyCoin5, loanApproval, loanEligible, lowestInterests } from "./constant";
 import { useRouter } from "next/navigation";
 import ContactFormDialog from "@/components/common/ContactFormDialog";
+import ClaimFormDialog from "@/components/explore-more/ClaimFormDialog";
 
 
 const HowItWorksDesktop: React.FC = () => {
   const router = useRouter()
+   const [isDialogOpen, setDialogOpen] = useState(false);
+          
+      
+          const handleButtonClicked = () => {
+                  setDialogOpen(true);
+          };
+      
+          const handleFormClose = () => {
+              setDialogOpen(false);
+          };
+
   const componentRef = useRef<HTMLDivElement>(null);
   const [activeStep, setActiveStep] = useState(0);
   const [scrollPercentage, setScrollPercentage] = useState(0);
@@ -151,11 +163,14 @@ const HowItWorksDesktop: React.FC = () => {
       </div>
       {/* // apply now button // */}
       <div className="flex justify-center w-full">
-        <ContactFormDialog>
-          <button className=" bg-custom-effect p-3 px-6 w-44 rounded-10 text-white font-bold   hover:scale-105 transition-custom" >
+        
+          <button onClick={handleButtonClicked} className=" bg-custom-effect p-3 px-6 w-44 rounded-10 text-white font-bold   hover:scale-105 transition-custom" >
             Apply Now
           </button>
-        </ContactFormDialog>
+          <ClaimFormDialog isShow={isDialogOpen}
+                onClose={handleFormClose}
+                prize='Apply For Loan '
+                leadBySource="apply for loan"/>
       </div>
     </div>
   );

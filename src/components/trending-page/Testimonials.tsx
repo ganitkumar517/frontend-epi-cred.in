@@ -195,37 +195,39 @@ export default function Testimonials() {
         <div className='py-16 px-4 lg:px-20 flex flex-col gap-8'>
             <div className='md:text-4xl text-2xl font-bold text-center'>Trusted by 1,000+  <span className='text-gradient'>Indian Student</span></div>
             <p className='text-center text-[10px] md:text-base'>Since 2023, EpiCred, India’s trusted education loan marketplace, connects students with the right lenders to help them save more. We simplify the process, offering no-collateral loans and negotiating the best deals—at no cost to you. Our goal is simple: no student should ever give up on their dreams due to financial challenges.</p>
-            <div className='hidden xl:flex justify-between mx-auto gap-20'>
-                <div>
-                    {videoContent}
+            {screenWidth > 786 ? (
+                <div className='hidden xl:flex justify-between mx-auto gap-20'>
+                    <div>
+                        {videoContent}
+                    </div>
+                    <div className='w-[500px] h-[500px]'>
+                        <AliceCarousel
+                            items={carouselContent}
+                            responsive={responsive}
+                            // autoPlay={true}
+                            // autoPlayInterval={2000}
+                            // infinite={true}
+                            disableDotsControls={false}
+                            disableButtonsControls={true}
+                            mouseTracking
+                        />
+                    </div>
                 </div>
-                <div className='w-[500px] h-[500px]'>
-                    <AliceCarousel
-                        items={carouselContent}
-                        responsive={responsive}
-                        autoPlay={true}
-                        autoPlayInterval={2000}
-                        infinite={true}
-                        disableDotsControls={false}
-                        disableButtonsControls={true}
-                        mouseTracking={true}
-                    />
+            ) : (
+                <div className='xl:hidden'>
+                    <div className='min-w-[290px] mx-auto'>
+                        <AliceCarousel
+                            items={studentReviews ? [videoContent, ...carouselContent] : carouselContent}
+                            responsive={responsive}
+                            // autoPlay={true}
+                            // autoPlayInterval={2000}
+                            // infinite={true}
+                            disableButtonsControls={true}
+                            mouseTracking
+                        />
+                    </div>
                 </div>
-            </div>
-            <div className='xl:hidden'>
-                <div className='min-w-[290px] mx-auto'>
-                    <AliceCarousel
-                        items={studentReviews ? [videoContent, ...carouselContent] : carouselContent}
-                        responsive={responsive}
-                        // autoPlay={true}
-                        // autoPlayInterval={2000}
-                        // infinite={true}
-                        disableDotsControls={false}
-                        disableButtonsControls={true}
-                        mouseTracking={true}
-                    />
-                </div>
-            </div>
+            )}
             <div className='flex justify-center items-center flex-col gap-6 mt-6'>
                 <p className='md:text-2xl text-sm font-bold'>Ready to Fund Your Dream Education?</p>
                 <button

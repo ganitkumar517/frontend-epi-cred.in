@@ -44,7 +44,7 @@ export default function Challenges() {
                 <ClaimFormDialog
                     isShow={isDialogOpen}
                     onClose={handleFormClose}
-                    prize={undefined || "Free Loan Advice"}
+                    prize={"Free Loan Advice"}
                     leadBySource="new-cta-page"
                 />
             )}

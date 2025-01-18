@@ -45,7 +45,7 @@ const SpinContent: React.FC<SpinContentProps> = ({ setShowConfetti }) => {
     return (
         <div className='sm:py-16 py-5'>
             <div className=''>
-                <h1 className='sm:text-4xl text-xl font-bold text-gradient text-center sm:mb-16 mb-3 '> Spin the Wheel, Get the Reward </h1>
+                <h1 className='sm:text-4xl text-xl font-bold text-gradient text-center sm:mb-16 mb-3 mt-6 '> Spin the Wheel, Get the Reward </h1>
             </div>
             <div className='flex flex-col lg:flex-row items-center justify-between lg:px-32 gap-4 px-4'>
                 <div className='sm:scale-90 scale-[.4] '>

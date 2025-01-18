@@ -1,5 +1,5 @@
 'use client'
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import { Box, Typography, Grid } from '@mui/material';
 import { LinkedIn, Twitter, YouTube, Instagram, Facebook } from '@mui/icons-material';
 const FooterLogo = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731584312/HomePage/kgovgyoxxkjw23zngowt.svg";
@@ -14,16 +14,16 @@ import ClaimFormDialog from '../explore-more/ClaimFormDialog';
 
 const Footer = () => {
   const router = useRouter();
-   const [isDialogOpen, setDialogOpen] = useState(false);
-      
-  
-      const handleButtonClick = () => {
-              setDialogOpen(true);
-      };
-  
-      const handleFormClose = () => {
-          setDialogOpen(false);
-      };
+  const [isDialogOpen, setDialogOpen] = useState(false);
+
+
+  const handleButtonClick = () => {
+    setDialogOpen(true);
+  };
+
+  const handleFormClose = () => {
+    setDialogOpen(false);
+  };
   const navigateTo = (item: string): void => {
     const path = `/${item.split(' ').join('-').toLowerCase()}`; // Ensure absolute path by adding '/'
     router.push(path);
@@ -46,9 +46,9 @@ const Footer = () => {
                 prize='Speak to Expert'
                 leadBySource="speak to expert">
               </ClaimFormDialog>
-                <button onClick={handleButtonClick} className="bg-custom-effect p-2 rounded-full max-w-44 text-xs text-white !font-sarabun">
-                  Speak to an expert
-                </button>
+              <button onClick={handleButtonClick} className="bg-custom-effect p-2 rounded-full max-w-44 text-xs text-white !font-sarabun">
+                Speak to an expert
+              </button>
             </div>
             <div className="flex justify-center items-center ml-4">
               <Image src={ExpertLogo} alt="Expert Logo" />
@@ -277,7 +277,7 @@ const Footer = () => {
                 <Facebook style={{ color: "#3b5998" }} />
               </Typography>
             </div>
-            <div className="  mt-16">
+            <div className="  mt-6">
               <Typography className="font-bold mb-6 !text-sm !font-sarabun">
                 Contact Us
               </Typography>
@@ -417,14 +417,14 @@ const Footer = () => {
             Our Loan Partners
           </Typography>
           {footerData.loanPartners.map((item, index) => (
-  <Typography
-    key={index}
-    className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-    onClick={() => router.push(`/bank?name=${item.split(' ').join('-').toLowerCase()}`)}
-  >
-    {item}
-  </Typography>
-))}
+            <Typography
+              key={index}
+              className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
+              onClick={() => router.push(`/bank?name=${item.split(' ').join('-').toLowerCase()}`)}
+            >
+              {item}
+            </Typography>
+          ))}
 
         </Grid>
         <Grid item xs={12} className='  ' sm={6} md={3}>
@@ -435,7 +435,7 @@ const Footer = () => {
             <Typography
               key={index}
               className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-              onClick={() =>  router.push(`/services/scholarships/${item.split(' ').join('-').toLowerCase()}`)}
+              onClick={() => router.push(`/services/scholarships/${item.split(' ').join('-').toLowerCase()}`)}
             >
               {item}
             </Typography>

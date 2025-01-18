@@ -6,6 +6,7 @@ import Banner from './Banner';
 import SliderForms from './SliderForms';
 import Results from './Results';
 import Footer from '@/components/common/Footer';
+import Description from './Description';
 
 const Page = () => {
 
@@ -34,10 +35,9 @@ const Page = () => {
           <Banner />
           <div className="flex lg:flex-row flex-col lg:justify-between lg:mx-20   gap-4 items-start pt-10  ">
             <SliderForms setEmiResult={setEmiResult} />
-
-
             {emiResult && <Results type="emi" emiResult={emiResult} />}
           </div>
+          <Description />
         </div>
         <Footer />
       </Nav>

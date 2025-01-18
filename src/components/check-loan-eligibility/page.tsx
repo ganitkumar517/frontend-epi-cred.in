@@ -4,6 +4,7 @@ import Footer from '@/components/common/Footer'
 import Nav from '@/components/common/Nav'
 import React from 'react'
 import Banner from '../common/Banner'
+import Description from './Description'
 
 const page = () => {
     return (
@@ -15,6 +16,7 @@ const page = () => {
                 />
                 <div className='flex flex-col justify-center items-center'>
                     <Documents />
+                    <Description />
                 </div>
                 <Footer />
             </Nav>

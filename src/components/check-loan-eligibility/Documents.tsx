@@ -176,6 +176,9 @@ const Documents = () => {
   }, [stepParam]);
 
   const handleNextStep = () => {
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 420, behavior: 'smooth' });
+    }
     setCurrentStep(currentStep + 1);
     setItems((prev) => [...prev, currentStep])
   };

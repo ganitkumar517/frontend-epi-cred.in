@@ -9,14 +9,14 @@ export default function TryOut() {
                 <button
                     className="rounded-full px-8 md:w-[320px] w-auto font-bold text-white py-3 "
                     style={{ background: 'linear-gradient(180deg, #390342 0%, #021339 100%)' }}
-                    onClick={() => window.location.href = "https://epicred.in/emi-calculator"}
+                    onClick={() => window.location.href = "/emi-calculator"}
                 >
                     EMI Calculator
                 </button>
                 <button
                     className="rounded-full md:w-[320px] w-auto px-8 font-bold text-white py-3 "
                     style={{ background: 'linear-gradient(180deg, #390342 0%, #021339 100%)' }}
-                    onClick={() => window.location.href = "https://epicred.in/cost-of-studying-abroad"}
+                    onClick={() => window.location.href = "/cost-of-studying-abroad"}
                 >
                     Cost of Study Abroad Calculator
                 </button>

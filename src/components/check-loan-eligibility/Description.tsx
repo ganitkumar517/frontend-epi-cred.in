@@ -1,3 +1,4 @@
+'use client'
 import React from 'react'
 
 export default function Description() {
@@ -154,6 +155,7 @@ export default function Description() {
                     Click the button below to begin checking your eligibility!</p>
                 <button
                     className="shin bg-custom-effect max-w-[400px] p-3 px-9 rounded-10 mt-24 text-white font-bold hover:scale-105 transition-custom"
+                    onClick={() => window.scrollTo({ top: 420, behavior: 'smooth' })}
                 >
                     Check Loan Eligibility
                 </button>

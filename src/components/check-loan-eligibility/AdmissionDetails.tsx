@@ -78,7 +78,7 @@ const AdmissionDetails = ({
 }) => {
   const { data: countries, isLoading: countriesLoading } =
     useStudyAbroadCountriesQuery(null);
-  const [getUniversityList, { data: universityData }] =
+  const [getUniversityList, { data: universityData, isLoading: universityLoading }] =
     useLazyStudyAbroadUniversityListQuery();
   const [selectedCountryId, setSelectedCountryId] = useState<string | null>(
     null
@@ -138,25 +138,22 @@ const AdmissionDetails = ({
               id="country-autocomplete"
               options={countries || []}
               getOptionLabel={(option: any) => option?.name || ""}
-              value={
-                formik.values.country
-              }
+              value={formik.values.country}
+              loading={countriesLoading}
+              loadingText="Loading countries..."
               onChange={(event, newValue: any) => {
                 if (newValue) {
-                  formik.setFieldValue("country", newValue); // Update Formik's country field
-                  setSelectedCountryId(newValue.countryId); // Update selected country ID for fetching universities
-                  formik.setFieldValue("university", ""); // Reset university field
+                  formik.setFieldValue("country", newValue);
+                  setSelectedCountryId(newValue.countryId);
+                  formik.setFieldValue("university", "");
                 }
               }}
               renderInput={(params) => (
                 <TextField
                   {...params}
-                  // label="Select Country"
                   placeholder="Select Country"
                   variant="outlined"
-                  error={
-                    formik.touched.country && Boolean(formik.errors.country)
-                  }
+                  error={formik.touched.country && Boolean(formik.errors.country)}
                   helperText={formik.touched.country && formik.errors.country}
                 />
               )}
@@ -174,6 +171,8 @@ const AdmissionDetails = ({
               value={
                 formik.values.university
               }
+              loading={universityLoading}
+              loadingText="Loading University..."
               onChange={(event, newValue) => {
                 if (newValue) {
                   formik.setFieldValue("university", newValue); // Update Formik's university field

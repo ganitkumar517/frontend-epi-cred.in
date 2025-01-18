@@ -15,8 +15,7 @@ import ContactFormDialog from '../common/ContactFormDialog';
 const FooterSection = () => {
     const router = useRouter();
     const navigateTo = (item: string): void => {
-        const path = `/${item.split(' ').join('-').toLowerCase()}`; // Ensure absolute path by adding '/'
-        router.push(path);
+        router.push(item);
     };
 
     return (
@@ -122,9 +121,9 @@ const FooterSection = () => {
                             <Typography
                                 key={index}
                                 className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-                                onClick={() => navigateTo(item)}
+                                onClick={() => navigateTo(item.link)}
                             >
-                                {item}
+                                {item.name}
                             </Typography>
                         ))}
                     </Grid>
@@ -136,9 +135,9 @@ const FooterSection = () => {
                             <Typography
                                 key={index}
                                 className="cursor-pointer hover:underline text-[#2458CC] w-auto !font-sarabun"
-                                onClick={() => router.push(`/services/${item.split(' ').join('-').toLowerCase()}`)}
+                                onClick={() => navigateTo(item.link)}
                             >
-                                {item}
+                                {item.name}
                             </Typography>
                         ))}
                     </Grid>
@@ -151,9 +150,9 @@ const FooterSection = () => {
                             <Typography
                                 key={index}
                                 className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-                                onClick={() => navigateTo(item)}
+                                onClick={() => navigateTo(item.link)}
                             >
-                                {item}
+                                {item.name}
                             </Typography>
                         ))}
                     </Grid>
@@ -165,9 +164,9 @@ const FooterSection = () => {
                             <Typography
                                 key={index}
                                 className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-                                onClick={() => navigateTo(item)}
+                                onClick={() => navigateTo(item.link)}
                             >
-                                {item}
+                                {item.name}
                             </Typography>
                         ))}
                     </Grid>
@@ -179,9 +178,9 @@ const FooterSection = () => {
                             <Typography
                                 key={index}
                                 className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-                                onClick={() => navigateTo(item)}
+                                onClick={() => navigateTo(item.link)}
                             >
-                                {item}
+                                {item.name}
                             </Typography>
                         ))}
                     </Grid>
@@ -193,9 +192,9 @@ const FooterSection = () => {
                             <Typography
                                 key={index}
                                 className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-                                onClick={() => navigateTo(item)}
+                                onClick={() => navigateTo(item.link)}
                             >
-                                {item}
+                                {item.name}
                             </Typography>
                         ))}
                     </Grid>
@@ -207,9 +206,9 @@ const FooterSection = () => {
                             <Typography
                                 key={index}
                                 className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-                                onClick={() => navigateTo(item)}
+                                onClick={() => navigateTo(item.link)}
                             >
-                                {item}
+                                {item.name}
                             </Typography>
                         ))}
                     </Grid>
@@ -277,9 +276,9 @@ const FooterSection = () => {
                                 <Typography
                                     key={index}
                                     className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-                                    onClick={() => navigateTo(item)}
+                                    onClick={() => navigateTo(item.link)}
                                 >
-                                    {item}
+                                    {item.name}
                                 </Typography>
                             ))}
                         </Grid>
@@ -291,9 +290,9 @@ const FooterSection = () => {
                                 <Typography
                                     key={index}
                                     className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-                                    onClick={() => router.push(`/services/${item.split(' ').join('-').toLowerCase()}`)}
+                                    onClick={() => navigateTo(item.link)}
                                 >
-                                    {item}
+                                    {item.name}
                                 </Typography>
                             ))}
                         </Grid>
@@ -306,9 +305,9 @@ const FooterSection = () => {
                                 <Typography
                                     key={index}
                                     className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-                                    onClick={() => navigateTo(item)}
+                                    onClick={() => navigateTo(item.link)}
                                 >
-                                    {item}
+                                    {item.name}
                                 </Typography>
                             ))}
                         </Grid>
@@ -320,9 +319,9 @@ const FooterSection = () => {
                                 <Typography
                                     key={index}
                                     className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-                                    onClick={() => navigateTo(item)}
+                                    onClick={() => navigateTo(item.link)}
                                 >
-                                    {item}
+                                    {item.name}
                                 </Typography>
                             ))}
                         </Grid>
@@ -334,9 +333,9 @@ const FooterSection = () => {
                                 <Typography
                                     key={index}
                                     className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-                                    onClick={() => navigateTo(item)}
+                                    onClick={() => navigateTo(item.link)}
                                 >
-                                    {item}
+                                    {item.name}
                                 </Typography>
                             ))}
                         </Grid>
@@ -348,9 +347,9 @@ const FooterSection = () => {
                                 <Typography
                                     key={index}
                                     className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-                                    onClick={() => navigateTo(item)}
+                                    onClick={() => navigateTo(item.link)}
                                 >
-                                    {item}
+                                    {item.name}
                                 </Typography>
                             ))}
                         </Grid>
@@ -362,9 +361,9 @@ const FooterSection = () => {
                                 <Typography
                                     key={index}
                                     className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-                                    onClick={() => navigateTo(item)}
+                                    onClick={() => navigateTo(item.link)}
                                 >
-                                    {item}
+                                    {item.name}
                                 </Typography>
                             ))}
                         </Grid>
@@ -372,8 +371,8 @@ const FooterSection = () => {
                 </div>
             </Grid>
             <hr className=" bg-[#3A3A3A] my-12   "></hr>
-            <Grid container spacing={4}>
-                <Grid item xs={12} className='  ' sm={6} md={3}>
+            <Grid container spacing={8} className='xl:mx-auto'>
+                <Grid item xs={12} className='  ' sm={6} md={4}>
                     <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
                         Our Loan Partners
                     </Typography>
@@ -381,14 +380,14 @@ const FooterSection = () => {
                         <Typography
                             key={index}
                             className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-                            onClick={() => router.push(`/bank?name=${item.split(' ').join('-').toLowerCase()}`)}
+                            onClick={() => navigateTo(item.link)}
                         >
-                            {item}
+                            {item.name}
                         </Typography>
                     ))}
 
                 </Grid>
-                <Grid item xs={12} className='  ' sm={6} md={3}>
+                <Grid item xs={12} className='  ' sm={6} md={4}>
                     <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
                         Top Scholarships
                     </Typography>
@@ -396,13 +395,13 @@ const FooterSection = () => {
                         <Typography
                             key={index}
                             className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-                            onClick={() => router.push(`/services/scholarships/${item.split(' ').join('-').toLowerCase()}`)}
+                            onClick={() => navigateTo(item.link)}
                         >
-                            {item}
+                            {item.name}
                         </Typography>
                     ))}
                 </Grid>
-                <Grid item xs={12} className='  ' sm={6} md={3}>
+                <Grid item xs={12} className='  ' sm={6} md={4}>
                     <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
                         Top Dream Destinations
                     </Typography>
@@ -410,23 +409,9 @@ const FooterSection = () => {
                         <Typography
                             key={index}
                             className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-                            onClick={() => router.push(`/country-page?name=${item.split(' ').join('-').toLowerCase()}`)}
+                            onClick={() => navigateTo(item.link)}
                         >
-                            {item}
-                        </Typography>
-                    ))}
-                </Grid>
-                <Grid item xs={12} className='  ' sm={6} md={3}>
-                    <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
-                        Most Popular Courses
-                    </Typography>
-                    {footerData.courses.map((item, index) => (
-                        <Typography
-                            key={index}
-                            className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-                            onClick={() => navigateTo(item)}
-                        >
-                            {item}
+                            {item.name}
                         </Typography>
                     ))}
                 </Grid>
@@ -449,10 +434,10 @@ const FooterSection = () => {
             </Grid>
             <hr className="bg-[#3A3A3A] my-12   "></hr>
             <Grid item xs={12} sm={6} md={2} className="flex gap-6 text-[#2458CC] justify-center">
-                <Typography className="cursor-pointer hover:underline !font-sarabun   " onClick={() => navigateTo("Terms & Conditions")}>
+                <Typography className="cursor-pointer hover:underline !font-sarabun   " onClick={() => navigateTo("/terms-&-conditions")}>
                     Terms & Conditions
                 </Typography>
-                <Typography className="cursor-pointer hover:underline !font-sarabun   " onClick={() => navigateTo("Privacy Policy")}>
+                <Typography className="cursor-pointer hover:underline !font-sarabun   " onClick={() => navigateTo("/privacy-policy")}>
                     Privacy Policy
                 </Typography>
             </Grid>

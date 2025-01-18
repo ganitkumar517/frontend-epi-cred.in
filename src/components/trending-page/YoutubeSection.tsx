@@ -12,7 +12,7 @@ export default function YoutubeSection() {
                 <iframe
                     width="100%"
                     height="100%"
-                    src="https://www.youtube.com/embed/j6r2i_mIaLA"
+                    src="https://www.youtube.com/embed/HjttdOAXQDs"
                     title="YouTube video player"
                     frameBorder="0"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"

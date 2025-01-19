@@ -5,11 +5,11 @@ interface SpinContentProps {
     setShowConfetti: Dispatch<SetStateAction<boolean>>;
 }
 
-const Step1 = 'https://res.cloudinary.com/dydvnnl6r/image/upload/v1736488556/HomePage/cta-steps/seafoodf0hmxyg6flnwj.svg'
-const Step2 = 'https://res.cloudinary.com/dydvnnl6r/image/upload/v1736488556/HomePage/cta-steps/dkyb5awqcwqviz9toscx.svg'
-const Step3 = 'https://res.cloudinary.com/dydvnnl6r/image/upload/v1736488555/HomePage/cta-steps/dfcqbavfdhgbqvrqplog.svg'
-const Step4 = 'https://res.cloudinary.com/dydvnnl6r/image/upload/v1736488556/HomePage/cta-steps/yoyqs7d2p7zzcmdl7k0f.svg'
-const Step5 = 'https://res.cloudinary.com/dydvnnl6r/image/upload/v1736488557/HomePage/cta-steps/j36fwbikvlt2axzuldby.svg'
+const Step1 = 'https://res.cloudinary.com/dydvnnl6r/image/upload/v1737265188/HomePage/cta-steps/jdxiul8cztsq8km06isv.svg'
+const Step2 = 'https://res.cloudinary.com/dydvnnl6r/image/upload/v1737265188/HomePage/cta-steps/rfrsiaceioqdztujz6dd.svg'
+const Step3 = 'https://res.cloudinary.com/dydvnnl6r/image/upload/v1737265188/HomePage/cta-steps/hyx2lz8vrtgb0vptbqms.svg'
+const Step4 = 'https://res.cloudinary.com/dydvnnl6r/image/upload/v1737265188/HomePage/cta-steps/jdaarka2wbmmsbntg8j5.svg'
+const Step5 = 'https://res.cloudinary.com/dydvnnl6r/image/upload/v1737265188/HomePage/cta-steps/rhqun9pf724yxyl5utze.svg'
 import Image from 'next/image'
 import Spinner from './price-spinner/Spinner'
 
@@ -56,8 +56,8 @@ const SpinContent: React.FC<SpinContentProps> = ({ setShowConfetti }) => {
                     <div>
                         {rewardData.map((item, index) => (
                             <div key={index} className='flex items-center gap-6'>
-                                <Image src={item.stepIcon} alt='stepIcon' width={60} height={60} className='pb-7 ' priority />
-                                <div className='mb-6 flex flex-col gap-4 max-w-[500px]'>
+                                <Image src={item.stepIcon} alt='stepIcon' width={100} height={60} className='pb-7 ' priority />
+                                <div className='mb-6 flex flex-col gap-4 max-w-[400px]'>
                                     <h2 className=' text-[#3A3A3A] font-bold'>{item.heading}</h2>
                                     <p className='text-sm'>{item.description}</p>
                                 </div>

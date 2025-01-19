@@ -18,14 +18,14 @@ interface LoanEligibilityDetails {
   mobileNumber: string;
   countryCode: string; // e.g., "IN" for India
   agreeTerms: boolean;
-  country: string; // e.g., "India"
+  country: { name: string; countryId: string }; // Change from string to object
   course: string; // e.g., "Engineering"
   intake: string; // e.g., "2024"
-  university: string; // e.g., "XYZ University"
+  university: { universityName: string }; // Change from string to object
   admissionStatus: string; // e.g., "Waiting for Admission Letter"
   tenthMarks: number;
   twelfthMarks: number;
-  ugMarks:  number | null;
+  ugMarks: number | null;
   pgMarks: number | null;
   loanAmount: number;
   loanType: string; // e.g., "Secured", "Unsecured"
@@ -49,10 +49,10 @@ const Documents = () => {
     mobileNumber: '',
     countryCode: 'IN',
     agreeTerms: false,
-    country: '',
+    country: { name: '', countryId: '' },
     course: '',
     intake: '',
-    university: '',
+    university: { universityName: '' },
     admissionStatus: '',
     tenthMarks: 0,
     twelfthMarks: 0,
@@ -109,10 +109,10 @@ const Documents = () => {
     score += Math.min(
       9,
       scoreForMarks(details.tenthMarks) +
-        scoreForMarks(details.twelfthMarks) +
-        scoreForMarks(details.ugMarks ?? 0) // Default to 0 if ugMarks is null
+      scoreForMarks(details.twelfthMarks) +
+      scoreForMarks(details.ugMarks ?? 0) // Default to 0 if ugMarks is null
     );
-    
+
     // If PG marks are provided, add their score (max 3 points)
     if (details.pgMarks && details.pgMarks > 0) { // Check if pgMarks is not null and positive
       score += Math.min(3, scoreForMarks(details.pgMarks));
@@ -155,9 +155,15 @@ const Documents = () => {
     const score = calculateScore(details);
     const eligibility = score >= 6 ? 'Eligible' : score >= 4 ? 'May be Eligible' : 'Not Eligible';
     setResult({ score, eligibility });
-    saveData({ ...details, score, eligibility })
+    saveData({
+      ...details,
+      country: details.country?.name, // Accessing name from the country object
+      university: details.university?.universityName, // Accessing universityName from the university object
+      score,
+      eligibility
+    })
       .then((res) => console.log(res))
-      .catch((err) => console.log(err))
+      .catch((err) => console.log(err));
   };
 
   useEffect(() => {
@@ -170,6 +176,9 @@ const Documents = () => {
   }, [stepParam]);
 
   const handleNextStep = () => {
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 420, behavior: 'smooth' });
+    }
     setCurrentStep(currentStep + 1);
     setItems((prev) => [...prev, currentStep])
   };

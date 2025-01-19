@@ -14,8 +14,14 @@ import {
 } from "@/store/api/toolsApi";
 
 const validationSchema = Yup.object({
-  country: Yup.string().required("Country is required"),
-  university: Yup.string().required("Please select a university"),
+  country: Yup.object()
+    .shape({
+      name: Yup.string().required("Country is required"),
+    }),
+  university: Yup.object()
+    .shape({
+      universityName: Yup.string().required("Please select a university"),
+    }),
   course: Yup.string().required("Course is required"),
   intake: Yup.string().required("Intake is required"),
   admissionStatus: Yup.string().required("Admission Status is required"),
@@ -56,6 +62,11 @@ const generateIntakeOptions = () => {
   return options;
 };
 
+interface Country {
+  name: string;
+  countryId: string; // Adjust the type as necessary
+}
+
 const AdmissionDetails = ({
   onNext,
   details,
@@ -67,7 +78,7 @@ const AdmissionDetails = ({
 }) => {
   const { data: countries, isLoading: countriesLoading } =
     useStudyAbroadCountriesQuery(null);
-  const [getUniversityList, { data: universityData }] =
+  const [getUniversityList, { data: universityData, isLoading: universityLoading }] =
     useLazyStudyAbroadUniversityListQuery();
   const [selectedCountryId, setSelectedCountryId] = useState<string | null>(
     null
@@ -103,13 +114,13 @@ const AdmissionDetails = ({
     initialValues,
     validationSchema,
     onSubmit: (values) => {
-      console.log("Form submitted with values:", values); 
+      console.log("Form submitted with values:", values);
       setDetails((prev: any) => ({ ...prev, ...values }));
       onNext();
     },
   });
-  console.log("Formik Errors:", formik.errors);
-console.log("Formik Values:", formik.values);
+  // console.log("Formik Errors:", formik.errors);
+  console.log("Formik Values:", formik.values);
 
   return (
     <form
@@ -127,26 +138,22 @@ console.log("Formik Values:", formik.values);
               id="country-autocomplete"
               options={countries || []}
               getOptionLabel={(option: any) => option?.name || ""}
-              value={
-                countries?.find(
-                  (country: any) => country.countryId === formik.values.country
-                ) || null
-              }
-              onChange={(event, newValue) => {
+              value={formik.values.country}
+              loading={countriesLoading}
+              loadingText="Loading countries..."
+              onChange={(event, newValue: any) => {
                 if (newValue) {
-                  formik.setFieldValue("country", newValue.countryId); // Update Formik's country field
-                  setSelectedCountryId(newValue.countryId); // Update selected country ID for fetching universities
-                  formik.setFieldValue("university", ""); // Reset university field
+                  formik.setFieldValue("country", newValue);
+                  setSelectedCountryId(newValue.countryId);
+                  formik.setFieldValue("university", "");
                 }
               }}
               renderInput={(params) => (
                 <TextField
                   {...params}
-                  label="Select Country"
+                  placeholder="Select Country"
                   variant="outlined"
-                  error={
-                    formik.touched.country && Boolean(formik.errors.country)
-                  }
+                  error={formik.touched.country && Boolean(formik.errors.country)}
                   helperText={formik.touched.country && formik.errors.country}
                 />
               )}
@@ -162,19 +169,20 @@ console.log("Formik Values:", formik.values);
               options={universities || []}
               getOptionLabel={(option: any) => option?.universityName || ""}
               value={
-                universities.find(
-                  (uni: any) => uni.universityName === formik.values.university
-                ) || null
+                formik.values.university
               }
+              loading={universityLoading}
+              loadingText="Loading University..."
               onChange={(event, newValue) => {
                 if (newValue) {
-                  formik.setFieldValue("university", newValue.universityName); // Update Formik's university field
+                  formik.setFieldValue("university", newValue); // Update Formik's university field
                 }
               }}
               renderInput={(params) => (
                 <TextField
                   {...params}
-                  label="Select University"
+                  // label="Select University"
+                  placeholder="Select University"
                   variant="outlined"
                   error={
                     formik.touched.university &&
@@ -261,8 +269,8 @@ console.log("Formik Values:", formik.values);
                 </p>
               )}
           </FormControl>
-           {/* Course */}
-           <FormControl fullWidth className="h-20">
+          {/* Course */}
+          <FormControl fullWidth className="h-20">
             <label className="block mb-2 text-base font-regular text-[#02347D]">Target Course</label>
             <Select
               id="course"

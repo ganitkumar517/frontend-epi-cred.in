@@ -136,7 +136,7 @@ export default function Testimonials() {
                             }}
                         />
                         <div className='flex items-center text-base gap-1 absolute top-1 right-2'>
-                            <span>4.8</span>
+                            <span>5</span>
                             <Image src={StarIcon} alt='star-icon' />
                         </div>
                     </div>

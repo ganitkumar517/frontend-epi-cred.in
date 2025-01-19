@@ -73,7 +73,9 @@ const ClaimFormDialog = ({
         handleClose(true);
         resetForm();
       } catch (error) {
-        toast.error("Failed to submit the form.");
+        toast.error("Failed to submit the form.", {
+          style: { marginTop: "80px" },
+        });
       }
     },
   });

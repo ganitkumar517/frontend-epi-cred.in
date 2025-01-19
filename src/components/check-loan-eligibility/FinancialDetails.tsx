@@ -186,32 +186,32 @@ const FinancialDetails = ({
         <div className="flex flex-col gap-6 w-full">
           {/* Loan Tenure */}
           <FormControl fullWidth variant="outlined">
-  <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">
-    Loan Tenure (in years)
-  </label>
-  <TextField
-    fullWidth
-    id="loanTenure"
-    name="loanTenure"
-    placeholder="Loan Tenure"
-    type="number"
-    variant="outlined"
-    className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base !rounded-lg outline-none"
-    value={formik.values.loanTenure}
-    onChange={(e) => {
-      const value = Math.max(1, Math.min(20, Number(e.target.value))); // Ensure value is within range
-      formik.setFieldValue('loanTenure', value);
-    }}
-    inputProps={{
-      min: 1,
-      max: 20,
-    }}
-    error={formik.touched.loanTenure && Boolean(formik.errors.loanTenure)}
-  />
-  {formik.touched.loanTenure && formik.errors.loanTenure && (
-    <p className="text-[#d32f2f] pl-4 text-xs">{formik.errors.loanTenure}</p>
-  )}
-</FormControl>
+            <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">
+              Loan Tenure (in years)
+            </label>
+            <TextField
+              fullWidth
+              id="loanTenure"
+              name="loanTenure"
+              placeholder="Loan Tenure"
+              type="number"
+              variant="outlined"
+              className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base !rounded-lg outline-none"
+              value={formik.values.loanTenure}
+              onChange={(e) => {
+                const value = Math.max(0, Math.min(20, Number(e.target.value))); // Ensure value is within range
+                formik.setFieldValue('loanTenure', value);
+              }}
+              inputProps={{
+                min: 0,
+                max: 20,
+              }}
+              error={formik.touched.loanTenure && Boolean(formik.errors.loanTenure)}
+            />
+            {formik.touched.loanTenure && formik.errors.loanTenure && (
+              <p className="text-[#d32f2f] pl-4 text-xs">{formik.errors.loanTenure}</p>
+            )}
+          </FormControl>
 
           {/* Co-applicant Income */}
           {loanType === 'Unsecured' && (
@@ -238,16 +238,16 @@ const FinancialDetails = ({
       </div>
 
       <div className="flex justify-center pt-8">
-      <button
-        className="shin bg-custom-effect p-2 w-[310px] text-xl rounded-10 mt-16 text-white font-bold   hover:scale-105 transition-custom"
-        type='submit'
-      >
-        Submit
-      </button>
+        <button
+          className="shin bg-custom-effect p-2 w-[310px] text-xl rounded-10 mt-16 text-white font-bold   hover:scale-105 transition-custom"
+          type='submit'
+        >
+          Submit
+        </button>
       </div>
 
       <ResultDialog value={result ?? 0} isOpen={isOpen} setIsOpen={setIsOpen} />
-    
+
       <style>{`
       .MuiInputBase-root.MuiOutlinedInput-root {
         border-radius: 8px;

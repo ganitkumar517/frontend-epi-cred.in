@@ -9,6 +9,8 @@ import CrossIcon from '../../../public/image/Cross-icon.svg';
 import WinnerIcon from '../../../public/image/winner.svg';
 import { useRouter } from "next/navigation";
 import Confetti from 'react-confetti';
+import CloseIcon from '@mui/icons-material/Close';
+import ProgressGauge from './ProgressGauge'
 
 interface EdialogProps {
     value: number;
@@ -57,42 +59,53 @@ const ResultDialog: React.FC<EdialogProps> = ({ value, isOpen, setIsOpen }) => {
                 aria-describedby="alert-dialog-description"
                 className='!mt-16 !md:mt-0'
             >
-                <DialogContent className='bg-primary-50'>
+                <DialogContent style={{ background: 'linear-gradient(180deg, #390342 0%, #021339 100%)' }}>
                     <DialogContentText id="alert-dialog-description">
                         <div className='flex sm:flex-row flex-col sm:gap-20'>
-                            <div className='flex mb-10 md:hidden justify-end cursor-pointer' onClick={handleClose}>
-                                <Image src={CrossIcon} alt="Close" />
+                            <div className='flex mb-10 md:hidden justify-end cursor-pointer'>
+                                <div className='cursor-pointer p-1 bg-white text-black rounded-lg' onClick={handleClose}>
+                                    <CloseIcon />
+                                </div>
                             </div>
                             <div className='w-full'>
-                                <div className='sm:text-2xl text-xl text-center text-[#3A3A3A]'>Your loan eligibility score is </div>
-                                <div className='sm:relative h-[350px] md:h-[250px]'>
-                                    <Image src={GpaRambo} alt="GPA Result" />
+                                <div className='sm:text-2xl text-xl text-center text-white'>Your loan eligibility score is </div>
+                                <div className='sm:relative h-[350px] md:h-[250px] flex justify-center items-center'>
+                                    {/* <Image src={GpaRambo} alt="GPA Result" />
                                     <div className='text-center relative md:top-[-120px] xs:top-[-140px] top-[-100px] left-2'>
                                         <h2 className='font-bold text-[#3A3A3A] sm:text-5xl text-3xl'>{displayedValue.toFixed(2)}</h2>
                                         <p className='text-neutral-500 sm:text-3xl text-xl'>out of 10</p>
-                                    </div>
+                                    </div> */}
+                                    <ProgressGauge value={value * 10} />
                                 </div>
-                                <div className='text-center'>
-                                    <h2 className='font-bold text-[#3A3A3A] text-2xl'>{value < 6 ? "Don't Worry" : "Congratulations"}</h2>
-                                    <p className='text-neutral-500 text-sm'>{value < 6 ? "Your average score will not be a hindrance in pursuit of education loan." : "You’ve a good score!"}</p>
-                                </div>
+
                             </div>
                             <div>
-                                <div className='hidden md:flex justify-end cursor-pointer' onClick={handleClose}>
-                                    <Image src={CrossIcon} alt="Close" />
+                                <div className='hidden md:flex justify-end '>
+                                    <div className='cursor-pointer p-1 bg-white text-black rounded-lg' onClick={handleClose}>
+                                        <CloseIcon />
+                                    </div>
                                 </div>
-                                <div className='flex flex-col justify-between gap-10'>
+                                <div className='flex flex-col justify-between py-10 gap-10'>
                                     <div className='flex flex-col justify-center items-center gap-2'>
-                                        <Image src={WinnerIcon} alt="Winner" />
-                                        <p>You can get education loan at best interest rate.</p>
+                                        <div className='text-center'>
+                                            <h2 className='font-bold text-white text-2xl'>{value < 6 ? "Don't Worry" : "Congrats!"}</h2>
+                                            <p className='text-white text-sm'>{value < 6 ? "Your average score will not be a hinderance in pursuit of education loan." : "You can get education loan at best interest rate."}</p>
+                                        </div>
                                     </div>
                                     <div className='flex justify-center items-center' onClick={() => router.push('/auth')}>
                                         <DialogActions>
-                                            <button className='bg-primary-300 p-3 rounded-lg'>Apply Now</button>
+                                            <button
+                                                className="shin bg-custom-effect max-w-[400px] p-3 px-9 rounded-10  text-white font-bold hover:scale-105 transition-custom"
+                                            >
+                                                Apply Now
+                                            </button>
                                         </DialogActions>
                                     </div>
                                 </div>
                             </div>
+                        </div>
+                        <div className='text-white px-4 text-justify py-6'>
+                            <p>{value < 6 ? "You are conditionally eligible for an education loan. Your application meets most criteria, but some areas, such as marks or collateral, may need improvement. Consider enhancing these aspects or providing additional documentation for better loan terms." : "Congratulations! You meet the eligibility criteria for an education loan. Your strong academic background, secured loan type, and co-applicant profile increase your chances of receiving a favorable loan offer. You can proceed with your loan application."}</p>
                         </div>
                     </DialogContentText>
                 </DialogContent>

@@ -22,10 +22,10 @@ export default function BestDeals() {
             heading2: "Best Education Loan Deals",
         },
         items: [
-            "Merit-based and need-based scholarships.",
-            "Country-specific scholarships for study abroad.",
-            "Full/partial tuition coverage and living stipends.",
-            "Guidance on eligibility and applications",
+            "Zero services charges",
+            "Compare 15+ lenders",
+            "Best loan deals",
+            "Trusted by thousands of students",
         ],
         buttons: [
             {

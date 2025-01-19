@@ -11,11 +11,11 @@ export default function BannerPage() {
                         <h2 className='text-gradient md:text-[40px] text-xl text-center lg:text-start  md:leading-[60px]'>From Application to Approval</h2>
                     </div>
                     <p className='text-secondary-100 font-bold text-sm md:text-xl text-center lg:text-start'>Secure the best ed loans for working professionals starting at 9.25%</p>
-                    <button className='hidden lg:block rounded-full px-8 max-w-64 font-bold text-white py-3' style={{ background: 'linear-gradient(180deg, #390342 0%, #021339 100%)' }} onClick={() => window.location.href = "https://epicred.in/check-loan-eligibility"}>Check loan eligibility</button>
+                    <button className='hidden lg:block rounded-full px-8 max-w-64 font-bold text-white py-3' style={{ background: 'linear-gradient(180deg, #390342 0%, #021339 100%)' }} onClick={() => window.location.href = "/check-loan-eligibility"}>Check loan eligibility</button>
                 </div>
                 <div className='mt-[61px] lg:mt-0 flex  flex-col items-center gap-8' >
                     <Image src={"https://res.cloudinary.com/dydvnnl6r/image/upload/v1736834994/explore-more/efogezpcxbakhisukngy.svg"} width={500} height={432} alt='banner-image' priority />
-                    <button className='lg:hidden rounded-full px-8 max-w-64 font-bold text-white py-3' style={{ background: 'linear-gradient(180deg, #390342 0%, #021339 100%)' }} onClick={() => window.location.href = "https://epicred.in/check-loan-eligibility"}>Check loan eligibility</button>
+                    <button className='lg:hidden rounded-full px-8 max-w-64 font-bold text-white py-3' style={{ background: 'linear-gradient(180deg, #390342 0%, #021339 100%)' }} onClick={() => window.location.href = "/check-loan-eligibility"}>Check loan eligibility</button>
                 </div>
             </div>
             <div className='px-4 md:px-28 grid grid-cols-2 lg:grid-cols-4 justify-between lg:gap-16 gap-2'>

@@ -120,7 +120,7 @@ const PersonDetails = ({ onNext, details, setDetails }: { onNext: () => void, de
               labelId="country-code-label"
               id="outlined-select-currency"
               name="countryCode"
-              className='md:w-2/5 xs:w-2/4 w-[170px] h-[56px]'
+              className='md:w-2/5 xs:w-2/4 w-[170px] h-[56px] text-sm lg:text-base'
               value={formik.values.countryCode}
               onChange={formik.handleChange}
             >

@@ -55,7 +55,7 @@ export default function Lenders() {
                     <button
                         className="hidden lg:block rounded-full px-6 sm:px-8 max-w-full lg:max-w-64 font-bold text-white py-3 mt-8"
                         style={{ background: 'linear-gradient(180deg, #390342 0%, #021339 100%)' }}
-                        onClick={() => window.location.href = "https://epicred.in/check-loan-eligibility"}
+                        onClick={() => window.location.href = "/check-loan-eligibility"}
                     >
                         Check loan eligibility
                     </button>

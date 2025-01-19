@@ -1,73 +1,118 @@
 {
-    "company": ["Home", "About Us"],
+    "company": [
+        { "name": "Home", "link": "/" },
+        { "name": "About Us", "link": "/about-us" }
+    ],
     "services": [
-       "Abroad Education Loan","Scholarships", "Domestic Education Loan", "Credit Card", "Forex Card", "Flight Tickets", 
-      "Health Insurance", "Travel Insurance", "Sim Card", "Refinancing", 
-      "GIC","Block Account","Bank Account"
+        { "name": "Abroad Education Loan", "link": "/services/abroad-education-loan" },
+        { "name": "Scholarships", "link": "/services/scholarships" },
+        { "name": "Domestic Education Loan", "link": "/services/domestic-education-loan" },
+        { "name": "Credit Card", "link": "/services/credit-card" },
+        { "name": "Forex Card", "link": "/services/forex-card" },
+        { "name": "Health Insurance", "link": "/services/health-insurance" },
+        { "name": "Travel Insurance", "link": "/services/travel-insurance" },
+        { "name": "Sim Card", "link": "/services/sim-card" },
+        { "name": "Refinancing", "link": "/services/refinancing" },
+        { "name": "GIC", "link": "/services/gic" },
+        { "name": "Block Account", "link": "/services/block-account" },
+        { "name": "Bank Account", "link": "/services/bank-account" }
     ],
     "academicTools": [
-      "GPA Calculator", "SOP Generator"
+        { "name": "GPA Calculator", "link": "gpa-calculator" },
+        { "name": "SOP Generator", "link": "sop-generator" }
     ],
     "loanTools": [
-      "Check Loan Eligibility", "EMI Calculator", "Interest Calculator", 
-      "Loan Repayment Calculator", "Bank Comparison Tool", "Compare Loan Offers"
+        { "name": "Check Loan Eligibility", "link": "check-loan-eligibility" },
+        { "name": "EMI Calculator", "link": "emi-calculator" },
+        { "name": "Interest Calculator", "link": "interest-calculator" },
+        { "name": "Loan Repayment Calculator", "link": "loan-repayment-calculator" },
+        { "name": "Bank Comparison Tool", "link": "/bank-comparison-tool" },
+        { "name": "Compare Loan Offers", "link": "compare-loan-offers" }
     ],
     "travelAndInsuranceTools": [
-      "Student Packing List",  "Health Insurance Compare"
+        { "name": "Student Packing List", "link": "student-packing-list" },
+        { "name": "Health Insurance Compare", "link": "health-insurance-compare" }
     ],
     "financialPlanningTools": [
-      "Cost of Studying Abroad", "Living Calculator", "ROI Calculator", 
-      "Estimate Future Earnings"
+        { "name": "Cost of Studying Abroad", "link": "cost-of-studying-abroad" },
+        { "name": "Living Calculator", "link": "living-calculator" },
+        { "name": "ROI Calculator", "link": "roi-calculator" },
+        { "name": "Estimate Future Earnings", "link": "estimate-future-earnings" }
     ],
     "utilitiesTools": [
-      "Currency Converter", "Time Zone Converter", "Weather Abroad", "Budget Calculator"
+        { "name": "Currency Converter", "link": "currency-converter" },
+        { "name": "Time Zone Converter", "link": "time-zone-converter" },
+        { "name": "Weather Abroad", "link": "weather-abroad" },
+        { "name": "Budget Calculator", "link": "budget-calculator" }
     ],
     "loanPartners": [
-      "Abroad Education Loan", "Avanse Education Loan", "Incred Education Loan", 
-      "HDFC Credila Education Loan", "Axis Bank Education Loan", "Auxilo Education Loan", 
-      "Leap Finance Education Loan", "ICICI Bank Study Abroad Loan", "Bank Of Baroda Education Loan", 
-      "Prodigy Finance Education Loan", "IDFC Education Loan",  "Union Bank Of India Education Loan"
+        { "name": "Avanse Education Loan", "link": "/bank?name=avanse-education-loan" },
+        { "name": "Incred Education Loan", "link": "/bank?name=incred-education-loan" },
+        { "name": "HDFC Credila Education Loan", "link": "/bank?name=hdfc-credila-education-loan" },
+        { "name": "Auxilo Education Loan", "link": "/bank?name=auxilo-education-loan" },
+        { "name": "ICICI Bank Study Abroad Loan", "link": "/bank?name=icici-bank-study-abroad-loan" },
+        { "name": "Prodigy Finance Education Loan", "link": "/bank?name=prodigy-finance-education-loan" },
+        { "name": "IDFC Education Loan", "link": "/bank?name=idfc-education-loan" },
+        { "name": "Union Bank Of India Education Loan", "link": "/bank?name=union-bank-of-india-education-loan" }
     ],
     "scholarships": [
-      "Chevening Scholarship", "Eramus Mundus Scholarship", "Rhode Scholarships", 
-      "Inlaks Scholarship", "DAAD Scholarship Germany", "JN Tata Endowment Scholarship", 
-      "Gates Cambridge Scholarship", "Narotam Sekhsaria Scholarship", "Felix Scholarship", 
-      "Aga Khan Foundation Scholarship", "Fulbright-Nehru Master’s Fellowship"
+        { "name": "Chevening Scholarship", "link": "services/scholarships/chevening" },
+        { "name": "Eramus Mundus Scholarship", "link": "services/scholarships/eramus-mundus" },
+        { "name": "Rhode Scholarships", "link": "services/scholarships/rhode" },
+        { "name": "Inlaks Scholarship", "link": "services/scholarships/inlaks" },
+        { "name": "DAAD Scholarship Germany", "link": "services/scholarships/daad-germany" },
+        { "name": "JN Tata Endowment Scholarship", "link": "services/scholarships/jn-tata" },
+        { "name": "Gates Cambridge Scholarship", "link": "services/scholarships/gates-cambridge" },
+        { "name": "Narotam Sekhsaria Scholarship", "link": "services/scholarships/narotam-sekhsaria" },
+        { "name": "Felix Scholarship", "link": "services/scholarships/felix" },
+        { "name": "Aga Khan Foundation Scholarship", "link": "services/scholarships/aga-khan" },
+        { "name": "Fulbright-Nehru Master’s Fellowship", "link": "services/scholarships/fulbright-nehru" }
     ],
     "destinations": [
-      "US Student Loans", "Student Loan UK", "Student Loan Germany", 
-      "Student Loan Australia", "Student Loan France", "Education Loan for Ireland", 
-      "Student Loan Canada", "Education Loan New Zealand"
+        { "name": "US Student Loans", "link": "country-page?name=us-student-loans" },
+        { "name": "Student Loan UK", "link": "country-page?name=student-loan-uk" },
+        { "name": "Student Loan Germany", "link": "country-page?name=student-loan-germany" },
+        { "name": "Student Loan Australia", "link": "country-page?name=student-loan-australia" },
+        { "name": "Student Loan France", "link": "country-page?name=student-loan-france" },
+        { "name": "Education Loan for Ireland", "link": "country-page?name=education-loan-for-ireland" },
+        { "name": "Student Loan Canada", "link": "country-page?name=student-loan-canada" },
+        { "name": "Education Loan New Zealand", "link": "country-page?name=education-loan-new-zealand" }
     ],
     "courses": [
-      "Education Loan for Pilot Training", "Education Loan for BCA", 
-      "Education Loan for Hotel Management", "Education Loan for BDS", 
-      "Education Loan for BDA", "Education Loan for MBBS", "Education Loan for MBA", 
-      "Education Loan for BTech", "Education Loan for Bsc Nursing", "Education Loan for CA", 
-      "Education Loan for UG/Bachelors/Diploma", "Education Loan for PG/Masters/MBA", 
-      "Education Loan for PG Diploma"
+        { "name": "Education Loan for Pilot Training", "link": "/courses/education-loan-pilot-training" },
+        { "name": "Education Loan for BCA", "link": "/courses/education-loan-bca" },
+        { "name": "Education Loan for Hotel Management", "link": "/courses/education-loan-hotel-management" },
+        { "name": "Education Loan for BDS", "link": "/courses/education-loan-bds" },
+        { "name": "Education Loan for BDA", "link": "/courses/education-loan-bda" },
+        { "name": "Education Loan for MBBS", "link": "/courses/education-loan-mbbs" },
+        { "name": "Education Loan for MBA", "link": "/courses/education-loan-mba" },
+        { "name": "Education Loan for BTech", "link": "/courses/education-loan-btech" },
+        { "name": "Education Loan for Bsc Nursing", "link": "/courses/education-loan-bsc-nursing" },
+        { "name": "Education Loan for CA", "link": "/courses/education-loan-ca" },
+        { "name": "Education Loan for UG/Bachelors/Diploma", "link": "/courses/education-loan-ug-bachelors-diploma" },
+        { "name": "Education Loan for PG/Masters/MBA", "link": "/courses/education-loan-pg-masters-mba" },
+        { "name": "Education Loan for PG Diploma", "link": "/courses/education-loan-pg-diploma" }
     ],
     "contact": {
-      "email": "info@epicred.in",
-      "phone": "8968839609"
+        "email": "info@epicred.in",
+        "phone": "8968839609"
     },
     "locations": [
-      {
-        "city": "Gurugram, Haryana",
-        "address": "F12/8A, Golf Crse Rd, DLF Phase 1, Sector 26, Gurugram, Haryana 122009"
-      },
-      {
-        "city": "New Delhi, Delhi",
-        "address": "55, Lane-2, Westend Marg, Saket, New Delhi, Delhi 110030"
-      },
-      {
-        "city": "Fatehabad, Haryana",
-        "address": "Near ICICI Bank, Chandigarh Road Tohana Distt. Fatehabad, Haryana 125120"
-      },
-      {
-        "city": "Chandigarh, Punjab",
-        "address": "SCO 436, Jubilee Walk, Sector 70, Mohali, Punjab 160071"
-      }
+        {
+            "city": "Gurugram, Haryana",
+            "address": "F12/8A, Golf Crse Rd, DLF Phase 1, Sector 26, Gurugram, Haryana 122009"
+        },
+        {
+            "city": "New Delhi, Delhi",
+            "address": "55, Lane-2, Westend Marg, Saket, New Delhi, Delhi 110030"
+        },
+        {
+            "city": "Fatehabad, Haryana",
+            "address": "Near ICICI Bank, Chandigarh Road Tohana Distt. Fatehabad, Haryana 125120"
+        },
+        {
+            "city": "Chandigarh, Punjab",
+            "address": "SCO 436, Jubilee Walk, Sector 70, Mohali, Punjab 160071"
+        }
     ]
-  }
-  
+}

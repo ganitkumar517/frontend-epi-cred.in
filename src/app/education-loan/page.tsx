@@ -10,7 +10,7 @@ export default function page() {
                 <meta property="og:title" content="Education Loan Made Easy | Compare & Save with EpiCred" />
                 <meta property="og:description" content="Looking for the best education loan? Compare 15+ lenders, secure loans up to ₹1.5 Cr, and save up to ₹10L. Fast approvals, no hidden charges. Check now!" />
                 <meta property="og:type" content="website" />
-                <link rel="canonical" href="https://epicred.in/trending-page" />
+                <link rel="canonical" href="https://epicred.in/education-loan" />
             </head>
             <TrendingPage />
         </div>

@@ -9,6 +9,7 @@ import { Toaster } from "react-hot-toast";
 import WhatsAppIcon from "@mui/icons-material/WhatsApp";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import ClaimFormDialog from "@/components/explore-more/ClaimFormDialog";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -19,6 +20,17 @@ export default function RootLayout({
 }>) {
   const [screenSize, setScreenSize] = useState(100);
   const pathName = usePathname();
+  const [isDialogOpen, setDialogOpen] = useState(false);
+
+
+  const handleButtonClicked = () => {
+    setDialogOpen(true);
+  };
+
+  const handleFormClose = () => {
+    setDialogOpen(false);
+  }; // State to track if button has been clicked
+
 
   useEffect(() => {
     function getZoomLevel() {
@@ -38,6 +50,33 @@ export default function RootLayout({
     const whatsappMessage = `https://wa.me/918968839609?text=Hello%20Epicred%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services.`;
     window.location.href = whatsappMessage;
   };
+
+  useEffect(() => {
+    const leadFormExist = localStorage.getItem("leadForm");
+    if (!leadFormExist) {
+      const handleUserActivity = () => {
+
+        clearTimeout(timeoutId); // Clear the timeout on user activity
+        timeoutId = setTimeout(() => { handleButtonClicked() }, 10000); // Set timeout for 5 seconds
+      };
+
+      let timeoutId = setTimeout(() => { handleButtonClicked() }, 10000); // Initial timeout
+
+      window.addEventListener('click', handleUserActivity);
+      window.addEventListener('keypress', handleUserActivity);
+      window.addEventListener('mousemove', handleUserActivity);
+      window.addEventListener('scroll', handleUserActivity);
+
+      return () => {
+        clearTimeout(timeoutId); // Cleanup timeout on unmount
+        window.removeEventListener('click', handleUserActivity);
+        window.removeEventListener('keypress', handleUserActivity);
+        window.removeEventListener('mousemove', handleUserActivity);
+        window.removeEventListener('scroll', handleUserActivity);
+      };
+    }
+  }, []);
+
 
   return (
     <html lang="en" style={{ zoom: screenSize >= 125 ? "80%" : "" }}>
@@ -59,7 +98,10 @@ export default function RootLayout({
         <Provider store={store}>
           <ValidateRoute>{children}</ValidateRoute>
           {/* WhatsApp Floating Icon */}
-
+          <ClaimFormDialog isShow={isDialogOpen}
+            onClose={handleFormClose}
+            prize='Explore Best Loan Offers'
+            leadBySource="website other pages" />
           <button
             onClick={handleWhatsAppClick}
             className="fixed bottom-4 right-4 animate-bounce-3s w-[48px] h-[48px] bg-green-500 rounded-full p-1 shadow-lg hover:bg-green-600 transition-all"
@@ -70,9 +112,9 @@ export default function RootLayout({
             </div>
           </button>
           {/* Conditional Button for Explore More */}
-          {pathName !== "/explore-more" && (
+          {pathName !== "/best-education-loans-with-rewards" && (
             <button
-              onClick={() => window.location.href = "/explore-more"}
+              onClick={() => window.location.href = "/best-education-loans-with-rewards"}
               className="fixed bottom-20 right-2 w-[64px] h-[64px]    "
               aria-label="Explore More"
             >

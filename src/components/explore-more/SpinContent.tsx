@@ -45,7 +45,7 @@ const SpinContent: React.FC<SpinContentProps> = ({ setShowConfetti }) => {
     return (
         <div className='sm:py-16 py-5'>
             <div className=''>
-                <h1 className='sm:text-4xl text-xl font-bold text-gradient text-center sm:mb-16 mb-3 mt-6 '> Spin the Wheel, Get the Reward </h1>
+                <h1 className='sm:text-4xl text-[22px] font-bold text-gradient text-center sm:mb-16 mb-3 mt-6 '> Spin the Wheel, Get the Reward </h1>
             </div>
             <div className='flex flex-col lg:flex-row items-center justify-between lg:px-32 gap-4 px-4'>
                 <div className='sm:scale-90 scale-[.4] '>
@@ -55,7 +55,7 @@ const SpinContent: React.FC<SpinContentProps> = ({ setShowConfetti }) => {
                     <p className='sm:text-3xl text-2xl text-[#02347D] font-bold text-center mb-11'>Terms and conditions:-</p>
                     <div>
                         {rewardData.map((item, index) => (
-                            <div key={index} className='flex items-center gap-6'>
+                            <div key={index} className='flex items-start gap-6'>
                                 <Image src={item.stepIcon} alt='stepIcon' width={100} height={60} className='pb-7 ' priority />
                                 <div className='mb-6 flex flex-col gap-4 max-w-[400px]'>
                                     <h2 className=' text-[#3A3A3A] font-bold'>{item.heading}</h2>

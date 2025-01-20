@@ -4,12 +4,12 @@ import React from 'react'
 export default function Description() {
     return (
         <div className='lg:px-20 px-4 '>
-            <div className='text-xl py-8 flex flex-col gap-8'>
-                <h5 className='text-3xl text-center font-bold mb-8'>Why Use a Cost of Studying Abroad Calculator?</h5>
+            <div className='text-base py-8 flex flex-col gap-8'>
+                <h5 className='text-xl text-center font-bold mb-8'>Why Use a Cost of Studying Abroad Calculator?</h5>
                 <p>Planning your education <span className='text-[#01378D]'>overseas </span>involves <span className='text-[#01378D]'>more than </span>just tuition fees. Many students <span className='text-[#01378D]'>overlook </span>crucial <span className='text-[#01378D]'>expenses </span>like housing, food, transportation, and even internet plans. Our <span className='text-[#01378D]'>calculator </span>provides a <span className='text-[#01378D]'>comprehensive </span>breakdown, empowering you to <span className='text-[#01378D]'>plan </span>your finances effectively and avoid <span className='text-[#01378D]'>unexpected </span>costs.</p>
             </div>
-            <div className='text-xl py-8 flex flex-col gap-8'>
-                <h5 className='text-3xl text-center font-bold mb-8'>Key Features of the Cost of Studying Abroad Calculator</h5>
+            <div className='text-base py-8 flex flex-col gap-8'>
+                <h5 className='text-xl text-center font-bold mb-8'>Key Features of the Cost of Studying Abroad Calculator</h5>
                 <p>Our calculator is designed to give you a detailed estimate of all essential expenses. Here’s what you can calculate:</p>
                 <div>
                     <ul className='list-disc pl-5'>
@@ -55,8 +55,8 @@ export default function Description() {
                     <p>-Health Insurance: Secure coverage for your medical needs during your stay</p>
                 </div>
             </div>
-            <div className='text-xl py-8 flex flex-col gap-8'>
-                <h5 className='text-3xl text-center font-bold'>Benefits of Using EpiCred’s Cost of Studying Abroad Calculator</h5>
+            <div className='text-base py-8 flex flex-col gap-8'>
+                <h5 className='text-xl text-center font-bold'>Benefits of Using EpiCred’s Cost of Studying Abroad Calculator</h5>
                 <div className='flex'>
                     <ul className='list-disc pl-5'>
                         <li className='text-[#01378D] font-bold'>Accurate Financial Planning: </li>
@@ -84,8 +84,8 @@ export default function Description() {
 
             </div>
 
-            <div className='text-xl py-8 flex flex-col gap-8'>
-                <h5 className='text-3xl text-center font-bold'>Popular Countries and Their Study Costs</h5>
+            <div className='text-base py-8 flex flex-col gap-8'>
+                <h5 className='text-xl text-center font-bold'>Popular Countries and Their Study Costs</h5>
                 <p>Our Education Loan EMI Calculator offers numerous advantages to help you manage your education finances effectively:</p>
                 <div>
                     <ul className='list-disc pl-5'>
@@ -120,8 +120,8 @@ export default function Description() {
                 </div>
             </div>
 
-            <div className='text-xl py-8 flex flex-col gap-8'>
-                <h5 className='text-3xl text-center font-bold'>Tips to Reduce the Cost of Studying Abroad</h5>
+            <div className='text-base py-8 flex flex-col gap-8'>
+                <h5 className='text-xl text-center font-bold'>Tips to Reduce the Cost of Studying Abroad</h5>
                 <div className='flex'>
                     <ul className='list-disc pl-5'>
                         <li className='text-[#01378D] font-bold'>Apply for Scholarships and Grants: </li>
@@ -149,8 +149,8 @@ export default function Description() {
 
             </div>
 
-            <div className='text-xl py-8 flex flex-col gap-8'>
-                <h5 className='text-3xl text-center font-bold'>FAQs</h5>
+            <div className='text-base py-8 flex flex-col gap-8'>
+                <h5 className='text-xl text-center font-bold'>FAQs</h5>
                 <div>
                     <ul className='list-disc pl-5'>
                         <li className=' font-bold'>What expenses does the Cost of Studying Abroad Calculator include?</li>
@@ -171,8 +171,8 @@ export default function Description() {
                 </div>
 
             </div>
-            <div className='text-xl flex flex-col gap-8  items-center py-8'>
-                <p className='text-gradient font-bold'>Start Planning Your Study Abroad Journey Today!</p>
+            <div className='text-base flex flex-col gap-8  items-center py-8'>
+                <p className='text-gradient font-bold text-xl'>Start Planning Your Study Abroad Journey Today!</p>
                 <p>Take the first step toward achieving your international education goals with EpiCred’s Cost of Studying Abroad Calculator. Whether you’re heading to the USA, Canada, or any other dream destination, our tool ensures you’re financially prepared for every aspect of your abroad journey.</p>
                 <button
                     className="shin bg-custom-effect max-w-[400px] p-3 px-9 rounded-10 mt-24 text-white font-bold hover:scale-105 transition-custom"

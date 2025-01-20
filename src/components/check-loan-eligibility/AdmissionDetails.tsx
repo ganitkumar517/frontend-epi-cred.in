@@ -17,21 +17,25 @@ const validationSchema = Yup.object({
   country: Yup.object()
     .shape({
       name: Yup.string().required("Country is required"),
-    }),
+    })
+    .nullable()
+    .required("Country is required"),
   university: Yup.object()
     .shape({
       universityName: Yup.string().required("Please select a university"),
-    }),
+    })
+    .nullable()
+    .required("Please select a university"),
   course: Yup.string().required("Course is required"),
   intake: Yup.string().required("Intake is required"),
   admissionStatus: Yup.string().required("Admission Status is required"),
 });
 
 interface AdmissionDetailsFormValues {
-  country: string;
+  country: { name: string; countryId: string };
   course: string;
   intake: string;
-  university: string;
+  university: { universityName: string };
   admissionStatus: string;
 }
 
@@ -81,7 +85,7 @@ const AdmissionDetails = ({
   const [getUniversityList, { data: universityData, isLoading: universityLoading }] =
     useLazyStudyAbroadUniversityListQuery();
   const [selectedCountryId, setSelectedCountryId] = useState<string | null>(
-    null
+    details.country.countryId ? details.country.countryId : null
   );
   const [universities, setUniversities] = useState([]);
 
@@ -101,10 +105,10 @@ const AdmissionDetails = ({
 
   const initialValues = useMemo(
     () => ({
-      country: details?.country || "",
+      country: details?.country || null,
       course: details?.course || "",
       intake: details?.intake || "",
-      university: details?.university || "",
+      university: details?.university || null,
       admissionStatus: details?.admissionStatus || "",
     }),
     [details]
@@ -120,7 +124,7 @@ const AdmissionDetails = ({
     },
   });
   // console.log("Formik Errors:", formik.errors);
-  console.log("Formik Values:", formik.values);
+  // console.log("Formik Values:", details);
 
   return (
     <form
@@ -138,7 +142,7 @@ const AdmissionDetails = ({
               id="country-autocomplete"
               options={countries || []}
               getOptionLabel={(option: any) => option?.name || ""}
-              value={formik.values.country}
+              value={formik.values.country || null}
               loading={countriesLoading}
               loadingText="Loading countries..."
               onChange={(event, newValue: any) => {
@@ -154,7 +158,7 @@ const AdmissionDetails = ({
                   placeholder="Select Country"
                   variant="outlined"
                   error={formik.touched.country && Boolean(formik.errors.country)}
-                  helperText={formik.touched.country && formik.errors.country}
+                  helperText={formik.touched.country && formik.errors.country?.name} // Access nested errors
                 />
               )}
             />
@@ -169,7 +173,7 @@ const AdmissionDetails = ({
               options={universities || []}
               getOptionLabel={(option: any) => option?.universityName || ""}
               value={
-                formik.values.university
+                formik.values.university || null
               }
               loading={universityLoading}
               loadingText="Loading University..."
@@ -188,9 +192,8 @@ const AdmissionDetails = ({
                     formik.touched.university &&
                     Boolean(formik.errors.university)
                   }
-                  helperText={
-                    formik.touched.university && formik.errors.university
-                  }
+                  helperText={formik.touched.university && formik.errors.university?.universityName} // Access nested errors
+
                 />
               )}
               disabled={!formik.values.country} // Disable until country is selected
@@ -285,8 +288,12 @@ const AdmissionDetails = ({
               <MenuItem value="" disabled>
                 <em>Select Course</em>
               </MenuItem>
-              <MenuItem value="UG">UG</MenuItem>
-              <MenuItem value="PG">PG</MenuItem>
+              <MenuItem value="UG Diploma">UG Diploma</MenuItem>
+              <MenuItem value="Bachelor's program">Bachelor's program</MenuItem>
+              <MenuItem value="PG Diploma">PG Diploma</MenuItem>
+              <MenuItem value="Master's program">Master's program</MenuItem>
+              <MenuItem value="Doctoral program">Doctoral program</MenuItem>
+              <MenuItem value="Other Certifications">Other Certifications</MenuItem>
             </Select>
             {formik.touched.course && formik.errors.course && (
               <p className="text-[#d32f2f] pl-4 text-xs ">{formik.errors.course}</p>

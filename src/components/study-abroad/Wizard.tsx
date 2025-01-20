@@ -136,7 +136,7 @@ const StepContent = ({
         />
       );
     case 2:
-      return <AccommodationTab setPayload={setPayload}  payload={payload}  costData={costData} />;
+      return <AccommodationTab setPayload={setPayload} payload={payload} costData={costData} />;
     case 3:
       return <FoodTab setPayload={setPayload} payload={payload} costData={costData} />;
     case 4:
@@ -180,7 +180,7 @@ export default function Wizard() {
       })
         .then((res: any) => setCostData(res?.data))
         .catch((err: any) => console.log(err));
-     
+
     }
   }, [payload, programListPayload.branchName, programListPayload.programFee]);
 
@@ -189,7 +189,7 @@ export default function Wizard() {
       setActiveStep((prevActiveStep) => prevActiveStep + 1);
     }
     if (activeStep == 6) {
-    
+
     }
   };
 
@@ -247,7 +247,7 @@ export default function Wizard() {
         </div>
         <div className="hidden lg:block">
 
-          <Stack direction="row" spacing={2} className="lg:px-24 pt-20 flex flex-col justify-center items-center lg:justify-start">
+          <Stack direction="row" spacing={2} className="lg:px-24 pt-20 flex justify-center items-center lg:justify-start">
             <Button
               color="inherit"
               onClick={handleBack}

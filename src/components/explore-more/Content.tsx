@@ -9,7 +9,7 @@ export default function Content({ contentData }: { contentData: any }) {
       {/* Headings */}
       <div>
         <p className="sm:text-4xl text-2xl">{contentData.headings.heading1}</p>
-        <h1 className="sm:text-4xl text-3xl font-bold text-gradient">
+        <h1 className="sm:text-4xl text-3xl font-bold text-gradient pb-2">
           {contentData.headings.heading2}
         </h1>
       </div>

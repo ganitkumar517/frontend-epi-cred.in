@@ -9,56 +9,17 @@ import ClaimFormDialog from '../explore-more/ClaimFormDialog';
 
 export default function LandingPage() {
 
-  const buttonRef = useRef<HTMLButtonElement | null>(null); // Create a ref for the button
   const [hasClicked, setHasClicked] = useState(false);
   const [isDialogOpen, setDialogOpen] = useState(false);
-        
-    
-        const handleButtonClicked = () => {
-                setDialogOpen(true);
-        };
-    
-        const handleFormClose = () => {
-            setDialogOpen(false);
-        }; // State to track if button has been clicked
 
-  useEffect(() => {
-    const handleUserActivity = () => {
-      clearTimeout(timeoutId); // Clear the timeout on user activity
-      timeoutId = setTimeout(() => {
-        if (!hasClicked) { // Only run handleButtonClick if it hasn't been clicked yet
-          handleButtonClick();
-          setHasClicked(true); // Set to true after first click
-        }
-      }, 5000); // Set timeout for 10 seconds
-    };
 
-    let timeoutId = setTimeout(() => {
-      if (!hasClicked) { // Only run handleButtonClick if it hasn't been clicked yet
-        handleButtonClick();
-        setHasClicked(true); // Set to true after first click
-      }
-    }, 5000); // Initial timeout
-
-    window.addEventListener('click', handleUserActivity);
-    window.addEventListener('keypress', handleUserActivity);
-    window.addEventListener('mousemove', handleUserActivity);
-    window.addEventListener('scroll', handleUserActivity);
-
-    return () => {
-      clearTimeout(timeoutId); // Cleanup timeout on unmount
-      window.removeEventListener('click', handleUserActivity);
-      window.removeEventListener('keypress', handleUserActivity);
-      window.removeEventListener('mousemove', handleUserActivity);
-      window.removeEventListener('scroll', handleUserActivity);
-    };
-  }, [hasClicked]);
-
-  const handleButtonClick = () => {
-    if (buttonRef.current) {
-      buttonRef.current.click(); // Trigger the button click
-    }
+  const handleButtonClicked = () => {
+    setDialogOpen(true);
   };
+
+  const handleFormClose = () => {
+    setDialogOpen(false);
+  }; // State to track if button has been clicked
 
   return (
     <div className="h-auto lg:h-[503px] px:2 lg:px-8 lg:pl-28 lg:pr-14 md:px-6 flex flex-col lg:flex-row justify-between items-center lg:mt-16 mt-14">
@@ -76,32 +37,30 @@ export default function LandingPage() {
           </div>
         </div>
         <div className="hidden lg:block">
-            <button
-              ref={buttonRef}
-              onClick={handleButtonClicked}
-              className="shin bg-custom-effect p-3 px-9 rounded-10 mt-24 text-white font-bold hover:scale-105 transition-custom"
-              >
-              Explore Best Loan Offers
-            </button>
-              <ClaimFormDialog isShow={isDialogOpen}
-                onClose={handleFormClose}
-                prize=' '
-                leadBySource="website landing page"/>
-          
+          <button
+            onClick={handleButtonClicked}
+            className="shin bg-custom-effect p-3 px-9 rounded-10 mt-24 text-white font-bold hover:scale-105 transition-custom"
+          >
+            Explore Best Loan Offers
+          </button>
+          <ClaimFormDialog isShow={isDialogOpen}
+            onClose={handleFormClose}
+            prize='Explore Best Loan Offers'
+            leadBySource="website landing page" />
+
         </div>
       </div>
       <div className="relative mt-11 lg:mt-0 flex flex-col items-center lg:items-end">
         <Image src={BannerImage} width={460} height={500} alt='banner' priority />
         <div className="lg:hidden mt-20">
-         
-            <button
-              ref={buttonRef}
-              onClick={handleButtonClicked}
-              className="shin bg-custom-effect p-3 px-9 rounded-10 text-white font-bold hover:scale-105 transition-custom"
-            >
-              Explore Best Loan Offers
-            </button>
-          
+
+          <button
+            onClick={handleButtonClicked}
+            className="shin bg-custom-effect p-3 px-9 rounded-10 text-white font-bold hover:scale-105 transition-custom"
+          >
+            Explore Best Loan Offers
+          </button>
+
         </div>
       </div>
     </div>

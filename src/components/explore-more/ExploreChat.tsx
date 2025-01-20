@@ -21,9 +21,9 @@ export default function ExploreChat() {
       heading2: "Financing Partner on WhatsApp",
     },
     items: [
-      "Get genuine scholarships and the best loan deals instantly.",
-      "Access expert guidance on loan refinancing and repayment options.",
-      "Explore health insurance and other financial support services.",
+      "Get genuine scholarships and the best loan deals instantly",
+      "Access expert guidance on loan refinancing and repayment options",
+      "Explore health insurance and other financial support services",
       "Chat anytime—personalized help just a message away!",
     ],
     buttons: [

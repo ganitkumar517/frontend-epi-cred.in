@@ -23,10 +23,10 @@ const Banner = () => {
 
                 {/* Title and Description */}
                 <div className="flex flex-col sm:gap-4">
-                    <h1 className="font-bold text-3xl sm:text-4xl lg:text-6xl text-gradient pb-3">
+                    <h1 className="font-bold text-3xl sm:text-4xl lg:text-5xl text-gradient pb-3">
                         Education Loan EMI Calculator
                     </h1>
-                    <p className="lg:text-2xl text-base text-[#008]  py-2 lg:py-8 text-justify lg:max-w-[500px] sm:max-w-[300px]">
+                    <p className="lg:text-2xl text-base text-[#008] font-bold  pb-2 text-justify lg:max-w-[912px] sm:max-w-[300px]">
                         Calculate Your Education Loan EMI Quickly and Accurately with EpiCred
                     </p>
                     <p className='text-secondary-75 lg:max-w-[912px] md:max-w-[350px] pt-4 md:pt-0'>Planning for your education is an exciting journey, but understanding how to repay your education loan can be confusing. EpiCred’s Education Loan EMI Calculator makes it easy for you to figure out your monthly payments. It’s quick, accurate, and simple to use! All you need to do is enter a few details, and you’ll get an instant result. Best of all, it’s completely free, so you can make well-informed decisions about your loan without any cost.</p>

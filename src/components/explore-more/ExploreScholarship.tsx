@@ -30,7 +30,7 @@ export default function ExploreScholarship() {
         if (formSubmitted) {
 
             const link = document.createElement('a');
-            link.href = '/scholarships.xlsx';
+            link.href = 'https://res.cloudinary.com/dydvnnl6r/raw/upload/v1737381735/explore-more/scholarship.xlsx';
             link.download = 'scholarship.xlsx';
             link.click();
         }
@@ -42,9 +42,9 @@ export default function ExploreScholarship() {
             heading2: "Pave the Way to Success"
         },
         items: [
-            "Merit-based and need-based scholarships.",
-            "Country-specific scholarships for study abroad.",
-            "Full/partial tuition coverage and living stipends.",
+            "Merit-based and need-based scholarships",
+            "Country-specific scholarships for study abroad",
+            "Full/partial tuition coverage and living stipends",
             "Guidance on eligibility and applications"
         ],
         buttons: [

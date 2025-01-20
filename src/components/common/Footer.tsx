@@ -54,7 +54,7 @@ const Footer = () => {
               <Image src={ExpertLogo} alt="Expert Logo" />
             </div>
           </div>
-          <div className="my-16 social-media-div">
+          <div className="my-16 social-media-div"> {/*desktop view*/}
             <Typography className="font-bold mb-6 text-base !font-sarabun   ">
               Follow us on social media
             </Typography>
@@ -240,8 +240,8 @@ const Footer = () => {
             ))}
           </Grid>
         </Grid>
-        <div className='flex flex-row-reverse items-start pl-5 tools-div'>
-          <div className="mb-16 mt-1">
+        <div className='flex flex-row-reverse items-start gap-4 pl-5 tools-div'> {/*mobile view*/}
+          <div className=" mt-1">
             <Typography className="font-bold mb-6 !text-sm !font-sarabun   ">
               Follow us on social media
             </Typography>
@@ -309,107 +309,111 @@ const Footer = () => {
                 </Typography>
               ))}
             </Grid>
-            <Grid item xs={12} className='  ' sm={6} md={4}>
-              <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A] ">
-                Services
-              </Typography>
-              {footerData.services.map((item, index) => (
-                <Typography
-                  key={index}
-                  className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-                  onClick={() => router.push(`/services/${item.split(' ').join('-').toLowerCase()}`)}
-                >
-                  {item}
-                </Typography>
-              ))}
-            </Grid>
-            <Grid item xs={12} className='  ' sm={6} md={4}>
-              <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A] ">
-                Resources
-              </Typography>
-              {footerData.resources.map((item, index) => (
-                <Typography
-                  key={index}
-                  className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-                  onClick={() => navigateTo(item)}
-                >
-                  {item}
-                </Typography>
-              ))}
-            </Grid>
-            <Grid item xs={12} className='  ' sm={6} md={4}>
-              <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
-                Academic Tools
-              </Typography>
-              {footerData.academicTools.map((item, index) => (
-                <Typography
-                  key={index}
-                  className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-                  onClick={() => navigateTo(item)}
-                >
-                  {item}
-                </Typography>
-              ))}
-            </Grid>
-            <Grid item xs={12} className='  ' sm={6} md={4}>
-              <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
-                Loan Tools
-              </Typography>
-              {footerData.loanTools.map((item, index) => (
-                <Typography
-                  key={index}
-                  className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-                  onClick={() => navigateTo(item)}
-                >
-                  {item}
-                </Typography>
-              ))}
-            </Grid>
-            <Grid item xs={12} className='  ' sm={6} md={4}>
-              <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
-                Travel & Insurance Tools
-              </Typography>
-              {footerData.travelAndInsuranceTools.map((item, index) => (
-                <Typography
-                  key={index}
-                  className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-                  onClick={() => navigateTo(item)}
-                >
-                  {item}
-                </Typography>
-              ))}
-            </Grid>
-            <Grid item xs={12} className='  ' sm={6} md={4}>
-              <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
-                Financial Planning Tools
-              </Typography>
-              {footerData.financialPlanningTools.map((item, index) => (
-                <Typography
-                  key={index}
-                  className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-                  onClick={() => navigateTo(item)}
-                >
-                  {item}
-                </Typography>
-              ))}
-            </Grid>
-            <Grid item xs={12} className='  ' sm={6} md={4}>
-              <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
-                Utilities Tools
-              </Typography>
-              {footerData.utilitiesTools.map((item, index) => (
-                <Typography
-                  key={index}
-                  className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-                  onClick={() => navigateTo(item)}
-                >
-                  {item}
-                </Typography>
-              ))}
-            </Grid>
           </Grid>
         </div>
       </Grid>
+      <div className='md:hidden'>
+        <Grid item xs={12} sm={6} md={8} container spacing={3}>
+          <Grid item xs={12} className='  ' sm={6} md={4}>
+            <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A] ">
+              Services
+            </Typography>
+            {footerData.services.map((item, index) => (
+              <Typography
+                key={index}
+                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
+                onClick={() => router.push(`/services/${item.split(' ').join('-').toLowerCase()}`)}
+              >
+                {item}
+              </Typography>
+            ))}
+          </Grid>
+          <Grid item xs={12} className='  ' sm={6} md={4}>
+            <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A] ">
+              Resources
+            </Typography>
+            {footerData.resources.map((item, index) => (
+              <Typography
+                key={index}
+                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
+                onClick={() => navigateTo(item)}
+              >
+                {item}
+              </Typography>
+            ))}
+          </Grid>
+          <Grid item xs={12} className='  ' sm={6} md={4}>
+            <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
+              Academic Tools
+            </Typography>
+            {footerData.academicTools.map((item, index) => (
+              <Typography
+                key={index}
+                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
+                onClick={() => navigateTo(item)}
+              >
+                {item}
+              </Typography>
+            ))}
+          </Grid>
+          <Grid item xs={12} className='  ' sm={6} md={4}>
+            <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
+              Loan Tools
+            </Typography>
+            {footerData.loanTools.map((item, index) => (
+              <Typography
+                key={index}
+                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
+                onClick={() => navigateTo(item)}
+              >
+                {item}
+              </Typography>
+            ))}
+          </Grid>
+          <Grid item xs={12} className='  ' sm={6} md={4}>
+            <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
+              Travel & Insurance Tools
+            </Typography>
+            {footerData.travelAndInsuranceTools.map((item, index) => (
+              <Typography
+                key={index}
+                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
+                onClick={() => navigateTo(item)}
+              >
+                {item}
+              </Typography>
+            ))}
+          </Grid>
+          <Grid item xs={12} className='  ' sm={6} md={4}>
+            <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
+              Financial Planning Tools
+            </Typography>
+            {footerData.financialPlanningTools.map((item, index) => (
+              <Typography
+                key={index}
+                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
+                onClick={() => navigateTo(item)}
+              >
+                {item}
+              </Typography>
+            ))}
+          </Grid>
+          <Grid item xs={12} className='  ' sm={6} md={4}>
+            <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
+              Utilities Tools
+            </Typography>
+            {footerData.utilitiesTools.map((item, index) => (
+              <Typography
+                key={index}
+                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
+                onClick={() => navigateTo(item)}
+              >
+                {item}
+              </Typography>
+            ))}
+          </Grid>
+        </Grid>
+      </div>
       <hr className=" bg-[#3A3A3A] my-12   "></hr>
       <Grid container spacing={4}>
         <Grid item xs={12} className='  ' sm={6} md={3}>

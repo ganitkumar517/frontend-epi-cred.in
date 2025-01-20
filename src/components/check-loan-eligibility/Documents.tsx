@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useSearchParams } from 'next/navigation';
 import DocumentsTabs from './DocumentsTab';
 import { Box } from '@mui/material';
@@ -33,6 +33,7 @@ interface LoanEligibilityDetails {
   coApplicantIncome: number;
   collateralType: string; // e.g., "Property", "Cash", etc.
   collateralValue: number;
+  coApplicantCibilScore: number;
 }
 
 const Documents = () => {
@@ -64,6 +65,8 @@ const Documents = () => {
     coApplicantIncome: 0,
     collateralType: '',
     collateralValue: 0,
+    coApplicantCibilScore: 0,
+
   });
 
   const calculateScore = (details: LoanEligibilityDetails) => {
@@ -176,11 +179,21 @@ const Documents = () => {
   }, [stepParam]);
 
   const handleNextStep = () => {
-    if (typeof window !== 'undefined') {
-      window.scrollTo({ top: 420, behavior: 'smooth' });
-    }
     setCurrentStep(currentStep + 1);
-    setItems((prev) => [...prev, currentStep])
+    setItems((prev) => [...prev, currentStep]);
+
+    // Use setTimeout to ensure the new component is rendered before scrolling
+    setTimeout(() => {
+      if (stepComponentRef.current) {
+        const elementPosition = stepComponentRef.current.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.pageYOffset - 120; // 100px margin from top
+
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: 'smooth'
+        });
+      }
+    }, 100);
   };
 
   const handleTabChange = (index: number) => {
@@ -203,6 +216,8 @@ const Documents = () => {
     }
   };
 
+  const stepComponentRef = useRef<HTMLDivElement>(null);
+
   return (
     <Box
       className="px-4 md:px-0"
@@ -222,7 +237,7 @@ const Documents = () => {
         items={items}
         setItems={setItems}
       />
-      <div className='pt-8'>
+      <div className='pt-8' ref={stepComponentRef}>
         {renderStepComponent()}
       </div>
       <style>{`

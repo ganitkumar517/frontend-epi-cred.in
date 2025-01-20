@@ -10,29 +10,18 @@ const validationSchema = Yup.object({
   tenthMarks: Yup.number()
     .required('10th Marks are required')
     .positive('Marks must be positive')
-    .max(100, 'Cannot exceed 100'),
+    .max(100, 'Cannot exceed 100').min(33, `Can't be less then 33%`),
   twelfthMarks: Yup.number()
     .required('12th Marks are required')
     .positive('Marks must be positive')
-    .max(100, 'Cannot exceed 100'),
-    ugMarks: Yup.number()
-    .nullable() 
-    .notRequired() 
-    .test(
-      'is-positive-or-null',
-      'Marks must be positive',
-      (value) => value === null || (value !== undefined && value > 0) 
-    )
-    .max(100, 'Cannot exceed 100'),
+    .max(100, 'Cannot exceed 100').min(33, `Can't be less then 33%`),
+  ugMarks: Yup.number()
+    .nullable().notRequired()
+    .max(100, 'Cannot exceed 100').min(33, `Can't be less then 33%`),
   pgMarks: Yup.number()
-    .nullable() 
-    .notRequired() 
-    .test(
-      'is-positive-or-null',
-      'Marks must be positive',
-      (value) => value === null || (value !== undefined && value > 0) 
-    )
-    .max(100, 'Cannot exceed 100'),
+    .nullable().notRequired()
+    .max(100, 'Cannot exceed 100').min(33, `Can't be less then 33%`),
+
 });
 
 interface AcademicDetailsFormValues {
@@ -57,7 +46,7 @@ const AcademicDetails = ({ onNext, details, setDetails }: { onNext: () => void; 
     initialValues: initialValues,
     validationSchema,
     onSubmit: (values) => {
-     
+
       setDetails((prev: any) => ({
         ...prev,
         ...values,
@@ -115,10 +104,10 @@ const AcademicDetails = ({ onNext, details, setDetails }: { onNext: () => void; 
           </FormControl>
 
           {/* UG Marks */}
-         
+
         </div>
         <div className='flex flex-col gap-6 py-4 w-full'>
-        <FormControl fullWidth>
+          <FormControl fullWidth>
             <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">
               UG Marks (Percentage)
             </label>
@@ -160,16 +149,16 @@ const AcademicDetails = ({ onNext, details, setDetails }: { onNext: () => void; 
               <p className="text-[#d32f2f] pl-4 text-xs">{formik.errors.pgMarks}</p>
             )}
           </FormControl>
-        <div className='pt-3 w-full '>
-          <Link href="/gpa-calculator">
-            <p className='underline text-blue-700'>Click to GPA/CGPA to Percentage calculator</p>
-          </Link>
-        </div>
+          <div className='pt-3 w-full '>
+            <Link href="/gpa-calculator" target="_blank" rel="noopener noreferrer">
+              <p className='underline text-blue-700'>Click to GPA/CGPA to Percentage calculator</p>
+            </Link>
+          </div>
         </div>
       </div>
 
       <div>
-        <ExamField/>
+        <ExamField />
       </div>
 
       {/* Submit Button */}

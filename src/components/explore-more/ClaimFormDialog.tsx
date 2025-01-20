@@ -67,6 +67,14 @@ const ClaimFormDialog = ({
           leadBySource,
           price: prize,
         }).unwrap();
+        localStorage.setItem("leadForm", JSON.stringify({
+          name: values.name,
+          number: `${values.countryCode}-${values.phoneNumber}`,
+          email: values.email,
+          targetCountry: values.country,
+          leadBySource,
+          price: prize,
+        }));
         toast.success("Submit successfully!", {
           style: { marginTop: "80px" },
         });

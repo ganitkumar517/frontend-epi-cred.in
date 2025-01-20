@@ -22,7 +22,7 @@ export default function BestDeals() {
             heading2: "Best Education Loan Deals",
         },
         items: [
-            "Zero services charges",
+            "Zero service charges",
             "Compare 15+ lenders",
             "Best loan deals",
             "Trusted by thousands of students",

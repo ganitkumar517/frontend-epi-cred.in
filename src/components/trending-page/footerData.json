@@ -22,8 +22,8 @@
         { "name": "SOP Generator", "link": "sop-generator" }
     ],
     "loanTools": [
-        { "name": "Check Loan Eligibility", "link": "check-loan-eligibility" },
-        { "name": "EMI Calculator", "link": "emi-calculator" },
+        { "name": "Education Loan Eligibility Checker", "link": "education-loan-eligibility-checker" },
+        { "name": "Education Loan EMI Calculator", "link": "education-loan-emi-calculator" },
         { "name": "Interest Calculator", "link": "interest-calculator" },
         { "name": "Loan Repayment Calculator", "link": "loan-repayment-calculator" },
         { "name": "Bank Comparison Tool", "link": "/bank-comparison-tool" },

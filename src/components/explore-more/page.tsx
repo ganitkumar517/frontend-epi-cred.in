@@ -8,9 +8,9 @@ import ExploreChat from './ExploreChat'
 import FAQ from '../home/FAQ'
 import BookSession from '../home/BookSession'
 import Nav from '../common/Nav'
-import Footer from '../common/Footer'
 import ClaimFormDialog from './ClaimFormDialog'
 import Confetti from "react-confetti";
+import FooterSection from './FooterSection'
 
 
 
@@ -57,7 +57,7 @@ export default function page() {
                     </div>
                 )}
             </div>
-            <Footer />
+            <FooterSection />
         </Nav>
     )
 }

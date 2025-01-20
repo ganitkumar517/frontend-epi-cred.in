@@ -18,7 +18,8 @@ const config: Config = {
         },
       },
       screens: {
-        xs: "350px", 
+        xs: "350px",
+        mxs: "390px"
       },
       fontSize: {
         "xs-regular": ["10px", { lineHeight: "120%", fontWeight: "400" }],

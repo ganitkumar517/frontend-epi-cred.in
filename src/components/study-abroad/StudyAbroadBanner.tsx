@@ -24,10 +24,10 @@ const StudyAbroadBanner = () => {
 
         {/* Title and Description */}
         <div className="flex flex-col sm:gap-4">
-          <h1 className="font-bold text-3xl sm:text-4xl lg:text-6xl text-gradient pb-3">
+          <h1 className="font-bold text-3xl sm:text-4xl lg:text-5xl text-gradient pb-3">
             Cost of Studying Abroad Calculator
           </h1>
-          <p className="lg:text-2xl text-base text-[#008]  py-2 lg:py-8 text-justify lg:max-w-[500px] sm:max-w-[300px]">
+          <p className="lg:text-2xl text-base text-[#008] font-bold pb-2 text-justify lg:max-w-[500px] sm:max-w-[300px]">
             Find Out How Much It Costs to Study Abroad
           </p>
           <p className='text-secondary-75 lg:max-w-[912px] md:max-w-[350px] pt-4 md:pt-0'>Studying in another country is an exciting dream, but planning for it can feel a bit overwhelming. That’s where EpiCred’s Cost of Studying Abroad Calculator comes in! Whether you’re thinking about studying in the USA, Canada, the UK, or Australia, our tool helps you figure out exactly how much money you’ll need for things like tuition, housing, food, and more. EpiCred’s Cost of Studying Abroad calculator simplifies it all, giving you accurate estimates and a stress-free way to plan your educational finances in just few minutes. Using this Cost of Studying Abroad Calculator, you’ll get a clear idea of all your costs and can focus on your studies abroad.</p>

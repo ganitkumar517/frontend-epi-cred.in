@@ -16,7 +16,7 @@ const page = () => {
                 <meta property="og:title" content="Check Your Education Loan Eligibility Instantly - EpiCred" />
                 <meta property="og:description" content="Check your education loan eligibility instantly with EpiCred. Get personalized loan options from top lenders and start funding your education today!" />
                 <meta property="og:type" content="website" />
-                <link rel="canonical" href="https://epicred.in/check-loan-eligibility" />
+                <link rel="canonical" href="https://epicred.in/education-loan-eligibility-checker" />
             </head>
             <Nav>
                 <Banner />

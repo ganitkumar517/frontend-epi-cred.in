@@ -28,7 +28,7 @@ const Page = () => {
         <meta property="og:title" content="Free Education Loan EMI Calculator - Accurate | EpiCred" />
         <meta property="og:description" content="Calculate your Education Loan EMI for free with EpiCred. Get accurate estimates, compare top lenders, and secure the best loan in India today!" />
         <meta property="og:type" content="website" />
-        <link rel="canonical" href="https://epicred.in/emi-calculator" />
+        <link rel="canonical" href="https://epicred.in/education-loan-emi-calculator" />
       </head>
       <Nav>
         <div className='home-page'>

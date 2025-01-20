@@ -11,7 +11,7 @@ export default function TryOut() {
                     style={{ background: 'linear-gradient(180deg, #390342 0%, #021339 100%)' }}
                     onClick={() => window.location.href = "/emi-calculator"}
                 >
-                    EMI Calculator
+                    Education Loan EMI Calculator
                 </button>
                 <button
                     className="rounded-full md:w-[320px] w-auto px-8 font-bold text-white py-3 "

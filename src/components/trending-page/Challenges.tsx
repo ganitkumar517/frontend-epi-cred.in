@@ -37,7 +37,7 @@ export default function Challenges() {
                         <ErrorIcon className='text-primary-300 h-3 w-3 md:h-6 md:w-6' /> <span className='lg:text-[26px] md:text-lg text-xs leading-[120%] text-white'>Lack of guidance on loan eligibility</span>
                     </p>
                 </div>
-                <p className='text-[#F3ABFF] italic md:text-base lg:text-xl text-[10px] font-light text-center lg:px-20'>❝ We believe no student should give up on their dreams due to financial barriers. We simplify the loan process, connect you with trusted lenders, and help you save more. Let’s solve these challenges together! ❞</p>
+                <p className='text-[#F3ABFF] italic md:text-base lg:text-xl text-[10px] font-light text-center lg:px-20'><span className='pr-1'>❝ </span>We believe no student should give up on their dreams due to financial barriers. We simplify the loan process, connect you with trusted lenders, and help you save more. Let’s solve these challenges together! <span className='pr-1'>❞</span></p>
                 <button className='rounded-full bg-white py-3 px-8 mt-6 font-bold' style={{ boxShadow: '0px 6px 32px 0px rgba(255, 255, 255, 0.40)' }} onClick={() => setDialogOpen(true)}>Get Free Loan Advice</button>
             </div>
             {isDialogOpen && (

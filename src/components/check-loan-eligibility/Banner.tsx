@@ -23,10 +23,10 @@ const Banner = () => {
 
                 {/* Title and Description */}
                 <div className="flex flex-col sm:gap-4">
-                    <h1 className="font-bold text-3xl sm:text-4xl lg:text-6xl text-gradient pb-3">
-                        Education Loan Eligibility <br /> Checker
+                    <h1 className="font-bold text-3xl sm:text-4xl lg:text-5xl text-gradient pb-3">
+                        Education Loan Eligibility Checker
                     </h1>
-                    <p className="lg:text-2xl text-base text-[#008]  py-2 lg:py-8 text-justify lg:max-w-[500px] sm:max-w-[300px]">
+                    <p className="lg:text-2xl text-base text-[#008] font-bold pb-2  text-justify lg:max-w-[500px] sm:max-w-[300px]">
                         Check Your Eligibility Instantly!
                     </p>
                     <p className='text-secondary-75 lg:max-w-[912px] md:max-w-[350px] pt-4 md:pt-0'>Welcome to EpiCred’s Education Loan Eligibility Checker, your one-stop solution to instantly find out if you qualify for an education loan. Whether you’re pursuing undergraduate (UG), postgraduate (PG), or professional courses in India or abroad, our education loan eligibility checker tool evaluates your academic and financial profile to provide personalized results, helping you navigate the complex world of education loans with ease.</p>

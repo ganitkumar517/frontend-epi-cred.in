@@ -125,7 +125,7 @@ const DrawerContent: React.FC<DrawerContentProps> = ({ onClose }) => {
                     ))}
                 </div>
                 <div className='flex justify-center w-full'>
-                    <button className="shin bg-custom-effect hover:scale-105 transition-custom rounded-lg text-white text-base w-64 py-4 font-bold">
+                    <button className="shin bg-custom-effect hover:scale-105 transition-custom rounded-lg text-white text-base w-64 py-4 font-bold" onClick={() => window.location.href = '/auth'}>
                         Apply Now
                     </button>
                 </div>

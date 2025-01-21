@@ -4,8 +4,8 @@ import React from 'react'
 export default function Description() {
     return (
         <div className='lg:px-20 px-4 '>
-            <div className='text-base py-8 flex flex-col gap-8'>
-                <h5 className='text-xl text-center font-bold mb-8'>Why Use EpiCred's Education Loan EMI Calculator?</h5>
+            <div className='text-base py-8 flex flex-col gap-4'>
+                <h5 className='text-xl text-center font-bold'>Why Use EpiCred's Education Loan EMI Calculator?</h5>
                 <p>Understanding your monthly payments is crucial for effective financial planning. Here's how our Education Loan EMI Calculator can assist you:</p>
                 <div>
                     <ul className='list-disc pl-5'>
@@ -32,7 +32,7 @@ export default function Description() {
                     <p>Access our Education Loan EMI Calculator without any hidden charges or fees. It's 100% free!</p>
                 </div>
             </div>
-            <div className='text-base py-8 flex flex-col gap-8'>
+            <div className='text-base py-8 flex flex-col gap-4'>
                 <h5 className='text-xl text-center font-bold'>How to Use the Education Loan EMI Calculator?</h5>
                 <p>Using our Education Loan EMI Calculator is easy! Follow these simple steps to calculate your EMI:</p>
                 <div>
@@ -66,7 +66,7 @@ export default function Description() {
                 </div>
                 <p>After entering these details, our calculator will display your monthly EMI, total interest payable, and the overall repayment schedule.</p>
             </div>
-            <div className='text-base py-8 flex flex-col gap-8'>
+            <div className='text-base py-8 flex flex-col gap-4'>
                 <h5 className='text-xl text-center font-bold'>Factors That Affect Your Education Loan EMI</h5>
                 <p>Several factors determine your Education Loan EMI. Understanding these can help you plan better:</p>
                 <div>
@@ -117,7 +117,7 @@ export default function Description() {
                 </div>
             </div>
 
-            <div className='text-base py-8 flex flex-col gap-8'>
+            <div className='text-base py-8 flex flex-col gap-4'>
                 <h5 className='text-xl text-center font-bold'>Benefits of Using EpiCred’s Education Loan EMI Calculator</h5>
                 <p>Our Education Loan EMI Calculator offers numerous advantages to help you manage your education finances effectively:</p>
                 <div>
@@ -153,7 +153,7 @@ export default function Description() {
                 </div>
             </div>
 
-            <div className='text-base py-8 flex flex-col gap-8'>
+            <div className='text-base py-8 flex flex-col gap-4'>
                 <h5 className='text-xl text-center font-bold'>Tips to Manage Your Education Loan Effectively</h5>
                 <p>Ensuring a smooth repayment journey requires smart planning. Here are some tips to manage your education loan efficiently:</p>
                 <div>
@@ -188,7 +188,7 @@ export default function Description() {
                 </div>
             </div>
 
-            <div className='text-base py-8 flex flex-col gap-8'>
+            <div className='text-base py-8 flex flex-col gap-4'>
                 <h5 className='text-xl text-center font-bold'>FAQs</h5>
                 <div>
                     <ul className='list-disc pl-5'>
@@ -221,7 +221,7 @@ export default function Description() {
                     <p>Usually, you'll need proof of admission, identity proof, address proof, income proof, and academic records. Check with your lender for specific requirements.</p>
                 </div>
             </div>
-            <div className='text-base flex flex-col gap-8  items-center py-8'>
+            <div className='text-base flex flex-col gap-4  items-center py-8'>
                 <p className='text-gradient font-bold text-xl'>Ready to Apply for an Education Loan?</p>
                 <p>Take the next step towards your educational dreams. Explore the best education loan options tailored to your needs. Compare offers from top lenders and secure your future with EpiCred.</p>
                 <button

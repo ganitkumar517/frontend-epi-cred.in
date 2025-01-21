@@ -63,7 +63,7 @@ const Page = () => {
     const [filteredScholarships, setFilteredScholarships] = useState<Scholarship[]>(scholarshipData);
     const [isLoadingScholarships, setIsLoadingScholarships] = useState(false);
 
-    const debouncedSliderValues = useDebounce(sliderValues, 300);
+    const debouncedSliderValues = useDebounce(sliderValues, 100);
     const [fetchConversion] = useLazyConvertCurrencyQuery(); 
 
    

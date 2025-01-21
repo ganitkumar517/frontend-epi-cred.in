@@ -45,10 +45,13 @@ const SpinContent: React.FC<SpinContentProps> = ({ setShowConfetti }) => {
     return (
         <div className='sm:py-16 py-5'>
             <div className=''>
-                <h1 className='sm:text-4xl text-[22px] font-bold text-gradient text-center sm:mb-16 mb-3 mt-6 '> Spin the Wheel, Get the Reward </h1>
+                <h1 className='sm:text-4xl md:text-5xl text-4xl font-bold text-gradient text-center sm:mb-16 mb-3 mt-8 md:mt-2 pb-3 ' style={{
+                    lineHeight: '1.2',
+                    fontSize: 'clamp(36px, 10vw, 66px)', // Adjust the size smoothly for mobile devices
+                }}> Spin the Wheel,<br className='md:hidden' /> Get the Reward </h1>
             </div>
             <div className='flex flex-col lg:flex-row items-center justify-between lg:px-32 gap-4 px-4'>
-                <div className='sm:scale-90 scale-[.4] '>
+                <div className='sm:scale-90 scale-[.4] -my-16'>
                     <Spinner setShowConfetti={setShowConfetti} />
                 </div>
                 <div className='sm:max-w-[600px] w-auto px-5 sm:px-0'>

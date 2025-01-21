@@ -1,15 +1,15 @@
 'use client'
 import React from 'react'
-
+import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord';
 export default function Description() {
     return (
         <div className='lg:px-20 px-4 '>
-            <div className='text-base py-8 flex flex-col gap-8'>
-                <h5 className='text-xl text-center font-bold mb-8'>Why Use a Cost of Studying Abroad Calculator?</h5>
+            <div className='text-base py-8 flex flex-col gap-4'>
+                <h5 className='text-xl text-center font-bold '>Why Use a Cost of Studying Abroad Calculator?</h5>
                 <p>Planning your education <span className='text-[#01378D]'>overseas </span>involves <span className='text-[#01378D]'>more than </span>just tuition fees. Many students <span className='text-[#01378D]'>overlook </span>crucial <span className='text-[#01378D]'>expenses </span>like housing, food, transportation, and even internet plans. Our <span className='text-[#01378D]'>calculator </span>provides a <span className='text-[#01378D]'>comprehensive </span>breakdown, empowering you to <span className='text-[#01378D]'>plan </span>your finances effectively and avoid <span className='text-[#01378D]'>unexpected </span>costs.</p>
             </div>
-            <div className='text-base py-8 flex flex-col gap-8'>
-                <h5 className='text-xl text-center font-bold mb-8'>Key Features of the Cost of Studying Abroad Calculator</h5>
+            <div className='text-base py-8 flex flex-col gap-4'>
+                <h5 className='text-xl text-center font-bold '>Key Features of the Cost of Studying Abroad Calculator</h5>
                 <p>Our calculator is designed to give you a detailed estimate of all essential expenses. Here’s what you can calculate:</p>
                 <div>
                     <ul className='list-disc pl-5'>
@@ -55,36 +55,24 @@ export default function Description() {
                     <p>-Health Insurance: Secure coverage for your medical needs during your stay</p>
                 </div>
             </div>
-            <div className='text-base py-8 flex flex-col gap-8'>
+            <div className='text-base py-8 flex flex-col gap-4'>
                 <h5 className='text-xl text-center font-bold'>Benefits of Using EpiCred’s Cost of Studying Abroad Calculator</h5>
                 <div className='flex'>
-                    <ul className='list-disc pl-5'>
-                        <li className='text-[#01378D] font-bold'>Accurate Financial Planning: </li>
-                    </ul>
-                    <p>Know the total cost upfront to prepare better.</p>
+                    <span><span><FiberManualRecordIcon className='text-[#01378d] mb-1 text-[8px] mr-2 ml-1' /></span><span className='text-[#01378D] font-bold pr-1 text-nowrap'>Accurate Financial Planning:  </span><span>Know the total cost upfront to prepare better.</span> </span>
                 </div>
                 <div className='flex'>
-                    <ul className='list-disc pl-5'>
-                        <li className='text-[#01378D] font-bold'>Customized Estimates: </li>
-                    </ul>
-                    <p>Tailored results based on your selected country, university, and lifestyle preferences.</p>
+                    <span><span><FiberManualRecordIcon className='text-[#01378d] mb-1 text-[8px] mr-2 ml-1' /></span><span className='text-[#01378D] font-bold pr-1 text-nowrap'>Customized Estimates:  </span><span>Tailored results based on your selected country, university, and lifestyle preferences.</span> </span>
                 </div>
                 <div className='flex'>
-                    <ul className='list-disc pl-5'>
-                        <li className='text-[#01378D] font-bold'>User-Friendly Interface: </li>
-                    </ul>
-                    <p>Simple and intuitive design for easy calculations.</p>
+                    <span><span><FiberManualRecordIcon className='text-[#01378d] mb-1 text-[8px] mr-2 ml-1' /></span><span className='text-[#01378D] font-bold pr-1 text-nowrap'>User-Friendly Interface:  </span><span>Simple and intuitive design for easy calculations.</span> </span>
                 </div>
                 <div className='flex'>
-                    <ul className='list-disc pl-5'>
-                        <li className='text-[#01378D] font-bold'>Comprehensive Breakdown: </li>
-                    </ul>
-                    <p>Covering all major and minor expenses to eliminate surprises.</p>
+                    <span><span><FiberManualRecordIcon className='text-[#01378d] mb-1 text-[8px] mr-2 ml-1' /></span><span className='text-[#01378D] font-bold pr-1 text-nowrap'>Comprehensive Breakdown: </span><span>Covering all major and minor expenses to eliminate surprises.</span> </span>
                 </div>
 
             </div>
 
-            <div className='text-base py-8 flex flex-col gap-8'>
+            <div className='text-base py-8 flex flex-col gap-4'>
                 <h5 className='text-xl text-center font-bold'>Popular Countries and Their Study Costs</h5>
                 <p>Our Education Loan EMI Calculator offers numerous advantages to help you manage your education finances effectively:</p>
                 <div>
@@ -120,36 +108,24 @@ export default function Description() {
                 </div>
             </div>
 
-            <div className='text-base py-8 flex flex-col gap-8'>
+            <div className='text-base py-8 flex flex-col gap-4'>
                 <h5 className='text-xl text-center font-bold'>Tips to Reduce the Cost of Studying Abroad</h5>
                 <div className='flex'>
-                    <ul className='list-disc pl-5'>
-                        <li className='text-[#01378D] font-bold'>Apply for Scholarships and Grants: </li>
-                    </ul>
-                    <p>Explore financial aid options offered by universities and governments.                    </p>
+                    <span className=''><span className='text-[#01378D] font-bold pr-1 text-nowrap'><FiberManualRecordIcon className='text-[#01378d] mb-1 text-[8px] mr-2 ml-1' />Apply for Scholarships and Grants: </span><span>Explore financial aid options offered by universities and governments. </span> </span>
                 </div>
                 <div className='flex'>
-                    <ul className='list-disc pl-5'>
-                        <li className='text-[#01378D] font-bold'>Choose Affordable Accommodation: </li>
-                    </ul>
-                    <p>Shared apartments and off-campus housing can save money.</p>
+                    <span><span className='text-[#01378D] font-bold pr-1 text-nowrap'><FiberManualRecordIcon className='text-[#01378d] mb-1 text-[8px] mr-2 ml-1' />Choose Affordable Accommodation: </span><span>Shared apartments and off-campus housing can save money.</span> </span>
                 </div>
                 <div className='flex'>
-                    <ul className='list-disc pl-5'>
-                        <li className='text-[#01378D] font-bold'>Opt for Public Transport: </li>
-                    </ul>
-                    <p>Reduce costs with affordable travel passes and student discounts.</p>
+                    <span><span><FiberManualRecordIcon className='text-[#01378d] mb-1 text-[8px] mr-2 ml-1' /></span><span className='text-[#01378D] font-bold pr-1 text-nowrap'>Opt for Public Transport: </span><span>Reduce costs with affordable travel passes and student discounts.</span> </span>
                 </div>
                 <div className='flex'>
-                    <ul className='list-disc pl-5'>
-                        <li className='text-[#01378D] font-bold'>Meal Prep at Home: </li>
-                    </ul>
-                    <p>Cooking your meals is cheaper and healthier than eating out.</p>
+                    <span><span><FiberManualRecordIcon className='text-[#01378d] mb-1 text-[8px] mr-2 ml-1' /></span><span className='text-[#01378D] font-bold pr-1 text-nowrap'>Meal Prep at Home: </span><span>Cooking your meals is cheaper and healthier than eating out.</span> </span>
                 </div>
 
             </div>
 
-            <div className='text-base py-8 flex flex-col gap-8'>
+            <div className='text-base py-8 flex flex-col gap-4'>
                 <h5 className='text-xl text-center font-bold'>FAQs</h5>
                 <div>
                     <ul className='list-disc pl-5'>
@@ -171,7 +147,7 @@ export default function Description() {
                 </div>
 
             </div>
-            <div className='text-base flex flex-col gap-8  items-center py-8'>
+            <div className='text-base flex flex-col gap-4  items-center py-8'>
                 <p className='text-gradient font-bold text-xl'>Start Planning Your Study Abroad Journey Today!</p>
                 <p>Take the first step toward achieving your international education goals with EpiCred’s Cost of Studying Abroad Calculator. Whether you’re heading to the USA, Canada, or any other dream destination, our tool ensures you’re financially prepared for every aspect of your abroad journey.</p>
                 <button

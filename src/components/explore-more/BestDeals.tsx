@@ -30,7 +30,7 @@ export default function BestDeals() {
         buttons: [
             {
                 text: "Check Loan Eligibility",
-                onClick: () => handleButtonClick('/check-loan-eligibility'),
+                onClick: () => handleButtonClick('/education-loan-emi-calculator'),
             },
             {
                 text: "Compare loan Offers",

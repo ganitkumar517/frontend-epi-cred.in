@@ -56,17 +56,17 @@
         { "name": "Union Bank Of India Education Loan", "link": "/bank?name=union-bank-of-india-education-loan" }
     ],
     "scholarships": [
-        { "name": "Chevening Scholarship", "link": "services/scholarships/chevening" },
-        { "name": "Eramus Mundus Scholarship", "link": "services/scholarships/eramus-mundus" },
-        { "name": "Rhode Scholarships", "link": "services/scholarships/rhode" },
-        { "name": "Inlaks Scholarship", "link": "services/scholarships/inlaks" },
-        { "name": "DAAD Scholarship Germany", "link": "services/scholarships/daad-germany" },
-        { "name": "JN Tata Endowment Scholarship", "link": "services/scholarships/jn-tata" },
-        { "name": "Gates Cambridge Scholarship", "link": "services/scholarships/gates-cambridge" },
-        { "name": "Narotam Sekhsaria Scholarship", "link": "services/scholarships/narotam-sekhsaria" },
-        { "name": "Felix Scholarship", "link": "services/scholarships/felix" },
-        { "name": "Aga Khan Foundation Scholarship", "link": "services/scholarships/aga-khan" },
-        { "name": "Fulbright-Nehru Master’s Fellowship", "link": "services/scholarships/fulbright-nehru" }
+        { "name": "Chevening Scholarship", "link": "services/scholarships/chevening-scholarship" },
+        { "name": "Eramus Mundus Scholarship", "link": "services/scholarships/erasmus-mundus-scholarship" },
+        { "name": "Rhode Scholarships", "link": "services/scholarships/rhode-scholarships" },
+        { "name": "Inlaks Scholarship", "link": "services/scholarships/inlaks-scholarship" },
+        { "name": "DAAD Scholarships Germany", "link": "services/scholarships/daad-scholarships-germany" },
+        { "name": "JN Tata Endowment Scholarship", "link": "services/scholarships/jn-tata-endowment-scholarship" },
+        { "name": "Gates Cambridge Scholarship", "link": "services/scholarships/gates-cambridge-scholarship" },
+        { "name": "Narotam Sekhsaria Scholarship", "link": "services/scholarships/narotam-sekhsaria-scholarship" },
+        { "name": "Felix Scholarship", "link": "services/scholarships/felix-scholarship" },
+        { "name": "Aga Khan Foundation Scholarship", "link": "services/scholarships/aga-khan-foundation-scholarship" },
+        {"name": "Fulbright Scholarship", "link": "services/scholarships/fulbright-scholarship" }
     ],
     "destinations": [
         { "name": "US Student Loans", "link": "country-page?name=us-student-loans" },

@@ -28,7 +28,7 @@ const SideAccordion: React.FC<SideAccordionProps> = ({
   const accordionData = [
     { id: '1', title: 'Course Level', content: ["Bachelor's", "Master's", 'Doctoral', 'PG Diploma'] },
     { id: '2', title: 'Scholarship Type', content: ['Academic Merit', 'Need-based', 'Field-Specific', 'Research and Innovation'] },
-    { id: '3', title: 'Country', isSearchable: true, options: ['US', 'Canada', 'Global', 'Australia'] },
+    { id: '3', title: 'Country', isSearchable: true, options: ['Global','US', 'Canada','Australia'] },
     { id: '4', title: 'Scholarship Amount', isSlider: true, rangeAmount: [0, 10000000], rangePercentage: [0, 100] },
     { id: '5', title: 'Deadline', content: ['Before June', 'After June'] },
   ];

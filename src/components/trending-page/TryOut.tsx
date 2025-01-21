@@ -6,20 +6,24 @@ export default function TryOut() {
             <div className='text-2xl md:text-4xl font-bold text-center'>Try out for <span className='text-gradient'>Free</span></div>
 
             <div className='flex items-center gap-6 flex-col md:flex-row justify-between'>
-                <button
-                    className="rounded-full px-8 md:w-[320px] w-auto font-bold text-white py-3 "
-                    style={{ background: 'linear-gradient(180deg, #390342 0%, #021339 100%)' }}
-                    onClick={() => window.location.href = "/emi-calculator"}
-                >
-                    Education Loan EMI Calculator
-                </button>
-                <button
-                    className="rounded-full md:w-[320px] w-auto px-8 font-bold text-white py-3 "
-                    style={{ background: 'linear-gradient(180deg, #390342 0%, #021339 100%)' }}
-                    onClick={() => window.location.href = "/cost-of-studying-abroad"}
-                >
-                    Cost of Study Abroad Calculator
-                </button>
+                <div>
+                    <button
+                        className="rounded-full px-9 max-w-[320px] font-bold text-white py-3 "
+                        style={{ background: 'linear-gradient(180deg, #390342 0%, #021339 100%)' }}
+                        onClick={() => window.location.href = "/education-loan-emi-calculator"}
+                    >
+                        Education Loan EMI Calculator
+                    </button>
+                </div>
+                <div>
+                    <button
+                        className="rounded-full max-w-[320px] px-8 font-bold text-white py-3 "
+                        style={{ background: 'linear-gradient(180deg, #390342 0%, #021339 100%)' }}
+                        onClick={() => window.location.href = "/cost-of-studying-abroad"}
+                    >
+                        Cost of Study Abroad Calculator
+                    </button>
+                </div>
             </div>
         </div>
     )

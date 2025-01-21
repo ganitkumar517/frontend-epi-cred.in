@@ -50,30 +50,17 @@ export default function RootLayout({
     const whatsappMessage = `https://wa.me/918968839609?text=Hello%20Epicred%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services.`;
     window.location.href = whatsappMessage;
   };
-
   useEffect(() => {
     const leadFormExist = localStorage.getItem("leadForm");
-    if (!leadFormExist) {
-      const handleUserActivity = () => {
+    const isAuthPage = pathName.includes("/auth");
+    const isDashboardPage = pathName.includes("/dashboard");
 
-        clearTimeout(timeoutId); // Clear the timeout on user activity
-        timeoutId = setTimeout(() => { handleButtonClicked() }, 10000); // Set timeout for 5 seconds
-      };
+    if (!leadFormExist && !isAuthPage && !isDashboardPage) {
+      const timer = setTimeout(() => {
+        handleButtonClicked();
+      }, 20000);
 
-      let timeoutId = setTimeout(() => { handleButtonClicked() }, 10000); // Initial timeout
-
-      window.addEventListener('click', handleUserActivity);
-      window.addEventListener('keypress', handleUserActivity);
-      window.addEventListener('mousemove', handleUserActivity);
-      window.addEventListener('scroll', handleUserActivity);
-
-      return () => {
-        clearTimeout(timeoutId); // Cleanup timeout on unmount
-        window.removeEventListener('click', handleUserActivity);
-        window.removeEventListener('keypress', handleUserActivity);
-        window.removeEventListener('mousemove', handleUserActivity);
-        window.removeEventListener('scroll', handleUserActivity);
-      };
+      return () => clearTimeout(timer); // Cleanup the timer on unmount
     }
   }, []);
 

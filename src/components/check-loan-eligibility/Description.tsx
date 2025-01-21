@@ -15,7 +15,7 @@ export default function Description() {
                 </ul>
                 <p>The Education Loan Eligibility Checker is designed to help you get <span className='text-[#01378D]'>personalized results</span> tailored to your unique situation.</p>
             </div>
-            <div className='text-base py-8 flex flex-col gap-8'>
+            <div className='text-base py-8 flex flex-col gap-4'>
                 <h5 className='text-xl text-center font-bold'>How the Education Loan Eligibility Checker Works</h5>
                 <p>Our Education Loan Eligibility Checker Tool is easy to use and gives you results in <span className='text-[#01378D]'>real-time</span>. Here's how it works:</p>
                 <div>
@@ -37,7 +37,7 @@ export default function Description() {
                     <p>-Lenders that offer the best terms for your profile.</p>
                 </div>
             </div>
-            <div className='text-base py-8 flex flex-col gap-8'>
+            <div className='text-base py-8 flex flex-col gap-4'>
                 <h5 className='text-xl text-center font-bold'>Factors Affecting Your Education Loan Eligibility</h5>
                 <p>When checking your eligibility for an education loan, various factors come into play. These factors determine whether you qualify and the loan amount you can receive. Here are the key factors considered by the EpiCred Education Loan Eligibility Checker:</p>
                 <div>
@@ -71,7 +71,7 @@ export default function Description() {
                     <p>The amount of loan required plays a significant role. Larger loans for international education or courses with higher tuition fees may require additional documentation or a guarantor.</p>
                 </div>
             </div>
-            <div className='text-base py-8 flex flex-col gap-8'>
+            <div className='text-base py-8 flex flex-col gap-4'>
                 <h5 className='text-xl text-center font-bold'>Check Your Education Loan Eligibility in Minutes</h5>
                 <p>The EpiCred Education Loan Eligibility Checker allows you to check your loan eligibility in just a few minutes. Here's how the tool benefits you:</p>
                 <div>
@@ -93,7 +93,7 @@ export default function Description() {
                     <p>The best part about the EpiCred Eligibility Checker is the speed. You’ll receive personalized results within minutes, making the loan process faster and more efficient.</p>
                 </div>
             </div>
-            <div className='text-base py-8 flex flex-col gap-8'>
+            <div className='text-base py-8 flex flex-col gap-4'>
                 <h5 className='text-xl text-center font-bold'>Why Choose EpiCred’s Education Loan Eligibility Checker?</h5>
                 <p>The EpiCred Education Loan Eligibility Checker offers numerous advantages, making it the best choice for students looking for education loans.</p>
                 <div>
@@ -121,7 +121,7 @@ export default function Description() {
                     <p>The user-friendly interface of our eligibility checker tool makes it easy for you to enter your details and get loan results instantly. It’s a hassle-free experience that saves you time and effort.</p>
                 </div>
             </div>
-            <div className='text-base py-8 flex flex-col gap-8'>
+            <div className='text-base py-8 flex flex-col gap-4'>
                 <h5 className='text-xl text-center font-bold'>Common Questions on Education Loan Eligibility</h5>
                 <p>Here are answers to some frequently asked questions about the EpiCred Education Loan Eligibility Checker:</p>
                 <div>
@@ -149,7 +149,7 @@ export default function Description() {
                     <p>The EpiCred Eligibility Checker uses up-to-date criteria from a wide range of lenders, making it highly accurate. It provides a reliable snapshot of your eligibility based on your current profile.</p>
                 </div>
             </div>
-            <div className='text-base flex flex-col gap-8  items-center py-8'>
+            <div className='text-base flex flex-col gap-4  items-center py-8'>
                 <p className='text-gradient font-bold text-xl'>Start Your Education Loan Application Now – Check Your Eligibility Instantly!</p>
                 <p>Now that you know how the EpiCred Education Loan Eligibility Checker works, it’s time to take action. Start your application today and get personalized education loan options within minutes.
                     Click the button below to begin checking your eligibility!</p>

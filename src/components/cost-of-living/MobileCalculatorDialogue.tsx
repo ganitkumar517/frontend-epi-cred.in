@@ -16,11 +16,13 @@ interface MobileCalculatorDialogueProps {
   handleNext: any;
   steps: any;
   activeStep: any;
+  isDisabled: boolean;
 
 
 }
 
 const MobileCalculatorDialogue: React.FC<MobileCalculatorDialogueProps> = ({
+  isDisabled,
   costData,
   step = 0,
   handleBack,
@@ -168,10 +170,11 @@ const MobileCalculatorDialogue: React.FC<MobileCalculatorDialogueProps> = ({
               <div ><ArrowLeftIcon className="text-gradient text-gradient" /></div>
             </button>
             <Button
+              disabled={isDisabled}
               variant="contained"
               color="primary"
               onClick={handleNext}
-              className="shin bg-custom-effect rounded-10 flex items-center gap-2 py-2 px-5"
+              className={`${isDisabled ? "bg-slate-300 cursor-not-allowed" : 'shin bg-custom-effect cursor-pointer'}  rounded-10 flex items-center gap-2 py-2 px-5`}
             >
               {activeStep === steps.length - 1 ? "Apply For Loan " : "Next"}
               <ArrowRightIcon />

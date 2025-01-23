@@ -1,9 +1,14 @@
 'use client'
-import React from 'react'
+import ClaimFormDialog from '@/components/explore-more/ClaimFormDialog'
+import React, { useState } from 'react'
 
 export default function Description() {
+    const [formDialogOpen, setFormDialogOpen] = useState<boolean>(false);
+    const handleFormClose = () => {
+        setFormDialogOpen(false)
+    }
     return (
-        <div className='lg:px-20 px-4 '>
+        <div className='lg:px-20 px-4 pt-20'>
             <div className='text-base py-8 flex flex-col gap-4'>
                 <h5 className='text-xl text-center font-bold'>Why Use EpiCred's Education Loan EMI Calculator?</h5>
                 <p>Understanding your monthly payments is crucial for effective financial planning. Here's how our Education Loan EMI Calculator can assist you:</p>
@@ -226,10 +231,16 @@ export default function Description() {
                 <p>Take the next step towards your educational dreams. Explore the best education loan options tailored to your needs. Compare offers from top lenders and secure your future with EpiCred.</p>
                 <button
                     className="shin bg-custom-effect max-w-[400px] p-3 px-9 rounded-10 mt-24 text-white font-bold hover:scale-105 transition-custom"
-                    onClick={() => window.scrollTo({ top: 420, behavior: 'smooth' })}
+                    onClick={() => setFormDialogOpen(true)}
                 >
                     Apply Now
                 </button>
+                <ClaimFormDialog
+                    isShow={formDialogOpen}
+                    onClose={handleFormClose}
+                    prize={"Apply for Education Loan"}
+                    leadBySource="spin-wheel"
+                />
             </div>
         </div >
     )

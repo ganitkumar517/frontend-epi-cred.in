@@ -1,6 +1,7 @@
 import React from "react";
 import ReactECharts from "echarts-for-react";
 import CalculatorDialogue from "./CalculatorDialogue";
+import SchoolIcon from '@mui/icons-material/School';
 
 interface CostData {
   data: {
@@ -12,6 +13,7 @@ interface CostData {
     otherPercentage: string;
     totalCost: number;
     symbol: string;
+    cost: any;
   };
 }
 
@@ -24,26 +26,29 @@ interface FinalTabProps {
 const FinalTab: React.FC<FinalTabProps> = ({ costData, step }) => {
   // Constants
   const constants = {
-    colors: ["#FDE220", "#031B65", "#E20725", "#318341", "#B2B2B2", "#B00B72"],
+    colors: ["#031B65", "#E20725", "#318341", "#B2B2B2", "#B00B72"],
     values: [
-      {
-        value: parseInt(costData.data.programCoastPercentage),
-        name: "Program Fees",
-      },
       {
         value: parseInt(costData.data.accommodationPercentage),
         name: "Accommodation",
+        cost: parseInt(costData.data.cost.accommodationCost)
       },
-      { value: parseInt(costData.data.foodPercentage), name: "Food" },
+      {
+        value: parseInt(costData.data.foodPercentage), name: "Food",
+        cost: parseInt(costData.data.cost.foodCost)
+      },
       {
         value: parseInt(costData.data.transportationPercentage),
         name: "Transportation",
+        cost: parseInt(costData.data.cost.transportationCost)
       },
       {
         value: parseInt(costData.data.miscellaneousPercentage),
         name: "Miscellaneous",
+        cost: parseInt(costData.data.cost.miscellaneousCost)
+
       },
-      { value: parseInt(costData.data.otherPercentage), name: "Others" },
+      // { value: parseInt(costData.data.otherPercentage), name: "Others" },
     ],
   };
 
@@ -77,7 +82,7 @@ const FinalTab: React.FC<FinalTabProps> = ({ costData, step }) => {
           fontSize: 25,
           fontWeight: "bold",
           formatter: () =>
-            `${costData.data.totalCost + " " + costData.data.symbol}`,
+            `${(costData.data.totalCost).toFixed(2) + " " + costData.data.symbol}`,
         },
         emphasis: {
           label: {
@@ -104,17 +109,20 @@ const FinalTab: React.FC<FinalTabProps> = ({ costData, step }) => {
         style={{ backgroundColor: "rgba(227, 71, 49, 0.09)" }}
       >
         <div className="flex flex-col sm:gap-6 md:w-[40%] p-4 ">
-          <p className="font-bold sm:text-xl sm:my-6">
+          <p className="font-bold sm:text-xl my-6">
             Cost of studying in abroad (Monthly)
           </p>
           <ul>
+            <p>
+              <SchoolIcon className="mr-2 ml-1" fontSize="medium" /> Program fee ({Math.floor(costData.data.cost.programCost)} {costData.data.symbol})
+            </p>
             {constants.values.map((item, index) => (
               <li key={index} className="sm:my-8 my-5 cursor-pointer">
                 <span
                   className="p-1 px-4 rounded-lg mr-2"
                   style={{ backgroundColor: constants.colors[index] }}
                 ></span>
-                {item.name}
+                {item.name + " (" + (item.cost + costData.data.symbol) + ")"}
               </li>
             ))}
           </ul>
@@ -122,6 +130,7 @@ const FinalTab: React.FC<FinalTabProps> = ({ costData, step }) => {
         <div className="flex flex-col justify-center align-middle sm:gap-6 md:w-[55%] p-4 md:my-10">
           {/* // Chart */}
           <ReactECharts option={chartOption} />
+
         </div>
       </div>
     </div>

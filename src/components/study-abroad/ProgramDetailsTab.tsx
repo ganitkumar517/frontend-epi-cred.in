@@ -7,7 +7,6 @@ const UG = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1732863250/study-
 const PG = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1732863252/study-abroad/ProgramDetails/hdd6vfbl9nhbz6ibfycq.svg";
 import { Autocomplete, TextField } from "@mui/material";
 import { useStudyAbroadProgramListMutation } from "@/store/api/toolsApi";
-import MobileCalculatorDialogue from "./MobileCalculatorDialogue";
 
 interface ProgramDetailsTabProps {
   programListPayload: any;
@@ -202,7 +201,7 @@ const ProgramDetailsTab: React.FC<ProgramDetailsTabProps> = ({
                   setProgramDuration(newInputValue);
                 }}
                 id="controllable-states-demo"
-                options={getDurationOptions()}
+                options={getDurationOptions().map(option => `${option} months`)}
                 sx={{ width: 260, borderRadius: "10px" }}
                 renderInput={(params) => (
                   <TextField  {...params} />

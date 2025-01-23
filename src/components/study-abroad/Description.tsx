@@ -111,10 +111,10 @@ export default function Description() {
             <div className='text-base py-8 flex flex-col gap-4'>
                 <h5 className='text-xl text-center font-bold'>Tips to Reduce the Cost of Studying Abroad</h5>
                 <div className='flex'>
-                    <span className=''><span className='text-[#01378D] font-bold pr-1 text-nowrap'><FiberManualRecordIcon className='text-[#01378d] mb-1 text-[8px] mr-2 ml-1' />Apply for Scholarships and Grants: </span><span>Explore financial aid options offered by universities and governments. </span> </span>
+                    <span className='flex flex-col xs:block'><span className='text-[#01378D] font-bold pr-1 text-nowrap'><FiberManualRecordIcon className='text-[#01378d] mb-1 text-[8px] mr-2 ml-1' />Apply for Scholarships and Grants: </span><span>Explore financial aid options offered by universities and governments. </span> </span>
                 </div>
                 <div className='flex'>
-                    <span><span className='text-[#01378D] font-bold pr-1 text-nowrap'><FiberManualRecordIcon className='text-[#01378d] mb-1 text-[8px] mr-2 ml-1' />Choose Affordable Accommodation: </span><span>Shared apartments and off-campus housing can save money.</span> </span>
+                    <span className='flex flex-col xs:block'><span className='text-[#01378D] font-bold pr-1 text-nowrap'><FiberManualRecordIcon className='text-[#01378d] mb-1 text-[8px] mr-2 ml-1' />Choose Affordable Accommodation: </span><span>Shared apartments and off-campus housing can save money.</span> </span>
                 </div>
                 <div className='flex'>
                     <span><span><FiberManualRecordIcon className='text-[#01378d] mb-1 text-[8px] mr-2 ml-1' /></span><span className='text-[#01378D] font-bold pr-1 text-nowrap'>Opt for Public Transport: </span><span>Reduce costs with affordable travel passes and student discounts.</span> </span>

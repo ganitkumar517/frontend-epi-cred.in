@@ -12,7 +12,6 @@ import SharedApartmentIcon from "../../../public/coast-of-living/shared-apartmen
 import PrivateApartmentIcon from "../../../public/coast-of-living/private-apartment-icon.svg";
 import OtherApartmentIcon from "../../../public/coast-of-living/other-icon.svg";
 import CalculatorDialogue from "./CalculatorDialogue";
-import MobileCalculatorDialogue from "./MobileCalculatorDialogue";
 
 // Interface for accomodation card component
 interface AccommodationCardProps {
@@ -106,14 +105,14 @@ interface AccommodationTabProps {
 }
 
 // Accomodation Tab component (parent component)
-const AccommodationTab: React.FC<AccommodationTabProps> = ({ setPayload, costData , payload }) => {
+const AccommodationTab: React.FC<AccommodationTabProps> = ({ setPayload, costData, payload }) => {
   // State management for accomodatioType and distance and time
   const [accommodationType, setAccommodationType] = useState<{
     name: string;
     value: string;
   }>({
-    name: payload?.accommodationType?.name || "onCampus", 
-    value: payload?.accommodationType?.value || "none", 
+    name: payload?.accommodationType?.name || "onCampus",
+    value: payload?.accommodationType?.value || "none",
   });
   const [distance, setDistance] = useState<number | string>(payload?.distance || 3);
   const [time, setTime] = useState<number | string>(payload?.time || 40);

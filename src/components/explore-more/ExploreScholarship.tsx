@@ -30,8 +30,8 @@ export default function ExploreScholarship() {
         if (formSubmitted) {
 
             const link = document.createElement('a');
-            link.href = 'https://res.cloudinary.com/dydvnnl6r/raw/upload/v1737381735/explore-more/scholarship.xlsx';
-            link.download = 'scholarship.xlsx';
+            link.href = 'https://res.cloudinary.com/dydvnnl6r/raw/upload/v1737719884/Scholarships_Data.xlsx';
+            link.download = 'Scholarships_Data.xlsx';
             link.click();
         }
     };

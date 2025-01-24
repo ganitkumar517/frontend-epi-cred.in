@@ -70,24 +70,24 @@ const FinalTab: React.FC<FinalTabProps> = ({ costData, step }) => {
         name: "Estimated Amount",
         type: "pie",
         radius: ["50%", "85%"],
-        avoidLabelOverlap: false,
+        avoidLabelOverlap: true,
         itemStyle: {
           borderRadius: 10,
           borderColor: "#fff",
           borderWidth: 2,
         },
         label: {
-          show: true,
+          show: true, 
           position: "center",
           fontSize: 25,
           fontWeight: "bold",
-          formatter: () =>
-            `${(costData.data.totalCost).toFixed(2) + " " + costData.data.symbol}`,
+          formatter: () => {
+            const totalCost = costData.data.totalCost || 0;
+            return `${totalCost.toFixed(2)} ${costData.data.symbol || ''}`;
+          },
         },
         emphasis: {
-          label: {
-            show: false,
-          },
+          focus: 'none', 
         },
         labelLine: {
           show: false,
@@ -96,6 +96,7 @@ const FinalTab: React.FC<FinalTabProps> = ({ costData, step }) => {
         color: constants.colors,
       },
     ],
+    
   };
 
   return (

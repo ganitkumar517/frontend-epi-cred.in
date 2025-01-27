@@ -41,13 +41,17 @@ export default function LoanTenureSlider({ setEmiResult }: LoanTenureSliderProps
   const [maxPsi, setMaxPsi] = React.useState<number>(0);
   
 
+  const formatNumber = (value: number) => {
+    return new Intl.NumberFormat('en-IN').format(value);
+  };
+  
   const amounthandleSliderChange = (event: Event, newValue: number | number[]) => {
     setLoanAmount(newValue as number);
   };
-
+  
   const amounthandleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const inputValue = event.target.value.replace(/^0+/, ''); // Remove leading zeros
-    setLoanAmount(inputValue === '' ? 0 : Number(inputValue));
+    const rawValue = event.target.value.replace(/,/g, '').replace(/^0+/, ''); // Remove commas and leading zeros
+    setLoanAmount(rawValue === '' ? 0 : Number(rawValue));
   };
 
   const ratehandleSliderChange = (event: Event, newValue: number | number[]) => {
@@ -186,40 +190,40 @@ export default function LoanTenureSlider({ setEmiResult }: LoanTenureSliderProps
       </ThemeProvider>
       {/* // loan Amount // */}
       <ThemeProvider theme={theme}>
-        <Box className="p-4 items-center">
-          <div className="flex justify-between items-center mb-4">
-            <label htmlFor="loan-amount" className="mr-4 text-lg font-bold">Loan amount</label>
-            <TextField
-              id="loan-amount"
-
-              value={loanAmount}
-              onChange={amounthandleInputChange}
-              variant="outlined"
-              size="small"
-              className=" w-40"
-              inputProps={{
-                min: 100000,
-                max: 30000000,
-                type: 'number',
-              }}
-            />
-          </div>
-          <div className="flex items-center">
-            <span className="mr-2">100,000</span>
-            <Slider
-              value={loanAmount}
-              min={100000}
-              max={30000000}
-              onChange={amounthandleSliderChange}
-              aria-label="input-slider"
-              valueLabelDisplay="auto"
-              className="flex-grow mx-2"
-            />
-            <span className="ml-2">30,000,000</span>
-          </div>
-        </Box>
-      </ThemeProvider>
-
+    <Box className="p-4 items-center">
+      <div className="flex justify-between items-center mb-4">
+        <label htmlFor="loan-amount" className="mr-4 text-lg font-bold">
+          Loan amount
+        </label>
+        <TextField
+          id="loan-amount"
+          value={formatNumber(loanAmount)}
+          onChange={amounthandleInputChange}
+          variant="outlined"
+          size="small"
+          className="w-40"
+          inputProps={{
+            min: 100000,
+            max: 30000000,
+            type: 'text',
+          }}
+        />
+      </div>
+      <div className="flex items-center">
+        <span className="mr-2">1,00,000</span>
+        <Slider
+          value={loanAmount}
+          min={100000}
+          max={30000000}
+          onChange={amounthandleSliderChange}
+          aria-label="input-slider"
+          valueLabelDisplay="auto"
+          className="flex-grow mx-2"
+        />
+        <span className="ml-2">3,00,00,000</span>
+      </div>
+    </Box>
+  </ThemeProvider>
       {/* // Interest rate // */}
 
       <ThemeProvider theme={theme}>

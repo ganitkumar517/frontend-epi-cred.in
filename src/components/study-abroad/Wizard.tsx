@@ -168,6 +168,22 @@ export default function Wizard() {
   const [costData, setCostData] = React.useState<any>(null);
   const stepComponentRef = React.useRef<HTMLDivElement>(null);
 
+
+  React.useEffect(() => {
+    // Scroll to the current step component when the page is rendered for the first time
+    if (stepComponentRef.current) {
+      const elementPosition = stepComponentRef.current.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - 120; // 100px margin from top
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth'
+      });
+    }
+  }, []); // Empty dependency array to run only on the first render
+
+
+
   React.useEffect(() => {
     if (
       (payload && payload.other !== null) ||

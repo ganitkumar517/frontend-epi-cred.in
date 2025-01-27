@@ -102,11 +102,18 @@ const FinancialDetails = ({
               id="loanAmount"
               name="loanAmount"
               placeholder="Loan Amount"
-              type="number"
+              type="text"
               variant="outlined"
               className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base !rounded-lg outline-none "
-              value={formik.values.loanAmount || ''}
-              onChange={formik.handleChange}
+              value={formik.values.loanAmount
+                ? new Intl.NumberFormat('en-IN').format(Number(formik.values.loanAmount)) 
+                : ''}
+              onChange={(e) => {
+                const rawValue = e.target.value.replace(/,/g, '');
+                if (!isNaN(Number(rawValue))) {
+                  formik.setFieldValue('loanAmount', rawValue);
+                }
+              }}
               error={formik.touched.loanAmount && Boolean(formik.errors.loanAmount)}
             />
             {formik.touched.loanAmount && formik.errors.loanAmount && (
@@ -147,11 +154,18 @@ const FinancialDetails = ({
                 id="collateralValue"
                 name="collateralValue"
                 placeholder="Collateral Value"
-                type="number"
+                type="text"
                 variant="outlined"
                 className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base !rounded-lg outline-none "
-                value={formik.values.collateralValue || ''}
-                onChange={formik.handleChange}
+                value={formik.values.collateralValue
+                  ? new Intl.NumberFormat('en-IN').format(Number(formik.values.collateralValue)) 
+                  : ''}
+                onChange={(e) => {
+                  const rawValue = e.target.value.replace(/,/g, '');
+                  if (!isNaN(Number(rawValue))) {
+                    formik.setFieldValue('collateralValue', rawValue);
+                  }
+                }}
                 error={formik.touched.collateralValue && Boolean(formik.errors.collateralValue)}
               />
               {formik.touched.collateralValue && formik.errors.collateralValue && (
@@ -216,25 +230,36 @@ const FinancialDetails = ({
 
           {/* Co-applicant Income */}
           {(loanType === 'Unsecured' || loanType === 'Secured') && (
-            <FormControl fullWidth variant="outlined">
-              <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">Co-applicant Income (Monthly)</label>
-              <TextField
-                fullWidth
-                id="coApplicantIncome"
-                name="coApplicantIncome"
-                placeholder="Co-applicant Income"
-                type="number"
-                variant="outlined"
-                className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base !rounded-lg outline-none "
-                value={formik.values.coApplicantIncome || ''}
-                onChange={formik.handleChange}
-                error={formik.touched.coApplicantIncome && Boolean(formik.errors.coApplicantIncome)}
-              />
-              {formik.touched.coApplicantIncome && formik.errors.coApplicantIncome && (
-                <p className="text-[#d32f2f] pl-4 text-xs">{formik.errors.coApplicantIncome}</p>
-              )}
-            </FormControl>
-          )}
+  <FormControl fullWidth variant="outlined">
+    <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">
+      Co-applicant Income (Monthly)
+    </label>
+    <TextField
+      fullWidth
+      id="coApplicantIncome"
+      name="coApplicantIncome"
+      placeholder="Co-applicant Income"
+      type="text"
+      variant="outlined"
+      className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base !rounded-lg outline-none"
+      value={formik.values.coApplicantIncome
+        ? new Intl.NumberFormat('en-IN').format(Number(formik.values.coApplicantIncome)) 
+        : ''}
+      onChange={(e) => {
+        const rawValue = e.target.value.replace(/,/g, '');
+        if (!isNaN(Number(rawValue))) {
+          formik.setFieldValue('coApplicantIncome', rawValue);
+        }
+      }}
+      error={formik.touched.coApplicantIncome && Boolean(formik.errors.coApplicantIncome)}
+    />
+    {formik.touched.coApplicantIncome && formik.errors.coApplicantIncome && (
+      <p className="text-[#d32f2f] pl-4 text-xs">{formik.errors.coApplicantIncome}</p>
+    )}
+  </FormControl>
+)}
+
+
           {(loanType === 'Unsecured' || loanType === 'Secured') && (
             <FormControl fullWidth variant="outlined">
               <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">Co-applicant CIBIL Score</label>

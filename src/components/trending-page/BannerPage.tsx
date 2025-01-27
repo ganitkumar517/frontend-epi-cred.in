@@ -16,7 +16,7 @@ export default function BannerPage() {
                             fontSize: 'clamp(22px, 6vw, 40px)', // Adjust the size smoothly for mobile devices
                         }}>From Application to Approval</h2>
                     </div>
-                    <p className='text-secondary-100 font-bold text-sm md:text-xl text-center lg:text-start'>Find the best ed loans for working professionals starting at 9.25%</p>
+                    <p className='text-secondary-100 font-bold text-sm md:text-xl text-center lg:text-start'>Find the best ed loans for student and working professionals starting at 9.25%</p>
                     <button className='hidden lg:block rounded-full px-8 max-w-64 font-bold text-white py-3' style={{ background: 'linear-gradient(180deg, #390342 0%, #021339 100%)' }} onClick={() => window.location.href = "/education-loan-eligibility-checker"}>Check loan eligibility</button>
                 </div>
                 <div className='mt-[61px] lg:mt-0 flex  flex-col items-center gap-8' >

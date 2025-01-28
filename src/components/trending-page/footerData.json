@@ -46,14 +46,14 @@
         { "name": "Budget Calculator", "link": "budget-calculator" }
     ],
     "loanPartners": [
-        { "name": "Avanse Education Loan", "link": "/bank?name=avanse-education-loan" },
-        { "name": "Incred Education Loan", "link": "/bank?name=incred-education-loan" },
-        { "name": "HDFC Credila Education Loan", "link": "/bank?name=hdfc-credila-education-loan" },
-        { "name": "Auxilo Education Loan", "link": "/bank?name=auxilo-education-loan" },
-        { "name": "ICICI Bank Study Abroad Loan", "link": "/bank?name=icici-bank-study-abroad-loan" },
-        { "name": "Prodigy Finance Education Loan", "link": "/bank?name=prodigy-finance-education-loan" },
-        { "name": "IDFC Education Loan", "link": "/bank?name=idfc-education-loan" },
-        { "name": "Union Bank Of India Education Loan", "link": "/bank?name=union-bank-of-india-education-loan" }
+        { "name": "Avanse Education Loan", "link": "/bank/avanse-education-loan" },
+        { "name": "Incred Education Loan", "link": "/bank/incred-education-loan" },
+        { "name": "HDFC Credila Education Loan", "link": "/bank/hdfc-credila-education-loan" },
+        { "name": "Auxilo Education Loan", "link": "/bank/auxilo-education-loan" },
+        { "name": "ICICI Bank Study Abroad Loan", "link": "/bank/icici-bank-study-abroad-loan" },
+        { "name": "Prodigy Finance Education Loan", "link": "/bank/prodigy-finance-education-loan" },
+        { "name": "IDFC Education Loan", "link": "/bank/idfc-education-loan" },
+        { "name": "Union Bank Of India Education Loan", "link": "/bank/union-bank-of-india-education-loan" }
     ],
     "scholarships": [
         { "name": "Chevening Scholarship", "link": "services/scholarships/chevening-scholarship" },
@@ -69,14 +69,14 @@
         {"name": "Fulbright Scholarship", "link": "services/scholarships/fulbright-scholarship" }
     ],
     "destinations": [
-        { "name": "US Student Loans", "link": "country-page?name=us-student-loans" },
-        { "name": "Student Loan UK", "link": "country-page?name=student-loan-uk" },
-        { "name": "Student Loan Germany", "link": "country-page?name=student-loan-germany" },
-        { "name": "Student Loan Australia", "link": "country-page?name=student-loan-australia" },
-        { "name": "Student Loan France", "link": "country-page?name=student-loan-france" },
-        { "name": "Education Loan for Ireland", "link": "country-page?name=education-loan-for-ireland" },
-        { "name": "Student Loan Canada", "link": "country-page?name=student-loan-canada" },
-        { "name": "Education Loan New Zealand", "link": "country-page?name=education-loan-new-zealand" }
+        { "name": "US Student Loans", "link": "country-page/us-student-loans" },
+        { "name": "Student Loan UK", "link": "country-page/student-loan-uk" },
+        { "name": "Student Loan Germany", "link": "country-page/student-loan-germany" },
+        { "name": "Student Loan Australia", "link": "country-page/student-loan-australia" },
+        { "name": "Student Loan France", "link": "country-page/student-loan-france" },
+        { "name": "Education Loan for Ireland", "link": "country-page/education-loan-for-ireland" },
+        { "name": "Student Loan Canada", "link": "country-page/student-loan-canada" },
+        { "name": "Education Loan New Zealand", "link": "country-page/education-loan-new-zealand" }
     ],
     "courses": [
         { "name": "Education Loan for Pilot Training", "link": "/courses/education-loan-pilot-training" },

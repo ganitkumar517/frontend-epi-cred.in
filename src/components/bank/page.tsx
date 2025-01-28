@@ -4,7 +4,7 @@ import Eligibility from './Eligibility';
 import Benefits from './Benefits';
 import { bankData } from './bankData';
 
-import { useSearchParams } from 'next/navigation';
+import { useParams } from 'next/navigation';
 import Nav from '../common/Nav';
 import Bankpage from './BankPage';
 import About from './About';
@@ -15,17 +15,19 @@ import Footer from '../common/Footer';
 import LoanInterestCards from './LoanInterestCards';
 import ComingSoon from '../common/ComingSoon';
 import { useEffect, useState } from 'react';
-import Loading from '@/app/bank/loading';
+import Loading from '@/app/bank/[name]/loading';
 import Banner from '../common/Banner';
 
 export default function Page(): JSX.Element {
-    const searchParam = useSearchParams();
-    const bankName = searchParam.get('name');
-
+    const { name } = useParams(); 
     const [isLoading, setIsLoading] = useState(true);
 
+    
+    const bankName = Array.isArray(name) ? name[0] : name;
+
+    
     const bankDetails = bankData.find(
-        ele => ele.title.split(' ').join('-').toLowerCase() === bankName?.toLocaleLowerCase()
+        ele => ele.title.split(' ').join('-').toLowerCase() === bankName?.toLowerCase()
     );
 
     useEffect(() => {

@@ -22,15 +22,15 @@ export default function BestDeals() {
             heading2: "Best Education Loan Deals",
         },
         items: [
-            "Zero service charges",
-            "Compare 15+ lenders",
-            "Best loan deals",
-            "Trusted by thousands of students",
+            "Payback tenure of 8-15 years",
+            "Loan approval in 48 hours",
+            "Save upto 8-10 lakhs",
+            "Unsecured loans upto INR 1.5 Cr"
         ],
         buttons: [
             {
                 text: "Check Loan Eligibility",
-                onClick: () => handleButtonClick('/education-loan-emi-calculator'),
+                onClick: () => handleButtonClick('/education-loan-eligibility-checker'),
             },
             {
                 text: "Compare loan Offers",

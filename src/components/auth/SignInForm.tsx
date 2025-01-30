@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Formik, Form, Field, FormikHelpers } from "formik";
+import { Dialog, DialogTitle, DialogContent, DialogActions, Button } from "@mui/material";
+import { CheckCircle, WarningAmber } from "@mui/icons-material";
 import * as Yup from "yup";
 import {
   TextField,
@@ -43,6 +45,8 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
   setShowForgotPassword,
 }) => {
   const [showPassword, setShowPassword] = useState(false);
+  const [successOpen, setSuccessOpen] = useState(false);
+  const [errorOpen, setErrorOpen] = useState(false);
   const [login, { isLoading }] = useLoginMutation();
   const router = useRouter();
   const searchParams = useSearchParams()
@@ -72,48 +76,43 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
   }, []);
 
   // Form submission logic
-  const handleSubmit = (
-    values: FormValues,
-    { setSubmitting }: FormikHelpers<FormValues>
-  ) => {
-    login({ email: values.email, password: values.password })
-      .unwrap()
-      .then((res) => {
-        toast.success("Login Successfully");
+  const handleSubmit = (values: FormValues, { setSubmitting }: FormikHelpers<FormValues>) => {
+  login({ email: values.email, password: values.password })
+    .unwrap()
+    .then((res) => {
+      setSuccessOpen(true);
 
-        if (res?.accessToken) {
-          localStorage.setItem("token", res?.accessToken);
-          localStorage.setItem("refresh", res?.refreshToken);
-          localStorage.setItem("userImage", res?.user?.profilePicUrl);
-          localStorage.setItem("user", JSON.stringify(res));
+      if (res?.accessToken) {
+        localStorage.setItem("token", res?.accessToken);
+        localStorage.setItem("refresh", res?.refreshToken);
+        localStorage.setItem("userImage", res?.user?.profilePicUrl);
+        localStorage.setItem("user", JSON.stringify(res));
 
-          // Handle Remember Me - store both email and password
-          if (values.rememberMe) {
-            const credentials = JSON.stringify({
-              email: values.email,
-              password: values.password,
-              rememberMe: values.rememberMe
-            });
-            localStorage.setItem("rememberedCredentials", credentials);
-          } else {
-            localStorage.removeItem("rememberedCredentials");
-          }
-
-          // Redirect logic
-          if (!res?.user?.personalDetails && !res?.user?.acadmicDetails) {
-            router.push("/dashboard/profile");
-          } else {
-            router.push("/dashboard");
-          }
+        if (values.rememberMe) {
+          const credentials = JSON.stringify({
+            email: values.email,
+            password: values.password,
+            rememberMe: values.rememberMe,
+          });
+          localStorage.setItem("rememberedCredentials", credentials);
+        } else {
+          localStorage.removeItem("rememberedCredentials");
         }
-      })
-      .catch((error) => {
 
-        toast.error(error?.data?.message);
-      });
+        if (!res?.user?.personalDetails && !res?.user?.acadmicDetails) {
+          router.push("/dashboard/profile");
+        } else {
+          router.push("/dashboard");
+        }
+      }
+    })
+    .catch((error) => {
+      setErrorOpen(true);
+    });
 
-    setSubmitting(false);
-  };
+  setSubmitting(false);
+};
+
 
   // Toggle Forgot Password form visibility
   const toggolForgotPassword = () => {
@@ -235,6 +234,30 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
               >
                 {isLoading ? <>Loading...</> : <>SIGN IN</>}
               </button>
+              <Dialog open={successOpen} onClose={() => setSuccessOpen(false)} >
+  <DialogTitle className="flex flex-col justify-center items-center gap-2 w-[300px] sm:w-[500px] text-green-600">
+    <CheckCircle fontSize="large" className="text-green-600" />
+    Login Successful!
+  </DialogTitle>
+  <DialogActions>
+    <Button onClick={() => setSuccessOpen(false)} color="success" variant="contained">
+      OK
+    </Button>
+  </DialogActions>
+</Dialog>
+
+
+<Dialog open={errorOpen} onClose={() => setErrorOpen(false)}>
+  <DialogTitle className="flex flex-col justify-center items-center w-[300px] sm:w-[500px] gap-2 text-red-600">
+    <WarningAmber fontSize="large" className="text-red-600" />
+    Login Failed!
+  </DialogTitle>
+  <DialogActions>
+    <Button onClick={() => setErrorOpen(false)} color="error" variant="contained">
+      OK
+    </Button>
+  </DialogActions>
+</Dialog>
             </div>
           </Form>
         )}

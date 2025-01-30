@@ -238,7 +238,7 @@ const CreateBlog: React.FC = () => {
                                                 defaultValue={[]}
                                                 disableCloseOnSelect
                                                 getOptionLabel={(option: any) => option?.topic}
-                                                onChange={(event: any, value: any) => setFieldValue('topics', value.map((v: any) => v?.id))}
+                                                onChange={(event: any, value: any) => setFieldValue('topics', value.map((v: any) => v?._id))}
                                                 sx={{
                                                     borderRadius: '16px',
                                                 }}

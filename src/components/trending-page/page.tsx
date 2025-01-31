@@ -16,7 +16,6 @@ import Testimonials from './Testimonials'
 export default function page() {
     return (
         <div className='min-w-80'>
-            <Nav>
                 <div className=''>
                     <BannerPage />
                     <Challenges />
@@ -30,7 +29,6 @@ export default function page() {
                     <TryOut />
                 </div>
                 <FooterSection />
-            </Nav>
         </div>
     )
 }

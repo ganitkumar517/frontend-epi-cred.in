@@ -3,20 +3,19 @@ import React, { useEffect, useState } from 'react'
 import BellIcon from '../../../../public/dashboard/bell-ringing.svg'
 import Image from 'next/image'
 import Notification from './Notification'
-import { jwtDecode } from "jwt-decode";
 import { useRouter } from 'next/navigation'
 import { getAccessToken, getProfilePic, logOut } from '@/utils'
 import ProfilePic from '../../../../public/dashboard/profile-pic.svg';
 import Popper from '@mui/material/Popper';
 import Fade from '@mui/material/Fade';
-import { Box } from '@mui/material'
+import { Box, Dialog, DialogTitle, Button } from '@mui/material';
 import { useGetUserProfileDetailQuery } from '@/store/api/dashboardApi'
-
 
 export default function DashboardNav() {
     const router = useRouter();
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
     const [open, setOpen] = useState<boolean | null>(false);
+    const [logoutDialogOpen, setLogoutDialogOpen] = useState(false);
     const { data: profileData, isLoading } = useGetUserProfileDetailQuery(null);
 
     useEffect(() => {
@@ -35,9 +34,19 @@ export default function DashboardNav() {
         setOpen(false)
     };
 
-    const handleLogout = () => {
-        logOut()
+    const handleLogoutClick = () => {
+        setLogoutDialogOpen(true);
     };
+
+    const handleLogoutConfirm = () => {
+        logOut();
+        setLogoutDialogOpen(false);
+    };
+
+    const handleLogoutCancel = () => {
+        setLogoutDialogOpen(false);
+    };
+
     const id = open !== null ? `spring-popper-${open}` : undefined;
 
     return (
@@ -56,7 +65,6 @@ export default function DashboardNav() {
                         <p className='font-bold'>{profileData?.name}</p>
                         <p className='text-[#00000080] text-xs'>{profileData?.email}</p>
                     </div>
-
                     <Popper
                         id={id}
                         open={open || false}
@@ -75,7 +83,7 @@ export default function DashboardNav() {
                                     </button>
                                     <button
                                         className="!py-2 hover:bg-gray-200 text-[#3A3A3A] rounded-lg font-bold"
-                                        onClick={handleLogout}
+                                        onClick={handleLogoutClick}
                                     >
                                         Logout
                                     </button>
@@ -84,10 +92,32 @@ export default function DashboardNav() {
                         )}
                     </Popper>
                 </div>
-                {/* <Notification>
-                    <Image src={BellIcon} alt='icon' />
-                </Notification> */}
             </div>
-        </div >
+            <Dialog
+  open={logoutDialogOpen}
+  onClose={handleLogoutCancel}
+  className="rounded-2xl"
+  style={{ boxShadow: "0px 8px 12px 4px rgba(59, 101, 245, 0.30)" }}
+>
+  <DialogTitle className="sm:w-[500px] w-[300px] py-8">
+    Are you sure you want to log out?
+  </DialogTitle>
+  <div className="flex justify-between items-center px-7 py-6">
+    <button
+      className="shin bg-custom-effect p-2 w-[150px] rounded-lg text-white font-bold hover:scale-105 transition-custom"
+      onClick={handleLogoutConfirm}
+    >
+      Yes
+    </button>
+    <button
+      className="shin bg-white border-gradient p-2 w-[150px] rounded-lg font-bold hover:scale-105 transition-custom"
+      onClick={handleLogoutCancel}
+    >
+      <div className="text-gradient">Discard</div>
+    </button>
+  </div>
+</Dialog>
+
+        </div>
     )
 }

@@ -44,7 +44,7 @@ const EmailValidation: React.FC<EmailValidationProps> = ({ setEmailVerified, for
     return (
         <div>
             {/* Email verification button */}
-            <div className="pe_verify_email" data-client-id="11839860467900840108"></div>
+            <div className="pe_verify_email" data-client-id="11131790726446293941"></div>
 
             {/* Styling for the button */}
             <style>{`

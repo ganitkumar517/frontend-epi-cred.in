@@ -22,21 +22,17 @@ export default function RootLayout({
   const pathName = usePathname();
   const [isDialogOpen, setDialogOpen] = useState(false);
 
-
   const handleButtonClicked = () => {
     setDialogOpen(true);
   };
 
   const handleFormClose = () => {
     setDialogOpen(false);
-  }; // State to track if button has been clicked
-
+  };
 
   useEffect(() => {
     function getZoomLevel() {
-      const zoomLevel = Math.round(
-        (window.outerWidth / window.innerWidth) * 100
-      );
+      const zoomLevel = Math.round((window.outerWidth / window.innerWidth) * 100);
       setScreenSize(zoomLevel);
     }
 
@@ -50,20 +46,21 @@ export default function RootLayout({
     const whatsappMessage = `https://wa.me/918968839609?text=Hello%20Epicred%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services.`;
     window.location.href = whatsappMessage;
   };
+
   useEffect(() => {
     const leadFormExist = localStorage.getItem("leadForm");
-    const isAuthPage = pathName.includes("/auth");
-    const isDashboardPage = pathName.includes("/dashboard");
-
-    if (!leadFormExist && !isAuthPage && !isDashboardPage) {
+    const excludedRoutes = ["/auth", "/verify", "/dashboard", "/profile","/success"];
+    
+    const isExcludedRoute = excludedRoutes.some(route => pathName.includes(route));
+    
+    if (!leadFormExist && !isExcludedRoute) {
       const timer = setTimeout(() => {
         handleButtonClicked();
       }, 20000);
-
-      return () => clearTimeout(timer); // Cleanup the timer on unmount
+      
+      return () => clearTimeout(timer);
     }
-  }, []);
-
+  }, [pathName]);
 
   return (
     <html lang="en" style={{ zoom: screenSize >= 125 ? "80%" : "" }}>
@@ -76,12 +73,10 @@ export default function RootLayout({
           content="EpiCred offers personalized educational loans, financial tools, and expert counseling for students to achieve their dream destinations."
         />
         <title>EpiCred - Fund your study abroad dream</title>
-
         <link rel="preconnect" href="https://fonts.gstatic.com" />
         <link rel="icon" href="/image/titleLogo.png" type="image/x-icon" />
-
-        {/* Microsoft Clarity Script */}
-        <script type="text/javascript" dangerouslySetInnerHTML={{
+         {/* Microsoft Clarity Script */}
+         <script type="text/javascript" dangerouslySetInnerHTML={{
           __html: `
                 (function(c,l,a,r,i,t,y){
                     c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -95,11 +90,7 @@ export default function RootLayout({
         <Toaster position="top-right" />
         <Provider store={store}>
           <ValidateRoute>{children}</ValidateRoute>
-          {/* WhatsApp Floating Icon */}
-          <ClaimFormDialog isShow={isDialogOpen}
-            onClose={handleFormClose}
-            prize='Explore Best Loan Offers'
-            leadBySource="website other pages" />
+          <ClaimFormDialog isShow={isDialogOpen} onClose={handleFormClose} prize='Explore Best Loan Offers' leadBySource="website other pages" />
           <button
             onClick={handleWhatsAppClick}
             className="fixed bottom-4 right-4 animate-bounce-3s w-[48px] h-[48px] bg-green-500 rounded-full p-1 shadow-lg hover:bg-green-600 transition-all"
@@ -109,11 +100,10 @@ export default function RootLayout({
               <WhatsAppIcon style={{ fontSize: "36px" }} />
             </div>
           </button>
-          {/* Conditional Button for Explore More */}
           {pathName !== "/best-education-loans-with-rewards" && (
             <button
               onClick={() => window.location.href = "/best-education-loans-with-rewards"}
-              className="fixed bottom-20 right-2 w-[64px] h-[64px]    "
+              className="fixed bottom-20 right-2 w-[64px] h-[64px]"
               aria-label="Explore More"
             >
               <Image src="/icons/gift.gif" alt="" width={64} height={64} />

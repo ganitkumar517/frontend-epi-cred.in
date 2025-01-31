@@ -1,4 +1,5 @@
 'use client';
+
 import React, { useEffect, useState } from 'react';
 import Nav from '../common/Nav';
 import Countrypage from './CountryPage';
@@ -11,19 +12,21 @@ import Footer from '../common/Footer';
 import Eligibility from './Eligibility';
 import TypesEducationLoan from '../bank/TypesEducationLoan';
 import { countryData } from './countryData';
-import { useSearchParams } from 'next/navigation';
 import ComingSoon from '../common/ComingSoon';
-import Loading from '@/app/bank/loading';
+import Loading from '@/app/bank/[name]/loading';
 import Banner from '../common/Banner';
+import { useParams } from 'next/navigation';
 
 const Page = () => {
-    const searchParam = useSearchParams();
-    const countryName = searchParam.get('name');
-
+    const { name } = useParams(); // Use useParams instead of useSearchParams
     const [isLoading, setIsLoading] = useState(true);
 
+    // Ensure name is a string
+    const countryName = Array.isArray(name) ? name[0] : name;
+
+    // Find country details
     const countryDetails = countryData.find(
-        ele => ele.title.split(' ').join('-').toLowerCase() === countryName?.toLocaleLowerCase()
+        ele => ele.title.split(' ').join('-').toLowerCase() === countryName?.toLowerCase()
     );
 
     useEffect(() => {

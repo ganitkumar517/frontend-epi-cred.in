@@ -61,8 +61,8 @@ const CompareTable: React.FC = () => {
                     <ClaimFormDialog
                         isShow={isDialogOpen}
                         onClose={handleFormClose}
-                        prize="loan Offers"
-                        leadBySource="loan Offers"
+                        prize="Loan Offers"
+                        leadBySource="Loan Offers"
                     />
                 </div>
             )}

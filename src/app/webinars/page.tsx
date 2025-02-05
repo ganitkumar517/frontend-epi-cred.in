@@ -1,4 +1,5 @@
 import Nav from '@/components/common/Nav'
+import RotatingWheel from '@/components/rotate/RotatingWheel'
 import Card from '@/components/webinars/Card'
 import CheckoutResources from '@/components/webinars/CheckoutResources'
 import ContactUs from '@/components/webinars/ContactUs'
@@ -11,14 +12,27 @@ import React from 'react'
 const page = () => {
   return (
     <Nav>
-      <div className='home-page'>
+      <div className="home-page relative">
         <Webinar />
         <Card />
+        <div className=''>
+
         <CheckoutResources />
-        <JoinUs />
-        <ContactUs />
-        <Invite />
+        </div>
+
+        {/* Prevent Overlapping */}
+        <div className="relative z-10 min-h-screen flex flex-col justify-center ">
+          <RotatingWheel />
+        </div>
+
+        {/* Extra spacing to prevent overlapping */}
+        <div className="mt-[1000px]"> 
+          <JoinUs />
+          <ContactUs />
+          <Invite />
+        </div>
       </div>
+
       <Footer />
     </Nav>
   )

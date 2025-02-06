@@ -395,6 +395,7 @@ const CreateBlog: React.FC = () => {
                             "html",
                             "fullscreen",
                           ],
+                          imageAllowedTypes: ["jpeg", "jpg", "png", "gif", "svg", "webp"],
                           imageUploadURL: "https://api.epicred.in/api/v1/blog/upload-image", // Your backend API
                           imageUploadMethod: "POST", // Ensures a POST request
                           imageUploadParams: {

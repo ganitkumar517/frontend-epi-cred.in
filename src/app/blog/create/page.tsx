@@ -395,6 +395,11 @@ const CreateBlog: React.FC = () => {
                             "html",
                             "fullscreen",
                           ],
+                          imageUploadURL: "https://api.epicred.in/api/v1/blog/upload-image", // Your backend API
+                          imageUploadMethod: "POST", // Ensures a POST request
+                          imageUploadParams: {
+                            dataBaseName: "blog-text-editor-images", // If using Cloudinary presets (optional)
+                          },
                         }}
                       />
                       {blogContent === "<p><br></p>" && (

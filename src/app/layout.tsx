@@ -10,6 +10,7 @@ import WhatsAppIcon from "@mui/icons-material/WhatsApp";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import ClaimFormDialog from "@/components/explore-more/ClaimFormDialog";
+import HeadScript from '@/utils/HeadScript'
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -65,6 +66,7 @@ export default function RootLayout({
   return (
     <html lang="en" style={{ zoom: screenSize >= 125 ? "80%" : "" }}>
       <head>
+          <HeadScript/>
         <meta charSet="UTF-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -75,18 +77,18 @@ export default function RootLayout({
         <title>EpiCred - Fund your study abroad dream</title>
         <link rel="preconnect" href="https://fonts.gstatic.com" />
         <link rel="icon" href="/image/titleLogo.png" type="image/x-icon" />
-         {/* Microsoft Clarity Script */}
-         <script type="text/javascript" dangerouslySetInnerHTML={{
-          __html: `
-                (function(c,l,a,r,i,t,y){
-                    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-                    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-                    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-                })(window, document, "clarity", "script", "pyd5ve3j8t");
-            `,
-        }} />
+       
       </head>
       <body className={inter.className}>
+<noscript>
+  <iframe 
+    src="https://www.googletagmanager.com/ns.html?id=GTM-KSGTQNSW"
+    height="0" 
+    width="0" 
+    style={{ display: 'none', visibility: 'hidden' }} 
+  />
+</noscript>
+
         <Toaster position="top-right" />
         <Provider store={store}>
           <ValidateRoute>{children}</ValidateRoute>

@@ -12,7 +12,7 @@ export default function HowItWorks() {
       <div className="hidden md:block lg:hidden xl:hidden">
         <HowItWorksTab />
       </div>
-      <div className="hidden lg:block xl:block">
+      <div className="hidden lg:block lg:scale-90 xl:scale-100 xl:block">
         <HowItWorksDesktop />
       </div>
     </div>

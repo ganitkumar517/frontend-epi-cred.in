@@ -11,7 +11,7 @@ import * as Yup from "yup";
 import dynamic from "next/dynamic";
 import CloseIcon from "@mui/icons-material/Close";
 import {
-  useCreateBlogMutation,
+  useEditBlogMutation,
   useGetAllTopicQuery,
 } from "@/store/api/blogApi";
 import Nav from "@/components/common/Nav";
@@ -42,7 +42,7 @@ import "froala-editor/js/plugins/char_counter.min.js";
 const icon = <CheckBoxOutlineBlankIcon fontSize="small" />;
 const checkedIcon = <CheckBoxIcon fontSize="small" />;
 
-const ReactQuill = dynamic(() => import("react-quill"), { ssr: false });
+
 const DragAndDropFileUpload = dynamic(
   () => import("@/utils/DragAndDropFileUpload"),
   { ssr: false }
@@ -65,37 +65,11 @@ interface FormValues {
   readTime: string;
 }
 
-const modules = {
-  toolbar: [
-    [{ header: [1, 2, false] }],
-    ["bold", "italic", "underline", "strike", "blockquote"],
-    [
-      { list: "ordered" },
-      { list: "bullet" },
-      { indent: "-1" },
-      { indent: "+1" },
-    ],
-    ["link"],
-    ["clean"],
-  ],
-};
 
-const formats = [
-  "header",
-  "bold",
-  "italic",
-  "underline",
-  "strike",
-  "blockquote",
-  "list",
-  "bullet",
-  "indent",
-  "link",
-];
 
 const validationSchema = Yup.object().shape({
   blogTitle: Yup.string().required("Title is required"),
-  Slug: Yup.string().required("Slug is required"),
+  slug: Yup.string().required("Slug is required"),
   desc: Yup.string().required("Subtitle is required"),
   thumbnail: Yup.mixed().required("Thumbnail is required").nullable(),
   name: Yup.string().required("Name is required"),
@@ -109,9 +83,10 @@ const validationSchema = Yup.object().shape({
 
 const CreateBlog: React.FC = () => {
   const router = useRouter();
-  const [createBlog, { isLoading }] = useCreateBlogMutation();
+  const [editBlog, { isLoading }] = useEditBlogMutation();
   const { data: topics } = useGetAllTopicQuery(null);
   const [blogContent, setBlogContent] = useState<string>("");
+  const [blogCode, setBlogCode] = useState<string>("");
 
   const initialValues: FormValues = {
     blogTitle: "",
@@ -129,7 +104,20 @@ const CreateBlog: React.FC = () => {
     values: FormValues,
     { setSubmitting }: FormikHelpers<FormValues>
   ) => {
-    if (blogContent === "<p><br></p>") {
+   if (blogContent === "<p><br></p>") {
+      toast.error("Blog content is required", {
+        style: {
+          marginTop: "80px",
+        },
+      });
+      setSubmitting(false);
+      return;
+    } else if (blogCode === "<p><br></p>") {
+      toast.error("Meta code is required", {
+        style: {
+          marginTop: "80px",
+        },
+      });
       setSubmitting(false);
       return;
     } else if (!values.thumbnail) {
@@ -145,6 +133,7 @@ const CreateBlog: React.FC = () => {
       formData.append("title", values.blogTitle);
       formData.append("slug", values.slug);
       formData.append("content", blogContent);
+      formData.append("code", blogCode);
       formData.append("summary", values.desc);
       if (values.thumbnail) {
         formData.append("thumbnailImage", values.thumbnail);
@@ -160,8 +149,8 @@ const CreateBlog: React.FC = () => {
       console.log(formData, "");
 
       try {
-        await createBlog(formData).unwrap();
-        toast.success("Blog created successfully!", {
+        await editBlog(formData).unwrap();
+        toast.success("Blog edit successfully!", {
           style: {
             marginTop: "80px",
           },
@@ -170,7 +159,7 @@ const CreateBlog: React.FC = () => {
         // Handle success (e.g., show a success message, redirect)
         router.push("/blog");
       } catch (error) {
-        toast.error("Failed to create blog. Please try again later.", {
+        toast.error("Failed to edit blog. Please try again later.", {
           style: {
             marginTop: "80px",
           },
@@ -395,6 +384,12 @@ const CreateBlog: React.FC = () => {
                             "html",
                             "fullscreen",
                           ],
+                          imageAllowedTypes: ["jpeg", "jpg", "png", "gif", "svg", "webp"],
+                          imageUploadURL: "https://api.epicred.in/api/v1/blog/upload-image", // Your backend API
+                          imageUploadMethod: "POST", // Ensures a POST request
+                          imageUploadParams: {
+                            dataBaseName: "blog-text-editor-images", // If using Cloudinary presets (optional)
+                          },
                         }}
                       />
                       {blogContent === "<p><br></p>" && (
@@ -438,8 +433,8 @@ const CreateBlog: React.FC = () => {
                     </label>
                     <div className="mt-1">
                       <FroalaEditorComponent
-                        model={blogContent}
-                        onModelChange={setBlogContent}
+                        model={blogCode}
+                        onModelChange={setBlogCode}
                         config={{
                           placeholderText: "Start writing...",
                           height: 200,
@@ -448,9 +443,9 @@ const CreateBlog: React.FC = () => {
                           toolbarButtons: ["html", "fullscreen"],
                         }}
                       />
-                      {blogContent === "<p><br></p>" && (
+                      {blogCode === "<p><br></p>" && (
                         <span className="ml-2 text-sm text-red-500">
-                          Content is required
+                          Code is required
                         </span>
                       )}
                     </div>

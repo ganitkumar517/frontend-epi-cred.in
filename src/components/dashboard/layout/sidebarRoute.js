@@ -28,6 +28,13 @@ export const sideBarRoute = [
         icon: toolsIcon,
         roles: ["User", "Admin"],
     },
+    {
+        name: "Blog",
+        path: "/dashboard/blog",
+        id: "users",
+        icon: toolsIcon,
+        roles: ["User", "Admin"],
+    },
     // {
     //     name: "Track Services",
     //     path: "/dashboard/track-services",

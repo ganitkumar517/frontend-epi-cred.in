@@ -51,10 +51,9 @@ export const blogApi = createApi({
             }),
         }),
         deleteBlogByUser: builder.mutation({
-            query: (body) => ({
-                method: "post",
-                url: "/blog/delete-blog-by-user",
-                body,
+            query: (blogId) => ({
+                method: "DELETE", 
+                url: `/blog/delete-blog-by-user/${blogId}`,  
             }),
         }),
         getBlogsByUser: builder.query({

@@ -131,9 +131,9 @@ const CreateBlog: React.FC = () => {
     } else {
       const formData = new FormData();
       formData.append("title", values.blogTitle);
-      formData.append("slug", values.slug);
+      formData.append("slug_url", values.slug);
       formData.append("content", blogContent);
-      formData.append("code", blogCode);
+      formData.append("metaData", blogCode);
       formData.append("summary", values.desc);
       if (values.thumbnail) {
         formData.append("thumbnailImage", values.thumbnail);

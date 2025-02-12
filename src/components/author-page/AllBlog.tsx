@@ -54,7 +54,7 @@ export default function AllBlog({
     selectedChips: ISelectedChips[];
     setSelectedChips: any;
 }) {
-    const [allBlogs, setAllBlogs] = useState<blog[]>(generateRandomBlogs(15)); // Generating 15 blogs
+    const [allBlogs, setAllBlogs] = useState<blog[]>(generateRandomBlogs(15)); 
     const router = useRouter();
     const [currentPage, setCurrentPage] = useState(1);
     const blogsPerPage = 6;

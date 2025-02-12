@@ -8,6 +8,8 @@ import Expertise from './Expertise';
 
 const Banner = ({data}:any) => {
 
+   
+
     return (
         <div className="bg-white flex flex-col py-10"
             style={{ backgroundImage: "url('https://res.cloudinary.com/dydvnnl6r/image/upload/v1732174565/image/rcf4vmmntezruyawxumc.svg" }}>
@@ -36,10 +38,11 @@ const Banner = ({data}:any) => {
                     </h1>
                     <p className='text-[#3a3a3a] lg:max-w-[912px] md:max-w-[350px] text-xs sm:text-sm lg:text-xl text-justify pt-4 md:pt-0'>
                         {data?.overviewDescription || 'Loading...'}
+                       
                     </p>
                 </div>
             </div>
-            <Expertise expertise={data?.expertise} />
+            <Expertise data={data} />
         </div>
     );
 };

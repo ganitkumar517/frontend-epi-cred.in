@@ -13,7 +13,7 @@ const page = () => {
     // Fetching job data using the query hook
     const { data, isLoading, isError } = useGetOverviewDataByIdQuery({overviewId: Id});
    
-  
+  console.log(data)
   return (
     <div>
       <Nav>

@@ -8,14 +8,28 @@ import { Autocomplete, TextField, Checkbox, FormControl,  Chip, Button, Dialog, 
 import { useGetAllTopicQuery, useCreateOverviewMutation, useEditOverviewMutation, useGetOverviewDataQuery, useGetOverviewDataByIdQuery } from "@/store/api/blogApi";
 import CheckBoxOutlineBlankIcon from "@mui/icons-material/CheckBoxOutlineBlank";
 import CheckBoxIcon from "@mui/icons-material/CheckBox";
-
-
+import { useFormik } from 'formik';
+import * as Yup from 'yup';
 
 interface JwtPayload {
   sub: string;
   name: string;
   email: string;
 }
+
+// Add validation schema
+const validationSchema = Yup.object({
+  name: Yup.string().required('Name is required'),
+  email: Yup.string().email('Invalid email format').required('Email is required'),
+  contact: Yup.string().required('Contact is required'),
+  overview: Yup.string()
+    .required('Overview is required')
+    .max(180, 'Overview must be 180 characters or less'),
+  linkedIn: Yup.string()
+    .url('Invalid LinkedIn URL')
+    .required('LinkedIn URL is required'),
+  photoUrl: Yup.mixed().required('Profile photo is required'),
+});
 
 export default function BlogDashboard() {
   const [profile, setProfile] = useState<JwtPayload | null>(null);
@@ -59,19 +73,20 @@ const checkedIcon = <CheckBoxIcon fontSize="small" />;
     }
   }, []);
 
-  // useEffect(() => {
-  //   if (overviewData?.data) {
-  //     setFormData({
-  //       name: overviewData.data.name || profile?.name || "",
-  //       email: overviewData.data.email || profile?.email || "",
-  //       contact: overviewData.data.contact || "",
-  //       overview: overviewData.data.overview || "",
-  //       linkedIn: overviewData.data.linkedIn || "",
-  //       photoUrl: overviewData.data.photoUrl || "",
-  //     });
-  //     setSelectedTopics(overviewData.data.topics || []);
-  //   }
-  // }, [overviewData, profile]);
+//   useEffect(() => {
+//     if (overviewData) {
+//       setFormData({
+//         name: overviewData?.name || profile?.name || "",
+//         email: overviewData?.email || profile?.email || "",
+//         contact: overviewData?.contact || "",
+//         overview: overviewData?.overviewDescription || "",
+//       linkedIn: overviewData?.linkedInUrl || "", 
+//       photoUrl: overviewData?.userProfilePic || "", 
+//     });
+//     setSelectedTopics(overviewData?.expertise?.map((topic: any) => topic._id) || []); // changed from topics to expertise
+//   }
+// }, [overviewData, profile]);
+
 
   
 
@@ -81,51 +96,55 @@ const checkedIcon = <CheckBoxIcon fontSize="small" />;
     return firstName.charAt(0).toUpperCase() + firstName.slice(1).toLowerCase();
   };
 
-  const handleSubmit = async () => {
-    // Validate if all required fields are present
-    if (!formData.photoUrl || !formData.name || !formData.overview || 
-        selectedTopics.length === 0 || !formData.linkedIn || 
-        !formData.contact || !formData.email) {
-      alert("All fields are required");
-      return;
-    }
-
-    const formDataToSend = new FormData();
-    
-    // Add overviewId when editing
-    if (overviewData?.data) {
-      formDataToSend.append('overviewId', overviewData.data._id);
-    }
-
-    if (formData.photoUrl instanceof File) {
-      formDataToSend.append('userProfilePic', formData.photoUrl);
-    } else if (typeof formData.photoUrl === 'string' && !formData.photoUrl.startsWith('http')) {
-      const response = await fetch(formData.photoUrl);
-      const blob = await response.blob();
-      const file = new File([blob], 'profile.jpg', { type: 'image/jpeg' });
-      formDataToSend.append('userProfilePic', file);
-    }
-
-    formDataToSend.append('name', formData.name);
-    formDataToSend.append('overviewDescription', formData.overview);
-    formDataToSend.append('expertise', JSON.stringify(selectedTopics));
-    formDataToSend.append('linkedInUrl', formData.linkedIn);
-    formDataToSend.append('contact', formData.contact);
-    formDataToSend.append('email', formData.email);
-
-    try {
-      if (overviewData?.data) {
-        await editOverview(formDataToSend).unwrap();
-      } else {
-        await createOverview(formDataToSend).unwrap();
+  const formik = useFormik({
+    initialValues: {
+      name: '',
+      email: '',
+      contact: '',
+      overview: '',
+      linkedIn: '',
+      photoUrl: '',
+    },
+    validationSchema,
+    onSubmit: async (values) => {
+      const formDataToSend = new FormData();
+      
+      if (overviewData) {
+        formDataToSend.append('overviewId', overviewData._id);
       }
-      setOpen(false);
-    } catch (error) {
-      console.error('Failed to save overview:', error);
-    }
-  };
 
-  console.log(overviewData)
+      if (values.photoUrl instanceof File) {
+        formDataToSend.append('userProfilePic', values.photoUrl);
+      } else if (typeof values.photoUrl === 'string' && !values.photoUrl.startsWith('http')) {
+        const response = await fetch(values.photoUrl);
+        const blob = await response.blob();
+        const file = new File([blob], 'profile.jpg', { type: 'image/jpeg' });
+        formDataToSend.append('userProfilePic', file);
+      }
+
+      formDataToSend.append('name', values.name);
+      formDataToSend.append('overviewDescription', values.overview);
+      selectedTopics.forEach((topic) => {
+        formDataToSend.append("expertise", topic);
+      });
+      formDataToSend.append('linkedInUrl', values.linkedIn);
+      formDataToSend.append('contact', values.contact);
+      formDataToSend.append('email', values.email);
+
+      try {
+        if (overviewData) {
+          await editOverview(formDataToSend).unwrap();
+        } else {
+          await createOverview(formDataToSend).unwrap();
+        }
+        setOpen(false);
+      } catch (error) {
+        console.error('Failed to save overview:', error);
+      }
+    },
+  });
+
+  
   
 
   return (
@@ -152,40 +171,46 @@ const checkedIcon = <CheckBoxIcon fontSize="small" />;
               className="shin bg-custom-effect p-2 w-[160px] sm:w-[180px] rounded-lg text-white font-bold hover:scale-105 transition-custom"
               onClick={() => setOpen(true)}
             >
-              {overviewData?.data ? 'Edit Overview' : 'Create Overview'}
-            </Button>
-            <Button 
-              className="shin bg-custom-effect p-2 w-[160px] sm:w-[180px] rounded-lg text-white font-bold hover:scale-105 transition-custom"
-              onClick={() => router.push(`/author-page/${overviewData.user}`)}
-            >
-             See Overview
+              {overviewData?  'Edit Overview' : 'Create Overview'}
             </Button>
           </div>
         </div>
       </div>
       <Dialog open={open} onClose={() => setOpen(false)}>
-        <DialogTitle>{overviewData?.data ? 'Edit Overview' : 'Create Overview'}</DialogTitle>
+        <DialogTitle>{overviewData?  'Edit Overview' : 'Create Overview'}</DialogTitle>
         <DialogContent>
           <TextField 
             label="Name" 
             fullWidth 
-            margin="dense" 
-            value={formData.name}
-            onChange={(e) => setFormData({...formData, name: e.target.value})}
+            margin="dense"
+            name="name"
+            value={formik.values.name}
+            onChange={formik.handleChange}
+            onBlur={formik.handleBlur}
+            error={formik.touched.name && Boolean(formik.errors.name)}
+            helperText={formik.touched.name && formik.errors.name}
           />
           <TextField 
             label="Email" 
             fullWidth 
-            margin="dense" 
-            value={formData.email}
-            onChange={(e) => setFormData({...formData, email: e.target.value})}
+            margin="dense"
+            name="email"
+            value={formik.values.email}
+            onChange={formik.handleChange}
+            onBlur={formik.handleBlur}
+            error={formik.touched.email && Boolean(formik.errors.email)}
+            helperText={formik.touched.email && formik.errors.email}
           />
           <TextField 
             label="Contact" 
             fullWidth 
             margin="dense"
-            value={formData.contact}
-            onChange={(e) => setFormData({...formData, contact: e.target.value})}
+            name="contact"
+            value={formik.values.contact}
+            onChange={formik.handleChange}
+            onBlur={formik.handleBlur}
+            error={formik.touched.contact && Boolean(formik.errors.contact)}
+            helperText={formik.touched.contact && formik.errors.contact}
           />
           <TextField
             label="Overview"
@@ -193,16 +218,24 @@ const checkedIcon = <CheckBoxIcon fontSize="small" />;
             margin="dense"
             multiline
             rows={4}
+            name="overview"
             inputProps={{ maxLength: 180 }}
-            value={formData.overview}
-            onChange={(e) => setFormData({...formData, overview: e.target.value})}
+            value={formik.values.overview}
+            onChange={formik.handleChange}
+            onBlur={formik.handleBlur}
+            error={formik.touched.overview && Boolean(formik.errors.overview)}
+            helperText={formik.touched.overview && formik.errors.overview}
           />
           <TextField 
             label="LinkedIn" 
             fullWidth 
             margin="dense"
-            value={formData.linkedIn}
-            onChange={(e) => setFormData({...formData, linkedIn: e.target.value})}
+            name="linkedIn"
+            value={formik.values.linkedIn}
+            onChange={formik.handleChange}
+            onBlur={formik.handleBlur}
+            error={formik.touched.linkedIn && Boolean(formik.errors.linkedIn)}
+            helperText={formik.touched.linkedIn && formik.errors.linkedIn}
           />
           <div className="flex flex-col py-3">
             <input
@@ -215,10 +248,7 @@ const checkedIcon = <CheckBoxIcon fontSize="small" />;
                 if (file) {
                   // Create a preview URL for the selected file
                   const previewUrl = URL.createObjectURL(file);
-                  setFormData({ 
-                    ...formData, 
-                    photoUrl: file 
-                  });
+                  formik.setFieldValue('photoUrl', file);
                 }
               }}
             />
@@ -227,11 +257,11 @@ const checkedIcon = <CheckBoxIcon fontSize="small" />;
                 Upload Image
               </Button>
             </label>
-            {formData.photoUrl && (
+            {formik.values.photoUrl && (
               <img
-                src={typeof formData.photoUrl === 'string' 
-                  ? formData.photoUrl 
-                  : URL.createObjectURL(formData.photoUrl)}
+                src={typeof formik.values.photoUrl === 'string' 
+                  ? formik.values.photoUrl 
+                  : URL.createObjectURL(formik.values.photoUrl)}
                 alt="Preview"
                 className="w-32 h-32 object-cover rounded-md mt-2"
               />
@@ -241,9 +271,9 @@ const checkedIcon = <CheckBoxIcon fontSize="small" />;
           <FormControl fullWidth>
             <Autocomplete
               multiple
+              defaultValue={[]}
               id="checkboxes-tags-demo"
               options={topics?.data || []}
-              defaultValue={[]}
               disableCloseOnSelect
               getOptionLabel={(option: any) => option?.topic}
               onChange={(event: any, value: any) => {
@@ -279,9 +309,9 @@ const checkedIcon = <CheckBoxIcon fontSize="small" />;
           <Button 
             variant="contained" 
             color="primary" 
-            onClick={handleSubmit}
+            onClick={() => formik.handleSubmit()}
           >
-            {overviewData?.data ? 'Update' : 'Submit'}
+            {overviewData ? 'Update' : 'Submit'}
           </Button>
         </DialogActions>
       </Dialog>

@@ -16,7 +16,7 @@ export default function page() {
             <BlogDashboard/>
             <div className='flex gap-20'>
             <BlogTable />
-            <button onClick={() => router.push('/blog/create')} className=" flex items-center justify-evenly shin bg-custom-effect p-2 w-[160px] sm:w-[180px] rounded-lg text-white font-bold hover:scale-105 transition-custom">
+            <button onClick={() => router.push('/blog/create')} className=" flex items-center justify-evenly shin bg-custom-effect p-2 w-[160px] h-[40px] sm:w-[180px] rounded-lg text-white font-bold hover:scale-105 transition-custom">
             <CreateIcon/> Write a Blog
             </button>
             </div>

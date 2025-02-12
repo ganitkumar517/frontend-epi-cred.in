@@ -13,6 +13,14 @@ import VisibilityIcon from '@mui/icons-material/Visibility';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
 import { useGetBlogsByUserQuery, useDeleteBlogByUserMutation } from '@/store/api/blogApi';
+import { useRouter } from 'next/navigation';
+import { useState } from 'react';
+import Dialog from '@mui/material/Dialog';
+import DialogActions from '@mui/material/DialogActions';
+import DialogContent from '@mui/material/DialogContent';
+import DialogContentText from '@mui/material/DialogContentText';
+import DialogTitle from '@mui/material/DialogTitle';
+import toast from "react-hot-toast";
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
     [`&.${tableCellClasses.head}`]: {
@@ -41,22 +49,52 @@ const StyledTableRow = styled(TableRow)(({ theme }) => ({
 }));
 
 interface BlogData {
+    title: string;
     _id: string;
-    blogTitle: string;
+  
    
 }
 
 const BlogTable: React.FC = () => {
+    const router = useRouter();
     const { data: blogs, isLoading, refetch } = useGetBlogsByUserQuery({});
-    const [deleteBlog] = useDeleteBlogByUserMutation({});
+    const [deleteBlog] = useDeleteBlogByUserMutation();
+    const [open, setOpen] = useState(false);
+    const [selectedBlogId, setSelectedBlogId] = useState<string | null>(null);
 
-    const handleDelete = async (blogId: string) => {
+    const handleClickOpen = (blogId: string) => {
+        setSelectedBlogId(blogId);
+        setOpen(true);
+    };
+
+    const handleClose = () => {
+        setOpen(false);
+        setSelectedBlogId(null);
+    };
+
+    const handleDelete = async () => {
+        if (!selectedBlogId) return;
         try {
-            await deleteBlog(blogId);
-            refetch(); 
+            await deleteBlog(selectedBlogId);
+            refetch();
+            toast.success("Blog deleted successfully!", {
+                style: {
+                    marginTop: "80px",
+                },
+            });
+            setOpen(false);
         } catch (error) {
             console.error('Error deleting blog:', error);
+            toast.error("Failed to delete blog. Please try again later.", {
+                style: {
+                    marginTop: "80px",
+                },
+            });
         }
+    };
+
+    const handleEdit = (blogId: string) => {
+        router.push(`/blog/edit/${blogId}`);
     };
 
     if (isLoading) {
@@ -64,45 +102,71 @@ const BlogTable: React.FC = () => {
     }
 
     return (
-        <TableContainer component={Paper} sx={{ width: 850 }}>
-            <Table aria-label="customized table">
-                <TableHead>
-                    <TableRow>
-                        <StyledTableCell className='!font-sarabun'>Blog Title</StyledTableCell>
-                        <StyledTableCell className='!font-sarabun'>View</StyledTableCell>
-                        <StyledTableCell className='!font-sarabun'>Edit</StyledTableCell>
-                        <StyledTableCell className='!font-sarabun'>Delete</StyledTableCell>
-                    </TableRow>
-                </TableHead>
-                <TableBody>
-                    {blogs?.data?.map((blog: BlogData) => (
-                        <StyledTableRow key={blog._id}>
-                            <StyledTableCell className='!font-sarabun'>{blog.blogTitle}</StyledTableCell>
-                            <StyledTableCell>
-                                <Button variant="contained" color="primary" size="small">
-                                    <VisibilityIcon />
-                                </Button>
-                            </StyledTableCell>
-                            <StyledTableCell>
-                                <Button variant="contained" color="secondary" size="small">
-                                    <EditIcon />
-                                </Button>
-                            </StyledTableCell>
-                            <StyledTableCell>
-                                <Button 
-                                    variant="contained" 
-                                    color="error" 
-                                    size="small"
-                                    onClick={() => handleDelete(blog._id)}
-                                >
-                                    <DeleteIcon />
-                                </Button>
-                            </StyledTableCell>
-                        </StyledTableRow>
-                    ))}
-                </TableBody>
-            </Table>
-        </TableContainer>
+        <>
+            <Dialog
+                open={open}
+                onClose={handleClose}
+            >
+                <DialogTitle>{"Confirm Deletion"}</DialogTitle>
+                <DialogContent>
+                    <DialogContentText>
+                        Are you sure you want to delete this blog?
+                    </DialogContentText>
+                </DialogContent>
+                <DialogActions>
+                    <Button onClick={handleClose} color="primary">
+                        No
+                    </Button>
+                    <Button onClick={handleDelete} color="primary" autoFocus>
+                        Yes
+                    </Button>
+                </DialogActions>
+            </Dialog>
+            <TableContainer component={Paper} sx={{ width: 850 }}>
+                <Table aria-label="customized table">
+                    <TableHead>
+                        <TableRow>
+                            <StyledTableCell className='!font-sarabun'>Blog Title</StyledTableCell>
+                            <StyledTableCell className='!font-sarabun'>View</StyledTableCell>
+                            <StyledTableCell className='!font-sarabun'>Edit</StyledTableCell>
+                            <StyledTableCell className='!font-sarabun'>Delete</StyledTableCell>
+                        </TableRow>
+                    </TableHead>
+                    <TableBody>
+                        {blogs?.data?.map((blog: BlogData) => (
+                            <StyledTableRow key={blog._id}>
+                                <StyledTableCell className='!font-sarabun'>{blog.title}</StyledTableCell>
+                                <StyledTableCell>
+                                    <Button variant="contained" color="primary" size="small" onClick={() => router.push(`/blog/${blog._id}`)}>
+                                        <VisibilityIcon />
+                                    </Button>
+                                </StyledTableCell>
+                                <StyledTableCell>
+                                    <Button 
+                                        variant="contained" 
+                                        color="secondary" 
+                                        size="small"
+                                        onClick={() => handleEdit(blog._id)}
+                                    >
+                                        <EditIcon />
+                                    </Button>
+                                </StyledTableCell>
+                                <StyledTableCell>
+                                    <Button 
+                                        variant="contained" 
+                                        color="error" 
+                                        size="small"
+                                        onClick={() => handleClickOpen(blog._id)}
+                                    >
+                                        <DeleteIcon />
+                                    </Button>
+                                </StyledTableCell>
+                            </StyledTableRow>
+                        ))}
+                    </TableBody>
+                </Table>
+            </TableContainer>
+        </>
     );
 };
 

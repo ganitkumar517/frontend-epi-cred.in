@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useRouter } from "next/navigation";
-import React, { useState } from "react";
+import { useParams, useRouter } from "next/navigation";
+import React, { useState, useEffect } from "react";
 import blogImage from "/public/blog/create-blog-image.svg";
 import { Formik, Form, Field, FormikHelpers } from "formik";
 import "react-quill/dist/quill.snow.css";
@@ -13,6 +13,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import {
   useEditBlogMutation,
   useGetAllTopicQuery,
+  useGetBlogByTopicMutation,
 } from "@/store/api/blogApi";
 import Nav from "@/components/common/Nav";
 import Footer from "@/components/common/Footer";
@@ -84,11 +85,11 @@ const validationSchema = Yup.object().shape({
 const CreateBlog: React.FC = () => {
   const router = useRouter();
   const [editBlog, { isLoading }] = useEditBlogMutation();
+  const [getBlogByTopic] = useGetBlogByTopicMutation();
   const { data: topics } = useGetAllTopicQuery(null);
   const [blogContent, setBlogContent] = useState<string>("");
   const [blogCode, setBlogCode] = useState<string>("");
-
-  const initialValues: FormValues = {
+  const [initialBlogData, setInitialBlogData] = useState<FormValues>({
     blogTitle: "",
     slug: "",
     desc: "",
@@ -98,13 +99,47 @@ const CreateBlog: React.FC = () => {
     mobile: "",
     topics: [],
     readTime: "",
-  };
+  });
+
+  useEffect(() => {
+    const fetchBlogData = async () => {
+      const searchParams = new URLSearchParams(window.location.search);
+      const blogId = searchParams.get('id');
+      const {edit}= useParams();
+      if (edit) {
+        try {
+          const blogData = await getBlogByTopic(edit).unwrap();
+          setInitialBlogData({
+            blogTitle: blogData.title,
+            slug: blogData.slug_url,
+            desc: blogData.summary,
+            thumbnail: null,
+            name: blogData.userName,
+            email: blogData.email,
+            mobile: blogData.phoneNumber,
+            topics: blogData.blogTopic,
+            readTime: blogData.readTime,
+          });
+          setBlogContent(blogData.content);
+          setBlogCode(blogData.metaData);
+        } catch (error) {
+          toast.error("Failed to fetch blog data", {
+            style: { marginTop: "80px" },
+          });
+        }
+      }
+    };
+
+    fetchBlogData();
+  }, [getBlogByTopic]);
+
+  const initialValues = initialBlogData;
 
   const onSubmit = async (
     values: FormValues,
     { setSubmitting }: FormikHelpers<FormValues>
   ) => {
-   if (blogContent === "<p><br></p>") {
+    if (blogContent === "<p><br></p>") {
       toast.error("Blog content is required", {
         style: {
           marginTop: "80px",
@@ -129,11 +164,21 @@ const CreateBlog: React.FC = () => {
       setSubmitting(false);
       return;
     } else {
+      const searchParams = new URLSearchParams(window.location.search);
+      const blogId = searchParams.get('id');
+      const {edit}= useParams();
+      if (!edit) {
+        toast.error("Blog ID is missing");
+        setSubmitting(false);
+        return;
+      }
+
       const formData = new FormData();
+      formData.append("blogId", edit);
       formData.append("title", values.blogTitle);
-      formData.append("slug", values.slug);
+      formData.append("slug_url", values.slug);
       formData.append("content", blogContent);
-      formData.append("code", blogCode);
+      formData.append("metaData", blogCode);
       formData.append("summary", values.desc);
       if (values.thumbnail) {
         formData.append("thumbnailImage", values.thumbnail);
@@ -150,7 +195,7 @@ const CreateBlog: React.FC = () => {
 
       try {
         await editBlog(formData).unwrap();
-        toast.success("Blog edit successfully!", {
+        toast.success("Blog updated successfully!", {
           style: {
             marginTop: "80px",
           },
@@ -159,7 +204,7 @@ const CreateBlog: React.FC = () => {
         // Handle success (e.g., show a success message, redirect)
         router.push("/blog");
       } catch (error) {
-        toast.error("Failed to edit blog. Please try again later.", {
+        toast.error("Failed to update blog. Please try again later.", {
           style: {
             marginTop: "80px",
           },

@@ -21,27 +21,31 @@ import toast from "react-hot-toast";
 import CheckBoxOutlineBlankIcon from "@mui/icons-material/CheckBoxOutlineBlank";
 import CheckBoxIcon from "@mui/icons-material/CheckBox";
 import '../../[blogId]/style.css'
-const FroalaEditorComponent = dynamic(() => import("react-froala-wysiwyg"), {
-  ssr: false,
-});
+const FroalaEditorComponent = dynamic(
+  async () => {
+    // Import Froala styles and plugins only on client side
+    await import("froala-editor/css/froala_style.min.css");
+    await import("froala-editor/css/froala_editor.pkgd.min.css");
+    await import("froala-editor/js/plugins/image.min.js");
+    await import("froala-editor/js/plugins/table.min.js");
+    await import("froala-editor/js/plugins/emoticons.min.js");
+    await import("froala-editor/js/plugins/link.min.js");
+    await import("froala-editor/js/plugins/align.min.js");
+    await import("froala-editor/js/plugins/lists.min.js");
+    await import("froala-editor/js/plugins/colors.min.js");
+    await import("froala-editor/js/plugins/video.min.js");
+    await import("froala-editor/js/plugins/code_view.min.js");
+    await import("froala-editor/js/plugins/fullscreen.min.js");
+    await import("froala-editor/js/plugins/char_counter.min.js");
+    await import("froala-editor/js/plugins/paragraph_format.min.js");
 
-// Import Froala CSS & Plugins
-import "froala-editor/css/froala_style.min.css";
-import "froala-editor/css/froala_editor.pkgd.min.css";
-import "froala-editor/js/plugins/image.min.js";
-import "froala-editor/js/plugins/table.min.js";
-import "froala-editor/js/plugins/emoticons.min.js";
-import "froala-editor/js/plugins/link.min.js";
-import "froala-editor/js/plugins/align.min.js";
-import "froala-editor/js/plugins/lists.min.js";
-import "froala-editor/js/plugins/colors.min.js";
-import "froala-editor/js/plugins/video.min.js";
-import "froala-editor/js/plugins/code_view.min.js";
-import "froala-editor/js/plugins/fullscreen.min.js";
-import "froala-editor/js/plugins/char_counter.min.js";
-import "froala-editor/js/plugins/paragraph_format.min.js";
-
-
+    return import("react-froala-wysiwyg");
+  },
+  {
+    ssr: false,
+    loading: () => <p>Loading editor...</p>
+  }
+);
 const icon = <CheckBoxOutlineBlankIcon fontSize="small" />;
 const checkedIcon = <CheckBoxIcon fontSize="small" />;
 
@@ -156,8 +160,8 @@ const CreateBlog: React.FC = () => {
       formData.append("userName", values.name);
       formData.append("email", values.email);
       formData.append("phoneNumber", values.mobile);
-      values.topics.forEach((topic) => {
-        formData.append("blogTopic", topic);
+      values.topics.forEach((topic: any) => {
+        formData.append("blogTopic", topic._id);
       });
       formData.append("readTime", values.readTime);
 
@@ -188,22 +192,22 @@ const CreateBlog: React.FC = () => {
     const fetchBlogData = async () => {
       const response = await getBlogById({ blogId: params.edit as string });
       const blog = response.data.data;
-      
+      console.log(blog.topic, 'this is data')
       setInitialBlogData({
         blogTitle: blog.title,
         slug: blog.slug_url,
         desc: blog.summary,
-        thumbnail: null,
+        thumbnail: blog.thumbnail_url,
         name: blog.userName,
         email: blog.email,
         mobile: blog.phoneNumber,
-        topics: blog.topic.map((t: any) => t._id),
+        topics: blog.topic.map((t: any) => ({ _id: t._id, topic: t.topic })),
         readTime: blog.readTime
       });
-      
+
       setBlogContent(blog.content);
       setBlogCode(blog.metaData);
-      
+
       if (blog.thumbnail_url) {
         setThumbnailFile({
           url: blog.thumbnail_url,
@@ -213,7 +217,10 @@ const CreateBlog: React.FC = () => {
     };
     fetchBlogData();
   }, []);
-  console.log(initialBlogData, "initialBlogData");
+
+  if (isLoadingBlog) {
+    return <div>loading...</div>
+  }
   return (
     <Nav>
       <div id='blog-detail' className="home-page">
@@ -348,6 +355,7 @@ const CreateBlog: React.FC = () => {
                     <FormControl fullWidth>
                       <Autocomplete
                         multiple
+                        value={values.topics}
                         id="checkboxes-tags-demo"
                         options={topics?.data || []}
                         defaultValue={[]}
@@ -356,13 +364,14 @@ const CreateBlog: React.FC = () => {
                         onChange={(event: any, value: any) =>
                           setFieldValue(
                             "topics",
-                            value.map((v: any) => v?._id)
+                            value.map((v: any) => ({ _id: v?._id, topic: v.topic }))
                           )
                         }
                         sx={{
                           borderRadius: "16px",
                         }}
                         renderOption={(props, option, { selected }) => {
+                          console.log(props, option, selected, 'sel.ectbar')
                           return (
                             <li {...props} key={option?._id || option?.topic}>
                               <Checkbox

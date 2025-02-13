@@ -4,7 +4,7 @@ import { Box, Grid, TextField, FormControl, Select, MenuItem } from '@mui/materi
 import { useParams, useRouter } from 'next/navigation'
 import React, { useEffect, useRef, useState } from 'react'
 import { tableOfContents } from '../constant'
-import {  useGetOverviewDataQuery } from "@/store/api/blogApi";
+import { useGetOverviewDataQuery } from "@/store/api/blogApi";
 import NavBreadcrumbs from '../NavBreadCrumbs'
 import RelatedBlog from '../RelatedBlog'
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
@@ -50,7 +50,7 @@ const ViewBlog = () => {
     const [contentWithIds, setContentWithIds] = useState<string>("");
     const [loading, setLoading] = useState(true);
     const router = useRouter();
-     const { data: overviewData, isLoading } = useGetOverviewDataQuery(null);
+    const { data: overviewData, isLoading } = useGetOverviewDataQuery(null);
 
     useEffect(() => {
         (async () => {
@@ -173,7 +173,7 @@ const ViewBlog = () => {
                                         <AccessTimeIcon fontSize='small' className='text-secondary-50' />
                                         {blog?.readTime + " min"}
                                     </div>
-                                    <div className='text-[#6941C6] flex items-center gap-1 cursor-pointer' onClick={() => router.push(`/author-page/${overviewData.user}`)}>
+                                    <div className='text-[#6941C6] flex items-center gap-1 cursor-pointer' onClick={() => router.push(`/writer-page/${overviewData.user}`)}>
                                         <DescriptionIcon fontSize='small' className='text-secondary-50' />
                                         {"Written by: " + blog?.userName.split(' ')[0]}
                                     </div>

@@ -19,6 +19,7 @@ import Footer from "@/components/common/Footer";
 import toast from "react-hot-toast";
 import CheckBoxOutlineBlankIcon from "@mui/icons-material/CheckBoxOutlineBlank";
 import CheckBoxIcon from "@mui/icons-material/CheckBox";
+import '../[blogId]/style.css'
 
 const FroalaEditorComponent = dynamic(() => import("react-froala-wysiwyg"), {
   ssr: false,
@@ -38,6 +39,7 @@ import "froala-editor/js/plugins/video.min.js";
 import "froala-editor/js/plugins/code_view.min.js";
 import "froala-editor/js/plugins/fullscreen.min.js";
 import "froala-editor/js/plugins/char_counter.min.js";
+import "froala-editor/js/plugins/paragraph_format.min.js";
 
 const icon = <CheckBoxOutlineBlankIcon fontSize="small" />;
 const checkedIcon = <CheckBoxIcon fontSize="small" />;
@@ -173,7 +175,7 @@ const CreateBlog: React.FC = () => {
   };
   return (
     <Nav>
-      <div className="home-page">
+      <div id='blog-detail' className="home-page">
         <div
           style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}
           className="flex justify-between flex-col-reverse md:flex-row"
@@ -339,7 +341,7 @@ const CreateBlog: React.FC = () => {
                     )}
                   </div>
 
-                  <div
+                  <div 
                     className="rounded-2xl p-8 h-[400px]"
                     style={{ boxShadow: "0px 4px 32px 0px #4479CE29" }}
                   >
@@ -365,9 +367,11 @@ const CreateBlog: React.FC = () => {
                             "video",
                             "codeView",
                             "fullscreen",
-                            "charCounter",
+                            "charCounter", 
+                            "paragraphFormat",
                           ],
                           toolbarButtons: [
+                            "paragraphFormat",
                             "bold",
                             "italic",
                             "underline",
@@ -384,6 +388,13 @@ const CreateBlog: React.FC = () => {
                             "html",
                             "fullscreen",
                           ],
+                          paragraphFormat: {
+                            N: 'Normal',
+                            H1: 'Heading 1',
+                            H2: 'Heading 2',
+                            H3: 'Heading 3',
+                            H4: 'Heading 4',
+                          },
                           imageAllowedTypes: ["jpeg", "jpg", "png", "gif", "svg", "webp"],
                           imageUploadURL: "https://api.epicred.in/api/v1/blog/upload-image", // Your backend API
                           imageUploadMethod: "POST", // Ensures a POST request

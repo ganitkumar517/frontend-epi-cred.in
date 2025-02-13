@@ -47,14 +47,7 @@ export default function BlogDashboard() {
   const icon = <CheckBoxOutlineBlankIcon fontSize="small" />;
 const checkedIcon = <CheckBoxIcon fontSize="small" />;
 
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    contact: "",
-    overview: "",
-    linkedIn: "",
-    photoUrl: "" as string | File,
-  });
+ 
   
   const { data: overviewData, isLoading } = useGetOverviewDataQuery(null);
   const [createOverview] = useCreateOverviewMutation();
@@ -113,7 +106,7 @@ const checkedIcon = <CheckBoxIcon fontSize="small" />;
         formDataToSend.append('overviewId', overviewData._id);
       }
 
-      if (values.photoUrl instanceof File) {
+      if (values.photoUrl && typeof values.photoUrl === 'object' && 'name' in values.photoUrl) {
         formDataToSend.append('userProfilePic', values.photoUrl);
       } else if (typeof values.photoUrl === 'string' && !values.photoUrl.startsWith('http')) {
         const response = await fetch(values.photoUrl);

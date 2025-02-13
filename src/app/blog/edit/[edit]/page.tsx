@@ -84,6 +84,7 @@ const validationSchema = Yup.object().shape({
 
 const CreateBlog: React.FC = () => {
   const router = useRouter();
+  const params = useParams();
   const [editBlog, { isLoading }] = useEditBlogMutation();
   const [getBlogByTopic] = useGetBlogByTopicMutation();
   const { data: topics } = useGetAllTopicQuery(null);
@@ -101,37 +102,6 @@ const CreateBlog: React.FC = () => {
     readTime: "",
   });
 
-  useEffect(() => {
-    const fetchBlogData = async () => {
-      const searchParams = new URLSearchParams(window.location.search);
-      const blogId = searchParams.get('id');
-      const {edit}= useParams();
-      if (edit) {
-        try {
-          const blogData = await getBlogByTopic(edit).unwrap();
-          setInitialBlogData({
-            blogTitle: blogData.title,
-            slug: blogData.slug_url,
-            desc: blogData.summary,
-            thumbnail: null,
-            name: blogData.userName,
-            email: blogData.email,
-            mobile: blogData.phoneNumber,
-            topics: blogData.blogTopic,
-            readTime: blogData.readTime,
-          });
-          setBlogContent(blogData.content);
-          setBlogCode(blogData.metaData);
-        } catch (error) {
-          toast.error("Failed to fetch blog data", {
-            style: { marginTop: "80px" },
-          });
-        }
-      }
-    };
-
-    fetchBlogData();
-  }, [getBlogByTopic]);
 
   const initialValues = initialBlogData;
 
@@ -164,17 +134,14 @@ const CreateBlog: React.FC = () => {
       setSubmitting(false);
       return;
     } else {
-      const searchParams = new URLSearchParams(window.location.search);
-      const blogId = searchParams.get('id');
-      const {edit}= useParams();
-      if (!edit) {
+      if (!params?.edit) {
         toast.error("Blog ID is missing");
         setSubmitting(false);
         return;
       }
 
       const formData = new FormData();
-      formData.append("blogId", edit);
+      formData.append("blogId", params.edit as string);
       formData.append("title", values.blogTitle);
       formData.append("slug_url", values.slug);
       formData.append("content", blogContent);
@@ -201,7 +168,6 @@ const CreateBlog: React.FC = () => {
           },
         });
 
-        // Handle success (e.g., show a success message, redirect)
         router.push("/blog");
       } catch (error) {
         toast.error("Failed to update blog. Please try again later.", {
@@ -209,7 +175,6 @@ const CreateBlog: React.FC = () => {
             marginTop: "80px",
           },
         });
-        // Handle error (e.g., show an error message)
         console.error("Failed to create blog:", error);
       } finally {
         setSubmitting(false);

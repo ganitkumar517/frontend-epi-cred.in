@@ -13,7 +13,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import {
   useEditBlogMutation,
   useGetAllTopicQuery,
-  useGetBlogByTopicMutation,
+  useGetBlogByIdMutation,
 } from "@/store/api/blogApi";
 import Nav from "@/components/common/Nav";
 import Footer from "@/components/common/Footer";
@@ -88,10 +88,10 @@ const CreateBlog: React.FC = () => {
   const router = useRouter();
   const params = useParams();
   const [editBlog, { isLoading }] = useEditBlogMutation();
-  const [getBlogByTopic] = useGetBlogByTopicMutation();
   const { data: topics } = useGetAllTopicQuery(null);
   const [blogContent, setBlogContent] = useState<string>("");
   const [blogCode, setBlogCode] = useState<string>("");
+  const [getBlogById, { isLoading: isLoadingBlog }] = useGetBlogByIdMutation();
   const [initialBlogData, setInitialBlogData] = useState<FormValues>({
     blogTitle: "",
     slug: "",
@@ -103,6 +103,7 @@ const CreateBlog: React.FC = () => {
     topics: [],
     readTime: "",
   });
+  const [thumbnailFile, setThumbnailFile] = useState<{ url: string; name: string } | null>(null);
 
 
   const initialValues = initialBlogData;
@@ -183,9 +184,39 @@ const CreateBlog: React.FC = () => {
       }
     }
   };
+  useEffect(() => {
+    const fetchBlogData = async () => {
+      const response = await getBlogById({ blogId: params.edit as string });
+      const blog = response.data.data;
+      
+      setInitialBlogData({
+        blogTitle: blog.title,
+        slug: blog.slug_url,
+        desc: blog.summary,
+        thumbnail: null,
+        name: blog.userName,
+        email: blog.email,
+        mobile: blog.phoneNumber,
+        topics: blog.topic.map((t: any) => t._id),
+        readTime: blog.readTime
+      });
+      
+      setBlogContent(blog.content);
+      setBlogCode(blog.metaData);
+      
+      if (blog.thumbnail_url) {
+        setThumbnailFile({
+          url: blog.thumbnail_url,
+          name: blog.thumbnail_url.split('/').pop() || 'thumbnail'
+        });
+      }
+    };
+    fetchBlogData();
+  }, []);
+  console.log(initialBlogData, "initialBlogData");
   return (
     <Nav>
-      <div className="home-page">
+      <div id='blog-detail' className="home-page">
         <div
           style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}
           className="flex justify-between flex-col-reverse md:flex-row"
@@ -210,6 +241,7 @@ const CreateBlog: React.FC = () => {
           <Formik
             initialValues={initialValues}
             validationSchema={validationSchema}
+            enableReinitialize={true}
             onSubmit={onSubmit}
           >
             {({ setFieldValue, values, errors, touched, isSubmitting }) => (
@@ -270,12 +302,16 @@ const CreateBlog: React.FC = () => {
                     <label className="text-[#02347D] font-bold mb-1">
                       Blog Thumbnail
                     </label>
-                    {!values.thumbnail ? (
+                    {!thumbnailFile ? (
                       <div>
                         <DragAndDropFileUpload
                           onChange={(e: any) => {
                             if (e.target.files) {
                               setFieldValue("thumbnail", e.target.files[0]);
+                              setThumbnailFile({
+                                url: URL.createObjectURL(e.target.files[0]),
+                                name: e.target.files[0].name
+                              });
                             }
                           }}
                           type={"image/*"}
@@ -289,8 +325,13 @@ const CreateBlog: React.FC = () => {
                       </div>
                     ) : (
                       <div className="h-16 w-full rounded-xl border border-neutral-200 mb-6 flex items-center justify-between px-4 text-[#3A3A3A]">
-                        {values.thumbnail.name}
-                        <div onClick={() => setFieldValue("thumbnail", null)}>
+                        <a href={thumbnailFile.url} target="_blank" rel="noopener noreferrer">
+                          {thumbnailFile.name}
+                        </a>
+                        <div onClick={() => {
+                          setThumbnailFile(null);
+                          setFieldValue("thumbnail", null);
+                        }}>
                           <CloseIcon className="cursor-pointer" />
                         </div>
                       </div>

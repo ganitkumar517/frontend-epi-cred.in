@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { countries } from '../../constants/homeConstant';
 import AliceCarousel from 'react-alice-carousel';
 import 'react-alice-carousel/lib/alice-carousel.css';
-import ClaimFormDialog from '../explore-more/ClaimFormDialog';
+import ClaimFormCountry from '../common/ClaimFormCountry';
 
 export default function DreamDestination() {
     interface Country {
@@ -86,7 +86,8 @@ export default function DreamDestination() {
             </div>
 
             {/* Claim Form Dialog */}
-            <ClaimFormDialog
+            <ClaimFormCountry
+                country={selectedCountry || ''}
                 isShow={isDialogOpen}
                 onClose={handleFormClose}
                 prize="Country Explore"

@@ -21,25 +21,31 @@ import CheckBoxOutlineBlankIcon from "@mui/icons-material/CheckBoxOutlineBlank";
 import CheckBoxIcon from "@mui/icons-material/CheckBox";
 import '../[blogId]/style.css'
 
-const FroalaEditorComponent = dynamic(() => import("react-froala-wysiwyg"), {
-  ssr: false,
-});
-
-
-import "froala-editor/css/froala_style.min.css";
-import "froala-editor/css/froala_editor.pkgd.min.css";
-import "froala-editor/js/plugins/image.min.js";
-import "froala-editor/js/plugins/table.min.js";
-import "froala-editor/js/plugins/emoticons.min.js";
-import "froala-editor/js/plugins/link.min.js";
-import "froala-editor/js/plugins/align.min.js";
-import "froala-editor/js/plugins/lists.min.js";
-import "froala-editor/js/plugins/colors.min.js";
-import "froala-editor/js/plugins/video.min.js";
-import "froala-editor/js/plugins/code_view.min.js";
-import "froala-editor/js/plugins/fullscreen.min.js";
-import "froala-editor/js/plugins/char_counter.min.js";
-import "froala-editor/js/plugins/paragraph_format.min.js";
+const FroalaEditorComponent = dynamic(
+  async () => {
+    // Import Froala styles and plugins only on client side
+    await import("froala-editor/css/froala_style.min.css");
+    await import("froala-editor/css/froala_editor.pkgd.min.css");
+    await import("froala-editor/js/plugins/image.min.js");
+    await import("froala-editor/js/plugins/table.min.js");
+    await import("froala-editor/js/plugins/emoticons.min.js");
+    await import("froala-editor/js/plugins/link.min.js");
+    await import("froala-editor/js/plugins/align.min.js");
+    await import("froala-editor/js/plugins/lists.min.js");
+    await import("froala-editor/js/plugins/colors.min.js");
+    await import("froala-editor/js/plugins/video.min.js");
+    await import("froala-editor/js/plugins/code_view.min.js");
+    await import("froala-editor/js/plugins/fullscreen.min.js");
+    await import("froala-editor/js/plugins/char_counter.min.js");
+    await import("froala-editor/js/plugins/paragraph_format.min.js");
+    
+    return import("react-froala-wysiwyg");
+  },
+  {
+    ssr: false,
+    loading: () => <p>Loading editor...</p>
+  }
+);
 
 const icon = <CheckBoxOutlineBlankIcon fontSize="small" />;
 const checkedIcon = <CheckBoxIcon fontSize="small" />;

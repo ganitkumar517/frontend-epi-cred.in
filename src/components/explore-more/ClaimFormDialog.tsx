@@ -82,7 +82,7 @@ const ClaimFormDialog = ({
         });
         handleClose(true);
         resetForm();
-        router.push("/success");
+       window.open('/success','_blank')
       } catch (error) {
         toast.error("Failed to submit the form.", {
           style: { marginTop: "80px" },

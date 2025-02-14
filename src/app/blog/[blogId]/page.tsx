@@ -29,12 +29,10 @@ const tools = [
     'SOP Generator',
     'EMI Calculator',
     'Health Insurance Comparison',
-    'Tool 5',
-    'Tool 6',
-    'Tool 7',
-    'Tool 8',
-    'Tool 9',
-    'Tool 10'
+    'Compare Loan',
+    'GPA Calculator',
+    'ROI Calculator',
+    'Weather Abroad'
 ]
 
 interface ShareUrls {

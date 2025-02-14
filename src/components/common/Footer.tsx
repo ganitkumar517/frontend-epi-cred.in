@@ -36,7 +36,7 @@ const Footer = () => {
           <div className="flex justify-center md:justify-start mb-6">
             <Image src={FooterLogo} alt="Footer Logo" width={100} height={100} className=" w-auto h-auto" />
           </div>
-          <div className="bg-white rounded-2xl w-full sm:w-[350px] md:mt-14 h-36 my-10 flex border p-6  " style={{ boxShadow: "0px 4px 4px 0px #0000001F" }}>
+          <div className="bg-white rounded-2xl w-full md:w-[350px] md:mt-14 h-36 my-10 flex border p-6  " style={{ boxShadow: "0px 4px 4px 0px #0000001F" }}>
             <div className="flex flex-col justify-between h-full">
               <p className="text-xs !font-sarabun">
                 Know more about our loan options. Book a free counselling session

@@ -249,7 +249,7 @@ export default function Services() {
           </ HandleOnClick>
         </div>
       </div>
-      <div className='xl:hidden lg:hidden sm:hidden !text-sm scale-[85%]'>
+      <div className='xl:hidden lg:hidden md:hidden !text-sm scale-[85%]'>
         <div className="grid grid-cols-2 gap-5  ">
           <HandleOnClick route="Abroad Education Loan">
             <div className="rounded-2xl    relative h-[200px] max-w-[180px] py-6 px-10 hover:scale-105 transition-custom hover:shadow-large" style={{ background: 'linear-gradient(180deg, #B568C8 0%, #7D271B 100%)' }}>
@@ -284,7 +284,7 @@ export default function Services() {
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-between items-center h-full flex-col gap-7">
                   <Image className=' ' width={80} height={80} alt='serviceIcons' src={BlockAccountIcon} />
-                  <p className="font-bold text-xl   text-[#3A3A3A] text-center">
+                  <p className="font-bold    text-[#3A3A3A] text-center">
                     Block Account (Germany)
                   </p>
                 </div>
@@ -297,7 +297,7 @@ export default function Services() {
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-between items-center h-full flex-col gap-7">
                   <Image className=' ' width={80} height={80} alt='serviceIcons' src={Bank_AccountIcon} />
-                  <p className="font-bold text-xl  text-[#3A3A3A] text-center">
+                  <p className="font-bold   text-[#3A3A3A] text-center">
                     Bank Account
                   </p>
                 </div>

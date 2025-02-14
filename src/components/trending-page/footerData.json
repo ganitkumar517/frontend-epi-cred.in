@@ -4,94 +4,34 @@
         { "name": "About Us", "link": "/about-us" }
     ],
     "services": [
-        { "name": "Abroad Education Loan", "link": "/services/abroad-education-loan" },
-        { "name": "Scholarships", "link": "/services/scholarships" },
-        { "name": "Domestic Education Loan", "link": "/services/domestic-education-loan" },
-        { "name": "Credit Card", "link": "/services/credit-card" },
-        { "name": "Forex Card", "link": "/services/forex-card" },
-        { "name": "Health Insurance", "link": "/services/health-insurance" },
-        { "name": "Travel Insurance", "link": "/services/travel-insurance" },
-        { "name": "Sim Card", "link": "/services/sim-card" },
-        { "name": "Refinancing", "link": "/services/refinancing" },
-        { "name": "GIC", "link": "/services/gic" },
-        { "name": "Block Account", "link": "/services/block-account" },
-        { "name": "Bank Account", "link": "/services/bank-account" }
+        
     ],
     "academicTools": [
-        { "name": "GPA Calculator", "link": "gpa-calculator" },
-        { "name": "SOP Generator", "link": "sop-generator" }
+       
     ],
     "loanTools": [
-        { "name": "Education Loan Eligibility Checker", "link": "education-loan-eligibility-checker" },
-        { "name": "Education Loan EMI Calculator", "link": "education-loan-emi-calculator" },
-        { "name": "Interest Calculator", "link": "interest-calculator" },
-        { "name": "Loan Repayment Calculator", "link": "loan-repayment-calculator" },
-        { "name": "Bank Comparison Tool", "link": "/bank-comparison-tool" },
-        { "name": "Compare Loan Offers", "link": "compare-loan-offers" }
+       
     ],
     "travelAndInsuranceTools": [
-        { "name": "Student Packing List", "link": "student-packing-list" },
-        { "name": "Health Insurance Compare", "link": "health-insurance-compare" }
+       
     ],
     "financialPlanningTools": [
-        { "name": "Cost of Studying Abroad", "link": "cost-of-studying-abroad" },
-        { "name": "Living Calculator", "link": "living-calculator" },
-        { "name": "ROI Calculator", "link": "roi-calculator" },
-        { "name": "Estimate Future Earnings", "link": "estimate-future-earnings" }
+       
     ],
     "utilitiesTools": [
-        { "name": "Currency Converter", "link": "currency-converter" },
-        { "name": "Time Zone Converter", "link": "time-zone-converter" },
-        { "name": "Weather Abroad", "link": "weather-abroad" },
-        { "name": "Budget Calculator", "link": "budget-calculator" }
+        
     ],
     "loanPartners": [
-        { "name": "Avanse Education Loan", "link": "/bank/avanse-education-loan" },
-        { "name": "Incred Education Loan", "link": "/bank/incred-education-loan" },
-        { "name": "HDFC Credila Education Loan", "link": "/bank/hdfc-credila-education-loan" },
-        { "name": "Auxilo Education Loan", "link": "/bank/auxilo-education-loan" },
-        { "name": "ICICI Bank Study Abroad Loan", "link": "/bank/icici-bank-study-abroad-loan" },
-        { "name": "Prodigy Finance Education Loan", "link": "/bank/prodigy-finance-education-loan" },
-        { "name": "IDFC Education Loan", "link": "/bank/idfc-education-loan" },
-        { "name": "Union Bank Of India Education Loan", "link": "/bank/union-bank-of-india-education-loan" }
+      
     ],
     "scholarships": [
-        { "name": "Chevening Scholarship", "link": "services/scholarships/chevening-scholarship" },
-        { "name": "Eramus Mundus Scholarship", "link": "services/scholarships/erasmus-mundus-scholarship" },
-        { "name": "Rhode Scholarships", "link": "services/scholarships/rhode-scholarships" },
-        { "name": "Inlaks Scholarship", "link": "services/scholarships/inlaks-scholarship" },
-        { "name": "DAAD Scholarships Germany", "link": "services/scholarships/daad-scholarships-germany" },
-        { "name": "JN Tata Endowment Scholarship", "link": "services/scholarships/jn-tata-endowment-scholarship" },
-        { "name": "Gates Cambridge Scholarship", "link": "services/scholarships/gates-cambridge-scholarship" },
-        { "name": "Narotam Sekhsaria Scholarship", "link": "services/scholarships/narotam-sekhsaria-scholarship" },
-        { "name": "Felix Scholarship", "link": "services/scholarships/felix-scholarship" },
-        { "name": "Aga Khan Foundation Scholarship", "link": "services/scholarships/aga-khan-foundation-scholarship" },
-        {"name": "Fulbright Scholarship", "link": "services/scholarships/fulbright-scholarship" }
+       
     ],
     "destinations": [
-        { "name": "US Student Loans", "link": "country-page/us-student-loans" },
-        { "name": "Student Loan UK", "link": "country-page/student-loan-uk" },
-        { "name": "Student Loan Germany", "link": "country-page/student-loan-germany" },
-        { "name": "Student Loan Australia", "link": "country-page/student-loan-australia" },
-        { "name": "Student Loan France", "link": "country-page/student-loan-france" },
-        { "name": "Education Loan for Ireland", "link": "country-page/education-loan-for-ireland" },
-        { "name": "Student Loan Canada", "link": "country-page/student-loan-canada" },
-        { "name": "Education Loan New Zealand", "link": "country-page/education-loan-new-zealand" }
+        
     ],
     "courses": [
-        { "name": "Education Loan for Pilot Training", "link": "/courses/education-loan-pilot-training" },
-        { "name": "Education Loan for BCA", "link": "/courses/education-loan-bca" },
-        { "name": "Education Loan for Hotel Management", "link": "/courses/education-loan-hotel-management" },
-        { "name": "Education Loan for BDS", "link": "/courses/education-loan-bds" },
-        { "name": "Education Loan for BDA", "link": "/courses/education-loan-bda" },
-        { "name": "Education Loan for MBBS", "link": "/courses/education-loan-mbbs" },
-        { "name": "Education Loan for MBA", "link": "/courses/education-loan-mba" },
-        { "name": "Education Loan for BTech", "link": "/courses/education-loan-btech" },
-        { "name": "Education Loan for Bsc Nursing", "link": "/courses/education-loan-bsc-nursing" },
-        { "name": "Education Loan for CA", "link": "/courses/education-loan-ca" },
-        { "name": "Education Loan for UG/Bachelors/Diploma", "link": "/courses/education-loan-ug-bachelors-diploma" },
-        { "name": "Education Loan for PG/Masters/MBA", "link": "/courses/education-loan-pg-masters-mba" },
-        { "name": "Education Loan for PG Diploma", "link": "/courses/education-loan-pg-diploma" }
+       
     ],
     "contact": {
         "email": "info@epicred.in",

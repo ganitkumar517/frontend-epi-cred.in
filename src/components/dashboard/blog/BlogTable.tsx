@@ -51,8 +51,8 @@ const StyledTableRow = styled(TableRow)(({ theme }) => ({
 interface BlogData {
     title: string;
     _id: string;
-  
-   
+
+
 }
 
 const BlogTable: React.FC = () => {
@@ -126,6 +126,7 @@ const BlogTable: React.FC = () => {
                 <Table aria-label="customized table">
                     <TableHead>
                         <TableRow>
+                            <StyledTableCell className='!font-sarabun'>Sr No.</StyledTableCell>
                             <StyledTableCell className='!font-sarabun'>Blog Title</StyledTableCell>
                             <StyledTableCell className='!font-sarabun'>View</StyledTableCell>
                             <StyledTableCell className='!font-sarabun'>Edit</StyledTableCell>
@@ -133,8 +134,9 @@ const BlogTable: React.FC = () => {
                         </TableRow>
                     </TableHead>
                     <TableBody>
-                        {blogs?.data?.map((blog: BlogData) => (
+                        {blogs?.data?.map((blog: BlogData, index: number) => (
                             <StyledTableRow key={blog._id}>
+                                <StyledTableCell className='!font-sarabun'>{index + 1}</StyledTableCell>
                                 <StyledTableCell className='!font-sarabun'>{blog.title}</StyledTableCell>
                                 <StyledTableCell>
                                     <Button variant="contained" color="primary" size="small" onClick={() => router.push(`/blog/${blog._id}`)}>
@@ -142,9 +144,9 @@ const BlogTable: React.FC = () => {
                                     </Button>
                                 </StyledTableCell>
                                 <StyledTableCell>
-                                    <Button 
-                                        variant="contained" 
-                                        color="secondary" 
+                                    <Button
+                                        variant="contained"
+                                        color="secondary"
                                         size="small"
                                         onClick={() => handleEdit(blog._id)}
                                     >
@@ -152,9 +154,9 @@ const BlogTable: React.FC = () => {
                                     </Button>
                                 </StyledTableCell>
                                 <StyledTableCell>
-                                    <Button 
-                                        variant="contained" 
-                                        color="error" 
+                                    <Button
+                                        variant="contained"
+                                        color="error"
                                         size="small"
                                         onClick={() => handleClickOpen(blog._id)}
                                     >

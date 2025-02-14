@@ -4,7 +4,7 @@ import Image from "next/image";
 import { getAccessToken, getProfilePic } from "@/utils";
 import { jwtDecode } from "jwt-decode";
 import { useRouter } from "next/navigation";
-import { Autocomplete, TextField, Checkbox, FormControl,  Chip, Button, Dialog, DialogTitle, DialogContent, DialogActions } from "@mui/material";
+import { Autocomplete, TextField, Checkbox, FormControl, Chip, Button, Dialog, DialogTitle, DialogContent, DialogActions } from "@mui/material";
 import { useGetAllTopicQuery, useCreateOverviewMutation, useEditOverviewMutation, useGetOverviewDataQuery, useGetOverviewDataByIdQuery } from "@/store/api/blogApi";
 import CheckBoxOutlineBlankIcon from "@mui/icons-material/CheckBoxOutlineBlank";
 import CheckBoxIcon from "@mui/icons-material/CheckBox";
@@ -46,10 +46,9 @@ export default function BlogDashboard() {
   });
 
   const icon = <CheckBoxOutlineBlankIcon fontSize="small" />;
-const checkedIcon = <CheckBoxIcon fontSize="small" />;
+  const checkedIcon = <CheckBoxIcon fontSize="small" />;
 
- 
-  
+
   const { data: overviewData, isLoading } = useGetOverviewDataQuery(null);
   const [createOverview] = useCreateOverviewMutation();
   const [editOverview] = useEditOverviewMutation();
@@ -77,13 +76,13 @@ const checkedIcon = <CheckBoxIcon fontSize="small" />;
         linkedIn: overviewData?.linkedInUrl || '',
         photoUrl: overviewData?.userProfilePic || '',
       });
-      setSelectedTopics(overviewData?.expertise?.map((topic: any) => topic._id) || []);
-      setSelectedTopicsObjects(overviewData?.expertise || []);
+      setSelectedTopics(overviewData?.expertise?.map((topic: any) => topic) || []);
+      setSelectedTopicsObjects(topics?.data.filter((ele: any) => overviewData?.expertise.some((e: any) => e === ele._id)) || []);
     }
   }, [overviewData, profile]);
 
 
-  
+
 
   const formatName = (name: string | undefined) => {
     if (!name) return "";
@@ -103,7 +102,7 @@ const checkedIcon = <CheckBoxIcon fontSize="small" />;
     validationSchema,
     onSubmit: async (values) => {
       const formDataToSend = new FormData();
-      
+
       if (overviewData) {
         formDataToSend.append('overviewId', overviewData._id);
       }
@@ -139,10 +138,10 @@ const checkedIcon = <CheckBoxIcon fontSize="small" />;
     },
   });
 
-  
-  
 
- 
+
+
+
 
   return (
     <div>
@@ -164,21 +163,21 @@ const checkedIcon = <CheckBoxIcon fontSize="small" />;
             </div>
           </div>
           <div className="flex items-center gap-3">
-            <Button 
+            <Button
               className="shin bg-custom-effect p-2 w-[160px] sm:w-[180px] rounded-lg text-white font-bold hover:scale-105 transition-custom"
               onClick={() => setOpen(true)}
             >
-              {overviewData?  'Edit Overview' : 'Create Overview'}
+              {overviewData ? 'Edit Overview' : 'Create Overview'}
             </Button>
           </div>
         </div>
       </div>
       <Dialog open={open} onClose={() => setOpen(false)}>
-        <DialogTitle>{overviewData?  'Edit Overview' : 'Create Overview'}</DialogTitle>
+        <DialogTitle>{overviewData ? 'Edit Overview' : 'Create Overview'}</DialogTitle>
         <DialogContent>
-          <TextField 
-            label="Name" 
-            fullWidth 
+          <TextField
+            label="Name"
+            fullWidth
             margin="dense"
             name="name"
             value={formik.values.name}
@@ -187,9 +186,9 @@ const checkedIcon = <CheckBoxIcon fontSize="small" />;
             error={formik.touched.name && Boolean(formik.errors.name)}
             helperText={formik.touched.name && formik.errors.name}
           />
-          <TextField 
-            label="Email" 
-            fullWidth 
+          <TextField
+            label="Email"
+            fullWidth
             margin="dense"
             name="email"
             value={formik.values.email}
@@ -198,9 +197,9 @@ const checkedIcon = <CheckBoxIcon fontSize="small" />;
             error={formik.touched.email && Boolean(formik.errors.email)}
             helperText={formik.touched.email && formik.errors.email}
           />
-          <TextField 
-            label="Contact" 
-            fullWidth 
+          <TextField
+            label="Contact"
+            fullWidth
             margin="dense"
             name="contact"
             value={formik.values.contact}
@@ -223,9 +222,9 @@ const checkedIcon = <CheckBoxIcon fontSize="small" />;
             error={formik.touched.overview && Boolean(formik.errors.overview)}
             helperText={formik.touched.overview && formik.errors.overview}
           />
-          <TextField 
-            label="LinkedIn" 
-            fullWidth 
+          <TextField
+            label="LinkedIn"
+            fullWidth
             margin="dense"
             name="linkedIn"
             value={formik.values.linkedIn}
@@ -249,73 +248,72 @@ const checkedIcon = <CheckBoxIcon fontSize="small" />;
                 }
               }}
             />
-            <label htmlFor="imageUpload">
-              <Button variant="contained" component="span">
+            <label htmlFor="imageUpload" className="max-w-[200px]">
+              <Button variant="contained" className="w-full" component="span">
                 Upload Image
               </Button>
             </label>
             {formik.values.photoUrl && (
               <img
-                src={typeof formik.values.photoUrl === 'string' 
-                  ? formik.values.photoUrl 
+                src={typeof formik.values.photoUrl === 'string'
+                  ? formik.values.photoUrl
                   : URL.createObjectURL(formik.values.photoUrl)}
                 alt="Preview"
                 className="w-32 h-32 object-cover rounded-md mt-2"
               />
             )}
           </div>
-
           <FormControl fullWidth>
-                      <Autocomplete
-                        multiple
-                        value={selectedTopicsObjects}
-                        id="checkboxes-tags-demo"
-                        options={topics?.data || []}
-                        disableCloseOnSelect
-                        getOptionLabel={(option: any) => option?.topic || ''}
-                        isOptionEqualToValue={(option, value) => option._id === value._id}
-                        onChange={(event: any, value: any) => {
-                          setSelectedTopicsObjects(value);
-                          setSelectedTopics(value.map((v: any) => v?._id));
-                        }}
-                        sx={{
-                          borderRadius: "16px",
-                        }}
-                        renderOption={(props, option, { selected }) => (
-                          <li {...props} key={option?._id || option?.topic}>
-                            <Checkbox
-                              icon={icon}
-                              checkedIcon={checkedIcon}
-                              style={{ marginRight: 8 }}
-                              checked={selected}
-                            />
-                            {option?.topic}
-                          </li>
-                        )}
-                        renderTags={(value, getTagProps) =>
-                          value.map((option, index) => (
-                            <Chip
-                              label={option.topic}
-                              {...getTagProps({ index })}
-                              key={option._id}
-                            />
-                          ))
-                        }
-                        renderInput={(params) => (
-                          <TextField
-                            {...params}
-                            label="Topics"
-                            placeholder="Select topics"
-                          />
-                        )}
-                      />
-                    </FormControl>
+            <Autocomplete
+              multiple
+              value={selectedTopicsObjects}
+              id="checkboxes-tags-demo"
+              options={topics?.data || []}
+              disableCloseOnSelect
+              getOptionLabel={(option: any) => option?.topic || ''}
+              isOptionEqualToValue={(option, value) => option._id === value._id}
+              onChange={(event: any, value: any) => {
+                setSelectedTopicsObjects(value);
+                setSelectedTopics(value.map((v: any) => v?._id));
+              }}
+              sx={{
+                borderRadius: "16px",
+              }}
+              renderOption={(props, option, { selected }) => (
+                <li {...props} key={option?._id || option?.topic}>
+                  <Checkbox
+                    icon={icon}
+                    checkedIcon={checkedIcon}
+                    style={{ marginRight: 8 }}
+                    checked={selected}
+                  />
+                  {option?.topic}
+                </li>
+              )}
+              renderTags={(value, getTagProps) =>
+                value.map((option, index) => (
+                  <Chip
+                    label={option.topic}
+                    {...getTagProps({ index })}
+                    key={option._id}
+                  />
+                ))
+              }
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  label="Topics"
+                  placeholder="Select topics"
+                />
+              )}
+            />
+          </FormControl>
         </DialogContent>
         <DialogActions>
           <Button onClick={() => setOpen(false)}>Cancel</Button>
-          <Button 
-            variant="contained" 
-            color="primary" 
+          <Button
+            variant="contained"
+            color="primary"
             onClick={() => formik.handleSubmit()}
           >
             {overviewData ? 'Update' : 'Submit'}

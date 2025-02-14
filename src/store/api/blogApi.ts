@@ -5,10 +5,10 @@ const baseURl = process.env.NEXT_PUBLIC_BASE_URL;
 
 export const blogApi = createApi({
     reducerPath: "blogApi",
-   baseQuery: baseQueryWithRefreshToken,
-   tagTypes: [
-    'userOverView',
-],
+    baseQuery: baseQueryWithRefreshToken,
+    tagTypes: [
+        'userOverView',
+    ],
     endpoints: (builder) => ({
         createBlog: builder.mutation({
             query: (body) => ({
@@ -27,6 +27,13 @@ export const blogApi = createApi({
             query: (body) => ({
                 method: "post",
                 url: "/blog/get-blog-id",
+                body,
+            }),
+        }),
+        getBlogByIdForUser: builder.mutation({
+            query: (body) => ({
+                method: "post",
+                url: "/blog/get-blog-id-withUser",
                 body,
             }),
         }),
@@ -52,8 +59,8 @@ export const blogApi = createApi({
         }),
         deleteBlogByUser: builder.mutation({
             query: (blogId) => ({
-                method: "DELETE", 
-                url: `/blog/delete-blog-by-user/${blogId}`,  
+                method: "DELETE",
+                url: `/blog/delete-blog-by-user/${blogId}`,
             }),
         }),
         getBlogsByUser: builder.query({
@@ -110,5 +117,6 @@ export const {
     useCreateOverviewMutation,
     useEditOverviewMutation,
     useGetOverviewDataQuery,
-    useGetOverviewDataByIdQuery
+    useGetOverviewDataByIdQuery,
+    useGetBlogByIdForUserMutation
 } = blogApi;

@@ -13,32 +13,33 @@ import CloseIcon from "@mui/icons-material/Close";
 import {
   useEditBlogMutation,
   useGetAllTopicQuery,
-  useGetBlogByIdMutation,
+  useGetBlogByIdForUserMutation,
 } from "@/store/api/blogApi";
 import Nav from "@/components/common/Nav";
 import Footer from "@/components/common/Footer";
 import toast from "react-hot-toast";
 import CheckBoxOutlineBlankIcon from "@mui/icons-material/CheckBoxOutlineBlank";
 import CheckBoxIcon from "@mui/icons-material/CheckBox";
-import '../../[blogId]/style.css'
+import '@/app/blog/[blogId]/style.css'
 const FroalaEditorComponent = dynamic(
   async () => {
-    // Import Froala styles and plugins only on client side
-    await import("froala-editor/css/froala_style.min.css");
-    await import("froala-editor/css/froala_editor.pkgd.min.css");
-    await import("froala-editor/js/plugins/image.min.js");
-    await import("froala-editor/js/plugins/table.min.js");
-    await import("froala-editor/js/plugins/emoticons.min.js");
-    await import("froala-editor/js/plugins/link.min.js");
-    await import("froala-editor/js/plugins/align.min.js");
-    await import("froala-editor/js/plugins/lists.min.js");
-    await import("froala-editor/js/plugins/colors.min.js");
-    await import("froala-editor/js/plugins/video.min.js");
-    await import("froala-editor/js/plugins/code_view.min.js");
-    await import("froala-editor/js/plugins/fullscreen.min.js");
-    await import("froala-editor/js/plugins/char_counter.min.js");
-    await import("froala-editor/js/plugins/paragraph_format.min.js");
-
+    if (typeof window !== 'undefined') {
+      // Import Froala styles and plugins only on client side
+      await import("froala-editor/css/froala_style.min.css");
+      await import("froala-editor/css/froala_editor.pkgd.min.css");
+      await import("froala-editor/js/plugins/image.min.js");
+      await import("froala-editor/js/plugins/table.min.js");
+      await import("froala-editor/js/plugins/emoticons.min.js");
+      await import("froala-editor/js/plugins/link.min.js");
+      await import("froala-editor/js/plugins/align.min.js");
+      await import("froala-editor/js/plugins/lists.min.js");
+      await import("froala-editor/js/plugins/colors.min.js");
+      await import("froala-editor/js/plugins/video.min.js");
+      await import("froala-editor/js/plugins/code_view.min.js");
+      await import("froala-editor/js/plugins/fullscreen.min.js");
+      await import("froala-editor/js/plugins/char_counter.min.js");
+      await import("froala-editor/js/plugins/paragraph_format.min.js");
+    }
     return import("react-froala-wysiwyg");
   },
   {
@@ -46,6 +47,7 @@ const FroalaEditorComponent = dynamic(
     loading: () => <p>Loading editor...</p>
   }
 );
+
 const icon = <CheckBoxOutlineBlankIcon fontSize="small" />;
 const checkedIcon = <CheckBoxIcon fontSize="small" />;
 
@@ -64,10 +66,7 @@ interface FormValues {
   blogTitle: string;
   desc: string;
   slug: string;
-  thumbnail: File | null;
-  name: string;
-  email: string;
-  mobile: string;
+  thumbnail: string;
   topics: string[];
   readTime: string;
 }
@@ -78,10 +77,7 @@ const validationSchema = Yup.object().shape({
   blogTitle: Yup.string().required("Title is required"),
   slug: Yup.string().required("Slug is required"),
   desc: Yup.string().required("Subtitle is required"),
-  thumbnail: Yup.mixed().required("Thumbnail is required").nullable(),
-  name: Yup.string().required("Name is required"),
-  email: Yup.string().email("Invalid email").required("Email is required"),
-  mobile: Yup.string().required("Mobile number is required"),
+  thumbnail: Yup.string().required("Thumbnail is required"),
   topics: Yup.array()
     .min(1, "At least one topic is required")
     .required("Topics are required"),
@@ -91,24 +87,27 @@ const validationSchema = Yup.object().shape({
 const CreateBlog: React.FC = () => {
   const router = useRouter();
   const params = useParams();
+  const [isEditorReady, setIsEditorReady] = useState(false);
+
   const [editBlog, { isLoading }] = useEditBlogMutation();
   const { data: topics } = useGetAllTopicQuery(null);
   const [blogContent, setBlogContent] = useState<string>("");
   const [blogCode, setBlogCode] = useState<string>("");
-  const [getBlogById, { isLoading: isLoadingBlog }] = useGetBlogByIdMutation();
+  const [getBlogById, { isLoading: isLoadingBlog }] = useGetBlogByIdForUserMutation();
   const [initialBlogData, setInitialBlogData] = useState<FormValues>({
     blogTitle: "",
     slug: "",
     desc: "",
-    thumbnail: null,
-    name: "",
-    email: "",
-    mobile: "",
+    thumbnail: "",
     topics: [],
     readTime: "",
   });
   const [thumbnailFile, setThumbnailFile] = useState<{ url: string; name: string } | null>(null);
 
+  useEffect(() => {
+    // Set editor ready state after component mounts
+    setIsEditorReady(true);
+  }, []);
 
   const initialValues = initialBlogData;
 
@@ -157,9 +156,6 @@ const CreateBlog: React.FC = () => {
       if (values.thumbnail) {
         formData.append("thumbnailImage", values.thumbnail);
       }
-      formData.append("userName", values.name);
-      formData.append("email", values.email);
-      formData.append("phoneNumber", values.mobile);
       values.topics.forEach((topic: any) => {
         formData.append("blogTopic", topic._id);
       });
@@ -190,23 +186,21 @@ const CreateBlog: React.FC = () => {
   };
   useEffect(() => {
     const fetchBlogData = async () => {
-      const response = await getBlogById({ blogId: params.edit as string });
+      if (!params?.edit) return;
+      const response = await getBlogById({ blogSlug: params.edit as string });
       const blog = response.data.data;
-     
+
       setInitialBlogData({
         blogTitle: blog.title,
         slug: blog.slug_url,
         desc: blog.summary,
         thumbnail: blog.thumbnail_url,
-        name: blog.userName,
-        email: blog.email,
-        mobile: blog.phoneNumber,
         topics: blog.topic.map((t: any) => ({ _id: t._id, topic: t.topic })),
         readTime: blog.readTime
       });
 
-      setBlogContent(blog.content);
-      setBlogCode(blog.metaData);
+      setBlogContent(blog.content || "");
+      setBlogCode(blog.metaData || "");
 
       if (blog.thumbnail_url) {
         setThumbnailFile({
@@ -216,11 +210,13 @@ const CreateBlog: React.FC = () => {
       }
     };
     fetchBlogData();
-  }, []);
+  }, [params?.edit]);
 
   if (isLoadingBlog) {
     return <div>loading...</div>
   }
+  if (!isEditorReady) return <p>Loading editor...</p>;
+
   return (
     <Nav>
       <div id='blog-detail' className="home-page">
@@ -416,6 +412,11 @@ const CreateBlog: React.FC = () => {
                           placeholderText: "Start writing...",
                           height: 200,
                           charCounterCount: true, // ✅ Character Counter
+                          events: {
+                            'initialized': function () {
+                              setIsEditorReady(true);
+                            }
+                          },
                           pluginsEnabled: [
                             "image",
                             "table",
@@ -549,80 +550,6 @@ const CreateBlog: React.FC = () => {
                         },
                       }}
                     />
-                  </div>
-
-                  <div
-                    className="rounded-xl flex flex-col gap-5 p-8"
-                    style={{ boxShadow: "0px 4px 32px 0px #4479CE29" }}
-                  >
-                    <div className=" flex flex-col gap-1">
-                      <label className="text-[#02347D] font-bold">
-                        Your Name
-                      </label>
-                      <Field
-                        as={TextField}
-                        required
-                        fullWidth
-                        id="name"
-                        name="name"
-                        sx={{ borderRadius: "16px" }}
-                        placeholder="Your name here"
-                        error={touched.name && Boolean(errors.name)}
-                        helperText={touched.name && errors.name}
-                        InputProps={{
-                          sx: {
-                            borderRadius: "16px",
-                          },
-                        }}
-                      />
-                    </div>
-
-                    <div className=" flex flex-col gap-1">
-                      <label className="text-[#02347D] font-bold">
-                        Your Email
-                      </label>
-                      <Field
-                        as={TextField}
-                        required
-                        fullWidth
-                        id="email"
-                        name="email"
-                        sx={{ borderRadius: "16px" }}
-                        placeholder="Your email here"
-                        error={touched.email && Boolean(errors.email)}
-                        helperText={touched.email && errors.email}
-                        InputProps={{
-                          sx: {
-                            borderRadius: "16px",
-                          },
-                        }}
-                      />
-                    </div>
-
-                    <div className="flex flex-col gap-1">
-                      <label className="text-[#02347D] font-bold">
-                        Your Mobile Number
-                      </label>
-                      <Field
-                        as={TextField}
-                        required
-                        fullWidth
-                        id="mobile"
-                        name="mobile"
-                        type="tel" // Use type 'tel' to restrict the input to numbers on mobile
-                        placeholder="Your mobile number here"
-                        error={touched.mobile && Boolean(errors.mobile)}
-                        helperText={touched.mobile && errors.mobile}
-                        inputProps={{
-                          maxLength: 10, // Limit input to 10 digits
-                        }}
-                        InputProps={{
-                          sx: {
-                            borderRadius: "16px",
-                          },
-                        }}
-                      />
-                    </div>
                   </div>
                 </div>
 

@@ -31,7 +31,7 @@ const validationSchema = Yup.object({
   photoUrl: Yup.mixed().required('Profile photo is required'),
 });
 
-export default function BlogDashboard() {
+export default function BlogDashboard({ overviewData }: { overviewData: any }) {
   const [profile, setProfile] = useState<JwtPayload | null>(null);
   const [open, setOpen] = useState(false);
   const [selectedTopics, setSelectedTopics] = useState<string[]>([]);
@@ -49,7 +49,6 @@ export default function BlogDashboard() {
   const checkedIcon = <CheckBoxIcon fontSize="small" />;
 
 
-  const { data: overviewData, isLoading } = useGetOverviewDataQuery(null);
   const [createOverview] = useCreateOverviewMutation();
   const [editOverview] = useEditOverviewMutation();
 

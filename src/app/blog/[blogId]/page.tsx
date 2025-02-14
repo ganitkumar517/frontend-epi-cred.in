@@ -54,7 +54,7 @@ const ViewBlog = () => {
 
     useEffect(() => {
         (async () => {
-            const res = await getBlogById({ blogId });
+            const res = await getBlogById({ blogSlug: blogId });
             setBlog(res?.data?.data);
         })();
     }, [blogId, getBlogById]);

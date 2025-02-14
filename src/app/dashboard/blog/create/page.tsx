@@ -19,7 +19,7 @@ import Footer from "@/components/common/Footer";
 import toast from "react-hot-toast";
 import CheckBoxOutlineBlankIcon from "@mui/icons-material/CheckBoxOutlineBlank";
 import CheckBoxIcon from "@mui/icons-material/CheckBox";
-import '../[blogId]/style.css'
+import '@/app/blog/[blogId]/style.css'
 
 const FroalaEditorComponent = dynamic(
   async () => {
@@ -38,7 +38,7 @@ const FroalaEditorComponent = dynamic(
     await import("froala-editor/js/plugins/fullscreen.min.js");
     await import("froala-editor/js/plugins/char_counter.min.js");
     await import("froala-editor/js/plugins/paragraph_format.min.js");
-    
+
     return import("react-froala-wysiwyg");
   },
   {
@@ -66,9 +66,6 @@ interface FormValues {
   desc: string;
   slug: string;
   thumbnail: File | null;
-  name: string;
-  email: string;
-  mobile: string;
   topics: string[];
   readTime: string;
 }
@@ -80,9 +77,6 @@ const validationSchema = Yup.object().shape({
   slug: Yup.string().required("Slug is required"),
   desc: Yup.string().required("Subtitle is required"),
   thumbnail: Yup.mixed().required("Thumbnail is required").nullable(),
-  name: Yup.string().required("Name is required"),
-  email: Yup.string().email("Invalid email").required("Email is required"),
-  mobile: Yup.string().required("Mobile number is required"),
   topics: Yup.array()
     .min(1, "At least one topic is required")
     .required("Topics are required"),
@@ -101,9 +95,6 @@ const CreateBlog: React.FC = () => {
     slug: "",
     desc: "",
     thumbnail: null,
-    name: "",
-    email: "",
-    mobile: "",
     topics: [],
     readTime: "",
   };
@@ -112,7 +103,7 @@ const CreateBlog: React.FC = () => {
     values: FormValues,
     { setSubmitting }: FormikHelpers<FormValues>
   ) => {
-   if (blogContent === "<p><br></p>") {
+    if (blogContent === "<p><br></p>") {
       toast.error("Blog content is required", {
         style: {
           marginTop: "80px",
@@ -146,9 +137,6 @@ const CreateBlog: React.FC = () => {
       if (values.thumbnail) {
         formData.append("thumbnailImage", values.thumbnail);
       }
-      formData.append("userName", values.name);
-      formData.append("email", values.email);
-      formData.append("phoneNumber", values.mobile);
       values.topics.forEach((topic) => {
         formData.append("blogTopic", topic);
       });
@@ -347,7 +335,7 @@ const CreateBlog: React.FC = () => {
                     )}
                   </div>
 
-                  <div 
+                  <div
                     className="rounded-2xl p-8 h-[400px]"
                     style={{ boxShadow: "0px 4px 32px 0px #4479CE29" }}
                   >
@@ -373,7 +361,7 @@ const CreateBlog: React.FC = () => {
                             "video",
                             "codeView",
                             "fullscreen",
-                            "charCounter", 
+                            "charCounter",
                             "paragraphFormat",
                           ],
                           toolbarButtons: [
@@ -497,79 +485,6 @@ const CreateBlog: React.FC = () => {
                     />
                   </div>
 
-                  <div
-                    className="rounded-xl flex flex-col gap-5 p-8"
-                    style={{ boxShadow: "0px 4px 32px 0px #4479CE29" }}
-                  >
-                    <div className=" flex flex-col gap-1">
-                      <label className="text-[#02347D] font-bold">
-                        Your Name
-                      </label>
-                      <Field
-                        as={TextField}
-                        required
-                        fullWidth
-                        id="name"
-                        name="name"
-                        sx={{ borderRadius: "16px" }}
-                        placeholder="Your name here"
-                        error={touched.name && Boolean(errors.name)}
-                        helperText={touched.name && errors.name}
-                        InputProps={{
-                          sx: {
-                            borderRadius: "16px",
-                          },
-                        }}
-                      />
-                    </div>
-
-                    <div className=" flex flex-col gap-1">
-                      <label className="text-[#02347D] font-bold">
-                        Your Email
-                      </label>
-                      <Field
-                        as={TextField}
-                        required
-                        fullWidth
-                        id="email"
-                        name="email"
-                        sx={{ borderRadius: "16px" }}
-                        placeholder="Your email here"
-                        error={touched.email && Boolean(errors.email)}
-                        helperText={touched.email && errors.email}
-                        InputProps={{
-                          sx: {
-                            borderRadius: "16px",
-                          },
-                        }}
-                      />
-                    </div>
-
-                    <div className="flex flex-col gap-1">
-                      <label className="text-[#02347D] font-bold">
-                        Your Mobile Number
-                      </label>
-                      <Field
-                        as={TextField}
-                        required
-                        fullWidth
-                        id="mobile"
-                        name="mobile"
-                        type="tel" // Use type 'tel' to restrict the input to numbers on mobile
-                        placeholder="Your mobile number here"
-                        error={touched.mobile && Boolean(errors.mobile)}
-                        helperText={touched.mobile && errors.mobile}
-                        inputProps={{
-                          maxLength: 10, // Limit input to 10 digits
-                        }}
-                        InputProps={{
-                          sx: {
-                            borderRadius: "16px",
-                          },
-                        }}
-                      />
-                    </div>
-                  </div>
                 </div>
 
                 <div className="flex justify-between my-10">

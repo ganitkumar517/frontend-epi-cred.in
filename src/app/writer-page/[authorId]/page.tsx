@@ -9,17 +9,16 @@ import AllBlog from '@/components/author-page/AllBlog'
 import { useParams } from "next/navigation";
 
 const page = () => {
-    const { Id } = useParams();
-    // Fetching job data using the query hook
-    const { data, isLoading, isError } = useGetOverviewDataByIdQuery({overviewId: Id});
-   
-  console.log(data)
+  const { Id } = useParams();
+  // Fetching job data using the query hook
+  const { data, isLoading, isError } = useGetOverviewDataByIdQuery({ overviewId: Id });
+
   return (
     <div>
       <Nav>
-        <Banner data={data}/>
-        <AllBlog selectedChips={[]} setSelectedChips={undefined}/>
-        <Footer/>
+        <Banner data={data} />
+        <AllBlog data={data} />
+        <Footer />
       </Nav>
     </div>
   )

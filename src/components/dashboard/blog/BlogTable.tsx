@@ -51,8 +51,8 @@ const StyledTableRow = styled(TableRow)(({ theme }) => ({
 interface BlogData {
     title: string;
     _id: string;
-
-
+    slug_url: string;
+    isVerified: boolean;
 }
 
 const BlogTable: React.FC = () => {
@@ -92,9 +92,10 @@ const BlogTable: React.FC = () => {
             });
         }
     };
-
     const handleEdit = (blogId: string) => {
-        router.push(`/blog/edit/${blogId}`);
+        if (typeof window !== 'undefined') {
+            window.location.href = `/dashboard/blog/edit/${blogId}`;
+        }
     };
 
     if (isLoading) {
@@ -131,15 +132,16 @@ const BlogTable: React.FC = () => {
                             <StyledTableCell className='!font-sarabun'>View</StyledTableCell>
                             <StyledTableCell className='!font-sarabun'>Edit</StyledTableCell>
                             <StyledTableCell className='!font-sarabun'>Delete</StyledTableCell>
+                            <StyledTableCell className='!font-sarabun'>Status</StyledTableCell>
                         </TableRow>
                     </TableHead>
                     <TableBody>
                         {blogs?.data?.map((blog: BlogData, index: number) => (
                             <StyledTableRow key={blog._id}>
                                 <StyledTableCell className='!font-sarabun'>{index + 1}</StyledTableCell>
-                                <StyledTableCell className='!font-sarabun'>{blog.title}</StyledTableCell>
+                                <StyledTableCell className='!font-sarabun'>{blog.slug_url}</StyledTableCell>
                                 <StyledTableCell>
-                                    <Button variant="contained" color="primary" size="small" onClick={() => router.push(`/blog/${blog._id}`)}>
+                                    <Button variant="contained" color="primary" size="small" onClick={() => router.push(`/dashboard/blog/${blog.slug_url}`)}>
                                         <VisibilityIcon />
                                     </Button>
                                 </StyledTableCell>
@@ -148,7 +150,7 @@ const BlogTable: React.FC = () => {
                                         variant="contained"
                                         color="secondary"
                                         size="small"
-                                        onClick={() => handleEdit(blog._id)}
+                                        onClick={() => handleEdit(blog.slug_url)}
                                     >
                                         <EditIcon />
                                     </Button>
@@ -163,8 +165,16 @@ const BlogTable: React.FC = () => {
                                         <DeleteIcon />
                                     </Button>
                                 </StyledTableCell>
+                                <StyledTableCell>
+                                    {blog?.isVerified ? <p className='text-green-400'>Published</p> : <p className='text-red-400'>In-review</p>}
+                                </StyledTableCell>
                             </StyledTableRow>
                         ))}
+                        {blogs?.data?.length === 0 && (
+                            <StyledTableRow>
+                                <StyledTableCell colSpan={6} className='text-center'>No Blogs Found</StyledTableCell>
+                            </StyledTableRow>
+                        )}
                     </TableBody>
                 </Table>
             </TableContainer>

@@ -96,7 +96,7 @@ const FinancialDetails = ({
         <div className="flex flex-col gap-6 w-full">
           {/* Loan Amount */}
           <FormControl fullWidth variant="outlined">
-            <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">Loan Amount</label>
+            <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">Loan Amount <span className='text-red-500'>*</span></label>
             <TextField
               fullWidth
               id="loanAmount"
@@ -123,7 +123,7 @@ const FinancialDetails = ({
 
           {/* Loan Type */}
           <FormControl fullWidth variant="outlined">
-            <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">Loan Type</label>
+            <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">Loan Type <span className='text-red-500'>*</span></label>
             <Select
               labelId="loanType-label"
               id="loanType"
@@ -148,7 +148,7 @@ const FinancialDetails = ({
           {/* Collateral Value */}
           {loanType === 'Secured' && (
             <FormControl fullWidth variant="outlined">
-              <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">Collateral Value</label>
+              <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">Collateral Value <span className='text-red-500'>*</span></label>
               <TextField
                 fullWidth
                 id="collateralValue"
@@ -177,7 +177,7 @@ const FinancialDetails = ({
           {/* Collateral Type */}
           {loanType === 'Secured' && (
             <FormControl fullWidth variant="outlined">
-              <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">Collateral Type</label>
+              <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">Collateral Type <span className='text-red-500'>*</span></label>
               <Select
                 labelId="collateralType-label"
                 id="collateralType"
@@ -206,7 +206,7 @@ const FinancialDetails = ({
           {/* Loan Tenure */}
           <FormControl fullWidth variant="outlined">
             <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">
-              Loan Tenure (in years)
+              Loan Tenure (in years) <span className='text-red-500'>*</span>
             </label>
             <TextField
               fullWidth
@@ -232,7 +232,7 @@ const FinancialDetails = ({
           {(loanType === 'Unsecured' || loanType === 'Secured') && (
   <FormControl fullWidth variant="outlined">
     <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">
-      Co-applicant Income (Monthly)
+      Co-applicant Income (Monthly) <span className='text-red-500'>*</span>
     </label>
     <TextField
       fullWidth
@@ -262,7 +262,7 @@ const FinancialDetails = ({
 
           {(loanType === 'Unsecured' || loanType === 'Secured') && (
             <FormControl fullWidth variant="outlined">
-              <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">Co-applicant CIBIL Score</label>
+              <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">Co-applicant CIBIL Score <span className='text-red-500'>*</span></label>
               <TextField
                 fullWidth
                 id="coApplicantCibilScore"

@@ -9,6 +9,7 @@ import StarIcon from '../../../public/vectors/star-icon.svg';
 import RatingImage from '../../../public/explore-more/rating-star.svg'
 import AliceCarousel from 'react-alice-carousel';
 import 'react-alice-carousel/lib/alice-carousel.css';
+import ClaimFormDialog from './ClaimFormDialog';
 
 interface review {
     studentName: string,
@@ -26,6 +27,12 @@ export default function Testimonials() {
     const [isFullScreen, setIsFullScreen] = useState(false);
     const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
     const [screenWidth, setScreenWidth] = useState(typeof window !== 'undefined' ? window.innerWidth : 0);
+
+    const [isDialogOpen, setDialogOpen] = useState(false);
+
+    const handleFormClose = () => {
+        setDialogOpen(false);
+    }
 
     useEffect(() => {
         const handleFullScreenChange = () => {
@@ -233,10 +240,18 @@ export default function Testimonials() {
                 <button
                     className="  rounded-full px-6 sm:px-8 flex self-center  max-w-64 font-bold text-white py-3 "
                     style={{ background: 'linear-gradient(180deg, #390342 0%, #021339 100%)' }}
-                    onClick={() => window.location.href = "https://epicred.in/auth"}
+                    onClick={() => setDialogOpen(true)}
                 >
                     Apply Now
                 </button>
+                {isDialogOpen && (
+                    <ClaimFormDialog
+                        isShow={isDialogOpen}
+                        onClose={handleFormClose}
+                        prize={"Free Loan Advice"}
+                        leadBySource="new-cta-page"
+                    />
+                )}
             </div>
         </div>
     )

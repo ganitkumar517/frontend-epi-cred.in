@@ -61,9 +61,9 @@ const SessionForm: React.FC = () => {
     );
 
     return (
-        <div className='max-w-[514px] sm:p-10 lg:p-6 xl:p-10 p-2 bg-white lg:rounded-xl lg:shadow-lg xl:rounded-xl xl:shadow-lg xl:border xl:border-[#E6E6E6] lg:border lg:border-[#E6E6E6] lg:style-[box-shadow: 0px 4px 16px 0px #0000001F;] xl:style-[box-shadow: 0px 4px 16px 0px #0000001F;]'>
+        <div className='max-w-[514px] px-5 sm:px-0 sm:p-10 lg:p-6 xl:p-10 p-2 bg-white lg:rounded-xl lg:shadow-lg xl:rounded-xl xl:shadow-lg xl:border xl:border-[#E6E6E6] lg:border lg:border-[#E6E6E6] lg:style-[box-shadow: 0px 4px 16px 0px #0000001F;] xl:style-[box-shadow: 0px 4px 16px 0px #0000001F;]'>
             <div className='text-center text-3xl  '>
-                <span className='font-bold text-2xl lg:text-4xl relative text-[#3A3A3A]'>
+                <span className='font-bold text-xl sm:text-2xl lg:text-4xl relative text-[#3A3A3A]'>
                     Book a live counselling session, for
                     <span className='text-gradient ml-2'>Free !</span>
                 </span>

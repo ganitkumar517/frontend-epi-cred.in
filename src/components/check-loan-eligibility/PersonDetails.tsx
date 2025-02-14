@@ -76,7 +76,7 @@ const PersonDetails = ({ onNext, details, setDetails }: { onNext: () => void, de
 
         {/* Name */}
         <div>
-          <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">Name</label>
+          <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">Name<span className='text-red-500'>*</span></label>
           <TextField
             id="name"
             name="name"
@@ -94,7 +94,7 @@ const PersonDetails = ({ onNext, details, setDetails }: { onNext: () => void, de
 
         {/* Email */}
         <div>
-          <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">Email</label>
+          <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">Email<span className='text-red-500'>*</span></label>
           <TextField
             id="email"
             name="email"
@@ -113,7 +113,7 @@ const PersonDetails = ({ onNext, details, setDetails }: { onNext: () => void, de
 
         {/* Mobile Number */}
         <div className='h-20'>
-          <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">Mobile Number</label>
+          <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">Mobile Number<span className='text-red-500'>*</span></label>
           <div className='flex gap-2'>
             <label id="country-code-label" className='hidden'>Country Code</label>
             <Select

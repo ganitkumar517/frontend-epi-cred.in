@@ -6,6 +6,7 @@ import toast from "react-hot-toast";
 import Image from 'next/image';
 import { Dialog } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
+import { useRouter } from 'next/navigation';
 
 type ClaimFormDialogProps = {
   isShow: boolean;
@@ -38,6 +39,7 @@ const ClaimFormDialog = ({
 }: ClaimFormDialogProps) => {
   const [open, setOpen] = useState(false);
   const [contactForm, { isLoading }] = useContactFormMutation();
+  const router = useRouter();
 
   useEffect(() => {
     setOpen(isShow || false);
@@ -72,6 +74,7 @@ const ClaimFormDialog = ({
         });
         handleClose(true);
         resetForm();
+        router.push("/success");
       } catch (error) {
         toast.error("Failed to submit the form.");
       }

@@ -35,6 +35,7 @@ export default function BlogDashboard() {
   const [profile, setProfile] = useState<JwtPayload | null>(null);
   const [open, setOpen] = useState(false);
   const [selectedTopics, setSelectedTopics] = useState<string[]>([]);
+  const [selectedTopicsObjects, setSelectedTopicsObjects] = useState<any[]>([]);
   const router = useRouter();
   const currentDate = new Date();
   const { data: topics } = useGetAllTopicQuery(null);
@@ -66,19 +67,20 @@ const checkedIcon = <CheckBoxIcon fontSize="small" />;
     }
   }, []);
 
-//   useEffect(() => {
-//     if (overviewData) {
-//       setFormData({
-//         name: overviewData?.name || profile?.name || "",
-//         email: overviewData?.email || profile?.email || "",
-//         contact: overviewData?.contact || "",
-//         overview: overviewData?.overviewDescription || "",
-//       linkedIn: overviewData?.linkedInUrl || "", 
-//       photoUrl: overviewData?.userProfilePic || "", 
-//     });
-//     setSelectedTopics(overviewData?.expertise?.map((topic: any) => topic._id) || []); // changed from topics to expertise
-//   }
-// }, [overviewData, profile]);
+  useEffect(() => {
+    if (overviewData) {
+      formik.setValues({
+        name: overviewData?.name || profile?.name || '',
+        email: overviewData?.email || profile?.email || '',
+        contact: overviewData?.contact || '',
+        overview: overviewData?.overviewDescription || '',
+        linkedIn: overviewData?.linkedInUrl || '',
+        photoUrl: overviewData?.userProfilePic || '',
+      });
+      setSelectedTopics(overviewData?.expertise?.map((topic: any) => topic._id) || []);
+      setSelectedTopicsObjects(overviewData?.expertise || []);
+    }
+  }, [overviewData, profile]);
 
 
   
@@ -139,6 +141,8 @@ const checkedIcon = <CheckBoxIcon fontSize="small" />;
 
   
   
+
+ 
 
   return (
     <div>
@@ -262,35 +266,45 @@ const checkedIcon = <CheckBoxIcon fontSize="small" />;
           </div>
 
           <FormControl fullWidth>
-            <Autocomplete
-              multiple
-              defaultValue={[]}
-              id="checkboxes-tags-demo"
-              options={topics?.data || []}
-              disableCloseOnSelect
-              getOptionLabel={(option: any) => option?.topic}
-              onChange={(event: any, value: any) => {
-                setSelectedTopics(value.map((v: any) => v?._id));
-              }}
-              sx={{
-                borderRadius: "16px",
-              }}
-                        renderOption={(props, option, { selected }) => {
-                          return (
-                            <li {...props} key={option?._id || option?.topic}>
-                              <Checkbox
-                                icon={icon}
-                                checkedIcon={checkedIcon}
-                                style={{ marginRight: 8 }}
-                                checked={selected}
-                              />
-                              {option?.topic}
-                            </li>
-                          );
+                      <Autocomplete
+                        multiple
+                        value={selectedTopicsObjects}
+                        id="checkboxes-tags-demo"
+                        options={topics?.data || []}
+                        disableCloseOnSelect
+                        getOptionLabel={(option: any) => option?.topic || ''}
+                        isOptionEqualToValue={(option, value) => option._id === value._id}
+                        onChange={(event: any, value: any) => {
+                          setSelectedTopicsObjects(value);
+                          setSelectedTopics(value.map((v: any) => v?._id));
                         }}
+                        sx={{
+                          borderRadius: "16px",
+                        }}
+                        renderOption={(props, option, { selected }) => (
+                          <li {...props} key={option?._id || option?.topic}>
+                            <Checkbox
+                              icon={icon}
+                              checkedIcon={checkedIcon}
+                              style={{ marginRight: 8 }}
+                              checked={selected}
+                            />
+                            {option?.topic}
+                          </li>
+                        )}
+                        renderTags={(value, getTagProps) =>
+                          value.map((option, index) => (
+                            <Chip
+                              label={option.topic}
+                              {...getTagProps({ index })}
+                              key={option._id}
+                            />
+                          ))
+                        }
                         renderInput={(params) => (
                           <TextField
                             {...params}
+                            label="Topics"
                             placeholder="Select topics"
                           />
                         )}

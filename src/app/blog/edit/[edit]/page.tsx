@@ -192,7 +192,7 @@ const CreateBlog: React.FC = () => {
     const fetchBlogData = async () => {
       const response = await getBlogById({ blogId: params.edit as string });
       const blog = response.data.data;
-      console.log(blog.topic, 'this is data')
+     
       setInitialBlogData({
         blogTitle: blog.title,
         slug: blog.slug_url,

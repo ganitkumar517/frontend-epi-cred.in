@@ -1,12 +1,14 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { baseQueryWithRefreshToken } from "../middleware/baseQueryWithRefreshToken";
 
 const baseURl = process.env.NEXT_PUBLIC_BASE_URL;
 
 export const blogApi = createApi({
     reducerPath: "blogApi",
-    baseQuery: fetchBaseQuery({
-        baseUrl: baseURl || "https://api.epicred.in/api/v1",
-    }),
+    baseQuery: baseQueryWithRefreshToken,
+    tagTypes: [
+        'userOverView',
+    ],
     endpoints: (builder) => ({
         createBlog: builder.mutation({
             query: (body) => ({
@@ -28,6 +30,13 @@ export const blogApi = createApi({
                 body,
             }),
         }),
+        getBlogByIdForUser: builder.mutation({
+            query: (body) => ({
+                method: "post",
+                url: "/blog/get-blog-id-withUser",
+                body,
+            }),
+        }),
         getBlogByTopic: builder.mutation({
             query: (body) => ({
                 method: "post",
@@ -41,6 +50,58 @@ export const blogApi = createApi({
                 url: "/blog/get-all-topic",
             }),
         }),
+        editBlog: builder.mutation({
+            query: (body) => ({
+                method: "post",
+                url: "/blog/edit-blog",
+                body,
+            }),
+        }),
+        deleteBlogByUser: builder.mutation({
+            query: (blogId) => ({
+                method: "DELETE",
+                url: `/blog/delete-blog-by-user/${blogId}`,
+            }),
+        }),
+        getBlogsByUser: builder.query({
+            query: () => ({
+                method: "get",
+                url: "/blog/get-blogs-by-user",
+            }),
+        }),
+        createOverview: builder.mutation({
+            query: (body) => ({
+                method: "post",
+                url: "/blog/create-overview",
+                body,
+            }),
+            invalidatesTags: ['userOverView'],
+        }),
+        editOverview: builder.mutation({
+            query: (body) => ({
+                method: "post",
+                url: "/blog/edit-overview",
+                body,
+            }),
+            invalidatesTags: ['userOverView'],
+        }),
+        getOverviewData: builder.query({
+            query: () => ({
+                method: "get",
+                url: "/blog/get-overview-data",
+            }),
+            transformResponse: (response: any) => response.data,
+            providesTags: ['userOverView'],
+        }),
+        getOverviewDataById: builder.query({
+            query: (params) => ({
+                method: "get",
+                url: "/blog/get-overview-data",
+                params,
+            }),
+            transformResponse: (response: any) => response.data,
+            providesTags: ['userOverView'],
+        }),
     }),
 });
 
@@ -50,4 +111,12 @@ export const {
     useGetBlogByIdMutation,
     useGetBlogByTopicMutation,
     useGetAllTopicQuery,
+    useEditBlogMutation,
+    useDeleteBlogByUserMutation,
+    useGetBlogsByUserQuery,
+    useCreateOverviewMutation,
+    useEditOverviewMutation,
+    useGetOverviewDataQuery,
+    useGetOverviewDataByIdQuery,
+    useGetBlogByIdForUserMutation
 } = blogApi;

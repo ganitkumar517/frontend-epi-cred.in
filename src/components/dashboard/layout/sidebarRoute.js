@@ -5,6 +5,7 @@ import toolsIcon from '../../../../public/dashboard/tools.svg'
 import trackServicesIcon from '../../../../public/dashboard/track-services.svg'
 import documentsIcon from '../../../../public/dashboard/documents.svg'
 import LogoutIcon from '../../../../public/dashboard/logout-icon.svg'
+import BlogIcon from '../../../../public/dashboard/blog-icon.svg'
 
 export const sideBarRoute = [
     {
@@ -26,6 +27,13 @@ export const sideBarRoute = [
         path: "/dashboard/tools",
         id: "users",
         icon: toolsIcon,
+        roles: ["User", "Admin"],
+    },
+    {
+        name: "Blog",
+        path: "/dashboard/blog",
+        id: "users",
+        icon: BlogIcon,
         roles: ["User", "Admin"],
     },
     // {

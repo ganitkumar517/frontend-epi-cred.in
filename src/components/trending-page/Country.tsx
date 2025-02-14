@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import React, { useState } from 'react';
-import ClaimFormDialog from './ClaimFormDialog';
+import ClaimFormCountry from '../common/ClaimFormCountry';
 
 export default function Country() {
     const [seeMore, setSeeMore] = useState(false);
@@ -56,7 +56,8 @@ export default function Country() {
             {!seeMore && (
                 <p className='text-end text-sm md:text-base -mt-10 md:mr-4 lg:mr-10 mr-0 xl:mr-0 hover:text-blue-600 cursor-pointer hover:underline' onClick={() => setSeeMore(true)}>and more....</p>
             )}
-            <ClaimFormDialog
+            <ClaimFormCountry
+                country={(selectedCountry === 'UK' ? 'United kingdom' : selectedCountry === 'USA' ? 'United States' : selectedCountry) || ''}
                 isShow={isDialogOpen}
                 onClose={handleFormClose}
                 prize='Country Explore'

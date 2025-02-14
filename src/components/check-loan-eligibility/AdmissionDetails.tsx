@@ -136,7 +136,7 @@ const AdmissionDetails = ({
           {/* Country Selection with Autocomplete */}
           <FormControl fullWidth className="h-20">
             <label className="block mb-2 text-base font-regular text-[#02347D]">
-              Target Country
+              Target Country <span className='text-red-500'>*</span>
             </label>
             <Autocomplete
               id="country-autocomplete"
@@ -166,7 +166,7 @@ const AdmissionDetails = ({
 
           <FormControl fullWidth className="h-20">
             <label className="block mb-2 text-base font-regular text-[#02347D]">
-              Target University
+              Target University <span className='text-red-500'>*</span>
             </label>
             <Autocomplete
               id="university-autocomplete"
@@ -210,7 +210,7 @@ const AdmissionDetails = ({
           {/* Intake */}
           <FormControl fullWidth className="h-20">
             <label className="block mb-2 text-base font-regular text-[#02347D]">
-              Target Intake
+              Target Intake <span className='text-red-500'>*</span>
             </label>
             <Select
               id="intake"
@@ -241,7 +241,7 @@ const AdmissionDetails = ({
           {/* Admission Status */}
           <FormControl fullWidth className="h-20">
             <label className="block mb-2 text-base font-regular text-[#02347D]">
-              Admission Status
+              Admission Status <span className='text-red-500'>*</span>
             </label>
             <Select
               id="admissionStatus"
@@ -274,7 +274,7 @@ const AdmissionDetails = ({
           </FormControl>
           {/* Course */}
           <FormControl fullWidth className="h-20">
-            <label className="block mb-2 text-base font-regular text-[#02347D]">Target Course</label>
+            <label className="block mb-2 text-base font-regular text-[#02347D]">Target Course <span className='text-red-500'>*</span></label>
             <Select
               id="course"
               name="course"

@@ -62,7 +62,7 @@ const AcademicDetails = ({ onNext, details, setDetails }: { onNext: () => void; 
           {/* 10th Marks */}
           <FormControl fullWidth>
             <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">
-              10th Marks (Percentage)
+              10th Marks (Percentage) <span className='text-red-500'>*</span>
             </label>
             <TextField
               id="tenthMarks"
@@ -84,7 +84,7 @@ const AcademicDetails = ({ onNext, details, setDetails }: { onNext: () => void; 
           {/* 12th Marks */}
           <FormControl fullWidth>
             <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">
-              12th Marks (Percentage)
+              12th Marks (Percentage) <span className='text-red-500'>*</span>
             </label>
             <TextField
               id="twelfthMarks"

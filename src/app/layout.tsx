@@ -11,6 +11,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import ClaimFormDialog from "@/components/explore-more/ClaimFormDialog";
 import HeadScript from '@/utils/HeadScript'
+import Script from "next/script"; // ✅ Import Next.js Script component
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -50,15 +51,15 @@ export default function RootLayout({
 
   useEffect(() => {
     const leadFormExist = localStorage.getItem("leadForm");
-    const excludedRoutes = ["/auth", "/verify", "/dashboard", "/profile","/success"];
-    
+    const excludedRoutes = ["/auth", "/verify", "/dashboard", "/profile", "/success"];
+
     const isExcludedRoute = excludedRoutes.some(route => pathName.includes(route));
-    
+
     if (!leadFormExist && !isExcludedRoute) {
       const timer = setTimeout(() => {
         handleButtonClicked();
       }, 20000);
-      
+
       return () => clearTimeout(timer);
     }
   }, [pathName]);
@@ -66,7 +67,7 @@ export default function RootLayout({
   return (
     <html lang="en" style={{ zoom: screenSize >= 125 ? "80%" : "" }}>
       <head>
-          <HeadScript/>
+        <HeadScript />
         <meta charSet="UTF-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -77,17 +78,37 @@ export default function RootLayout({
         <title>EpiCred - Fund your study abroad dream</title>
         <link rel="preconnect" href="https://fonts.gstatic.com" />
         <link rel="icon" href="/image/titleLogo.png" type="image/x-icon" />
-       
+        <Script id="meta-pixel" strategy="afterInteractive">
+          {`
+            !function(f,b,e,v,n,t,s)
+            {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+            n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+            if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+            n.queue=[];t=b.createElement(e);t.async=!0;
+            t.src=v;s=b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t,s)}
+            (window, document,'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+
+            fbq('init', '1162315548955153');
+            fbq('track', 'PageView');
+          `}
+        </Script>
+        <noscript>
+          <img height="1" width="1" style={{ display: "none" }}
+            src="https://www.facebook.com/tr?id=1162315548955153&ev=PageView&noscript=1"
+          />
+        </noscript>
       </head>
       <body className={inter.className}>
-<noscript>
-  <iframe 
-    src="https://www.googletagmanager.com/ns.html?id=GTM-KSGTQNSW"
-    height="0" 
-    width="0" 
-    style={{ display: 'none', visibility: 'hidden' }} 
-  />
-</noscript>
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-KSGTQNSW"
+            height="0"
+            width="0"
+            style={{ display: 'none', visibility: 'hidden' }}
+          />
+        </noscript>
 
         <Toaster position="top-right" />
         <Provider store={store}>
@@ -105,15 +126,15 @@ export default function RootLayout({
           {pathName !== "/best-education-loans-with-rewards" && (
             <button
               onClick={() => window.location.href = "/best-education-loans-with-rewards"}
-                className="fixed bottom-16 w-[80px] h-[80px] right-1"
+              className="fixed bottom-16 w-[80px] h-[80px] right-1"
               aria-label="Explore More"
             >
-              <Image 
-                src="/icons/spinner.svg" 
-                alt="" 
-                width={100} 
-                height={100} 
-                className="transition-transform duration-3000 ease-in-out transform hover:rotate-180" 
+              <Image
+                src="/icons/spinner.svg"
+                alt=""
+                width={100}
+                height={100}
+                className="transition-transform duration-3000 ease-in-out transform hover:rotate-180"
               />
             </button>
           )}

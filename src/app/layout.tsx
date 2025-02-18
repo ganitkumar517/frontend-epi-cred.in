@@ -114,14 +114,14 @@ export default function RootLayout({
         </noscript>
       </head>
       <body className={inter.className}>
-        {/* <noscript>
+        <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-KSGTQNSW"
             height="0"
             width="0"
             style={{ display: 'none', visibility: 'hidden' }}
           />
-        </noscript> */}
+        </noscript>
 
         <Toaster position="top-right" />
         <Provider store={store}>

@@ -77,8 +77,22 @@ const ClaimFormDialog = ({
         handleClose(true);
         resetForm();
         router.push("/success");
-      } catch (error) {
-        toast.error("Failed to submit the form.");
+      } catch (error: any) {
+        if (error?.status === 409) {
+          localStorage.setItem("leadForm", JSON.stringify({
+            name: values.name,
+            number: `${values.countryCode}-${values.phoneNumber}`,
+            email: values.email,
+            targetCountry: values.country,
+            leadBySource,
+            price: prize,
+          }));
+          router.push("/success");
+        } else {
+          toast.error("Failed to submit the form.", {
+            style: { marginTop: "80px" },
+          });
+        }
       }
     },
   });

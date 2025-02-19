@@ -139,15 +139,15 @@ export default function RootLayout({
           {pathName !== "/best-education-loans-with-rewards" && (
             <button
               onClick={() => window.location.href = "/best-education-loans-with-rewards"}
-              className="fixed bottom-16 w-[80px] h-[80px] right-1"
+              className="fixed bottom-16 w-[120px] h-[120px] -right-4"
               aria-label="Explore More"
             >
               <Image
                 src="/icons/spinner.svg"
                 alt=""
-                width={100}
-                height={100}
-                className="transition-transform duration-3000 ease-in-out transform hover:rotate-180"
+                width={120}
+                height={120}
+                className="transition-transform duration-500 ease-in-out transform hover:rotate-90"
               />
             </button>
           )}

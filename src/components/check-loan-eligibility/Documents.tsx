@@ -74,10 +74,16 @@ const Documents = () => {
 
     // Thresholds for scoring categories
     const thresholds = {
-      marks: {
+      marksUGPG: {
         excellent: 90,
         good: 75,
         average: 50,
+        poor: 0,
+      },
+      marksTenthTwelfth: {
+        excellent: 95,
+        good: 85,
+        average: 60,
         poor: 0,
       },
       loanAmount: {
@@ -95,60 +101,75 @@ const Documents = () => {
         veryHigh: 1000000, // Collateral value significantly higher than loan
         high: 500000,
         medium: 250000,
-        low: 0, // Any positive collateral value
+        low: 150000, // Any positive collateral value
       },
     };
 
     // Scoring function for marks with a max score of 3 per category
-    const scoreForMarks = (marks: number) => {
-      if (marks >= thresholds.marks.excellent) return 3;
-      if (marks >= thresholds.marks.good) return 2;
-      if (marks >= thresholds.marks.average) return 1;
-      if (marks > thresholds.marks.poor) return 0.5;
+    // const scoreForMarks = (marks: number) => {
+    //   if (marks >= thresholds.marks.excellent) return 3;
+    //   if (marks >= thresholds.marks.good) return 2;
+    //   if (marks >= thresholds.marks.average) return 1;
+    //   if (marks > thresholds.marks.poor) return 0.5;
+    //   return 0;
+    // };
+
+    const scoreForUGPGMarks = (marks: number) => {
+      if (marks >= thresholds.marksUGPG.excellent) return 3;
+      if (marks >= thresholds.marksUGPG.good) return 2;
+      if (marks >= thresholds.marksUGPG.average) return 1;
+      if (marks > thresholds.marksUGPG.poor) return 0.5;
       return 0;
     };
 
-    // Marks scoring (max of 9 points total)
-    score += Math.min(
-      9,
-      scoreForMarks(details.tenthMarks) +
-      scoreForMarks(details.twelfthMarks) +
-      scoreForMarks(details.ugMarks ?? 0) // Default to 0 if ugMarks is null
-    );
+    // Scoring function for 10th & 12th marks (max score: 3 per category)
+    const scoreForTenthTwelfthMarks = (marks: number) => {
+      if (marks >= thresholds.marksTenthTwelfth.excellent) return 2;
+      if (marks >= thresholds.marksTenthTwelfth.good) return 1.5;
+      if (marks >= thresholds.marksTenthTwelfth.average) return 1;
+      if (marks > thresholds.marksTenthTwelfth.poor) return 0.5;
+      return 0;
+    };
 
-    // If PG marks are provided, add their score (max 3 points)
-    if (details.pgMarks && details.pgMarks > 0) { // Check if pgMarks is not null and positive
-      score += Math.min(3, scoreForMarks(details.pgMarks));
+
+    // Marks scoring (max of 9 points total)
+
+    score += Math.min(3, scoreForTenthTwelfthMarks(Number(details.tenthMarks)) + scoreForTenthTwelfthMarks(Number(details.twelfthMarks)));
+    if (details.pgMarks && Number(details.pgMarks) > 0) { // Check if pgMarks is not null and positive
+      score += Math.min(2, scoreForUGPGMarks(Number(details.ugMarks ?? 0)) + scoreForUGPGMarks(Number(details.pgMarks ?? 0)));
     }
+    // If PG marks are provided, add their score (max 3 points)
+
     // Loan type scoring (max 2 points)
     score += details.loanType === 'Secured' ? 2 : 1;
 
+    const loanTenure = Number(details.loanTenure) || 12;
+    console.log(loanTenure, 'this is loan tenure')
+
     // Loan tenure scoring (max 1 point)
-    if (details.loanTenure <= thresholds.loanTenure.shortTerm) score += 1;
+    if (loanTenure <= thresholds.loanTenure.shortTerm) score += 1;
 
     // Co-applicant income scoring (max 2 points)
-    if (details.coApplicantIncome > thresholds.coApplicantIncome.highIncome) score += 2;
-    else if (details.coApplicantIncome > thresholds.coApplicantIncome.mediumIncome) score += 1;
-
+    if (Number(details.coApplicantIncome) > thresholds.coApplicantIncome.highIncome) score += 2;
+    else if (Number(details.coApplicantIncome) > thresholds.coApplicantIncome.mediumIncome) score += 1;
     // Collateral type scoring (max 2 points)
     if (details.collateralType === 'property') score += 2;
     else if (details.collateralType === 'gold') score += 2;
     else if (details.collateralType === 'fd') score += 1;
-
     // Collateral value scoring (max 4 points)
-    if (details.collateralValue > details.loanAmount) {
+    const collateralValue: number = parseInt(details.collateralValue as unknown as string, 10); // Ensure collateralValue is treated as a number
+    if (collateralValue > Number(details.loanAmount)) {
       score += 4; // Best score if collateral value exceeds loan amount
-    } else if (details.collateralValue > thresholds.collateralValue.high) {
+    } else if (collateralValue > thresholds.collateralValue.high) {
       score += 2;
-    } else if (details.collateralValue > thresholds.collateralValue.medium) {
+    } else if (collateralValue > thresholds.collateralValue.medium) {
       score += 1;
-    } else if (details.collateralValue > thresholds.collateralValue.low) {
+    } else if (collateralValue > thresholds.collateralValue.low) {
       score += 0.5;
     }
 
     return Math.min(10, score); // Ensure the maximum score is capped at 10
   };
-
 
 
 

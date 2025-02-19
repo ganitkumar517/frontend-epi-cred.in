@@ -175,6 +175,7 @@ const ClaimFormCountry = ({
                                     Mobile number
                                 </label>
                                 <input
+                                    disabled={mobileVerified}
                                     id="phoneNumber"
                                     name="phoneNumber"
                                     type="text"
@@ -188,7 +189,7 @@ const ClaimFormCountry = ({
                             </div>
                             <div className="mb-2">
                                 <button className={`${formikPersonal.values.phoneNumber.length === 10 ? 'hidden' : 'block'} p-3 px-9 rounded-10 text-white font-bold bg-slate-400 `}>Verify</button>
-                                <div className={`${formikPersonal.values.phoneNumber.length < 10 || mobileVerified ? 'hidden' : 'block'}`}>
+                                <div className={`${formikPersonal.values.phoneNumber.length !== 10 || mobileVerified ? 'hidden' : 'block'}`}>
                                     <PhoneValidationDialog setMobileVerified={setMobileVerified} formik={formikPersonal} phoneNumber={formikPersonal.values.phoneNumber.length < 10 ? null : formikPersonal.values.phoneNumber} />
                                 </div>
                             </div>

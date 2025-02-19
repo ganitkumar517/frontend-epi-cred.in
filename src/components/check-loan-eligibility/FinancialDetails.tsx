@@ -9,21 +9,20 @@ import ResultDialog from './ResultDialog';
 const validationSchema = Yup.object({
   loanAmount: Yup.number().required('Loan Amount is required').positive('Loan Amount must be positive'),
   loanType: Yup.string().required('Loan Type is required'),
-  loanTenure: Yup.number().required('Loan Tenure is required').positive('Loan Tenure must be positive').min(1, 'Loan Tenure must be greater than 1 years')
-    .max(20, 'Loan Tenure must be less than 20 years'),
-  coApplicantIncome: Yup.number().positive('Income must be positive').required('Co-applicant Income is required'),
+  loanTenure: Yup.number().min(1, 'Loan Tenure must be greater than 1 years')
+    .max(20, 'Loan Tenure must be less than 20 years').notRequired(),
+  coApplicantIncome: Yup.number(),
   collateralType: Yup.string().when('loanType', {
     is: 'Secured',
-    then: (schema) => schema.required('Collateral Type is required'),
+    then: (schema) => schema.notRequired(),
     otherwise: (schema) => schema.notRequired(),
   }),
   collateralValue: Yup.number().when('loanType', {
     is: 'Secured',
-    then: (schema) => schema.positive('Collateral Value must be positive').required('Collateral Value is required'),
+    then: (schema) => schema.notRequired(),
     otherwise: (schema) => schema.notRequired(),
   }),
   coApplicantCibilScore: Yup.number()
-    .required('Co-applicant CIBIL Score is required')
     .positive('CIBIL Score must be positive')
     .min(300, 'CIBIL Score cannot be less than 300')
     .max(900, 'CIBIL Score cannot exceed 900'),
@@ -106,7 +105,7 @@ const FinancialDetails = ({
               variant="outlined"
               className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base !rounded-lg outline-none "
               value={formik.values.loanAmount
-                ? new Intl.NumberFormat('en-IN').format(Number(formik.values.loanAmount)) 
+                ? new Intl.NumberFormat('en-IN').format(Number(formik.values.loanAmount))
                 : ''}
               onChange={(e) => {
                 const rawValue = e.target.value.replace(/,/g, '');
@@ -148,7 +147,7 @@ const FinancialDetails = ({
           {/* Collateral Value */}
           {loanType === 'Secured' && (
             <FormControl fullWidth variant="outlined">
-              <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">Collateral Value <span className='text-red-500'>*</span></label>
+              <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">Collateral Value </label>
               <TextField
                 fullWidth
                 id="collateralValue"
@@ -158,7 +157,7 @@ const FinancialDetails = ({
                 variant="outlined"
                 className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base !rounded-lg outline-none "
                 value={formik.values.collateralValue
-                  ? new Intl.NumberFormat('en-IN').format(Number(formik.values.collateralValue)) 
+                  ? new Intl.NumberFormat('en-IN').format(Number(formik.values.collateralValue))
                   : ''}
                 onChange={(e) => {
                   const rawValue = e.target.value.replace(/,/g, '');
@@ -177,7 +176,7 @@ const FinancialDetails = ({
           {/* Collateral Type */}
           {loanType === 'Secured' && (
             <FormControl fullWidth variant="outlined">
-              <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">Collateral Type <span className='text-red-500'>*</span></label>
+              <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">Collateral Type </label>
               <Select
                 labelId="collateralType-label"
                 id="collateralType"
@@ -206,7 +205,7 @@ const FinancialDetails = ({
           {/* Loan Tenure */}
           <FormControl fullWidth variant="outlined">
             <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">
-              Loan Tenure (in years) <span className='text-red-500'>*</span>
+              Loan Tenure (in years)
             </label>
             <TextField
               fullWidth
@@ -230,39 +229,39 @@ const FinancialDetails = ({
 
           {/* Co-applicant Income */}
           {(loanType === 'Unsecured' || loanType === 'Secured') && (
-  <FormControl fullWidth variant="outlined">
-    <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">
-      Co-applicant Income (Monthly) <span className='text-red-500'>*</span>
-    </label>
-    <TextField
-      fullWidth
-      id="coApplicantIncome"
-      name="coApplicantIncome"
-      placeholder="Co-applicant Income"
-      type="text"
-      variant="outlined"
-      className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base !rounded-lg outline-none"
-      value={formik.values.coApplicantIncome
-        ? new Intl.NumberFormat('en-IN').format(Number(formik.values.coApplicantIncome)) 
-        : ''}
-      onChange={(e) => {
-        const rawValue = e.target.value.replace(/,/g, '');
-        if (!isNaN(Number(rawValue))) {
-          formik.setFieldValue('coApplicantIncome', rawValue);
-        }
-      }}
-      error={formik.touched.coApplicantIncome && Boolean(formik.errors.coApplicantIncome)}
-    />
-    {formik.touched.coApplicantIncome && formik.errors.coApplicantIncome && (
-      <p className="text-[#d32f2f] pl-4 text-xs">{formik.errors.coApplicantIncome}</p>
-    )}
-  </FormControl>
-)}
+            <FormControl fullWidth variant="outlined">
+              <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">
+                Co-applicant Income (Monthly)
+              </label>
+              <TextField
+                fullWidth
+                id="coApplicantIncome"
+                name="coApplicantIncome"
+                placeholder="Co-applicant Income"
+                type="text"
+                variant="outlined"
+                className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base !rounded-lg outline-none"
+                value={formik.values.coApplicantIncome
+                  ? new Intl.NumberFormat('en-IN').format(Number(formik.values.coApplicantIncome))
+                  : ''}
+                onChange={(e) => {
+                  const rawValue = e.target.value.replace(/,/g, '');
+                  if (!isNaN(Number(rawValue))) {
+                    formik.setFieldValue('coApplicantIncome', rawValue);
+                  }
+                }}
+                error={formik.touched.coApplicantIncome && Boolean(formik.errors.coApplicantIncome)}
+              />
+              {formik.touched.coApplicantIncome && formik.errors.coApplicantIncome && (
+                <p className="text-[#d32f2f] pl-4 text-xs">{formik.errors.coApplicantIncome}</p>
+              )}
+            </FormControl>
+          )}
 
 
           {(loanType === 'Unsecured' || loanType === 'Secured') && (
             <FormControl fullWidth variant="outlined">
-              <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">Co-applicant CIBIL Score <span className='text-red-500'>*</span></label>
+              <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">Co-applicant CIBIL Score </label>
               <TextField
                 fullWidth
                 id="coApplicantCibilScore"

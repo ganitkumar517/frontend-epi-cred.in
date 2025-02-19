@@ -92,7 +92,7 @@ const ResultDialog: React.FC<EdialogProps> = ({ value, isOpen, setIsOpen }) => {
                                             <p className='text-white text-sm'>{value < 6 ? "Your average score will not be a hinderance in pursuit of education loan." : "You can get education loan at best interest rate."}</p>
                                         </div>
                                     </div>
-                                    <div className='flex justify-center items-center' onClick={() => router.push('/auth')}>
+                                    <div className='flex justify-center items-center' onClick={() => router.push('/success')}>
                                         <DialogActions>
                                             <button
                                                 className="shin bg-custom-effect max-w-[400px] p-3 px-9 rounded-10  text-white font-bold hover:scale-105 transition-custom"

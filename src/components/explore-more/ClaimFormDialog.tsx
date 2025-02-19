@@ -7,6 +7,7 @@ import Image from 'next/image';
 import { Dialog } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import { useRouter } from 'next/navigation';
+import PhoneValidationDialog from '@/utils/otp-validation/PhoneValidationDialog';
 
 type ClaimFormDialogProps = {
   isShow: boolean;
@@ -40,6 +41,7 @@ const ClaimFormDialog = ({
   const [open, setOpen] = useState(false);
   const [contactForm, { isLoading }] = useContactFormMutation();
   const router = useRouter();
+  const [mobileVerified, setMobileVerified] = useState<boolean>(false);
 
   useEffect(() => {
     setOpen(isShow || false);
@@ -82,7 +84,7 @@ const ClaimFormDialog = ({
         });
         handleClose(true);
         resetForm();
-       window.open('/success','_blank')
+        window.open('/success', '_blank')
       } catch (error) {
         toast.error("Failed to submit the form.", {
           style: { marginTop: "80px" },
@@ -155,21 +157,29 @@ const ClaimFormDialog = ({
                 <p className="text-sm text-red-500 mt-1">{formikPersonal.errors.name}</p>
               )}
             </div>
-            <div className="mb-2">
-              <label htmlFor="phoneNumber" className="block text-sm font-medium text-gray-700 mb-1">
-                Mobile number
-              </label>
-              <input
-                id="phoneNumber"
-                name="phoneNumber"
-                type="text"
-                className="w-full p-2 border border-gray-300 rounded-lg"
-                value={formikPersonal.values.phoneNumber}
-                onChange={formikPersonal.handleChange}
-              />
-              {formikPersonal.touched.phoneNumber && formikPersonal.errors.phoneNumber && (
-                <p className="text-sm text-red-500 mt-1">{formikPersonal.errors.phoneNumber}</p>
-              )}
+            <div className="mb-2 flex flex-col gap-2">
+              <div>
+                <label htmlFor="phoneNumber" className="block text-sm font-medium text-gray-700 mb-1">
+                  Mobile number
+                </label>
+                <input
+                  id="phoneNumber"
+                  name="phoneNumber"
+                  type="text"
+                  className="w-full p-2 border border-gray-300 rounded-lg"
+                  value={formikPersonal.values.phoneNumber}
+                  onChange={formikPersonal.handleChange}
+                />
+                {formikPersonal.touched.phoneNumber && formikPersonal.errors.phoneNumber && (
+                  <p className="text-sm text-red-500 mt-1">{formikPersonal.errors.phoneNumber}</p>
+                )}
+              </div>
+              <div className="mb-2">
+                <button className={`${formikPersonal.values.phoneNumber.length === 10 ? 'hidden' : 'block'} p-3 px-9 rounded-10 text-white font-bold bg-slate-400 `}>Verify</button>
+                <div className={`${formikPersonal.values.phoneNumber.length < 10 || mobileVerified ? 'hidden' : 'block'}`}>
+                  <PhoneValidationDialog setMobileVerified={setMobileVerified} formik={formikPersonal} phoneNumber={formikPersonal.values.phoneNumber.length < 10 ? null : formikPersonal.values.phoneNumber} />
+                </div>
+              </div>
             </div>
             <div className="mb-2">
               <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
@@ -218,7 +228,8 @@ const ClaimFormDialog = ({
               </button>
               <button
                 type="submit"
-                className="font-bold bg-custom-effect text-white py-2 w-32 rounded-lg"
+                disabled={!mobileVerified}
+                className={`font-bold  text-white py-2 w-32 rounded-lg ${!mobileVerified ? 'bg-slate-400' : 'bg-custom-effect'}`}
               >
                 Submit
               </button>

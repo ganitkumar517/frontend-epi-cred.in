@@ -18,6 +18,7 @@ export default function YoutubeSection() {
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowFullScreen
                     className="rounded-lg"
+                    loading='lazy'
                 ></iframe>
             </div>
         </div>

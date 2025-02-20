@@ -4,7 +4,6 @@ import "./globals.css";
 import { Provider } from "react-redux";
 import { store } from "../store/Store";
 import { useEffect, useState } from "react";
-import ValidateRoute from "@/components/common/ValidateRoute";
 import { Toaster } from "react-hot-toast";
 import WhatsAppIcon from "@mui/icons-material/WhatsApp";
 import Image from "next/image";
@@ -65,7 +64,7 @@ export default function RootLayout({
   }, [pathName]);
 
   return (
-    <html lang="en" style={{ zoom: screenSize >= 125 ? "80%" : "" }}>
+    <html suppressHydrationWarning lang="en" style={{ zoom: screenSize >= 125 ? "80%" : "" }}>
       <head>
         <HeadScript />
         <meta charSet="UTF-8" />
@@ -125,7 +124,7 @@ export default function RootLayout({
 
         <Toaster position="top-right" />
         <Provider store={store}>
-          <ValidateRoute>{children}</ValidateRoute>
+          {children}
           <ClaimFormDialog isShow={isDialogOpen} onClose={handleFormClose} prize='Explore Best Loan Offers' leadBySource="website other pages" />
           <button
             onClick={handleWhatsAppClick}

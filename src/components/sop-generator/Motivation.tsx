@@ -2,8 +2,6 @@
 
 import React, { useEffect, useState } from 'react';
 import { Autocomplete, TextField, Chip } from '@mui/material';
-import Delete from '../../../public/tools/delete.svg';
-import Image from 'next/image';
 
 const Motivation = ({ onNext, onPrevious, setData, data }: { onNext: () => void, onPrevious: () => void, setData: any, data: any }) => {
   const [programOptions, setProgramOptions] = useState<string[]>([]);

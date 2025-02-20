@@ -20,7 +20,7 @@ export default function BannerPage() {
                     <button className='hidden lg:block rounded-full px-8 max-w-64 font-bold text-white py-3' style={{ background: 'linear-gradient(180deg, #390342 0%, #021339 100%)' }} onClick={() => window.location.href = "/education-loan-eligibility-checker"}>Check loan eligibility</button>
                 </div>
                 <div className='mt-[61px] lg:mt-0 flex  flex-col items-center gap-8' >
-                    <Image src={"https://res.cloudinary.com/dydvnnl6r/image/upload/v1737353714/explore-more/ixzpsxlrohzkgd4tx56u.svg"} width={500} height={432} alt='banner-image' priority />
+                    <Image src={"https://res.cloudinary.com/dydvnnl6r/image/upload/v1737353714/explore-more/ixzpsxlrohzkgd4tx56u.svg"} width={500} height={432} alt='banner-image' priority placeholder="blur" blurDataURL="https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto,w_500,h_432/explore-more/ixzpsxlrohzkgd4tx56u.svg" />
                     <button className='lg:hidden rounded-full px-8 max-w-64 font-bold text-white py-3' style={{ background: 'linear-gradient(180deg, #390342 0%, #021339 100%)' }} onClick={() => window.location.href = "/education-loan-eligibility-checker"}>Check loan eligibility</button>
                 </div>
             </div>

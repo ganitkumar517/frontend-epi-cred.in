@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import Link from 'next/link'
 import React from 'react'
 
 export default function BannerPage() {
@@ -20,8 +21,17 @@ export default function BannerPage() {
                     <button className='hidden lg:block rounded-full px-8 max-w-64 font-bold text-white py-3' style={{ background: 'linear-gradient(180deg, #390342 0%, #021339 100%)' }} onClick={() => window.location.href = "/education-loan-eligibility-checker"}>Check loan eligibility</button>
                 </div>
                 <div className='mt-[61px] lg:mt-0 flex  flex-col items-center gap-8' >
-                    <Image src={"https://res.cloudinary.com/dydvnnl6r/image/upload/v1740131665/explore-more/guxmmqro4uldcyb1bhgw.png"} width={500} height={432} alt='banner-image' priority placeholder="blur" blurDataURL="https://res.cloudinary.com/dydvnnl6r/image/upload/v1740131665/explore-more/guxmmqro4uldcyb1bhgw.png" />
-                    <button className='lg:hidden rounded-full px-8 max-w-64 font-bold text-white py-3' style={{ background: 'linear-gradient(180deg, #390342 0%, #021339 100%)' }} onClick={() => window.location.href = "/education-loan-eligibility-checker"}>Check loan eligibility</button>
+                    <Image src={"https://res.cloudinary.com/dydvnnl6r/image/upload/v1740131665/explore-more/guxmmqro4uldcyb1bhgw.png"} width={500} height={432} alt='banner-image' priority placeholder="blur" blurDataURL="https://res.cloudinary.com/dydvnnl6r/image/upload/v1740131665/explore-more/guxmmqro4uldcyb1bhgw.png" className='hidden md:block' />
+                    <Image src={"https://res.cloudinary.com/dydvnnl6r/image/upload/q_auto,f_auto/explore-more/guxmmqro4uldcyb1bhgw.png"} width={300} height={272} alt='banner-image' priority placeholder="blur" blurDataURL="https://res.cloudinary.com/dydvnnl6r/image/upload/q_auto,f_auto/explore-more/guxmmqro4uldcyb1bhgw.png" className='block md:hidden' />
+
+                    <Link href="/education-loan-eligibility-checker">
+                        <button
+                            className="lg:hidden rounded-full px-8 max-w-64 font-bold text-white py-3 transition-transform hover:scale-105"
+                            style={{ background: 'linear-gradient(180deg, #390342 0%, #021339 100%)' }}
+                        >
+                            Check loan eligibility
+                        </button>
+                    </Link>
                 </div>
             </div>
             <div className='px-4 md:px-28 grid grid-cols-2 lg:grid-cols-4 justify-between lg:gap-16 gap-2'>

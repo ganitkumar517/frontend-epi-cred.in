@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import React from 'react'
 
 export default function TryOut() {
@@ -7,22 +8,24 @@ export default function TryOut() {
 
             <div className='flex items-center gap-6 flex-col md:flex-row justify-between'>
                 <div>
-                    <button
-                        className="rounded-full px-9 max-w-[320px] font-bold text-white py-3 "
-                        style={{ background: 'linear-gradient(180deg, #390342 0%, #021339 100%)' }}
-                        onClick={() => window.location.href = "/education-loan-emi-calculator"}
-                    >
-                        Education Loan EMI Calculator
-                    </button>
+                    <Link href="/education-loan-emi-calculator">
+                        <button
+                            className="rounded-full px-9 max-w-[320px] font-bold text-white py-3 "
+                            style={{ background: 'linear-gradient(180deg, #390342 0%, #021339 100%)' }}
+                        >
+                            Education Loan EMI Calculator
+                        </button>
+                    </Link>
                 </div>
                 <div>
-                    <button
-                        className="rounded-full max-w-[320px] px-8 font-bold text-white py-3 "
-                        style={{ background: 'linear-gradient(180deg, #390342 0%, #021339 100%)' }}
-                        onClick={() => window.location.href = "/cost-of-studying-abroad"}
-                    >
-                        Cost of Study Abroad Calculator
-                    </button>
+                    <Link href="/cost-of-studying-abroad">
+                        <button
+                            className="rounded-full max-w-[320px] px-8 font-bold text-white py-3 "
+                            style={{ background: 'linear-gradient(180deg, #390342 0%, #021339 100%)' }}
+                        >
+                            Cost of Study Abroad Calculator
+                        </button>
+                    </Link>
                 </div>
             </div>
         </div>

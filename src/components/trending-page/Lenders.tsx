@@ -1,5 +1,6 @@
 import React from 'react';
 import dynamic from 'next/dynamic';
+import Link from 'next/link';
 
 // Lazy import for CheckCircleIcon and Image
 const CheckCircleIcon = dynamic(() => import('@mui/icons-material/CheckCircle'));
@@ -93,13 +94,14 @@ export default function Lenders() {
                     </table>
                 </div>
             </div>
-            <button
-                className=" lg:hidden  rounded-full px-6 sm:px-8 flex self-center  max-w-64 font-bold text-white py-3 "
-                style={{ background: 'linear-gradient(180deg, #390342 0%, #021339 100%)' }}
-                onClick={() => window.location.href = "/education-loan-eligibility-checker"}
-            >
-                Check loan eligibility
-            </button>
+            <Link href="/education-loan-eligibility-checker">
+                <button
+                    className=" lg:hidden  rounded-full px-6 sm:px-8 flex self-center  max-w-64 font-bold text-white py-3 "
+                    style={{ background: 'linear-gradient(180deg, #390342 0%, #021339 100%)' }}
+                >
+                    Check loan eligibility
+                </button>
+            </Link>
             {/* Footer Section */}
             <p className="text-secondary-200 text-[8px] lg:text-sm text-center">
                 **Strict data privacy policy: Your personal information remains confidential. Share your documents only

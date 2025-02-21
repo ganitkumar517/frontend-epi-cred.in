@@ -15,6 +15,7 @@ interface Blog {
     title: string;
     summary: string;
     topic: string[];
+    slug_url: string;
 }
 
 interface Topic {
@@ -72,7 +73,7 @@ const RelatedBlog = ({ blogTopic }: { blogTopic: Array<Topic> }) => {
                         <div
                             key={blog._id}
                             className="p-4 space-y-3 border rounded-lg h-[480px] w-full cursor-pointer shadow-xl"
-                            onClick={() => (window.location.href = `/blog/${blog._id}`)}
+                            onClick={() => (window.location.href = `/blog/${blog.slug_url}`)}
                         >
                             {/* Make image responsive */}
                             <Image

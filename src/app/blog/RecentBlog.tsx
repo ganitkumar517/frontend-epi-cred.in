@@ -13,7 +13,8 @@ type blog = {
     userName: string,
     summary: string,
     createdAt: any,
-    topic: any
+    topic: any,
+    slug_url: string
 };
 
 
@@ -42,7 +43,7 @@ export default function RecentBlog() {
                             <div
                                 key={index}
                                 className="p-4 space-y-3 border rounded-lg lg:h-[524px] cursor-pointer"
-                                onClick={() => (window.location.href = `/blog/${blog._id}`)}                            >
+                                onClick={() => (window.location.href = `/blog/${blog?.slug_url}`)}                            >
                                 <Image
                                     src={blog.thumbnail_url}
                                     width={560}
@@ -83,7 +84,7 @@ export default function RecentBlog() {
                             <div
                                 key={index}
                                 className="p-4 border rounded-lg flex flex-col lg:flex-row w-full lg:h-[250px] gap-4 cursor-pointer"
-                                onClick={() => (window.location.href = `/blog/${blog._id}`)}
+                                onClick={() => (window.location.href = `/blog/${blog?.slug_url}`)}
                             >
                                 <Image
                                     src={blog.thumbnail_url}

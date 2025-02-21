@@ -26,6 +26,7 @@ type blog = {
     summary: string,
     createdAt: any,
     topic: any
+    slug_url: string,
 
 }
 
@@ -102,7 +103,7 @@ export default function AllBlogPosts({ selectedChips, setSelectedChips }: { sele
                 )}
                 <div className='grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-6 lg:gap-10 pb-10'>
                     {paginatedBlogs?.map((blog: blog, index: number) => (
-                        <div key={index} className="p-5 space-y-3 border rounded-lg h-auto sm:h-[400px] md:h-[480px] lg:w-[384px] w-full cursor-pointer" onClick={() => router.push(`/blog/${blog._id}`)}>
+                        <div key={index} className="p-5 space-y-3 border rounded-lg h-auto sm:h-[400px] md:h-[480px] lg:w-[384px] w-full cursor-pointer" onClick={() => router.push(`/blog/${blog.slug_url}`)}>
                             <Image src={blog.thumbnail_url} width={384} height={240} alt={blog.title} className='object-cover w-full lg:w-[384px]  h-[180px] md:h-[240px]' />
                             <p className="text-sm font-semibold text-[#6941C6]">{blog.userName} • {formatDate(blog.createdAt)}</p>
                             <div className='flex justify-between items-center'>

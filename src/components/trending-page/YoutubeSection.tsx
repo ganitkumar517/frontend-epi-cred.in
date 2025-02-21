@@ -1,11 +1,10 @@
 import React, { useState } from 'react';
+import Image from 'next/image';
 
 export default function YoutubeSection() {
     const [isVideoLoaded, setIsVideoLoaded] = useState(false);
 
-    const loadVideo = () => {
-        setIsVideoLoaded(true);
-    };
+    const loadVideo = () => setIsVideoLoaded(true);
 
     return (
         <div className="py-10 px-4 lg:px-16 flex flex-col gap-6 md:flex-row justify-between items-center bg-[#EBEDF0]">
@@ -32,10 +31,13 @@ export default function YoutubeSection() {
                     ></iframe>
                 ) : (
                     <div className="w-full h-full bg-black flex justify-center items-center relative">
-                        <img
+                        <Image
                             src={`https://img.youtube.com/vi/HjttdOAXQDs/hqdefault.jpg`}
                             alt="YouTube Video Thumbnail"
-                            className="w-full h-full object-cover"
+                            fill
+                            loading="lazy"
+                            sizes="(max-width: 768px) 100vw, 600px"
+                            className="object-cover"
                         />
                         <div className="absolute inset-0 flex justify-center items-center">
                             <svg

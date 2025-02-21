@@ -5,14 +5,16 @@ import { Provider } from "react-redux";
 import { store } from "../store/Store";
 import { useEffect, useState } from "react";
 import { Toaster } from "react-hot-toast";
-import WhatsAppIcon from "@mui/icons-material/WhatsApp";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
-import ClaimFormDialog from "@/components/explore-more/ClaimFormDialog";
-import HeadScript from '@/utils/HeadScript'
 import Script from "next/script"; // ✅ Import Next.js Script component
-import ValidateRoute from "@/components/common/ValidateRoute";
 
+import dynamic from 'next/dynamic';
+
+const WhatsAppIcon = dynamic(() => import("@mui/icons-material/WhatsApp"));
+const Image = dynamic(() => import("next/image"));
+const ClaimFormDialog = dynamic(() => import("@/components/explore-more/ClaimFormDialog"));
+const HeadScript = dynamic(() => import('@/utils/HeadScript'));
+const ValidateRoute = dynamic(() => import("@/components/common/ValidateRoute"));
 const inter = Inter({ subsets: ["latin"] });
 
 export default function RootLayout({
@@ -148,6 +150,7 @@ export default function RootLayout({
                 width={120}
                 height={120}
                 className="transition-transform duration-500 ease-in-out transform hover:rotate-90"
+                priority
               />
             </button>
           )}

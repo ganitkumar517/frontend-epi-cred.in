@@ -13,7 +13,7 @@ export default function WhyChoose() {
                 </div>
                 <div className='flex flex-col justify-center items-center gap-12'>
                     <p className='text-sm text-center md:text-start md:text-xl text-white'>Non collateral loans upto INR 1.5 crore starting at 9.25%</p>
-                    <Link href="/education-loan-eligibility-checker">
+                    <Link href="/education-loan-eligibility-checker" aria-label="Education loan eligibility checker">
                         <button className='rounded-full max-w-[250px] bg-white py-3 px-6 font-bold' style={{ boxShadow: '0px 6px 32px 0px rgba(255, 255, 255, 0.40)', background: 'linear-gradient(90deg, #AE8625 0.27%, #F7EF8A 28.8%, #D2AC47 82.48%, #EDC967 112.98%)' }} >Check loan eligibility</button>
                     </Link>
                 </div>

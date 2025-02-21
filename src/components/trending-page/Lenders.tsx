@@ -94,7 +94,7 @@ export default function Lenders() {
                     </table>
                 </div>
             </div>
-            <Link href="/education-loan-eligibility-checker">
+            <Link href="/education-loan-eligibility-checker" aria-label="Check loan eligibility">
                 <button
                     className=" lg:hidden  rounded-full px-6 sm:px-8 flex self-center  max-w-64 font-bold text-white py-3 "
                     style={{ background: 'linear-gradient(180deg, #390342 0%, #021339 100%)' }}

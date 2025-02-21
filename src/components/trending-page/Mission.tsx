@@ -49,7 +49,7 @@ export default function Mission() {
             </div>
             <div className='flex flex-col justify-center items-center gap-8'>
                 <p className='hidden lg:block text-lg font-bold text-center'>Apply for your education loan with Epicred and qualify for a scholarship</p>
-                <Link href="/services/scholarships">
+                <Link href="/services/scholarships" aria-label="scholarship">
                     <button
                         className="rounded-full px-8 max-w-64 font-bold text-white py-3 lg:mt-8"
                         style={{ background: 'linear-gradient(180deg, #390342 0%, #021339 100%)' }}

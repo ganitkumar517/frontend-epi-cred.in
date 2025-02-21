@@ -78,7 +78,7 @@ export default function RootLayout({
         <title>EpiCred - Fund your study abroad dream</title>
         <link rel="preconnect" href="https://fonts.gstatic.com" />
         <link rel="icon" href="/image/titleLogo.png" type="image/x-icon" />
-        <Script id="meta-pixel" strategy="afterInteractive">
+        <Script id="meta-pixel" strategy="lazyOnload">
           {`
             !function(f,b,e,v,n,t,s)
             {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -96,7 +96,7 @@ export default function RootLayout({
         </Script>
         <Script
           id="google-analytics"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           src="https://www.googletagmanager.com/gtag/js?id=G-6Q8XRWSQWM"
         />
         <Script id="google-analytics-init" strategy="afterInteractive">

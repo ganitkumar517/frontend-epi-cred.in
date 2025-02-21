@@ -141,10 +141,11 @@ export default function Testimonials() {
                                     video.pause();
                                 }
                             }}
+                            priority
                         />
                         <div className='flex items-center text-base gap-1 absolute top-1 right-2'>
                             <span>5</span>
-                            <Image src={StarIcon} alt='star-icon' />
+                            <Image src={StarIcon} alt='star-icon' priority />
                         </div>
                     </div>
                 )}
@@ -152,7 +153,7 @@ export default function Testimonials() {
             <div className='flex flex-col text-white md:w-[300px] w-1/2 justify-between gap-8 h-full'>
                 <div className='flex flex-col justify-between h-full gap-8'>
                     <div className='flex flex-col gap-8 text-center mt-4 md:mt-0'>
-                        <Image src={DoubleCotIcon} alt="cots" />
+                        <Image src={DoubleCotIcon} alt="cots" priority />
                         <p className='md:text-base text-xs text-start '>{item.desc}</p>
                     </div>
                     <div>
@@ -162,14 +163,14 @@ export default function Testimonials() {
                 </div>
                 <div className='flex justify-between items-center gap-10 z-10'>
                     <div className='flex items-center md:gap-4 gap-1'>
-                        <Image width={40} height={40} src={item.studentPicUrl} alt='pic' className='rounded-full object-cover md:w-10 md:h-10 h-6 w-6' />
+                        <Image width={40} height={40} src={item.studentPicUrl} alt='pic' priority className='rounded-full object-cover md:w-10 md:h-10 h-6 w-6' />
                         <div className='flex flex-col md:text-base text-[8px]'>
                             <p className='font-bold '>{item.studentName}</p>
                             <span className='font-bold text-[#DA00FF]'>Pursuing {item.currentStudy} from {item.country}</span>
                         </div>
                     </div>
                 </div>
-                <Image src={CircleHighlighter} alt='circle' className='absolute -bottom-20 right-0 h-[396px] w-[301px]' />
+                <Image src={CircleHighlighter} alt='circle' priority className='absolute -bottom-20 right-0 h-[396px] w-[301px]' />
             </div>
         </div>
     ));
@@ -182,9 +183,9 @@ export default function Testimonials() {
         }}>
             <div className='flex flex-col gap-6'>
                 <div className='flex flex-col gap-4 items-center'>
-                    <Image width={80} height={80} src={item.studentPicUrl} alt='pic' className='rounded-full object-cover w-20 h-20' />
+                    <Image width={80} height={80} src={item.studentPicUrl} alt='pic' priority className='rounded-full object-cover w-20 h-20' />
                     <p className='text-xl font-bold'>{item.name}</p>
-                    <Image src={RatingImage} alt='rating-stars' />
+                    <Image src={RatingImage} alt='rating-stars' priority />
                 </div>
                 <p className='text-sm text-justify leading-[21px]'>{item.review}</p>
             </div>

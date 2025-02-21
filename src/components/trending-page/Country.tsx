@@ -40,7 +40,7 @@ export default function Country() {
             <div className='grid grid-cols-3 xl:gap-16 gap-6 xl:grid-cols-6 items-center justify-between'>
                 {countries.map((country, index) => (
                     <div key={index} className='text-center md:mx-auto border border-[#3A3A3A] rounded-lg flex flex-col justify-center items-center md:py-6 py-3 w-auto md:w-[186px] md:px-16 px-7 gap-1 text-[10px] md:text-xl cursor-pointer' onClick={() => handleCountryClick(country.name)}>
-                        <Image src={country.image} alt={`${country.name}-flag`} width={64} height={48} />
+                        <Image src={country.image} alt={`${country.name}-flag`} width={64} priority height={48} />
                         {country.name}
                     </div>
                 ))}
@@ -49,7 +49,7 @@ export default function Country() {
                 <div className='grid grid-cols-3 xl:gap-16 gap-6 xl:grid-cols-6 items-center justify-between -mt-10'>
                     {moreCountries.map((country, index) => (
                         <div key={index} className='text-center md:mx-auto border border-[#3A3A3A] rounded-lg flex flex-col justify-center items-center md:py-6 py-3 w-auto md:w-[186px] md:px-16 px-7 gap-1 text-[10px] md:text-xl cursor-pointer' onClick={() => handleCountryClick(country.name)}>
-                            <Image src={country.image} alt={`${country.name}-flag`} width={64} height={48} />
+                            <Image src={country.image} alt={`${country.name}-flag`} priority width={64} height={48} />
                             {country.name}
                         </div>
                     ))}

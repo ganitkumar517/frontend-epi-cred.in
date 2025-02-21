@@ -28,7 +28,7 @@ const FooterSection = () => {
             <Grid container spacing={3} className='p-4 flex flex-col md:flex-row justify-between' >
 
                 <div className="flex justify-center md:justify-start mb-6">
-                    <Image src={Footer} alt="Footer Logo" width={100} height={100} className=" md:w-[350px] md:h-[150px] w-full h-full" />
+                    <Image src={Footer} alt="Footer Logo" width={100} height={100} priority className=" md:w-[350px] md:h-[150px] w-full h-full" />
                 </div>
                 <div className="text-white mt-20 md:mt-0">
                     <Typography className="font-bold mb-6 text-base !font-sarabun   ">

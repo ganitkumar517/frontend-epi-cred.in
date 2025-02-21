@@ -11,6 +11,7 @@ import { usePathname } from "next/navigation";
 import ClaimFormDialog from "@/components/explore-more/ClaimFormDialog";
 import HeadScript from '@/utils/HeadScript'
 import Script from "next/script"; // ✅ Import Next.js Script component
+import ValidateRoute from "@/components/common/ValidateRoute";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -124,7 +125,7 @@ export default function RootLayout({
 
         <Toaster position="top-right" />
         <Provider store={store}>
-          {children}
+          <ValidateRoute>{children}</ValidateRoute>
           <ClaimFormDialog isShow={isDialogOpen} onClose={handleFormClose} prize='Explore Best Loan Offers' leadBySource="website other pages" />
           <button
             onClick={handleWhatsAppClick}

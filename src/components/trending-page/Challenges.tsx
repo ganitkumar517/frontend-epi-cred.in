@@ -1,7 +1,10 @@
 'use client'
 import React, { useState } from 'react'
 import ErrorIcon from '@mui/icons-material/Error';
-import ClaimFormDialog from './ClaimFormDialog';
+import dynamic from 'next/dynamic';
+
+const ClaimFormDialog = dynamic(() => import('./ClaimFormDialog'), { ssr: false });
+
 export default function Challenges() {
     const [isDialogOpen, setDialogOpen] = useState(false);
 

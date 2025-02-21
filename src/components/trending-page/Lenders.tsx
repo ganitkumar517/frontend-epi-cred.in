@@ -1,6 +1,9 @@
 import React from 'react';
-import CheckCircleIcon from '@mui/icons-material/CheckCircle';
-import Image from 'next/image';
+import dynamic from 'next/dynamic';
+
+// Lazy import for CheckCircleIcon and Image
+const CheckCircleIcon = dynamic(() => import('@mui/icons-material/CheckCircle'));
+const Image = dynamic(() => import('next/image'));
 
 // Sample bank data
 const bankData = [
@@ -79,7 +82,7 @@ export default function Lenders() {
                                 >
                                     <td className="px-2 sm:px-6 py-4 rounded-l-lg">
                                         <div className="flex items-center gap-2">
-                                            <Image src={bank.image} alt={bank.name} width={120} height={36} className='md:w-[120px] md:h-[36px] h-[24px] w-[80px]' />
+                                            <Image src={bank.image} alt={bank.name} width={120} height={42} className='md:w-[120px] md:h-[42px] h-[24px] w-[80px]' />
                                         </div>
                                     </td>
                                     <td className="px-2 sm:px-6 py-4">{bank.loanAmount}</td>

@@ -1,17 +1,20 @@
 'use client'
 import React, { useState } from 'react';
+import dynamic from 'next/dynamic';
 import { Box, Typography, Grid } from '@mui/material';
-import { LinkedIn, Twitter, YouTube, Instagram, Facebook } from '@mui/icons-material';
-const FooterLogo = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731584312/HomePage/kgovgyoxxkjw23zngowt.svg";
-import Image from 'next/image';
-import ExpertLogo from '../../../public/image/FooterExpert.svg';
-import PhoneOutlinedIcon from '@mui/icons-material/PhoneOutlined';
-import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined';
-import FmdGoodOutlinedIcon from '@mui/icons-material/FmdGoodOutlined';
+
+const LinkedIn = dynamic(() => import('@mui/icons-material/LinkedIn'));
+const Twitter = dynamic(() => import('@mui/icons-material/Twitter'));
+const YouTube = dynamic(() => import('@mui/icons-material/YouTube'));
+const Instagram = dynamic(() => import('@mui/icons-material/Instagram'));
+const Facebook = dynamic(() => import('@mui/icons-material/Facebook'));
+const PhoneOutlinedIcon = dynamic(() => import('@mui/icons-material/PhoneOutlined'));
+const EmailOutlinedIcon = dynamic(() => import('@mui/icons-material/EmailOutlined'));
+const FmdGoodOutlinedIcon = dynamic(() => import('@mui/icons-material/FmdGoodOutlined'));
+const Image = dynamic(() => import('next/image'));
 import footerData from './footerData.json';
 import { useRouter } from 'next/navigation';
-import ClaimFormDialog from '../explore-more/ClaimFormDialog';
-import Footer from '../../../public/icons/footer.svg'
+import Footer from '../../../public/icons/footer.svg';
 
 const FooterSection = () => {
     const router = useRouter();
@@ -19,8 +22,6 @@ const FooterSection = () => {
         router.push(item);
     };
     const [isDialogOpen, setDialogOpen] = useState(false);
-
-
 
     return (
         <Box className=" text-white py-20 xl:px-16 lg:px-16 px-8 pb-6 lg:pb-10 -mb-10" style={{ background: 'linear-gradient(180deg, #390342 0%, #021339 100%)' }}>

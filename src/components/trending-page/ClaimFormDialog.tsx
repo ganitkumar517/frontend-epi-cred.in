@@ -3,11 +3,13 @@ import { useFormik } from 'formik';
 import * as Yup from 'yup';
 import { useContactFormMutation } from "@/store/api/homeApi";
 import toast from "react-hot-toast";
-import Image from 'next/image';
-import { Dialog } from '@mui/material';
-import CloseIcon from '@mui/icons-material/Close';
+import dynamic from 'next/dynamic';
 import { useRouter } from 'next/navigation';
-import PhoneValidationDialog from '@/utils/otp-validation/PhoneValidationDialog';
+
+const Image = dynamic(() => import('next/image'));
+const Dialog = dynamic(() => import('@mui/material').then(mod => mod.Dialog));
+const CloseIcon = dynamic(() => import('@mui/icons-material/Close'));
+const PhoneValidationDialog = dynamic(() => import('@/utils/otp-validation/PhoneValidationDialog'));
 
 type ClaimFormDialogProps = {
   isShow: boolean;

@@ -2,7 +2,9 @@ import Image from 'next/image'
 import React, { useState } from 'react'
 import HowApplyImage from '../../../public/explore-more/how-apply.svg'
 import HowApplyMobileImage from '../../../public/explore-more/how-apply-mobile.svg'
-import ClaimFormDialog from './ClaimFormDialog';
+import dynamic from 'next/dynamic';
+const ClaimFormDialog = dynamic(() => import('./ClaimFormDialog'));
+
 export default function HowApply() {
 
     const [isDialogOpen, setDialogOpen] = useState(false);

@@ -1,6 +1,8 @@
 import Image from 'next/image';
 import React, { useState } from 'react';
-import ClaimFormCountry from '../common/ClaimFormCountry';
+import dynamic from 'next/dynamic';
+
+const ClaimFormCountry = dynamic(() => import('../common/ClaimFormCountry'));
 
 export default function Country() {
     const [seeMore, setSeeMore] = useState(false);

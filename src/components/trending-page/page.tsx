@@ -1,34 +1,36 @@
 'use client'
 import React from 'react'
-import BannerPage from './BannerPage'
-import Nav from '../common/Nav'
-import Challenges from './Challenges'
-import Country from './Country'
-import Lenders from './Lenders'
-import HowApply from './HowApply'
-import Mission from './Mission'
-import YoutubeSection from './YoutubeSection'
-import WhyChoose from './WhyChoose'
-import TryOut from './TryOut'
-import FooterSection from './FooterSection'
-import Testimonials from './Testimonials'
+import dynamic from 'next/dynamic'
+
+const BannerPage = dynamic(() => import('./BannerPage'))
+// const Nav = dynamic(() => import('../common/Nav'))
+const Challenges = dynamic(() => import('./Challenges'))
+const Country = dynamic(() => import('./Country'))
+const Lenders = dynamic(() => import('./Lenders'))
+const HowApply = dynamic(() => import('./HowApply'))
+const Mission = dynamic(() => import('./Mission'))
+const YoutubeSection = dynamic(() => import('./YoutubeSection'))
+const WhyChoose = dynamic(() => import('./WhyChoose'))
+const TryOut = dynamic(() => import('./TryOut'))
+const FooterSection = dynamic(() => import('./FooterSection'))
+// const Testimonials = dynamic(() => import('./Testimonials'))
 
 export default function page() {
     return (
         <div className='min-w-80'>
-                <div className=''>
-                    <BannerPage />
-                    <Challenges />
-                    <Country />
-                    <Lenders />
-                    <HowApply />
-                    <Mission />
-                    <YoutubeSection />
-                    <WhyChoose />
-                    <Testimonials />
-                    <TryOut />
-                </div>
-                <FooterSection />
+            <div className=''>
+                <BannerPage />
+                <Challenges />
+                <Country />
+                <Lenders />
+                <HowApply />
+                <Mission />
+                <YoutubeSection />
+                <WhyChoose />
+                {/* <Testimonials /> */}
+                <TryOut />
+            </div>
+            <FooterSection />
         </div>
     )
 }

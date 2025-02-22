@@ -19,17 +19,17 @@ export default function Country() {
     };
 
     const countries = [
-        { name: 'USA', image: '/explore-more/country/usa.svg' },
-        { name: 'Canada', image: '/explore-more/country/canada.svg' },
-        { name: 'UK', image: '/explore-more/country/uk.svg' },
-        { name: 'Australia', image: '/explore-more/country/australia.svg' },
-        { name: 'Ireland', image: '/explore-more/country/ireland.svg' },
-        { name: 'Germany', image: '/explore-more/country/germany.svg' }
+        { name: 'USA', image: 'https://res.cloudinary.com/dydvnnl6r/image/upload/v1740217850/explore-more/country-flags/ufbtabq9kjivi6netgjd.svg' },
+        { name: 'Canada', image: 'https://res.cloudinary.com/dydvnnl6r/image/upload/v1740217848/explore-more/country-flags/hoywbte0a0hqnaybml2m.svg' },
+        { name: 'UK', image: 'https://res.cloudinary.com/dydvnnl6r/image/upload/v1740217850/explore-more/country-flags/zzvr2rrpddripw5sbte6.svg' },
+        { name: 'Australia', image: 'https://res.cloudinary.com/dydvnnl6r/image/upload/v1740217848/explore-more/country-flags/h70wjdkkaijrrqypywtt.svg' },
+        { name: 'Ireland', image: 'https://res.cloudinary.com/dydvnnl6r/image/upload/v1740217848/explore-more/country-flags/lgdcsa5tvr2lv8vm5mfe.svg' },
+        { name: 'Germany', image: 'https://res.cloudinary.com/dydvnnl6r/image/upload/v1740217848/explore-more/country-flags/xh2yr6hasjhgvol3folp.svg' }
     ];
 
     const moreCountries = [
-        { name: 'France', image: '/explore-more/country/france.svg' },
-        { name: 'Japan', image: '/explore-more/country/japan.svg' }
+        { name: 'France', image: 'https://res.cloudinary.com/dydvnnl6r/image/upload/v1740217848/explore-more/country-flags/pmmqu7arw5khmeshzzis.svg' },
+        { name: 'Japan', image: 'https://res.cloudinary.com/dydvnnl6r/image/upload/v1740217848/explore-more/country-flags/kojgwabms8sd56bxopnu.svg' }
     ];
 
     return (

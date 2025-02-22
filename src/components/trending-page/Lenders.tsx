@@ -83,7 +83,7 @@ export default function Lenders() {
                                 >
                                     <td className="px-2 sm:px-6 py-4 rounded-l-lg">
                                         <div className="flex items-center gap-2">
-                                            <Image src={bank.image} priority alt={bank.name} width={120} height={42} className='md:w-[120px] md:h-[42px] h-[24px] w-[80px]' />
+                                            <Image src={bank.image} priority alt={bank.name} width={120} height={42} className='md:w-[120px] md:h-[42px] h-[28px] w-[80px]' />
                                         </div>
                                     </td>
                                     <td className="px-2 sm:px-6 py-4">{bank.loanAmount}</td>

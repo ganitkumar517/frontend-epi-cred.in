@@ -504,16 +504,15 @@ const CreateBlog: React.FC = () => {
                       Blog Meta Code
                     </label>
                     <div className="mt-1">
-                      <FroalaEditorComponent
-                        model={blogCode}
-                        onModelChange={setBlogCode}
-                        config={{
-                          placeholderText: "Start writing...",
-                          height: 200,
-                          charCounterCount: true, // ✅ Character Counter
-                          pluginsEnabled: ["codeView"],
-                          toolbarButtons: ["html", "fullscreen"],
-                        }}
+                      <Field
+                        as="textarea"
+                        id="metaCode"
+                        name="metaCode"
+                        placeholder="<head>...</head>"
+                        rows={10}
+                        className="w-full p-2 border rounded-lg"
+                        value={blogCode}
+                        onChange={(e: any) => setBlogCode(e.target.value)}
                       />
                       {blogCode === "<p><br></p>" && (
                         <span className="ml-2 text-sm text-red-500">

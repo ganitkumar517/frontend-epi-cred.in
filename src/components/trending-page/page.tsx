@@ -29,7 +29,7 @@ export default function page() {
     return (
         <div className='min-w-80'>
             <div className=''>
-            <div className='h-8 w-[100%] bg-[#02347D] text-white font-bold md:text-base text-[10px] whitespace-nowrap flex justify-center items-center fixed z-10 '>Need Help? Talk to us at <span className='cursor-pointer px-1 underline whitespace-nowrap' onClick={() => window.location.href = 'tel:+918968839609'}>+91 8968839609 </span>  Or <span className='cursor-pointer px-1 underline whitespace-nowrap' onClick={handleButtonClick}>Request a Callback?</span> </div>
+            <div className='h-8 w-[100%] bg-[#02347D] text-white font-bold md:text-base text-[10px] whitespace-nowrap flex justify-center items-center fixed z-20 '>Need Help? Talk to us at <span className='cursor-pointer px-1 underline whitespace-nowrap' onClick={() => window.location.href = 'tel:+918968839609'}>+91 8968839609 </span>  Or <span className='cursor-pointer px-1 underline whitespace-nowrap' onClick={handleButtonClick}>Request a Callback?</span> </div>
                 <ClaimFormDialog
                     isShow={isDialogOpen}
                     onClose={handleFormClose}

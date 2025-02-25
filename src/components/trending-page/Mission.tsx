@@ -49,14 +49,20 @@ export default function Mission() {
             </div>
             <div className='flex flex-col justify-center items-center gap-8'>
                 <p className='hidden lg:block text-lg font-bold text-center'>Apply for your education loan with Epicred and qualify for a scholarship</p>
-                <Link href="/services/scholarships" aria-label="scholarship">
-                    <button
-                        className="rounded-full px-8 max-w-64 font-bold text-white py-3 lg:mt-8"
-                        style={{ background: 'linear-gradient(180deg, #390342 0%, #021339 100%)' }}
-                    >
-                        Explore Scholarships
-                    </button>
-                </Link>
+                <Link
+           href="/services/scholarships" aria-label="scholarship"
+          >
+            <button
+              style={{
+                background: "linear-gradient(180deg, #390342 0%, #021339 100%)",
+              }}
+              className="relative  flex h-[50px] max-w-64 px-8 lg:mt-8 font-bold items-center justify-center rounded-full overflow-hidden text-white shadow-2xl transition-all 
+               before:absolute before:h-0 before:w-0 before:rounded-full before:bg-transparent before:duration-500 before:ease-out 
+               hover:shadow-purple-600 hover:before:h-56 hover:before:w-64 hover:before:bg-[linear-gradient(90deg,#da00ff,#4479ce)]"
+            >
+              <span className="relative z-10">Explore Scholarships</span>
+            </button>
+          </Link>
             </div>
         </div>
     )

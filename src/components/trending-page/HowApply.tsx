@@ -17,7 +17,15 @@ export default function HowApply() {
             <h3 className='text-xl md:text-[40px] font-bold leading-10 text-white text-center'>How to Apply ?</h3>
             <Image src={HowApplyImage} width={1212} height={196} alt='apply-processing' loading='lazy' className='hidden md:block w-full h-auto object-contain' />
             <Image src={HowApplyMobileImage} width={376} height={309} alt='apply-processing' loading='lazy' className='md:hidden w-full h-auto object-contain' />
-            <button className='rounded-full bg-white py-3 px-8 mt-6 font-bold' style={{ boxShadow: '0px 6px 32px 0px rgba(255, 255, 255, 0.40)' }} onClick={() => setDialogOpen(true)}>Apply Now</button>
+            <button
+          style={{ boxShadow: "0px 6px 32px 0px rgba(255, 255, 255, 0.40)" }}
+          onClick={() => setDialogOpen(true)}
+          className="relative   mt-6 bg-white  flex h-[50px] max-w-52 px-8 font-bold items-center justify-center rounded-full overflow-hidden text-black hover:text-white shadow-2xl transition-all 
+               before:absolute before:h-0 before:w-0 before:rounded-full before:bg-transparent before:duration-500 before:ease-out 
+               hover:shadow-purple-600 hover:before:h-56 hover:before:w-52 hover:before:bg-[linear-gradient(90deg,#da00ff,#4479ce)]"
+        >
+          <span className="relative z-10">Apply Now</span>
+        </button>
             {isDialogOpen && (
                 <ClaimFormDialog
                     isShow={isDialogOpen}

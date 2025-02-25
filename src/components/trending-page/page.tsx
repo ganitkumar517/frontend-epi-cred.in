@@ -1,6 +1,7 @@
 'use client'
-import React from 'react'
+import React, { useState } from 'react'
 import dynamic from 'next/dynamic'
+import ClaimFormDialog from '../explore-more/ClaimFormDialog'
 
 const BannerPage = dynamic(() => import('./BannerPage'))
 // const Nav = dynamic(() => import('../common/Nav'))
@@ -13,13 +14,33 @@ const YoutubeSection = dynamic(() => import('./YoutubeSection'))
 const WhyChoose = dynamic(() => import('./WhyChoose'))
 const TryOut = dynamic(() => import('./TryOut'))
 const FooterSection = dynamic(() => import('./FooterSection'))
-// const Testimonials = dynamic(() => import('./Testimonials'))
+const Testimonials = dynamic(() => import('./Testimonials'))
 
 export default function page() {
+     const [isDialogOpen, setDialogOpen] = useState(false);
+
+    const handleButtonClick = () => {
+        setDialogOpen(true);
+    };
+
+    const handleFormClose = () => {
+        setDialogOpen(false);
+    };
     return (
         <div className='min-w-80'>
             <div className=''>
+            <div className='h-8 w-[100%] bg-[#02347D] text-white font-bold md:text-base text-[10px] whitespace-nowrap flex justify-center items-center fixed z-10 '>Need Help? Talk to us at <span className='cursor-pointer px-1 underline whitespace-nowrap' onClick={() => window.location.href = 'tel:+918968839609'}>+91 8968839609 </span>  Or <span className='cursor-pointer px-1 underline whitespace-nowrap' onClick={handleButtonClick}>Request a Callback?</span> </div>
+                <ClaimFormDialog
+                    isShow={isDialogOpen}
+                    onClose={handleFormClose}
+                    prize="Request Callback"
+                    leadBySource="Request Callback"
+
+                />
+                <div className='pt-8'>
+
                 <BannerPage />
+                </div>
                 <Challenges />
                 <Country />
                 <Lenders />
@@ -27,7 +48,7 @@ export default function page() {
                 <Mission />
                 <YoutubeSection />
                 <WhyChoose />
-                {/* <Testimonials /> */}
+                <Testimonials />
                 <TryOut />
             </div>
             <FooterSection />

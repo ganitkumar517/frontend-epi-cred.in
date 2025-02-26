@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
 import { TextField, Checkbox, FormControlLabel, Select, MenuItem } from '@mui/material';
+import { usePostCheckLoanEligibilityMutation } from '@/store/api/toolsApi';
 
 interface Currency {
   code: string;
@@ -27,7 +28,16 @@ const validationSchema = Yup.object({
   email: Yup.string()
     .email('Invalid email address')
     .required('Email is required'),
-  mobileNumber: Yup.string()
+    mobileNumber: Yup.string()
+    .transform((value) => {
+      if (value.startsWith('+91')) {
+        return value.replace('+91', '');
+      }
+      if (value.startsWith('0')) {
+        return value.replace('0', '');
+      }
+      return value;
+    })
     .matches(/^[0-9]{10}$/, 'Mobile number must be 10 digits')
     .required('Mobile number is required'),
   agreeTerms: Yup.bool()
@@ -35,6 +45,7 @@ const validationSchema = Yup.object({
 });
 
 const PersonDetails = ({ onNext, details, setDetails }: { onNext: () => void, details: any, setDetails: any }) => {
+   const [saveData, { isLoading }] = usePostCheckLoanEligibilityMutation()
   // Initialize Formik
   const initialValues = useMemo(() => {
     const defaultValues = {
@@ -51,12 +62,14 @@ const PersonDetails = ({ onNext, details, setDetails }: { onNext: () => void, de
     initialValues: initialValues,
     validationSchema,
     onSubmit: (values) => {
-
       setDetails((prev: any) => ({
         ...prev,
         ...values,
       }))
-      onNext(); // Navigate to the next step after form submission
+      onNext();
+      saveData({name:values.name , email:values.email , mobileNumber:values.mobileNumber})
+        .then((res) => console.log(res))
+        .catch((err) => console.log(err)); 
     },
   });
   const renderMenuItem = (currency: Currency) => (
@@ -127,19 +140,29 @@ const PersonDetails = ({ onNext, details, setDetails }: { onNext: () => void, de
               {currencies.map(renderMenuItem)}
             </Select>
             <TextField
-              required
-              fullWidth
-              id="mobileNumber"
-              name="mobileNumber"
-              className='w-full'
-              autoComplete="tel"
-              placeholder='Enter Mobile Number'
-              value={formik.values.mobileNumber}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              error={formik.touched.mobileNumber && Boolean(formik.errors.mobileNumber)}
-              helperText={formik.touched.mobileNumber}
-            />
+  required
+  fullWidth
+  id="mobileNumber"
+  name="mobileNumber"
+  className='w-full'
+  autoComplete="tel"
+  placeholder='Enter Mobile Number'
+  value={formik.values.mobileNumber}
+  onChange={(e) => {
+    let value = e.target.value.trim();
+    if (value.startsWith('+91')) {
+      value = value.replace('+91', '');
+    }
+    if (value.startsWith('0')) {
+      value = value.substring(1);
+    }
+    formik.setFieldValue('mobileNumber', value);
+  }}
+  onBlur={formik.handleBlur}
+  error={formik.touched.mobileNumber && Boolean(formik.errors.mobileNumber)}
+  helperText={formik.touched.mobileNumber && formik.errors.mobileNumber}
+/>
+
           </div>
           <p className="text-xs text-[#d32f2f] pl-4">{formik.errors.mobileNumber || formik.errors.mobileNumber}</p>
         </div>

@@ -1,8 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
-import React from "react";
+import React, { useState } from "react";
+import ClaimFormDialog from "./ClaimFormDialog";
 
 export default function BannerPage() {
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+ 
+  const handleFormOpen = () => {
+    setIsDialogOpen(true);
+  };
+
+
+  const handleFormClose = () => {
+    setIsDialogOpen(false);
+  };
   return (
     <div className="flex gap-10 lg:gap-20 xl:gap-5 flex-col lg:pb-28 pb-9 border-t border-neutral-300 ">
       <div className="flex flex-col lg:flex-row justify-between lg:items-start lg:px-20 md:px-6 px-4 pt-12 lg:pt-16">
@@ -94,19 +106,24 @@ export default function BannerPage() {
         </div>
       </div>
       <div className="px-4 md:px-28 grid grid-cols-2 lg:grid-cols-4 justify-between lg:gap-16 gap-2">
-        <button className="py-3 px-4 bg-[#10104e] rounded-md text-white  md:text-base text-xs">
-          Payback tenure of 8-15 years
+      {["Payback tenure of 8-15 years", "Loan approval in 48 hours", "Save upto 8-10 lakhs", "Unsecured loans upto INR 1.5 Cr"].map((text, index) => (
+        <button
+          key={index}
+          className="py-3 px-4 bg-[#10104e] rounded-md text-white md:text-base text-xs hover:scale-105"
+          onClick={handleFormOpen}
+        >
+          {text}
         </button>
-        <button className="py-3 px-4 bg-[#10104e] rounded-md text-white  md:text-base text-xs">
-          Loan approval in 48 hours
-        </button>
-        <button className="py-3 px-4 bg-[#10104e] rounded-md text-white  md:text-base text-xs">
-          Save upto 8-10 lakhs
-        </button>
-        <button className="py-3 px-4 bg-[#10104e] rounded-md text-white  md:text-base text-xs">
-          Unsecured loans upto INR 1.5 Cr
-        </button>
-      </div>
+      ))}
+
+      {/* ClaimFormDialog */}
+      <ClaimFormDialog
+        isShow={isDialogOpen}
+        onClose={handleFormClose}
+        prize="Loan Offers"
+        leadBySource={typeof window !== "undefined" ? window.location.href : "fallback-url"}
+      />
+    </div>
     </div>
   );
 }

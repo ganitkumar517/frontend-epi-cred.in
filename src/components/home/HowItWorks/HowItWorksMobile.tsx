@@ -189,7 +189,7 @@ const HowItWorksMobile: React.FC = () => {
                     <ClaimFormDialog isShow={isDialogOpen}
                 onClose={handleFormClose}
                 prize='Apply For Loan '
-                leadBySource="apply for loan"/>
+                leadBySource={typeof window !== "undefined" ? window.location.href : "fallback-url"}/>
             </div>
         </div>
     );

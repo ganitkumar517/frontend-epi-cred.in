@@ -81,7 +81,7 @@ export default function ExploreScholarship() {
                 isShow={isDialogOpen}
                 onClose={handleFormClose}
                 prize={undefined}
-                leadBySource="download brochure"
+                leadBySource={typeof window !== "undefined" ? window.location.href : "fallback-url"}
 
             />
         </div>

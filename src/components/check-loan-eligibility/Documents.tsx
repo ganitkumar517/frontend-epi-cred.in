@@ -238,7 +238,7 @@ const Documents = () => {
   const renderStepComponent = () => {
     switch (currentStep) {
       case 1:
-        return <PersonDetails onNext={handleNextStep} details={details} setDetails={setDetails} />;
+        return <PersonDetails onNext={handleNextStep}  details={details} setDetails={setDetails} />;
       case 2:
         return <AdmissionDetails onNext={handleNextStep} details={details} setDetails={setDetails} />;
       case 3:

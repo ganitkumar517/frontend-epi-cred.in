@@ -206,7 +206,7 @@ const Spinner = ({ setShowConfetti }: { setShowConfetti: any }) => {
                 isShow={formDialogOpen}
                 onClose={handleFormClose}
                 prize={prize || undefined}
-                leadBySource="spin-wheel"
+                leadBySource={typeof window !== "undefined" ? window.location.href : "fallback-url"}
             />
 
         </div>

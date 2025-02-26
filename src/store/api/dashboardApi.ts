@@ -106,7 +106,8 @@ export const dashboardApi = createApi({
                 body,
             }),
             invalidatesTags: ["loan"],
-        })
+        }),
+
     }),
 });
 

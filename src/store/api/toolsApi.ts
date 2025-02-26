@@ -146,6 +146,13 @@ export const toolsApi = createApi({
                 body,
             })
         }),
+        getCheckLoanEligibilityData: builder.query({
+            query: () => ({
+                method: 'get',
+                url: '/tools/get-check-loan-eligibility-data',
+            }),
+            transformResponse: (res: any) => res?.data,
+        }),
         sopGenerator: builder.mutation({
             query: (body) => ({
                 method: 'post',
@@ -181,4 +188,5 @@ export const {
     usePostCheckLoanEligibilityMutation,
     useSopGeneratorMutation,
     useLazyWeatherSearchCityQuery,
+    useLazyGetCheckLoanEligibilityDataQuery
 } = toolsApi;

@@ -7,6 +7,11 @@ export const homeApi = createApi({
   baseQuery: fetchBaseQuery({
     baseUrl: baseURl || "https://api.epicred.in/api/v1",
   }),
+  tagTypes: [
+    'services',
+    'loan-details',
+    'contact-form'
+  ],
   endpoints: (builder) => ({
     getAllTestimonials: builder.query({
       query: () => ({
@@ -62,6 +67,7 @@ export const homeApi = createApi({
         url: "/form/get-all-services",
       }),
       transformResponse: (response: any) => response.data,
+      providesTags: ['services']
     }),
     getAllContactForm: builder.query({
       query: () => ({
@@ -69,6 +75,7 @@ export const homeApi = createApi({
         url: "/form/get-all-contact-form",
       }),
       transformResponse: (response: any) => response.data,
+      providesTags: ['contact-form']
     }),
     getAllLoanApplication: builder.query({
       query: () => ({
@@ -76,7 +83,32 @@ export const homeApi = createApi({
         url: "/loan/get-all-loan-application",
       }),
       transformResponse: (response: any) => response.data,
+      providesTags: ['loan-details']
     }),
+    editService: builder.mutation({
+      query: (body) => ({
+        method: "put",
+        url: "/form/edit-service-form",
+        body,
+      }),
+      invalidatesTags: ['services']
+    }),
+    editContact: builder.mutation({
+      query: (body) => ({
+        method: "put",
+        url: "/form/edit-contact-form",
+        body,
+      }),
+      invalidatesTags: ['contact-form']
+    }),
+    editLoanApplication: builder.mutation({
+      query: (body) => ({
+        method: 'put',
+        url: '/loan/edit-submit-loan-application',
+        body,
+      }),
+      invalidatesTags: ['loan-details']
+    })
   }),
 });
 
@@ -94,4 +126,7 @@ export const {
   useSubmitApplicationMutation,
   useCreateCareerMutation,
   useGetJobsByIdQuery,
+  useEditContactMutation,
+  useEditServiceMutation,
+  useEditLoanApplicationMutation
 } = homeApi;

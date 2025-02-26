@@ -16,7 +16,7 @@ const bankData = [
     },
     {
         name: 'Bank 2',
-        image: 'https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/bank-logo/osjihiwool7ldji7q4oz.svg',
+        image: 'https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/bank-logo/nvfwgx14o7qfxdcxtnye.svg',
         loanAmount: '100% Coverage',
         interestRate: '10% - 13%',
     },
@@ -57,11 +57,13 @@ export default function Lenders() {
                         <p>Confirmation of co-applicant & collateral</p>
                     </div>
                     <button
-                        className="hidden lg:block rounded-full px-6 sm:px-8 max-w-full lg:max-w-64 font-bold text-white py-3 mt-8"
+                        className="relative opacity-0 lg:opacity-100 pointer-events-none lg:pointer-events-auto mt-8  flex h-[50px] max-w-64 px-8 font-bold items-center justify-center rounded-full overflow-hidden text-white shadow-2xl transition-all 
+                        before:absolute before:h-0 before:w-0 before:rounded-full before:bg-transparent before:duration-500 before:ease-out 
+                        hover:shadow-purple-600 hover:before:h-56 hover:before:w-64 hover:before:bg-[linear-gradient(90deg,#da00ff,#4479ce)]"
                         style={{ background: 'linear-gradient(180deg, #390342 0%, #021339 100%)' }}
                         onClick={() => window.location.href = "/education-loan-eligibility-checker"}
                     >
-                        Check loan eligibility
+                        <span className="relative z-10">Check loan eligibility</span>
                     </button>
                 </div>
 
@@ -94,14 +96,21 @@ export default function Lenders() {
                     </table>
                 </div>
             </div>
-            <Link href="/education-loan-eligibility-checker" aria-label="Check loan eligibility">
-                <button
-                    className=" lg:hidden  rounded-full px-6 sm:px-8 flex self-center  max-w-64 font-bold text-white py-3 "
-                    style={{ background: 'linear-gradient(180deg, #390342 0%, #021339 100%)' }}
-                >
-                    Check loan eligibility
-                </button>
-            </Link>
+            <Link
+            href="/education-loan-eligibility-checker"
+            aria-label="Check loan eligibility"
+          >
+            <button
+              style={{
+                background: "linear-gradient(180deg, #390342 0%, #021339 100%)",
+              }}
+              className="relative opacity-100 lg:opacity-0 pointer-events-none text-center lg:pointer-events-auto  flex h-[50px] max-w-64 px-8 font-bold items-center justify-center rounded-full overflow-hidden text-white shadow-2xl transition-all 
+               before:absolute before:h-0 before:w-0 before:rounded-full before:bg-transparent before:duration-500 before:ease-out 
+               hover:shadow-purple-600 hover:before:h-56 hover:before:w-64 hover:before:bg-[linear-gradient(90deg,#da00ff,#4479ce)]"
+            >
+              <span className="relative z-10">Check loan eligibility</span>
+            </button>
+          </Link>
             {/* Footer Section */}
             <p className="text-secondary-200 text-[8px] lg:text-sm text-center">
                 **Strict data privacy policy: Your personal information remains confidential. Share your documents only

@@ -92,7 +92,7 @@ export default function LandingPage() {
           <ClaimFormDialog isShow={isDialogOpen}
             onClose={handleFormClose}
             prize='Explore Best Loan Offers'
-            leadBySource="website landing page" />
+            leadBySource={typeof window !== "undefined" ? window.location.href : "fallback-url"} />
 
         </div>
       </div>

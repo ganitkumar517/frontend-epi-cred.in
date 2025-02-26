@@ -27,9 +27,13 @@ const currencies = [
 const validationSchemaPersonal = Yup.object({
   name: Yup.string().required("Required"),
   email: Yup.string().email("Invalid email").required("Required"),
-  phoneNumber: Yup.string()
-    .required("Required")
-    .matches(/^(?![1-5])\d{10}$/, "Phone number invalid"),
+ phoneNumber: Yup.string()
+   .transform((value) => {
+     if (!value) return value; 
+     return value.replace(/^\+91|^0/, ''); 
+   })
+   .matches(/^[0-9]{10}$/, 'Mobile number must be 10 digits')
+   .required('Mobile number is required'),
   country: Yup.string().required("Required"),
   countryCode: Yup.string().required("Required"),
 });
@@ -175,7 +179,10 @@ const ClaimFormDialog = ({
                   type="text"
                   className="w-full p-2 border border-gray-300 rounded-lg"
                   value={formikPersonal.values.phoneNumber}
-                  onChange={formikPersonal.handleChange}
+                  onChange={(e) => {
+                    let value = e.target.value.replace(/^\+91|^0/, ''); // Remove +91 or leading 0
+                    formikPersonal.setFieldValue("phoneNumber", value);
+                  }}
                 />
                 {formikPersonal.touched.phoneNumber && formikPersonal.errors.phoneNumber && (
                   <p className="text-sm text-red-500 mt-1">{formikPersonal.errors.phoneNumber}</p>

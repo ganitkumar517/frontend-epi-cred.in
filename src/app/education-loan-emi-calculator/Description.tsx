@@ -239,7 +239,8 @@ export default function Description() {
                     isShow={formDialogOpen}
                     onClose={handleFormClose}
                     prize={"Apply for Education Loan"}
-                    leadBySource="spin-wheel"
+                    leadBySource={typeof window !== "undefined" ? window.location.href : "fallback-url"}
+
                 />
             </div>
         </div >

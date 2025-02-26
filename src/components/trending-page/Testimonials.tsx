@@ -22,7 +22,7 @@ interface review {
 }
 
 export default function Testimonials() {
-    const { data: studentReviews } = useGetAllTestimonialsQuery(null)
+    // const { data: studentReviews } = useGetAllTestimonialsQuery(null)
     const [playingVideoIndex, setPlayingVideoIndex] = useState<number | null>(null);
     const [isFullScreen, setIsFullScreen] = useState(false);
     const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
@@ -61,6 +61,7 @@ export default function Testimonials() {
         }
         setPlayingVideoIndex(index);
     };
+
 
     const handleVideoPause = () => {
         setPlayingVideoIndex(null);
@@ -108,72 +109,72 @@ export default function Testimonials() {
     ];
 
 
-    const videoContent = studentReviews?.data?.slice(0, 1).map((item: review, index: number) => (
-        <div key={index} className='relative overflow-hidden h-[453px] w-full max-w-[682px] flex justify-between md:gap-10 gap-4 items-center text-black md:p-8 p-2 md:pr-6 md:pl-4 pl-2 pr-2 mx-auto'
-            style={{
-                borderRadius: '16px',
-                borderTop: '8px solid #9800B2',
-                background: 'linear-gradient(180deg, #01012F 0%, #003684 100%)'
-            }}>
-            <div className='z-10 h-full relative md:w-[300px] w-full cursor-pointer rounded-lg transition-all'>
-                <video
-                    ref={(el: any) => videoRefs.current[index] = el}
-                    id={`video-${index}`}
-                    src={item.videoUrl}
-                    className={`w-full h-full ${playingVideoIndex === index ? '' : 'blur-[1px]'} ${!isFullScreen ? "object-cover" : ""} rounded-lg`}
-                    onPlay={() => handleVideoPlay(index)}
-                    onPause={handleVideoPause}
-                    controls={playingVideoIndex === index ? true : false}
-                />
-                {playingVideoIndex !== index && (
-                    <div>
-                        <Image
-                            src={PlayIcon}
-                            alt="play-icon"
-                            className='absolute inset-0 m-auto cursor-pointer'
-                            onClick={() => {
-                                const video = document.getElementById(`video-${index}`) as HTMLVideoElement;
-                                if (video.paused) {
-                                    handleVideoPlay(index);
-                                    video.play();
-                                } else {
-                                    handleVideoPause();
-                                    video.pause();
-                                }
-                            }}
-                            priority
-                        />
-                        <div className='flex items-center text-base gap-1 absolute top-1 right-2'>
-                            <span>5</span>
-                            <Image src={StarIcon} alt='star-icon' priority />
-                        </div>
-                    </div>
-                )}
-            </div>
-            <div className='flex flex-col text-white md:w-[300px] w-1/2 justify-between gap-8 h-full'>
-                <div className='flex flex-col justify-between h-full gap-8'>
-                    <div className='flex flex-col gap-8 text-center mt-4 md:mt-0'>
-                        <Image src={DoubleCotIcon} alt="cots" priority />
-                        <p className='md:text-base text-xs text-start '>{item.desc}</p>
-                    </div>
-                    <div>
-                        <div className='text-[10px] md:text-sm lg:text-base'>Loan amount</div>
-                        <div className='text-gradient font-bold md:text-xl text-xs'>{item.amount}</div>
-                    </div>
-                </div>
-                <div className='flex justify-between items-center gap-10 z-10'>
-                    <div className='flex items-center md:gap-4 gap-1'>
-                        <Image width={40} height={40} src={item.studentPicUrl} alt='pic' priority className='rounded-full object-cover md:w-10 md:h-10 h-6 w-6' />
-                        <div className='flex flex-col md:text-base text-[8px]'>
-                            <p className='font-bold '>{item.studentName}</p>
-                            <span className='font-bold text-[#DA00FF]'>Pursuing {item.currentStudy} from {item.country}</span>
-                        </div>
-                    </div>
-                </div>
-                <Image src={CircleHighlighter} alt='circle' priority className='absolute -bottom-20 right-0 h-[396px] w-[301px]' />
-            </div>
-        </div>
-    ));
+    // const videoContent = studentReviews?.data?.slice(0, 1).map((item: review, index: number) => (
+    //     <div key={index} className='relative overflow-hidden h-[453px] w-full max-w-[682px] flex justify-between md:gap-10 gap-4 items-center text-black md:p-8 p-2 md:pr-6 md:pl-4 pl-2 pr-2 mx-auto'
+    //         style={{
+    //             borderRadius: '16px',
+    //             borderTop: '8px solid #9800B2',
+    //             background: 'linear-gradient(180deg, #01012F 0%, #003684 100%)'
+    //         }}>
+    //         <div className='z-10 h-full relative md:w-[300px] w-full cursor-pointer rounded-lg transition-all'>
+    //             <video
+    //                 ref={(el: any) => videoRefs.current[index] = el}
+    //                 id={video-${index}}
+    //                 src={item.videoUrl}
+    //                 className={w-full h-full ${playingVideoIndex === index ? '' : 'blur-[1px]'} ${!isFullScreen ? "object-cover" : ""} rounded-lg}
+    //                 onPlay={() => handleVideoPlay(index)}
+    //                 onPause={handleVideoPause}
+    //                 controls={playingVideoIndex === index ? true : false}
+    //             />
+    //             {playingVideoIndex !== index && (
+    //                 <div>
+    //                     <Image
+    //                         src={PlayIcon}
+    //                         alt="play-icon"
+    //                         className='absolute inset-0 m-auto cursor-pointer'
+    //                         onClick={() => {
+    //                             const video = document.getElementById(video-${index}) as HTMLVideoElement;
+    //                             if (video.paused) {
+    //                                 handleVideoPlay(index);
+    //                                 video.play();
+    //                             } else {
+    //                                 handleVideoPause();
+    //                                 video.pause();
+    //                             }
+    //                         }}
+    //                         priority
+    //                     />
+    //                     <div className='flex items-center text-base gap-1 absolute top-1 right-2'>
+    //                         <span>5</span>
+    //                         <Image src={StarIcon} alt='star-icon' priority />
+    //                     </div>
+    //                 </div>
+    //             )}
+    //         </div>
+    //         <div className='flex flex-col text-white md:w-[300px] w-1/2 justify-between gap-8 h-full'>
+    //             <div className='flex flex-col justify-between h-full gap-8'>
+    //                 <div className='flex flex-col gap-8 text-center mt-4 md:mt-0'>
+    //                     <Image src={DoubleCotIcon} alt="cots" priority />
+    //                     <p className='md:text-base text-xs text-start '>{item.desc}</p>
+    //                 </div>
+    //                 <div>
+    //                     <div className='text-[10px] md:text-sm lg:text-base'>Loan amount</div>
+    //                     <div className='text-gradient font-bold md:text-xl text-xs'>{item.amount}</div>
+    //                 </div>
+    //             </div>
+    //             <div className='flex justify-between items-center gap-10 z-10'>
+    //                 <div className='flex items-center md:gap-4 gap-1'>
+    //                     <Image width={40} height={40} src={item.studentPicUrl} alt='pic' priority className='rounded-full object-cover md:w-10 md:h-10 h-6 w-6' />
+    //                     <div className='flex flex-col md:text-base text-[8px]'>
+    //                         <p className='font-bold '>{item.studentName}</p>
+    //                         <span className='font-bold text-[#DA00FF]'>Pursuing {item.currentStudy} from {item.country}</span>
+    //                     </div>
+    //                 </div>
+    //             </div>
+    //             <Image src={CircleHighlighter} alt='circle' priority className='absolute -bottom-20 right-0 h-[396px] w-[301px]' />
+    //         </div>
+    //     </div>
+    // ));
 
     const carouselContent = studentsReviewList.map((item: any, index: number) => (
         <div className='xl:max-w-[420px] lg:mx-auto md:max-w-[682px] max-w-[420px] h-[453px] py-8 mx-4 lg:px-12 px-4 text-white flex flex-col gap-4 justify-between text-start' style={{
@@ -205,9 +206,9 @@ export default function Testimonials() {
             <p className='text-center text-[10px] md:text-base'>Since 2023, EpiCred, India’s trusted education loan marketplace, connects students with the right lenders to help them save more. We simplify the process, offering no-collateral loans and negotiating the best deals—at no cost to you. Our goal is simple: no student should ever give up on their dreams due to financial challenges.</p>
             {screenWidth >= 1440 ? (
                 <div className='hidden xl:flex justify-between mx-auto gap-20'>
-                    <div>
+                    {/* <div>
                         {videoContent}
-                    </div>
+                    </div> */}
                     <div className='w-[500px] h-[500px]'>
                         <AliceCarousel
                             items={carouselContent}
@@ -225,7 +226,7 @@ export default function Testimonials() {
                 <div className='xl:hidden'>
                     <div className='min-w-[290px] mx-auto'>
                         <AliceCarousel
-                            items={studentReviews ? [videoContent, ...carouselContent] : carouselContent}
+                            items={carouselContent}
                             responsive={responsive}
                             // autoPlay={true}
                             // autoPlayInterval={2000}
@@ -250,7 +251,7 @@ export default function Testimonials() {
                         isShow={isDialogOpen}
                         onClose={handleFormClose}
                         prize={"Free Loan Advice"}
-                        leadBySource="new-cta-page"
+                        leadBySource={typeof window !== "undefined" ? window.location.href : "fallback-url"}
                     />
                 )}
             </div>

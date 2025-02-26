@@ -240,12 +240,16 @@ export default function Testimonials() {
             <div className='flex justify-center items-center flex-col gap-6 mt-6'>
                 <p className='md:text-2xl text-sm font-bold'>Ready to Fund Your Dream Education?</p>
                 <button
-                    className="  rounded-full px-6 sm:px-8 flex self-center  max-w-64 font-bold text-white py-3 "
-                    style={{ background: 'linear-gradient(180deg, #390342 0%, #021339 100%)' }}
-                    onClick={() => setDialogOpen(true)}
-                >
-                    Apply Now
-                </button>
+                 onClick={() => setDialogOpen(true)}
+              style={{
+                background: "linear-gradient(180deg, #390342 0%, #021339 100%)",
+              }}
+              className="relative   flex h-[50px] max-w-64 px-8 font-bold self-center items-center justify-center rounded-full overflow-hidden text-white shadow-2xl transition-all 
+               before:absolute before:h-0 before:w-0 before:rounded-full before:bg-transparent before:duration-500 before:ease-out 
+               hover:shadow-purple-600 hover:before:h-56 hover:before:w-64 hover:before:bg-[linear-gradient(90deg,#da00ff,#4479ce)]"
+            >
+              <span className="relative z-10">Apply Now</span>
+            </button>
                 {isDialogOpen && (
                     <ClaimFormDialog
                         isShow={isDialogOpen}

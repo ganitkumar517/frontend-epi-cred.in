@@ -8,11 +8,17 @@ import ExtraCurricular from '@/components/scholarship-predictor/ExtraCurricular'
 import FinancialInformation from '@/components/scholarship-predictor/FinancialInformation'
 import GeneralInformation from '@/components/scholarship-predictor/GeneralInformation'
 import SkillsInput from '@/components/scholarship-predictor/Skills'
-import React from 'react'
+import React, { useState } from 'react'
 import { useFormik } from 'formik';
+import { useScholarshipPredictorMutation } from '@/store/api/toolsApi'
 import * as Yup from 'yup';
+import ShowResult from './ShowResult'
 
 const page = () => {
+    const [scholarshipPredictor, { isLoading }] = useScholarshipPredictorMutation();
+    const [resultFetched, setResultFetched] = useState(false)
+    const [scholarshipData, setScholarshipData] = useState([])
+
     // Define validation schema with Yup
     const validationSchema = Yup.object({
         fullName: Yup.string().required('Full Name is required'),
@@ -70,31 +76,41 @@ const page = () => {
         },
         validationSchema,
         onSubmit: (values) => {
-            console.log('Form data:', values);
+            scholarshipPredictor({ data: values }).then((res) => {
+                setScholarshipData(res?.data?.data);
+                setResultFetched(true);
+            })
         },
     });
+
+
     return (
         <div>
             <Nav>
                 <Banner />
-                <form onSubmit={formik.handleSubmit}>
-                    <GeneralInformation formik={formik} />
-                    <AcademicInformation formik={formik} />
-                    <FinancialInformation formik={formik} />
-                    <ExtraCurricular formik={formik} />
-                    <SkillsInput formik={formik} />
-                    <Awards formik={formik} />
-                    <div>
-                        <div className="flex justify-between px-72 py-20">
-                            <button className="shin bg-white border-gradient p-2 w-[180px] rounded-10 text-linear-gradient font-bold hover:scale-105 transition-custom">
-                                <div className="text-gradient">Reset</div>
-                            </button>
-                            <button type='submit' className="shin bg-custom-effect p-2 w-[180px] rounded-10 text-white font-bold hover:scale-105 transition-custom">
-                                Calculate
-                            </button>
+                {resultFetched ?
+                    (<div>
+                        <ShowResult data={scholarshipData} />
+                    </div>) :
+                    (<div> <form onSubmit={formik.handleSubmit}>
+                        <GeneralInformation formik={formik} />
+                        <AcademicInformation formik={formik} />
+                        <FinancialInformation formik={formik} />
+                        <ExtraCurricular formik={formik} />
+                        <SkillsInput formik={formik} />
+                        <Awards formik={formik} />
+                        <div>
+                            <div className="flex justify-between px-72 py-20">
+                                <button className="shin bg-white border-gradient p-2 w-[180px] rounded-10 text-linear-gradient font-bold hover:scale-105 transition-custom">
+                                    <div className="text-gradient">Reset</div>
+                                </button>
+                                <button type='submit' className="shin bg-custom-effect p-2 w-[180px] rounded-10 text-white font-bold hover:scale-105 transition-custom">
+                                    Calculate
+                                </button>
+                            </div>
                         </div>
-                    </div>
-                </form>
+                    </form></div>)}
+
                 <Footer />
             </Nav>
         </div>

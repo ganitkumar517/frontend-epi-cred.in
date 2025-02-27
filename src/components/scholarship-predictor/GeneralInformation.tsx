@@ -47,8 +47,8 @@ const GeneralInformation = ({ formik }: { formik: any }) => {
               className="bg-gray-50 border border-gray-300 text-[#969696] text-base rounded-lg block w-[350px] h-[50px] outline-none px-2"
             >
               <option value="" label="Select year" />
-              <option value="2023" label="2023" />
-              <option value="2024" label="2024" />
+              <option value="2025" label="2025" />
+              <option value="2026" label="2026" />
             </select>
             {formik.touched.targetYear && formik.errors.targetYear && (
               <div className="text-red-500 text-sm">{formik.errors.targetYear}</div>

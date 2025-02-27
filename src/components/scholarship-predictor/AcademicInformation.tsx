@@ -233,8 +233,8 @@ const AcademicInformation = ({ formik }: { formik: any }) => {
               onBlur={formik.handleBlur}
             >
               <option selected>Select courses</option>
-              <option value="male"> UG</option>
-              <option value="female">PG</option>
+              <option value="Undergraduate"> UG</option>
+              <option value="Masters">PG</option>
             </select>
             {formik.touched.courses && formik.errors.courses ? (
               <div className="text-red-600">{formik.errors.courses}</div>

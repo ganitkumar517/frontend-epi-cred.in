@@ -254,8 +254,9 @@ export default function Testimonials() {
                     <ClaimFormDialog
                         isShow={isDialogOpen}
                         onClose={handleFormClose}
-                        prize={"Free Loan Advice"}
+                        prize={"Apply Now 2"}
                         leadBySource={typeof window !== "undefined" ? window.location.href : "fallback-url"}
+                         onClickName="Education loan page-Apply-Now-testimonials"
                     />
                 )}
             </div>

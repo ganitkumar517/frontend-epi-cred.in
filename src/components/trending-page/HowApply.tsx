@@ -30,8 +30,9 @@ export default function HowApply() {
                 <ClaimFormDialog
                     isShow={isDialogOpen}
                     onClose={handleFormClose}
-                    prize={"Free Loan Advice"}
-                    leadBySource="new-cta-page"
+                    prize={"Apply Now 1"}
+                    leadBySource={typeof window !== "undefined" ? window.location.href : "fallback-url"}
+                     onClickName="Education Loan Page-Apply-Now-1"
                 />
             )}
         </div>

@@ -121,6 +121,7 @@ export default function BannerPage() {
         isShow={isDialogOpen}
         onClose={handleFormClose}
         prize="Loan Offers"
+        onClickName="Education loan Page Banner buttons"
         leadBySource={typeof window !== "undefined" ? window.location.href : "fallback-url"}
       />
     </div>

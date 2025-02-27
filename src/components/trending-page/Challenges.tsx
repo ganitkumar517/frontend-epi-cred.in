@@ -82,6 +82,7 @@ export default function Challenges() {
           onClose={handleFormClose}
           prize={"Free Loan Advice"}
           leadBySource="new-cta-page"
+           onClickName="Education loan Page free-loan-advice"
         />
       )}
     </div>

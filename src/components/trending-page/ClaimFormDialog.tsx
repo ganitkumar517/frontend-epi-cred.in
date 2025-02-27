@@ -15,7 +15,8 @@ type ClaimFormDialogProps = {
   isShow: boolean;
   onClose: (formSubmitted: boolean) => void;
   prize: string | undefined; // Use lowercase `string`
-  leadBySource: string; // Use lowercase `string`
+  leadBySource: string;
+  onClickName: string; // Use lowercase `string`
 };
 
 const currencies = [
@@ -43,11 +44,31 @@ const ClaimFormDialog = ({
   onClose,
   prize,
   leadBySource,
+  onClickName
 }: ClaimFormDialogProps) => {
   const [open, setOpen] = useState(false);
   const [contactForm, { isLoading }] = useContactFormMutation();
   const router = useRouter();
   const [mobileVerified, setMobileVerified] = useState<boolean>(false);
+
+  useEffect(() => {
+    const searchParams = new URLSearchParams(window.location.search);
+
+    if (open) {
+        searchParams.set("contact", "true");
+    } else {
+        searchParams.delete("contact");
+    }
+    const path = window.location.pathname.endsWith("/") && window.location.pathname !== "/" 
+        ? window.location.pathname.slice(0, -1) 
+        : window.location.pathname;
+
+    const newUrl = path + (searchParams.toString() ? `?${searchParams.toString()}` : "");
+
+    router.replace(newUrl, { scroll: false });
+
+}, [open]);
+
 
   useEffect(() => {
     setOpen(isShow || false);
@@ -65,6 +86,7 @@ const ClaimFormDialog = ({
       phoneNumber: "",
       country: "United States",
       countryCode: "+91",
+      onClickName: '',
     },
     validationSchema: validationSchemaPersonal,
     onSubmit: async (values, { resetForm }) => {
@@ -76,6 +98,7 @@ const ClaimFormDialog = ({
           targetCountry: values.country,
           leadBySource,
           price: prize,
+          onClickName,
         }).unwrap();
         toast.success("Submit successfully!", {
           style: { marginTop: "80px" },

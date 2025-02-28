@@ -141,6 +141,7 @@ const Page = () => {
         targetCountry: item.targetCountry,
         price: item.price,
         leadBySource: item.leadBySource,
+        whereClicked: item.onClickName,
         createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
         updatedAt: dayjs(item.updatedAt).format('DD/MM/YYYY'),
         loanAmount: item.loanAmount || '',

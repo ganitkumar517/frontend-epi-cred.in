@@ -44,7 +44,9 @@ const Footer = () => {
               <ClaimFormDialog isShow={isDialogOpen}
                 onClose={handleFormClose}
                 prize='Speak to Expert'
-                leadBySource={typeof window !== "undefined" ? window.location.href : "fallback-url"}>
+                leadBySource={typeof window !== "undefined" ? window.location.href : "fallback-url"}
+                onClickName='Footer - Speak to Expert'>
+
               </ClaimFormDialog>
               <button onClick={handleButtonClick} className="bg-custom-effect p-2 rounded-full max-w-44 text-xs text-white !font-sarabun">
                 Speak to an expert

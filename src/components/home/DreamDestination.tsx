@@ -92,6 +92,7 @@ export default function DreamDestination() {
                 onClose={handleFormClose}
                 prize="Country Explore"
                 leadBySource={selectedCountry || ''}
+                onClickName={`Home page-${selectedCountry}` || ''}
             />
         </div>
     );

@@ -43,6 +43,7 @@ const FooterSection = () => {
                             <ClaimFormDialog isShow={isDialogOpen}
                                 onClose={handleFormClose}
                                 prize='Speak to Expert'
+                                 onClickName='Explore More Page Speak-to-expert'
                                 leadBySource={typeof window !== "undefined" ? window.location.href : "fallback-url"}>
                             </ClaimFormDialog>
                             <button onClick={handleButtonClick} className="bg-custom-effect p-2 rounded-full max-w-44 text-xs text-white !font-sarabun">

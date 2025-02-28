@@ -6,8 +6,9 @@ import toast from "react-hot-toast";
 import Image from 'next/image';
 import { Dialog } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import PhoneValidationDialog from '@/utils/otp-validation/PhoneValidationDialog';
+
 
 type ClaimFormDialogProps = {
     isShow: boolean;
@@ -15,6 +16,7 @@ type ClaimFormDialogProps = {
     prize: string | undefined; // Use lowercase `string`
     leadBySource: string; // Use lowercase `string`
     country: string;
+    onClickName: string;
 };
 
 const currencies = [
@@ -53,7 +55,8 @@ const ClaimFormCountry = ({
     onClose,
     prize,
     leadBySource,
-    country
+    country,
+    onClickName
 }: ClaimFormDialogProps) => {
     const [open, setOpen] = useState(false);
     const [contactForm, { isLoading }] = useContactFormMutation();
@@ -69,6 +72,32 @@ const ClaimFormCountry = ({
         onClose(formSubmitted);
     };
 
+   
+    useEffect(() => {
+        const searchParams = new URLSearchParams(window.location.search);
+   
+        if (open) {
+            searchParams.set("contact", "true");
+        } else {
+            searchParams.delete("contact");
+        }
+    
+        // Ensure no trailing slash before `?`
+        const path = window.location.pathname.endsWith("/") && window.location.pathname !== "/" 
+            ? window.location.pathname.slice(0, -1) 
+            : window.location.pathname;
+    
+        const newUrl = path + (searchParams.toString() ? `?${searchParams.toString()}` : "");
+    
+        router.replace(newUrl, { scroll: false });
+    
+    }, [open]);
+    
+    
+    
+    
+    
+
     const formikPersonal = useFormik({
         initialValues: {
             name: "",
@@ -76,6 +105,7 @@ const ClaimFormCountry = ({
             phoneNumber: "",
             country: country || "United States",
             countryCode: "+91",
+            onclickName:'',
         },
         validationSchema: validationSchemaPersonal,
         enableReinitialize: true,
@@ -88,6 +118,7 @@ const ClaimFormCountry = ({
                     targetCountry: values.country,
                     leadBySource,
                     price: prize,
+                    onClickName
                 }).unwrap();
                 localStorage.setItem("leadForm", JSON.stringify({
                     name: values.name,

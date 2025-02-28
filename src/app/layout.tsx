@@ -53,18 +53,29 @@ export default function RootLayout({
 
   useEffect(() => {
     const leadFormExist = localStorage.getItem("leadForm");
-    const excludedRoutes = ["/auth", "/verify", "/dashboard", "/profile", "/success"];
+    const excludedRoutes = [
+        "/auth",
+        "/verify",
+        "/dashboard",
+        "/profile",
+        "/success",
+        "/education-loan-eligibility-checker",
+        "/dont-do-this?id=why-not"
+    ];
 
     const isExcludedRoute = excludedRoutes.some(route => pathName.includes(route));
+    const urlParams = new URLSearchParams(window.location.search);
+    const isContactQueryPresent = urlParams.get("contact") === "true";
 
-    if (!leadFormExist && !isExcludedRoute) {
-      const timer = setTimeout(() => {
-        handleButtonClicked();
-      }, 20000);
+    if (!leadFormExist && !isExcludedRoute && !isContactQueryPresent) {
+        const timer = setTimeout(() => {
+            handleButtonClicked();
+        }, 20000);
 
-      return () => clearTimeout(timer);
+        return () => clearTimeout(timer);
     }
-  }, [pathName]);
+}, [pathName]);
+
 
   return (
     <html suppressHydrationWarning lang="en" style={{ zoom: screenSize >= 125 ? "80%" : "" }}>
@@ -128,7 +139,7 @@ export default function RootLayout({
         <Toaster position="top-right" />
         <Provider store={store}>
           <ValidateRoute>{children}</ValidateRoute>
-          <ClaimFormDialog isShow={isDialogOpen} onClose={handleFormClose} prize='Explore Best Loan Offers' leadBySource="website other pages" />
+          <ClaimFormDialog isShow={isDialogOpen} onClose={handleFormClose} prize='Explore Best Loan Offers' onClickName='Pop Up Form' leadBySource="website other pages" />
           <button
             onClick={handleWhatsAppClick}
             className="fixed bottom-4 right-4 animate-bounce-3s w-[48px] h-[48px] bg-green-500 rounded-full p-1 shadow-lg hover:bg-green-600 transition-all"
@@ -141,14 +152,14 @@ export default function RootLayout({
           {pathName !== "/best-education-loans-with-rewards" && (
             <button
               onClick={() => window.location.href = "/best-education-loans-with-rewards"}
-              className="fixed bottom-16 w-[80px] h-[80px] right-0.5 transition-transform duration-500 ease-in-out transform hover:rotate-90"
+              className="fixed bottom-20 w-[50px] h-[50px] right-4 transition-transform duration-500 ease-in-out transform hover:rotate-180"
               aria-label="Explore More"
             >
               <Image
-                src="/icons/spin-icon.svg"
+                src="/icons/spinning.svg"
                 alt=""
-                width={80}
-                height={80}
+                width={50}
+                height={50}
                 className=""
                 priority
               />

@@ -64,6 +64,7 @@ export default function Country() {
                 onClose={handleFormClose}
                 prize='Country Explore'
                 leadBySource={selectedCountry}
+                onClickName={`Education-loan-page-${selectedCountry}` || ''}
             />
         </div>
     );

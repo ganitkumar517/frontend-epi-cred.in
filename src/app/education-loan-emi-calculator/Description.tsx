@@ -240,6 +240,7 @@ export default function Description() {
                     onClose={handleFormClose}
                     prize={"Apply for Education Loan"}
                     leadBySource={typeof window !== "undefined" ? window.location.href : "fallback-url"}
+                    onClickName='Education loan EMI Calculator'
 
                 />
             </div>

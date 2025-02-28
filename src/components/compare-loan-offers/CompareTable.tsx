@@ -63,6 +63,7 @@ const CompareTable: React.FC = () => {
                         onClose={handleFormClose}
                         prize="Loan Offers"
                         leadBySource={typeof window !== "undefined" ? window.location.href : "fallback-url"}
+                        onClickName='Compare loan Offer tool'
                     />
                 </div>
             )}

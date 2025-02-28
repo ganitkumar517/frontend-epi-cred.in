@@ -207,6 +207,7 @@ const Spinner = ({ setShowConfetti }: { setShowConfetti: any }) => {
                 onClose={handleFormClose}
                 prize={prize || undefined}
                 leadBySource={typeof window !== "undefined" ? window.location.href : "fallback-url"}
+                 onClickName='Explore more Page Spinner'
             />
 
         </div>

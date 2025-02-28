@@ -82,6 +82,7 @@ export default function ExploreScholarship() {
                 onClose={handleFormClose}
                 prize={undefined}
                 leadBySource={typeof window !== "undefined" ? window.location.href : "fallback-url"}
+                onClickName='Explore more Page Download Scholarship'
 
             />
         </div>

@@ -14,6 +14,7 @@ type ClaimFormDialogProps = {
   onClose: (formSubmitted: boolean) => void;
   prize: string | undefined; // Use lowercase `string`
   leadBySource: string; // Use lowercase `string`
+  onClickName: string;
 };
 
 const currencies = [
@@ -41,6 +42,7 @@ const ClaimFormDialog = ({
   onClose,
   prize,
   leadBySource,
+  onClickName,
 }: ClaimFormDialogProps) => {
   const [open, setOpen] = useState(false);
   const [contactForm, { isLoading }] = useContactFormMutation();
@@ -63,6 +65,7 @@ const ClaimFormDialog = ({
       phoneNumber: "",
       country: "United States",
       countryCode: "+91",
+      onClickName: '',
     },
     validationSchema: validationSchemaPersonal,
     onSubmit: async (values, { resetForm }) => {
@@ -74,6 +77,7 @@ const ClaimFormDialog = ({
           targetCountry: values.country,
           leadBySource,
           price: prize,
+          onClickName
         }).unwrap();
         localStorage.setItem("leadForm", JSON.stringify({
           name: values.name,
@@ -82,6 +86,7 @@ const ClaimFormDialog = ({
           targetCountry: values.country,
           leadBySource,
           price: prize,
+          onClickName,
         }));
         toast.success("Submit successfully!", {
           style: { marginTop: "80px" },
@@ -98,6 +103,7 @@ const ClaimFormDialog = ({
             targetCountry: values.country,
             leadBySource,
             price: prize,
+            onClickName
           }));
           router.push("/success");
         } else {

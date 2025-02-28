@@ -11,16 +11,16 @@ import ClaimFormDialog from "@/components/explore-more/ClaimFormDialog";
 
 const HowItWorksMobile: React.FC = () => {
     const router = useRouter()
-     const [isDialogOpen, setDialogOpen] = useState(false);
-              
-          
-              const handleButtonClicked = () => {
-                      setDialogOpen(true);
-              };
-          
-              const handleFormClose = () => {
-                  setDialogOpen(false);
-              };
+    const [isDialogOpen, setDialogOpen] = useState(false);
+
+
+    const handleButtonClicked = () => {
+        setDialogOpen(true);
+    };
+
+    const handleFormClose = () => {
+        setDialogOpen(false);
+    };
     const componentRef = useRef<HTMLDivElement>(null);
     const [activeStep, setActiveStep] = useState(0);
     const [scrollPercentage, setScrollPercentage] = useState(0);
@@ -183,13 +183,14 @@ const HowItWorksMobile: React.FC = () => {
                 </div>
             </div>
             <div className="flex justify-center w-full mt-8 md:mt-16">
-                    <button onClick={handleButtonClicked} className="bg-custom-effect p-3 px-6 w-44 rounded-10 text-white font-bold" >
-                        Apply Now
-                    </button>
-                    <ClaimFormDialog isShow={isDialogOpen}
-                onClose={handleFormClose}
-                prize='Apply For Loan '
-                leadBySource={typeof window !== "undefined" ? window.location.href : "fallback-url"}/>
+                <button onClick={handleButtonClicked} className="bg-custom-effect p-3 px-6 w-44 rounded-10 text-white font-bold" >
+                    Apply Now
+                </button>
+                <ClaimFormDialog isShow={isDialogOpen}
+                    onClose={handleFormClose}
+                    prize='Apply For Loan '
+                    leadBySource={typeof window !== "undefined" ? window.location.href : "fallback-url"}
+                    onClickName="Home page - how it works" />
             </div>
         </div>
     );

@@ -11,6 +11,7 @@ import FmdGoodOutlinedIcon from '@mui/icons-material/FmdGoodOutlined';
 import footerData from './footerContent.json';
 import { useRouter } from 'next/navigation';
 import ClaimFormDialog from '../explore-more/ClaimFormDialog';
+import Link from 'next/link';
 
 const Footer = () => {
   const router = useRouter();
@@ -24,9 +25,10 @@ const Footer = () => {
   const handleFormClose = () => {
     setDialogOpen(false);
   };
-  const navigateTo = (item: string): void => {
-    const path = `/${item.split(' ').join('-').toLowerCase()}`; // Ensure absolute path by adding '/'
-    router.push(path);
+  const navigateTo = (item: string) => {
+    // const path = `/${item.split(' ').join('-').toLowerCase()}`; // Ensure absolute path by adding '/'
+    // router.push(path);
+    return `/${item.split(' ').join('-').toLowerCase()}`
   };
 
   return (
@@ -61,36 +63,49 @@ const Footer = () => {
               Follow us on social media
             </Typography>
             <div className="flex gap-4   ">
-              <Typography
-                className="mr-2 cursor-pointer !font-sarabun"
-                onClick={() => router.push("https://www.linkedin.com/company/epicred/")}
-              >
-                <LinkedIn style={{ color: "#0e76a8" }} />
-              </Typography>
-              <Typography
-                className="mr-2 cursor-pointer !font-sarabun"
-                onClick={() => router.push("https://x.com/EpiCredofficial")}
-              >
-                <Twitter style={{ color: "#1da1f2" }} />
-              </Typography>
-              <Typography
-                className="mr-2 cursor-pointer text-red-600 !font-sarabun"
-                onClick={() => router.push("https://youtube.com/@epicred.official?si=cIZKbPW9n8dJFRil")}
-              >
-                <YouTube color="inherit" />
-              </Typography>
-              <Typography
-                className="mr-2 cursor-pointer !font-sarabun"
-                onClick={() => router.push("https://www.instagram.com/epicred.in?igsh=MTBqNmptejBoeGY4cA==")}
-              >
-                <Instagram style={{ color: "#bc2a8d" }} />
-              </Typography>
-              <Typography
-                className="mr-2 cursor-pointer !font-sarabun"
-                onClick={() => router.push("https://www.facebook.com/profile.php?id=61565279232660&mibextid=ZbWKwL")}
-              >
-                <Facebook style={{ color: "#3b5998" }} />
-              </Typography>
+              <Link href={"https://www.linkedin.com/company/epicred/"}>
+                <Typography
+                  className="mr-2 cursor-pointer !font-sarabun"
+                // onClick={() => router.push("https://www.linkedin.com/company/epicred/")}
+                >
+                  <LinkedIn style={{ color: "#0e76a8" }} />
+                </Typography>
+              </Link>
+
+              <Link href={"https://x.com/EpiCredofficial"}>
+                <Typography
+                  className="mr-2 cursor-pointer !font-sarabun"
+                // onClick={() => router.push("https://x.com/EpiCredofficial")}
+                >
+                  <Twitter style={{ color: "#1da1f2" }} />
+                </Typography>
+              </Link>
+
+              <Link href={"https://youtube.com/@epicred.official?si=cIZKbPW9n8dJFRil"}>
+                <Typography
+                  className="mr-2 cursor-pointer text-red-600 !font-sarabun"
+                // onClick={() => router.push("https://youtube.com/@epicred.official?si=cIZKbPW9n8dJFRil")}
+                >
+                  <YouTube color="inherit" />
+                </Typography>
+              </Link>
+
+              <Link href={"https://www.instagram.com/epicred.in?igsh=MTBqNmptejBoeGY4cA=="}>
+                <Typography
+                  className="mr-2 cursor-pointer !font-sarabun"
+                // onClick={() => router.push("https://www.instagram.com/epicred.in?igsh=MTBqNmptejBoeGY4cA==")}
+                >
+                  <Instagram style={{ color: "#bc2a8d" }} />
+                </Typography>
+              </Link>
+              <Link href={"https://www.facebook.com/profile.php?id=61565279232660&mibextid=ZbWKwL"}>
+                <Typography
+                  className="mr-2 cursor-pointer !font-sarabun"
+                // onClick={() => router.push("https://www.facebook.com/profile.php?id=61565279232660&mibextid=ZbWKwL")}
+                >
+                  <Facebook style={{ color: "#3b5998" }} />
+                </Typography>
+              </Link>
             </div>
             <div className="mt-16">
               <Typography className="font-bold mb-6 text-base !font-sarabun">
@@ -130,115 +145,131 @@ const Footer = () => {
             }
           }}>
           <Grid item xs={12} className='  ' sm={6} md={4} >
-            <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A] ">
+            <Typography className="font-bold mb-2 !font-sarabun text-[#3A3A3A] ">
               Company
             </Typography>
             {footerData.company.map((item, index) => (
-              <Typography
-                key={index}
-                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-                onClick={() => navigateTo(item)}
-              >
-                {item}
-              </Typography>
+              <Link href={navigateTo(item)}>
+                <Typography
+                  key={index}
+                  className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
+                // onClick={() => navigateTo(item)}
+                >
+                  {item}
+                </Typography>
+              </Link>
             ))}
           </Grid>
           <Grid item xs={12} className='  ' sm={6} md={4}>
-            <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A] ">
+            <Typography className="font-bold mb-2 !font-sarabun text-[#3A3A3A] ">
               Services
             </Typography>
             {footerData.services.map((item, index) => (
-              <Typography
-                key={index}
-                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-                onClick={() => router.push(`/services/${item.split(' ').join('-').toLowerCase()}`)}
-              >
-                {item}
-              </Typography>
+              <Link href={`/services/${item.split(' ').join('-').toLowerCase()}`}>
+                <Typography
+                  key={index}
+                  className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
+                // onClick={() => router.push(`/services/${item.split(' ').join('-').toLowerCase()}`)}
+                >
+                  {item}
+                </Typography>
+              </Link>
             ))}
           </Grid>
           <Grid item xs={12} className='  ' sm={6} md={4}>
-            <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A] ">
+            <Typography className="font-bold mb-2 !font-sarabun text-[#3A3A3A] ">
               Resources
             </Typography>
             {footerData.resources.map((item, index) => (
-              <Typography
-                key={index}
-                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-                onClick={() => navigateTo(item)}
-              >
-                {item}
-              </Typography>
+              <Link href={navigateTo(item)}>
+                <Typography
+                  key={index}
+                  className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
+                // onClick={() => navigateTo(item)}
+                >
+                  {item}
+                </Typography>
+              </Link>
             ))}
           </Grid>
           <Grid item xs={12} className='  ' sm={6} md={4}>
-            <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
+            <Typography className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
               Academic Tools
             </Typography>
             {footerData.academicTools.map((item, index) => (
-              <Typography
-                key={index}
-                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-                onClick={() => navigateTo(item)}
-              >
-                {item}
-              </Typography>
+              <Link href={navigateTo(item)}>
+                <Typography
+                  key={index}
+                  className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
+                // onClick={() => navigateTo(item)}
+                >
+                  {item}
+                </Typography>
+              </Link>
             ))}
           </Grid>
           <Grid item xs={12} className='  ' sm={6} md={4}>
-            <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
+            <Typography className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
               Loan Tools
             </Typography>
             {footerData.loanTools.map((item, index) => (
-              <Typography
-                key={index}
-                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-                onClick={() => navigateTo(item)}
-              >
-                {item}
-              </Typography>
+              <Link href={navigateTo(item)}>
+                <Typography
+                  key={index}
+                  className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
+                // onClick={() => navigateTo(item)}
+                >
+                  {item}
+                </Typography>
+              </Link>
             ))}
           </Grid>
           <Grid item xs={12} className='  ' sm={6} md={4}>
-            <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
+            <Typography className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
               Travel & Insurance Tools
             </Typography>
             {footerData.travelAndInsuranceTools.map((item, index) => (
-              <Typography
-                key={index}
-                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-                onClick={() => navigateTo(item)}
-              >
-                {item}
-              </Typography>
+              <Link href={navigateTo(item)}>
+                <Typography
+                  key={index}
+                  className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
+                // onClick={() => navigateTo(item)}
+                >
+                  {item}
+                </Typography>
+              </Link>
             ))}
           </Grid>
           <Grid item xs={12} className='  ' sm={6} md={4}>
-            <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
+            <Typography className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
               Financial Planning Tools
             </Typography>
             {footerData.financialPlanningTools.map((item, index) => (
-              <Typography
-                key={index}
-                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-                onClick={() => navigateTo(item)}
-              >
-                {item}
-              </Typography>
+              <Link href={navigateTo(item)}>
+                <Typography
+                  key={index}
+                  className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
+                // onClick={() => navigateTo(item)}
+                >
+                  {item}
+                </Typography>
+              </Link>
             ))}
           </Grid>
           <Grid item xs={12} className='  ' sm={6} md={4}>
-            <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
+            <Typography className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
               Utilities Tools
             </Typography>
             {footerData.utilitiesTools.map((item, index) => (
-              <Typography
-                key={index}
-                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-                onClick={() => navigateTo(item)}
-              >
-                {item}
-              </Typography>
+              <Link href={navigateTo(item)}>
+                <Typography
+                  key={index}
+                  className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
+                // onClick={() => navigateTo(item)}
+                >
+                  {item}
+                </Typography>
+              </Link>
             ))}
           </Grid>
         </Grid>
@@ -248,36 +279,51 @@ const Footer = () => {
               Follow us on social media
             </Typography>
             <div className="flex gap-1 sm:gap-4   ">
-              <Typography
-                className="mr-2 cursor-pointer !font-sarabun"
-                onClick={() => router.push("https://www.linkedin.com/company/epicred/")}
-              >
-                <LinkedIn style={{ color: "#0e76a8" }} />
-              </Typography>
-              <Typography
-                className="mr-2 cursor-pointer !font-sarabun"
-                onClick={() => router.push("https://x.com/EpiCredofficial")}
-              >
-                <Twitter style={{ color: "#1da1f2" }} />
-              </Typography>
-              <Typography
-                className="mr-2 cursor-pointer text-red-600 !font-sarabun"
-                onClick={() => router.push("https://youtube.com/@epicred.official?si=cIZKbPW9n8dJFRil")}
-              >
-                <YouTube color="inherit" />
-              </Typography>
-              <Typography
-                className="mr-2 cursor-pointer !font-sarabun"
-                onClick={() => router.push("https://www.instagram.com/epicred.in?igsh=MTBqNmptejBoeGY4cA==")}
-              >
-                <Instagram style={{ color: "#bc2a8d" }} />
-              </Typography>
-              <Typography
-                className="mr-2 cursor-pointer !font-sarabun"
-                onClick={() => router.push("https://www.facebook.com/profile.php?id=61565279232660&mibextid=ZbWKwL")}
-              >
-                <Facebook style={{ color: "#3b5998" }} />
-              </Typography>
+
+              <Link href={"https://www.linkedin.com/company/epicred/"}>
+                <Typography
+                  className="mr-2 cursor-pointer !font-sarabun"
+                // onClick={() => router.push("https://www.linkedin.com/company/epicred/")}
+                >
+                  <LinkedIn style={{ color: "#0e76a8" }} />
+                </Typography>
+              </Link>
+
+              <Link href={"https://x.com/EpiCredofficial"}>
+                <Typography
+                  className="mr-2 cursor-pointer !font-sarabun"
+                // onClick={() => router.push("https://x.com/EpiCredofficial")}
+                >
+                  <Twitter style={{ color: "#1da1f2" }} />
+                </Typography>
+              </Link>
+
+              <Link href={"https://youtube.com/@epicred.official?si=cIZKbPW9n8dJFRil"}>
+                <Typography
+                  className="mr-2 cursor-pointer text-red-600 !font-sarabun"
+                // onClick={() => router.push("https://youtube.com/@epicred.official?si=cIZKbPW9n8dJFRil")}
+                >
+                  <YouTube color="inherit" />
+                </Typography>
+              </Link>
+
+              <Link href={"https://www.instagram.com/epicred.in?igsh=MTBqNmptejBoeGY4cA=="}>
+                <Typography
+                  className="mr-2 cursor-pointer !font-sarabun"
+                // onClick={() => router.push("https://www.instagram.com/epicred.in?igsh=MTBqNmptejBoeGY4cA==")}
+                >
+                  <Instagram style={{ color: "#bc2a8d" }} />
+                </Typography>
+              </Link>
+
+              <Link href={"https://www.facebook.com/profile.php?id=61565279232660&mibextid=ZbWKwL"}>
+                <Typography
+                  className="mr-2 cursor-pointer !font-sarabun"
+                // onClick={() => router.push("https://www.facebook.com/profile.php?id=61565279232660&mibextid=ZbWKwL")}
+                >
+                  <Facebook style={{ color: "#3b5998" }} />
+                </Typography>
+              </Link>
             </div>
             <div className="  mt-6">
               <Typography className="font-bold mb-6 !text-sm !font-sarabun">
@@ -298,17 +344,19 @@ const Footer = () => {
           </div>
           <Grid item xs={12} sm={6} md={8} container spacing={3}>
             <Grid item xs={12} className='  ' sm={6} md={4} >
-              <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A] ">
+              <Typography className="font-bold mb-2 !font-sarabun text-[#3A3A3A] ">
                 Company
               </Typography>
               {footerData.company.map((item, index) => (
-                <Typography
-                  key={index}
-                  className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-                  onClick={() => navigateTo(item)}
-                >
-                  {item}
-                </Typography>
+                <Link href={navigateTo(item)}>
+                  <Typography
+                    key={index}
+                    className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
+                  // onClick={() => navigateTo(item)}
+                  >
+                    {item}
+                  </Typography>
+                </Link>
               ))}
             </Grid>
           </Grid>
@@ -317,101 +365,115 @@ const Footer = () => {
       <div className='md:hidden'>
         <Grid item xs={12} sm={6} md={8} container spacing={3}>
           <Grid item xs={12} className='  ' sm={6} md={4}>
-            <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A] ">
+            <Typography className="font-bold mb-2 !font-sarabun text-[#3A3A3A] ">
               Services
             </Typography>
             {footerData.services.map((item, index) => (
-              <Typography
-                key={index}
-                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-                onClick={() => router.push(`/services/${item.split(' ').join('-').toLowerCase()}`)}
-              >
-                {item}
-              </Typography>
+              <Link href={`/services/${item.split(' ').join('-').toLowerCase()}`}>
+                <Typography
+                  key={index}
+                  className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
+                  onClick={() => router.push(`/services/${item.split(' ').join('-').toLowerCase()}`)}
+                >
+                  {item}
+                </Typography>
+              </Link>
             ))}
           </Grid>
           <Grid item xs={12} className='  ' sm={6} md={4}>
-            <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A] ">
+            <Typography className="font-bold mb-2 !font-sarabun text-[#3A3A3A] ">
               Resources
             </Typography>
             {footerData.resources.map((item, index) => (
-              <Typography
-                key={index}
-                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-                onClick={() => navigateTo(item)}
-              >
-                {item}
-              </Typography>
+              <Link href={navigateTo(item)}>
+                <Typography
+                  key={index}
+                  className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
+                // onClick={() => navigateTo(item)}
+                >
+                  {item}
+                </Typography>
+              </Link>
             ))}
           </Grid>
           <Grid item xs={12} className='  ' sm={6} md={4}>
-            <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
+            <Typography className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
               Academic Tools
             </Typography>
             {footerData.academicTools.map((item, index) => (
-              <Typography
-                key={index}
-                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-                onClick={() => navigateTo(item)}
-              >
-                {item}
-              </Typography>
+              <Link href={navigateTo(item)}>
+                <Typography
+                  key={index}
+                  className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
+                // onClick={() => navigateTo(item)}
+                >
+                  {item}
+                </Typography>
+              </Link>
             ))}
           </Grid>
           <Grid item xs={12} className='  ' sm={6} md={4}>
-            <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
+            <Typography className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
               Loan Tools
             </Typography>
             {footerData.loanTools.map((item, index) => (
-              <Typography
-                key={index}
-                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-                onClick={() => navigateTo(item)}
-              >
-                {item}
-              </Typography>
+              <Link href={navigateTo(item)}>
+                <Typography
+                  key={index}
+                  className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
+                // onClick={() => navigateTo(item)}
+                >
+                  {item}
+                </Typography>
+              </Link>
             ))}
           </Grid>
           <Grid item xs={12} className='  ' sm={6} md={4}>
-            <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
+            <Typography className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
               Travel & Insurance Tools
             </Typography>
             {footerData.travelAndInsuranceTools.map((item, index) => (
-              <Typography
-                key={index}
-                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-                onClick={() => navigateTo(item)}
-              >
-                {item}
-              </Typography>
+              <Link href={navigateTo(item)}>
+                <Typography
+                  key={index}
+                  className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
+                // onClick={() => navigateTo(item)}
+                >
+                  {item}
+                </Typography>
+              </Link>
             ))}
           </Grid>
           <Grid item xs={12} className='  ' sm={6} md={4}>
-            <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
+            <Typography className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
               Financial Planning Tools
             </Typography>
             {footerData.financialPlanningTools.map((item, index) => (
-              <Typography
-                key={index}
-                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-                onClick={() => navigateTo(item)}
-              >
-                {item}
-              </Typography>
+              <Link href={navigateTo(item)}>
+                <Typography
+                  key={index}
+                  className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
+                // onClick={() => navigateTo(item)}
+                >
+                  {item}
+                </Typography>
+              </Link>
             ))}
           </Grid>
           <Grid item xs={12} className='  ' sm={6} md={4}>
-            <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
+            <Typography className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
               Utilities Tools
             </Typography>
             {footerData.utilitiesTools.map((item, index) => (
-              <Typography
-                key={index}
-                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-                onClick={() => navigateTo(item)}
-              >
-                {item}
-              </Typography>
+              <Link href={navigateTo(item)}>
+                <Typography
+                  key={index}
+                  className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
+                // onClick={() => navigateTo(item)}
+                >
+                  {item}
+                </Typography>
+              </Link>
             ))}
           </Grid>
         </Grid>
@@ -419,60 +481,68 @@ const Footer = () => {
       <hr className=" bg-[#3A3A3A] my-12   "></hr>
       <Grid container spacing={4}>
         <Grid item xs={12} className='  ' sm={6} md={3}>
-          <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
+          <Typography className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
             Our Loan Partners
           </Typography>
           {footerData.loanPartners.map((item, index) => (
-            <Typography
-              key={index}
-              className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-              onClick={() => router.push(`/bank/${item.split(' ').join('-').toLowerCase()}`)}
-            >
-              {item}
-            </Typography>
+            <Link href={`/bank/${item.split(' ').join('-').toLowerCase()}`}>
+              <Typography
+                key={index}
+                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
+              // onClick={() => router.push(`/bank/${item.split(' ').join('-').toLowerCase()}`)}
+              >
+                {item}
+              </Typography>
+            </Link>
           ))}
 
         </Grid>
         <Grid item xs={12} className='  ' sm={6} md={3}>
-          <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
+          <Typography className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
             Top Scholarships
           </Typography>
           {footerData.scholarships.map((item, index) => (
-            <Typography
-              key={index}
-              className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-              onClick={() => router.push(`/services/scholarships/${item.split(' ').join('-').toLowerCase()}`)}
-            >
-              {item}
-            </Typography>
+            <Link href={`/services/scholarships/${item.split(' ').join('-').toLowerCase()}`}>
+              <Typography
+                key={index}
+                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
+                onClick={() => router.push(`/services/scholarships/${item.split(' ').join('-').toLowerCase()}`)}
+              >
+                {item}
+              </Typography>
+            </Link>
           ))}
         </Grid>
         <Grid item xs={12} className='  ' sm={6} md={3}>
-          <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
+          <Typography className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
             Top Dream Destinations
           </Typography>
           {footerData.destinations.map((item, index) => (
-            <Typography
-              key={index}
-              className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-              onClick={() => router.push(`/country-page/${item.split(' ').join('-').toLowerCase()}`)}
-            >
-              {item}
-            </Typography>
+            <Link href={`/country-page/${item.split(' ').join('-').toLowerCase()}`}>
+              <Typography
+                key={index}
+                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
+              // onClick={() => router.push(`/country-page/${item.split(' ').join('-').toLowerCase()}`)}
+              >
+                {item}
+              </Typography>
+            </Link>
           ))}
         </Grid>
         <Grid item xs={12} className='  ' sm={6} md={3}>
-          <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
+          <Typography className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
             Most Popular Courses
           </Typography>
           {footerData.courses.map((item, index) => (
-            <Typography
-              key={index}
-              className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-              onClick={() => navigateTo(item)}
-            >
-              {item}
-            </Typography>
+            <Link href={navigateTo(item)}>
+              <Typography
+                key={index}
+                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
+              // onClick={() => navigateTo(item)}
+              >
+                {item}
+              </Typography>
+            </Link>
           ))}
         </Grid>
       </Grid>
@@ -480,26 +550,36 @@ const Footer = () => {
       <Grid container spacing={4}>
         {footerData.locations.map((location, index) => (
           <Grid item xs={12} sm={6} md={3} key={index} className='  '>
-            <Typography variant="h6" component="h2" className="font-bold mb-2 !font-sarabun text-[#3A3A3A] flex items-center">
+            <Typography className="font-bold mb-2 !font-sarabun text-[#3A3A3A] flex items-center">
               <FmdGoodOutlinedIcon /> {location.city}
             </Typography>
-            <Typography
-              className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-              onClick={() => navigateTo("#")}
-            >
-              {location.address}
-            </Typography>
+            <Link href={navigateTo("#")}>
+              <Typography
+                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
+              // onClick={() => navigateTo("#")}
+              >
+                {location.address}
+              </Typography>
+            </Link>
           </Grid>
         ))}
       </Grid>
       <hr className="bg-[#3A3A3A] my-12   "></hr>
       <Grid item xs={12} sm={6} md={2} className="flex gap-6 text-[#2458CC] justify-center">
-        <Typography className="cursor-pointer hover:underline !font-sarabun   " onClick={() => navigateTo("Terms & Conditions")}>
-          Terms & Conditions
-        </Typography>
-        <Typography className="cursor-pointer hover:underline !font-sarabun   " onClick={() => navigateTo("Privacy Policy")}>
-          Privacy Policy
-        </Typography>
+        <Link href={navigateTo("Terms & Conditions")}>
+          <Typography className="cursor-pointer hover:underline !font-sarabun   "
+          // onClick={() => navigateTo("Terms & Conditions")}
+          >
+            Terms & Conditions
+          </Typography>
+        </Link>
+        <Link href={navigateTo("Privacy Policy")}>
+          <Typography className="cursor-pointer hover:underline !font-sarabun   "
+          // onClick={() => navigateTo("Privacy Policy")}
+          >
+            Privacy Policy
+          </Typography>
+        </Link>
       </Grid>
       <div className='text-[#3A3A3A] text-center mt-10 text-base'>
         <div className="flex justify-center items-center gap-4 text-xs lg:text-base">

@@ -54,13 +54,13 @@ export default function RootLayout({
   useEffect(() => {
     const leadFormExist = localStorage.getItem("leadForm");
     const excludedRoutes = [
-        "/auth",
-        "/verify",
-        "/dashboard",
-        "/profile",
-        "/success",
-        "/education-loan-eligibility-checker",
-        "/dont-do-this?id=why-not"
+      "/auth",
+      "/verify",
+      "/dashboard",
+      "/profile",
+      "/success",
+      "/education-loan-eligibility-checker",
+      "/dont-do-this"
     ];
 
     const isExcludedRoute = excludedRoutes.some(route => pathName.includes(route));
@@ -68,13 +68,13 @@ export default function RootLayout({
     const isContactQueryPresent = urlParams.get("contact") === "true";
 
     if (!leadFormExist && !isExcludedRoute && !isContactQueryPresent) {
-        const timer = setTimeout(() => {
-            handleButtonClicked();
-        }, 20000);
+      const timer = setTimeout(() => {
+        handleButtonClicked();
+      }, 20000);
 
-        return () => clearTimeout(timer);
+      return () => clearTimeout(timer);
     }
-}, [pathName]);
+  }, [pathName]);
 
 
   return (

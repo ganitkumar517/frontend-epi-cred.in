@@ -402,3 +402,7 @@ a.toc-link {
   -ms-user-select: none; /* For older IE versions */
   -moz-user-select: none; /* For Firefox */
 }
+
+.index-module_type__E-SaG::after{
+  content: '' !important;
+}

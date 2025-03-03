@@ -86,6 +86,24 @@ const ApplyForm = () => {
 
   return (
     <Nav>
+      <head>
+                <title>Apply Now – Start Your Career with EpiCred</title>
+                <meta
+                    name="description"
+                    content="Take the next step in your career with EpiCred! Apply now to join our team and help students secure the best education loans for studying in India and abroad."
+                />
+                <meta
+                    property="og:title"
+                    content="Apply Now – Start Your Career with EpiCred"
+                />
+                <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/v1731586240/HomePage/qsnxylb2tv9oe3fs0e0c.svg"/>
+                <meta
+                    property="og:description"
+                    content="Take the next step in your career with EpiCred! Apply now to join our team and help students secure the best education loans for studying in India and abroad."
+                />
+                <meta property="og:type" content="website" />
+                <link rel="canonical" href="https://epicred.in/career/apply-form" />
+            </head>
       <div className="max-w-2xl mx-auto p-6 bg-white">
         <h2 className="text-xl font-bold mb-6 text-[#02347D]">
           SUBMIT YOUR APPLICATION

@@ -50,6 +50,24 @@ const Page = () => {
     return (
         <div>
             <Nav>
+            <head>
+                <title>{countryDetails.titleTag}</title>
+                <meta
+                    name="description"
+                    content={countryDetails.descriptionTag}
+                />
+                <meta
+                    property="og:title"
+                    content={countryDetails.titleTag}
+                />
+                <meta property="og:image" content={countryDetails.Image}/>
+                <meta
+                    property="og:description"
+                    content={countryDetails.descriptionTag}
+                />
+                <meta property="og:type" content="website" />
+                <link rel="canonical" href={countryDetails.url} />
+            </head>
                 <Banner
                     description="See all the info about how you can get educational loan, benefits, eligibility, documents required and much more."
                     title={countryDetails.name + " Educational Loans"}

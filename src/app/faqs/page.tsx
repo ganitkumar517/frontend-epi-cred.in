@@ -24,7 +24,24 @@ const page = () => {
 
     return (
         <Nav>
-
+<head>
+                <title>FAQs – Get Answers to Your Education Loan & Study Abroad Queries</title>
+                <meta
+                    name="description"
+                    content="Find answers to common questions about education loans, eligibility, repayment, and studying abroad. Explore EpiCred’s FAQs for quick and clear information."
+                />
+                <meta
+                    property="og:title"
+                    content="FAQs – Get Answers to Your Education Loan & Study Abroad Queries"
+                />
+                <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/tools/our-tools/ru56jofa300126fxdp0i.svg"/>
+                <meta
+                    property="og:description"
+                    content="Find answers to common questions about education loans, eligibility, repayment, and studying abroad. Explore EpiCred’s FAQs for quick and clear information."
+                />
+                <meta property="og:type" content="website" />
+                <link rel="canonical" href="https://epicred.in/faqs" />
+            </head>
             <div className='home-page'>
                 <Banner title={<>Frequently Asked Questions</>}
                     description={<>Have any questions? We're here to assist you.</>}

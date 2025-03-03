@@ -138,7 +138,7 @@ export default function Services() {
               <div className="flex flex-col justify-between h-full w-full">
                 <div className="flex justify-center items-center flex-col gap-16">
                   <Image className='!w-auto !h-auto' width={200} height={200} alt='serviceIcons' src={ScholarShipIcon} />
-                  <p className="font-bold   text-3xl text-white text-center">
+                  <p className="font-bold  h-20 text-3xl text-white text-center">
                     Scholarships
                   </p>
                 </div>

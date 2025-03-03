@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
 import { TextField, Checkbox, FormControlLabel, Select, MenuItem } from '@mui/material';
+import { usePostCheckLoanEligibilityMutation } from '@/store/api/toolsApi';
 
 interface Currency {
   code: string;
@@ -27,7 +28,16 @@ const validationSchema = Yup.object({
   email: Yup.string()
     .email('Invalid email address')
     .required('Email is required'),
-  mobileNumber: Yup.string()
+    mobileNumber: Yup.string()
+    .transform((value) => {
+      if (value.startsWith('+91')) {
+        return value.replace('+91', '');
+      }
+      if (value.startsWith('0')) {
+        return value.replace('0', '');
+      }
+      return value;
+    })
     .matches(/^[0-9]{10}$/, 'Mobile number must be 10 digits')
     .required('Mobile number is required'),
   agreeTerms: Yup.bool()
@@ -35,6 +45,7 @@ const validationSchema = Yup.object({
 });
 
 const PersonDetails = ({ onNext, details, setDetails }: { onNext: () => void, details: any, setDetails: any }) => {
+   const [saveData, { isLoading }] = usePostCheckLoanEligibilityMutation()
   // Initialize Formik
   const initialValues = useMemo(() => {
     const defaultValues = {
@@ -51,12 +62,14 @@ const PersonDetails = ({ onNext, details, setDetails }: { onNext: () => void, de
     initialValues: initialValues,
     validationSchema,
     onSubmit: (values) => {
-      console.log('Form Values:', values);
       setDetails((prev: any) => ({
         ...prev,
         ...values,
       }))
-      onNext(); // Navigate to the next step after form submission
+      onNext();
+      saveData({name:values.name , email:values.email , mobileNumber:values.mobileNumber})
+        .then((res) => console.log(res))
+        .catch((err) => console.log(err)); 
     },
   });
   const renderMenuItem = (currency: Currency) => (
@@ -71,12 +84,12 @@ const PersonDetails = ({ onNext, details, setDetails }: { onNext: () => void, de
   );
 
   return (
-    <div className='flex flex-col justify-center items-center w-full px-4'>
+    <div className='flex flex-col justify-center items-center w-full sm:px-4 xs:px-2 '>
       <form onSubmit={formik.handleSubmit} className='flex flex-col gap-6 py-4 px-2 w-full max-w-md'>
 
         {/* Name */}
         <div>
-          <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Name</label>
+          <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">Name<span className='text-red-500'>*</span></label>
           <TextField
             id="name"
             name="name"
@@ -94,7 +107,7 @@ const PersonDetails = ({ onNext, details, setDetails }: { onNext: () => void, de
 
         {/* Email */}
         <div>
-          <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Email</label>
+          <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">Email<span className='text-red-500'>*</span></label>
           <TextField
             id="email"
             name="email"
@@ -113,32 +126,43 @@ const PersonDetails = ({ onNext, details, setDetails }: { onNext: () => void, de
 
         {/* Mobile Number */}
         <div className='h-20'>
-          <label className="block mb-2 text-base font-sarabun font-semibold text-[#02347D]">Mobile Number</label>
+          <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">Mobile Number<span className='text-red-500'>*</span></label>
           <div className='flex gap-2'>
+            <label id="country-code-label" className='hidden'>Country Code</label>
             <Select
               labelId="country-code-label"
               id="outlined-select-currency"
               name="countryCode"
-              className='md:w-2/5 w-2/4 h-[56px]'
+              className='md:w-2/5 xs:w-[55%] w-[170px] h-[56px] xs:text-xs text-sm md:text-base'
               value={formik.values.countryCode}
               onChange={formik.handleChange}
             >
               {currencies.map(renderMenuItem)}
             </Select>
             <TextField
-              required
-              fullWidth
-              id="mobileNumber"
-              name="mobileNumber"
-              className='w-full'
-              autoComplete="tel"
-              placeholder='Enter Mobile Number'
-              value={formik.values.mobileNumber}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              error={formik.touched.mobileNumber && Boolean(formik.errors.mobileNumber)}
-              helperText={formik.touched.mobileNumber}
-            />
+  required
+  fullWidth
+  id="mobileNumber"
+  name="mobileNumber"
+  className='w-full'
+  autoComplete="tel"
+  placeholder='Enter Mobile Number'
+  value={formik.values.mobileNumber}
+  onChange={(e) => {
+    let value = e.target.value.trim();
+    if (value.startsWith('+91')) {
+      value = value.replace('+91', '');
+    }
+    if (value.startsWith('0')) {
+      value = value.substring(1);
+    }
+    formik.setFieldValue('mobileNumber', value);
+  }}
+  onBlur={formik.handleBlur}
+  error={formik.touched.mobileNumber && Boolean(formik.errors.mobileNumber)}
+  helperText={formik.touched.mobileNumber && formik.errors.mobileNumber}
+/>
+
           </div>
           <p className="text-xs text-[#d32f2f] pl-4">{formik.errors.mobileNumber || formik.errors.mobileNumber}</p>
         </div>
@@ -156,9 +180,9 @@ const PersonDetails = ({ onNext, details, setDetails }: { onNext: () => void, de
               />
             }
             label={
-              <span className="text-base font-medium text-gray-900 dark:text-gray-300">
+              <span className="sm:text-base text-sm font-medium text-gray-500 ">
                 I agree with the{' '}
-                <a href="#" className="text-[#02347D] hover:underline dark:text-blue-500">
+                <a href="/terms-&-conditions" className="text-[#1A54FF] hover:underline ">
                   terms and conditions
                 </a>.
               </span>

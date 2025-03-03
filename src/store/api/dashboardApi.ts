@@ -1,14 +1,12 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import { prepareAuthHeaders } from "../middleware/header";
+import { baseQueryWithRefreshToken } from "../middleware/baseQueryWithRefreshToken";
 
 const baseURl = process.env.NEXT_PUBLIC_BASE_URL;
 
 export const dashboardApi = createApi({
     reducerPath: "dashboardApi",
-    baseQuery: fetchBaseQuery({
-        baseUrl: baseURl || "https://api.epicred.in/api/v1",
-        prepareHeaders: prepareAuthHeaders,
-    }),
+    baseQuery: baseQueryWithRefreshToken,
     tagTypes: [
         'userData',
         'document',
@@ -108,7 +106,8 @@ export const dashboardApi = createApi({
                 body,
             }),
             invalidatesTags: ["loan"],
-        })
+        }),
+
     }),
 });
 

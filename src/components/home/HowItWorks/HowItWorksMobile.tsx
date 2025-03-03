@@ -1,30 +1,26 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import loanEligible from "../../../../public/HowItWorks/loanEligibility.svg";
-import experts from "../../../../public/HowItWorks/Experts.svg";
-import document from "../../../../public/HowItWorks/Documents.svg";
-import lowestInterests from "../../../../public/HowItWorks/lowestInterests.svg";
-import loanApproval from "../../../../public/HowItWorks/loanApproval.svg";
-import greyCoin1 from "../../../../public/HowItWorks/greyCoin1.svg";
-import greyCoin2 from "../../../../public/HowItWorks/greyCoin2.svg";
-import greyCoin3 from "../../../../public/HowItWorks/greyCoin3.svg";
-import greyCoin4 from "../../../../public/HowItWorks/greyCoin4.svg";
-import greyCoin5 from "../../../../public/HowItWorks/greyCoin5.svg";
-import greenIcon from "../../../../public/HowItWorks/greenTick.svg";
+import { document, experts, greenIcon, greyCoin1, greyCoin2, greyCoin3, greyCoin4, greyCoin5, loanApproval, loanEligible, lowestInterests } from "./constant";
 import { useRouter } from "next/navigation";
 import ContactFormDialog from "@/components/common/ContactFormDialog";
+import ClaimFormDialog from "@/components/explore-more/ClaimFormDialog";
 
-interface CardProps {
-    image: string;
-    title: string;
-    description: string;
-}
 
 
 
 const HowItWorksMobile: React.FC = () => {
     const router = useRouter()
+    const [isDialogOpen, setDialogOpen] = useState(false);
+
+
+    const handleButtonClicked = () => {
+        setDialogOpen(true);
+    };
+
+    const handleFormClose = () => {
+        setDialogOpen(false);
+    };
     const componentRef = useRef<HTMLDivElement>(null);
     const [activeStep, setActiveStep] = useState(0);
     const [scrollPercentage, setScrollPercentage] = useState(0);
@@ -137,7 +133,9 @@ const HowItWorksMobile: React.FC = () => {
                             <Image
                                 src={image}
                                 alt={alt}
-                                className={`w-[150px] h-[150px] mb-4`}
+                                width={128}
+                                height={160}
+                                className={` mb-4`}
                             />
                             <p className={`text-base font-bold`} style={{
                                 background: textGradient,
@@ -185,11 +183,14 @@ const HowItWorksMobile: React.FC = () => {
                 </div>
             </div>
             <div className="flex justify-center w-full mt-8 md:mt-16">
-                <ContactFormDialog>
-                    <button className="bg-custom-effect p-3 px-6 w-44 rounded-10 text-white font-bold" >
-                        Apply Now
-                    </button>
-                </ContactFormDialog>
+                <button onClick={handleButtonClicked} className="bg-custom-effect p-3 px-6 w-44 rounded-10 text-white font-bold" >
+                    Apply Now
+                </button>
+                <ClaimFormDialog isShow={isDialogOpen}
+                    onClose={handleFormClose}
+                    prize='Apply For Loan '
+                    leadBySource={typeof window !== "undefined" ? window.location.href : "fallback-url"}
+                    onClickName="Home page - how it works" />
             </div>
         </div>
     );

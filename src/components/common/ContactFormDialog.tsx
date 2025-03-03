@@ -15,6 +15,7 @@ import {
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import { useContactFormMutation } from '@/store/api/homeApi';
+import toast from 'react-hot-toast';
 
 // Mocked currencies data
 const currencies = [
@@ -28,7 +29,13 @@ const currencies = [
 const validationSchemaPersonal = Yup.object({
     name: Yup.string().required('Required'),
     email: Yup.string().email('Invalid email').required('Required'),
-    phoneNumber: Yup.string().required('Required'),
+   phoneNumber: Yup.string()
+     .transform((value) => {
+       if (!value) return value; 
+       return value.replace(/^\+91|^0/, ''); 
+     })
+     .matches(/^[0-9]{10}$/, 'Mobile number must be 10 digits')
+     .required('Mobile number is required'),
     country: Yup.string().required('Required'),
     countryCode: Yup.string().required('Required'),
 });
@@ -50,28 +57,59 @@ const ContactFormDialog = ({ children }: { children: React.ReactNode }) => {
             name: '',
             email: '',
             phoneNumber: '',
-            country: '',
+            country: 'United States',
             countryCode: '+91', // Initialize countryCode
         },
         validationSchema: validationSchemaPersonal,
         onSubmit: (values, { resetForm }) => {
-            contactForm({ name: values.name, number: values.countryCode + "-" + values.phoneNumber, email: values.email, targetCountry: values.country }).then((res => {
-                setOpen(false);
-                resetForm();
-            })).catch((err => {
-                console.log(err)
-            }))
+            contactForm({ name: values.name, number: values.countryCode + "-" + values.phoneNumber, email: values.email, targetCountry: values.country, leadBySource: "website-homepages" })
+                .then((res => {
+                    toast.success("Submit successfully!", {
+                        style: {
+                            marginTop: "80px",
+                        },
+                    })
+                    setOpen(false);
+                    resetForm();
+                })).catch((err => {
+
+                }))
 
             // Add your form submission logic here, such as sending data to an API.
         },
     });
+
+    // const renderMenuItem = (currency: any) => (
+    //     <MenuItem key={currency.code} value={currency.countryCode}>
+    //         <img
+    //             src={`https://flagsapi.com/${currency.code.toUpperCase()}/flat/24.png`}
+    //             alt={`${currency.countryCode} flag`}
+    //             style={{ marginRight: "10px", width: "24px", height: "24px" }}
+
+    //         />
+    //         {currency.countryCode}
+    //     </MenuItem>
+    // );
+
+    const popularCountries = [
+        { code: 'US', name: 'United States' },
+        { code: 'CA', name: 'Canada' },
+        { code: 'GB', name: 'United Kingdom' },
+        { code: 'AU', name: 'Australia' },
+        { code: 'DE', name: 'Germany' },
+        { code: 'FR', name: 'France' },
+        { code: 'JP', name: 'Japan' },
+        { code: 'IRE', name: 'Ireland' },
+        { code: 'OTH', name: 'Others' },
+
+    ];
 
     const renderMenuItem = (currency: any) => (
         <MenuItem key={currency.code} value={currency.countryCode}>
             <img
                 src={`https://flagsapi.com/${currency.code.toUpperCase()}/flat/24.png`}
                 alt={`${currency.countryCode} flag`}
-                style={{ marginRight: "10px", width: "24px", height: "24px" }}
+                className="mr-0.5 sm:mr-4 xs:mr-1.5  w-6 h-6"
             />
             {currency.countryCode}
         </MenuItem>
@@ -93,11 +131,11 @@ const ContactFormDialog = ({ children }: { children: React.ReactNode }) => {
                     <form className='detailForm' onSubmit={formikPersonal.handleSubmit}>
                         <div className="flex flex-col space-y-4">
                             <div className='w-full h-20'>
-                                <label htmlFor="name">Name</label>
+                                <label htmlFor="name">Full Name</label>
                                 <TextField
                                     id="name"
                                     name="name"
-                                    placeholder="First Name"
+                                    placeholder="Full Name"
                                     fullWidth
                                     value={formikPersonal.values.name}
                                     onChange={formikPersonal.handleChange}
@@ -114,7 +152,7 @@ const ContactFormDialog = ({ children }: { children: React.ReactNode }) => {
                                         name="countryCode"
                                         value={formikPersonal.values.countryCode}
                                         onChange={formikPersonal.handleChange}
-                                        className='w-36'
+                                        className='sm:w-36 w-48 xs:w-40 '
                                         error={formikPersonal.touched.countryCode && Boolean(formikPersonal.errors.countryCode)}
                                     >
                                         {currencies.map(renderMenuItem)}
@@ -125,12 +163,20 @@ const ContactFormDialog = ({ children }: { children: React.ReactNode }) => {
                                         placeholder="Phone number"
                                         fullWidth
                                         value={formikPersonal.values.phoneNumber}
-                                        onChange={formikPersonal.handleChange}
+                                        onChange={(e) => {
+                                            let value = e.target.value.replace(/^\+91|^0/, ''); // Remove +91 or leading 0
+                                            formikPersonal.setFieldValue("phoneNumber", value);
+                                          }}
                                         error={formikPersonal.touched.phoneNumber && Boolean(formikPersonal.errors.phoneNumber)}
-                                        helperText={formikPersonal.touched.phoneNumber && formikPersonal.errors.phoneNumber}
+                                        // helperText={formikPersonal.touched.phoneNumber && formikPersonal.errors.phoneNumber}
                                         style={{ marginLeft: "10px" }}
                                     />
                                 </div>
+                                {formikPersonal.touched.phoneNumber && formikPersonal.errors.phoneNumber && (
+                                    <div className="text-red-600 text-xs ml-3.5 mt-1">
+                                        {formikPersonal.errors.phoneNumber}
+                                    </div>
+                                )}
                             </div>
                             <div className='w-full h-20'>
                                 <label htmlFor="email">Email</label>
@@ -148,16 +194,25 @@ const ContactFormDialog = ({ children }: { children: React.ReactNode }) => {
                             </div>
                             <div className='w-full h-20'>
                                 <label htmlFor="country">Target Country</label>
-                                <TextField
+                                <Select
                                     id="country"
                                     name="country"
-                                    placeholder="Enter target country"
-                                    fullWidth
                                     value={formikPersonal.values.country}
                                     onChange={formikPersonal.handleChange}
+                                    fullWidth
                                     error={formikPersonal.touched.country && Boolean(formikPersonal.errors.country)}
-                                    helperText={formikPersonal.touched.country && formikPersonal.errors.country}
-                                />
+                                >
+                                    {popularCountries.map((country) => (
+                                        <MenuItem key={country.code} value={country.name}>
+                                            {country.name}
+                                        </MenuItem>
+                                    ))}
+                                </Select>
+                                {formikPersonal.touched.country && formikPersonal.errors.country && (
+                                    <div className="text-red-600 text-xs ml-3.5 mt-1">
+                                        {formikPersonal.errors.country}
+                                    </div>
+                                )}
                             </div>
                         </div>
                         <DialogActions>
@@ -210,7 +265,7 @@ const ContactFormDialog = ({ children }: { children: React.ReactNode }) => {
                     font-family: Sarabun, sans-serif !important;
                 }
             `}</style>
-        </div>
+        </div >
     );
 };
 

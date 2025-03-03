@@ -7,7 +7,6 @@ import WhyUsSimCard from './WhyUsSimCard';
 import HowItWorks from './HowItWorks';
 import OurPartners from './OurPartners';
 import Services from '../common/Services';
-import Review from '../common/Review';
 import FAQ from '@/components/home/FAQ';
 import Footer from '@/components/common/Footer';
 import { useApplyServicesMutation } from '@/store/api/servicesApi';
@@ -27,7 +26,7 @@ const page = () => {
     applyService({ ...values, service: 'international-sim-card', number: values.countryCode + values.number })
       .unwrap()
       .then(res => {
-        console.log(res)
+
         toast.success('credit-card service apply successfully!', {
           style: {
             marginTop: '80px'
@@ -49,20 +48,19 @@ const page = () => {
         <div className='home-page'>
           <Banner title={<>International Sim Cards</>}
             description={<>This tool is to explore sim cards which can be used internationally without interruption.</>}
-            imageSrc="/services/international-sim.svg"
+            imageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/v1/services/kxg96wscm5ewsv1esylp"
           />
           <History
             heading="Choose the Best SIM Card for Your "
             highlight="Global Studies"
-            description1="Traveling abroad? Stay connected with our most affordable and reliable international SIM cards designed specifically for Indian students planning to study abroad. We offer a range of options to suit needs of every student. Enjoy seamless communication, internet access, and affordable rates across the globe through EpiCred"
-            description2=" "
+            description1="Stay Connected Anywhere, Anytime with Student-Friendly Plans"
+            description2="Traveling abroad? Stay connected with our most affordable and reliable international SIM cards designed specifically for Indian students planning to study abroad. We offer a range of options to suit needs of every student. Enjoy seamless communication, internet access, and affordable rates across the globe through EpiCred."
           />
           <WhyUsSimCard />
           <HowItWorks />
           <OurPartners />
           <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="International Sim Card!" isLoading={isLoading} />
-          <Review />
-          <FAQ />
+          <FAQ topic='services/international-sim-card' />
         </div>
         <Footer />
       </Nav>

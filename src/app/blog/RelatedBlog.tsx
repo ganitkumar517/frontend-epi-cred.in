@@ -4,7 +4,6 @@ import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
 import CallMadeIcon from '@mui/icons-material/CallMade';
 import { formatDate } from '@/utils/formatDate';
-import { useRouter } from 'next/navigation';
 import { useGetBlogByTopicMutation } from '@/store/api/blogApi';
 
 // Define the type for the blog object
@@ -16,6 +15,7 @@ interface Blog {
     title: string;
     summary: string;
     topic: string[];
+    slug_url: string;
 }
 
 interface Topic {
@@ -27,8 +27,16 @@ const RelatedBlog = ({ blogTopic }: { blogTopic: Array<Topic> }) => {
 
     const [relatedBlogs, setRelatedBlogs] = useState<Blog[]>([]);
     const [getBlogByTopic] = useGetBlogByTopicMutation();
-    const router = useRouter();
-    const colors: Array<ChipProps['color']> = ['primary', 'secondary', 'error', 'info', 'success', 'warning'];
+    const colors = [
+        '#91450f', // Deep Orange - High Contrast
+        '#2E7D32', // Dark Green - High Contrast
+        '#0D47A1', // Dark Blue - High Contrast
+        '#6A1B9A', // Dark Purple - High Contrast
+        '#FBC02D', // Yellow - High Contrast
+        '#0288D1', // Cyan - High Contrast
+        '#E65100', // Amber - High Contrast
+        '#33691E', // Olive Green - High Contrast
+    ];
     const [currentPage, setCurrentPage] = useState(1);
     const blogsPerPage = 6;
 
@@ -65,7 +73,7 @@ const RelatedBlog = ({ blogTopic }: { blogTopic: Array<Topic> }) => {
                         <div
                             key={blog._id}
                             className="p-4 space-y-3 border rounded-lg h-[480px] w-full cursor-pointer shadow-xl"
-                            onClick={() => router.push(`/blog/${blog._id}`)}
+                            onClick={() => (window.location.href = `/blog/${blog.slug_url}`)}
                         >
                             {/* Make image responsive */}
                             <Image
@@ -91,7 +99,10 @@ const RelatedBlog = ({ blogTopic }: { blogTopic: Array<Topic> }) => {
                                         <Chip
                                             key={tagIndex}
                                             label={tag.topic}
-                                            color={colors[tagIndex % colors.length]}
+                                            style={{
+                                                border: `1px solid ${colors[tagIndex % colors.length]}`,
+                                                color: colors[tagIndex % colors.length],
+                                            }}
                                             variant="outlined"
                                             className="mr-1 text-xs !h-6"
                                         />

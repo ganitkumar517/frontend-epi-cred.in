@@ -8,6 +8,7 @@ import {
     FormControl,
     Grid
 } from '@mui/material';
+import { useRouter } from 'next/navigation';
 
 interface Currency {
     code: string;
@@ -26,6 +27,11 @@ const SessionForm: React.FC = () => {
         countryCode: 'IN',
         mobile: ''
     });
+    const router = useRouter();
+    const navigateTo = (item: string): void => {
+      const path = `/${item.split(' ').join('-').toLowerCase()}`; 
+      router.push(path);
+    };
 
     const handleChange = (event: React.ChangeEvent<HTMLInputElement | { name: string; value: unknown }>) => {
         const { name, value } = event.target;
@@ -38,7 +44,7 @@ const SessionForm: React.FC = () => {
     const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
 
-        const whatsappMessage = `https://wa.me/919877889609?text=Name:%20${encodeURIComponent(formData.name)}%0AEmail:%20${encodeURIComponent(formData.email)}%0AMobile:%20${encodeURIComponent(formData.countryCode + "-" + formData.mobile)}`;
+        const whatsappMessage = `https://wa.me/918968839609?text=Name:%20${encodeURIComponent(formData.name)}%0AEmail:%20${encodeURIComponent(formData.email)}%0AMobile:%20${encodeURIComponent(formData.countryCode + "-" + formData.mobile)}`;
 
         window.location.href = whatsappMessage;
     };
@@ -48,17 +54,16 @@ const SessionForm: React.FC = () => {
             <img
                 src={`https://flagsapi.com/${currency.code.toUpperCase()}/flat/24.png`}
                 alt={`${currency.countryCode} flag`}
-                className='lg:mr-2.5 mr-1'
-                style={{ width: "24px", height: "24px" }}
+                className='mr-0.5 sm:mr-4 xs:mr-1.5 lg:mr-1.5 xl:mr-4  w-6 h-6'
             />
             {currency.countryCode}
         </MenuItem>
     );
 
     return (
-        <div className='max-w-[514px] p-10 bg-white lg:rounded-xl lg:shadow-lg xl:rounded-xl xl:shadow-lg xl:border xl:border-[#E6E6E6] lg:border lg:border-[#E6E6E6] lg:style-[box-shadow: 0px 4px 16px 0px #0000001F;] xl:style-[box-shadow: 0px 4px 16px 0px #0000001F;]'>
-            <div className='text-center text-3xl  wow animate__animated animate__fadeInUp'>
-                <span className='font-bold text-2xl lg:text-4xl relative text-[#3A3A3A]'>
+        <div className='max-w-[514px] px-5 sm:px-0 sm:p-10 lg:p-6 xl:p-10 p-2 bg-white lg:rounded-xl lg:shadow-lg xl:rounded-xl xl:shadow-lg xl:border xl:border-[#E6E6E6] lg:border lg:border-[#E6E6E6] lg:style-[box-shadow: 0px 4px 16px 0px #0000001F;] xl:style-[box-shadow: 0px 4px 16px 0px #0000001F;]'>
+            <div className='text-center text-3xl  '>
+                <span className='font-bold text-xl sm:text-2xl lg:text-4xl relative text-[#3A3A3A]'>
                     Book a live counselling session, for
                     <span className='text-gradient ml-2'>Free !</span>
                 </span>
@@ -66,7 +71,7 @@ const SessionForm: React.FC = () => {
             <Box component="form" onSubmit={handleSubmit} sx={{ mt: 3 }}>
                 <Grid container spacing={2}>
                     <Grid item xs={12}>
-                        <label className='mb-1 wow animate__animated animate__fadeInUp'>Name</label>
+                        <label className='mb-1  '>Name</label>
                         <TextField
                             required
                             fullWidth
@@ -79,7 +84,7 @@ const SessionForm: React.FC = () => {
                         />
                     </Grid>
                     <Grid item xs={12}>
-                        <label className='mb-1 wow animate__animated animate__fadeInUp'>Email</label>
+                        <label className='mb-1  '>Email</label>
                         <TextField
                             required
                             fullWidth
@@ -92,16 +97,18 @@ const SessionForm: React.FC = () => {
                         />
                     </Grid>
                     <Grid item xs={10}>
-                        <label className='wow animate__animated animate__fadeInUp -mb-4'>Mobile number</label>
+                        <label className='-mb-4' htmlFor="mobile" >Mobile number</label>
                     </Grid>
                     <Grid item xs={4} className="!pt-0">
                         <FormControl fullWidth>
+                            <label id="country-code-label" className='hidden'>Country Code</label>
                             <Select
                                 labelId="country-code-label"
                                 id="outlined-select-currency"
                                 name="countryCode"
                                 value={formData.countryCode}
                                 onChange={(e: any) => handleChange(e)}
+                                aria-label="Country code"
                             >
                                 {currencies.map(renderMenuItem)}
                             </Select>
@@ -117,26 +124,23 @@ const SessionForm: React.FC = () => {
                             placeholder='Enter your Mobile Number'
                             value={formData.mobile}
                             onChange={(e: any) => handleChange(e)}
+                            aria-labelledby="country-code-label"
                         />
                     </Grid>
                 </Grid>
                 <div className='mt-4 text-xs font-sarabun'>
                     An OTP will be sent to this number for verification.
                 </div>
-                <Box className='mt-16 text-center'>
+                <Box className='mt-6 text-center'>
                     <div className="text-xs font-sarabun">
-                        By continuing, I have read Epicred’s <span className="text-[#3A71FF]">terms</span> and <span className='text-[#3A71FF]'>privacy policy.</span>
+                        By continuing, I have read Epicred’s <span className="text-[#1A54FF]">terms</span> and <span className='text-[#1A54FF] cursor-pointer'  onClick={() => navigateTo('privacy policy')}>privacy policy.</span>
                     </div>
-                    <Box className='flex gap-4 justify-center wow animate__animated animate__fadeInUp'>
+                    <Box className='flex gap-4 justify-center  '>
                         <button type="submit" className="bg-custom-effect hover:scale-105 transition-custom py-3 px-8 w-60 rounded-lg text-white my-2 font-bold">
                             Continue Booking
                         </button>
                     </Box>
-                    <Box className="xl:mt-14 lg:mt-14 mt-10 wow animate__animated animate__fadeInUp">
-                        <div className='text-xs font-sarabun'>
-                            Already have an account? <span className='text-[#0099FF]'>Click here</span>
-                        </div>
-                    </Box>
+                   
                 </Box>
             </Box>
         </div >

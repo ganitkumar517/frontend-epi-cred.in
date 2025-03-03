@@ -2,7 +2,7 @@ export const bankData = [
   {
     "title": "Auxilo Education Loan",
     "name": "Auxilo Finserv",
-    "Image": "/bank-logo/auxilo.svg",
+    "Image": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/bank-logo/yoi8mxxirehskpdt32y7.svg",
     "about": "Auxilo Finserv specializes in providing tailored Education Loans to help students fulfill their dreams of pursuing higher education, both in India and abroad. With a streamlined loan application process, Auxilo ensures quick access to funds for tuition fees, living expenses, and other academic costs. Offering competitive interest rates and flexible repayment options, Auxilo Finserv caters to a wide range of educational needs, including undergraduate, postgraduate, and professional programs. The company is committed to making education financing easy and accessible, allowing students to focus on their academic ambitions without financial stress.",
     "bankCategory": "Non Banking Finance company",
     "servicesProvided": "Student Education Loans, Education Institution Loans",
@@ -37,7 +37,7 @@ export const bankData = [
   {
     "title": "Avanse Education Loan",
     "name": "Avanse Financial Services",
-    "Image": "/bank-logo/avanse.svg",
+    "Image": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/bank-logo/xm4xnrsa8hwtmbz46q7d.svg",
     "about": "Avanse Financial Services offers flexible and student-centric Education Loans designed to make higher education accessible for students in India and abroad. With its fast and easy loan application process, Avanse provides funding for tuition fees, living expenses, travel, and more, ensuring that students can focus on their academic pursuits without financial worries. Avanse stands out with competitive interest rates, customizable repayment options, and loans tailored for both undergraduate and postgraduate studies. The company is committed to empowering students by offering financial solutions that cover a wide range of educational needs, from professional courses to vocational training.",
     "bankCategory": "Non Banking Finance company",
     "servicesProvided": "Student Loans, Higher Education Loans, Loans For Professionals, Educational Institution Loans, Loan For Skill Enhancement",
@@ -81,7 +81,7 @@ export const bankData = [
   {
     "title": "HDFC Credila Education Loan",
     "name": "HDFC Credila",
-    "Image": "/bank-logo/hdfc-credila.svg",
+    "Image": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/bank-logo/osjihiwool7ldji7q4oz.svg",
     "about": "HDFC Credila, India’s first dedicated Education Loan provider, specializes in offering customized financial solutions for students aiming to study both in India and abroad. With a simple and efficient loan application process, students can access funds to cover tuition fees, living expenses, and more. HDFC Credila is known for its competitive interest rates, flexible repayment options, and loan terms designed specifically for students. Whether pursuing undergraduate, postgraduate, or professional studies, HDFC Credila ensures that students receive the financial support they need to focus on their academic journey without the burden of financial stress. With a trusted reputation in the education finance sector, HDFC Credila is a preferred choice for students seeking hassle-free funding for their higher education.",
     "bankCategory": "Non Banking Finance company",
     "servicesProvided": "Education Loans",
@@ -126,7 +126,7 @@ export const bankData = [
   {
     "title": "Incred Education Loan",
     "name": "Incred Finance",
-    "Image": "/bank-logo/incred.svg",
+    "Image": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/bank-logo/xnlln8slwt2cyrhidao3.svg",
     "about": "Incred Finance, established in 2016 by Bhupinder Singh, is an NBFC that specializes in educational loans in India, personal loans, merchant loans, and business loans. As a well-wisher of Indian students, the company provides comprehensive education loans tailored to support students pursuing studies abroad. With competitive interest rates and flexible repayment options, Incred ensures seamless financial assistance for tuition fees, living expenses, and other educational costs.",
     "bankCategory": "Non Banking Finance company",
     "servicesProvided": "Educational Loans, Personal Loans, Merchant Loans, Business Loans",
@@ -174,7 +174,7 @@ export const bankData = [
   {
     "title": "ICICI Bank Study Abroad Loan",
     "name": "ICICI Bank",
-    "Image": "/bank-logo/icici.svg",
+    "Image": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/bank-logo/tjismsq2vlzgshhstzbx.svg",
     "about": "ICICI Bank offers comprehensive Education Loan solutions designed to support students in achieving their academic goals, both in India and abroad. With an easy and efficient loan process, students can access the financial resources they need to pursue higher education. The bank provides competitive interest rates, flexible repayment options, and a hassle-free experience, making ICICI Bank a trusted choice for students seeking education loans. Whether for undergraduate or postgraduate studies, ICICI Bank ensures that financing your education is simple and straightforward.",
     "bankCategory": "Private bank",
     "servicesProvided": "Education Loan, Gold Loan, Credit Card, SBI Loan Against Property",
@@ -217,7 +217,7 @@ export const bankData = [
   {
     "title": "IDFC Education Loan",
     "name": "IDFC FIRST BANK",
-    "Image": "/bank-logo/idfc.svg",
+    "Image": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/bank-logo/hczrrfxcgmcslmuxgwt4.svg",
     "about": "IDFC FIRST Bank provides tailored Education Loan solutions to help students fulfill their higher education aspirations, whether in India or overseas. With a seamless application process, students can easily access the necessary funds to pursue their academic goals. Offering competitive interest rates and flexible repayment plans, IDFC FIRST Bank ensures a smooth loan experience. Designed to meet the unique needs of students, IDFC FIRST Bank is a reliable option for financing undergraduate, postgraduate, or professional courses.",
     "bankCategory": "Private bank",
     "servicesProvided": "Student Education Loans, Education Institution Loans",
@@ -252,7 +252,7 @@ export const bankData = [
   {
     "title": "Prodigy Finance Education Loan",
     "name": "Prodigy Finance",
-    "Image": "/bank-logo/prodigy.svg",
+    "Image": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/bank-logo/epqu5pelmvivkuyz495h.svg",
     "about": "Prodigy Finance offers global Education Loans designed specifically for international students pursuing higher education at top universities worldwide. With a borderless and collateral-free loan process, Prodigy Finance provides flexible funding for tuition fees, living expenses, and other academic costs. Offering competitive interest rates and repayment terms that align with students’ post-graduation earnings, Prodigy Finance focuses on making international education accessible to talented students across the globe. The company’s innovative financing model helps students from over 150 countries secure loans without the need for co-signers or guarantors. With a reputation for supporting ambitious students in achieving their academic dreams, Prodigy Finance is a preferred choice for financing overseas education, making higher education affordable and accessible for future global leaders.",
     "bankCategory": "International Lender",
     "servicesProvided": "Student Education Loans, Education Institution Loans",
@@ -286,9 +286,9 @@ export const bankData = [
   },
   {
     "title": "Union Bank Of India Education Loan",
-    "name": "union bank of India",
-    "Image": "/bank-logo/union.svg",
-    "about": "union Bank offers comprehensive Education Loans to support students aiming to pursue higher education in India and abroad. With a simplified loan application process, Union Bank provides financial coverage for tuition fees, living expenses, travel, and other academic costs. Featuring competitive interest rates and flexible repayment options, Union Bank ensures that students can easily finance their undergraduate, postgraduate, or professional studies. The bank's education loans are tailored to meet the financial needs of students, offering easy terms and long repayment tenures. As a trusted public sector bank, Union Bank is committed to empowering students by providing accessible and affordable education financing, helping them focus on achieving their academic and career goals.",
+    "name": "Union Bank of India",
+    "Image": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/bank-logo/ls67t1qvkcgygtp03lpt.svg",
+    "about": "Union Bank offers comprehensive Education Loans to support students aiming to pursue higher education in India and abroad. With a simplified loan application process, Union Bank provides financial coverage for tuition fees, living expenses, travel, and other academic costs. Featuring competitive interest rates and flexible repayment options, Union Bank ensures that students can easily finance their undergraduate, postgraduate, or professional studies. The bank's education loans are tailored to meet the financial needs of students, offering easy terms and long repayment tenures. As a trusted public sector bank, Union Bank is committed to empowering students by providing accessible and affordable education financing, helping them focus on achieving their academic and career goals.",
     "bankCategory": "Government bank",
     "servicesProvided": "Student Education Loans, Education Institution Loans",
     "overview": "Auxilio is a NBFC that is known for providing pro-student, pro-parent and pro-educational study abroad loans. It finances education for more than 12000 students in 25 countries. With a strong network of branches and services provided both online and offline, they offer seamless process and rapid disbursement of education loans for students. ",

@@ -30,10 +30,10 @@ const createPassword: React.FC<ForgotPasswordFormProps> = ({ onBack }) => {
         createPassword({ password: values.newPassword, confirmPassword: values.confirmPassword, token: token }).unwrap()
             .then((res) => {
                 toast.success(res?.message)
-                console.log(res, "this is res")
+               
                 router.push('/auth')
             }).catch((err) => {
-                console.log(err, "this is err")
+               
                 toast.error(err?.data?.message)
             })
     };
@@ -55,7 +55,7 @@ const createPassword: React.FC<ForgotPasswordFormProps> = ({ onBack }) => {
                                 </div>
                                 <div className='flex flex-col gap-10'>
                                     <Grid item xs={12} className='w-full text-start h-20'>
-                                        <label className='mb-1 wow animate__animated animate__fadeInUp text-[#828282]'>New Password</label>
+                                        <label className='mb-1   text-[#828282]'>New Password</label>
                                         <Field
                                             as={TextField}
                                             fullWidth
@@ -80,7 +80,7 @@ const createPassword: React.FC<ForgotPasswordFormProps> = ({ onBack }) => {
                                         />
                                     </Grid>
                                     <Grid item xs={12} className='w-full text-start h-20'>
-                                        <label className='mb-1 wow animate__animated animate__fadeInUp text-[#828282]'>Confirm Password</label>
+                                        <label className='mb-1   text-[#828282]'>Confirm Password</label>
                                         <Field
                                             as={TextField}
                                             fullWidth
@@ -137,7 +137,7 @@ const createPassword: React.FC<ForgotPasswordFormProps> = ({ onBack }) => {
                                 </div>
                                 <div className='flex flex-col gap-10'>
                                     <Grid item xs={12} className='w-full text-start h-20'>
-                                        <label className='mb-1 wow animate__animated animate__fadeInUp text-[#828282]'>New Password</label>
+                                        <label className='mb-1   text-[#828282]'>New Password</label>
                                         <Field
                                             as={TextField}
                                             fullWidth
@@ -162,7 +162,7 @@ const createPassword: React.FC<ForgotPasswordFormProps> = ({ onBack }) => {
                                         />
                                     </Grid>
                                     <Grid item xs={12} className='w-full text-start h-20'>
-                                        <label className='mb-1 wow animate__animated animate__fadeInUp text-[#828282]'>Confirm Password</label>
+                                        <label className='mb-1   text-[#828282]'>Confirm Password</label>
                                         <Field
                                             as={TextField}
                                             fullWidth

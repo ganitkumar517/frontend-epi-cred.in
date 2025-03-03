@@ -65,8 +65,21 @@ const InputValue = () => {
   };
 
   const handlePrevEducationMarksChange = (event: ChangeEvent<HTMLInputElement>) => {
-    setPrevEducationMarks(event.target.value);
+    const inputValue = event.target.value;
+    if (/^\d*\.?\d*$/.test(inputValue)) {
+      const numericValue = parseFloat(inputValue);
+       if (inputValue === '') {
+        setPrevEducationMarks(''); 
+      } else if (numericValue < 0) {
+        setPrevEducationMarks('0');
+      } else if (numericValue > 100) {
+        setPrevEducationMarks('100');
+      } else {
+        setPrevEducationMarks(inputValue); 
+      }
+    }
   };
+  
 
 
   const handleCountryChange = (event: SelectChangeEvent) => {
@@ -78,7 +91,19 @@ const InputValue = () => {
   };
 
   const handleCurrentMarksChange = (event: ChangeEvent<HTMLInputElement>) => {
-    setCurrentMarks(event.target.value);
+    const inputValue = event.target.value;
+    if (/^\d*\.?\d*$/.test(inputValue)) {
+      const numericValue = parseFloat(inputValue);
+      if (inputValue === '') {
+        setCurrentMarks(''); 
+      } else if (numericValue < 0) {
+        setCurrentMarks('0'); 
+      } else if (numericValue > 100) {
+        setCurrentMarks('100'); 
+      } else {
+        setCurrentMarks(inputValue); 
+      }
+    }
   };
 
   const handleCareerBranchChange = (event: SelectChangeEvent) => {
@@ -336,28 +361,34 @@ const InputValue = () => {
           </Select>
         </FormControl>
         <FormControl sx={{ m: 1, minWidth: isMobile ? '' : 418 }}>
-          <TextField
-            id={`prev-education-marks`}
-            value={prevEducationMarks}
-            type='number'
-            onChange={handlePrevEducationMarksChange}
-            label="Enter Prev Education Marks (%)"
-            variant="outlined"
-            sx={{
-              "& .MuiOutlinedInput-notchedOutline": {
-                borderColor: "#4479CE",
-              },
-              "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
-                borderColor: "#4479CE",
-              },
-              "&:hover .MuiOutlinedInput-notchedOutline": {
-                borderColor: "#4479CE",
-              },
-              "& .MuiSelect-icon": {
-                color: "#4479CE",
-              },
-            }}
-          />
+        <TextField
+  id="prev-education-marks"
+  value={prevEducationMarks}
+  type="number"
+  onChange={handlePrevEducationMarksChange}
+  label="Enter Prev Education Marks (%)"
+  variant="outlined"
+  inputProps={{
+    min: 0, // Minimum value
+    max: 100, // Maximum value
+    step: 0.1, // Optional: Allow fractional inputs
+  }}
+  sx={{
+    "& .MuiOutlinedInput-notchedOutline": {
+      borderColor: "#4479CE",
+    },
+    "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+      borderColor: "#4479CE",
+    },
+    "&:hover .MuiOutlinedInput-notchedOutline": {
+      borderColor: "#4479CE",
+    },
+    "& .MuiSelect-icon": {
+      color: "#4479CE",
+    },
+  }}
+/>
+
         </FormControl>
       </div>
       <div className='flex flex-col lg:flex-row justify-center gap-0 lg:gap-8 '>

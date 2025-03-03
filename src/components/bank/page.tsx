@@ -4,7 +4,7 @@ import Eligibility from './Eligibility';
 import Benefits from './Benefits';
 import { bankData } from './bankData';
 
-import { useSearchParams } from 'next/navigation';
+import { useParams } from 'next/navigation';
 import Nav from '../common/Nav';
 import Bankpage from './BankPage';
 import About from './About';
@@ -14,17 +14,20 @@ import OrbitDocuments from './OrbitDocuments';
 import Footer from '../common/Footer';
 import LoanInterestCards from './LoanInterestCards';
 import ComingSoon from '../common/ComingSoon';
-import Loading from '@/app/loading';
 import { useEffect, useState } from 'react';
+import Loading from '@/app/bank/[name]/loading';
+import Banner from '../common/Banner';
 
 export default function Page(): JSX.Element {
-    const searchParam = useSearchParams();
-    const bankName = searchParam.get('name');
-
+    const { name } = useParams(); 
     const [isLoading, setIsLoading] = useState(true);
 
+    
+    const bankName = Array.isArray(name) ? name[0] : name;
+
+    
     const bankDetails = bankData.find(
-        ele => ele.title.split(' ').join('-').toLowerCase() === bankName?.toLocaleLowerCase()
+        ele => ele.title.split(' ').join('-').toLowerCase() === bankName?.toLowerCase()
     );
 
     useEffect(() => {
@@ -48,13 +51,17 @@ export default function Page(): JSX.Element {
     return (
         <div>
             <Nav>
-                <Bankpage name={bankDetails.name} image={bankDetails.Image} />
+                <Banner
+                    description="See all the info about how you can get educational loan, benefits, eligibility, documents required and much more."
+                    title={bankDetails.name}
+                    imageSrc={bankDetails.Image}
+                />
                 <About data={bankDetails} />
                 <Types data={bankDetails} />
                 <LoanInterestCards />
                 <Expenses />
                 <Benefits bankName={bankDetails.name} benefits={bankDetails.benefits} />
-                <Eligibility data={bankDetails}/>
+                <Eligibility data={bankDetails} />
                 <OrbitDocuments />
                 <Footer />
             </Nav>

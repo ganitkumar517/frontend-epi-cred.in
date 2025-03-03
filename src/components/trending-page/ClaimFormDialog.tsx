@@ -1,0 +1,281 @@
+import React, { useState, useEffect } from 'react';
+import { useFormik } from 'formik';
+import * as Yup from 'yup';
+import { useContactFormMutation } from "@/store/api/homeApi";
+import toast from "react-hot-toast";
+import dynamic from 'next/dynamic';
+import { useRouter } from 'next/navigation';
+
+const Image = dynamic(() => import('next/image'));
+const Dialog = dynamic(() => import('@mui/material').then(mod => mod.Dialog));
+const CloseIcon = dynamic(() => import('@mui/icons-material/Close'));
+const PhoneValidationDialog = dynamic(() => import('@/utils/otp-validation/PhoneValidationDialog'));
+
+type ClaimFormDialogProps = {
+  isShow: boolean;
+  onClose: (formSubmitted: boolean) => void;
+  prize: string | undefined; // Use lowercase `string`
+  leadBySource: string;
+  onClickName: string; // Use lowercase `string`
+};
+
+const currencies = [
+  { code: "IN", countryCode: "+91" },
+  { code: "US", countryCode: "+1" },
+  { code: "GB", countryCode: "+44" },
+];
+
+const validationSchemaPersonal = Yup.object({
+  name: Yup.string().required("Required"),
+  email: Yup.string().email("Invalid email").required("Required"),
+ phoneNumber: Yup.string()
+   .transform((value) => {
+     if (!value) return value; 
+     return value.replace(/^\+91|^0/, ''); 
+   })
+   .matches(/^[0-9]{10}$/, 'Mobile number must be 10 digits')
+   .required('Mobile number is required'),
+  country: Yup.string().required("Required"),
+  countryCode: Yup.string().required("Required"),
+});
+
+const ClaimFormDialog = ({
+  isShow,
+  onClose,
+  prize,
+  leadBySource,
+  onClickName
+}: ClaimFormDialogProps) => {
+  const [open, setOpen] = useState(false);
+  const [contactForm, { isLoading }] = useContactFormMutation();
+  const router = useRouter();
+  const [mobileVerified, setMobileVerified] = useState<boolean>(false);
+
+  useEffect(() => {
+    const searchParams = new URLSearchParams(window.location.search);
+
+    if (open) {
+        searchParams.set("contact", "true");
+    } else {
+        searchParams.delete("contact");
+    }
+    const path = window.location.pathname.endsWith("/") && window.location.pathname !== "/" 
+        ? window.location.pathname.slice(0, -1) 
+        : window.location.pathname;
+
+    const newUrl = path + (searchParams.toString() ? `?${searchParams.toString()}` : "");
+
+    router.replace(newUrl, { scroll: false });
+
+}, [open]);
+
+
+  useEffect(() => {
+    setOpen(isShow || false);
+  }, [isShow]);
+
+  const handleClose = (formSubmitted: boolean = false) => {
+    setOpen(false);
+    onClose(formSubmitted);
+  };
+
+  const formikPersonal = useFormik({
+    initialValues: {
+      name: "",
+      email: "",
+      phoneNumber: "",
+      country: "United States",
+      countryCode: "+91",
+      onClickName: '',
+    },
+    validationSchema: validationSchemaPersonal,
+    onSubmit: async (values, { resetForm }) => {
+      try {
+        await contactForm({
+          name: values.name,
+          number: `${values.countryCode}-${values.phoneNumber}`,
+          email: values.email,
+          targetCountry: values.country,
+          leadBySource,
+          price: prize,
+          onClickName,
+        }).unwrap();
+        toast.success("Submit successfully!", {
+          style: { marginTop: "80px" },
+        });
+        handleClose(true);
+        resetForm();
+        router.push("/success");
+      } catch (error: any) {
+        if (error?.status === 409) {
+          localStorage.setItem("leadForm", JSON.stringify({
+            name: values.name,
+            number: `${values.countryCode}-${values.phoneNumber}`,
+            email: values.email,
+            targetCountry: values.country,
+            leadBySource,
+            price: prize,
+          }));
+          router.push("/success");
+        } else {
+          toast.error("Failed to submit the form.", {
+            style: { marginTop: "80px" },
+          });
+        }
+      }
+    },
+  });
+
+
+  const popularCountries = [
+    { code: "US", name: "United States" },
+    { code: "CA", name: "Canada" },
+    { code: "GB", name: "United Kingdom" },
+    { code: "AU", name: "Australia" },
+    { code: "DE", name: "Germany" },
+    { code: "FR", name: "France" },
+    { code: "JP", name: "Japan" },
+    { code: "IRE", name: "Ireland" },
+    { code: "OTH", name: "Others" },
+  ];
+
+  return (
+    <Dialog open={open} onClose={() => handleClose(false)} fullWidth maxWidth="md" className="mt-10">
+
+      <div
+        className="flex flex-col sm:flex-row lg:bg-[#02347D] items-start justify-center md:px-6 p-0 md:py-4 lg:py-8"
+        style={{
+          backgroundImage: "url('https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/HomePage/q8ccsxkaixleuysefc8i')",
+          backgroundSize: "cover",
+        }}
+      >
+        <div className='absolute md:right-2 lg:right-4 right-1 top-1 md:top-2' onClick={() => handleClose(false)}>
+          <CloseIcon className='text-black md:text-white cursor-pointer hover:scale-125' />
+        </div>
+        <div className='lg:px-8 hidden md:block text-start'>
+          <Image src='/icons/white-logo.svg' alt='' priority width={217} height={64} />
+          <h1 className='text-white text-lg sm:text-3xl font-semibold py-4 sm:py-8 '>Your Study Dreams Start Here!</h1>
+          <p className='text-white text-xs sm:text-lg text-justify py-2 sm:py-4  '>Fill in your details and take the first step toward securing your education loan with EpiCred. </p>
+          <p className='text-white text-xs sm:text-lg text-justify py-4 sm:pt-44 '>Let’s make it happen—together!</p>
+        </div>
+        <div className="bg-[#F5F6F7] p-6 px-4 md:rounded-lg shadow-lg w-full lg:w-[600px] md:scale-95">
+          <h2 className="text-2xl font-bold mb-4">Fill your details to apply</h2>
+          <form onSubmit={formikPersonal.handleSubmit}>
+            <div className="mb-2">
+              <label htmlFor="prize" className="block text-sm font-medium text-gray-700 mb-1">
+                Type
+              </label>
+              <input
+                id="prize"
+                name="prize"
+                type="text"
+                className="w-full p-2 border border-gray-300 rounded-lg"
+                value={prize || "Download Brochure"}
+                disabled
+              />
+            </div>
+            <div className="mb-2">
+              <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
+                Full Name
+              </label>
+              <input
+                id="name"
+                name="name"
+                type="text"
+                className="w-full p-2 border border-gray-300 rounded-lg"
+                value={formikPersonal.values.name}
+                onChange={formikPersonal.handleChange}
+              />
+              {formikPersonal.touched.name && formikPersonal.errors.name && (
+                <p className="text-sm text-red-500 mt-1">{formikPersonal.errors.name}</p>
+              )}
+            </div>
+            <div className="mb-2 flex flex-col gap-2">
+              <div>
+                <label htmlFor="phoneNumber" className="block text-sm font-medium text-gray-700 mb-1">
+                  Mobile number
+                </label>
+                <input
+                  disabled={mobileVerified}
+                  id="phoneNumber"
+                  name="phoneNumber"
+                  type="text"
+                  className="w-full p-2 border border-gray-300 rounded-lg"
+                  value={formikPersonal.values.phoneNumber}
+                  onChange={(e) => {
+                    let value = e.target.value.replace(/^\+91|^0/, ''); // Remove +91 or leading 0
+                    formikPersonal.setFieldValue("phoneNumber", value);
+                  }}
+                />
+                {formikPersonal.touched.phoneNumber && formikPersonal.errors.phoneNumber && (
+                  <p className="text-sm text-red-500 mt-1">{formikPersonal.errors.phoneNumber}</p>
+                )}
+              </div>
+              <div className="mb-2">
+                <button className={`${formikPersonal.values.phoneNumber.length === 10 ? 'hidden' : 'block'} p-3 px-9 rounded-10 text-white font-bold bg-slate-400 `}>Verify</button>
+                <div className={`${formikPersonal.values.phoneNumber.length !== 10 || mobileVerified ? 'hidden' : 'block'}`}>
+                  <PhoneValidationDialog setMobileVerified={setMobileVerified} formik={formikPersonal} phoneNumber={formikPersonal.values.phoneNumber.length < 10 ? null : formikPersonal.values.phoneNumber} />
+                </div>
+              </div>
+            </div>
+            <div className="mb-2">
+              <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
+                Email
+              </label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                className="w-full p-2 border border-gray-300 rounded-lg"
+                value={formikPersonal.values.email}
+                onChange={formikPersonal.handleChange}
+              />
+              {formikPersonal.touched.email && formikPersonal.errors.email && (
+                <p className="text-sm text-red-500 mt-1">{formikPersonal.errors.email}</p>
+              )}
+            </div>
+            <div className="mb-2">
+              <label htmlFor="country" className="block text-sm font-medium text-gray-700 mb-1">
+                Target Country
+              </label>
+              <select
+                id="country"
+                name="country"
+                className="w-full p-2 border border-gray-300 rounded-lg"
+                value={formikPersonal.values.country}
+                onChange={formikPersonal.handleChange}
+              >
+                {popularCountries.map((country) => (
+                  <option key={country.code} value={country.name}>
+                    {country.name}
+                  </option>
+                ))}
+              </select>
+              {formikPersonal.touched.country && formikPersonal.errors.country && (
+                <p className="text-sm text-red-500 mt-1">{formikPersonal.errors.country}</p>
+              )}
+            </div>
+            <div className="flex justify-between space-x-4 pt-2">
+              <button
+                type="button"
+                className="border-gradient py-2 w-32 rounded-lg"
+                onClick={() => handleClose(false)}
+              >
+                <div className="text-gradient font-bold">Cancel</div>
+              </button>
+              <button
+                type="submit"
+                disabled={!mobileVerified}
+                className={`font-bold  text-white py-2 w-32 rounded-lg ${!mobileVerified ? 'bg-slate-400' : 'bg-custom-effect'}`}
+              >
+                Submit
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </Dialog>
+  );
+};
+
+export default ClaimFormDialog;

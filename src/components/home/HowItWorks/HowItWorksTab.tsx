@@ -1,30 +1,25 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import loanEligible from "../../../../public/HowItWorks/loanEligibility.svg";
-import experts from "../../../../public/HowItWorks/Experts.svg";
-import document from "../../../../public/HowItWorks/Documents.svg";
-import lowestInterests from "../../../../public/HowItWorks/lowestInterests.svg";
-import loanApproval from "../../../../public/HowItWorks/loanApproval.svg";
-import greyCoin1 from "../../../../public/HowItWorks/greyCoin1.svg";
-import greyCoin2 from "../../../../public/HowItWorks/greyCoin2.svg";
-import greyCoin3 from "../../../../public/HowItWorks/greyCoin3.svg";
-import greyCoin4 from "../../../../public/HowItWorks/greyCoin4.svg";
-import greyCoin5 from "../../../../public/HowItWorks/greyCoin5.svg";
-import greenIcon from "../../../../public/HowItWorks/greenTick.svg";
 import { useRouter } from "next/navigation";
 import ContactFormDialog from "@/components/common/ContactFormDialog";
-
-interface CardProps {
-    image: string;
-    title: string;
-    description: string;
-}
-
+import { document, experts, greenIcon, greyCoin1, greyCoin2, greyCoin3, greyCoin4, greyCoin5, loanApproval, loanEligible, lowestInterests } from "./constant";
+import ClaimFormDialog from "@/components/explore-more/ClaimFormDialog";
 
 
 const HowItWorksDesktop: React.FC = () => {
     const router = useRouter()
+    const [isDialogOpen, setDialogOpen] = useState(false);
+
+
+    const handleButtonClicked = () => {
+        setDialogOpen(true);
+    };
+
+    const handleFormClose = () => {
+        setDialogOpen(false);
+    };
+
     const componentRef = useRef<HTMLDivElement>(null);
     const [activeStep, setActiveStep] = useState(0);
     const [scrollPercentage, setScrollPercentage] = useState(0);
@@ -133,12 +128,14 @@ const HowItWorksDesktop: React.FC = () => {
                         className={` flex items-center w-full ${index % 2 === 0 ? "flex-row" : "flex-row-reverse"
                             }`}
                     >
-                        <div className={`${divStyle} w-1/2 flex flex-col items-center`}>
+                        <div className={`${divStyle}  ${activeStep === index + 1 ? "scale-150 transition-custom" : ""
+                            } hover:scale-125 transition-custom w-1/2 flex flex-col items-center`}>
                             <Image
                                 src={image}
                                 alt={alt}
-                                className={`w-[100px] h-[200px] ${activeStep === index + 1 ? "scale-150 transition-custom" : ""
-                                    } hover:scale-150 transition-custom mb-4`}
+                                width={128}
+                                height={160}
+                                className={`  mb-4`}
                             />
                             <p className={`text-base font-bold ${textGradient}`}>{description}</p>
                         </div>
@@ -181,11 +178,14 @@ const HowItWorksDesktop: React.FC = () => {
                 </div>
             </div>
             <div className="flex justify-center w-full mt-8 md:mt-16">
-                <ContactFormDialog>
-                    <button className="bg-custom-effect p-3 px-6 w-44 rounded-10 text-white font-bold" >
-                        Apply Now
-                    </button>
-                </ContactFormDialog>
+                <button onClick={handleButtonClicked} className="bg-custom-effect p-3 px-6 w-44 rounded-10 text-white font-bold" >
+                    Apply Now
+                </button>
+                <ClaimFormDialog isShow={isDialogOpen}
+                    onClose={handleFormClose}
+                    prize='Apply For Loan '
+                    leadBySource={typeof window !== "undefined" ? window.location.href : "fallback-url"}
+                    onClickName="Home Page - how it works" />
             </div>
         </div>
     );

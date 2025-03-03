@@ -6,7 +6,7 @@ import SignUpForm from "./SignUpForm";
 import ColorModeToggle from "./ToggleButton";
 import Image from "next/image";
 import BannerImage from "../../../public/auth/bannerGirl.svg";
-import Logo from "../../../public/auth/Logo&tagline.svg";
+const Logo = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1732881947/auth/igtiiz84zjjxb4ultcbi.svg";
 
 export default function Auth() {
     const [type, setType] = useState("signUp");

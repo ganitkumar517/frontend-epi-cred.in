@@ -4,7 +4,6 @@ import Banner from '../../../components/common/Banner';
 import Nav from '@/components/common/Nav';
 import InsuranceComparisonTable from './InsuranceComparisonTable';
 import Services from '../common/Services';
-import Review from '../common/Review';
 import FAQ from '@/components/home/FAQ';
 import Footer from '@/components/common/Footer';
 import Compare from './Compare';
@@ -25,7 +24,7 @@ const page = () => {
         applyService({ ...values, service: 'health-insurance', number: values.countryCode + values.number })
             .unwrap()
             .then(res => {
-                console.log(res)
+
                 toast.success('Health Insurance service apply successfully!', {
                     style: {
                         marginTop: '80px'
@@ -47,14 +46,13 @@ const page = () => {
                 <div className='home-page'>
                     <Banner title={<>Health Insurance</>}
                         description={<>Cheap Insurance Solutions for Every Indian Student!</>}
-                        imageSrc="/services/insurance.svg"
+                        imageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/v1/services/nmqvch2reaecltg5kq8p"
                     />
                     <Compare />
 
 
                     <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Health Insurance!" isLoading={isLoading} />
-                    <Review />
-                    <FAQ />
+                    <FAQ topic='services/health-insurance' />
                 </div>
                 <Footer />
             </Nav>

@@ -26,7 +26,7 @@ const page = () => {
         applyService({ ...values, service: 'Gic', number: values.countryCode + values.number })
             .unwrap()
             .then(res => {
-                console.log(res)
+
                 toast.success('credit-card service apply successfully!', {
                     style: {
                         marginTop: '80px'
@@ -48,19 +48,19 @@ const page = () => {
                 <div className='home-page'>
                     <Banner title={<>GIC (Canada)</>}
                         description={<>Secure your GIC with EpiCred's expert guidance</>}
-                        imageSrc="/services/gic.svg"
+                        imageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/services/w17prfdokaf5czimddkd.svg"
                     />
                     <History
                         heading="What is "
                         highlight="GIC?"
-                        description1="A GIC (Guaranteed Investment Certificate) is a financial instrument required by Canadian immigration authorities to prove sufficient funds for your studies. We help Indian students secure their GICs quickly and easily. Get expert advice, fast processing, and comprehensive support throughout the application process."
-                        description2="Apply now and start your Canadian adventure"
+                        description1="Your Path to Financial Security in Canada"  
+                        description2="A GIC (Guaranteed Investment Certificate) is a financial instrument required by Canadian immigration authorities to prove sufficient funds for your studies. We help Indian students secure their GICs quickly and easily. Get expert advice, fast processing, and comprehensive support throughout the application process.Apply now and start your Canadian adventure."
                     />
                     <WhyUsGic />
                     <StepGic />
                     <GicWorking />
                     <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="GIC (Canada)!" isLoading={isLoading} />
-                    <FAQ />
+                    <FAQ topic='services/gic' />
                 </div>
                 <Footer />
             </Nav>

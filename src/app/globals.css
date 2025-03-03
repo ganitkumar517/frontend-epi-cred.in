@@ -9,6 +9,7 @@
   text-align: center;
 }
 
+
 .home-page {
   max-width: 1680px;
   margin: 0 auto;
@@ -79,7 +80,7 @@ html {
 }
 
 .custom-shadow {
-  box-shadow: '0px 0px 14px 0px #00000021',
+  box-shadow: "0px 0px 14px 0px #00000021";
 }
 
 .p-carousel-next,
@@ -133,7 +134,13 @@ select {
 }
 
 .community-gradient {
-  background: linear-gradient(89.66deg, #AE8625 0.27%, #F7EF8A 25%, #D2AC47 71.53%, #EDC967 97.96%);
+  background: linear-gradient(
+    89.66deg,
+    #ae8625 0.27%,
+    #f7ef8a 25%,
+    #d2ac47 71.53%,
+    #edc967 97.96%
+  );
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -162,22 +169,31 @@ select {
   background-clip: padding-box, border-box;
 }
 
+.border-grad-hover:hover {
+  border: double 1px transparent;
+  border-radius: 8px;
+  background-image: linear-gradient(white, white),
+    linear-gradient(90deg, #da00ff 0%, #4479ce 100%);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
 .custom-hover-border {
   position: relative;
-  border: 1px solid #E6E6E6; 
+  border: 1px solid #e6e6e6;
   transition: border 0.3s ease-in-out, border-radius 0.3s ease-in-out;
-  border-radius: 12px !important; 
+  border-radius: 12px !important;
 }
 
 .custom-hover-border:hover {
-  border: 1px solid transparent; 
-  border-image-source: linear-gradient(180deg, #DA00FF 0%, #4479CE 100%);
+  border: 1px solid transparent;
+  border-image-source: linear-gradient(180deg, #da00ff 0%, #4479ce 100%);
   border-image-slice: 1;
-  border-radius: 12px !important; 
+  border-radius: 12px !important;
 }
 
 .custom-shadow-hover {
-  box-shadow: 21px 27px 50px -8px #D8E3F5;
+  box-shadow: 21px 27px 50px -8px #d8e3f5;
 }
 
 .card {
@@ -185,7 +201,7 @@ select {
 }
 
 .card:hover {
-  box-shadow: 21px 27px 50px -8px #D8E3F5;
+  box-shadow: 21px 27px 50px -8px #d8e3f5;
 }
 
 .MuiPaper-root.MuiAccordion-root::before {
@@ -338,9 +354,15 @@ a.toc-link {
 }
 
 .golden-button {
-  background: linear-gradient(90.05deg, #FFC727 1.25%, #AA8F44 37.18%, #C8A337 61.62%, #CAA230 85.84%, #946E00 109.45%);
+  background: linear-gradient(
+    90.05deg,
+    #ffc727 1.25%,
+    #aa8f44 37.18%,
+    #c8a337 61.62%,
+    #caa230 85.84%,
+    #946e00 109.45%
+  );
 }
-
 
 /* footer content responsive in tablet and mobile */
 @media (min-width: 600px) {
@@ -354,7 +376,6 @@ a.toc-link {
     display: none;
   }
 }
-
 
 @media (min-width: 600px) {
   .tools-div {
@@ -373,4 +394,15 @@ a.toc-link {
     font-size: 14px;
     width: 5rem;
   }
+}
+
+.non-copy {
+  user-select: none; /* Disables text selection */
+  -webkit-user-select: none; /* For Safari */
+  -ms-user-select: none; /* For older IE versions */
+  -moz-user-select: none; /* For Firefox */
+}
+
+.index-module_type__E-SaG::after{
+  content: '' !important;
 }

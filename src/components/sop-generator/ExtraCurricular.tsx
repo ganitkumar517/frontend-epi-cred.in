@@ -3,7 +3,7 @@ import AddIcon from '@mui/icons-material/Add';
 import Delete from '../../../public/tools/delete.svg';
 import Image from 'next/image';
 import Awards from './Awards';
-import Services from './Services';
+
 
 const ExtraCurricular = ({ onNext, onPrevious, setData, data }: { onNext: () => void, onPrevious: () => void, setData: any, data: any }) => {
   const [selectedOption, setSelectedOption] = useState<string>(data?.ExtraCurricular?.selectedOption ? 'Yes' : 'No');
@@ -63,28 +63,11 @@ const ExtraCurricular = ({ onNext, onPrevious, setData, data }: { onNext: () => 
         <h1 className="text-3xl md:text-4xl text-[#020238] font-bold">Extra Curricular</h1>
         <p className="text-[#DA00FF] text-base font-semibold">Step 6 <span className="text-[#E6E6E6]">of 10</span></p>
       </div>
-
-      {curricular.map((exp, expIndex) => (
-        <form key={expIndex} className="flex flex-col md:flex-row justify-between px-4 py-4 md:px-14 md:py-6 mt-8 mx-auto w-full md:max-w-[900px] rounded-2xl shadow-md">
-          <div className="flex flex-col gap-6 py-4 w-full">
-            <div className="flex justify-between items-center">
-              <label className="block mb-2 text-base font-semibold text-[#02347D]">Organization/Club Name</label>
-              <Image src={Delete} alt="delete" className="mb-2 cursor-pointer" onClick={() => deleteCurricular(expIndex)} />
-            </div>
-            <p className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base block w-full h-[50px] px-2 py-3 rounded-2xl">{exp.organizationName}</p>
-            <label className="block mb-2 text-base font-semibold text-[#02347D]">Your Role</label>
-            <p className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base block w-full h-[50px] px-2 py-3 rounded-2xl">{exp.role}</p>
-            <label className="block mb-2 text-base font-semibold text-[#02347D]">Your Responsibility</label>
-            <p className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base block w-full h-[50px] px-2 py-3 rounded-2xl">{exp.responsibility}</p>
-          </div>
-        </form>
-      ))}
-
-      <form className="flex flex-col md:flex-row justify-between py-4 px-4 md:py-6 md:px-14 mt-8 w-full md:max-w-[900px]  rounded-2xl shadow-md">
+  <form className="flex flex-col md:flex-row justify-between py-4 px-4 md:py-6 md:px-14 mt-8 w-full md:max-w-[900px]  rounded-2xl shadow-md">
         <div className="flex flex-col gap-6 py-4 w-full">
           <div className="flex justify-between items-center">
             <label className="block mb-2 text-base font-semibold text-[#02347D]">Have you been involved in extracurricular activities? <span className="text-red-700">*</span></label>
-            <Image src={Delete} alt="delete" className="mb-2 cursor-pointer" onClick={() => setClubDetails({ organizationName: '', role: '', responsibility: '' })} />
+           
           </div>
           <select
             value={selectedOption}
@@ -131,7 +114,7 @@ const ExtraCurricular = ({ onNext, onPrevious, setData, data }: { onNext: () => 
               <button
                 type="button"
                 onClick={addCurricular}
-                className="bg-[#91EB8F] text-[#3A3A3A] px-8 py-2 text-base rounded-md font-semibold flex items-center mt-4"
+                className="bg-[#91EB8F] text-[#3A3A3A] w-[250px] whitespace-nowrap px-8 py-3 text-base rounded-md font-semibold flex items-center mt-4"
               >
                 <AddIcon /> Add Organization/Club
               </button>
@@ -140,14 +123,30 @@ const ExtraCurricular = ({ onNext, onPrevious, setData, data }: { onNext: () => 
         </div>
       </form>
 
+      {curricular.map((exp, expIndex) => (
+        <form key={expIndex} className="flex flex-col md:flex-row justify-between px-4 py-4 md:px-14 md:py-6 mt-8 mx-auto w-full md:max-w-[900px] rounded-2xl shadow-md">
+          <div className="flex flex-col gap-6 py-4 w-full">
+            <div className="flex justify-between items-center">
+              <label className="block mb-2 text-base font-semibold text-[#02347D]">Organization/Club Name</label>
+              <Image src={Delete} alt="delete" className="mb-2 cursor-pointer" onClick={() => deleteCurricular(expIndex)} />
+            </div>
+            <p className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base block w-full h-[50px] px-2 py-3 rounded-2xl">{exp.organizationName}</p>
+            <label className="block mb-2 text-base font-semibold text-[#02347D]">Your Role</label>
+            <p className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base block w-full h-[50px] px-2 py-3 rounded-2xl">{exp.role}</p>
+            <label className="block mb-2 text-base font-semibold text-[#02347D]">Your Responsibility</label>
+            <p className="bg-gray-50 border border-gray-300 text-[#3A3A3A] text-base block w-full h-[50px] px-2 py-3 rounded-2xl">{exp.responsibility}</p>
+          </div>
+        </form>
+      ))}
+
       <div className="py-10">
         <Awards setAwardsDetails={setAwards} data={data} />
       </div>
-      <div className="py-3">
+      {/* <div className="py-3">
         <Services setServicesDetails={setServices} data={data} />
-      </div>
+      </div> */}
 
-      <div className="flex flex-col md:flex-row justify-between px-4 md:px-32 mt-12">
+      <div className="flex flex-col md:flex-row justify-between gap-16 px-4 md:px-32 mt-12">
         <button
           className="shin bg-white border-gradient p-2 w-full md:w-[180px] rounded-lg text-linear-gradient font-bold hover:scale-105 transition-transform"
           onClick={onPrevious}

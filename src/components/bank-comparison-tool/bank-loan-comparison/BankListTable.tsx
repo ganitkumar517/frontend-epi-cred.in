@@ -10,7 +10,6 @@ import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Image from 'next/image';
 import NotFoundImage from '../../../../public/icons/no-item-found.svg'
-import Loading from '@/app/loading';
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
     [`&.${tableCellClasses.head}`]: {
@@ -124,7 +123,7 @@ const BankListTable: React.FC<BankTable> = ({ headers, data, isLoading }) => {
                                             <StickyFirstColumnHeader
                                                 align={column.align}
                                                 style={{ maxWidth: column.maxWidth }}
-                                                className="!font-sarabun"
+                                                className="!font-sarabun  !font-bold"
                                             >
                                                 {column.label}
                                             </StickyFirstColumnHeader>
@@ -132,7 +131,7 @@ const BankListTable: React.FC<BankTable> = ({ headers, data, isLoading }) => {
                                             <StyledTableCell
                                                 align={column.align}
                                                 style={{ maxWidth: column.maxWidth }}
-                                                className="!font-sarabun"
+                                                className="!font-sarabun !font-bold"
                                             >
                                                 {column.label}
                                             </StyledTableCell>
@@ -147,7 +146,7 @@ const BankListTable: React.FC<BankTable> = ({ headers, data, isLoading }) => {
                                     <StyledTableRow key={rowIndex}>
                                         {headers.map((header, colIndex) => (
                                             colIndex === 0 ? (
-                                                <StickyFirstColumnBody key={colIndex} align="center" className='text-start text-lg text-neutral-500 font-semibold border !font-sarabun'>
+                                                <StickyFirstColumnBody key={colIndex} align="center" className='text-start text-lg text-neutral-500 !font-bold border !font-sarabun'>
                                                     {row[header.key]}
                                                 </StickyFirstColumnBody>
                                             ) : (

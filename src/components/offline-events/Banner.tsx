@@ -1,7 +1,7 @@
 'use client'
 import Image from 'next/image';
 import React, { useState, useEffect } from 'react';
-import BannerImage from '../../../public/image/offline-event-banner.svg'
+const BannerImage = "https://res.cloudinary.com/dydvnnl6r/image/upload/w_374,h_473,c_scale,q_auto:best,f_auto/v1/image/fmpzi6pwxhggmqf0hk3e"
 export default function Banner() {
     const [timeLeft, setTimeLeft] = useState({
         days: 0,
@@ -63,7 +63,7 @@ export default function Banner() {
             </div>
             <div className='relative pr-0 md:pr-12 mt-8 md:mt-0'>
                 <div className='w-[300px] md:w-[374px] h-[400px] md:h-[473px] border-2 border-red-700'></div>
-                <Image src={BannerImage} alt='offline-event-image' className='absolute top-5 sm:top-6 md:top-10 left-5 sm:left-6 md:left-10 w-[300px] md:w-[374px] h-[400px] md:h-[473px]' />
+                <Image src={BannerImage} alt='offline-event-image' priority width={374} height={473} className='absolute top-5 sm:top-6 md:top-10 left-5 sm:left-6 md:left-10 w-[300px] md:w-[374px] h-[400px] md:h-[473px]' />
             </div>
         </div>
     );

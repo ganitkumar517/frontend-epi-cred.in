@@ -1,15 +1,12 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import { convertForecastWeatherData } from "../middleware/convertForecastWeather";
 import { prepareAuthHeaders } from "../middleware/header";
+import { baseQueryWithRefreshToken } from "../middleware/baseQueryWithRefreshToken";
 
-const baseURl = process.env.NEXT_PUBLIC_BASE_URL;
 
 export const toolsApi = createApi({
     reducerPath: "toolsApi",
-    baseQuery: fetchBaseQuery({
-        baseUrl: baseURl || "https://api.epicred.in/api/v1",
-        prepareHeaders: prepareAuthHeaders,
-    }),
+    baseQuery: baseQueryWithRefreshToken,
     tagTypes: [
         'budget-planner',
     ],
@@ -149,6 +146,13 @@ export const toolsApi = createApi({
                 body,
             })
         }),
+        getCheckLoanEligibilityData: builder.query({
+            query: () => ({
+                method: 'get',
+                url: '/tools/get-check-loan-eligibility-data',
+            }),
+            transformResponse: (res: any) => res?.data,
+        }),
         sopGenerator: builder.mutation({
             query: (body) => ({
                 method: 'post',
@@ -190,5 +194,7 @@ export const {
     useBudgetCalculatorAddIncomeMutation,
     usePostCheckLoanEligibilityMutation,
     useSopGeneratorMutation,
-    useScholarshipPredictorMutation
+    useScholarshipPredictorMutation,
+    useLazyWeatherSearchCityQuery,
+    useLazyGetCheckLoanEligibilityDataQuery
 } = toolsApi;

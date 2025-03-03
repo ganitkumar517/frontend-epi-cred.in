@@ -2,19 +2,19 @@ export const navContent = [
     {
         "name": "Our Services",
         "subItems": [
-            { "name": "Abroad Education Loan", "icon": "/services/abroad-education-loan.svg" },
-            { "name": "Domestic Education Loan", "icon": "/services/domestic-loan.svg" },
-            { "name": "Forex Card", "icon": "/services/Forex-card-icon.svg" },
-            { "name": "Travel Insurance", "icon": "/services/travel-insurance.svg" },
-            { "name": "Scholarships", "icon": "/services/Scholarship-icon.svg" },
-            { "name": "Flight Tickets", "icon": "/services/Flight-tickets.svg" },
-            { "name": "Sim Card", "icon": "/services/Sim-card-icon.svg" },
-            { "name": "Credit Card", "icon": "/services/Credit-card-icon.svg" },
-            { "name": "Health Insurance", "icon": "/services/Insurance-icon.svg" },
-            { "name": "Refinancing", "icon": "/services/Accomdation.svg" },
-            { "name": "GIC", "icon": "/services/GIC-icon.svg" },
-            { "name": "Block Account", "icon": "/services/block-acc-icon.svg" },
-            { "name": "Bank Account", "icon": "/services/bank-acc-icon.svg" },
+            { "name": "Abroad Education Loan", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/ikfdijsvkausru9a87uq" },
+            { "name": "Domestic Education Loan", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/o3prfk1av8codagwzuej" },
+            { "name": "Forex Card", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/ydqknsubkmgryr7xnry2" },
+            { "name": "Travel Insurance", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/aiazajsnxifhagqeipbc" },
+            { "name": "Scholarships", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/qx9bsxsm2zqmzyc39sze" },
+            { "name": "Flight Tickets", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/hbscyxhyspk91ttnybey" },
+            { "name": "Sim Card", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/kxg96wscm5ewsv1esylp" },
+            { "name": "Credit Card", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/ry9sjinamhtse4meez5g" },
+            { "name": "Health Insurance", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/nmqvch2reaecltg5kq8p" },
+            { "name": "Refinancing", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/yvpo5tmxqwpmnw4r3sz6" },
+            { "name": "GIC", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/w17prfdokaf5czimddkd" },
+            { "name": "Block Account", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/hrf7zsuqzptriurnsqz8" },
+            { "name": "Bank Account", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/sxf9hf0oggqs0fg8pjax" },
         ]
     },
     {
@@ -23,50 +23,50 @@ export const navContent = [
             {
                 "name": "ACADEMIC TOOLS",
                 "subItems": [
-                    { "name": "GPA Calculator", "icon": "/tools/our-tools/gpa-calculator.svg" },
-                    { "name": "University Compare", "icon": "/tools/our-tools/university-compare.svg" },
-                    { "name": "Admit Predictor", "icon": "/tools/our-tools/admit-predictor.svg" },
-                    { "name": "Scholarship Predictor", "icon": "/tools/our-tools/scholarship-predictor.svg" },
-                    { "name": "SOP Generator", "icon": "/tools/our-tools/sop-generator.svg" },
-                    { "name": "SOP Review", "icon": "/tools/our-tools/sop-review.svg" }
+                    { "name": "GPA Calculator", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/nm6jnt8wsusubmprllir" },
+                    { "name": "University Compare", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/qkirv1i3did9blegxpa9" },
+                    { "name": "Admit Predictor", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/ns3wg8hfeyhxmfswfnox" },
+                    { "name": "Scholarship Predictor", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/uviqhkyzsfoums2ih4jq" },
+                    { "name": "SOP Generator", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/f7tpb1z6735qmxoozxij" },
+                    { "name": "SOP Review", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/cpxetsy0oir2zsg7oeu7" }
                 ]
             },
             {
                 "name": "LOAN TOOLS",
                 "subItems": [
-                    { "name": "Compare Loan Offers", "icon": "/tools/our-tools/compare-loan-offers.svg" },
-                    { "name": "Interest Calculator", "icon": "/tools/our-tools/interest-calculator.svg" },
-                    { "name": "Loan Repayment Calculator", "icon": "/tools/our-tools/loan-repayment-calculator.svg" },
-                    { "name": "Check Loan Eligibility", "icon": "/tools/our-tools/loan-eligibility.svg" },
-                    { "name": "EMI Calculator", "icon": "/tools/our-tools/emi-calculator.svg" },
-                    { "name": "Bank Comparison Tool", "icon": "/tools/our-tools/bank-comparison.svg" }
+                    { "name": "Compare Loan Offers", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/m339p7wzirrmavp4cfgs" },
+                    { "name": "Interest Calculator", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/xovtj5romhv6jev7eyxj" },
+                    { "name": "Loan Repayment Calculator", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/sznfdyvy4vmqu0ltk9gx" },
+                    { "name": "Education Loan Eligibility Checker", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/t5aunrdekoq53vipz5c0" },
+                    { "name": "Education Loan EMI Calculator", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/tso2pknei9zxxiuttifo" },
+                    { "name": "Bank Comparison Tool", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/cx2v61mecnuzerx9lehz" }
                 ]
             },
             {
                 "name": "TRAVEL & INSURANCE TOOLS",
                 "subItems": [
-                    { "name": "Student Packing List", "icon": "/tools/our-tools/packing-list-generator.svg" },
-                    { "name": "International Sim Cards & Internet Rates", "icon": "/tools/our-tools/simcard.svg" },
-                    { "name": "Visa Fee Calculator", "icon": "/tools/our-tools/visa-fee-calculator.svg" },
-                    { "name": "Health Insurance Compare", "icon": "/tools/our-tools/health-insurance-compare.svg" }
+                    { "name": "Student Packing List", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/dba9h9nqwkvh6ciwwtgb" },
+                    { "name": "International Sim Cards & Internet Rates", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/rxw3ozcjcsbmetyfwu0z" },
+                    { "name": "Visa Fee Calculator", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/fmho1aqjwckqrh0ia7ld" },
+                    { "name": "Health Insurance Compare", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/lwv7k20sr3szx018haip" }
                 ]
             },
             {
                 "name": "UTILITIES TOOLS",
                 "subItems": [
-                    { "name": "Time Zone Converter", "icon": "/tools/our-tools/time-zone.svg" },
-                    { "name": "Weather Abroad", "icon": "/tools/our-tools/weather.svg" },
-                    { "name": "Budget Calculator", "icon": "/tools/our-tools/budget-calculator.svg" },
-                    { "name": "Currency Converter", "icon": "/tools/our-tools/currency-converter.svg" }
+                    { "name": "Time Zone Converter", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/j5m03ugjxty6drobnonb" },
+                    { "name": "Weather Abroad", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/cu1tspdmyjw6sxyz7qpn" },
+                    { "name": "Budget Calculator", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/vojs4fcz4lxhgpj9ztst" },
+                    { "name": "Currency Converter", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/cxa99ldjfvvvnulwaahr" }
                 ]
             },
             {
                 "name": "FINANCIAL PLANNING TOOLS",
                 "subItems": [
-                    { "name": "Cost of Studying Abroad", "icon": "/tools/our-tools/study-abroad.svg" },
-                    { "name": "Living Calculator", "icon": "/tools/our-tools/living-abroad.svg" },
-                    { "name": "ROI Calculator", "icon": "/tools/our-tools/roi-calculator.svg" },
-                    { "name": "Estimate Future Earnings", "icon": "/tools/our-tools/future-earnings.svg" }
+                    { "name": "Cost of Studying Abroad", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/krkf8ybqmj1qdmorwwym" },
+                    { "name": "Living Calculator", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/ywegvjazayysvxy9cbou" },
+                    { "name": "ROI Calculator", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/k23wbi6x6x9wnlobaj1y" },
+                    { "name": "Estimate Future Earnings", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/ru56jofa300126fxdp0i" }
                 ]
             }
         ]
@@ -138,7 +138,7 @@ export const navContent = [
         "name": "Contact",
         "subItems": [
             { "name": "WhatsApp", "icon": "/vectors/whatsapp-icon.svg" },
-            { "name": "+91 9877889609", "icon": "/vectors/call-icon.svg" },
+            { "name": "+91 8968839609", "icon": "/vectors/call-icon.svg" },
             { "name": "info@epicred.in", "icon": "/vectors/mail-icon.svg" }
         ]
     },

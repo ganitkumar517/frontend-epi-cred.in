@@ -1,5 +1,5 @@
 {
-  "company": ["Home", "About Us", "Refer & Earn", "Testimonials"],
+  "company": ["Home", "About Us", "Refer & Earn", "Testimonials","Career"],
   "services": [
      "Abroad Education Loan","Scholarships", "Domestic Education Loan", "Credit Card", "Forex Card", "Flight Tickets", 
     "Health Insurance", "Travel Insurance", "Sim Card", "Refinancing", 
@@ -7,23 +7,23 @@
   ],
   "resources":["Blog", "Webinars", "Offline Events", "Forums", "FAQs"],
   "academicTools": [
-    "GPA Calculator", "University Compare Tool", "Admit Predictor", 
+    "GPA Calculator", "University Compare", "Admit Predictor", 
     "Scholarship Predictor", "SOP Generator", "SOP Review"
   ],
   "loanTools": [
-    "Check Loan Eligibility", "EMI Calculator", "Interest Calculator", 
+    "Education Loan Eligibility Checker", "Education Loan EMI Calculator", "Interest Calculator", 
     "Loan Repayment Calculator", "Bank Comparison Tool", "Compare Loan Offers"
   ],
   "travelAndInsuranceTools": [
-    "Student Packing List", "International Sim Card & Internet Rates", 
-    "Study Visa Fee Calculator", "Health Insurance Comparison"
+    "Student Packing List", "International Sim Cards & Internet Rates", 
+    "Study Visa Fee Calculator", "Health Insurance Compare"
   ],
   "financialPlanningTools": [
     "Cost of Studying Abroad", "Living Calculator", "ROI Calculator", 
     "Estimate Future Earnings"
   ],
   "utilitiesTools": [
-    "Currency Converter", "Time Zone Converter", "Weather Abroad", "Budget Planner"
+    "Currency Converter", "Time Zone Converter", "Weather Abroad", "Budget Calculator"
   ],
   "loanPartners": [
     "Abroad Education Loan", "Avanse Education Loan", "Incred Education Loan", 
@@ -32,10 +32,10 @@
     "Prodigy Finance Education Loan", "IDFC Education Loan",  "Union Bank Of India Education Loan"
   ],
   "scholarships": [
-    "Chevening Scholarship", "Eramus Mundus Scholarship", "Rhode Scholarships", 
-    "Inlaks Scholarship", "DAAD Scholarship Germany", "JN Tata Endowment Scholarship", 
+    "Chevening Scholarship", "Erasmus Mundus Scholarship", "Rhode Scholarships", 
+    "Inlaks Scholarship", "DAAD Scholarships Germany", "JN Tata Endowment Scholarship", 
     "Gates Cambridge Scholarship", "Narotam Sekhsaria Scholarship", "Felix Scholarship", 
-    "Aga Khan Foundation Scholarship", "Fulbright-Nehru Master’s Fellowship"
+    "Aga Khan Foundation Scholarship", "Fulbright Scholarship"
   ],
   "destinations": [
     "US Student Loans", "Student Loan UK", "Student Loan Germany", 
@@ -52,7 +52,7 @@
   ],
   "contact": {
     "email": "info@epicred.in",
-    "phone": "9877889609"
+    "phone": "8968839609"
   },
   "locations": [
     {

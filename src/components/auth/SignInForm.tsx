@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Formik, Form, Field, FormikHelpers } from "formik";
+import { Dialog, DialogTitle, DialogContent, DialogActions, Button } from "@mui/material";
+import { CheckCircle, WarningAmber } from "@mui/icons-material";
 import * as Yup from "yup";
 import {
   TextField,
@@ -43,6 +45,8 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
   setShowForgotPassword,
 }) => {
   const [showPassword, setShowPassword] = useState(false);
+  const [successOpen, setSuccessOpen] = useState(false);
+  const [errorOpen, setErrorOpen] = useState(false);
   const [login, { isLoading }] = useLoginMutation();
   const router = useRouter();
   const searchParams = useSearchParams()
@@ -72,47 +76,43 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
   }, []);
 
   // Form submission logic
-  const handleSubmit = (
-    values: FormValues,
-    { setSubmitting }: FormikHelpers<FormValues>
-  ) => {
-    login({ email: values.email, password: values.password })
-      .unwrap()
-      .then((res) => {
-        toast.success("Login Successfully");
+  const handleSubmit = (values: FormValues, { setSubmitting }: FormikHelpers<FormValues>) => {
+  login({ email: values.email, password: values.password })
+    .unwrap()
+    .then((res) => {
+      setSuccessOpen(true);
 
-        if (res?.token) {
-          localStorage.setItem("token", res?.token);
-          localStorage.setItem("userImage", res?.user?.profilePicUrl);
-          localStorage.setItem("user", JSON.stringify(res));
+      if (res?.accessToken) {
+        localStorage.setItem("token", res?.accessToken);
+        localStorage.setItem("refresh", res?.refreshToken);
+        localStorage.setItem("userImage", res?.user?.profilePicUrl);
+        localStorage.setItem("user", JSON.stringify(res));
 
-          // Handle Remember Me - store both email and password
-          if (values.rememberMe) {
-            const credentials = JSON.stringify({
-              email: values.email,
-              password: values.password,
-              rememberMe: values.rememberMe
-            });
-            localStorage.setItem("rememberedCredentials", credentials);
-          } else {
-            localStorage.removeItem("rememberedCredentials");
-          }
-
-          // Redirect logic
-          if (!res?.user?.personalDetails && !res?.user?.acadmicDetails) {
-            router.push("/dashboard/profile");
-          } else {
-            router.push("/dashboard");
-          }
+        if (values.rememberMe) {
+          const credentials = JSON.stringify({
+            email: values.email,
+            password: values.password,
+            rememberMe: values.rememberMe,
+          });
+          localStorage.setItem("rememberedCredentials", credentials);
+        } else {
+          localStorage.removeItem("rememberedCredentials");
         }
-      })
-      .catch((error) => {
-        console.log(error);
-        toast.error(error?.data?.message);
-      });
 
-    setSubmitting(false);
-  };
+        if (!res?.user?.personalDetails && !res?.user?.acadmicDetails) {
+          router.push("/dashboard/profile");
+        } else {
+          router.push("/dashboard");
+        }
+      }
+    })
+    .catch((error) => {
+      setErrorOpen(true);
+    });
+
+  setSubmitting(false);
+};
+
 
   // Toggle Forgot Password form visibility
   const toggolForgotPassword = () => {
@@ -167,13 +167,13 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
                     <Image src={GoogleIcon} alt="googleIcon" />
                     Continue with Google
                   </button>
-                  <div className="text-[#A1A1A1]">
+                  <div className="text-neutral-600">
                     ------------- or Log in with Email -------------
                   </div>
                 </div>
               </div>
               <Grid item xs={12} className="w-full text-start h-20">
-                <label className="mb-1 text-[#828282]">Email</label>
+                <label className="mb-1 text-neutral-600">Email</label>
                 <Field
                   as={TextField}
                   fullWidth
@@ -185,7 +185,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
                 />
               </Grid>
               <Grid item xs={12} className="w-full text-start h-20">
-                <label className="mb-1 text-[#828282]">Password</label>
+                <label className="mb-1 text-neutral-600">Password</label>
                 <Field
                   as={TextField}
                   fullWidth
@@ -201,6 +201,8 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
                         <IconButton
                           onClick={() => setShowPassword(!showPassword)}
                           edge="end"
+                          title={showPassword ? "Hide password" : "Show password"}
+
                         >
                           {showPassword ? <VisibilityOff /> : <Visibility />}
                         </IconButton>
@@ -209,7 +211,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
                   }}
                 />
               </Grid>
-              <div className="w-full text-center flex justify-between text-[#828282] !text-xs">
+              <div className="w-full text-center flex justify-between text-neutral-600 !text-xs">
                 <FormControlLabel
                   control={
                     <Field as={Checkbox} name="rememberMe" color="primary" />
@@ -220,7 +222,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
                 <button
                   type="button"
                   onClick={toggolForgotPassword}
-                  className="text-[#4479CE] font-semibold"
+                  className="text-[#1A54FF] font-semibold"
                 >
                   Forgot Password?
                 </button>
@@ -232,6 +234,30 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
               >
                 {isLoading ? <>Loading...</> : <>SIGN IN</>}
               </button>
+              <Dialog open={successOpen} onClose={() => setSuccessOpen(false)} >
+  <DialogTitle className="flex flex-col justify-center items-center gap-2 w-[300px] sm:w-[500px] text-green-600">
+    <CheckCircle fontSize="large" className="text-green-600" />
+    Login Successful!
+  </DialogTitle>
+  <DialogActions>
+    <Button onClick={() => setSuccessOpen(false)} color="success" variant="contained">
+      OK
+    </Button>
+  </DialogActions>
+</Dialog>
+
+
+<Dialog open={errorOpen} onClose={() => setErrorOpen(false)}>
+  <DialogTitle className="flex flex-col justify-center items-center w-[300px] sm:w-[500px] gap-2 text-red-600">
+    <WarningAmber fontSize="large" className="text-red-600" />
+    Login Failed!
+  </DialogTitle>
+  <DialogActions>
+    <Button onClick={() => setErrorOpen(false)} color="error" variant="contained">
+      OK
+    </Button>
+  </DialogActions>
+</Dialog>
             </div>
           </Form>
         )}

@@ -53,8 +53,9 @@ export default function CurrencyConverter() {
                     <form onSubmit={handleConvert}>
                         <div className='flex lg:flex-row flex-col lg:justify-between justify-center items-center md:gap-10 gap-4'>
                             <div className='w-full text-start'>
-                                <label>From</label>
+                                <label id="currency-select-label">From</label>
                                 <Select
+                                    labelId="currency-select-label"
                                     id="outlined-select-currency"
                                     value={currentCurrency}
                                     onChange={(e: any) => setCurrentCurrency(e.target.value)}
@@ -71,8 +72,9 @@ export default function CurrencyConverter() {
                                 </div>
                             </div>
                             <div className='w-full text-start'>
-                                <label>To</label>
+                                <label id="to-currency-select-label">To</label>
                                 <Select
+                                    labelId="to-currency-select-label"
                                     id="outlined-select-currency"
                                     value={selectedCurrency}
                                     onChange={(e: any) => setSelectedCurrency(e.target.value)}
@@ -99,13 +101,13 @@ export default function CurrencyConverter() {
                             {conversionResult && <div className='text-lg font-bold'>{conversionResult?.convertedAmount + " " + conversionResult?.to}</div>}
                         </div>
                         <div className='flex lg:flex-row flex-col lg:justify-between justify-center items-center text-xs md:text-sm mt-4 gap-6'>
-                           
-                                <div className='flex items-center gap-2 lg:order-1 order-2'>
-                                    <InfoIcon className='text-[#4479CE]' />
-                                    <span>We use live exchange rates for conversion. These rates may change from time to time.</span>
-                                </div>
-                            
-                            <Button type="submit" variant="contained" color="primary" className='shin bg-custom-effect lg:order-2 order-1 p-2 w-[180px] rounded-10  text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom'>
+
+                            <div className='flex items-center gap-2 lg:order-1 order-2'>
+                                <InfoIcon className='text-[#4479CE]' />
+                                <span>We use live exchange rates for conversion. These rates may change from time to time.</span>
+                            </div>
+
+                            <Button type="submit" variant="contained" color="primary" className='shin bg-custom-effect lg:order-2 order-1 p-2 w-[180px] rounded-10  text-white font-bold   hover:scale-105 transition-custom'>
                                 Convert Value
                             </Button>
                         </div>

@@ -1,6 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
-import Founders from '../../../public/image/Founders.svg';
+import CoFounders from '../../../public/image/CoFounders.jpeg';
 import { LinkedIn } from '@mui/icons-material';
 
 const Card = () => {
@@ -25,7 +25,10 @@ const Card = () => {
             In her role at EpiCred, Simran oversees product management, business development, and strategic initiatives, ensuring that our platform effectively addresses the needs of students seeking financial support. She plays a pivotal role in communicating our vision and engaging with our community through various channels, including social media.
           </p>
           <p>
-            Connect with Simran Jakhar on LinkedIn (https://www.linkedin.com/in/simran-jakhar) to learn more about our initiatives and how we are working to make education financing more accessible.
+            Connect with Simran Jakhar on LinkedIn<a href="https://www.linkedin.com/in/simran-jakhar"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn Profile" className='text-blue-400'> (https://www.linkedin.com/in/simran-jakhar)</a> to learn more about our initiatives and how we are working to make education financing more accessible.
           </p>
           <p>
             Join us in our endeavor to break down financial obstacles and create a future where every student can achieve their full potential!
@@ -37,7 +40,7 @@ const Card = () => {
       <div className="mt-10 lg:mt-0 flex justify-center lg:justify-end w-full lg:w-auto">
         <div className="h-auto lg:h-[620px] lg:pt-20 pr-0 lg:pr-12">
           <Image
-            src={Founders}
+            src={CoFounders}
             alt="founder"
             width={400}
             height={520}

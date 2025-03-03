@@ -7,11 +7,12 @@ import "react-alice-carousel/lib/alice-carousel.css";
 
 interface ExpenseMonthlyProps {
   expenses: Expense[];
+  onAddExpense: (newExpense: Expense) => void;
   setExpenses: React.Dispatch<React.SetStateAction<Expense[]>>;
   categories: { name: string; svg: string }[];
 }
 
-const ExpenseMonthly: React.FC<ExpenseMonthlyProps> = ({ expenses, setExpenses, categories }) => {
+const ExpenseMonthly: React.FC<ExpenseMonthlyProps> = ({ expenses, setExpenses, categories , onAddExpense }) => {
   const [modalOpen, setModalOpen] = useState(false);
   const chartRef = useRef<HTMLDivElement>(null);
 
@@ -25,9 +26,10 @@ const ExpenseMonthly: React.FC<ExpenseMonthlyProps> = ({ expenses, setExpenses, 
     return acc;
   }, {} as Record<string, { targetAmount: number; amount: number }>);
 
-  const handleAddExpenseMonthly = (newExpense: Expense, entry: Expense | Income) => {
-    setExpenses([...expenses, newExpense]);
-    setModalOpen(false);
+  const handleConfirm = (entry: Expense | Income) => {
+    if ("category" in entry) {
+      onAddExpense(entry as Expense);
+    }
   };
 
   const totalTarget = Object.values(groupedExpenses).reduce((total, expense) => total + expense.targetAmount, 0);
@@ -70,7 +72,7 @@ const ExpenseMonthly: React.FC<ExpenseMonthlyProps> = ({ expenses, setExpenses, 
     const remaining = expenseData.targetAmount - expenseData.amount;
 
     return (
-      <div key={index} className="border border-[#DBE9FF] p-4 max-w-[320px] mx-auto rounded-2xl xl:shadow-[0px_32px_64px_0px_#4479CE29]">
+      <div key={index} className="border border-[#DBE9FF] p-4 max-w-[320px]  rounded-2xl xl:shadow-[0px_32px_64px_0px_#4479CE29]">
         <div className="flex justify-between">
           <h3 className="font-bold text-[#3A3A3A] text-2xl">{category || 'Others'}</h3>
           {categoryIcon && <img src={categoryIcon} alt={category} className="w-[64px] h-[64px]" />}
@@ -100,7 +102,7 @@ const ExpenseMonthly: React.FC<ExpenseMonthlyProps> = ({ expenses, setExpenses, 
             onClick={() => setModalOpen(true)}
             className="flex items-center justify-center mb-5"
           >
-            <span className="text-2xl mx-1 border-2 border-dotted border-gray-400 w-10 h-10 rounded-lg">+</span>
+            <span className="text-2xl mx-1 border-2 border-dotted border-gray-400 w-10 h-10 pt-1 rounded-lg">+</span>
             Add New
           </button>
         </div>
@@ -115,15 +117,18 @@ const ExpenseMonthly: React.FC<ExpenseMonthlyProps> = ({ expenses, setExpenses, 
 
 
       {modalOpen && (
-        <ExpenseModal
-          categories={categories}
-          modalType="expense"
-          onClose={() => setModalOpen(false)}
-          onConfirm={(entry) => handleAddExpenseMonthly(entry as Expense, entry)}
-        />
-      )}
+          <ExpenseModal
+            categories={categories}
+            modalType="expense"
+            onClose={() => setModalOpen(false)}
+            onConfirm={(entry) => {
+              handleConfirm(entry);
+              setModalOpen(false);
+            }}
+          />
+        )}
 
-      <div className="flex flex-col xl:flex-row lg:justify-between items-center">
+      <div className="flex flex-col xl:flex-row lg:justify-between items-center ">
         {/* AliceCarousel for smaller screens */}
         <div className="xl:hidden w-full">
           <AliceCarousel
@@ -135,7 +140,7 @@ const ExpenseMonthly: React.FC<ExpenseMonthlyProps> = ({ expenses, setExpenses, 
         </div>
 
         {/* Grid layout for large screens */}
-        <div className="hidden xl:grid grid-cols-3 gap-9 py-9">
+        <div className="hidden xl:grid grid-cols-3 gap-9 py-9 ">
           {carouselItems}
         </div>
 

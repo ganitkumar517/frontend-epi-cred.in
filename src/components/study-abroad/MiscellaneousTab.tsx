@@ -1,11 +1,11 @@
-import React, { useState } from "react";
-import Image, { StaticImageData } from "next/image";
+import React, { useState, useEffect } from "react";
+import Image from "next/image";
 
 // image imports
-import entertainmentImage from "../../../public/coast-of-living/Miscellaneous/entertainmentImage.svg";
-import clothingImage from "../../../public/coast-of-living/Miscellaneous/clothingImage.svg";
-import mobInternetImage from "../../../public/coast-of-living/Miscellaneous/mobInternetImage.svg";
-import fitnessImage from "../../../public/coast-of-living/Miscellaneous/fitnessImage.svg";
+const entertainmentImage = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1732863458/coast-of-living/Miscellaneous/oqnuridcwzmrpoucsegt.svg";
+const clothingImage = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1732863460/coast-of-living/Miscellaneous/rhqnxu3orprxkgyo4rga.svg";
+const mobInternetImage = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1732863460/coast-of-living/Miscellaneous/j0t7jcw4ov0jfy6oxjh1.svg";
+const fitnessImage = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1732863467/coast-of-living/Miscellaneous/lqrxt2m76hqaj9yfdjfx.svg";
 import CalculatorDialogue from "./CalculatorDialogue";
 
 // icons import
@@ -18,7 +18,7 @@ import fitnessIcon from "../../../public/coast-of-living/Miscellaneous/iconoir_g
 // Define types for transportation options and selections
 interface MiscellaneousOption {
   label: string;
-  image: StaticImageData;
+  image: string;
   value: string;
   icon: string
 }
@@ -50,24 +50,29 @@ const capitalizeFirstLetter = (string: string) =>
 const MiscellaneousTab: React.FC<{
   setPayload: React.Dispatch<React.SetStateAction<any>>;
   costData: any;
-}> = ({ setPayload, costData }) => {
+  payload: { miscellaneous: Selections };
+}> = ({ setPayload, costData, payload }) => {
   // State management of selected option and sub options for miscellaneous services
-  const [selections, setSelections] = useState<Selections>({
-    entertainment: "never",
-    clothing: "never",
-    mobileInternetPlan: "never",
-    fitness: "never",
-  });
+  const [selections, setSelections] = useState<Selections>(
+    payload?.miscellaneous || {
+      entertainment: "never",
+      clothing: "never",
+      mobileInternetPlan: "never",
+      fitness: "never",
+    });
+
+  useEffect(() => {
+    setPayload((prev: any) => ({
+      ...prev,
+      miscellaneous: selections,
+    }));
+  }, [selections]);
 
   // Function for click handlers on every sub option to fire payload
   const handleFrequencyClick = (value: string, frequency: string) => {
     const updatedSelections: Selections = { ...selections, [value]: frequency };
     setSelections(updatedSelections);
 
-    setPayload((prev: any) => ({
-      ...prev,
-      miscellaneous: updatedSelections,
-    }));
   };
 
   return (
@@ -85,6 +90,8 @@ const MiscellaneousTab: React.FC<{
                 <Image
                   src={option.image}
                   alt={`image-${option.label.toLowerCase()}`}
+                  height={208}
+                  width={208}
                   className="w-full sm:h-[208px] rounded-md mb-2"
                 />
                 <p className="font-montserrat text-base font-semibold leading-[30px] mb-3 align-middle flex text-[#02347D]">
@@ -103,8 +110,8 @@ const MiscellaneousTab: React.FC<{
                         handleFrequencyClick(option.value, frequency)
                       }
                       className={`cursor-pointer ${selections[option.value] === frequency
-                          ? "border-gradient border-2"
-                          : "border-[e6e6e6] border"
+                        ? "border-gradient border-2"
+                        : "border-[e6e6e6] border"
                         } text-center p-2 rounded-lg`}
                     >
                       {capitalizeFirstLetter(frequency)}

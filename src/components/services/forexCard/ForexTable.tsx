@@ -225,9 +225,13 @@ const ForexTable = () => {
 
   return (
     <div className='flex flex-col justify-center items-center pt-8 py-20'>
-      <h1 className='text-2xl md:text-3xl text-[#3A3A3A] py-6 md:py-10 font-bold text-center'>
+      <div className=' py-6 md:py-10 text-center'>
+      <h1 className='text-2xl md:text-3xl text-[#3A3A3A] font-bold '>
         Our Trusted <span className='text-gradient'>Forex Card Partners</span>
       </h1>
+      <p className='md:text-xl text-base text-[#3A3A3A] pt-2'>Partnering with Leading Global Brands to Offer You the Best Forex Card Options</p>
+        
+      </div>
       <div
         className='w-full md:w-[976px] overflow-x-auto'
         style={{
@@ -270,7 +274,7 @@ const ForexTable = () => {
               {tableData.map((row, index) => {
                 const isEvenRow = index % 2 === 0;
                 const rowBgColor = isEvenRow ? '#FDEEFF' : '#F7FAFF';
-                const textColor = isEvenRow ? '#DA00FF' : '#4479CE';
+                const textColor = isEvenRow ? '#bc00dc' : '#366dc4';
 
                 return (
                   <TableRow

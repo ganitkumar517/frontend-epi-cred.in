@@ -1,28 +1,25 @@
 "use client";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import loanEligible from "../../../../public/HowItWorks/loanEligibility.svg";
-import experts from "../../../../public/HowItWorks/Experts.svg";
-import document from "../../../../public/HowItWorks/Documents.svg";
-import lowestInterests from "../../../../public/HowItWorks/lowestInterests.svg";
-import loanApproval from "../../../../public/HowItWorks/loanApproval.svg";
-import greyCoin1 from "../../../../public/HowItWorks/greyCoin1.svg";
-import greyCoin2 from "../../../../public/HowItWorks/greyCoin2.svg";
-import greyCoin3 from "../../../../public/HowItWorks/greyCoin3.svg";
-import greyCoin4 from "../../../../public/HowItWorks/greyCoin4.svg";
-import greyCoin5 from "../../../../public/HowItWorks/greyCoin5.svg";
-import greenIcon from "../../../../public/HowItWorks/greenTick.svg";
+import { document, experts, greenIcon, greyCoin1, greyCoin2, greyCoin3, greyCoin4, greyCoin5, loanApproval, loanEligible, lowestInterests } from "./constant";
 import { useRouter } from "next/navigation";
 import ContactFormDialog from "@/components/common/ContactFormDialog";
+import ClaimFormDialog from "@/components/explore-more/ClaimFormDialog";
 
-interface CardProps {
-  image: string;
-  title: string;
-  description: string;
-}
 
 const HowItWorksDesktop: React.FC = () => {
   const router = useRouter()
+  const [isDialogOpen, setDialogOpen] = useState(false);
+
+
+  const handleButtonClicked = () => {
+    setDialogOpen(true);
+  };
+
+  const handleFormClose = () => {
+    setDialogOpen(false);
+  };
+
   const componentRef = useRef<HTMLDivElement>(null);
   const [activeStep, setActiveStep] = useState(0);
   const [scrollPercentage, setScrollPercentage] = useState(0);
@@ -69,7 +66,7 @@ const HowItWorksDesktop: React.FC = () => {
       className="bg-white flex flex-col gap-20 py-20 relative"
       style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}
     >
-      <div className="text-center wow animate__animated animate__fadeInUp">
+      <div className="text-center  ">
         <span className="font-bold text-4xl text-black">
           {"How it"}
           <span className="text-gradient ml-2 text-gradient">{"Works ?"}</span>
@@ -118,7 +115,7 @@ const HowItWorksDesktop: React.FC = () => {
               key={index}
               className={`flex flex-col items-center text-center textCheck ${divStyle}`}
             >
-              <Image src={image} alt={alt} className={`w-[100px] h-[200px] ${activeStep === index + 1 ? "scale-150 transition-custom" : ""} hover:scale-150 transition-custom`} />
+              <Image src={image} alt={alt} width={128} height={160} className={` ${activeStep === index + 1 ? "scale-150 transition-custom" : ""} hover:scale-150 transition-custom`} />
               <p className={`mt-36 text-base font-bold text-transparent bg-clip-text`} style={{ backgroundImage: textGradient }}>{description}</p>
             </div>
           ))}
@@ -126,7 +123,7 @@ const HowItWorksDesktop: React.FC = () => {
       </div>
 
       <div
-        className="flex items-center justify-evenly w-full max-w-6xl mt-12 mx-auto absolute top-[400px]"
+        className="flex items-center justify-evenly w-full max-w-6xl mt-16 mx-auto absolute top-[365px]"
         style={{ left: "calc(50% - 567px)" }}
       >
         <div className="relative w-full h-2">
@@ -166,11 +163,15 @@ const HowItWorksDesktop: React.FC = () => {
       </div>
       {/* // apply now button // */}
       <div className="flex justify-center w-full">
-        <ContactFormDialog>
-          <button className=" bg-custom-effect p-3 px-6 w-44 rounded-10 text-white font-bold wow animate__animated animate__fadeInUp hover:scale-105 transition-custom" >
-            Apply Now
-          </button>
-        </ContactFormDialog>
+
+        <button onClick={handleButtonClicked} className=" bg-custom-effect p-3 px-6 w-44 rounded-10 text-white font-bold   hover:scale-105 transition-custom" >
+          Apply Now
+        </button>
+        <ClaimFormDialog isShow={isDialogOpen}
+          onClose={handleFormClose}
+          prize='Apply For Loan '
+          leadBySource={typeof window !== "undefined" ? window.location.href : "fallback-url"}
+          onClickName="Home Page - how it works" />
       </div>
     </div>
   );

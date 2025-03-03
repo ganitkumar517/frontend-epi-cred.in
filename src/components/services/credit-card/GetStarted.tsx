@@ -74,7 +74,8 @@ const GetStarted = () => {
 
     return (
         <div className='flex flex-col justify-center items-center pt-8 px-4'>
-            <h1 className='text-3xl text-[#3A3A3A] py-4 font-bold text-center'>How to<span className='text-gradient'> Get Started</span> </h1>
+            <h1 className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center'>How to<span className='text-gradient'> Get Started?</span> </h1>
+            <p className='text-[#3A3A3A]  text-center py-2 md:text-xl text-base'>Your U.S. Credit Journey Begins Here in 6 Easy Steps</p>
             <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-12 py-10'>
                 {cardData.map((card, index) => (
                     <div

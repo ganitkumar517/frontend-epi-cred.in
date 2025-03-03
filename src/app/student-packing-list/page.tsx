@@ -7,16 +7,16 @@ import React from 'react'
 const page = () => {
   return (
     <div>
-        <Nav>
-        <Banner title={<>Student Packing List <br/>Generator</>}
-                        description={<>Create a custom packing list for your study abroad trip.</>}
-                        imageSrc="/services/packing-list.svg"
-                    />
-            <PackingList/>
-            
-            <Footer/>
-        </Nav>
-      
+      <Nav>
+        <Banner title={<>Student Packing List Generator</>}
+          description={<>Create a custom packing list for your study abroad trip.</>}
+          imageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/services/d0he7kvqwrqj1n6ngmjs.svg"
+        />
+        <PackingList />
+
+        <Footer />
+      </Nav>
+
     </div>
   )
 }

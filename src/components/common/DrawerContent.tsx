@@ -9,7 +9,7 @@ import ListItemText from '@mui/material/ListItemText';
 import Collapse from '@mui/material/Collapse';
 import Typography from '@mui/material/Typography';
 import Image from 'next/image';
-import Logo from '../../../public/image/Logo_&_Tagline.svg';
+const Logo = "https://res.cloudinary.com/dydvnnl6r/image/upload/w_265,h_111,c_scale,q_auto:best,f_auto/HomePage/kgovgyoxxkjw23zngowt.svg";
 import ExpandLess from '@mui/icons-material/ExpandLess';
 import ExpandMore from '@mui/icons-material/ExpandMore';
 import CloseIcon from '@mui/icons-material/Close';
@@ -35,17 +35,19 @@ const DrawerContent: React.FC<DrawerContentProps> = ({ onClose }) => {
     const handleOnClickToggle = (event: React.MouseEvent, name: string) => {
         onClose(event);
         const route = name.split(" ").join("-").toLowerCase();
-        router.push(`/${route}`)
+        if (typeof window !== "undefined") {
+            window.location.href = `/${route}`
+        }
     }
 
     const handleContactToggle = (event: React.MouseEvent, index: number) => {
         onClose(event);
         if (typeof window !== "undefined") {
             if (index === 0) {
-                const whatsappMessage = `https://wa.me/919877889609?text=Hello%20Epicred%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services.`;
+                const whatsappMessage = `https://wa.me/918968839609?text=Hello%20Epicred%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services.`;
                 window.location.href = whatsappMessage;
             } else if (index === 1) {
-                window.location.href = "tel:919877889609"
+                window.location.href = "tel:918968839609"
             } else if (index === 2) {
                 window.location.href = "mailto:info@epicred.in"
             }
@@ -58,7 +60,9 @@ const DrawerContent: React.FC<DrawerContentProps> = ({ onClose }) => {
     }
     const handleServiceClick = (event: React.MouseEvent, name: string) => {
         onClose(event);
-        router.push(`/services/${name.split(' ').join('-').toLowerCase()}`)
+        if (typeof window !== "undefined") {
+            window.location.href = `/services/${name.split(' ').join('-').toLowerCase()}`
+        }
     }
     return (
         <Box
@@ -68,7 +72,7 @@ const DrawerContent: React.FC<DrawerContentProps> = ({ onClose }) => {
             onKeyDown={onClose}
         >
             <div className="py-12 px-14 flex justify-center items-center">
-                <Image src={Logo} alt="logo" className='h-24 w-48' />
+                <Image src={Logo} alt="logo" width={196} height={96} className='h-auto w-auto' />
                 <CloseIcon fontSize='large' className="text-neutral-400 w-6 h-6 border border-neutral-400 rounded-lg  absolute top-4 right-4" onClick={onClose} />
             </div>
             <hr></hr>
@@ -94,7 +98,7 @@ const DrawerContent: React.FC<DrawerContentProps> = ({ onClose }) => {
                                                 </ListItemButton>
                                             </ListItem>
                                             {category.subItems.map((subItem, subIndex) => (
-                                                <ListItem key={subIndex} disablePadding onClick={(event) => menuItem.name === "Loans" ? handleOnClickToggle(event, category.name === "OUR LENDING PARTNERS" ? `Bank?name=${subItem.name}` : `Country-Page?name=${subItem.name}`) : handleOnClickToggle(event, subItem.name)}>
+                                                <ListItem key={subIndex} disablePadding onClick={(event) => menuItem.name === "Loans" ? handleOnClickToggle(event, category.name === "OUR LENDING PARTNERS" ? `Bank/${subItem.name}` : `Country-Page/${subItem.name}`) : handleOnClickToggle(event, subItem.name)}>
                                                     <ListItemButton className='flex items-center'>
                                                         <ListItemIcon>
                                                             <Image src={subItem.icon} alt="icon" width={20} height={20} />
@@ -121,7 +125,7 @@ const DrawerContent: React.FC<DrawerContentProps> = ({ onClose }) => {
                     ))}
                 </div>
                 <div className='flex justify-center w-full'>
-                    <button className="shin bg-custom-effect hover:scale-105 transition-custom rounded-lg text-white text-base w-64 py-4 font-bold">
+                    <button className="shin bg-custom-effect hover:scale-105 transition-custom rounded-lg text-white text-base w-64 py-4 font-bold" onClick={() => window.location.href = '/auth'}>
                         Apply Now
                     </button>
                 </div>

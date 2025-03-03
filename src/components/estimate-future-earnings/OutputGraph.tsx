@@ -26,7 +26,7 @@ const initialData: GraphData = {
 };
 
 const OutputGraph: React.FC<OutputGraphProps> = ({ data = initialData }) => {
-  console.log(data, "this is data");
+ 
 
   useEffect(() => {
     const chartDom = document.getElementById('main')!;

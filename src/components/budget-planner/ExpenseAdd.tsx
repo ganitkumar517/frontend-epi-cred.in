@@ -4,6 +4,8 @@ import ExpenseItem from "./ExpenseItem";
 import Calendar from "react-calendar";
 import 'react-calendar/dist/Calendar.css';
 import { Expense, Income } from './types';
+import dayjs from "dayjs";
+import Profile from "./Profile";
 
 interface ExpenseAddProps {
   expenses: Expense[];
@@ -24,8 +26,10 @@ const ExpenseAdd: React.FC<ExpenseAddProps> = ({ expenses, incomes, onAddExpense
     }
   };
 
+ 
+
   const renderDateDot = (date: Date) => {
-    const dateString = date.toISOString().split('T')[0]; // Convert to "YYYY-MM-DD"
+    const dateString = dayjs(date).format('YYYY-MM-DD'); // Convert to "YYYY-MM-DD"
     const isExpenseDate = expenseDates.includes(dateString);
     const isIncomeDate = incomeDates.includes(dateString);
 
@@ -54,7 +58,7 @@ const ExpenseAdd: React.FC<ExpenseAddProps> = ({ expenses, incomes, onAddExpense
           />
         )}
 
-        <div className="mb-4 max-h-64 overflow-y-auto flex flex-col gap-4">
+        <div className="mb-4 max-h-64 overflow-y-auto flex flex-col gap-4 sm:w-[350px] lg:w-full">
           {expenses.map((expense, index) => (
             <ExpenseItem key={index} expense={expense} />
           ))}
@@ -64,7 +68,7 @@ const ExpenseAdd: React.FC<ExpenseAddProps> = ({ expenses, incomes, onAddExpense
           onClick={() => setModalOpen(true)}
           className="flex items-center justify-center pt-3"
         >
-          <span className="text-2xl mx-1 border-2 border-dotted border-gray-400 w-10 h-10 rounded-lg">+</span> Add New
+          <span className="text-2xl mx-1 border-2 border-dotted border-gray-400 w-10 h-10 pt-1 rounded-lg">+</span> Add New
         </button>
 
       </div>

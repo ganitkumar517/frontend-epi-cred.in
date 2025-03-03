@@ -3,11 +3,10 @@ import Image from "next/image";
 import CalculatorDialogue from "./CalculatorDialogue";
 
 // image imports
-import UG from "../../../public/study-abroad/ProgramDetails/UG.svg";
-import PG from "../../../public/study-abroad/ProgramDetails/PG.svg";
+const UG = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1732863250/study-abroad/ProgramDetails/l4rx5azt3xcmhgpztx0o.svg";
+const PG = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1732863252/study-abroad/ProgramDetails/hdd6vfbl9nhbz6ibfycq.svg";
 import { Autocomplete, TextField } from "@mui/material";
 import { useStudyAbroadProgramListMutation } from "@/store/api/toolsApi";
-import MobileCalculatorDialogue from "./MobileCalculatorDialogue";
 
 interface ProgramDetailsTabProps {
   programListPayload: any;
@@ -43,14 +42,14 @@ const ProgramDetailsTab: React.FC<ProgramDetailsTabProps> = ({
   setProgramListPayload,
   costData,
 }) => {
-  const [programLevel, setProgramLevel] = useState("UG");
+  const [programLevel, setProgramLevel] = useState(programListPayload?.branchName || "UG");
   const [allPrograms, setAllPrograms] = useState<IAllProgram>()
-  const [programName, setProgramName] = useState<string>("");
+  const [programName, setProgramName] = useState<string>(programListPayload?.programName);
   const [postProgram, { isLoading }] = useStudyAbroadProgramListMutation();
   const [programList, setProgramList] = useState<IProgram[]>();
   const [selectedDurationIndex, setSelectedDurationIndex] = useState<number>(0);
-  const [programFee, setProgramFee] = useState<number>(0);
-  const [programDuration, setProgramDuration] = useState<string>('0');
+  const [programFee, setProgramFee] = useState<number>(programListPayload?.programFee);
+  const [programDuration, setProgramDuration] = useState<string>(programListPayload?.programDuration);
 
   useEffect(() => {
     postProgram({ branchName: programLevel, ...programListPayload })
@@ -61,8 +60,7 @@ const ProgramDetailsTab: React.FC<ProgramDetailsTabProps> = ({
   }, [programListPayload]);
 
   useEffect(() => {
-    console.log(programLevel)
-    console.log(allPrograms)
+
     if (programLevel === "UG") {
 
       setProgramList(allPrograms?.UG)
@@ -70,7 +68,7 @@ const ProgramDetailsTab: React.FC<ProgramDetailsTabProps> = ({
       setProgramList(allPrograms?.PG)
     }
 
-    console.log("programList", programList)
+
   }, [programLevel, allPrograms])
 
   useEffect(() => {
@@ -79,7 +77,7 @@ const ProgramDetailsTab: React.FC<ProgramDetailsTabProps> = ({
         (program) => program.programDetails.programName === programName
       );
       if (programData.length && selectedDurationIndex > -1) {
-        console.log(selectedDurationIndex)
+
         setProgramFee(programData[selectedDurationIndex].programDetails.programFee);
         setProgramDuration(programData[selectedDurationIndex].programDetails.programDuration);
 
@@ -88,10 +86,7 @@ const ProgramDetailsTab: React.FC<ProgramDetailsTabProps> = ({
   }, [programList, selectedDurationIndex, programName]);
 
   useEffect(() => {
-    console.log("prograFee", programFee)
-    console.log("programDuration", programDuration)
-    console.log("programName", programName)
-    console.log("programLevel", programLevel)
+
     setProgramListPayload((prev: any) => ({
       ...prev,
       branchName: programLevel,
@@ -107,7 +102,7 @@ const ProgramDetailsTab: React.FC<ProgramDetailsTabProps> = ({
   const getDurationOptions = () => {
     if (programList && programName) {
       const list = programList.filter((program) => program.programDetails.programName === programName).map(e => e.programDetails.programDuration)
-      console.log("durationlist", list)
+
       return list
     }
     return [];
@@ -118,7 +113,7 @@ const ProgramDetailsTab: React.FC<ProgramDetailsTabProps> = ({
       <h5 className="text-3xl font-bold mb-12">Program Details</h5>
       <div className="flex flex-col gap-12">
         <CalculatorDialogue step={0} costData={costData?.data} />
-    
+
 
 
         <div className="flex flex-col gap-6">
@@ -178,7 +173,7 @@ const ProgramDetailsTab: React.FC<ProgramDetailsTabProps> = ({
                 }}
                 id="controllable-states-demo"
                 options={programList ? [...programList?.map((program) => program?.programDetails?.programName)] : []}
-                sx={{ width: 300, borderRadius: "10px" }}
+                sx={{ width: 260, borderRadius: "10px" }}
                 renderInput={(params) => (
                   <TextField {...params} />
                 )}
@@ -197,17 +192,17 @@ const ProgramDetailsTab: React.FC<ProgramDetailsTabProps> = ({
                   const selectedIndex = details
                     ? getDurationOptions().indexOf(details)
                     : -1;
-                  console.log(selectedIndex, "thhthtthh")
+
 
                   setSelectedDurationIndex(selectedIndex);
                 }}
                 onInputChange={(event, newInputValue) => {
-                  console.log(newInputValue, "newINputr")
+
                   setProgramDuration(newInputValue);
                 }}
                 id="controllable-states-demo"
-                options={getDurationOptions()}
-                sx={{ width: 300, borderRadius: "10px" }}
+                options={getDurationOptions().map(option => `${option} months`)}
+                sx={{ width: 260, borderRadius: "10px" }}
                 renderInput={(params) => (
                   <TextField  {...params} />
                 )}
@@ -223,9 +218,9 @@ const ProgramDetailsTab: React.FC<ProgramDetailsTabProps> = ({
             placeholder="$ 1200"
             min={0}
             onChange={(e) => setProgramFee(parseInt(e.target.value))}
-            className="sm:w-[350px] w-[300px] p-3 border-2 rounded-2xl border-[#E6E6E6]"
+            className="sm:w-[350px] w-[260px] p-3 border-2 rounded-2xl border-[#E6E6E6]"
           />
-        </div> 
+        </div>
       </div>
     </div>
   );

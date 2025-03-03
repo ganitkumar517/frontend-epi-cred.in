@@ -54,6 +54,7 @@ const WhyUsBlocked = () => {
       <WhyUs
         heading="Why "
         highlight="Us?"
+         description1="Trusted Solutions for Hassle-Free Blocked Account Setup"
         processData={processData} />
     </div>
   )

@@ -32,13 +32,13 @@ const ColorlibConnector = styled(StepConnector)(({ theme }) => ({
   [`&.${stepConnectorClasses.active}`]: {
     [`& .${stepConnectorClasses.line}`]: {
       backgroundImage:
-        "linear-gradient( 95deg,rgb(242,113,33) 0%,rgb(233,64,87) 50%,rgb(138,35,135) 100%)",
+        "linear-gradient(90deg, #DA00FF 0%, #4479CE 100%)",
     },
   },
   [`&.${stepConnectorClasses.completed}`]: {
     [`& .${stepConnectorClasses.line}`]: {
       backgroundImage:
-        "linear-gradient( 95deg,rgb(242,113,33) 0%,rgb(233,64,87) 50%,rgb(138,35,135) 100%)",
+        "linear-gradient(90deg, #DA00FF 0%, #4479CE 100%)",
     },
   },
   [`& .${stepConnectorClasses.line}`]: {
@@ -65,12 +65,12 @@ const ColorlibStepIconRoot = styled("div")<{
   alignItems: "center",
   ...(ownerState.active && {
     backgroundImage:
-      "linear-gradient( 136deg, rgb(242,113,33) 0%, rgb(233,64,87) 50%, rgb(138,35,135) 100%)",
+      "linear-gradient(90deg, #DA00FF 0%, #4479CE 100%)",
     boxShadow: "0 4px 10px 0 rgba(0,0,0,.25)",
   }),
   ...(ownerState.completed && {
     backgroundImage:
-      "linear-gradient( 136deg, rgb(242,113,33) 0%, rgb(233,64,87) 50%, rgb(138,35,135) 100%)",
+      "linear-gradient(90deg, #DA00FF 0%, #4479CE 100%)",
   }),
 }));
 
@@ -115,12 +115,14 @@ const StepContent = ({
   programListPayload,
   setPayload,
   costData,
+  payload
 }: {
   step: number;
   setProgramListPayload: any;
   programListPayload: any;
   setPayload: any;
   costData: any;
+  payload: any
 }) => {
   switch (step) {
     case 0:
@@ -134,13 +136,13 @@ const StepContent = ({
         />
       );
     case 2:
-      return <AccommodationTab setPayload={setPayload} costData={costData} />;
+      return <AccommodationTab setPayload={setPayload} payload={payload} costData={costData} />;
     case 3:
-      return <FoodTab setPayload={setPayload} costData={costData} />;
+      return <FoodTab setPayload={setPayload} payload={payload} costData={costData} />;
     case 4:
-      return <TransportationTab setPayload={setPayload} costData={costData} />;
+      return <TransportationTab setPayload={setPayload} payload={payload} costData={costData} />;
     case 5:
-      return <MiscellaneousTab setPayload={setPayload} costData={costData} />;
+      return <MiscellaneousTab setPayload={setPayload} payload={payload} costData={costData} />;
     // case 6:
     //   return <OthersTab setPayload={setPayload} costData={costData} />;
     case 6:
@@ -164,6 +166,23 @@ export default function Wizard() {
   const [calculateCost, { isLoading }] =
     useStudyAbroadCalculatorMutation<any>();
   const [costData, setCostData] = React.useState<any>(null);
+  const stepComponentRef = React.useRef<HTMLDivElement>(null);
+
+
+  React.useEffect(() => {
+    // Scroll to the current step component when the page is rendered for the first time
+    if (stepComponentRef.current) {
+      const elementPosition = stepComponentRef.current.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - 120; // 100px margin from top
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth'
+      });
+    }
+  }, []); // Empty dependency array to run only on the first render
+
+
 
   React.useEffect(() => {
     if (
@@ -178,7 +197,7 @@ export default function Wizard() {
       })
         .then((res: any) => setCostData(res?.data))
         .catch((err: any) => console.log(err));
-      console.log(payload);
+
     }
   }, [payload, programListPayload.branchName, programListPayload.programFee]);
 
@@ -187,8 +206,20 @@ export default function Wizard() {
       setActiveStep((prevActiveStep) => prevActiveStep + 1);
     }
     if (activeStep == 6) {
-      console.log("moved to apply for loan");
+
     }
+
+    setTimeout(() => {
+      if (stepComponentRef.current) {
+        const elementPosition = stepComponentRef.current.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.pageYOffset - 50; // 100px margin from top
+
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: 'smooth'
+        });
+      }
+    }, 100);
   };
 
   const handleBack = () => {
@@ -203,7 +234,7 @@ export default function Wizard() {
     }
   };
   return (
-    <div className="bg-white py-14 lg:pr-40  xl:ml-28 md:ml-20  ml-5  lg:ml-12 mr-12">
+    <div className="bg-white py-14 lg:pr-40  xl:ml-28 md:ml-20  ml-5  lg:ml-12 mr-12" ref={stepComponentRef}>
       <Stack sx={{ width: "100%" }} spacing={4}>
         <div className="md:w-[550px] xl:w-full lg:w-[730px]  hidden sm:block ">
           <Stepper
@@ -237,14 +268,15 @@ export default function Wizard() {
             programListPayload={programListPayload}
             setPayload={setPayload}
             costData={costData}
+            payload={payload}
           />
         </div>
         <div className="lg:hidden block">
-          < MobileCalculatorDialogue costData={costData?.data} activeStep={activeStep} handleBack={handleBack} handleNext={handleNext} steps={steps} step={0} />
+          < MobileCalculatorDialogue isDisabled={!programListPayload.universityId} costData={costData?.data} activeStep={activeStep} handleBack={handleBack} handleNext={handleNext} steps={steps} step={0} />
         </div>
         <div className="hidden lg:block">
 
-          <Stack direction="row" spacing={2} className="lg:px-24 pt-20 flex flex-col justify-center items-center lg:justify-start">
+          <Stack direction="row" spacing={2} className="lg:px-24 pt-20 flex justify-center items-center lg:justify-start">
             <Button
               color="inherit"
               onClick={handleBack}
@@ -260,7 +292,7 @@ export default function Wizard() {
               color="primary"
               onClick={handleNext}
               // disabled={activeStep === steps.length - 1}
-              className="shin bg-custom-effect  rounded-10 flex items-center gap-2 py-2 px-5"
+              className={`${!programListPayload.universityId ? "bg-slate-300 cursor-not-allowed" : "bg-custom-effect shin cursor-pointer"} text-white rounded-10 flex items-center gap-2 py-2 px-5`}
             >
               {activeStep === steps.length - 1 ? "Apply For Loan " : "Next"}
               <ArrowRightIcon />

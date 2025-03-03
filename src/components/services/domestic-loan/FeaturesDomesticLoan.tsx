@@ -10,12 +10,12 @@ const cardData = [
   {
     title: 'Flexible Loan Amounts',
     imageSrc: Simplified,
-    description: 'Borrow up to INR X lakhs based on your course and lender’s offerings.'
+    description: 'Borrow up to INR 1.5 Cr based on your course and lender’s offerings.'
   },
   {
     title: 'Customizable Repayment Plans',
     imageSrc: Flexible,
-    description: 'Choose repayment tenures that suit your financial situation, ranging from X to X years.'
+    description: 'Choose repayment tenures that suit your financial situation, ranging from 5 to 20 years.'
   },
   {
     title: 'No Collateral Required',
@@ -35,7 +35,7 @@ const FeaturesDomesticLoan = () => {
       <Choose 
         heading="Features of Our " 
         highlight="Domestic Education Loans"
-        paragraph=""
+        paragraph="Flexible Terms and Competitive Rates for Your Future"
         cardData={cardData} 
       />
     </div>

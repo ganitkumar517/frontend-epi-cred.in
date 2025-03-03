@@ -72,7 +72,7 @@ const CalculatorDialogue: React.FC<CalculatorDialogueProps> = ({
               width={24}
               height={24}
             />
-            <span className="ml-4">{costData?.countryName}</span>
+          <span className="ml-4">{costData?.countryId?.split('_')[1]}</span>
           </div>
           <div className="text-left mb-4">
             <span className="font-bold text-lg">
@@ -103,7 +103,7 @@ const CalculatorDialogue: React.FC<CalculatorDialogueProps> = ({
             <span className="font-bold text-lg">
               {isLoadingConversion || isFetching
                 ? "Loading..."
-                : (convertedValue?.convertedAmount || 'NaN') +
+                : (convertedValue?.convertedAmount || ' 0') +
                 " " +
                 currenciesList.find(
                   (currency) => currency.code === selectedCountryCode

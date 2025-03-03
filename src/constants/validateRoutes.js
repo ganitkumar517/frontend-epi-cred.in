@@ -1,28 +1,21 @@
 export const validateRoutes = [
     "Testimonials",
-    "Education Loan",
     "Scholarships",
     "Credit Card",
     "Forex Card",
-    "Flight Tickets",
+    "Services/Flight Tickets",
     "Insurance",
     "Forex Transfers",
     "Sim Card",
     "Accommodations",
     "GIC/Block Account/Bank Account",
     "Forums",
-
-    "University Compare Tool",
-    "Admit Predictor",
+    "admit predictor",
+    "scholarship predictor",
+    "University Compare",
+    "Scholarship Predictor",
     "SOP Review",
-
-
-
-    "International Sim Card & Internet Rates",
     "Study Visa Fee Calculator",
-    "Health Insurance Comparison",
-
-
     "Abroad Education Loan",
     "Avanse Education Loan",
     "Incred Education Loan",
@@ -67,6 +60,7 @@ export const validateRoutes = [
     "Education Loan for UG/Bachelors/Diploma",
     "Education Loan for PG/Masters/MBA",
     "Education Loan for PG Diploma",
-    "Terms & Conditions",
+    "visa fee calculator",
+    "international sim cards & internet rates",
 ];
 

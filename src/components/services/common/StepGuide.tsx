@@ -13,9 +13,10 @@ interface ChooseProps {
   cardData: CardData[];
   heading: string;
   highlight: string;
+  description1: string;
 }
 
-const StepGuide: React.FC<ChooseProps> = ({ cardData, heading, highlight }) => {
+const StepGuide: React.FC<ChooseProps> = ({ cardData, heading, highlight , description1}) => {
   const renderCard = (card: any, index: number) => (
     <div
       key={index}
@@ -54,11 +55,12 @@ const StepGuide: React.FC<ChooseProps> = ({ cardData, heading, highlight }) => {
   ));
   return (
     <div className='flex flex-col justify-center items-center pt-8 '>
-      <h1 className='text-3xl md:text-4xl text-[#3A3A3A] py-4 font-bold text-center'>
+      <h1 className='text-3xl  text-[#3A3A3A] py-4 font-bold text-center'>
         {heading}{' '}
         <span className='text-gradient'>{highlight}</span>
       </h1>
-      <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-20 py-10'>
+      <p className='text-[#3A3A3A]  text-center py-2 md:text-xl text-base'>{description1}</p>
+      <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-20 py-10 cursor-default'>
         {cardData.map((card, index) => (
           <div
             key={index}

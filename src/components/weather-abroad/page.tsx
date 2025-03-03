@@ -12,8 +12,8 @@ const page = () => {
 
           <Banner
             title={<>Weather Abroad</>}
-            description={<>This is a Weather Abroad tool which converts the weather of one city to another.</>}
-            imageSrc="/tools/time-zone.svg"
+            description={<>Check weather conditions in your destination country.</>}
+            imageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/tools/our-tools/cu1tspdmyjw6sxyz7qpn.svg"
           />
           <div>
             <WeatherZone />

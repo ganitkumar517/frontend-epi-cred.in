@@ -36,7 +36,10 @@ const DocumentsTabs = ({ categories, onChangeTab }: { categories: string[], onCh
                         className='w-[700px] md:w-full'
                     >
                         {categories.map((category, index) => (
-                            <Tab key={index} label={category} className='!font-sarabun !font-normal' {...a11yProps(index)} />
+                            <Tab key={index} label={category} className='!font-sarabun !font-normal'
+                                aria-labelledby={`full-width-tab-${index}`}
+                            // {...a11yProps(index)}
+                            />
                         ))}
                     </Tabs>
                 </div>

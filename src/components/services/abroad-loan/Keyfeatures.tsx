@@ -28,7 +28,7 @@ const cardData = [
       id: 'panel4',
       title: 'Unsecured Loans',
       imageSrc: Unsecured, 
-      description: 'No collateral? No problem. Get up to INR X lakhs without security.'
+      description: 'No collateral? No problem. Get up to INR 30 lakhs without security.'
     }
   ];
 
@@ -38,7 +38,7 @@ const KeyFeatures = () => {
       <WhyUsFeatures 
         heading="Key " 
         highlight="Features"
-        paragraph=""
+        paragraph="Tailored Loan Solutions for Every Student"
         cardData={cardData} 
       />
     </div>

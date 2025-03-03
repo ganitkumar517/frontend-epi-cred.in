@@ -10,6 +10,7 @@ import {
 } from '@mui/material';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
+import { useRouter } from 'next/navigation';
 
 interface Currency {
     code: string;
@@ -53,14 +54,19 @@ const ServicesForm: React.FC<ServicesFormProps> = ({ handleSubmitToggle, title, 
         onSubmit: (values) => handleSubmitToggle(values),
     });
 
+    const router = useRouter();
+    const navigateTo = (item: string): void => {
+        const path = `/${item.split(' ').join('-').toLowerCase()}`;
+        router.push(path);
+    };
+
     const renderMenuItem = (currency: Currency) => (
         <MenuItem key={currency.countryCode} value={currency.countryCode}>
             <div className="flex">
                 <img
                     src={`https://flagsapi.com/${currency.code.toUpperCase()}/flat/24.png`}
                     alt={`${currency.countryCode} flag`}
-                    className="lg:mr-2.5 mr-1"
-                    style={{ width: "24px", height: "24px" }}
+                    className='mr-0.5 sm:mr-4 xs:mr-1.5 lg:mr-1.5 xl:mr-4  w-6 h-6'
                 />
                 {currency.countryCode}
             </div>
@@ -68,9 +74,9 @@ const ServicesForm: React.FC<ServicesFormProps> = ({ handleSubmitToggle, title, 
     );
 
     return (
-        <div className='max-w-[514px] p-10 bg-white lg:rounded-xl lg:shadow-lg xl:rounded-xl xl:shadow-lg xl:border xl:border-[#E6E6E6] lg:border lg:border-[#E6E6E6]'>
+        <div className='max-w-[514px] sm:p-10 lg:p-6 xl:p-10 p-2 bg-white lg:rounded-xl lg:shadow-lg xl:rounded-xl xl:shadow-lg xl:border xl:border-[#E6E6E6] lg:border lg:border-[#E6E6E6]'>
             <div className='text-center text-3xl'>
-                <span className='font-bold text-2xl lg:text-4xl relative text-[#3A3A3A]'>
+                <span className='font-bold text-2xl lg:text-3xl relative text-[#3A3A3A]'>
                     Fill this form to apply for
                     <span className='text-gradient ml-2'>{title}</span>
                 </span>
@@ -110,6 +116,7 @@ const ServicesForm: React.FC<ServicesFormProps> = ({ handleSubmitToggle, title, 
 
                     <Grid item xs={4} className="!pt-0 h-24">
                         <FormControl fullWidth>
+                            <label id="country-code-label" className='hidden'>Country Code</label>
                             <Select
                                 labelId="country-code-label"
                                 id="countryCode"
@@ -138,19 +145,13 @@ const ServicesForm: React.FC<ServicesFormProps> = ({ handleSubmitToggle, title, 
 
                 <Box className='mt-10 text-center'>
                     <div className="text-xs">
-                        By continuing, I have read Epicred’s <span className="text-[#3A71FF]">terms</span> and <span className='text-[#3A71FF]'>privacy policy.</span>
+                        By continuing, I have read Epicred’s <span className="text-[#1A54FF]">terms</span> and <span className='text-[#1A54FF]' onClick={() => navigateTo('privacy policy')}>privacy policy.</span>
                     </div>
 
                     <Box className='flex gap-4 justify-center'>
                         <button disabled={isLoading} type="submit" className="bg-custom-effect hover:scale-105 transition-custom py-3 px-8 w-60 rounded-lg text-white my-2 font-bold">
                             {isLoading ? <>loading...</> : <>Submit</>}
                         </button>
-                    </Box>
-
-                    <Box className="mt-10">
-                        <div className='text-xs'>
-                            Already have an account? <span className='text-[#0099FF]'>Click here</span>
-                        </div>
                     </Box>
                 </Box>
             </form>

@@ -1,0 +1,11 @@
+export const loanEligible = "https://res.cloudinary.com/dydvnnl6r/image/upload/w_128,h_160/HowItWorks/newImages/vsyfzseqzw6cpfsmfsqh.svg";
+export const experts = "https://res.cloudinary.com/dydvnnl6r/image/upload/w_128,h_160/HowItWorks/newImages/gjga8omgunhheqbjcfhh.svg";
+export const document = "https://res.cloudinary.com/dydvnnl6r/image/upload/w_128,h_160/HowItWorks/newImages/gkrlj5fgoytakrezawwb.svg";
+export const lowestInterests = "https://res.cloudinary.com/dydvnnl6r/image/upload/w_128,h_160/HowItWorks/newImages/id28erjltanny0cdtzkt.svg";
+export const loanApproval = "https://res.cloudinary.com/dydvnnl6r/image/upload/w_128,h_160/HowItWorks/newImages/qapzywrnpg9l0fglaxom.svg";
+export const greyCoin1 = "https://res.cloudinary.com/dydvnnl6r/image/upload/w_128,h_128,c_scale,q_auto:best,f_auto/v1/HowItWorks/vbuiwivuz8phtpjds6wf";
+export const greyCoin2 = "https://res.cloudinary.com/dydvnnl6r/image/upload/w_128,h_128,c_scale,q_auto:best,f_auto/v1/HowItWorks/rllpghrdgkgptxkwawxx";
+export const greyCoin3 = "https://res.cloudinary.com/dydvnnl6r/image/upload/w_128,h_128,c_scale,q_auto:best,f_auto/v1/HowItWorks/r1ulbuz7lg6lwkhhas3q";
+export const greyCoin4 = "https://res.cloudinary.com/dydvnnl6r/image/upload/w_128,h_128,c_scale,q_auto:best,f_auto/v1/HowItWorks/pstjd15vxoddicsykp8b";
+export const greyCoin5 = "https://res.cloudinary.com/dydvnnl6r/image/upload/w_128,h_128,c_scale,q_auto:best,f_auto/v1/HowItWorks/nwmxiwlv2atzyl02vh9e";
+export const greenIcon = "https://res.cloudinary.com/dydvnnl6r/image/upload/w_128,h_128,c_scale,q_auto:best,f_auto/v1/HowItWorks/nxvtxollvdwegtflpbi1";

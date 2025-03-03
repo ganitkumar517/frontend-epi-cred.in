@@ -23,7 +23,7 @@ const ConfirmDialog = ({ isOpen, setConfirmDialogOpen }: { isOpen: boolean, setC
     const handleClickOpen = () => {
         submitForm({})
             .then((res) => {
-                console.log(res)
+              
                 navigate.push(`?step=submitted`)
                 toast.success("education loan apply successfully")
                 handleClose()

@@ -1,6 +1,6 @@
 // documentData.js
 export const documentData: { [category: string]: string[] } = {
-    "Person Details": [
+    "Personal Details": [
         "10th Certificate",
         "12th Certificate",
         "GRE/GMAT/SAT/ACT Score Card",

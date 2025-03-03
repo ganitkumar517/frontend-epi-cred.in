@@ -44,7 +44,7 @@ const AcademicDetailsStep: React.FC<AcademicDetailsProps> = ({ formik, handleNex
                         />
                     </div>
                     <div className='w-full h-20'>
-                        <label htmlFor="courseType">Course Type</label>
+                        <label htmlFor="courseType" >Course Type</label>
                         <TextField
                             id="courseType"
                             name="courseType"
@@ -54,9 +54,12 @@ const AcademicDetailsStep: React.FC<AcademicDetailsProps> = ({ formik, handleNex
                             onChange={formik.handleChange}
                             error={formik.touched.courseType && Boolean(formik.errors.courseType)}
                             helperText={formik.touched.courseType && formik.errors.courseType}
+                            inputProps={{
+                                'aria-label': 'courseType',
+                            }}
                         >
                             <MenuItem value='default' disabled >
-                                <div className='text-[#969696] opacity-30'>
+                                <div className='text-[#757575] opacity-30'>
                                     Select Course Type
                                 </div>
                             </MenuItem>
@@ -102,6 +105,9 @@ const AcademicDetailsStep: React.FC<AcademicDetailsProps> = ({ formik, handleNex
                             onChange={formik.handleChange}
                             error={formik.touched.languageExam && Boolean(formik.errors.languageExam)}
                             helperText={formik.touched.languageExam && formik.errors.languageExam}
+                            inputProps={{
+                                'aria-label': 'language-exam-token',
+                            }}
                         >
                             <MenuItem value="Not Taken">Not Taken</MenuItem>
                             <MenuItem value="IELTS">IELTS</MenuItem>
@@ -121,6 +127,9 @@ const AcademicDetailsStep: React.FC<AcademicDetailsProps> = ({ formik, handleNex
                             onChange={formik.handleChange}
                             error={formik.touched.aptitudeExam && Boolean(formik.errors.aptitudeExam)}
                             helperText={formik.touched.aptitudeExam && formik.errors.aptitudeExam}
+                            inputProps={{
+                                'aria-label': 'Aptitude-Exam-Taken',
+                            }}
                         >
                             <MenuItem value="Not Taken">Not Taken</MenuItem>
                             <MenuItem value="GRE">GRE</MenuItem>
@@ -139,9 +148,12 @@ const AcademicDetailsStep: React.FC<AcademicDetailsProps> = ({ formik, handleNex
                             onChange={formik.handleChange}
                             error={formik.touched.admissionStatus && Boolean(formik.errors.admissionStatus)}
                             helperText={formik.touched.admissionStatus && formik.errors.admissionStatus}
+                            inputProps={{
+                                'aria-label': 'Status-of-Admission',
+                            }}
                         >
                             <MenuItem value='default' disabled >
-                                <div className='text-[#969696] opacity-30'>
+                                <div className='text-[#757575] opacity-30'>
                                     Select Status
                                 </div>
                             </MenuItem>

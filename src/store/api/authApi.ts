@@ -1,12 +1,11 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { baseQueryWithRefreshToken } from "../middleware/baseQueryWithRefreshToken";
 
 const baseURl = process.env.NEXT_PUBLIC_BASE_URL;
 
 export const authApi = createApi({
     reducerPath: "authApi",
-    baseQuery: fetchBaseQuery({
-        baseUrl: baseURl || "https://api.epicred.in/api/v1",
-    }),
+    baseQuery: baseQueryWithRefreshToken,
     endpoints: (builder) => ({
         login: builder.mutation({
             query: (body) => ({
@@ -43,7 +42,21 @@ export const authApi = createApi({
                 body
             })
         }),
+        verifyPhoneNumber: builder.mutation({
+            query: (body) => ({
+                method: 'post',
+                url: '/auth/verify-phone',
+                body,
+            })
+        }),
+        verifyEmail: builder.mutation({
+            query: (body) => ({
+                method: 'post',
+                url: '/auth/verify-email',
+                body,
+            })
+        })
     }),
 });
 
-export const { useLoginMutation, useSignupMutation, useReferUserMutation, useForgotPasswordMutation, useCreatePasswordMutation } = authApi;
+export const { useLoginMutation, useSignupMutation, useReferUserMutation, useForgotPasswordMutation, useCreatePasswordMutation, useVerifyEmailMutation, useVerifyPhoneNumberMutation } = authApi;

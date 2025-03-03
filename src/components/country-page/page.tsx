@@ -1,4 +1,5 @@
 'use client';
+
 import React, { useEffect, useState } from 'react';
 import Nav from '../common/Nav';
 import Countrypage from './CountryPage';
@@ -11,18 +12,21 @@ import Footer from '../common/Footer';
 import Eligibility from './Eligibility';
 import TypesEducationLoan from '../bank/TypesEducationLoan';
 import { countryData } from './countryData';
-import { useSearchParams } from 'next/navigation';
 import ComingSoon from '../common/ComingSoon';
-import Loading from '@/app/loading';
+import Loading from '@/app/bank/[name]/loading';
+import Banner from '../common/Banner';
+import { useParams } from 'next/navigation';
 
 const Page = () => {
-    const searchParam = useSearchParams();
-    const countryName = searchParam.get('name');
-
+    const { name } = useParams(); // Use useParams instead of useSearchParams
     const [isLoading, setIsLoading] = useState(true);
 
+    // Ensure name is a string
+    const countryName = Array.isArray(name) ? name[0] : name;
+
+    // Find country details
     const countryDetails = countryData.find(
-        ele => ele.title.split(' ').join('-').toLowerCase() === countryName?.toLocaleLowerCase()
+        ele => ele.title.split(' ').join('-').toLowerCase() === countryName?.toLowerCase()
     );
 
     useEffect(() => {
@@ -46,14 +50,18 @@ const Page = () => {
     return (
         <div>
             <Nav>
-                <Countrypage name={countryDetails.name} image={countryDetails.Image} />
+                <Banner
+                    description="See all the info about how you can get educational loan, benefits, eligibility, documents required and much more."
+                    title={countryDetails.name + " Educational Loans"}
+                    imageSrc={countryDetails.Image}
+                />
                 <About data={countryDetails} />
                 <Reason data={countryDetails} />
                 <Carousel />
                 <TypesEducationLoan data={countryDetails} />
                 <Expenses />
-                <Eligibility name={countryDetails.name}/>
-                <OrbitDocuments  />
+                <Eligibility name={countryDetails.name} />
+                <OrbitDocuments />
                 <Footer />
             </Nav>
         </div>

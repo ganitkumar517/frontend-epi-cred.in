@@ -28,7 +28,7 @@ const GradeTable: React.FC<GradeTableProps> = ({ headers, initialData, onTableDa
 
     const handleFieldChange = (rowIndex: number, field: string, value: string | number) => {
         const updatedRows = rows.map((row, index) =>
-            index === rowIndex ? { ...row, [field]: value } : row
+            index === rowIndex ? { ...row, [field]: value || "" } : row // Ensure value is never undefined
         );
         setRows(updatedRows);
         onTableDataChange(updatedRows);
@@ -36,7 +36,7 @@ const GradeTable: React.FC<GradeTableProps> = ({ headers, initialData, onTableDa
 
     const handleAddRow = () => {
         const newRow = headers.reduce((acc, header) => {
-            acc[header.field] = '';
+            acc[header.field] = ""; // Default to empty string or appropriate default value
             return acc;
         }, {} as Record<string, string | number>);
 
@@ -44,7 +44,6 @@ const GradeTable: React.FC<GradeTableProps> = ({ headers, initialData, onTableDa
         setRows(updatedRows);
         onTableDataChange(updatedRows);
     };
-
     const gradingOptions = [
         { label: 'A+', value: 4.0 },
         { label: 'A', value: 4.0 },
@@ -90,7 +89,7 @@ const GradeTable: React.FC<GradeTableProps> = ({ headers, initialData, onTableDa
                             {headers.map((header, index) => (
                                 <th key={index} className="sm:px-1">
                                     <div className=" text-white bg-[#4479CE] rounded-[5px] p-1 text-sm sm:text-xl sm:p-1.5 py-1.5 sm:py-3 !font-sarabun">
-                                      {header.label}
+                                        {header.label}
                                     </div>
                                 </th>
                             ))}
@@ -114,7 +113,7 @@ const GradeTable: React.FC<GradeTableProps> = ({ headers, initialData, onTableDa
                                                 />
                                             ) : headerIndex === 3 ? (
                                                 <select
-                                                    value={row[header.field]}
+                                                    value={row[header.field] || gradingOptions[0].label}
                                                     onChange={(e: ChangeEvent<HTMLSelectElement>) => handleFieldChange(rowIndex, header.field, e.target.value)}
                                                     className="w-full bg-white outline-none"
                                                     onFocus={(e) => (e.currentTarget.style.borderColor = 'white')}

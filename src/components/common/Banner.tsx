@@ -10,57 +10,32 @@ interface BannerProps {
 const Banner: React.FC<BannerProps> = ({ title, description, imageSrc }) => {
   return (
     <div className="bg-white flex flex-col py-10"
-      style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}>
-      {/* <div className='md:flex justify-between items-center lg:px-16 sm:px-8 px-6'>
-        <div className='flex flex-col md:gap-4'>
-          <h1 className='font-bold text-2xl md:text-4xl lg:text-5xl text-gradient h-10 lg:h-14'> {title}</h1>
-          <p className='lg:text-2xl text-[#020238] md:text-base text-xs py-2 lg:py-8 text-justify lg:max-w-[500px] md:max-w-[300px] '>
+      style={{ backgroundImage: "url('https://res.cloudinary.com/dydvnnl6r/image/upload/v1732174565/image/rcf4vmmntezruyawxumc.svg" }}>
+      <div className="flex flex-col sm:flex-row-reverse justify-between items-center lg:px-16 sm:px-8 px-6">
+        {/* Image First on Mobile, Right on Tablet/Desktop */}
+        <div className="flex justify-center mb-4 md:mb-0">
+          <div className="relative w-56 h-56 sm:w-64 sm:h-64 md:w-72 md:h-72 lg:w-80 lg:h-80">
+            <Image
+              src={imageSrc}
+              alt="flag"
+              layout="fill" // Dynamically fills the container
+              objectFit="contain" // Maintains aspect ratio
+              className="rounded-lg"
+              priority // Optional: adds rounded corners
+            />
+          </div>
+        </div>
+
+        {/* Title and Description */}
+        <div className="flex flex-col sm:gap-4">
+          <h1 className="font-bold text-3xl sm:text-4xl lg:text-6xl text-gradient pb-3">
+            {title}
+          </h1>
+          <p className="lg:text-2xl text-base  py-2 lg:py-8 text-justify lg:max-w-[500px] sm:max-w-[300px]">
             {description}
           </p>
         </div>
-        <div className="flex justify-center">
-          <Image
-            src={imageSrc}
-            alt="flag"
-            width={500}
-            height={500}
-            className="
-             
-              w-56 sm:h-56
-              md:w-64 md:h-64
-              lg:w-72 lg:h-72
-              xl:w-80 xl:h-80
-            "
-          />
-        </div>
-      </div> */}
-      <div className="flex flex-col sm:flex-row-reverse justify-between items-center lg:px-16 sm:px-8 px-6">
-  {/* Image First on Mobile, Right on Tablet/Desktop */}
-  <div className="flex justify-center mb-4 md:mb-0">
-    <Image
-      src={imageSrc}
-      alt="flag"
-      width={500}
-      height={500}
-      className="
-        w-56 sm:h-56
-        md:w-64 md:h-64
-        lg:w-72 lg:h-72
-        xl:w-80 xl:h-80
-      "
-    />
-  </div>
-
-  {/* Title and Description */}
-  <div className="flex flex-col sm:gap-4">
-    <h1 className="font-bold text-3xl sm:text-4xl lg:text-6xl text-gradient h-15 ">
-      {title}
-    </h1>
-    <p className="lg:text-2xl text-base  py-2 lg:py-8 text-justify lg:max-w-[500px] sm:max-w-[300px]">
-      {description}
-    </p>
-  </div>
-</div>
+      </div>
     </div>
   );
 };

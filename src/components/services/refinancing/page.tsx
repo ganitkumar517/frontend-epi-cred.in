@@ -28,7 +28,7 @@ export default function page() {
         applyService({ ...values, service: 'refinancing', number: values.countryCode + values.number })
             .unwrap()
             .then(res => {
-                console.log(res)
+
                 toast.success('refinancing service apply successfully!', {
                     style: {
                         marginTop: '80px'
@@ -51,30 +51,30 @@ export default function page() {
                 <div className='home-page'>
                     <Banner title={<>Refinancing (Balance Transfer)</>}
                         description={<>Refinance your education loan to lower interest rates and payments.</>}
-                        imageSrc="/services/refinancing-icon.svg"
+                        imageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/h_320,w_320/v1/services/yvpo5tmxqwpmnw4r3sz6"
                     />
                     <History
                         heading="What is "
                         highlight="Balance Transfer?"
-                        description1="A balance transfer of an education loan means moving your loan from one bank to another. This is often done to get a lower interest rate. With this transfer, students can also ask for extra money if they need it."
-                        description2=" "
+                        description1= "Simplify Loan Repayments by Moving to Better Terms"  
+                        description2="A balance transfer of an education loan means moving your loan from one bank to another. This is often done to get a lower interest rate. With this transfer, students can also ask for extra money if they need it. "
                     />
                     <History
                         heading="Why Consider a "
                         highlight="Balance Transfer?"
-                        description1="Sometimes, students take loans without checking all their options. They might miss out on benefits like lower interest rates or tax savings. For example, loans from many non-banking financial companies (NBFCs) don’t qualify for tax benefits under Section 80E of the Income Tax Act, except for HDFC Credila. So, many students choose to transfer their loans from NBFCs to private banks."
-                        description2=" "
+                        description1="Lower Interest Rates and Improved Financial Flexibility"  
+                        description2="Sometimes, students take loans without checking all their options. They might miss out on benefits like lower interest rates or tax savings. For example, loans from many non-banking financial companies (NBFCs) don’t qualify for tax benefits under Section 80E of the Income Tax Act, except for HDFC Credila. So, many students choose to transfer their loans from NBFCs to private banks. "
                     />
                     <HowTransfer />
                     <History
                         heading="Benefits of a "
                         highlight="Balance Transfer?"
-                        description1=" "
+                        description1=" Save More, Pay Less, and Manage Your Loan Efficiently "
                         description2=" "
                     />
                     <BalanceTransfer />
                     <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Refinancing (Balance Transfer)!" isLoading={isLoading} />
-                    <FAQ />
+                    <FAQ topic='services/refinancing' />
                 </div>
                 <Footer />
             </Nav>

@@ -1,0 +1,58 @@
+{
+    "company": [
+        { "name": "Home", "link": "/" },
+        { "name": "About Us", "link": "/about-us" }
+    ],
+    "services": [
+        
+    ],
+    "academicTools": [
+       
+    ],
+    "loanTools": [
+       
+    ],
+    "travelAndInsuranceTools": [
+       
+    ],
+    "financialPlanningTools": [
+       
+    ],
+    "utilitiesTools": [
+        
+    ],
+    "loanPartners": [
+      
+    ],
+    "scholarships": [
+       
+    ],
+    "destinations": [
+        
+    ],
+    "courses": [
+       
+    ],
+    "contact": {
+        "email": "info@epicred.in",
+        "phone": "8968839609"
+    },
+    "locations": [
+        {
+            "city": "Gurugram, Haryana",
+            "address": "F12/8A, Golf Crse Rd, DLF Phase 1, Sector 26, Gurugram, Haryana 122009"
+        },
+        {
+            "city": "New Delhi, Delhi",
+            "address": "55, Lane-2, Westend Marg, Saket, New Delhi, Delhi 110030"
+        },
+        {
+            "city": "Fatehabad, Haryana",
+            "address": "Near ICICI Bank, Chandigarh Road Tohana Distt. Fatehabad, Haryana 125120"
+        },
+        {
+            "city": "Chandigarh, Punjab",
+            "address": "SCO 436, Jubilee Walk, Sector 70, Mohali, Punjab 160071"
+        }
+    ]
+}

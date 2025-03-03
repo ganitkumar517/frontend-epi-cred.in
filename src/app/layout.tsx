@@ -5,7 +5,7 @@ import { Provider } from "react-redux";
 import { store } from "../store/Store";
 import { useEffect, useState } from "react";
 import { Toaster } from "react-hot-toast";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import Script from "next/script"; // ✅ Import Next.js Script component
 
 import dynamic from 'next/dynamic';
@@ -25,7 +25,7 @@ export default function RootLayout({
   const [screenSize, setScreenSize] = useState(100);
   const pathName = usePathname();
   const [isDialogOpen, setDialogOpen] = useState(false);
-
+  const searchParams = useSearchParams();
   const handleButtonClicked = () => {
     setDialogOpen(true);
   };
@@ -51,30 +51,32 @@ export default function RootLayout({
     window.location.href = whatsappMessage;
   };
 
+  const isContactQueryPresent = searchParams.get("contact") === "true";
+
   useEffect(() => {
     const leadFormExist = localStorage.getItem("leadForm");
     const excludedRoutes = [
-        "/auth",
-        "/verify",
-        "/dashboard",
-        "/profile",
-        "/success",
-        "/education-loan-eligibility-checker",
-        "/dont-do-this?id=why-not"
+      "/auth",
+      "/verify",
+      "/dashboard",
+      "/profile",
+      "/success",
+      "/education-loan-eligibility-checker",
+      "/dont-do-this"
     ];
 
     const isExcludedRoute = excludedRoutes.some(route => pathName.includes(route));
-    const urlParams = new URLSearchParams(window.location.search);
-    const isContactQueryPresent = urlParams.get("contact") === "true";
+
 
     if (!leadFormExist && !isExcludedRoute && !isContactQueryPresent) {
-        const timer = setTimeout(() => {
-            handleButtonClicked();
-        }, 20000);
+      const timer = setTimeout(() => {
 
-        return () => clearTimeout(timer);
+        handleButtonClicked();
+      }, 20000);
+
+      return () => clearTimeout(timer);
     }
-}, [pathName]);
+  }, [isContactQueryPresent]);
 
 
   return (

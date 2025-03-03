@@ -27,12 +27,12 @@ const validationSchemaPersonal = Yup.object({
   name: Yup.string().required("Required"),
   email: Yup.string().email("Invalid email").required("Required"),
   phoneNumber: Yup.string()
-  .transform((value) => {
-    if (!value) return value; 
-    return value.replace(/^\+91|^0/, ''); 
-  })
-  .matches(/^[0-9]{10}$/, 'Mobile number must be 10 digits')
-  .required('Mobile number is required'),
+    .transform((value) => {
+      if (!value) return value;
+      return value.replace(/^\+91|^0/, '');
+    })
+    .matches(/^[0-9]{10}$/, 'Mobile number must be 10 digits')
+    .required('Mobile number is required'),
   country: Yup.string().required("Required"),
   countryCode: Yup.string().required("Required"),
 });
@@ -48,6 +48,25 @@ const ClaimFormDialog = ({
   const [contactForm, { isLoading }] = useContactFormMutation();
   const router = useRouter();
   const [mobileVerified, setMobileVerified] = useState<boolean>(false);
+
+  useEffect(() => {
+    const searchParams = new URLSearchParams(window.location.search);
+
+    if (open) {
+      searchParams.set("contact", "true");
+    } else {
+      searchParams.delete("contact");
+    }
+    const path = window.location.pathname.endsWith("/") && window.location.pathname !== "/"
+      ? window.location.pathname.slice(0, -1)
+      : window.location.pathname;
+
+    const newUrl = path + (searchParams.toString() ? `?${searchParams.toString()}` : "");
+
+    router.replace(newUrl, { scroll: false });
+
+  }, [open]);
+
 
   useEffect(() => {
     setOpen(isShow || false);

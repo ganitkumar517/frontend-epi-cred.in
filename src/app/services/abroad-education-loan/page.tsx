@@ -4,7 +4,25 @@ import Page from '../../../components/services/abroad-loan/page'
 const page = () => {
   return (
     <div>
-      <Page/>
+      <head>
+        <title>Education Loan for Studying Abroad – Fund Your Global Education</title>
+        <meta
+          name="description"
+          content="Explore the best education loan options for studying abroad. Compare interest rates, eligibility, and repayment plans to finance your international education with EpiCred."
+        />
+        <meta
+          property="og:title"
+          content="Education Loan for Studying Abroad – Fund Your Global Education"
+        />
+        <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/v1/services/ikfdijsvkausru9a87uq" />
+        <meta
+          property="og:description"
+          content="Explore the best education loan options for studying abroad. Compare interest rates, eligibility, and repayment plans to finance your international education with EpiCred."
+        />
+        <meta property="og:type" content="website" />
+        <link rel="canonical" href="https://epicred.in/services/abroad-education-loan" />
+      </head>
+      <Page />
     </div>
   )
 }

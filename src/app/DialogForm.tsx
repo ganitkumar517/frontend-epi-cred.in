@@ -1,0 +1,50 @@
+import dynamic from 'next/dynamic';
+import { usePathname, useSearchParams } from 'next/navigation';
+import React, { useEffect, useState } from 'react'
+const ClaimFormDialog = dynamic(() => import("@/components/explore-more/ClaimFormDialog"));
+
+export default function DialogForm() {
+    const [isDialogOpen, setDialogOpen] = useState(false);
+    const searchParams = useSearchParams();
+    const pathName = usePathname();
+
+    const handleFormClose = () => {
+        setDialogOpen(false);
+    };
+
+    const handleButtonClicked = () => {
+        setDialogOpen(true);
+    };
+
+    const isContactQueryPresent = searchParams.get("contact") === "true";
+
+    useEffect(() => {
+        const leadFormExist = localStorage.getItem("leadForm");
+        const excludedRoutes = [
+            "/auth",
+            "/verify",
+            "/dashboard",
+            "/profile",
+            "/success",
+            "/education-loan-eligibility-checker",
+            "/dont-do-this"
+        ];
+
+        const isExcludedRoute = excludedRoutes.some(route => pathName.includes(route));
+
+
+        if (!leadFormExist && !isExcludedRoute && !isContactQueryPresent) {
+            const timer = setTimeout(() => {
+                handleButtonClicked();
+            }, 20000);
+
+            return () => clearTimeout(timer);
+        }
+    }, [isContactQueryPresent, pathName]);
+
+    return (
+        <div>
+            <ClaimFormDialog isShow={isDialogOpen} onClose={handleFormClose} prize='Explore Best Loan Offers' onClickName='Pop Up Form' leadBySource="website other pages" />
+        </div>
+    )
+}

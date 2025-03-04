@@ -7,9 +7,11 @@ export default function DialogForm() {
     const [isDialogOpen, setDialogOpen] = useState(false);
     const searchParams = useSearchParams();
     const pathName = usePathname();
+    const [showOneTime, setShowOneTime] = useState(false);
 
     const handleFormClose = () => {
         setDialogOpen(false);
+        setShowOneTime(true);
     };
 
     const handleButtonClicked = () => {
@@ -33,7 +35,7 @@ export default function DialogForm() {
         const isExcludedRoute = excludedRoutes.some(route => pathName.includes(route));
 
 
-        if (!leadFormExist && !isExcludedRoute && !isContactQueryPresent) {
+        if (!leadFormExist && !isExcludedRoute && !isContactQueryPresent && !showOneTime) {
             const timer = setTimeout(() => {
                 handleButtonClicked();
             }, 20000);

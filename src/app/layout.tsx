@@ -54,13 +54,13 @@ export default function RootLayout({
   useEffect(() => {
     const leadFormExist = localStorage.getItem("leadForm");
     const excludedRoutes = [
-        "/auth",
-        "/verify",
-        "/dashboard",
-        "/profile",
-        "/success",
-        "/education-loan-eligibility-checker",
-        "/dont-do-this?id=why-not"
+      "/auth",
+      "/verify",
+      "/dashboard",
+      "/profile",
+      "/success",
+      "/education-loan-eligibility-checker",
+      "/dont-do-this?id=why-not"
     ];
 
     const isExcludedRoute = excludedRoutes.some(route => pathName.includes(route));
@@ -68,13 +68,13 @@ export default function RootLayout({
     const isContactQueryPresent = urlParams.get("contact") === "true";
 
     if (!leadFormExist && !isExcludedRoute && !isContactQueryPresent) {
-        const timer = setTimeout(() => {
-            handleButtonClicked();
-        }, 20000);
+      const timer = setTimeout(() => {
+        handleButtonClicked();
+      }, 20000);
 
-        return () => clearTimeout(timer);
+      return () => clearTimeout(timer);
     }
-}, [pathName]);
+  }, [pathName]);
 
 
   return (
@@ -84,11 +84,6 @@ export default function RootLayout({
         <meta charSet="UTF-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta
-          name="description"
-          content="EpiCred offers personalized educational loans, financial tools, and expert counseling for students to achieve their dream destinations."
-        />
-        <title>EpiCred - Fund your study abroad dream</title>
         <link rel="preconnect" href="https://fonts.gstatic.com" />
         <link rel="icon" href="/image/titleLogo.png" type="image/x-icon" />
         <Script id="meta-pixel" strategy="lazyOnload">

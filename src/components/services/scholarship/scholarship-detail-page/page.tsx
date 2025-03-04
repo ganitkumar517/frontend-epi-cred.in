@@ -13,7 +13,6 @@ import scholarshipData from '../../../../constants/scholarshipsData.json'
 import { useParams } from 'next/navigation';
 import NotFound from '@/app/not-found';
 
-
 interface FormValues {
     name: string;
     email: string;
@@ -21,10 +20,29 @@ interface FormValues {
     number: string;
 }
 
+interface Scholarship {
+    title: string;
+    description: string;
+    sourceCategory: string;
+    deadline: string;
+    country: string;
+    courseLevel: string;
+    specialRestrictions: string;
+    TuitionFeesCoverage: string | number;
+    TuitionFeesCurrencyCode: string;
+    convertedAmount?: number | null;
+    metaTitle?: string;
+    metaDescription?: string;
+    metaOgTitle?: string;
+    metaOgImage?: string;
+    metaOgDescription?: string;
+    metaCanonical?: string;
+}
+
 const page = () => {
     const [applyService, { isLoading }] = useApplyServicesMutation();
-    const { scholarshipsId } = useParams()
-    const scholarshipDetails = scholarshipData.find(ele => ele.title.split(' ').join('-').toLowerCase() === scholarshipsId.toLocaleString())
+    const { scholarshipsId } = useParams();
+    const scholarshipDetails = scholarshipData.find((ele: Scholarship) => ele.title.split(' ').join('-').toLowerCase() === scholarshipsId.toLocaleString());
 
     if (!scholarshipDetails) {
         return <NotFound />;
@@ -34,39 +52,52 @@ const page = () => {
         applyService({ ...values, service: `Scholarships-${scholarshipsId}`, number: values.countryCode + values.number })
             .unwrap()
             .then(res => {
-               
                 toast.success('credit-card service apply successfully!', {
                     style: {
                         marginTop: '80px'
                     }
-                }
-                )
+                });
             })
             .catch(err => {
                 toast.error(err?.data?.message, {
                     style: {
                         marginTop: '80px'
                     }
-                })
-            })
+                });
+            });
     }
+
     return (
         <div>
+            <head>
+                <title>{scholarshipDetails.metaTitle}</title>
+                <meta
+                    name="description"
+                    content={scholarshipDetails.metaDescription}
+                />
+                <meta
+                    property="og:title"
+                    content={scholarshipDetails.metaOgTitle}
+                />
+                <meta property="og:image" content={scholarshipDetails.metaOgImage} />
+                <meta
+                    property="og:description"
+                    content={scholarshipDetails.metaOgDescription}
+                />
+                <meta property="og:type" content="website" />
+                <link rel="canonical" href={scholarshipDetails.metaCanonical} />
+            </head>
             <Nav>
                 <div className='home-page'>
                     <div className='flex flex-col justify-center'>
-
                         <div className=" flex flex-col py-10 w-full justify-center" style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}>
                             <ScholarshipShowCard scholarships={scholarshipDetails} />
                         </div>
                         <AboutScholarship scholarships={scholarshipDetails} />
-                        
-
                         <FAQ topic='services/scholarship' />
                         <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Scholarship" isLoading={isLoading} />
                     </div>
                 </div>
-
                 <Footer />
             </Nav>
         </div>

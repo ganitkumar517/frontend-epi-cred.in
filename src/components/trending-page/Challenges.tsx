@@ -1,18 +1,12 @@
 "use client";
-import React, { useState } from "react";
+import React from "react";
 import ErrorIcon from "@mui/icons-material/Error";
-import dynamic from "next/dynamic";
+import Link from "next/link";
 
-const ClaimFormDialog = dynamic(() => import("./ClaimFormDialog"), {
-  ssr: false,
-});
 
 export default function Challenges() {
-  const [isDialogOpen, setDialogOpen] = useState(false);
 
-  const handleFormClose = () => {
-    setDialogOpen(false);
-  };
+
   return (
     <div
       className="lg:pb-16 lg:pt-[50px] py-10 px-3 lg:px-0 "
@@ -66,25 +60,20 @@ export default function Challenges() {
           process, connect you with trusted lenders, and help you save more.
           Let’s solve these challenges together! <span className="pr-1">❞</span>
         </p>
-        <button
-          style={{ boxShadow: "0px 6px 32px 0px rgba(255, 255, 255, 0.40)" }}
-          onClick={() => setDialogOpen(true)}
-          className="relative   mt-6 bg-white  flex h-[50px] max-w-64 px-8 font-bold items-center justify-center rounded-full overflow-hidden text-black hover:text-white shadow-2xl transition-all 
+        <Link
+          href="/education-loan-eligibility-checker"
+          aria-label="Check loan eligibility"
+        >
+          <button
+            style={{ boxShadow: "0px 6px 32px 0px rgba(255, 255, 255, 0.40)" }}
+            className="relative   mt-6 bg-white  flex h-[50px] max-w-64 px-8 font-bold items-center justify-center rounded-full overflow-hidden text-black hover:text-white shadow-2xl transition-all 
                before:absolute before:h-0 before:w-0 before:rounded-full before:bg-transparent before:duration-500 before:ease-out 
                hover:shadow-purple-600 hover:before:h-56 hover:before:w-64 hover:before:bg-[linear-gradient(90deg,#da00ff,#4479ce)]"
-        >
-          <span className="relative z-10">Get Free Loan Advice</span>
-        </button>
+          >
+            <span className="relative z-10">Check loan eligibility</span>
+          </button>
+        </Link>
       </div>
-      {isDialogOpen && (
-        <ClaimFormDialog
-          isShow={isDialogOpen}
-          onClose={handleFormClose}
-          prize={"Free Loan Advice"}
-          leadBySource="new-cta-page"
-           onClickName="Education loan Page free-loan-advice"
-        />
-      )}
     </div>
   );
 }

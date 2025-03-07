@@ -3,16 +3,16 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { Provider } from "react-redux";
 import { store } from "../store/Store";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { Toaster } from "react-hot-toast";
 import { usePathname } from "next/navigation";
 import Script from "next/script"; // ✅ Import Next.js Script component
 
 import dynamic from 'next/dynamic';
+import DialogForm from "./DialogForm";
 
 const WhatsAppIcon = dynamic(() => import("@mui/icons-material/WhatsApp"));
 const Image = dynamic(() => import("next/image"));
-const ClaimFormDialog = dynamic(() => import("@/components/explore-more/ClaimFormDialog"));
 const HeadScript = dynamic(() => import('@/utils/HeadScript'));
 const ValidateRoute = dynamic(() => import("@/components/common/ValidateRoute"));
 const inter = Inter({ subsets: ["latin"] });
@@ -24,15 +24,8 @@ export default function RootLayout({
 }>) {
   const [screenSize, setScreenSize] = useState(100);
   const pathName = usePathname();
-  const [isDialogOpen, setDialogOpen] = useState(false);
 
-  const handleButtonClicked = () => {
-    setDialogOpen(true);
-  };
 
-  const handleFormClose = () => {
-    setDialogOpen(false);
-  };
 
   useEffect(() => {
     function getZoomLevel() {
@@ -51,30 +44,7 @@ export default function RootLayout({
     window.location.href = whatsappMessage;
   };
 
-  useEffect(() => {
-    const leadFormExist = localStorage.getItem("leadForm");
-    const excludedRoutes = [
-      "/auth",
-      "/verify",
-      "/dashboard",
-      "/profile",
-      "/success",
-      "/education-loan-eligibility-checker",
-      "/dont-do-this?id=why-not"
-    ];
 
-    const isExcludedRoute = excludedRoutes.some(route => pathName.includes(route));
-    const urlParams = new URLSearchParams(window.location.search);
-    const isContactQueryPresent = urlParams.get("contact") === "true";
-
-    if (!leadFormExist && !isExcludedRoute && !isContactQueryPresent) {
-      const timer = setTimeout(() => {
-        handleButtonClicked();
-      }, 20000);
-
-      return () => clearTimeout(timer);
-    }
-  }, [pathName]);
 
 
   return (
@@ -132,35 +102,37 @@ export default function RootLayout({
         </noscript>
 
         <Toaster position="top-right" />
-        <Provider store={store}>
-          <ValidateRoute>{children}</ValidateRoute>
-          <ClaimFormDialog isShow={isDialogOpen} onClose={handleFormClose} prize='Explore Best Loan Offers' onClickName='Pop Up Form' leadBySource="website other pages" />
-          <button
-            onClick={handleWhatsAppClick}
-            className="fixed bottom-4 right-4 animate-bounce-3s w-[48px] h-[48px] bg-green-500 rounded-full p-1 shadow-lg hover:bg-green-600 transition-all"
-            aria-label="Chat on WhatsApp"
-          >
-            <div className="text-white ">
-              <WhatsAppIcon style={{ fontSize: "36px" }} />
-            </div>
-          </button>
-          {pathName !== "/best-education-loans-with-rewards" && (
+        <Suspense fallback={<div>...loading</div>}>
+          <Provider store={store}>
+            <ValidateRoute>{children}</ValidateRoute>
+            <DialogForm />
             <button
-              onClick={() => window.location.href = "/best-education-loans-with-rewards"}
-              className="fixed bottom-20 w-[50px] h-[50px] right-4 transition-transform duration-500 ease-in-out transform hover:rotate-180"
-              aria-label="Explore More"
+              onClick={handleWhatsAppClick}
+              className="fixed bottom-4 right-4 animate-bounce-3s w-[48px] h-[48px] bg-green-500 rounded-full p-1 shadow-lg hover:bg-green-600 transition-all"
+              aria-label="Chat on WhatsApp"
             >
-              <Image
-                src="/icons/spinning.svg"
-                alt=""
-                width={50}
-                height={50}
-                className=""
-                priority
-              />
+              <div className="text-white ">
+                <WhatsAppIcon style={{ fontSize: "36px" }} />
+              </div>
             </button>
-          )}
-        </Provider>
+            {pathName !== "/best-education-loans-with-rewards" && (
+              <button
+                onClick={() => window.location.href = "/best-education-loans-with-rewards"}
+                className="fixed bottom-20 w-[50px] h-[50px] right-4 transition-transform duration-500 ease-in-out transform hover:rotate-180"
+                aria-label="Explore More"
+              >
+                <Image
+                  src="/icons/spinning.svg"
+                  alt=""
+                  width={50}
+                  height={50}
+                  className=""
+                  priority
+                />
+              </button>
+            )}
+          </Provider>
+        </Suspense>
       </body>
     </html>
   );

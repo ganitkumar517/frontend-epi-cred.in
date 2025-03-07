@@ -13,7 +13,6 @@ export const validateRoutes = [
     "admit predictor",
     "scholarship predictor",
     "University Compare",
-    "Scholarship Predictor",
     "SOP Review",
     "Study Visa Fee Calculator",
     "Abroad Education Loan",

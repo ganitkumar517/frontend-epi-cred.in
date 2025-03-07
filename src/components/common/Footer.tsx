@@ -140,8 +140,8 @@ const Footer = () => {
               xs: 'none',
               sm: 'inline-flex',
               md: 'inline-flex',
-              lg: '-webkit-box',
-              xl: '-webkit-box'
+              lg: 'inline-flex',
+              xl: 'inline-flex'
             }
           }}>
           <Grid item xs={12} className='  ' sm={6} md={4} >

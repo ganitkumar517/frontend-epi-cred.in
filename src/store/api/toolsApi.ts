@@ -159,6 +159,13 @@ export const toolsApi = createApi({
                 url: '/tools/sop-generate',
                 body,
             })
+        }),
+        scholarshipPredictor: builder.mutation({
+            query: (body) => ({
+                method: 'post',
+                url: '/tools/scholarship-recomendation',
+                body,
+            })
         })
     }),
 });
@@ -187,6 +194,7 @@ export const {
     useBudgetCalculatorAddIncomeMutation,
     usePostCheckLoanEligibilityMutation,
     useSopGeneratorMutation,
+    useScholarshipPredictorMutation,
     useLazyWeatherSearchCityQuery,
     useLazyGetCheckLoanEligibilityDataQuery
 } = toolsApi;

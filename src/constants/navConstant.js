@@ -6,7 +6,7 @@ export const navContent = [
             { "name": "Domestic Education Loan", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/o3prfk1av8codagwzuej" },
             { "name": "Forex Card", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/ydqknsubkmgryr7xnry2" },
             { "name": "Travel Insurance", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/aiazajsnxifhagqeipbc" },
-            { "name": "Scholarships", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/qx9bsxsm2zqmzyc39sze" },
+            
             { "name": "Flight Tickets", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/hbscyxhyspk91ttnybey" },
             { "name": "Sim Card", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/kxg96wscm5ewsv1esylp" },
             { "name": "Credit Card", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/ry9sjinamhtse4meez5g" },
@@ -74,11 +74,13 @@ export const navContent = [
     {
         "name": "Resources",
         "subItems": [
+            { "name": "Scholarships", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/qx9bsxsm2zqmzyc39sze" },
             { "name": "Blog", "icon": "/vectors/blog-icon.svg" },
             { "name": "Webinars", "icon": "/vectors/webinars-icon.svg" },
             { "name": "Offline Events", "icon": "/vectors/offline-event-icon.svg" },
             { "name": "Forums", "icon": "/vectors/forums-icon.svg" },
-            { "name": "FAQs", "icon": "/vectors/faq-icon.svg" }
+            { "name": "FAQs", "icon": "/vectors/faq-icon.svg" },
+          
         ]
     },
     {
@@ -87,7 +89,6 @@ export const navContent = [
             {
                 "name": "OUR LENDING PARTNERS",
                 "subItems": [
-                    { "name": "Abroad Education Loan", "icon": "/vectors/trending-icon.svg" },
                     { "name": "Avanse Education Loan", "icon": "/vectors/trending-icon.svg" },
                     { "name": "Incred Education Loan", "icon": "/vectors/trending-icon.svg" },
                     { "name": "HDFC Credila Education Loan", "icon": "/vectors/trending-icon.svg" },
@@ -142,11 +143,5 @@ export const navContent = [
             { "name": "info@epicred.in", "icon": "/vectors/mail-icon.svg" }
         ]
     },
-    {
-        "name": "Dashboard",
-        "subItems": [
-            { "name": "Login as Agent", "icon": "/image/agent-icon.svg" }
-
-        ]
-    }
+    
 ]

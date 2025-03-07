@@ -14,7 +14,7 @@ const HamburgerIcon =
 import { navContent } from "../../constants/navConstant";
 import DrawerContent from "./DrawerContent";
 import { useRouter } from "next/navigation";
-import { ArrowDropDownIcon } from "@mui/x-date-pickers/icons";
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import Link from "next/link";
 
 interface NavProps {
@@ -174,7 +174,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
             />
           </a>
           <div className="flex items-center gap-4 md:gap-16 lg:gap-2 xl:gap-5">
-            <ul className="hidden font-bold xl:flex lg:flex p-4 md:p-0 mt-4 border border-gray-100 rounded-lg bg-gray-50 md:flex-row gap-10 lg:gap-3 xl:gap-7 md:mt-0 md:border-0 md:bg-white">
+            <ul className="hidden  xl:flex lg:flex p-4 md:p-0 mt-4 border border-gray-100 rounded-lg bg-gray-50 md:flex-row gap-10 lg:gap-3 xl:gap-7 md:mt-0 md:border-0 md:bg-white">
               {navContent.map((menuItem, index) => (
                 <li key={index} className="cursor-pointer relative">
                   <div
@@ -183,7 +183,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                       }`}
                   >
                     <p className="whitespace-nowrap">{menuItem.name}</p>
-                    <ArrowDropDownIcon
+                    <KeyboardArrowDownIcon
                       className="transition-all duration-300 ease-in-out"
                       style={{
                         fill: open === index

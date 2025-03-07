@@ -1,5 +1,5 @@
 import React from 'react'
-import Scholarship from '../../../components/services/scholarship/page'
+import Scholarship from '@/components/services/scholarship/page'
 
 const page = () => {
   return (

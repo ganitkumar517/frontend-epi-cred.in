@@ -20,11 +20,11 @@ export default function HowApply() {
             <button
           style={{ boxShadow: "0px 6px 32px 0px rgba(255, 255, 255, 0.40)" }}
           onClick={() => setDialogOpen(true)}
-          className="relative   mt-6 bg-white  flex h-[50px] max-w-52 px-8 font-bold items-center justify-center rounded-full overflow-hidden text-black hover:text-white shadow-2xl transition-all 
+          className="relative   mt-6 bg-white  flex h-[50px] max-w-64 px-8 font-bold items-center justify-center rounded-full overflow-hidden text-black hover:text-white shadow-2xl transition-all 
                before:absolute before:h-0 before:w-0 before:rounded-full before:bg-transparent before:duration-500 before:ease-out 
-               hover:shadow-purple-600 hover:before:h-56 hover:before:w-52 hover:before:bg-[linear-gradient(90deg,#da00ff,#4479ce)]"
+               hover:shadow-purple-600 hover:before:h-56 hover:before:w-64 hover:before:bg-[linear-gradient(90deg,#da00ff,#4479ce)]"
         >
-          <span className="relative z-10">Apply Now</span>
+          <span className="relative z-10">Get Free Loan Advice</span>
         </button>
             {isDialogOpen && (
                 <ClaimFormDialog

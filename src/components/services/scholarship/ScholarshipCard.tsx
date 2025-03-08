@@ -1,4 +1,4 @@
-import React, { useState , useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import CloseIcon from "@mui/icons-material/Close";
 import Pagination from "@mui/material/Pagination";
@@ -6,6 +6,7 @@ import NotFoundImage from "../../../../public/icons/no-item-found.svg";
 import { Tooltip } from "@mui/material";
 import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import { useLazyConvertCurrencyQuery } from "@/store/api/toolsApi";
+import Link from "next/link";
 
 interface ScholarshipCardProps {
   selectedFilters: any;
@@ -34,12 +35,12 @@ const ScholarshipCard: React.FC<ScholarshipCardProps> = ({
         scholarships.map(async (scholarship) => {
           const { TuitionFeesCoverage, TuitionFeesCurrencyCode } = scholarship;
 
-          
+
           if (!TuitionFeesCurrencyCode || TuitionFeesCoverage.includes("%")) {
             return { ...scholarship, convertedAmount: TuitionFeesCoverage };
           }
 
-         
+
           const amountMatch = TuitionFeesCoverage.match(/(\d[\d,]*)/);
           const amount = amountMatch ? parseInt(amountMatch[0].replace(/,/g, ""), 10) : 0;
 
@@ -66,7 +67,7 @@ const ScholarshipCard: React.FC<ScholarshipCardProps> = ({
     convertCurrencies();
   }, [scholarships, fetchConversion]);
 
- 
+
   const pageCount = Math.ceil(scholarships.length / scholarshipsPerPage);
 
   const displayedScholarships = scholarships.slice(
@@ -80,15 +81,17 @@ const ScholarshipCard: React.FC<ScholarshipCardProps> = ({
     const roundedAmount = Math.round(numberAmount);
     return new Intl.NumberFormat("en-IN").format(roundedAmount);
   };
-  
+
 
   const handleViewDetails = (title: string) => {
     const universitySlug = title.toLowerCase().replace(/ /g, "-");
     if (typeof window !== "undefined") {
-      window.location.href = `/services/scholarships/${universitySlug}`;
+      window.location.href = `/scholarships/${universitySlug}`;
     }
   };
+
  
+
   const handlePageChange = (
     event: React.ChangeEvent<unknown>,
     value: number
@@ -149,9 +152,12 @@ const ScholarshipCard: React.FC<ScholarshipCardProps> = ({
 
               <div className="sm:p-6 p-4 flex flex-col justify-between ">
                 <div className="flex justify-between items-start">
-                  <p className="text-xl md:text-2xl text-[#02347D] font-bold">
-                    {scholarship.title}
-                  </p>
+                <Link
+  href={`/scholarships/${scholarship.title.toLowerCase().replace(/ /g, "-")}`}
+  className="text-xl md:text-2xl text-[#02347D] font-bold"
+>
+  {scholarship.title}
+</Link>
                 </div>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-28 items-start pt-4 ">
                   <div className="w-full md:w-52 text-start">
@@ -159,26 +165,26 @@ const ScholarshipCard: React.FC<ScholarshipCardProps> = ({
                       Benefits Worth
                     </p>
                     <p className="text-base text-[#3A3A3A] font-bold">
-  {scholarship.convertedAmount ? `₹ ${formatAmount(scholarship.convertedAmount)}` : scholarship.TuitionFeesCoverage}{" "}
-  <Tooltip
-    title={
-      scholarship.TuitionFeesCoverage &&
-      /^[0-9]+%$/.test(scholarship.TuitionFeesCoverage) // Check if it's a valid percentage
-        ? `Covers ${scholarship.TuitionFeesCoverage} of Tuition Fees (${scholarship.Frequency})`
-        : `₹ ${formatAmount(scholarship.convertedAmount)} (${scholarship.Frequency})`
-    }
-    arrow
-  >
-    <InfoOutlinedIcon
-      fontSize="small"
-      sx={{
-        color: "#757575",
-        marginLeft: "0.rem",
-        cursor: "pointer",
-      }}
-    />
-  </Tooltip>
-</p>
+                      {scholarship.convertedAmount ? `₹ ${formatAmount(scholarship.convertedAmount)}` : scholarship.TuitionFeesCoverage}{" "}
+                      <Tooltip
+                        title={
+                          scholarship.TuitionFeesCoverage &&
+                            /^[0-9]+%$/.test(scholarship.TuitionFeesCoverage) // Check if it's a valid percentage
+                            ? `Covers ${scholarship.TuitionFeesCoverage} of Tuition Fees (${scholarship.Frequency})`
+                            : `₹ ${formatAmount(scholarship.convertedAmount)} (${scholarship.Frequency})`
+                        }
+                        arrow
+                      >
+                        <InfoOutlinedIcon
+                          fontSize="small"
+                          sx={{
+                            color: "#757575",
+                            marginLeft: "0.rem",
+                            cursor: "pointer",
+                          }}
+                        />
+                      </Tooltip>
+                    </p>
 
                   </div>
                   <div className="w-full md:w-52 text-start">

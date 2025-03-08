@@ -11,6 +11,7 @@ import FmdGoodOutlinedIcon from '@mui/icons-material/FmdGoodOutlined';
 import footerData from './footerData.json';
 import { useRouter } from 'next/navigation';
 import ClaimFormDialog from '../explore-more/ClaimFormDialog';
+import XIcon from '@mui/icons-material/X';
 
 const FooterSection = () => {
     const router = useRouter();
@@ -69,7 +70,7 @@ const FooterSection = () => {
                                 className="mr-2 cursor-pointer !font-sarabun"
                                 onClick={() => router.push("https://x.com/EpiCredofficial")}
                             >
-                                <Twitter style={{ color: "#1da1f2" }} />
+                                <XIcon style={{ color: "#000000" }} />
                             </Typography>
                             <Typography
                                 className="mr-2 cursor-pointer text-red-600 !font-sarabun"
@@ -243,7 +244,7 @@ const FooterSection = () => {
                                 className="mr-2 cursor-pointer !font-sarabun"
                                 onClick={() => router.push("https://x.com/EpiCredofficial")}
                             >
-                                <Twitter style={{ color: "#1da1f2" }} />
+                                <XIcon style={{ color: "#1da1f2" }} />
                             </Typography>
                             <Typography
                                 className="mr-2 cursor-pointer text-red-600 !font-sarabun"

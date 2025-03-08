@@ -7,11 +7,11 @@ export default function Page() {
     return (
         <HelmetProvider>
             <div>
-                <Helmet>
-                    <title>Education Loan Made Easy | Compare & Save with EpiCred</title>
+                <head>
+                    <title>Eduction Loans – Secure the Best Study Loan for India & Abroad</title>
                     <meta
                         name="description"
-                        content="Looking for the best education loan? Compare 15+ lenders, secure loans up to ₹1.5 Cr, and save up to ₹10L. Fast approvals, no hidden charges. Check now!"
+                        content="Find the best Education loan options with EpiCred. Compare interest rates, repayment plans, and eligibility criteria to finance your studies in India or abroad easily."
                     />
                     <meta
                         name="keywords"
@@ -19,15 +19,16 @@ export default function Page() {
                     />
                     <meta
                         property="og:title"
-                        content="Education Loan Made Easy | Compare & Save with EpiCred"
+                        content="Eduction Loans – Secure the Best Study Loan for India & Abroad"
                     />
+                    <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/v1731586240/HomePage/qsnxylb2tv9oe3fs0e0c.svg" />
                     <meta
                         property="og:description"
-                        content="Looking for the best education loan? Compare 15+ lenders, secure loans up to ₹1.5 Cr, and save up to ₹10L. Fast approvals, no hidden charges. Check now!"
+                        content="Find the best Education loan options with EpiCred. Compare interest rates, repayment plans, and eligibility criteria to finance your studies in India or abroad easily."
                     />
                     <meta property="og:type" content="website" />
                     <link rel="canonical" href="https://epicred.in/education-loan" />
-                </Helmet>
+                </head>
                 <TrendingPage />
             </div>
         </HelmetProvider >

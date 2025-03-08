@@ -169,6 +169,24 @@ const CreateBlog: React.FC = () => {
   };
   return (
     <Nav>
+       <head>
+                <title>Effortlessly Publish Blogs with EpicRed -Fast & Easy Blogging</title>
+                <meta
+                    name="description"
+                    content="Stop Struggling with Blogging! EpicRed Offers Fast, Easy, and Effortless Blog Publishing. Create, Publish, and Share Your Content Seamlessly."
+                />
+                <meta
+                    property="og:title"
+                    content="Effortlessly Publish Blogs with EpicRed -Fast & Easy Blogging"
+                />
+                <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/v1731586240/HomePage/qsnxylb2tv9oe3fs0e0c.svg"/>
+                <meta
+                    property="og:description"
+                    content="Stop Struggling with Blogging! EpicRed Offers Fast, Easy, and Effortless Blog Publishing. Create, Publish, and Share Your Content Seamlessly."
+                />
+                <meta property="og:type" content="website" />
+                <link rel="canonical" href="https://epicred.in/blog/create" />
+            </head>
       <div id='blog-detail' className="home-page">
         <div
           style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}

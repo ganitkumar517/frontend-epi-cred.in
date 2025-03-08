@@ -51,6 +51,24 @@ export default function Page(): JSX.Element {
     return (
         <div>
             <Nav>
+            <head>
+                <title>{bankDetails.titleTag}</title>
+                <meta
+                    name="description"
+                    content={bankDetails.descriptionTag}
+                />
+                <meta
+                    property="og:title"
+                    content={bankDetails.titleTag}
+                />
+                <meta property="og:image" content={bankDetails.Image}/>
+                <meta
+                    property="og:description"
+                    content={bankDetails.descriptionTag}
+                />
+                <meta property="og:type" content="website" />
+                <link rel="canonical" href={bankDetails.url} />
+            </head>
                 <Banner
                     description="See all the info about how you can get educational loan, benefits, eligibility, documents required and much more."
                     title={bankDetails.name}

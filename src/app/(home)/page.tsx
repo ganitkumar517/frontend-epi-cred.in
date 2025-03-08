@@ -23,7 +23,26 @@ export default function page() {
 
 
   return (
+
     <Nav>
+       <head>
+                <title>EpiCred – Easy Education Loans for India & Abroad | Compare & Apply</title>
+                <meta
+                    name="description"
+                    content="Get the best education loan for studying in India and abroad with EpiCred. Compare loan options, interest rates, and eligibility from top banks and lenders. Apply hassle-free today!"
+                />
+                <meta
+                    property="og:title"
+                    content="EpiCred – Easy Education Loans for India & Abroad | Compare & Apply"
+                />
+                <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/v1731586240/HomePage/qsnxylb2tv9oe3fs0e0c.svg"/>
+                <meta
+                    property="og:description"
+                    content="Get the best education loan for studying in India and abroad with EpiCred. Compare loan options, interest rates, and eligibility from top banks and lenders. Apply hassle-free today!"
+                />
+                <meta property="og:type" content="website" />
+                <link rel="canonical" href="https://epicred.in" />
+            </head>
       <div className='home-page'>
         <LandingPage />
         <HowItWorks />

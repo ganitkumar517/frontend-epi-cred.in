@@ -23,6 +23,24 @@ const Page = () => {
   return (
     <div>
       <Nav>
+      <head>
+                <title>Interest Calculator - Calculate Loan Interest Easily</title>
+                <meta
+                    name="description"
+                    content="Use our interest calculator to estimate education loan interest. Get clarity on repayment plans and financial commitments."
+                />
+                <meta
+                    property="og:title"
+                    content="Interest Calculator - Calculate Loan Interest Easily"
+                />
+                <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/tools/our-tools/xovtj5romhv6jev7eyxj.svg"/>
+                <meta
+                    property="og:description"
+                    content="Use our interest calculator to estimate education loan interest. Get clarity on repayment plans and financial commitments."
+                />
+                <meta property="og:type" content="website" />
+                <link rel="canonical" href="https://epicred.in/interest-calculator" />
+            </head>
         <div className='home-page'>
           <Banner title={<>Interest Calculator</>}
             description={<>Calculate your loan interest to understand payment terms. </>}

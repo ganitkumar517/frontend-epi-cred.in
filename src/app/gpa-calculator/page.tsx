@@ -9,6 +9,24 @@ export default function page() {
     return (
 
         <Nav>
+            <head>
+                <title>Epicred GPA Calculator - Calculate Your GPA Easily</title>
+                <meta
+                    name="description"
+                    content="Calculate your GPA quickly with Epicred's GPA Calculator. Track your academic performance and improve your grades with accurate results."
+                />
+                <meta
+                    property="og:title"
+                    content="Epicred GPA Calculator - Calculate Your GPA Easily"
+                />
+                <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/services/lylbhaw1vxsxga6wyrik.svg"/>
+                <meta
+                    property="og:description"
+                    content="Calculate your GPA quickly with Epicred's GPA Calculator. Track your academic performance and improve your grades with accurate results."
+                />
+                <meta property="og:type" content="website" />
+                <link rel="canonical" href="https://epicred.in/gpa-calculator" />
+            </head>
             <div className="home-page">
                 <Banner title={<>GPA Converter</>}
                     description={<>Quickly calculate your GPA to track academic performance.</>}

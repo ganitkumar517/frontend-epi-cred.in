@@ -248,7 +248,7 @@ export default function Testimonials() {
                before:absolute before:h-0 before:w-0 before:rounded-full before:bg-transparent before:duration-500 before:ease-out 
                hover:shadow-purple-600 hover:before:h-56 hover:before:w-64 hover:before:bg-[linear-gradient(90deg,#da00ff,#4479ce)]"
             >
-              <span className="relative z-10">Apply Now</span>
+              <span className="relative z-10">Get Free loan Advice</span>
             </button>
                 {isDialogOpen && (
                     <ClaimFormDialog

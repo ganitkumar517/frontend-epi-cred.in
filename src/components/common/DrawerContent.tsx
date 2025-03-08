@@ -14,15 +14,16 @@ import ExpandLess from '@mui/icons-material/ExpandLess';
 import ExpandMore from '@mui/icons-material/ExpandMore';
 import CloseIcon from '@mui/icons-material/Close';
 import { navContent } from '../../constants/navConstant'; // Assuming this is where your navContent is imported from
-import { useRouter } from 'next/navigation';
+// import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 
 interface DrawerContentProps {
-    onClose: (event: React.KeyboardEvent | React.MouseEvent) => void;
+    onClose: any;
 }
 
 const DrawerContent: React.FC<DrawerContentProps> = ({ onClose }) => {
     const [openIndex, setOpenIndex] = React.useState<number | null>(null);
-    const router = useRouter();
+    // const router = useRouter();
 
     const handleItemClick = (index: number) => {
         if (openIndex === index) {
@@ -32,48 +33,54 @@ const DrawerContent: React.FC<DrawerContentProps> = ({ onClose }) => {
         }
     };
 
-    const handleOnClickToggle = (event: React.MouseEvent, name: string) => {
-        onClose(event);
+    const handleOnClickToggle = (name: string) => {
+        onClose(false);
         const route = name.split(" ").join("-").toLowerCase();
-        if (typeof window !== "undefined") {
-            window.location.href = `/${route}`
-        }
+        // if (typeof window !== "undefined") {
+        //     window.location.href = `/${route}`
+        // }
+        return `/${route}`
     }
 
-    const handleContactToggle = (event: React.MouseEvent, index: number) => {
-        onClose(event);
-        if (typeof window !== "undefined") {
-            if (index === 0) {
-                const whatsappMessage = `https://wa.me/918968839609?text=Hello%20Epicred%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services.`;
-                window.location.href = whatsappMessage;
-            } else if (index === 1) {
-                window.location.href = "tel:918968839609"
-            } else if (index === 2) {
-                window.location.href = "mailto:info@epicred.in"
-            }
+    const handleContactToggle = (index: number) => {
+        onClose(false);
+        // if (typeof window !== "undefined") {
+        if (index === 0) {
+            const whatsappMessage = `https://wa.me/918968839609?text=Hello%20Epicred%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services.`;
+            // window.location.href = whatsappMessage;
+            return whatsappMessage;
+        } else if (index === 1) {
+            // window.location.href = "tel:918968839609"
+            return "tel:918968839609"
+        } else if (index === 2) {
+            // window.location.href = "mailto:info@epicred.in"
+            return "mailto:info@epicred.in"
         }
+        // }
     }
     const handleDashboardToggle = (name: string) => {
         if (name === 'Login as Agent') {
-            router.push('https://agent.epicred.in/')
+            // router.push('https://agent.epicred.in/')
+            return 'https://agent.epicred.in/'
         }
     }
-    const handleServiceClick = (event: React.MouseEvent, name: string) => {
-        onClose(event);
-        if (typeof window !== "undefined") {
-            window.location.href = `/services/${name.split(' ').join('-').toLowerCase()}`
-        }
+    const handleServiceClick = (name: string) => {
+        onClose(false);
+        // if (typeof window !== "undefined") {
+        //     window.location.href = `/services/${name.split(' ').join('-').toLowerCase()}`
+        // }
+        return `/services/${name.split(' ').join('-').toLowerCase()}`
     }
     return (
         <Box
             sx={{ width: "100%", position: "relative" }}
             role="presentation"
             // onClick={onClose}
-            onKeyDown={onClose}
+            onKeyDown={onClose(false)}
         >
             <div className="py-12 px-14 flex justify-center items-center">
                 <Image src={Logo} alt="logo" width={196} height={96} className='h-auto w-auto' />
-                <CloseIcon fontSize='large' className="text-neutral-400 w-6 h-6 border border-neutral-400 rounded-lg  absolute top-4 right-4" onClick={onClose} />
+                <CloseIcon fontSize='large' className="text-neutral-400 w-6 h-6 border border-neutral-400 rounded-lg  absolute top-4 right-4" onClick={onClose(false)} />
             </div>
             <hr></hr>
             <div className="py-9 px-2.5 flex flex-col justify-between h-full">
@@ -98,26 +105,30 @@ const DrawerContent: React.FC<DrawerContentProps> = ({ onClose }) => {
                                                 </ListItemButton>
                                             </ListItem>
                                             {category.subItems.map((subItem, subIndex) => (
-                                                <ListItem key={subIndex} disablePadding onClick={(event) => menuItem.name === "Loans" ? handleOnClickToggle(event, category.name === "OUR LENDING PARTNERS" ? `Bank/${subItem.name}` : `Country-Page/${subItem.name}`) : handleOnClickToggle(event, subItem.name)}>
-                                                    <ListItemButton className='flex items-center'>
-                                                        <ListItemIcon>
-                                                            <Image src={subItem.icon} alt="icon" width={20} height={20} />
-                                                        </ListItemIcon>
-                                                        <div className='!font-sarabun ' >{subItem.name}</div>
-                                                    </ListItemButton>
-                                                </ListItem>
+                                                <Link href={menuItem.name === "Loans" ? handleOnClickToggle(category.name === "OUR LENDING PARTNERS" ? `Bank/${subItem.name}` : `Country-Page/${subItem.name}`) : handleOnClickToggle(subItem.name)}>
+                                                    <ListItem key={subIndex} disablePadding >
+                                                        <ListItemButton className='flex items-center'>
+                                                            <ListItemIcon>
+                                                                <Image src={subItem.icon} alt="icon" width={20} height={20} />
+                                                            </ListItemIcon>
+                                                            <div className='!font-sarabun ' >{subItem.name}</div>
+                                                        </ListItemButton>
+                                                    </ListItem>
+                                                </Link>
                                             ))}
                                         </div>
                                     ))}
                                     {!menuItem.categories && menuItem.subItems.map((subItem, subIndex) => (
-                                        <ListItem key={subIndex} disablePadding className="!px-4" onClick={(event) => menuItem.name === "Contact" ? handleContactToggle(event, subIndex) : menuItem.name === "Dashboard" ? handleDashboardToggle(subItem.name) : menuItem.name === "Our Services" ? handleServiceClick(event, subItem.name) : handleOnClickToggle(event, subItem.name)}>
-                                            <ListItemButton className='flex items-center'>
-                                                <ListItemIcon>
-                                                    <Image src={subItem.icon} alt="icon" width={20} height={20} />
-                                                </ListItemIcon>
-                                                <div className='!font-sarabun' >{subItem.name} </div>
-                                            </ListItemButton>
-                                        </ListItem>
+                                        <Link href={menuItem.name === "Contact" ? handleContactToggle(subIndex) || '/' : menuItem.name === "Dashboard" ? handleDashboardToggle(subItem.name) || '/' : menuItem.name === "Our Services" ? handleServiceClick(subItem.name) || '/' : handleOnClickToggle(subItem.name) || '/'}>
+                                            <ListItem key={subIndex} disablePadding className="!px-4">
+                                                <ListItemButton className='flex items-center'>
+                                                    <ListItemIcon>
+                                                        <Image src={subItem.icon} alt="icon" width={20} height={20} />
+                                                    </ListItemIcon>
+                                                    <div className='!font-sarabun' >{subItem.name} </div>
+                                                </ListItemButton>
+                                            </ListItem>
+                                        </Link>
                                     ))}
                                 </List>
                             </Collapse>

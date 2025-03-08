@@ -14,7 +14,8 @@ const HamburgerIcon =
 import { navContent } from "../../constants/navConstant";
 import DrawerContent from "./DrawerContent";
 import { useRouter } from "next/navigation";
-import { ArrowDropDownIcon } from "@mui/x-date-pickers/icons";
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
+import Link from "next/link";
 
 interface NavProps {
   children: ReactNode;
@@ -66,27 +67,32 @@ const Nav: React.FC<NavProps> = ({ children }) => {
     document.body.style.overflowY = "scroll";
     setDrawerOpen(false);
     const route = name.split(" ").join("-").toLowerCase();
-    if (typeof window !== "undefined") {
-      window.location.href = `/${route}`;
-    }
+    // if (typeof window !== "undefined") {
+    //   window.location.href = `/${route}`;
+    // }
+    return `/${route}`
   };
 
   const handleContactToggle = (index: number) => {
-    if (typeof window !== "undefined") {
-      if (index === 0) {
-        const whatsappMessage = `https://wa.me/918968839609?text=Hello%20Epicred%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services.`;
-        window.location.href = whatsappMessage;
-      } else if (index === 1) {
-        window.location.href = "tel:918968839609";
-      } else if (index === 2) {
-        window.location.href = "mailto:info@epicred.in";
-      }
+    // if (typeof window !== "undefined") {
+    if (index === 0) {
+      const whatsappMessage = `https://wa.me/918968839609?text=Hello%20Epicred%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services.`;
+      // window.location.href = whatsappMessage;
+      return whatsappMessage;
+    } else if (index === 1) {
+      // window.location.href = "tel:918968839609";
+      return "tel:918968839609"
+    } else if (index === 2) {
+      // window.location.href = "mailto:info@epicred.in";
+      return "mailto:info@epicred.in"
     }
+    // }
   };
 
   const handleDashboardToggle = (name: string) => {
     if (name === "Login as Agent") {
-      router.push("https://agent.epicred.in/");
+      // router.push("https://agent.epicred.in/");
+      return "https://agent.epicred.in/"
     }
   };
 
@@ -122,25 +128,27 @@ const Nav: React.FC<NavProps> = ({ children }) => {
   const popperContent = (menuItem: any) => (
     <ul className="list-none p-0 m-0 flex gap-x-2 py-2 flex-col">
       {menuItem.subItems.map((subItem: any, subIndex: number) => (
-        <li
-          key={subIndex}
-          className="hover:bg-[#EDF3FD] rounded-[4px] py-2 px-4 cursor-pointer flex items-center gap-4"
-          onClick={() =>
-            menuItem.name === "Contact"
-              ? handleContactToggle(subIndex)
-              : menuItem.name === "Dashboard"
-              ? handleDashboardToggle(subItem.name)
-              : handleOnClickToggle(subItem.name)
-          }
-        >
-          <Image src={subItem.icon} alt="icon" width={16} height={16} />
-          <Typography
-            sx={{ fontWeight: "bold", color: "#111B29" }}
-            className="!font-sarabun"
+        <Link href={menuItem.name === "Contact" ? handleContactToggle(subIndex) || '/' : menuItem.name === "Dashboard" ? handleDashboardToggle(subItem.name) || '/' : handleOnClickToggle(subItem.name) || '/'}>
+          <li
+            key={subIndex}
+            className="hover:bg-[#EDF3FD] rounded-[4px] py-2 px-4 cursor-pointer flex items-center gap-4"
+          // onClick={() =>
+          //   menuItem.name === "Contact"
+          //     ? handleContactToggle(subIndex)
+          //     : menuItem.name === "Dashboard"
+          //       ? handleDashboardToggle(subItem.name)
+          //       : handleOnClickToggle(subItem.name)
+          // }
           >
-            {subItem.name}
-          </Typography>
-        </li>
+            <Image src={subItem.icon} alt="icon" width={16} height={16} />
+            <Typography
+              sx={{ fontWeight: "bold", color: "#111B29" }}
+              className="!font-sarabun"
+            >
+              {subItem.name}
+            </Typography>
+          </li>
+        </Link>
       ))}
     </ul>
   );
@@ -149,9 +157,8 @@ const Nav: React.FC<NavProps> = ({ children }) => {
     <div>
       <header
         id="nav"
-        className={`sticky top-0 left-0 right-0 z-[50000] ${
-          hasScrolled ? "shadow-md" : ""
-        } transition-all`}
+        className={`sticky top-0 left-0 right-0 z-[50000] ${hasScrolled ? "shadow-md" : ""
+          } transition-all`}
       >
         <div className="flex  items-center justify-between lg:px-3 xl:px-14 px-4 md:px-12 h-[60px] bg-white">
           <a
@@ -167,35 +174,34 @@ const Nav: React.FC<NavProps> = ({ children }) => {
             />
           </a>
           <div className="flex items-center gap-4 md:gap-16 lg:gap-2 xl:gap-5">
-            <ul className="hidden font-bold xl:flex lg:flex p-4 md:p-0 mt-4 border border-gray-100 rounded-lg bg-gray-50 md:flex-row gap-10 lg:gap-3 xl:gap-7 md:mt-0 md:border-0 md:bg-white">
+            <ul className="hidden  xl:flex lg:flex p-4 md:p-0 mt-4 border border-gray-100 rounded-lg bg-gray-50 md:flex-row gap-10 lg:gap-3 xl:gap-7 md:mt-0 md:border-0 md:bg-white">
               {navContent.map((menuItem, index) => (
                 <li key={index} className="cursor-pointer relative">
                   <div
-      onClick={(e) => handleClick(e, index)}
-      className={`cursor-pointer text-[#3A3A3A] lg:text-sm xl:text-base text-base p-4 bg-transparent flex items-center gap-0 whitespace-nowrap ${
-        open === index ? "text-gradient" : ""
-      }`}
-    >
-      <p className="whitespace-nowrap">{menuItem.name}</p>
-      <ArrowDropDownIcon
-        className="transition-all duration-300 ease-in-out"
-        style={{
-          fill: open === index
-            ? "url(#gradient1)"
-            : "#3A3A3A", // Default color
-          transition: "fill 0.3s ease-in-out",
-        }}
-      />
-      {/* Define the gradient in an SVG filter */}
-      <svg width="0" height="0">
-        <defs>
-          <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#da00ff" />
-            <stop offset="100%" stopColor="#4479ce" />
-          </linearGradient>
-        </defs>
-      </svg>
-    </div>
+                    onClick={(e) => handleClick(e, index)}
+                    className={`cursor-pointer text-[#3A3A3A] lg:text-sm xl:text-base text-base p-4 bg-transparent flex items-center gap-0 whitespace-nowrap ${open === index ? "text-gradient" : ""
+                      }`}
+                  >
+                    <p className="whitespace-nowrap">{menuItem.name}</p>
+                    <KeyboardArrowDownIcon
+                      className="transition-all duration-300 ease-in-out"
+                      style={{
+                        fill: open === index
+                          ? "url(#gradient1)"
+                          : "#3A3A3A", // Default color
+                        transition: "fill 0.3s ease-in-out",
+                      }}
+                    />
+                    {/* Define the gradient in an SVG filter */}
+                    <svg width="0" height="0">
+                      <defs>
+                        <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="0%">
+                          <stop offset="0%" stopColor="#da00ff" />
+                          <stop offset="100%" stopColor="#4479ce" />
+                        </linearGradient>
+                      </defs>
+                    </svg>
+                  </div>
                   <Popper
                     id={id}
                     open={open === index}
@@ -229,53 +235,64 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                           }}
                         >
                           {menuItem.name === "Resources" ||
-                          menuItem.name === "Contact" ||
-                          menuItem.name === "Dashboard" ? (
+                            menuItem.name === "Contact" ||
+                            menuItem.name === "Dashboard" ? (
                             popperContent(menuItem)
                           ) : (
                             <ul
-                              className={`grid gap-x-6 overflow-auto justify-center list-none p-6 max-h-[500px] overflow-y-auto ${
-                                menuItem.name === "Loans"
-                                  ? "grid-cols-2"
-                                  : "grid-cols-3"
-                              }`}
+                              className={`grid gap-x-6 overflow-auto justify-center list-none p-6 max-h-[500px] overflow-y-auto ${menuItem.name === "Loans"
+                                ? "grid-cols-2"
+                                : "grid-cols-3"
+                                }`}
                             >
                               {menuItem.categories
                                 ? menuItem.categories.map(
-                                    (category, catIndex) => (
-                                      <li
-                                        key={catIndex}
-                                        className="cursor-pointer max-w-64"
+                                  (category, catIndex) => (
+                                    <li
+                                      key={catIndex}
+                                      className="cursor-pointer max-w-64"
+                                    >
+                                      <Typography
+                                        variant="subtitle1"
+                                        sx={{
+                                          color: "#97A3B7",
+                                          fontSize: "12px",
+                                          mb: "16px",
+                                        }}
+                                        className="!font-sarabun"
                                       >
-                                        <Typography
-                                          variant="subtitle1"
-                                          sx={{
-                                            color: "#97A3B7",
-                                            fontSize: "12px",
-                                            mb: "16px",
-                                          }}
-                                          className="!font-sarabun"
-                                        >
-                                          {category.name}
-                                        </Typography>
-                                        <ul className="list-none p-0 m-0 flex gap-x-2 flex-col">
-                                          {category.subItems.map(
-                                            (subItem, subIndex) => (
+                                        {category.name}
+                                      </Typography>
+                                      <ul className="list-none p-0 m-0 flex gap-x-2 flex-col">
+                                        {category.subItems.map(
+                                          (subItem, subIndex) => (
+                                            <Link href={menuItem.name === "Loans"
+                                              ? handleOnClickToggle(
+                                                category.name ===
+                                                  "OUR LENDING PARTNERS"
+                                                  ? `Bank/${subItem.name}`
+                                                  : `Country-Page/${subItem.name}`
+                                              )
+                                              : handleOnClickToggle(
+                                                subItem.name
+                                              )}
+                                              rel="noopener noreferrer"
+                                            >
                                               <li
                                                 key={subIndex}
                                                 className="cursor-pointer flex items-center gap-4 hover:bg-[#EDF3FD] rounded-[4px] py-2 px-4"
-                                                onClick={() =>
-                                                  menuItem.name === "Loans"
-                                                    ? handleOnClickToggle(
-                                                        category.name ===
-                                                          "OUR LENDING PARTNERS"
-                                                          ? `Bank/${subItem.name}`
-                                                          : `Country-Page/${subItem.name}`
-                                                      )
-                                                    : handleOnClickToggle(
-                                                        subItem.name
-                                                      )
-                                                }
+                                              // onClick={() =>
+                                              //   menuItem.name === "Loans"
+                                              //     ? handleOnClickToggle(
+                                              //       category.name ===
+                                              //         "OUR LENDING PARTNERS"
+                                              //         ? `Bank/${subItem.name}`
+                                              //         : `Country-Page/${subItem.name}`
+                                              //     )
+                                              //     : handleOnClickToggle(
+                                              //       subItem.name
+                                              //     )
+                                              // }
                                               >
                                                 <Image
                                                   src={subItem.icon}
@@ -293,23 +310,30 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                                                   {subItem.name}
                                                 </Typography>
                                               </li>
-                                            )
-                                          )}
-                                        </ul>
-                                      </li>
-                                    )
+                                            </Link>
+                                          )
+                                        )}
+                                      </ul>
+                                    </li>
                                   )
+                                )
                                 : menuItem.subItems.map((subItem, subIndex) => (
+                                  <Link href={handleOnClickToggle(
+                                    menuItem.name === "Our Services"
+                                      ? `services/${subItem.name}`
+                                      : subItem.name
+                                  )
+                                  }>
                                     <li
                                       key={subIndex}
                                       className="hover:bg-[#EDF3FD] rounded-[4px] py-2 px-2 cursor-pointer font-bold flex items-center gap-3 justify-center pl-10 max-w-72"
-                                      onClick={() =>
-                                        handleOnClickToggle(
-                                          menuItem.name === "Our Services"
-                                            ? `services/${subItem.name}`
-                                            : subItem.name
-                                        )
-                                      }
+                                    // onClick={() =>
+                                    //   handleOnClickToggle(
+                                    //     menuItem.name === "Our Services"
+                                    //       ? `services/${subItem.name}`
+                                    //       : subItem.name
+                                    //   )
+                                    // }
                                     >
                                       <Image
                                         src={subItem.icon}
@@ -328,7 +352,8 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                                         {subItem.name}
                                       </Typography>
                                     </li>
-                                  ))}
+                                  </Link>
+                                ))}
                             </ul>
                           )}
                         </Paper>
@@ -369,7 +394,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                   onOpen={toggleDrawer(true)}
                   sx={{ width: "100%", zIndex: "500000" }}
                 >
-                  <DrawerContent onClose={toggleDrawer(false)} />
+                  <DrawerContent onClose={toggleDrawer} />
                 </SwipeableDrawer>
               </div>
             </div>
@@ -378,9 +403,9 @@ const Nav: React.FC<NavProps> = ({ children }) => {
         <div className={`progressBar`}>
           <ProgressBar height="2" bgcolor="#2196f3" duration="0.2" />
         </div>
-      </header>
+      </header >
       <div className="mb-10">{children}</div>
-    </div>
+    </div >
   );
 };
 

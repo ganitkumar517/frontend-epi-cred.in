@@ -1,5 +1,7 @@
 export const bankData = [
-  {
+  {   "url": "https://epicred.in/bank/auxilo-education-loan",
+    "titleTag": "Auxilo Education Loan - Flexible Funding Solutions",
+    "descriptionTag": "Explore Auxilo's education loan offerings with flexible repayment options. Learn about eligibility criteria, loan features, and steps to apply for financial assistance.",
     "title": "Auxilo Education Loan",
     "name": "Auxilo Finserv",
     "Image": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/bank-logo/yoi8mxxirehskpdt32y7.svg",
@@ -34,7 +36,9 @@ export const bankData = [
       "CoApplicant": ["Indian nationality is a requirement for the co-applicant.", "The parent(s), siblings, legal guardian(s), spouse, or other relative that is signing the loan as a co-applicant must be the student's biological family.", "They have to be receiving income that is taxed in India.", "In addition to having the ability to write checks, co-applicants must have a bank account with any bank.", "During the student's academic tenure, the co-borrower will serve as the principal debtor, receiving interest and monthly payments."]
     }
   },
-  {
+  {    "url": "https://epicred.in/bank/avanse-education-loan",
+    "titleTag": "Avanse Education Loan - Financing Your Higher Education",
+    "descriptionTag": "Discover Avanse education loans tailored for students pursuing higher education in India and abroad. Check eligibility, interest rates, and application steps.",
     "title": "Avanse Education Loan",
     "name": "Avanse Financial Services",
     "Image": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/bank-logo/xm4xnrsa8hwtmbz46q7d.svg",
@@ -78,7 +82,9 @@ export const bankData = [
     },
     "documentsRequired": {}
   },
-  {
+  {  "url": "https://epicred.in/bank/hdfc-credila-education-loan",
+    "titleTag": "HDFC Credila Education Loan - Study Abroad Financing",
+    "descriptionTag": "Get information on HDFC Credila education loans for studying abroad. Understand the benefits, interest rates, and the application process to secure your loan.",
     "title": "HDFC Credila Education Loan",
     "name": "HDFC Credila",
     "Image": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/bank-logo/osjihiwool7ldji7q4oz.svg",
@@ -123,7 +129,9 @@ export const bankData = [
     },
     "documentsRequired": {}
   },
-  {
+  {   "url": "https://epicred.in/bank/incred-education-loan",
+    "titleTag": "InCred Education Loan - Empowering Student Dreams",
+    "descriptionTag": "Learn about InCred education loans designed to support students aiming for quality education. Find details on loan amounts, repayment terms, and how to apply.",
     "title": "Incred Education Loan",
     "name": "Incred Finance",
     "Image": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/bank-logo/xnlln8slwt2cyrhidao3.svg",
@@ -171,7 +179,9 @@ export const bankData = [
     },
     "documentsRequired": {}
   },
-  {
+  {   "url": "https://epicred.in/bank/icici-bank-study-abroad-loan",
+    "titleTag": "ICICI Bank Study Loan - Finance Your Global Education",
+    "descriptionTag": "Discover ICICI Bank's study loans for aspiring international students. Find out about loan amounts, interest rates, and the application procedure.",
     "title": "ICICI Bank Study Abroad Loan",
     "name": "ICICI Bank",
     "Image": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/bank-logo/tjismsq2vlzgshhstzbx.svg",
@@ -214,7 +224,9 @@ export const bankData = [
     },
     "documentsRequired": {}
   },
-  {
+  {  "url": "https://epicred.in/bank/idfc-education-loan",
+        "titleTag": "IDFC Education Loan - Funding Your Academic Aspirations",
+        "descriptionTag": "Explore IDFC's education loan options for students pursuing higher studies. Get details on interest rates, repayment plans, and the application process.",
     "title": "IDFC Education Loan",
     "name": "IDFC FIRST BANK",
     "Image": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/bank-logo/hczrrfxcgmcslmuxgwt4.svg",
@@ -249,7 +261,9 @@ export const bankData = [
       "CoApplicant": ["Indian nationality is a requirement for the co-applicant.", "The parent(s), siblings, legal guardian(s), spouse, or other relative that is signing the loan as a co-applicant must be the student's biological family.", "They have to be receiving income that is taxed in India.", "In addition to having the ability to write checks, co-applicants must have a bank account with any bank.", "During the student's academic tenure, the co-borrower will serve as the principal debtor, receiving interest and monthly payments."]
     }
   },
-  {
+  {  "url": "https://epicred.in/bank/prodigy-finance-education-loan",
+        "titleTag": "Prodigy Finance Education Loan - International Student Loans",
+        "descriptionTag": "Learn about Prodigy Finance education loans tailored for international students. Understand the benefits, eligibility, and how to apply for funding without collateral.",
     "title": "Prodigy Finance Education Loan",
     "name": "Prodigy Finance",
     "Image": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/bank-logo/epqu5pelmvivkuyz495h.svg",
@@ -284,7 +298,9 @@ export const bankData = [
       "CoApplicant": ["Indian nationality is a requirement for the co-applicant.", "The parent(s), siblings, legal guardian(s), spouse, or other relative that is signing the loan as a co-applicant must be the student's biological family.", "They have to be receiving income that is taxed in India.", "In addition to having the ability to write checks, co-applicants must have a bank account with any bank.", "During the student's academic tenure, the co-borrower will serve as the principal debtor, receiving interest and monthly payments."]
     }
   },
-  {
+  {  "url": "https://epicred.in/bank/union-bank-of-india-education-loan",
+        "titleTag": "Union Bank of India Education Loan - Empowering Student Success",
+        "descriptionTag": "Find information on Union Bank of India's education loans for domestic and international studies. Learn about loan features, eligibility, and how to apply.",
     "title": "Union Bank Of India Education Loan",
     "name": "Union Bank of India",
     "Image": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/bank-logo/ls67t1qvkcgygtp03lpt.svg",

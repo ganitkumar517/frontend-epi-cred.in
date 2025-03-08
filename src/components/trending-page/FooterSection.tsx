@@ -22,11 +22,11 @@ const FooterSection = () => {
     const navigateTo = (item: string): void => {
         router.push(item);
     };
-    
+
 
     return (
         <Box className=" text-white py-20 xl:px-16 lg:px-16 px-8 pb-6 lg:pb-10 -mb-10" style={{ background: 'linear-gradient(180deg, #390342 0%, #021339 100%)' }}>
-            <Grid container spacing={3} className='p-4 flex flex-col md:flex-row justify-between' >
+            <Grid container spacing={3} className='p-4 mx-auto pl-0 md:pl-4 flex flex-col md:flex-row justify-between' >
 
                 <div className="flex justify-center md:justify-start mb-6">
                     <Image src={Footer} alt="Footer Logo" width={100} height={100} loading="lazy" className=" md:w-[356px] md:h-[158px] w-full h-full" />

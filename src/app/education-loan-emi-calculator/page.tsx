@@ -39,7 +39,7 @@ const Page = () => {
         <title>Education Loan EMI Calculator – Plan Your Repayments Easily</title>
         <meta name="description" content="Calculate your monthly EMI for an education loan. Estimate repayment amounts based on loan amount, interest rate, and tenure with EpiCred’s EMI calculator." />
         <meta name="keywords" content="education loan EMI calculator, loan estimates, best education loans, EMI calculation, EpiCred" />
-        <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/tools/our-tools/tso2pknei9zxxiuttifo.svg"/>
+        <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/v1741433673/og-images/vhwt4m4b6sim9qqbq8pg.svg"/>
         <meta property="og:title" content="Education Loan EMI Calculator – Plan Your Repayments Easily" />
         <meta property="og:description" content="Calculate your monthly EMI for an education loan. Estimate repayment amounts based on loan amount, interest rate, and tenure with EpiCred’s EMI calculator." />
         <meta property="og:type" content="website" />

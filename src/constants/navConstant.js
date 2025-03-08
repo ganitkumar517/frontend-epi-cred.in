@@ -74,7 +74,7 @@ export const navContent = [
     {
         "name": "Resources",
         "subItems": [
-            { "name": "Scholarships", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/qx9bsxsm2zqmzyc39sze" },
+            { "name": "Scholarships", "icon": "/icons/scholarship.svg" },
             { "name": "Blog", "icon": "/vectors/blog-icon.svg" },
             { "name": "Webinars", "icon": "/vectors/webinars-icon.svg" },
             { "name": "Offline Events", "icon": "/vectors/offline-event-icon.svg" },

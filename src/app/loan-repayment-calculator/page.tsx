@@ -30,7 +30,7 @@ const Page = () => {
                     property="og:title"
                     content="Loan Repayment Calculator -Plan Your EMI"
                 />
-                <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/tools/our-tools/sznfdyvy4vmqu0ltk9gx.svg"/>
+                <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/v1741433732/og-images/pnh1jptju0t4u6gbl9et.svg"/>
                 <meta
                     property="og:description"
                     content="Calculate your loan repayment schedule with our easy-to-use tool. Manage your finances better with precise EMI estimates."

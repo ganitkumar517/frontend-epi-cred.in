@@ -14,7 +14,7 @@ const page = () => {
           property="og:title"
           content="Best SIM Card for Studying Abroad"
         />
-        <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/v1/services/kxg96wscm5ewsv1esylp" />
+        <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/v1741433712/og-images/tyofmp7b27qmklpypdwk.svg" />
         <meta
           property="og:description"
           content="Stay connected with the best SIM card options for international students. Get affordable plans with global coverage."

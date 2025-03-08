@@ -12,6 +12,7 @@ import footerData from './footerContent.json';
 import { useRouter } from 'next/navigation';
 import ClaimFormDialog from '../explore-more/ClaimFormDialog';
 import Link from 'next/link';
+import XIcon from '@mui/icons-material/X';
 
 const Footer = () => {
   const router = useRouter();
@@ -77,7 +78,7 @@ const Footer = () => {
                   className="mr-2 cursor-pointer !font-sarabun"
                 // onClick={() => router.push("https://x.com/EpiCredofficial")}
                 >
-                  <Twitter style={{ color: "#1da1f2" }} />
+                  <XIcon style={{ color: "#000000" }} />
                 </Typography>
               </Link>
 
@@ -294,7 +295,7 @@ const Footer = () => {
                   className="mr-2 cursor-pointer !font-sarabun"
                 // onClick={() => router.push("https://x.com/EpiCredofficial")}
                 >
-                  <Twitter style={{ color: "#1da1f2" }} />
+                  <XIcon style={{ color: "#1da1f2" }} />
                 </Typography>
               </Link>
 

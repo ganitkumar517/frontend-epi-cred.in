@@ -17,6 +17,7 @@ import whatsapp  from "../../../public/coast-of-living/ShareDialogue/whatsapp.sv
 import twitter  from "../../../public/coast-of-living/ShareDialogue/twitter.svg"
 import linkedIn  from "../../../public/coast-of-living/ShareDialogue/linkedIn.svg"
 import copy from "../../../public/coast-of-living/ShareDialogue/copy.svg";
+import XIcon from '@mui/icons-material/X';
 
 const shareUrls = {
   facebook: "https://www.facebook.com/sharer/sharer.php?u=",
@@ -115,7 +116,7 @@ const ShareDialogueBox = ({ open, onClose }) => {
             <Image src={whatsapp} alt="whatsapp" />
           </IconButton>
           <IconButton onClick={() => handleShareClick("twitter")}>
-            <Image src={twitter} alt="twitter" />
+            <XIcon />
           </IconButton>
           <IconButton onClick={() => handleShareClick("linkedin")}>
             <Image src={linkedIn} alt="linkedin" />

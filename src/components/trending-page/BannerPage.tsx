@@ -37,7 +37,7 @@ export default function BannerPage() {
             </h1>
 
             <h2
-              className="text-gradient md:text-[40px] text-xl text-center lg:text-start  md:leading-[60px] py-4"
+              className="text-gradient md:text-[40px] text-xl text-center lg:text-start  md:leading-[60px] py-6"
               style={{
                 lineHeight: "1.2",
                 fontSize: "clamp(18px, 6vw, 40px)",

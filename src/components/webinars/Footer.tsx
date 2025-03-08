@@ -4,6 +4,7 @@ import React from 'react'
 import { Typography } from '@mui/material';
 
 import { LinkedIn, Twitter, YouTube, Instagram, Facebook } from '@mui/icons-material';
+import XIcon from '@mui/icons-material/X';
 
 const Footer = () => {
 
@@ -41,7 +42,7 @@ const Footer = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn Profile"
-                > <Twitter style={{ color: "#1da1f2" }} /></a>
+                > <XIcon style={{ color: "#000000" }} /></a>
               </Typography>
               <Typography
                 className="mr-2 cursor-pointer text-red-600 !font-sarabun"

@@ -15,7 +15,7 @@ const page = () => {
                     property="og:title"
                     content="Education Loan Eligibility Checker – Find Your Best Loan Option"
                 />
-                <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/tools/our-tools/cxa99ldjfvvvnulwaahr.svg"/>
+                <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/v1741433783/og-images/thnl9ukkj27d7iipqahc.svg"/>
                 <meta
                     property="og:description"
                     content="Check your education loan eligibility instantly with EpiCred. Find out which banks and lenders offer the best study loan options for your needs in India and abroad."

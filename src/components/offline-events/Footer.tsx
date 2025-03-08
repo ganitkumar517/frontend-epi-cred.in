@@ -1,6 +1,7 @@
 import React from 'react'
 import { Typography } from '@mui/material';
 import { LinkedIn, Twitter, YouTube, Instagram, Facebook } from '@mui/icons-material';
+import XIcon from '@mui/icons-material/X';
 
 const Footer = () => {
   return (
@@ -26,7 +27,7 @@ const Footer = () => {
                 className="mr-2 cursor-pointer !font-sarabun"
 
               >
-                <Twitter style={{ color: "#1da1f2" }} />
+                <XIcon style={{ color: "#000000" }} />
               </Typography>
               <Typography
                 className="mr-2 cursor-pointer text-red-600 !font-sarabun"

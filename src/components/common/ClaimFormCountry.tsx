@@ -7,7 +7,6 @@ import Image from 'next/image';
 import { Dialog } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import { useRouter } from 'next/navigation';
-import PhoneValidationDialog from '@/utils/otp-validation/PhoneValidationDialog';
 import OTP from '@/constants/OtpInput';
 import LoadingGif from '../../../public/icons/loading.gif';
 type ClaimFormDialogProps = {
@@ -221,7 +220,7 @@ const ClaimFormCountry = ({
                 clientSecret: 'f5p05lr9gv32m000oyxsmke7j3024lkd',
                 'Content-Type': 'application/json'
             },
-            body: `{"phoneNumber":"+91${phoneNumber}","expiry":60,"otpLength":6,"channels":["SMS"],"metadata":{"key1":"Data1","key2":"Data2"}}`
+            body: `{"phoneNumber":"+91${phoneNumber}","expiry":60,"otpLength":4,"channels":["SMS"],"metadata":{"key1":"Data1","key2":"Data2"}}`
         };
 
         fetch('https://auth.otpless.app/auth/v1/initiate/otp', optionsSentOtp)
@@ -395,28 +394,27 @@ const ClaimFormCountry = ({
                             </div>
                         </div>
                         :
-                        <div className=' p-6 w-full px-6 pt-10 flex flex-col gap-8'>
-                            <div className='absolute md:right-2 lg:right-4 right-1 top-1 md:top-2 border rounded-lg' onClick={() => handleClose(false)}>
+                        <div className='p-4 sm:p-6 w-full flex flex-col gap-6'>
+                            <div className='absolute right-2 top-2 border rounded-lg' onClick={() => handleClose(false)}>
                                 <CloseIcon className='text-black cursor-pointer hover:scale-125' />
                             </div>
-                            <div className='flex flex-col gap-3'>
-                                <p className='text-3xl text-[#525252]'>Verify your mobile number</p>
-                                <div>
+                            <div className='flex flex-col gap-2'>
+                                <p className='text-xl md:text-3xl text-[#525252]'>Verify your mobile number</p>
+                                <div className='text-xs md:text-base'>
                                     Enter the OTP sent to <span className='text-[#4479CE]'>{formikPersonal.values.phoneNumber}</span>
                                 </div>
                             </div>
                             <div className='mx-auto'>
-                                <OTP separator={<span>-</span>} value={otp} onChange={setOtp} length={6} />
+                                <OTP separator={<span>-</span>} value={otp} onChange={setOtp} length={4} />
                             </div>
                             <button
                                 type="submit"
-                                disabled={otp.length !== 6}
-                                // onClick={() => setMobileVerified(true)}
-                                className={`font-bold  text-white py-2 w-full rounded-lg ${otp.length !== 6 ? 'bg-slate-400' : 'bg-custom-effect'}`}
+                                disabled={otp.length !== 4}
+                                className={`font-bold text-white py-2 w-full rounded-lg ${otp.length !== 4 ? 'bg-slate-400' : 'bg-custom-effect'}`}
                             >
                                 Verify
                             </button>
-                            <div className='text-center'>
+                            <div className='text-center text-xs md:text-base'>
                                 {otpTimer > 0 ? `Resend OTP in (${otpTimer} sec)` : <button className='underline text-blue-600' type='button' onClick={() => resendOtp(formikPersonal.values.phoneNumber)}>Resend OTP</button>}
                             </div>
                         </div>

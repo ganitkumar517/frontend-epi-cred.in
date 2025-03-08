@@ -23,6 +23,7 @@ import DescriptionIcon from '@mui/icons-material/Description';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import './style.css'
 import { parse } from "node-html-parser";
+import XIcon from '@mui/icons-material/X';
 
 const tools = [
     'Cost of living abroad',
@@ -166,15 +167,15 @@ const ViewBlog = () => {
                                         <LinkedIn style={{ color: "#1da1f2", cursor: "pointer" }} width={24} height={24} onClick={() => handleShareClick("linkedin")} />
                                         <Facebook style={{ color: "#1877F2", cursor: "pointer" }} width={24} height={24} onClick={() => handleShareClick("facebook")} />
                                         <WhatsApp style={{ color: "#1FAF38", cursor: "pointer" }} width={24} height={24} onClick={() => handleShareClick("whatsapp")} />
-                                        <Twitter style={{ color: "#1da1f2", cursor: "pointer" }} width={24} height={24} onClick={() => handleShareClick("twitter")} />
+                                        <XIcon style={{ color: "#000000", cursor: "pointer" }} width={24} height={24} onClick={() => handleShareClick("twitter")} />
                                         <ContentCopy width={24} height={24} className='cursor-pointer' onClick={handleCopyClick} />
                                     </div>
-                                    <h2 className=" text-[#3A3A3A] font-bold text-2xl mb-7">TABLE OF CONTENT</h2>
+                                    <p className=" text-[#3A3A3A] font-bold text-2xl mb-7">TABLE OF CONTENT</p>
                                     <div className="toc"></div> {/* TOC will be generated here */}
 
                                 </div>
                                 <div className="p-4 w-full">
-                                    <h1 className="text-3xl my-5 font-bold text-[#3A3A3A]">{blog?.title}</h1>
+                                    <p className="text-3xl my-5 font-bold text-[#3A3A3A]">{blog?.title}</p>
                                     <div className='flex justify-between items-center lg:text-sm md:text-[10px] text-[8px]'>
                                         <div className='text-[#6941C6] flex items-center gap-1'>
                                             <CalendarTodayIcon fontSize='small' className='text-secondary-50' />
@@ -317,7 +318,7 @@ const ViewBlog = () => {
                                     <div className="flex flex-col px-2">
                                         {toolsToShow.map((tool, index) => (
                                             <div key={index} className='flex items-center justify-between py-4 border-b'>
-                                                <h3 className="text-sm">{tool}</h3>
+                                                <p className="text-sm">{tool}</p>
                                                 <ArrowForwardIosIcon fontSize='small' className='text-[#140503] w-3' />
                                             </div>
                                         ))}

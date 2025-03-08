@@ -1,6 +1,7 @@
-import React from 'react';
+import React, {useState} from 'react';
 import dynamic from 'next/dynamic';
-import Link from 'next/link';
+import ClaimFormDialog from "./ClaimFormDialog";
+
 
 // Lazy import for CheckCircleIcon and Image
 const CheckCircleIcon = dynamic(() => import('@mui/icons-material/CheckCircle'));
@@ -29,6 +30,11 @@ const bankData = [
 ];
 
 export default function Lenders() {
+    const [isDialogOpenAdvice, setDialogOpenAdvice] = useState(false);
+
+  const handleFormCloseAdvice = () => {
+    setDialogOpenAdvice(false);
+  };
     return (
         <div className="bg-[#EBEDF0] lg:py-16 py-10 px-4 sm:px-8 lg:px-20 flex flex-col gap-6 lg:gap-16">
             {/* Header Section */}
@@ -61,9 +67,9 @@ export default function Lenders() {
                         before:absolute before:h-0 before:w-0 before:rounded-full before:bg-transparent before:duration-500 before:ease-out 
                         hover:shadow-purple-600 hover:before:h-56 hover:before:w-64 hover:before:bg-[linear-gradient(90deg,#da00ff,#4479ce)]"
                         style={{ background: 'linear-gradient(180deg, #390342 0%, #021339 100%)' }}
-                        onClick={() => window.location.href = "/education-loan-eligibility-checker"}
+                        onClick={() => setDialogOpenAdvice(true)}
                     >
-                        <span className="relative z-10">Check loan eligibility</span>
+                        <span className="relative z-10">Get Free Loan Advice </span>
                     </button>
                 </div>
 
@@ -96,21 +102,24 @@ export default function Lenders() {
                     </table>
                 </div>
             </div>
-            <Link
-            href="/education-loan-eligibility-checker"
-            aria-label="Check loan eligibility"
-          >
             <button
-              style={{
-                background: "linear-gradient(180deg, #390342 0%, #021339 100%)",
-              }}
-              className="relative opacity-100 lg:opacity-0 pointer-events-none text-center lg:pointer-events-auto  flex h-[50px] max-w-64 px-8 font-bold items-center justify-center rounded-full overflow-hidden text-white shadow-2xl transition-all 
+            style={{
+              background: "linear-gradient(180deg, #390342 0%, #021339 100%)",
+            }}
+            onClick={() => setDialogOpenAdvice(true)}
+            className="relative opacity-100 lg:opacity-0 md:mt-6 flex h-[50px] max-w-64 px-8 font-bold items-center justify-center rounded-full overflow-hidden text-white shadow-2xl transition-all 
                before:absolute before:h-0 before:w-0 before:rounded-full before:bg-transparent before:duration-500 before:ease-out 
                hover:shadow-purple-600 hover:before:h-56 hover:before:w-64 hover:before:bg-[linear-gradient(90deg,#da00ff,#4479ce)]"
-            >
-              <span className="relative z-10">Check loan eligibility</span>
-            </button>
-          </Link>
+          >
+            <span className="relative z-10">Get Free Loan Advice</span>
+          </button>
+          <ClaimFormDialog
+          isShow={isDialogOpenAdvice}
+          onClose={handleFormCloseAdvice}
+          prize={"Free Loan Advice"}
+          leadBySource="new-cta-page"
+          onClickName="Education loan Page free-loan-advice"
+        />
             {/* Footer Section */}
             <p className="text-secondary-200 text-[8px] lg:text-sm text-center">
                 **Strict data privacy policy: Your personal information remains confidential. Share your documents only

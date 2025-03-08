@@ -1,10 +1,16 @@
 "use client";
-import React from "react";
+import React, {useState} from "react";
 import ErrorIcon from "@mui/icons-material/Error";
-import Link from "next/link";
+import ClaimFormDialog from "./ClaimFormDialog";
+
 
 
 export default function Challenges() {
+   const [isDialogOpenAdvice, setDialogOpenAdvice] = useState(false);
+  
+    const handleFormCloseAdvice = () => {
+      setDialogOpenAdvice(false);
+    };
 
 
   return (
@@ -60,19 +66,24 @@ export default function Challenges() {
           process, connect you with trusted lenders, and help you save more.
           Let’s solve these challenges together! <span className="pr-1">❞</span>
         </p>
-        <Link
-          href="/education-loan-eligibility-checker"
-          aria-label="Check loan eligibility"
-        >
+       
           <button
+           onClick={() => setDialogOpenAdvice(true)}
             style={{ boxShadow: "0px 6px 32px 0px rgba(255, 255, 255, 0.40)" }}
             className="relative   mt-6 bg-white  flex h-[50px] max-w-64 px-8 font-bold items-center justify-center rounded-full overflow-hidden text-black hover:text-white shadow-2xl transition-all 
                before:absolute before:h-0 before:w-0 before:rounded-full before:bg-transparent before:duration-500 before:ease-out 
                hover:shadow-purple-600 hover:before:h-56 hover:before:w-64 hover:before:bg-[linear-gradient(90deg,#da00ff,#4479ce)]"
           >
-            <span className="relative z-10">Check loan eligibility</span>
+            <span className="relative z-10">Get Free Loan Advice</span>
           </button>
-        </Link>
+          <ClaimFormDialog
+                    isShow={isDialogOpenAdvice}
+                    onClose={handleFormCloseAdvice}
+                    prize={"Free Loan Advice"}
+                    leadBySource="new-cta-page"
+                    onClickName="Education loan Page free-loan-advice"
+                  />
+       
       </div>
     </div>
   );

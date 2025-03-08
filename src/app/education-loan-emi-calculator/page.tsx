@@ -36,11 +36,12 @@ const Page = () => {
   return (
     <div>
       <head>
-        <title>Free Education Loan EMI Calculator - Accurate | EpiCred</title>
-        <meta name="description" content="Calculate your Education Loan EMI for free with EpiCred. Get accurate estimates, compare top lenders, and secure the best loan in India today!" />
+        <title>Education Loan EMI Calculator – Plan Your Repayments Easily</title>
+        <meta name="description" content="Calculate your monthly EMI for an education loan. Estimate repayment amounts based on loan amount, interest rate, and tenure with EpiCred’s EMI calculator." />
         <meta name="keywords" content="education loan EMI calculator, loan estimates, best education loans, EMI calculation, EpiCred" />
-        <meta property="og:title" content="Free Education Loan EMI Calculator - Accurate | EpiCred" />
-        <meta property="og:description" content="Calculate your Education Loan EMI for free with EpiCred. Get accurate estimates, compare top lenders, and secure the best loan in India today!" />
+        <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/v1741433673/og-images/vhwt4m4b6sim9qqbq8pg.svg"/>
+        <meta property="og:title" content="Education Loan EMI Calculator – Plan Your Repayments Easily" />
+        <meta property="og:description" content="Calculate your monthly EMI for an education loan. Estimate repayment amounts based on loan amount, interest rate, and tenure with EpiCred’s EMI calculator." />
         <meta property="og:type" content="website" />
         <link rel="canonical" href="https://epicred.in/education-loan-emi-calculator" />
       </head>

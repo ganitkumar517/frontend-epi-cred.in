@@ -11,6 +11,24 @@ export default function page() {
     return (
         <div style={{ backgroundImage: "url('/image/offline-event-background.svg')" }}>
             <NavBar>
+            <head>
+                <title>Offline Events – Connect & Explore Education Opportunities</title>
+                <meta
+                    name="description"
+                    content="Join EpiCred’s offline events to learn about education loans, study abroad options, and financial planning. Meet experts, network, and make informed decisions!"
+                />
+                <meta
+                    property="og:title"
+                    content="Offline Events – Connect & Explore Education Opportunities"
+                />
+                <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/w_374,h_473,c_scale,q_auto:best,f_auto/v1/image/fmpzi6pwxhggmqf0hk3e"/>
+                <meta
+                    property="og:description"
+                    content="Join EpiCred’s offline events to learn about education loans, study abroad options, and financial planning. Meet experts, network, and make informed decisions!"
+                />
+                <meta property="og:type" content="website" />
+                <link rel="canonical" href="https://epicred.in/offline-events" />
+            </head>
                 <div className='home-page'>
                     <OfflineEvent />
                     <AboutConference />

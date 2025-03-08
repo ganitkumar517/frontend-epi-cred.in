@@ -65,7 +65,7 @@ const RelatedBlog = ({ blogTopic }: { blogTopic: Array<Topic> }) => {
     return (
         <div className='flex justify-center items-center'>
             <div className='w-full max-w-[1216px] flex flex-col gap-6 px-4'>
-                <h2 className='text-2xl font-semibold text-[#1A1A1A]'>Related Blogs</h2>
+                <p className='text-2xl font-semibold text-[#1A1A1A]'>Related Blogs</p>
 
                 <div className='grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 pb-8'>
 

@@ -1,5 +1,7 @@
 export const countryData = [
-    {
+    {  "url": "https://epicred.in/country-page/us-student-loans",
+        "titleTag": "Get a Student Loan for the USA",
+        "descriptionTag": "Compare student loan options for studying in the USA. Get low-interest education loans with easy repayment plans.",
         "title": "US Student Loans",
         "name": "United States",
         "Image": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/county-flag/p9xgpa27jzgapooairjv.svg",
@@ -58,6 +60,9 @@ export const countryData = [
         }
     },
     {
+        "url": "https://epicred.in/country-page/student-loan-uk",
+        "titleTag": "Best Student Loans for the UK",
+        "descriptionTag": "Find top student loan options for studying in the UK. Secure affordable financing for your education abroad.",
         "title": "Student Loan UK",
         "name": "United Kingdom",
         "Image": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/county-flag/ox5fn2mcmbjw3cfxsrjd.svg",
@@ -111,7 +116,9 @@ export const countryData = [
             "CoApplicant": ["Indian nationality is a requirement for the co-applicant.", "The parent(s), siblings, legal guardian(s), spouse, or other relative that is signing the loan as a co-applicant must be the student's biological family.", "They have to be receiving income that is taxed in India.", "In addition to having the ability to write checks, co-applicants must have a bank account with any bank.", "During the student's academic tenure, the co-borrower will serve as the principal debtor, receiving interest and monthly payments."]
         }
     },
-    {
+    {    "url": "https://epicred.in/country-page/student-loan-germany",
+        "titleTag": "Get a Student Loan for Germany",
+        "descriptionTag": "Explore student loan options for studying in Germany. Compare financing plans and get expert guidance.",
         "title": "Student Loan Germany",
         "name": " Germany",
         "Image": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/county-flag/wk34zpkmmkqa60fak1do.svg",
@@ -165,7 +172,9 @@ export const countryData = [
             "CoApplicant": ["Indian nationality is a requirement for the co-applicant.", "The parent(s), siblings, legal guardian(s), spouse, or other relative that is signing the loan as a co-applicant must be the student's biological family.", "They have to be receiving income that is taxed in India.", "In addition to having the ability to write checks, co-applicants must have a bank account with any bank.", "During the student's academic tenure, the co-borrower will serve as the principal debtor, receiving interest and monthly payments."]
         }
     },
-    {
+    {   "url": "https://epicred.in/country-page/student-loan-australia",
+        "titleTag": "Study in Australia with the Best Student Loans",
+        "descriptionTag": "Secure a student loan for studying in Australia. Compare banks and find the best financing options.",
         "title": "Student Loan Australia",
         "name": " Australia",
         "Image": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/county-flag/wb7hu6ryqxy8raccuaap.svg",
@@ -223,7 +232,9 @@ export const countryData = [
             "CoApplicant": ["Indian nationality is a requirement for the co-applicant.", "The parent(s), siblings, legal guardian(s), spouse, or other relative that is signing the loan as a co-applicant must be the student's biological family.", "They have to be receiving income that is taxed in India.", "In addition to having the ability to write checks, co-applicants must have a bank account with any bank.", "During the student's academic tenure, the co-borrower will serve as the principal debtor, receiving interest and monthly payments."]
         }
     },
-    {
+    {    "url": "https://epicred.in/country-page/student-loan-france",
+        "titleTag": "Get a Student Loan for Studying in France",
+        "descriptionTag": "Find the best education loan options for France. Secure funding for your studies with low-interest plans.",
         "title": "Student Loan France",
         "name": " France",
         "Image": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/county-flag/rj9rwwuqnlyuhmhcf11i.svg",
@@ -277,7 +288,9 @@ export const countryData = [
             "CoApplicant": ["Indian nationality is a requirement for the co-applicant.", "The parent(s), siblings, legal guardian(s), spouse, or other relative that is signing the loan as a co-applicant must be the student's biological family.", "They have to be receiving income that is taxed in India.", "In addition to having the ability to write checks, co-applicants must have a bank account with any bank.", "During the student's academic tenure, the co-borrower will serve as the principal debtor, receiving interest and monthly payments."]
         }
     },
-    {
+    {     "url": "https://epicred.in/country-page/education-loan-for-ireland",
+        "titleTag": "Secure an Education Loan for Ireland",
+        "descriptionTag": "Get the best student loan options for studying in Ireland. Compare lenders and plan your finances.",
         "title": "Education Loan for Ireland",
         "name": " Ireland",
         "Image": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/county-flag/ljbmnf8wlwfdpkoj8eee.svg",
@@ -343,7 +356,9 @@ export const countryData = [
             "CoApplicant": ["Indian nationality is a requirement for the co-applicant.", "The parent(s), siblings, legal guardian(s), spouse, or other relative that is signing the loan as a co-applicant must be the student's biological family.", "They have to be receiving income that is taxed in India.", "In addition to having the ability to write checks, co-applicants must have a bank account with any bank.", "During the student's academic tenure, the co-borrower will serve as the principal debtor, receiving interest and monthly payments."]
         }
     },
-    {
+    {    "url": "https://epicred.in/country-page/student-loan-canada",
+        "titleTag": "Best Student Loans for Studying in Canada",
+        "descriptionTag": "Find affordable student loans for studying in Canada. Compare financing options and apply today.",
         "title": "Student Loan Canada",
         "name": "Canada",
         "Image": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/county-flag/h6qgovyrcleadydoihmx.svg",

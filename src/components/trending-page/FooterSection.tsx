@@ -4,7 +4,7 @@ import dynamic from 'next/dynamic';
 import { Box, Typography, Grid } from '@mui/material';
 
 const LinkedIn = dynamic(() => import('@mui/icons-material/LinkedIn'));
-const Twitter = dynamic(() => import('@mui/icons-material/Twitter'));
+const XIcon = dynamic(() => import('@mui/icons-material/X'));
 const YouTube = dynamic(() => import('@mui/icons-material/YouTube'));
 const Instagram = dynamic(() => import('@mui/icons-material/Instagram'));
 const Facebook = dynamic(() => import('@mui/icons-material/Facebook'));
@@ -16,12 +16,13 @@ import footerData from './footerData.json';
 import { useRouter } from 'next/navigation';
 import Footer from '../../../public/icons/footer.svg';
 
+
 const FooterSection = () => {
     const router = useRouter();
     const navigateTo = (item: string): void => {
         router.push(item);
     };
-    const [isDialogOpen, setDialogOpen] = useState(false);
+    
 
     return (
         <Box className=" text-white py-20 xl:px-16 lg:px-16 px-8 pb-6 lg:pb-10 -mb-10" style={{ background: 'linear-gradient(180deg, #390342 0%, #021339 100%)' }}>
@@ -45,7 +46,7 @@ const FooterSection = () => {
                             className="mr-2 cursor-pointer !font-sarabun"
                             onClick={() => router.push("https://x.com/EpiCredofficial")}
                         >
-                            <Twitter style={{ color: "white" }} />
+                            <XIcon style={{ color: "white" }} />
                         </Typography>
                         <Typography
                             className="mr-2 cursor-pointer text-red-600 !font-sarabun"

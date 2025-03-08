@@ -100,6 +100,25 @@ export default function TaxCalculator() {
     };
 
     return (
+        <div>
+            <head>
+                <title>Tax Saving Calculator -Maximize Your Savings</title>
+                <meta
+                    name="description"
+                    content="Use our tax-saving calculator to find ways to reduce your tax burden. Get smart financial insights for better planning."
+                />
+                <meta
+                    property="og:title"
+                    content="Tax Saving Calculator -Maximize Your Savings"
+                />
+                <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/tools/our-tools/ru56jofa300126fxdp0i.svg"/>
+                <meta
+                    property="og:description"
+                    content="Use our tax-saving calculator to find ways to reduce your tax burden. Get smart financial insights for better planning."
+                />
+                <meta property="og:type" content="website" />
+                <link rel="canonical" href="https://epicred.in/tax-saving-calculator" />
+            </head>
         <Box sx={{ maxWidth: 600, mx: 'auto', mt: 4, p: 2 }}>
             <Typography variant="h4" gutterBottom>
                 Tax Saving Calculator
@@ -174,5 +193,7 @@ export default function TaxCalculator() {
                 </Box>
             )}
         </Box>
+
+        </div>
     );
 }

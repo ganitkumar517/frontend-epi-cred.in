@@ -110,7 +110,7 @@ const ClaimFormDialog = ({
       name: "",
       email: "",
       phoneNumber: "",
-      country: "United States",
+      country: "",
       countryCode: "+91",
       onClickName: '',
     },
@@ -357,18 +357,24 @@ const ClaimFormDialog = ({
                     id="country"
                     name="country"
                     className="w-full p-2 border border-gray-300 rounded-lg"
-                    value={formikPersonal.values.country}
+                    value={formikPersonal.values.country || ""}
                     onChange={formikPersonal.handleChange}
+                    onBlur={formikPersonal.handleBlur} 
                   >
+                    <option value="" hidden>Select Country</option> {/* Forces default */}
                     {popularCountries.map((country) => (
                       <option key={country.code} value={country.name}>
                         {country.name}
                       </option>
                     ))}
                   </select>
-                  {formikPersonal.touched.country && formikPersonal.errors.country && (
-                    <p className="text-sm text-red-500 mt-1">{formikPersonal.errors.country}</p>
-                  )}
+
+                  {/* ✅ Ensure validation error message appears */}
+                  {formikPersonal.errors.country && (
+  <p className="text-sm text-red-500 mt-1">{formikPersonal.errors.country}</p>
+)}
+
+
                 </div>
                 <div className="flex justify-between space-x-4 pt-2">
                   <button

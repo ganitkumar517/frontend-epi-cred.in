@@ -50,7 +50,7 @@ export default function Mission() {
             <div className='flex flex-col justify-center items-center gap-8'>
                 <p className='hidden lg:block text-lg font-bold text-center'>Apply for your education loan with Epicred and qualify for a scholarship</p>
                 <Link
-           href="/services/scholarships" aria-label="scholarship"
+           href="/scholarships" aria-label="scholarship"
           >
             <button
               style={{

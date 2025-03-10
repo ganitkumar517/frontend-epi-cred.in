@@ -5,8 +5,8 @@ import TrendingPage from '../../components/trending-page/page';
 import { HelmetProvider } from 'react-helmet-async';
 export default function Page() {
     return (
-        <HelmetProvider>
-            <div>
+       
+            <>
                 <head>
                     <title>Eduction Loans – Secure the Best Study Loan for India & Abroad</title>
                     <meta
@@ -30,7 +30,7 @@ export default function Page() {
                     <link rel="canonical" href="https://epicred.in/education-loan" />
                 </head>
                 <TrendingPage />
-            </div>
-        </HelmetProvider >
+            </>
+       
     );
 }

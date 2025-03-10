@@ -24,18 +24,19 @@ export default function TryOut() {
           </Link>
                 </div>
                 <div>
-                    <Link href="/cost-of-studying-abroad" aria-label="cost of studying abroad">
-                    <button
-              style={{
-                background: "linear-gradient(180deg, #390342 0%, #021339 100%)",
-              }}
-              className="relative   flex  max-w-80 px-9 py-3 font-bold items-center justify-center rounded-full overflow-hidden text-white shadow-2xl transition-all 
-               before:absolute before:h-0 before:w-0 before:rounded-full before:bg-transparent before:duration-500 before:ease-out 
-               hover:shadow-purple-600 hover:before:h-56 hover:before:w-80 hover:before:bg-[linear-gradient(90deg,#da00ff,#4479ce)]"
-            >
-              <span className="relative z-10">Cost of Study Abroad Calculator</span>
-            </button>
-                    </Link>
+                    
+                <button
+  style={{
+    background: "linear-gradient(180deg, #390342 0%, #021339 100%)",
+  }}
+  onClick={() => (window.location.href = "/cost-of-studying-abroad")}
+  className="relative flex max-w-80 px-9 py-3 font-bold items-center justify-center rounded-full overflow-hidden text-white shadow-2xl transition-all 
+             before:absolute before:h-0 before:w-0 before:rounded-full before:bg-transparent before:duration-500 before:ease-out 
+             hover:shadow-purple-600 hover:before:h-56 hover:before:w-80 hover:before:bg-[linear-gradient(90deg,#da00ff,#4479ce)]"
+>
+  <span className="relative z-10">Cost of Study Abroad Calculator</span>
+</button>
+                   
                 </div>
             </div>
         </div>

@@ -20,7 +20,7 @@ const page = () => {
           content="Discover the best scholarships for international students. Apply for financial aid to reduce your study abroad expenses."
         />
         <meta property="og:type" content="website" />
-        <link rel="canonical" href="https://epicred.in/services/scholarships" />
+        <link rel="canonical" href="https://epicred.in/scholarships" />
       </head>
       <Scholarship />
     </div>

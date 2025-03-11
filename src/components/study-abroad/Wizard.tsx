@@ -115,18 +115,20 @@ const StepContent = ({
   programListPayload,
   setPayload,
   costData,
-  payload
+  payload,
+  setIsNextEnabled
 }: {
   step: number;
   setProgramListPayload: any;
   programListPayload: any;
   setPayload: any;
   costData: any;
-  payload: any
+  payload: any;
+  setIsNextEnabled:any
 }) => {
   switch (step) {
     case 0:
-      return <UniversityTab setProgramListPayload={setProgramListPayload} />;
+      return <UniversityTab setProgramListPayload={setProgramListPayload} setIsNextEnabled={setIsNextEnabled} />;
     case 1:
       return (
         <ProgramDetailsTab
@@ -154,6 +156,7 @@ const StepContent = ({
 
 export default function Wizard() {
   const [activeStep, setActiveStep] = React.useState(0);
+  const [isNextEnabled, setIsNextEnabled] = React.useState(false);
   const [programListPayload, setProgramListPayload] = React.useState<{
     countryName?: string;
     universityName?: string;
@@ -269,10 +272,11 @@ export default function Wizard() {
             setPayload={setPayload}
             costData={costData}
             payload={payload}
+            setIsNextEnabled={setIsNextEnabled}
           />
         </div>
         <div className="lg:hidden block">
-          < MobileCalculatorDialogue isDisabled={!programListPayload.universityId} costData={costData?.data} activeStep={activeStep} handleBack={handleBack} handleNext={handleNext} steps={steps} step={0} />
+          < MobileCalculatorDialogue isDisabled={!isNextEnabled} costData={costData?.data} activeStep={activeStep} handleBack={handleBack} handleNext={handleNext} steps={steps} step={0} />
         </div>
         <div className="hidden lg:block">
 
@@ -287,12 +291,12 @@ export default function Wizard() {
               <ArrowLeftIcon />
             </Button>
             <Button
-              disabled={!programListPayload.universityId}
+             disabled={!isNextEnabled}
               variant="contained"
               color="primary"
               onClick={handleNext}
               // disabled={activeStep === steps.length - 1}
-              className={`${!programListPayload.universityId ? "bg-slate-300 cursor-not-allowed" : "bg-custom-effect shin cursor-pointer"} text-white rounded-10 flex items-center gap-2 py-2 px-5`}
+              className={`${!isNextEnabled ? "bg-slate-300 cursor-not-allowed" : "bg-custom-effect shin cursor-pointer"} text-white rounded-10 flex items-center gap-2 py-2 px-5`}
             >
               {activeStep === steps.length - 1 ? "Apply For Loan " : "Next"}
               <ArrowRightIcon />

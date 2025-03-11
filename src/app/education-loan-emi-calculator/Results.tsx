@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import * as echarts from 'echarts';
+import ClaimFormDialog from '@/components/explore-more/ClaimFormDialog';
 
 interface ResultsProps {
   emiResult: {
@@ -33,7 +34,6 @@ const Results: React.FC<ResultsProps> = ({ emiResult, type }) => {
     const chartDom = chartRef.current!;
     const myChart = echarts.init(chartDom);
     const { emi, totalPayment, loanTenure } = emiResult;
-
     // Calculate pending amounts for each year
     const pendingAmounts = Array.from({ length: loanTenure + 1 }, (_, year) => {
       if (year === 0) return totalPayment; // Year 0: Total Payment
@@ -104,12 +104,34 @@ const Results: React.FC<ResultsProps> = ({ emiResult, type }) => {
       window.removeEventListener('resize', resizeChart);
     };
   }, [emiResult]);
+  const [isFormFilled, setIsFormFilled] = useState(false);
+
+  useEffect(() => {
+
+    if (localStorage.getItem("leadForm")) {
+      setIsFormFilled(true)
+    }
+  }, [localStorage.getItem("leadForm")])
+
+  const [isDialogOpen, setDialogOpen] = React.useState(false);
+
+  const handleButtonClick = () => {
+    setDialogOpen(true);
+  };
+
+  const handleFormClose = (formSubmitted: boolean) => {
+    setDialogOpen(false);
+    if (formSubmitted) {
+      setIsFormFilled(true);
+    }
+  };
+
 
   return (
     <div className="w-full bg-cover bg-[#f5fffa]">
-      <div className="pt-4">
+      <div className="pt-4 relative">
         <h1 className="font-bold text-3xl text-[#DA00FF] text-center pb-3">RESULTS</h1>
-        <div className="flex flex-col justify-between pt-4 items-center">
+        <div className={`flex flex-col justify-between pt-4 items-center ${!isFormFilled ? 'blur-md' : 'blur-0'}`}>
           <div className="sm:w-full w-[95%] max-w-[600px] flex flex-col justify-center items-center">
             <div
               ref={chartRef}
@@ -153,6 +175,26 @@ const Results: React.FC<ResultsProps> = ({ emiResult, type }) => {
             </div>
           </div>
         </div>
+        {!isFormFilled &&
+          <div className="absolute top-0 left-0 right-0 bottom-0 w-full h-full bg-white bg-opacity-0 flex flex-col items-center justify-center z-10">
+            <p className="text-[#3A3A3A] text-xl text-center md:text-3xl">
+              Fill out the form to view the results
+            </p>
+            <button
+              onClick={handleButtonClick}
+              className="shin bg-custom-effect p-2 w-[180px] rounded-10 mt-6 text-white font-bold hover:scale-105 transition-custom"
+            >
+              Fill Form
+            </button>
+            <ClaimFormDialog
+              isShow={isDialogOpen}
+              onClose={handleFormClose}
+              prize="Loan Offers"
+              leadBySource={typeof window !== "undefined" ? window.location.href : "fallback-url"}
+              onClickName='Compare loan Offer tool'
+            />
+          </div>
+        }
       </div>
     </div>
   );

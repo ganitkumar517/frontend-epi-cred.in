@@ -100,7 +100,8 @@ interface StepContentProps {
   setPayload: React.Dispatch<React.SetStateAction<any>>;
   costData: any;
   setLocation: React.Dispatch<React.SetStateAction<any>>;
-  payload: any
+  payload: any;
+  setIsNextEnabled:any
 }
 
 const StepContent: React.FC<StepContentProps> = ({
@@ -108,11 +109,12 @@ const StepContent: React.FC<StepContentProps> = ({
   setPayload,
   setLocation,
   costData,
-  payload
+  payload,
+  setIsNextEnabled
 }) => {
   switch (step) {
     case 0:
-      return <CountryTab setLocation={setLocation} />;
+      return <CountryTab setLocation={setLocation} setIsNextEnabled={setIsNextEnabled} />;
     case 1:
       return <AccommodationTab setPayload={setPayload} payload={payload} costData={costData} />;
     case 2:
@@ -132,6 +134,7 @@ export default function Wizard() {
   const [activeStep, setActiveStep] = React.useState(0);
   const [payload, setPayload] = React.useState<any>(null);
   const [calculateCost, { isLoading }] = useCalculateCostMutation<any>();
+  const [isNextEnabled, setIsNextEnabled] = React.useState(false);
   const [costData, setCostData] = React.useState<any>(null);
   const [location, setLocation] = React.useState<any>({
     countryName: "",
@@ -220,10 +223,12 @@ export default function Wizard() {
             costData={costData}
             setLocation={setLocation}
             payload={payload}
+            setIsNextEnabled={setIsNextEnabled}
+            
           />
         </div>
         <div className="lg:hidden block">
-          < MobileCalculatorDialogue isDisabled={!location?.cityName} costData={costData?.data} activeStep={activeStep} handleBack={handleBack} handleNext={handleNext} steps={steps} step={0} />
+          < MobileCalculatorDialogue isDisabled={!isNextEnabled} costData={costData?.data} activeStep={activeStep} handleBack={handleBack} handleNext={handleNext} steps={steps} step={0} />
         </div>
         <div className="hidden lg:block">
           <Stack direction="row" spacing={2} className="lg:px-24 pt-20 lg:flex hidden justify-center items-center lg:justify-start">
@@ -237,12 +242,12 @@ export default function Wizard() {
               <ArrowLeftIcon className='text-gradient' />
             </button>
             <Button
-              disabled={!location?.cityName}
+              disabled={!isNextEnabled}
               variant="contained"
               color="primary"
               onClick={handleNext}
               // disabled={activeStep === steps.length - 1}
-              className={`${!location?.cityName ? "bg-slate-300 cursor-not-allowed" : "shin bg-custom-effect cursor-pointer"}  rounded-10 flex items-center gap-2 py-2 px-5`}
+              className={`${!isNextEnabled ? "bg-slate-300 cursor-not-allowed" : "bg-custom-effect shin cursor-pointer"} text-white rounded-10 flex items-center gap-2 py-2 px-5`}
             >
               {activeStep === steps.length - 1 ? "Apply For Loan " : "Next"}
               <ArrowRightIcon />

@@ -503,11 +503,11 @@ const Footer = () => {
             Top Scholarships
           </Typography>
           {footerData.scholarships.map((item, index) => (
-            <Link href={`/services/scholarships/${item.split(' ').join('-').toLowerCase()}`}>
+            <Link href={`/scholarships/${item.split(' ').join('-').toLowerCase()}`}>
               <Typography
                 key={index}
                 className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-                onClick={() => router.push(`/services/scholarships/${item.split(' ').join('-').toLowerCase()}`)}
+                onClick={() => router.push(`/scholarships/${item.split(' ').join('-').toLowerCase()}`)}
               >
                 {item}
               </Typography>

@@ -5,7 +5,7 @@
     ],
     "services": [
         { "name": "Abroad Education Loan", "link": "/services/abroad-education-loan" },
-        { "name": "Scholarships", "link": "/services/scholarships" },
+        { "name": "Scholarships", "link": "/scholarships" },
         { "name": "Domestic Education Loan", "link": "/services/domestic-education-loan" },
         { "name": "Credit Card", "link": "/services/credit-card" },
         { "name": "Forex Card", "link": "/services/forex-card" },

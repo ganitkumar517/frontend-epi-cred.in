@@ -88,6 +88,8 @@ const CountryTab: React.FC<{
     
       const checkIfNextEnabled = () => {
         setIsNextEnabled(
+          !!selectedCountry &&
+          !!selectedCity &&
           name.trim() !== "" &&
           email.trim() !== "" &&
           mobileNumber.length === 10 &&

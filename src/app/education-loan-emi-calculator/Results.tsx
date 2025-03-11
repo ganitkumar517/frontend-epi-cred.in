@@ -189,9 +189,9 @@ const Results: React.FC<ResultsProps> = ({ emiResult, type }) => {
             <ClaimFormDialog
               isShow={isDialogOpen}
               onClose={handleFormClose}
-              prize="Loan Offers"
+              prize=" Education Loan EMI Calculator"
               leadBySource={typeof window !== "undefined" ? window.location.href : "fallback-url"}
-              onClickName='Compare loan Offer tool'
+              onClickName='fill form for view result'
             />
           </div>
         }

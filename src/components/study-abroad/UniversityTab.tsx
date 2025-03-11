@@ -133,7 +133,7 @@ export default function UniversityTab({
               getOptionLabel={(option: CountryType) => option?.name}
               value={selectedCountry}
               onChange={handleCountrySelect}
-              className="sm:w-[80%] w-[100%] rounded-10 outline-none"
+              className="md:w-[80%] w-[100%] rounded-10 outline-none"
               renderOption={(props, option: CountryType) => (
                 <Box component="li" sx={{ display: "flex", alignItems: "center" }} {...props}>
                   <img src={option?.flag} alt={option?.name} style={{ width: "30px", marginRight: "10px" }} />
@@ -160,7 +160,7 @@ export default function UniversityTab({
                   setSelectedUniversity(newValue);
                 }
               }}
-              className="sm:w-[80%] w-[100%] rounded-10 outline-none"
+              className="md:w-[80%] w-[100%] rounded-10 outline-none"
               renderOption={(props, option: UniversityType) => (
                 <Box
                 component="li"
@@ -199,7 +199,7 @@ export default function UniversityTab({
           <div className="flex flex-col gap-6 pt-4 mt-10">
             <p className="font-bold text-xl text-[#02347D]">Personal Information</p>
 
-            <div>
+            <div  className="md:w-[80%] w-[100%]">
               <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">
                 Name<span className="text-red-500">*</span>
               </label>
@@ -211,12 +211,12 @@ export default function UniversityTab({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Enter your name"
-                 className="sm:w-[80%] w-[100%]"
+                
               />
             </div>
             
 
-            <div>
+            <div  className="md:w-[80%] w-[100%]">
               <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">
                 Email<span className="text-red-500">*</span>
               </label>
@@ -229,18 +229,18 @@ export default function UniversityTab({
                 value={email}
               onChange={(e) => setEmail(e.target.value)}
                 placeholder="example@gmail.com"
-                className="sm:w-[80%] w-[100%]"
+               
               />
             </div>
 
-            <div className="h-20 sm:w-[80%] w-[100%] ">
+            <div className="h-20 md:w-[80%] w-[100%] ">
             <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">
               Mobile Number<span className="text-red-500">*</span>
             </label>
             <div className="flex gap-2">
               <Select
                 name="countryCode"
-                className=":w-[13%]  h-[56px] xs:text-xs text-sm md:text-base"
+                className="md:w-[13%]  h-[56px] xs:text-xs text-sm md:text-base"
                 value={countryCode}
                 onChange={(e) => setCountryCode(e.target.value)}
               >

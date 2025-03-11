@@ -262,7 +262,7 @@ const CountryTab: React.FC<{
       <div className="flex flex-col gap-6 pt-4 mt-10">
                   <p className="font-bold text-xl text-[#02347D]">Personal Information</p>
       
-                  <div>
+                  <div className="sm:w-[60%] w-[100%]">
                     <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">
                       Name<span className="text-red-500">*</span>
                     </label>
@@ -274,12 +274,12 @@ const CountryTab: React.FC<{
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Enter your name"
-                       className="sm:w-[60%] w-[100%]"
+                       
                     />
                   </div>
                   
       
-                  <div>
+                  <div className="sm:w-[60%] w-[100%]">
                     <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">
                       Email<span className="text-red-500">*</span>
                     </label>
@@ -292,7 +292,7 @@ const CountryTab: React.FC<{
                       value={email}
                     onChange={(e) => setEmail(e.target.value)}
                       placeholder="example@gmail.com"
-                      className="sm:w-[60%] w-[100%]"
+                      
                     />
                   </div>
       

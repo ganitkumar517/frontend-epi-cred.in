@@ -240,7 +240,7 @@ export default function UniversityTab({
             <div className="flex gap-2">
               <Select
                 name="countryCode"
-                className="md:w-[13%]  h-[56px] xs:text-xs text-sm md:text-base"
+                className="md:w-[17%]  h-[56px] xs:text-xs text-sm md:text-base"
                 value={countryCode}
                 onChange={(e) => setCountryCode(e.target.value)}
               >

@@ -3,8 +3,7 @@ import Autocomplete from "@mui/material/Autocomplete";
 import TextField from "@mui/material/TextField";
 import Box from "@mui/material/Box";
 import { useGetCitiesQuery, useGetCountryQuery } from "@/store/api/toolsApi";
-import Select from "@mui/material/Select";
-import MenuItem from "@mui/material/MenuItem";
+
 
 interface Country {
   name: string;
@@ -18,12 +17,6 @@ interface City {
   image: string;
 }
 
-const countryCodes = [
-  { code: "+1", label: "USA" },
-  { code: "+44", label: "UK" },
-  { code: "+91", label: "IND" },
-  { code: "+61", label: "AUS" },
-];
 
 const CountryTab: React.FC<{
   setLocation: React.Dispatch<React.SetStateAction<any>>;
@@ -34,11 +27,8 @@ const CountryTab: React.FC<{
 
   const [selectedCountry, setSelectedCountry] = useState<Country | null>(null);
   const [selectedCity, setSelectedCity] = useState<City | null>(null);
-  const [name, setName] = useState<string>("");
-    const [email, setEmail] = useState<string>("");
-    const [mobileNumber, setMobileNumber] = useState<string>("");
-    const [countryCode, setCountryCode] = useState<string>("+91");
-    const [mobileError, setMobileError] = useState<string>("");
+    
+    
 
   const {
     data: cities,
@@ -79,23 +69,11 @@ const CountryTab: React.FC<{
           countryName: selectedCountry?.name || "",
           cityId: selectedCity?.cityId || "",
           cityName: selectedCity?.name || "",
-          name,
-          email,
-          mobileNumber,
         }));
-        checkIfNextEnabled();
-      }, [selectedCountry, selectedCity, mobileNumber]);
+        setIsNextEnabled(!!selectedCountry && !!selectedCity);
+      }, [selectedCountry, selectedCity]);
     
-      const checkIfNextEnabled = () => {
-        setIsNextEnabled(
-          !!selectedCountry &&
-          !!selectedCity &&
-          name.trim() !== "" &&
-          email.trim() !== "" &&
-          mobileNumber.length === 10 &&
-          mobileError === ""
-        );
-      };
+      
 
   const handleCountryChange = (event: any, newValue: Country | null) => {
     if (newValue) {
@@ -122,31 +100,7 @@ const CountryTab: React.FC<{
     }
   };
 
-  const handleMobileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    let value = e.target.value.replace(/\D/g, ""); // Remove non-numeric characters
-
-    // Remove +91 or leading 0
-    if (value.startsWith("0")) {
-      value = value.substring(1);
-    }
-    if (value.startsWith("91") && value.length > 10) {
-      value = value.substring(2);
-    }
-
-    // Restrict to 10 digits
-    if (value.length > 10) {
-      value = value.substring(0, 10);
-    }
-
-    setMobileNumber(value);
-
-    // Validation
-    if (value.length !== 10) {
-      setMobileError("Mobile number must be exactly 10 digits.");
-    } else {
-      setMobileError("");
-    }
-  };
+ 
 
   if (isCountryLoading || isCitiesLoading) {
     return <div>Loading...</div>;
@@ -259,78 +213,6 @@ const CountryTab: React.FC<{
           />
         </div>
       </div>
-      <div className="flex flex-col gap-6 pt-4 mt-10">
-                  <p className="font-bold text-xl text-[#02347D]">Personal Information</p>
-      
-                  <div className="sm:w-[60%] w-[100%]">
-                    <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">
-                      Name<span className="text-red-500">*</span>
-                    </label>
-                    <TextField
-                      id="name"
-                      name="name"
-                      variant="outlined"
-                      fullWidth
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      placeholder="Enter your name"
-                       
-                    />
-                  </div>
-                  
-      
-                  <div className="sm:w-[60%] w-[100%]">
-                    <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">
-                      Email<span className="text-red-500">*</span>
-                    </label>
-                    <TextField
-                      id="email"
-                      name="email"
-                      type="email"
-                      variant="outlined"
-                      fullWidth
-                      value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                      placeholder="example@gmail.com"
-                      
-                    />
-                  </div>
-      
-                  <div className="h-20 sm:w-[60%] w-[100%] ">
-                  <label className="block mb-2 text-base font-sarabun font-regular text-[#02347D]">
-                    Mobile Number<span className="text-red-500">*</span>
-                  </label>
-                  <div className="flex gap-2">
-                    <Select
-                      name="countryCode"
-                      className=":w-[13%]  h-[56px] xs:text-xs text-sm md:text-base"
-                      value={countryCode}
-                      onChange={(e) => setCountryCode(e.target.value)}
-                    >
-                      {countryCodes.map((code) => (
-                        <MenuItem key={code.code} value={code.code}>
-                          {code.code}
-                        </MenuItem>
-                      ))}
-                    </Select>
-                    <TextField
-                      required
-                      fullWidth
-                      id="mobileNumber"
-                      name="mobileNumber"
-                      className=""
-                      autoComplete="tel"
-                      placeholder="Enter Mobile Number"
-                      value={mobileNumber}
-                      onChange={handleMobileChange}
-                      error={mobileError !== ""}
-                      helperText={mobileError}
-                    />
-                  </div>
-                </div>
-                  
-                  
-                </div>
     </div>
   );
 };

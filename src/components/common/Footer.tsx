@@ -575,7 +575,7 @@ const Footer = () => {
           </Typography>
         </Link>
         <Link href={navigateTo("Privacy Policy")}>
-          <Typography className="cursor-pointer hover:underline !font-sarabun   "
+          <Typography className="cursor-pointer hover:underline !font-sarabun "
           // onClick={() => navigateTo("Privacy Policy")}
           >
             Privacy Policy

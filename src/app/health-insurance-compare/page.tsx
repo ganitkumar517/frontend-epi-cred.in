@@ -14,7 +14,7 @@ const page = () => {
                     property="og:title"
                     content="Health Insurance – Secure Your Studies with the Best Plans"
                 />
-                <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/tools/our-tools/ru56jofa300126fxdp0i.svg"/>
+                <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/v1741584604/og-images/ndeyuf4jqvet0zceu73o.png"/>
                 <meta
                     property="og:description"
                     content="Get the best health insurance plans for students studying in India and abroad. Compare coverage, benefits, and premiums to stay protected with EpiCred."

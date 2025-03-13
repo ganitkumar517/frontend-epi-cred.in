@@ -22,6 +22,7 @@ import MiscellaneousTab from "./MiscellaneousTab";
 import FinalTab from "./FinalTab";
 import { useCalculateCostMutation } from "@/store/api/toolsApi";
 import MobileCalculatorDialogue from "./MobileCalculatorDialogue";
+import PersonalInfoTab from "./PersonalInfoTab";
 
 const ColorlibConnector = styled(StepConnector)(({ theme }) => ({
   [`&.${stepConnectorClasses.alternativeLabel}`]: {
@@ -81,7 +82,8 @@ function ColorlibStepIcon(props: StepIconProps) {
     3: <span>3</span>,
     4: <span>4</span>,
     5: <span>5</span>,
-    6: <Check />,
+    6: <span>6</span>,
+    7: <Check />,
   };
 
   return (
@@ -94,7 +96,7 @@ function ColorlibStepIcon(props: StepIconProps) {
   );
 }
 
-const steps = ["Step 1", "Step 2", "Step 3", "Step 4", "Step 5", "Step 6"];
+const steps = ["Step 1", "Step 2", "Step 3", "Step 4", "Step 5", "Step 6","Result"];
 interface StepContentProps {
   step: number;
   setPayload: React.Dispatch<React.SetStateAction<any>>;
@@ -114,16 +116,18 @@ const StepContent: React.FC<StepContentProps> = ({
 }) => {
   switch (step) {
     case 0:
-      return <CountryTab setLocation={setLocation} setIsNextEnabled={setIsNextEnabled} />;
+      return <PersonalInfoTab setLocation={setLocation} setIsNextEnabled={setIsNextEnabled} location={payload} />;
     case 1:
-      return <AccommodationTab setPayload={setPayload} payload={payload} costData={costData} />;
+      return <CountryTab setLocation={setLocation} setIsNextEnabled={setIsNextEnabled} />;
     case 2:
-      return <FoodTab setPayload={setPayload} payload={payload} costData={costData} />;
+      return <AccommodationTab setPayload={setPayload} payload={payload} costData={costData} />;
     case 3:
-      return <TransportationTab setPayload={setPayload} payload={payload} costData={costData} />;
+      return <FoodTab setPayload={setPayload} payload={payload} costData={costData} />;
     case 4:
-      return <MiscellaneousTab setPayload={setPayload} payload={payload} costData={costData} />;
+      return <TransportationTab setPayload={setPayload} payload={payload} costData={costData} />;
     case 5:
+      return <MiscellaneousTab setPayload={setPayload} payload={payload} costData={costData} />;
+    case 6:
       return <FinalTab costData={costData} step={step + 1} />;
     default:
       return null;
@@ -139,6 +143,10 @@ export default function Wizard() {
   const [location, setLocation] = React.useState<any>({
     countryName: "",
     cityName: "",
+    name: "",
+    email: "",
+    mobileNumber: "",
+    countryCode: "+91",
   });
 
   const stepComponentRef = React.useRef<HTMLDivElement>(null);

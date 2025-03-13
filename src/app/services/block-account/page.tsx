@@ -14,7 +14,7 @@ export default function page() {
           property="og:title"
           content="Blocked Account for Germany – Secure Your Student Visa Faster"
         />
-        <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/services/lpqfq8k94e8vyk581w6k.svg" />
+        <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/v1741584687/og-images/hjpuskq5ftvcsnon5pdm.png" />
         <meta
           property="og:description"
           content="Open a blocked account for studying in Germany. Meet visa requirements, access top banks, and manage your funds easily with EpiCred’s trusted services."

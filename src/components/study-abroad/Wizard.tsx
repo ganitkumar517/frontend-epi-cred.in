@@ -24,6 +24,7 @@ import ProgramDetailsTab from "./ProgramDetailsTab";
 import OthersTab from "./OthersTab";
 import { useStudyAbroadCalculatorMutation } from "@/store/api/toolsApi";
 import MobileCalculatorDialogue from "./MobileCalculatorDialogue";
+import PersonalInfoTab from "./PersonalInfoTab";
 
 const ColorlibConnector = styled(StepConnector)(({ theme }) => ({
   [`&.${stepConnectorClasses.alternativeLabel}`]: {
@@ -84,8 +85,8 @@ function ColorlibStepIcon(props: StepIconProps) {
     4: <span>4</span>,
     5: <span>5</span>,
     6: <span>6</span>,
-    7: <Check />,
-
+    7: <span>7</span>,
+    8: <Check />,
   };
 
   return (
@@ -106,6 +107,7 @@ const steps = [
   "Step 5",
   "Step 6",
   "Step 7",
+  "Result"
 
 ];
 
@@ -128,8 +130,14 @@ const StepContent = ({
 }) => {
   switch (step) {
     case 0:
-      return <UniversityTab setProgramListPayload={setProgramListPayload} setIsNextEnabled={setIsNextEnabled} />;
+      return<PersonalInfoTab
+                setProgramListPayload={setProgramListPayload}
+                programListPayload={programListPayload}
+                setIsNextEnabled={setIsNextEnabled}
+              />
     case 1:
+      return <UniversityTab setProgramListPayload={setProgramListPayload} setIsNextEnabled={setIsNextEnabled} />;
+    case 2:
       return (
         <ProgramDetailsTab
           setProgramListPayload={setProgramListPayload}
@@ -137,17 +145,17 @@ const StepContent = ({
           costData={costData}
         />
       );
-    case 2:
-      return <AccommodationTab setPayload={setPayload} payload={payload} costData={costData} />;
     case 3:
-      return <FoodTab setPayload={setPayload} payload={payload} costData={costData} />;
+      return <AccommodationTab setPayload={setPayload} payload={payload} costData={costData} />;
     case 4:
-      return <TransportationTab setPayload={setPayload} payload={payload} costData={costData} />;
+      return <FoodTab setPayload={setPayload} payload={payload} costData={costData} />;
     case 5:
+      return <TransportationTab setPayload={setPayload} payload={payload} costData={costData} />;
+    case 6:
       return <MiscellaneousTab setPayload={setPayload} payload={payload} costData={costData} />;
     // case 6:
     //   return <OthersTab setPayload={setPayload} costData={costData} />;
-    case 6:
+    case 7:
       return <FinalTab costData={costData} step={step + 1} />;
     default:
       return null;
@@ -164,6 +172,10 @@ export default function Wizard() {
     countryId?: string;
     universityId?: string;
     programFee?: number;
+    name?: string;
+    email?: string;
+    mobileNumber?: string;
+    countryCode?: string;
   }>({});
   const [payload, setPayload] = React.useState<any>({ other: null });
   const [calculateCost, { isLoading }] =

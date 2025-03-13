@@ -33,7 +33,7 @@ const Page = () => {
                     property="og:title"
                     content="Interest Calculator - Calculate Loan Interest Easily"
                 />
-                <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/tools/our-tools/xovtj5romhv6jev7eyxj.svg"/>
+                <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/v1741584523/og-images/cs0sdtkjhdttwkopjg4q.png"/>
                 <meta
                     property="og:description"
                     content="Use our interest calculator to estimate education loan interest. Get clarity on repayment plans and financial commitments."

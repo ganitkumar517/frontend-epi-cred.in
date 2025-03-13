@@ -50,7 +50,7 @@ export default function ExploreScholarship() {
         buttons: [
             {
                 text: "Explore Scholarships",
-                onClick: () => handleButtonClick('/services/scholarships'),
+                onClick: () => handleButtonClick('/scholarships'),
             },
             {
                 text: "Download All Scholarships List",

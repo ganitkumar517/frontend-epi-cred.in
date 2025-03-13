@@ -18,7 +18,7 @@ const page = () => {
                     property="og:title"
                     content="Compare Education Loan Offers – Find the Best Study Loan Deal"
                 />
-                <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/v1731586240/HomePage/qsnxylb2tv9oe3fs0e0c.svg"/>
+                <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/v1741584506/og-images/r2zr9qxhhiqvj1zvlmyb.png"/>
                 <meta
                     property="og:description"
                     content="Compare education loan offers from top banks and lenders. Check interest rates, repayment options, and eligibility to find the best study loan for India and abroad."

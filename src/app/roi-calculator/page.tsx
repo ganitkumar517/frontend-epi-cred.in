@@ -14,7 +14,7 @@ const page = () => {
                     property="og:title"
                     content="ROI Calculator – Evaluate Your Education Investment Returns"
                 />
-                <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/tools/our-tools/k23wbi6x6x9wnlobaj1y.svg"/>
+                <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/v1741584633/og-images/hn1wd56o1n3kndw7bxi7.png"/>
                 <meta
                     property="og:description"
                     content="Calculate the return on investment (ROI) for your education. Compare study costs with potential earnings to make informed financial decisions with EpiCred."

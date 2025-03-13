@@ -14,7 +14,7 @@ const page = () => {
           property="og:title"
           content="Education Loan for Studying Abroad – Fund Your Global Education"
         />
-        <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/v1/services/ikfdijsvkausru9a87uq" />
+        <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/v1741585869/og-images/w2yzamubujxnuiqyoeyp.png" />
         <meta
           property="og:description"
           content="Explore the best education loan options for studying abroad. Compare interest rates, eligibility, and repayment plans to finance your international education with EpiCred."

@@ -19,7 +19,7 @@ export default function page() {
                     property="og:title"
                     content="Epicred GPA Calculator - Calculate Your GPA Easily"
                 />
-                <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/services/lylbhaw1vxsxga6wyrik.svg"/>
+                <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/v1741584589/og-images/bmxgn1jbnzvo3mmzc8sx.png"/>
                 <meta
                     property="og:description"
                     content="Calculate your GPA quickly with Epicred's GPA Calculator. Track your academic performance and improve your grades with accurate results."

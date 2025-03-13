@@ -14,7 +14,7 @@ export default function page() {
           property="og:title"
           content="Best Forex Card for International Students"
         />
-        <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/v1/services/o3prfk1av8codagwzuej" />
+        <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/v1741584746/og-images/p3boa8gg1w6ge38qproa.png" />
         <meta
           property="og:description"
           content="Find the best forex card for students studying abroad. Enjoy low fees, global acceptance, and secure transactions."

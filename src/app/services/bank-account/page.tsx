@@ -14,7 +14,7 @@ export default function page() {
                     property="og:title"
                     content="Open a Student Bank Account – Easy & Hassle-Free Process"
                 />
-                <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/services/sxf9hf0oggqs0fg8pjax.svg" />
+                <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/v1741585852/og-images/bzaeyfwznjsb92msfao1.png" />
                 <meta
                     property="og:description"
                     content="Open a student bank account with ease for studying in India or abroad. Compare banking options, benefits, and requirements to manage your finances efficiently with EpiCred."

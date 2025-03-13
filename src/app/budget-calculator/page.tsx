@@ -14,7 +14,7 @@ const page = () => {
                     property="og:title"
                     content="Epicred Student Budget Planner – Manage Your Education Expenses Smartly"
                 />
-                <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/v1731586240/HomePage/qsnxylb2tv9oe3fs0e0c.svg"/>
+                <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/v1741584475/og-images/od71xdhdajyied33livg.png"/>
                 <meta
                     property="og:description"
                     content="Plan your finances effectively with Epicred's Budget Calculator. Track your expenses and income to create a clear budget plan."

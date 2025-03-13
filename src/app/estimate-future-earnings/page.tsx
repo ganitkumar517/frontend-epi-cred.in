@@ -14,7 +14,7 @@ const page = () => {
                     property="og:title"
                     content="Salary Hike Calculator – Estimate Your Earnings After Graduation"
                 />
-                <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/tools/our-tools/ru56jofa300126fxdp0i.svg"/>
+                <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/v1741584575/og-images/uu7vgt8cabs3dx6r0d3f.png"/>
                 <meta
                     property="og:description"
                     content="Calculate your potential salary increase after completing your studies. Compare pre- and post-education earnings to make informed career and financial decisions with EpiCred."

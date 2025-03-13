@@ -18,7 +18,7 @@ const page = () => {
                     property="og:title"
                     content="Free SOP Generator for Study Abroad"
                 />
-                <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/tools/our-tools/f7tpb1z6735qmxoozxij.svg"/>
+                <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/v1741585829/og-images/eau8ld9it3o6caxrdgud.png"/>
                 <meta
                     property="og:description"
                     content="Create a strong Statement of Purpose (SOP) with our free generator. Get expert tips to improve your university application."

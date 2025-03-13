@@ -14,7 +14,7 @@ export default function page() {
           property="og:title"
           content="Secure GIC for Canada Student Visa"
         />
-        <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/services/w17prfdokaf5czimddkd.svg" />
+        <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/v1741585654/og-images/ixo1oebddgy7uihh7ucf.png" />
         <meta
           property="og:description"
           content="Open a Guaranteed Investment Certificate (GIC) account for Canada study visa. Get expert assistance for a seamless process."

@@ -27,7 +27,7 @@ import NotFound from '../not-found';
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import TuneIcon from '@mui/icons-material/Tune';
-import { useLazyGetCheckLoanEligibilityDataQuery } from '@/store/api/toolsApi';
+import { useLazyGetCheckLoanEligibilityDataQuery, useLazyGetToolContactFormDataQuery } from '@/store/api/toolsApi';
 import dayjs from 'dayjs';
 import isSameOrAfter from 'dayjs/plugin/isSameOrAfter';
 import isSameOrBefore from 'dayjs/plugin/isSameOrBefore';
@@ -37,10 +37,11 @@ import toast from 'react-hot-toast';
 dayjs.extend(isSameOrAfter);
 dayjs.extend(isSameOrBefore);
 
-const Page = () => {
+const Page = async () => {
   const [getAllServicesApplication, { isLoading: servicesLoading }] = useLazyGetAllServicesApplicationQuery();
   const [getAllContactForm, { isLoading: contactFormLoading }] = useLazyGetAllContactFormQuery();
   const [getAllLoanEligibility, { isLoading: eligibilityFormLoading }] = useLazyGetCheckLoanEligibilityDataQuery();
+  const [getAllToolContactForm, { isLoading: ToolFormloading }] = useLazyGetToolContactFormDataQuery();
   const [getAllLoanApplication, { isLoading: loanApplicationLoading }] = useLazyGetAllLoanApplicationQuery();
   const [downloadFilename, setDownloadFilename] = useState<string>('');
   const [selectedCategory, setSelectedCategory] = useState<string>('');
@@ -121,6 +122,25 @@ const Page = () => {
         country: item.country || '',
         loanType: item.loanType || ''
 
+      }));
+      setTableData(filteredData);
+      setHeaders(Object.keys(filteredData[0] || {}));
+    }
+  };
+
+  const handleFetchToolContactForm = async () => {
+    setDownloadFilename('ToolContactForm');
+    setSelectedCategory('Applied Tool Contact Form')
+    const { data } = await getAllToolContactForm({});
+    if (data) {
+      const filteredData = data.map((item: any) => ({
+        _id: item._id,
+        name: item.name,
+        number: item.number,
+        email: item.email,
+        leadBySource: item.leadBySource,
+        createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
+        updatedAt: dayjs(item.updatedAt).format('DD/MM/YYYY'),
       }));
       setTableData(filteredData);
       setHeaders(Object.keys(filteredData[0] || {}));
@@ -527,6 +547,13 @@ const Page = () => {
           >
             {eligibilityFormLoading ? 'loading...' : 'View Check loan Eligibility'}
           </button>
+          <button
+          className="bg-custom-effect p-2 rounded-10 mt-16 mr-8 text-white font-bold hover:scale-105 transition-custom"
+          onClick={handleFetchToolContactForm}
+          disabled={ToolFormloading}
+        >
+          {ToolFormloading ? 'Loading...' : 'View All Tool Contact Forms'}
+        </button>
         </div>
       </div>
       <div className='mt-8 px-6 '>

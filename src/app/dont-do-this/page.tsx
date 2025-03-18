@@ -105,74 +105,152 @@ const Page = async () => {
 
   const handleFetchAndViewServices = async () => {
     setDownloadFilename('Services');
-    setSelectedCategory('Applied Services')
+    setSelectedCategory('Applied Services');
+  
     const { data } = await getAllServicesApplication({});
+  
     if (data) {
-      const filteredData = data.map((item: any) => ({
-        _id: item._id,
-        name: item.name,
-        number: item.number,
-        email: item.email,
-        service: item.service,
-        createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
-        updatedAt: dayjs(item.updatedAt).format('DD/MM/YYYY'),
-        lenders: item.lenders || '',
-        loanAmount: item.loanAmount || '',
-        status: item.status || '',
-        country: item.country || '',
-        loanType: item.loanType || ''
-
+      const groupedData: Record<string, any> = {};
+  
+      data.forEach((item: { name: any; number: any; email: any; _id: any; service: any; createdAt: string | number | dayjs.Dayjs | Date | null | undefined; updatedAt: string | number | dayjs.Dayjs | Date | null | undefined; lenders: any; loanAmount: any; status: any; country: any; loanType: any; }) => {
+        const key = `${item.name}-${item.number}-${item.email}`;
+  
+        if (!groupedData[key]) {
+          groupedData[key] = {
+            _id: item._id,
+            name: item.name,
+            number: item.number,
+            email: item.email,
+            service: item.service ? [item.service] : [],
+            createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
+            updatedAt: dayjs(item.updatedAt).format('DD/MM/YYYY'),
+            lenders: item.lenders || '',
+            loanAmount: item.loanAmount || '',
+            status: item.status || '',
+            country: item.country || '',
+            loanType: item.loanType || ''
+          };
+        } else {
+          // Append only unique services
+          if (item.service && !groupedData[key].service.includes(item.service)) {
+            groupedData[key].service.push(item.service);
+          }
+        }
+      });
+  
+      // ✅ Convert arrays to comma-separated strings for table display
+      const filteredData = Object.values(groupedData).map((item: any) => ({
+        ...item,
+        service: item.service.join(", "),
       }));
+  
       setTableData(filteredData);
       setHeaders(Object.keys(filteredData[0] || {}));
     }
   };
+  
 
   const handleFetchToolContactForm = async () => {
     setDownloadFilename('ToolContactForm');
-    setSelectedCategory('Applied Tool Contact Form')
+    setSelectedCategory('Applied Tool Contact Form');
+  
     const { data } = await getAllToolContactForm({});
+  
     if (data) {
-      const filteredData = data.map((item: any) => ({
-        _id: item._id,
-        name: item.name,
-        number: item.number,
-        email: item.email,
-        leadBySource: item.leadBySource,
-        createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
-        updatedAt: dayjs(item.updatedAt).format('DD/MM/YYYY'),
+      const groupedData: Record<string, any> = {};
+  
+      data.forEach((item: { name: any; number: any; email: any; _id: any; leadBySource: any; createdAt: string | number | Date | dayjs.Dayjs | null | undefined; updatedAt: string | number | Date | dayjs.Dayjs | null | undefined; }) => {
+        const key = `${item.name}-${item.number}-${item.email}`;
+  
+        if (!groupedData[key]) {
+          groupedData[key] = {
+            _id: item._id,
+            name: item.name,
+            number: item.number,
+            email: item.email,
+            leadBySource: item.leadBySource ? [item.leadBySource] : [],
+            createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
+            updatedAt: dayjs(item.updatedAt).format('DD/MM/YYYY'),
+          };
+        } else {
+          // Append only unique lead sources
+          if (item.leadBySource && !groupedData[key].leadBySource.includes(item.leadBySource)) {
+            groupedData[key].leadBySource.push(item.leadBySource);
+          }
+        }
+      });
+  
+      // ✅ Convert arrays to comma-separated strings for table display
+      const filteredData = Object.values(groupedData).map((item: any) => ({
+        ...item,
+        leadBySource: item.leadBySource.join(", "),
       }));
+  
       setTableData(filteredData);
       setHeaders(Object.keys(filteredData[0] || {}));
     }
   };
-
+  
   const handleFetchAndViewContactForm = async () => {
     setDownloadFilename('ContactForm');
-    setSelectedCategory('Applied Contact Form')
-
+    setSelectedCategory('Applied Contact Form');
+  
     const { data } = await getAllContactForm({});
+  
     if (data) {
-      const filteredData = data.map((item: any) => ({
-        _id: item._id,
-        name: item.name,
-        number: item.number,
-        email: item.email,
-        targetCountry: item.targetCountry,
-        price: item.price,
-        leadBySource: item.leadBySource,
-        whereClicked: item.onClickName,
-        createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
-        updatedAt: dayjs(item.updatedAt).format('DD/MM/YYYY'),
-        loanAmount: item.loanAmount || '',
-        lenders: item.lenders || '',
-        status: item.status || '',
-        loanType: item.loanType || ''
+      const groupedData: Record<string, any> = {}; // ✅ Fix TypeScript error
+  
+      data.forEach((item: { name: any; number: any; email: any; _id: any; targetCountry: any; price: any; leadBySource: any; onClickName: any; createdAt: string | number | dayjs.Dayjs | Date | null | undefined; updatedAt: string | number | dayjs.Dayjs | Date | null | undefined; loanAmount: any; lenders: any; status: any; loanType: any; }) => {
+        const key = `${item.name}-${item.number}-${item.email}`;
+  
+        if (!groupedData[key]) {
+          groupedData[key] = {
+            _id: item._id,
+            name: item.name,
+            number: item.number,
+            email: item.email,
+            targetCountry: item.targetCountry ? [item.targetCountry] : [],
+            price: item.price ? [item.price] : [],
+            leadBySource: item.leadBySource ? [item.leadBySource] : [],
+            whereClicked: item.onClickName ? [item.onClickName] : [],
+            createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
+            updatedAt: dayjs(item.updatedAt).format('DD/MM/YYYY'),
+            loanAmount: item.loanAmount || '',
+            lenders: item.lenders || '',
+            status: item.status || '',
+            loanType: item.loanType || ''
+          };
+        } else {
+          if (item.targetCountry && !groupedData[key].targetCountry.includes(item.targetCountry)) {
+            groupedData[key].targetCountry.push(item.targetCountry);
+          }
+          if (item.price && !groupedData[key].price.includes(item.price)) {
+            groupedData[key].price.push(item.price);
+          }
+          if (item.leadBySource && !groupedData[key].leadBySource.includes(item.leadBySource)) {
+            groupedData[key].leadBySource.push(item.leadBySource);
+          }
+          if (item.onClickName && !groupedData[key].whereClicked.includes(item.onClickName)) {
+            groupedData[key].whereClicked.push(item.onClickName);
+          }
+        }
+      });
+  
+      // ✅ Convert arrays to comma-separated strings for table display
+      const filteredData = Object.values(groupedData).map((item: any) => ({
+        ...item,
+        targetCountry: item.targetCountry.join(", "),
+        price: item.price.join(", "),
+        leadBySource: item.leadBySource.join(", "),
+        whereClicked: item.whereClicked.join(", "),
       }));
+  
       setTableData(filteredData);
       setHeaders(Object.keys(filteredData[0] || {}));
     }
   };
+  
+  
 
   const handleFetchAndViewLoanApplications = async () => {
     setDownloadFilename('LoanApplications');

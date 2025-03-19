@@ -166,7 +166,14 @@ export const toolsApi = createApi({
                 url: '/tools/scholarship-recomendation',
                 body,
             })
-        })
+        }),
+        getToolContactFormData: builder.query({
+            query: () => ({
+                method: 'get',
+                url: '/tools/get-tool-contact-form-data',
+            }),
+            transformResponse: (res: any) => res?.data,
+        }),
     }),
 });
 
@@ -196,5 +203,6 @@ export const {
     useSopGeneratorMutation,
     useScholarshipPredictorMutation,
     useLazyWeatherSearchCityQuery,
-    useLazyGetCheckLoanEligibilityDataQuery
+    useLazyGetCheckLoanEligibilityDataQuery,
+    useLazyGetToolContactFormDataQuery
 } = toolsApi;

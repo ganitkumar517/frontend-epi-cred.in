@@ -13,6 +13,10 @@ export default function LandingPage() {
   const [hasClicked, setHasClicked] = useState(false);
   const [isDialogOpen, setDialogOpen] = useState(false);
 
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
 
   const handleButtonClicked = () => {
     setDialogOpen(true);

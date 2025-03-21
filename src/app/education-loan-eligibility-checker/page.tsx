@@ -1,31 +1,27 @@
-
 import Page from '@/components/check-loan-eligibility/page'
-import React from 'react'
+import type { Metadata } from 'next'
 
-const page = () => {
-  return (
-    <div>
-       <head>
-                <title>Education Loan Eligibility Checker – Find Your Best Loan Option</title>
-                <meta
-                    name="description"
-                    content="Check your education loan eligibility instantly with EpiCred. Find out which banks and lenders offer the best study loan options for your needs in India and abroad."
-                />
-                <meta
-                    property="og:title"
-                    content="Education Loan Eligibility Checker – Find Your Best Loan Option"
-                />
-                <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/v1741584486/og-images/huhnwjwkfpanhmchbjad.png"/>
-                <meta
-                    property="og:description"
-                    content="Check your education loan eligibility instantly with EpiCred. Find out which banks and lenders offer the best study loan options for your needs in India and abroad."
-                />
-                <meta property="og:type" content="website" />
-                <link rel="canonical" href="https://epicred.in/education-loan-eligibility-checker" />
-            </head>
-      <Page />
-    </div>
-  )
+export const metadata: Metadata = {
+    title: 'Education Loan Eligibility Checker – Find Your Best Loan Option',
+    description:
+        'Check your education loan eligibility instantly with EpiCred. Find out which banks and lenders offer the best study loan options for your needs in India and abroad.',
+    openGraph: {
+        title: 'Education Loan Eligibility Checker – Find Your Best Loan Option',
+        description:
+            'Check your education loan eligibility instantly with EpiCred. Find out which banks and lenders offer the best study loan options for your needs in India and abroad.',
+        type: 'website',
+        images: [
+            {
+                url: 'https://res.cloudinary.com/dydvnnl6r/image/upload/v1741584486/og-images/huhnwjwkfpanhmchbjad.png',
+                alt: 'Education Loan Eligibility Checker',
+            },
+        ],
+    },
+    alternates: {
+        canonical: 'https://epicred.in/education-loan-eligibility-checker',
+    },
 }
 
-export default page
+export default function EligibilityCheckerPage() {
+    return <Page />
+}

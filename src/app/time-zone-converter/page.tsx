@@ -1,28 +1,26 @@
-import TimeZone from '@/components/time-zone-converter/page'
-import React from 'react'
+import React from "react";
+import TimeZone from "@/components/time-zone-converter/page";
+import type { Metadata } from "next";
 
-export default function page() {
-    return (
-        <div>
-            <head>
-                <title>Time Zone Converter - Check Global Time Differences</title>
-                <meta
-                    name="description"
-                    content="Easily convert time zones and schedule meetings across different countries. Get accurate time conversions instantly."
-                />
-                <meta
-                    property="og:title"
-                    content="Time Zone Converter - Check Global Time Differences"
-                />
-                <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/v1741584670/og-images/z3toav1cbx8gnfqr4c0s.png"/>
-                <meta
-                    property="og:description"
-                    content="Easily convert time zones and schedule meetings across different countries. Get accurate time conversions instantly."
-                />
-                <meta property="og:type" content="website" />
-                <link rel="canonical" href="https://epicred.in/time-zone-converter" />
-            </head>
-            <TimeZone />
-        </div>
-    )
+export const metadata: Metadata = {
+    title: "Time Zone Converter - Check Global Time Differences",
+    description: "Easily convert time zones and schedule meetings across different countries. Get accurate time conversions instantly.",
+    openGraph: {
+        title: "Time Zone Converter - Check Global Time Differences",
+        description: "Easily convert time zones and schedule meetings across different countries. Get accurate time conversions instantly.",
+        type: "website",
+        images: [
+            {
+                url: "https://res.cloudinary.com/dydvnnl6r/image/upload/v1741584670/og-images/z3toav1cbx8gnfqr4c0s.png",
+                alt: "Time Zone Converter",
+            },
+        ],
+    },
+    alternates: {
+        canonical: "https://epicred.in/time-zone-converter",
+    },
+};
+
+export default function Page() {
+    return <TimeZone />;
 }

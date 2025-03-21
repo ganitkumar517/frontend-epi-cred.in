@@ -1,27 +1,31 @@
-import CurrencyConverter from '@/components/currency-converter/page'
 import React from 'react'
+import CurrencyConverter from '@/components/currency-converter/page'
+import type { Metadata } from 'next'
 
-export default function page() {
+export const metadata: Metadata = {
+    title: 'Currency Converter – Convert Exchange Rates Instantly',
+    description:
+        'Convert currencies instantly with our easy-to-use currency converter. Get real-time exchange rates for Indian and international currencies.',
+    openGraph: {
+        title: 'Currency Converter – Convert Exchange Rates Instantly',
+        description:
+            'Convert currencies instantly with our easy-to-use currency converter. Get real-time exchange rates for Indian and international currencies.',
+        type: 'website',
+        images: [
+            {
+                url: 'https://res.cloudinary.com/dydvnnl6r/image/upload/v1741584570/og-images/xt80egr2h335wt7kexfe.png',
+                alt: 'Currency Converter',
+            },
+        ],
+    },
+    alternates: {
+        canonical: 'https://epicred.in/currency-converter',
+    },
+}
+
+export default function Page() {
     return (
         <div>
-             <head>
-                <title>Currency Converter – Convert Exchange Rates Instantly</title>
-                <meta
-                    name="description"
-                    content="Convert currencies instantly with our easy-to-use currency converter. Get real-time exchange rates for Indian and international currencies."
-                />
-                <meta
-                    property="og:title"
-                    content="Currency Converter – Convert Exchange Rates Instantly"
-                />
-                <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/v1741584570/og-images/xt80egr2h335wt7kexfe.png"/>
-                <meta
-                    property="og:description"
-                    content="Convert currencies instantly with our easy-to-use currency converter. Get real-time exchange rates for Indian and international currencies."
-                />
-                <meta property="og:type" content="website" />
-                <link rel="canonical" href="https://epicred.in/currency-converter" />
-            </head>
             <CurrencyConverter />
         </div>
     )

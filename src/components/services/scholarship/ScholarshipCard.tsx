@@ -254,7 +254,7 @@ const ScholarshipCard: React.FC<ScholarshipCardProps> = ({
                     className="bg-white hover:bg-custom-effect text-purple-600 hover:text-white border-gradient p-2 w-full rounded-lg font-bold"
                     onClick={() => handleViewDetails(scholarship.title)}
                   >
-                    View Details
+                    {scholarship.title}
                   </button>
                 </div>
               </div>

@@ -1,30 +1,28 @@
-import React from 'react'
-import Page from '../../../components/services/domestic-loan/page'
+import React from "react";
+import Page from "@/components/services/domestic-loan/page";
+import type { Metadata } from "next";
 
-const page = () => {
-  return (
-    <div>
-      <head>
-        <title>Get a Domestic Education Loan in India</title>
-        <meta
-          name="description"
-          content="Secure a domestic education loan in India with competitive interest rates. Compare banks and get the best loan options."
-        />
-        <meta
-          property="og:title"
-          content="Get a Domestic Education Loan in India"
-        />
-        <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/v1741584715/og-images/vcmxyfk6abiplllzk2pq.png" />
-        <meta
-          property="og:description"
-          content="Secure a domestic education loan in India with competitive interest rates. Compare banks and get the best loan options."
-        />
-        <meta property="og:type" content="website" />
-        <link rel="canonical" href="https://epicred.in/services/domestic-education-loan" />
-      </head>
-      <Page />
-    </div>
-  )
+export const metadata: Metadata = {
+    title: "Get a Domestic Education Loan in India",
+    description:
+        "Secure a domestic education loan in India with competitive interest rates. Compare banks and get the best loan options.",
+    openGraph: {
+        title: "Get a Domestic Education Loan in India",
+        description:
+            "Secure a domestic education loan in India with competitive interest rates. Compare banks and get the best loan options.",
+        type: "website",
+        images: [
+            {
+                url: "https://res.cloudinary.com/dydvnnl6r/image/upload/v1741584715/og-images/vcmxyfk6abiplllzk2pq.png",
+                alt: "Domestic Education Loan",
+            },
+        ],
+    },
+    alternates: {
+        canonical: "https://epicred.in/services/domestic-education-loan",
+    },
+};
+
+export default function DomesticEducationLoanPage() {
+    return <Page />;
 }
-
-export default page

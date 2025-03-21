@@ -1,28 +1,28 @@
-import Refinancing from '@/components/services/refinancing/page'
-import React from 'react'
+import React from "react";
+import Refinancing from "@/components/services/refinancing/page";
+import type { Metadata } from "next";
 
-export default function page() {
-    return (
-        <div>
-            <head>
-                <title>Education Loan Refinancing - Lower Your EMI</title>
-                <meta
-                    name="description"
-                    content="Refinance your education loan for lower interest rates and reduced EMIs. Save money and manage repayments with ease."
-                />
-                <meta
-                    property="og:title"
-                    content="Education Loan Refinancing - Lower Your EMI"
-                />
-                <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/v1741585806/og-images/b6vxkdd6vwdyletb1xoz.png" />
-                <meta
-                    property="og:description"
-                    content="Refinance your education loan for lower interest rates and reduced EMIs. Save money and manage repayments with ease."
-                />
-                <meta property="og:type" content="website" />
-                <link rel="canonical" href="https://epicred.in/services/refinancing" />
-            </head>
-            <Refinancing />
-        </div>
-    )
+export const metadata: Metadata = {
+    title: "Education Loan Refinancing - Lower Your EMI",
+    description:
+        "Refinance your education loan for lower interest rates and reduced EMIs. Save money and manage repayments with ease.",
+    openGraph: {
+        title: "Education Loan Refinancing - Lower Your EMI",
+        description:
+            "Refinance your education loan for lower interest rates and reduced EMIs. Save money and manage repayments with ease.",
+        type: "website",
+        images: [
+            {
+                url: "https://res.cloudinary.com/dydvnnl6r/image/upload/v1741585806/og-images/b6vxkdd6vwdyletb1xoz.png",
+                alt: "Education Loan Refinancing - Lower Your EMI",
+            },
+        ],
+    },
+    alternates: {
+        canonical: "https://epicred.in/services/refinancing",
+    },
+};
+
+export default function RefinancingPage() {
+    return <Refinancing />;
 }

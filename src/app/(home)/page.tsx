@@ -1,4 +1,4 @@
-'use client'
+
 import Footer from '@/components/common/Footer'
 import Nav from '@/components/common/Nav'
 import BookSession from '@/components/home/BookSession'
@@ -12,37 +12,36 @@ import OurTools from '@/components/home/OurTools'
 import ReferPage from '@/components/home/ReferPage'
 import Services from '@/components/home/Services'
 import StudentStories from '@/components/home/StudentStories'
-import React, { useEffect } from 'react'
+import React from 'react'
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+    title: 'EpiCred – Easy Education Loans for India & Abroad | Compare & Apply',
+    description:
+        'Get the best education loan for studying in India and abroad with EpiCred. Compare loan options, interest rates, and eligibility from top banks and lenders. Apply hassle-free today!',
+    openGraph: {
+        title: 'EpiCred – Easy Education Loans for India & Abroad | Compare & Apply',
+        description:
+            'Get the best education loan for studying in India and abroad with EpiCred. Compare loan options, interest rates, and eligibility from top banks and lenders. Apply hassle-free today!',
+        type: 'website',
+        images: [
+            {
+                url: 'https://res.cloudinary.com/dydvnnl6r/image/upload/v1741584377/og-images/kltzyifb6xmnyp8eozbj.png',
+                alt: 'EpiCred Home page Image',
+            },
+        ],
+    },
+    alternates: {
+        canonical: 'https://epicred.in',
+    },
+}
 
 
 export default function page() {
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
-
   return (
 
     <Nav>
-       <head>
-                <title>EpiCred – Easy Education Loans for India & Abroad | Compare & Apply</title>
-                <meta
-                    name="description"
-                    content="Get the best education loan for studying in India and abroad with EpiCred. Compare loan options, interest rates, and eligibility from top banks and lenders. Apply hassle-free today!"
-                />
-                <meta
-                    property="og:title"
-                    content="EpiCred – Easy Education Loans for India & Abroad | Compare & Apply"
-                />
-                <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/v1741584377/og-images/kltzyifb6xmnyp8eozbj.png"/>
-                <meta
-                    property="og:description"
-                    content="Get the best education loan for studying in India and abroad with EpiCred. Compare loan options, interest rates, and eligibility from top banks and lenders. Apply hassle-free today!"
-                />
-                <meta property="og:type" content="website" />
-                <link rel="canonical" href="https://epicred.in" />
-            </head>
       <div className='home-page'>
         <LandingPage />
         <HowItWorks />

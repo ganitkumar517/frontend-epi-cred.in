@@ -37,6 +37,44 @@ import toast from 'react-hot-toast';
 dayjs.extend(isSameOrAfter);
 dayjs.extend(isSameOrBefore);
 
+const formatPhoneNumber = (phone: string | number | undefined): string => {
+  if (!phone) return '';
+
+  // Convert to string and remove any non-digit characters
+  const cleaned = phone.toString().replace(/\D/g, '');
+
+  // If the number is 12 digits (with country code like +91), remove the first 2 digits
+  if (cleaned.length === 12 && cleaned.startsWith('91')) {
+    return cleaned.slice(2); // Remove +91, keep the last 10 digits
+  }
+
+  // If the number is already 10 digits, return as-is
+  if (cleaned.length === 10) {
+    return cleaned;
+  }
+
+  // If the number is less than 10 digits or invalid, return as-is
+  return cleaned;
+};
+
+const formatColumnHeader = (header: string): string => {
+  // Remove special characters and split by dots
+  const parts = header.replace(/['"]/g, '').split('.');
+  const lastPart = parts[parts.length - 1];
+
+  // Convert camelCase to Title Case with spaces
+  const formatted = lastPart
+    .replace(/([A-Z])/g, ' $1')
+    .replace(/^./, (str) => str.toUpperCase());
+
+  // Special cases for common abbreviations
+  return formatted
+    .replace('Id', 'ID')
+    .replace('Url', 'URL')
+    .replace('Pg', 'PG')
+    .replace('Ug', 'UG');
+};
+
 const Page = async () => {
   const [getAllServicesApplication, { isLoading: servicesLoading }] = useLazyGetAllServicesApplicationQuery();
   const [getAllContactForm, { isLoading: contactFormLoading }] = useLazyGetAllContactFormQuery();
@@ -106,20 +144,20 @@ const Page = async () => {
   const handleFetchAndViewServices = async () => {
     setDownloadFilename('Services');
     setSelectedCategory('Applied Services');
-  
+
     const { data } = await getAllServicesApplication({});
-  
+
     if (data) {
       const groupedData: Record<string, any> = {};
-  
+
       data.forEach((item: { name: any; number: any; email: any; _id: any; service: any; createdAt: string | number | dayjs.Dayjs | Date | null | undefined; updatedAt: string | number | dayjs.Dayjs | Date | null | undefined; lenders: any; loanAmount: any; status: any; country: any; loanType: any; }) => {
         const key = `${item.name}-${item.number}-${item.email}`;
-  
+
         if (!groupedData[key]) {
           groupedData[key] = {
             _id: item._id,
             name: item.name,
-            number: item.number,
+            'Phone Number': formatPhoneNumber(item.number),
             email: item.email,
             service: item.service ? [item.service] : [],
             createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
@@ -137,36 +175,36 @@ const Page = async () => {
           }
         }
       });
-  
+
       // ✅ Convert arrays to comma-separated strings for table display
       const filteredData = Object.values(groupedData).map((item: any) => ({
         ...item,
         service: item.service.join(", "),
       }));
-  
+
       setTableData(filteredData);
       setHeaders(Object.keys(filteredData[0] || {}));
     }
   };
-  
+
 
   const handleFetchToolContactForm = async () => {
     setDownloadFilename('ToolContactForm');
     setSelectedCategory('Applied Tool Contact Form');
-  
+
     const { data } = await getAllToolContactForm({});
-  
+
     if (data) {
       const groupedData: Record<string, any> = {};
-  
+
       data.forEach((item: { name: any; number: any; email: any; _id: any; leadBySource: any; createdAt: string | number | Date | dayjs.Dayjs | null | undefined; updatedAt: string | number | Date | dayjs.Dayjs | null | undefined; }) => {
         const key = `${item.name}-${item.number}-${item.email}`;
-  
+
         if (!groupedData[key]) {
           groupedData[key] = {
             _id: item._id,
             name: item.name,
-            number: item.number,
+            'phone Number': formatPhoneNumber(item.number),
             email: item.email,
             leadBySource: item.leadBySource ? [item.leadBySource] : [],
             createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
@@ -179,35 +217,35 @@ const Page = async () => {
           }
         }
       });
-  
+
       // ✅ Convert arrays to comma-separated strings for table display
       const filteredData = Object.values(groupedData).map((item: any) => ({
         ...item,
         leadBySource: item.leadBySource.join(", "),
       }));
-  
+
       setTableData(filteredData);
       setHeaders(Object.keys(filteredData[0] || {}));
     }
   };
-  
+
   const handleFetchAndViewContactForm = async () => {
     setDownloadFilename('ContactForm');
     setSelectedCategory('Applied Contact Form');
-  
+
     const { data } = await getAllContactForm({});
-  
+
     if (data) {
       const groupedData: Record<string, any> = {}; // ✅ Fix TypeScript error
-  
+
       data.forEach((item: { name: any; number: any; email: any; _id: any; targetCountry: any; price: any; leadBySource: any; onClickName: any; createdAt: string | number | dayjs.Dayjs | Date | null | undefined; updatedAt: string | number | dayjs.Dayjs | Date | null | undefined; loanAmount: any; lenders: any; status: any; loanType: any; }) => {
         const key = `${item.name}-${item.number}-${item.email}`;
-  
+
         if (!groupedData[key]) {
           groupedData[key] = {
             _id: item._id,
             name: item.name,
-            number: item.number,
+            'Phone Number': formatPhoneNumber(item.number),
             email: item.email,
             targetCountry: item.targetCountry ? [item.targetCountry] : [],
             price: item.price ? [item.price] : [],
@@ -235,7 +273,7 @@ const Page = async () => {
           }
         }
       });
-  
+
       // ✅ Convert arrays to comma-separated strings for table display
       const filteredData = Object.values(groupedData).map((item: any) => ({
         ...item,
@@ -244,13 +282,13 @@ const Page = async () => {
         leadBySource: item.leadBySource.join(", "),
         whereClicked: item.whereClicked.join(", "),
       }));
-  
+
       setTableData(filteredData);
       setHeaders(Object.keys(filteredData[0] || {}));
     }
   };
-  
-  
+
+
 
   const handleFetchAndViewLoanApplications = async () => {
     setDownloadFilename('LoanApplications');
@@ -262,7 +300,7 @@ const Page = async () => {
         name: item.name,
         email: item.email,
         profilePicUrl: item.profilePicUrl,
-        phoneNumber: item.phoneNumber,
+        'Phone Number': formatPhoneNumber(item.phoneNumber),
         active: item.active,
         role: item.role,
         isPhoneverified: item.isPhoneverified,
@@ -306,7 +344,7 @@ const Page = async () => {
         _id: item._id,
         name: item.name,
         email: item.email,
-        mobileNumber: item.mobileNumber,
+        'Phone Number': formatPhoneNumber(item.mobileNumber),
         countryCode: item.countryCode,
         agreeTerms: item.agreeTerms,
         selectedCountry: item.country,
@@ -339,7 +377,7 @@ const Page = async () => {
   const renderTableHeaders = () =>
     headers.map((header, index) => (
       <TableCell key={index} style={{ fontWeight: 'bold', color: '#B5B7C0' }}>
-        {header}
+        {formatColumnHeader(header)}
       </TableCell>
     ));
 
@@ -437,7 +475,6 @@ const Page = async () => {
             : selectedCategory === "Applied Check-loan-eligibility-tool" ? (row.Amount) || "" : row.loanAmount || ""
         );
 
-        console.log(amount, 'this is a iunt')
         const fromAmount = amountFrom ? parseLoanAmount(amountFrom) : null;
         const toAmount = amountTo ? parseLoanAmount(amountTo) : null;
         const isWithinAmountRange =
@@ -626,12 +663,12 @@ const Page = async () => {
             {eligibilityFormLoading ? 'loading...' : 'View Check loan Eligibility'}
           </button>
           <button
-          className="bg-custom-effect p-2 rounded-10 mt-16 mr-8 text-white font-bold hover:scale-105 transition-custom"
-          onClick={handleFetchToolContactForm}
-          disabled={ToolFormloading}
-        >
-          {ToolFormloading ? 'Loading...' : 'View All Tool Contact Forms'}
-        </button>
+            className="bg-custom-effect p-2 rounded-10 mt-16 mr-8 text-white font-bold hover:scale-105 transition-custom"
+            onClick={handleFetchToolContactForm}
+            disabled={ToolFormloading}
+          >
+            {ToolFormloading ? 'Loading...' : 'View All Tool Contact Forms'}
+          </button>
         </div>
       </div>
       <div className='mt-8 px-6 '>

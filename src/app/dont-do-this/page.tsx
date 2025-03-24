@@ -8,6 +8,7 @@ import {
   useLazyGetAllContactFormQuery,
   useLazyGetAllLoanApplicationQuery,
   useLazyGetAllServicesApplicationQuery,
+  useLazyGetAllUnverifiedContactFormQuery,
 } from '@/store/api/homeApi';
 import React, { useEffect, useState } from 'react';
 import * as XLSX from 'xlsx';
@@ -78,6 +79,7 @@ const formatColumnHeader = (header: string): string => {
 const Page = async () => {
   const [getAllServicesApplication, { isLoading: servicesLoading }] = useLazyGetAllServicesApplicationQuery();
   const [getAllContactForm, { isLoading: contactFormLoading }] = useLazyGetAllContactFormQuery();
+  const [getAllUnVerifiedContactForm, { isLoading: unverifiedContactFormLoading }] = useLazyGetAllUnverifiedContactFormQuery();
   const [getAllLoanEligibility, { isLoading: eligibilityFormLoading }] = useLazyGetCheckLoanEligibilityDataQuery();
   const [getAllToolContactForm, { isLoading: ToolFormloading }] = useLazyGetToolContactFormDataQuery();
   const [getAllLoanApplication, { isLoading: loanApplicationLoading }] = useLazyGetAllLoanApplicationQuery();
@@ -288,6 +290,65 @@ const Page = async () => {
     }
   };
 
+  const handleFetchAndViewUnVerifyContactForm = async () => {
+    setDownloadFilename('unverifiedContactForm');
+    setSelectedCategory('Applied unVerified Contact Form');
+
+    const { data } = await getAllUnVerifiedContactForm({});
+
+    if (data) {
+      const groupedData: Record<string, any> = {}; // ✅ Fix TypeScript error
+
+      data.forEach((item: { name: any; number: any; email: any; _id: any; targetCountry: any; price: any; leadBySource: any; onClickName: any; createdAt: string | number | dayjs.Dayjs | Date | null | undefined; updatedAt: string | number | dayjs.Dayjs | Date | null | undefined; loanAmount: any; lenders: any; status: any; loanType: any; verified: any; }) => {
+        const key = `${item.name}-${item.number}-${item.email}`;
+
+        if (!groupedData[key]) {
+          groupedData[key] = {
+            _id: item._id,
+            'Phone Verified': item.verified || '',
+            name: item.name,
+            'Phone Number': formatPhoneNumber(item.number),
+            email: item.email,
+            targetCountry: item.targetCountry ? [item.targetCountry] : [],
+            price: item.price ? [item.price] : [],
+            leadBySource: item.leadBySource ? [item.leadBySource] : [],
+            whereClicked: item.onClickName ? [item.onClickName] : [],
+            createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
+            updatedAt: dayjs(item.updatedAt).format('DD/MM/YYYY'),
+            // loanAmount: item.loanAmount || '',
+            // lenders: item.lenders || '',
+            // status: item.status || '',
+            // loanType: item.loanType || ''
+          };
+        } else {
+          if (item.targetCountry && !groupedData[key].targetCountry.includes(item.targetCountry)) {
+            groupedData[key].targetCountry.push(item.targetCountry);
+          }
+          if (item.price && !groupedData[key].price.includes(item.price)) {
+            groupedData[key].price.push(item.price);
+          }
+          if (item.leadBySource && !groupedData[key].leadBySource.includes(item.leadBySource)) {
+            groupedData[key].leadBySource.push(item.leadBySource);
+          }
+          if (item.onClickName && !groupedData[key].whereClicked.includes(item.onClickName)) {
+            groupedData[key].whereClicked.push(item.onClickName);
+          }
+        }
+      });
+
+      // ✅ Convert arrays to comma-separated strings for table display
+      const filteredData = Object.values(groupedData).map((item: any) => ({
+        ...item,
+        targetCountry: item.targetCountry.join(", "),
+        price: item.price.join(", "),
+        leadBySource: item.leadBySource.join(", "),
+        whereClicked: item.whereClicked.join(", "),
+      }));
+
+      setTableData(filteredData);
+      setHeaders(Object.keys(filteredData[0] || {}));
+    }
+  };
 
 
   const handleFetchAndViewLoanApplications = async () => {
@@ -668,6 +729,13 @@ const Page = async () => {
             disabled={ToolFormloading}
           >
             {ToolFormloading ? 'Loading...' : 'View All Tool Contact Forms'}
+          </button>
+          <button
+            className="shin bg-custom-effect p-2  rounded-10 mt-16 mr-8 text-white font-bold   hover:scale-105 transition-custom"
+            onClick={handleFetchAndViewUnVerifyContactForm}
+            disabled={unverifiedContactFormLoading}
+          >
+            {unverifiedContactFormLoading ? 'loading...' : 'View All Unverified Contact Form'}
           </button>
         </div>
       </div>

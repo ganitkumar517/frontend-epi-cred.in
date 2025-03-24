@@ -1,42 +1,43 @@
-import Nav from '@/components/common/Nav'
-import React from 'react'
-import ReferBanner from '../../components/refer-earn/ReferBanner'
+import React from "react";
+import Nav from "@/components/common/Nav";
+import Footer from "@/components/common/Footer";
+import ReferBanner from "@/components/refer-earn/ReferBanner";
+import HowItWork from "@/components/refer-earn/HowItWork";
+import TermsCondition from "@/components/refer-earn/TermsCondition";
+import ReferLink from "@/components/refer-earn/ReferLink";
+import type { Metadata } from "next";
 
-import Footer from '@/components/common/Footer'
-import HowItWork from '@/components/refer-earn/HowItWork'
-import TermsCondition from '@/components/refer-earn/TermsCondition'
-import ReferLink from '@/components/refer-earn/ReferLink'
+export const metadata: Metadata = {
+    title: "Refer & Earn with EpiCred – Help Friends, Get Rewarded!",
+    description:
+        "Refer friends to EpiCred and earn exciting rewards! Help them secure the best education loan for studying in India or abroad while you enjoy exclusive benefits. Start referring now!",
+    openGraph: {
+        title: "Refer & Earn with EpiCred – Help Friends, Get Rewarded!",
+        description:
+            "Refer friends to EpiCred and earn exciting rewards! Help them secure the best education loan for studying in India or abroad while you enjoy exclusive benefits. Start referring now!",
+        type: "website",
+        images: [
+            {
+                url: "https://res.cloudinary.com/dydvnnl6r/image/upload/v1741584377/og-images/kltzyifb6xmnyp8eozbj.png",
+                alt: "Refer & Earn",
+            },
+        ],
+    },
+    alternates: {
+        canonical: "https://epicred.in/refer-&-earn",
+    },
+};
 
-const page = () => {
-  return (
-    <Nav>
-      <head>
-                <title>Refer & Earn with EpiCred – Help Friends, Get Rewarded!</title>
-                <meta
-                    name="description"
-                    content="Refer friends to EpiCred and earn exciting rewards! Help them secure the best education loan for studying in India or abroad while you enjoy exclusive benefits. Start referring now!"
-                />
-                <meta
-                    property="og:title"
-                    content="Refer & Earn with EpiCred – Help Friends, Get Rewarded!"
-                />
-                <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/tools/our-tools/ru56jofa300126fxdp0i.svg"/>
-                <meta
-                    property="og:description"
-                    content="Refer friends to EpiCred and earn exciting rewards! Help them secure the best education loan for studying in India or abroad while you enjoy exclusive benefits. Start referring now!"
-                />
-                <meta property="og:type" content="website" />
-                <link rel="canonical" href="https://epicred.in/refer-&-earn" />
-            </head>
-      <div className='home-page'>
-        <ReferBanner />
-        <ReferLink />
-        <HowItWork />
-        <TermsCondition />
-      </div>
-      <Footer />
-    </Nav>
-  )
+export default function Page() {
+    return (
+        <div className="home-page">
+            <Nav>
+            <ReferBanner />
+            <ReferLink />
+            <HowItWork />
+            <TermsCondition />
+            <Footer />
+            </Nav>
+        </div>
+    );
 }
-
-export default page

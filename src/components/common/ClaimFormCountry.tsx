@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
-import { useContactFormMutation } from "@/store/api/homeApi";
+import { useContactFormMutation, useUnverifiedContactFormMutation } from "@/store/api/homeApi";
 import toast from "react-hot-toast";
 import Image from 'next/image';
 import { Dialog } from '@mui/material';
@@ -56,6 +56,7 @@ const ClaimFormCountry = ({
     const [otpLoading, setOtpLoading] = useState(false)
     const [otpTimer, setOtpTimer] = useState<number>(60); // Timer state
     const [otpTimerStart, setOtpTimerStart] = useState(false)
+    const [unverifiedContactForm] = useUnverifiedContactFormMutation();
 
     useEffect(() => {
         const searchParams = new URLSearchParams(window.location.search);
@@ -120,6 +121,17 @@ const ClaimFormCountry = ({
         validationSchema: validationSchemaPersonal,
         enableReinitialize: true,
         onSubmit: async (values, { resetForm }) => {
+            await unverifiedContactForm({
+                name: values.name,
+                number: `${values.countryCode}-${values.phoneNumber}`,
+                email: values.email,
+                targetCountry: values.country,
+                leadBySource,
+                price: prize,
+                onClickName
+            }).unwrap()
+
+
             setOtpLoading(true);
             if (!mobileVerified) {
                 sendOtp(values.phoneNumber)

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
         type: 'website',
         images: [
             {
-                url: 'https://res.cloudinary.com/dydvnnl6r/image/upload/v1731586240/HomePage/qsnxylb2tv9oe3fs0e0c.svg',
+                url: 'https://res.cloudinary.com/dydvnnl6r/image/upload/v1741584377/og-images/kltzyifb6xmnyp8eozbj.png',
                 alt: 'EpiCred About Us Image',
             },
         ],

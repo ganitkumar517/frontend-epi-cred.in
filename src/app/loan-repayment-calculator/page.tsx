@@ -3,9 +3,9 @@
 import React, { useState } from 'react'
 import Banner from '../../components/common/Banner';
 import Nav from '@/components/common/Nav';
-import SliderForms from '../education-loan-emi-calculator/SliderForms';
+import SliderForms from '../../components/emi-calculator/SliderForms';
 import Footer from '@/components/common/Footer';
-import Results from '../education-loan-emi-calculator/Results';
+import Results from '../../components/emi-calculator/Results';
 
 
 const Page = () => {

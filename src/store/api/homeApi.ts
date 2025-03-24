@@ -10,7 +10,8 @@ export const homeApi = createApi({
   tagTypes: [
     'services',
     'loan-details',
-    'contact-form'
+    'contact-form',
+    // 'unverified-contact-form'
   ],
   endpoints: (builder) => ({
     getAllTestimonials: builder.query({
@@ -25,6 +26,14 @@ export const homeApi = createApi({
         url: "/form/contact-form",
         body,
       }),
+    }),
+    unverifiedContactForm: builder.mutation({
+      query: (body) => ({
+        method: "post",
+        url: "/form/unverified-contact-form",
+        body,
+      }),
+      // invalidatesTags: ['unverified-contact-form'],
     }),
     getFaqs: builder.mutation({
       query: (body) => ({
@@ -77,6 +86,14 @@ export const homeApi = createApi({
       transformResponse: (response: any) => response.data,
       providesTags: ['contact-form']
     }),
+    getAllUnverifiedContactForm: builder.query({
+      query: () => ({
+        method: "get",
+        url: "/form/get-all-unverified-contact-form",
+      }),
+      transformResponse: (response: any) => response.data,
+      // providesTags: ['unverified-contact-form']
+    }),
     getAllLoanApplication: builder.query({
       query: () => ({
         method: "get",
@@ -128,5 +145,8 @@ export const {
   useGetJobsByIdQuery,
   useEditContactMutation,
   useEditServiceMutation,
-  useEditLoanApplicationMutation
+  useEditLoanApplicationMutation,
+  useUnverifiedContactFormMutation,
+  useLazyGetAllUnverifiedContactFormQuery,
+  useGetAllUnverifiedContactFormQuery,
 } = homeApi;

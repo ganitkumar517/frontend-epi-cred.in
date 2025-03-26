@@ -63,10 +63,10 @@ export default function DreamDestination() {
     return (
         <div className="py-20 flex flex-col justify-center items-center">
             <div className="lg:mb-28 xl:mb-28 mb-10 text-center flex justify-center flex-col items-center">
-                <div className="text-[#3A3A3A] font-bold lg:text-4xl xl:text-4xl md:text-4xl text-2xl relative">
+                <h2 className="text-[#3A3A3A] font-bold lg:text-4xl xl:text-4xl md:text-4xl text-2xl relative">
                     Loan for your
-                    <div className="text-gradient ml-2 lg:inline xl:inline md:inline">Dream Destination</div>
-                </div>
+                    <h2 className="text-gradient ml-2 lg:inline xl:inline md:inline">Dream Destination</h2>
+                </h2>
                 <p className="lg:text-xl mt-6 text-base">
                     You can choose from top countries for your dream
                 </p>

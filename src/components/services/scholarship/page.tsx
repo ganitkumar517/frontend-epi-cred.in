@@ -9,8 +9,8 @@ import toast from 'react-hot-toast';
 import Services from '../common/Services';
 import ScholarshipCard from './ScholarshipCard';
 import SideAccordian from './SideAccordian';
-
 import { useLazyConvertCurrencyQuery } from '@/store/api/toolsApi';
+import { useSearchParams } from 'next/navigation'; // Import useSearchParams
 
 interface FormValues {
     name: string;
@@ -28,7 +28,7 @@ interface Scholarship {
     courseLevel: string;
     specialRestrictions: string;
     scholarshipType: string;
-    TuitionFeesCoverage: string | number; 
+    TuitionFeesCoverage: string | number;
     TuitionFeesCurrencyCode: string;
     convertedAmount?: number | null;
 }
@@ -37,95 +37,88 @@ const scholarshipData = require('../../../constants/scholarshipsData.json') as S
 
 const useDebounce = <T,>(value: T, delay: number): T => {
     const [debouncedValue, setDebouncedValue] = useState(value);
-
     useEffect(() => {
         const handler = setTimeout(() => {
             setDebouncedValue(value);
         }, delay);
-
         return () => {
             clearTimeout(handler);
         };
     }, [value, delay]);
-
     return debouncedValue;
 };
 
 const Page = () => {
     const [applyService, { isLoading }] = useApplyServicesMutation();
-    const [selectedFiltersQuery, setSelectedFiltersQuery] = useState<{ [key: string]: string[] | number[] }>({});
+    const searchParams = useSearchParams(); // Use useSearchParams to get query parameters
+    const [selectedFiltersQuery, setSelectedFiltersQuery] = useState<{ [key: string]: string[] | number[] }>(() => {
+        // Parse query parameters on initial load using useSearchParams
+        const initialFilters: { [key: string]: string[] } = {};
+        if (searchParams.get('country')) initialFilters['Country'] = [searchParams.get('country')!];
+        if (searchParams.get('scholarshipType')) initialFilters['Scholarship Type'] = [searchParams.get('scholarshipType')!];
+        if (searchParams.get('courseLevel')) initialFilters['Course Level'] = [searchParams.get('courseLevel')!];
+        return initialFilters;
+    });
     const [sliderValues, setSliderValues] = useState<{ [key: string]: number[] }>({
         'Scholarship Amount': [0, 10000000],
         Percentage: [0, 100],
     });
-    const [activeFilter, setActiveFilter] = useState<'Scholarship Amount' | 'Percentage' | null>(null); // Track active filter
+    const [activeFilter, setActiveFilter] = useState<'Scholarship Amount' | 'Percentage' | null>(null);
     const [convertedScholarships, setConvertedScholarships] = useState<Scholarship[]>(scholarshipData);
     const [filteredScholarships, setFilteredScholarships] = useState<Scholarship[]>(scholarshipData);
     const [isLoadingScholarships, setIsLoadingScholarships] = useState(false);
 
     const debouncedSliderValues = useDebounce(sliderValues, 100);
-    const [fetchConversion] = useLazyConvertCurrencyQuery(); 
+    const [fetchConversion] = useLazyConvertCurrencyQuery();
 
-   
     const handleSliderChange = (title: 'Scholarship Amount' | 'Percentage', values: number[]) => {
-        setActiveFilter(title); 
+        setActiveFilter(title);
         setSliderValues((prev) => ({
             ...prev,
             [title]: values,
         }));
     };
 
-   
     useEffect(() => {
         const convertCurrencies = async () => {
             const updatedScholarships = await Promise.all(
                 scholarshipData.map(async (scholarship) => {
                     const { TuitionFeesCoverage, TuitionFeesCurrencyCode } = scholarship;
-
                     if (!TuitionFeesCurrencyCode) return { ...scholarship, convertedAmount: null };
-
                     const amountMatch =
                         typeof TuitionFeesCoverage === 'string' &&
                         TuitionFeesCoverage.match(/(\d[\d,]*)/);
                     const amount = amountMatch ? parseInt(amountMatch[0].replace(/,/g, ''), 10) : 0;
-
                     if (amount) {
                         const result = await fetchConversion({
                             from: TuitionFeesCurrencyCode,
                             to: 'INR',
                             amount,
                         }).unwrap();
-
                         return { ...scholarship, convertedAmount: result?.convertedAmount || amount };
                     }
-
                     return { ...scholarship, convertedAmount: null };
                 })
             );
-
             setConvertedScholarships(updatedScholarships as Scholarship[]);
         };
-
         convertCurrencies();
     }, [fetchConversion]);
 
-   
     useEffect(() => {
         setSelectedFiltersQuery((prevQuery) => ({
             ...prevQuery,
-            'Scholarship Amount':[...(debouncedSliderValues['Scholarship Amount'] as number[])],
-            Percentage:  [...(debouncedSliderValues['Percentage'] as number[])],
+            'Scholarship Amount': [...(debouncedSliderValues['Scholarship Amount'] as number[])],
+            Percentage: [...(debouncedSliderValues['Percentage'] as number[])],
         }));
     }, [debouncedSliderValues]);
 
-   
     useEffect(() => {
         setIsLoadingScholarships(true);
         let filteredData = convertedScholarships;
 
         Object.keys(selectedFiltersQuery).forEach((filterCategory) => {
             const filters = selectedFiltersQuery[filterCategory];
-
             if (filters.length > 0) {
                 filteredData = filteredData.filter((scholarship) => {
                     switch (filterCategory) {
@@ -136,7 +129,7 @@ const Page = () => {
                             return scholarshipAmount >= minAmount && scholarshipAmount <= maxAmount;
 
                         case 'Percentage':
-                            if (activeFilter !== 'Percentage') return true; 
+                            if (activeFilter !== 'Percentage') return true;
                             const [minPercentage, maxPercentage] = filters as number[];
                             const scholarshipPercentage =
                                 typeof scholarship.TuitionFeesCoverage === 'string'
@@ -151,12 +144,12 @@ const Page = () => {
                                 scholarshipPercentage <= maxPercentage
                             );
 
-                            case 'Deadline':
-                                return filters.some((deadline) =>
-                                    deadline === 'Before June'
-                                        ? new Date(scholarship.deadline) < new Date('2024-06-01')
-                                        : new Date(scholarship.deadline) >= new Date('2024-06-01')
-                                );
+                        case 'Deadline':
+                            return filters.some((deadline) =>
+                                deadline === 'Before June'
+                                    ? new Date(scholarship.deadline) < new Date('2024-06-01')
+                                    : new Date(scholarship.deadline) >= new Date('2024-06-01')
+                            );
 
                         case 'Course Level':
                             return (filters as string[]).some((filter) =>
@@ -194,42 +187,31 @@ const Page = () => {
             'Scholarship Amount': [0, 10000000],
             Percentage: [0, 100],
         });
-        setActiveFilter(null); // Reset active filter
+        setActiveFilter(null);
     };
 
     const handleFilterRemove = (title: string, filter: string | number) => {
         setSelectedFiltersQuery((prevFilters) => {
             const updatedFilters: { [key: string]: string[] | number[] } = { ...prevFilters };
-    
-            // Narrow down the type for existing filters
             const existingFilters = updatedFilters[title] as (string | number)[];
             const newFilters = existingFilters.filter((f) => f !== filter);
-    
             if (newFilters.length === 0) {
                 delete updatedFilters[title];
             } else {
-                // Ensure the type matches the initial state
                 updatedFilters[title] = typeof filter === 'string'
                     ? (newFilters as string[])
                     : (newFilters as number[]);
             }
-    
             return updatedFilters;
         });
     };
-    
-    
 
     const handleFilterChange = (title: string, filter: string | number) => {
         setSelectedFiltersQuery((prevQuery) => {
             const existingFilters = (prevQuery[title] || []) as (string | number)[];
-    
-            // Add or remove the filter
             const updatedFilters = existingFilters.includes(filter)
                 ? existingFilters.filter((f) => f !== filter)
                 : [...existingFilters, filter];
-    
-            // Ensure type consistency
             return {
                 ...prevQuery,
                 [title]: typeof filter === 'string'
@@ -238,9 +220,6 @@ const Page = () => {
             };
         });
     };
-    
-    
-    
 
     const handleSubmitToggle = (values: FormValues) => {
         applyService({ ...values, service: 'Scholarships', number: values.countryCode + values.number })
@@ -256,7 +235,6 @@ const Page = () => {
                 });
             });
     };
-
 
     return (
         <div>
@@ -282,7 +260,7 @@ const Page = () => {
                         />
                     </div>
                     <FAQ topic="services/scholarship" />
-                    <Services handleSubmitToggle={() => {handleSubmitToggle}} title="Scholarship" isLoading={isLoading} />
+                    <Services handleSubmitToggle={handleSubmitToggle} title="Scholarship" isLoading={isLoading} />
                 </div>
                 <Footer />
             </Nav>

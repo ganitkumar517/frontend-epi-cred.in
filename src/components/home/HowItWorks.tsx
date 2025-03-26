@@ -1,20 +1,18 @@
-import React from 'react';
-import HowItWorksDesktop from './HowItWorks/HowItWorksDesktop';
-import HowItWorksTab from './HowItWorks/HowItWorksTab';
-import HowItWorksMobile from './HowItWorks/HowItWorksMobile';
+import React from 'react'
+import ScrollSlider from './scroll-slider/ScrollSlider'
+import Heading from './Heading'
 
 export default function HowItWorks() {
-  return (
-    <div>
-      <div className="block md:hidden xl:hidden lg:hidden">
-        <HowItWorksMobile />
-      </div>
-      <div className="hidden md:block lg:hidden xl:hidden">
-        <HowItWorksTab />
-      </div>
-      <div className="hidden lg:block lg:scale-90 xl:scale-100 xl:block">
-        <HowItWorksDesktop />
-      </div>
-    </div>
-  );
+    return (
+        <div className='mt-14'>
+            <Heading
+                    startText={"How it"}
+                    endText={"Works?"}
+                  />
+                  <div className='md:px-12 px-4'>
+
+                      <ScrollSlider />
+                  </div>
+        </div>
+    )
 }

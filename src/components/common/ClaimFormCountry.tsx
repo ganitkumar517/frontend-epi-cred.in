@@ -121,19 +121,20 @@ const ClaimFormCountry = ({
         validationSchema: validationSchemaPersonal,
         enableReinitialize: true,
         onSubmit: async (values, { resetForm }) => {
-            await unverifiedContactForm({
-                name: values.name,
-                number: `${values.countryCode}-${values.phoneNumber}`,
-                email: values.email,
-                targetCountry: values.country,
-                leadBySource,
-                price: prize,
-                onClickName
-            }).unwrap()
-
 
             setOtpLoading(true);
             if (!mobileVerified) {
+
+                await unverifiedContactForm({
+                    name: values.name,
+                    number: `${values.countryCode}-${values.phoneNumber}`,
+                    email: values.email,
+                    targetCountry: values.country,
+                    leadBySource,
+                    price: prize,
+                    onClickName
+                })
+
                 sendOtp(values.phoneNumber)
 
             } else {

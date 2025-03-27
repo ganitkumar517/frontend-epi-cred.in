@@ -50,7 +50,7 @@ const BannerSearch = () => {
       <div className="flex flex-col md:flex-row lg:space-x-4 md:space-x-2 space-y-4 md:space-y-0 items-center">
         {/* Course Level Select */}
         <Select
-          className="rounded-lg lg:px-3 px-1 w-full bg-[#F5F6F7] text-[#000A69] lg:text-base text-xs"
+          className="!rounded-lg lg:px-3 px-1 w-full bg-[#F5F6F7] !text-[#000A69] lg:!text-base !text-xs"
           value={courseLevel}
           onChange={(e) => setCourseLevel(e.target.value)}
           displayEmpty
@@ -68,7 +68,7 @@ const BannerSearch = () => {
 
         {/* Scholarship Type Select */}
         <Select
-          className="rounded-lg lg:px-3 px-1 w-full bg-[#F5F6F7] text-[#000A69] lg:text-base text-xs"
+          className="!rounded-lg lg:px-3 px-1 w-full bg-[#F5F6F7] !text-[#000A69] lg:!text-base !text-xs"
           value={scholarshipType}
           onChange={(e) => setScholarshipType(e.target.value)}
           displayEmpty
@@ -86,7 +86,7 @@ const BannerSearch = () => {
 
         {/* Country Select */}
         <Select
-          className="rounded-lg lg:px-3 px-1 w-full bg-[#F5F6F7] text-[#000A69] lg:text-base text-xs"
+          className="!rounded-lg lg:px-3 px-1 w-full bg-[#F5F6F7] !text-[#000A69] lg:!text-base !text-xs"
           value={country}
           onChange={(e) => setCountry(e.target.value)}
           displayEmpty

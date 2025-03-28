@@ -1,11 +1,11 @@
 'use client'
 
-import React, { useState } from 'react';
+import React from 'react';
 import Image from 'next/image';
 import { countries } from '../../constants/homeConstant';
 import AliceCarousel from 'react-alice-carousel';
 import 'react-alice-carousel/lib/alice-carousel.css';
-import ClaimFormCountry from '../common/ClaimFormCountry';
+import Link from 'next/link';
 
 export default function DreamDestination() {
     interface Country {
@@ -13,31 +13,27 @@ export default function DreamDestination() {
         name: string;
     }
 
-    // State to manage dialog visibility and selected country
-    const [isDialogOpen, setIsDialogOpen] = useState(false);
-    const [selectedCountry, setSelectedCountry] = useState<string | null>(null);
-
-    // Function to handle image click
-    const handleImageClick = (countryName: string) => {
-        setSelectedCountry(countryName);
-        setIsDialogOpen(true);
-    };
-
-    // Function to close dialog
-    const handleFormClose = () => {
-        setIsDialogOpen(false);
-        setSelectedCountry(null);
+    // Country route mapping
+    const countryRoutes: { [key: string]: string } = {
+        'Australia': 'https://epicred.in/country-page/student-loan-australia',
+        'Canada': 'https://epicred.in/country-page/student-loan-canada',
+        'France': 'https://epicred.in/country-page/student-loan-france',
+        'Germany': 'https://epicred.in/country-page/student-loan-germany',
+        'Ireland': 'https://epicred.in/country-page/education-loan-for-ireland',
+        'United Kingdom': 'https://epicred.in/country-page/student-loan-uk',
+        'United States': 'https://epicred.in/country-page/us-student-loans',
+        'New Zealand': 'https://epicred.in/country-page/education-loan-new-zealand'
     };
 
     const renderCountryCard = (country: Country, index: number) => (
-        <div
+        <Link
+            href={countryRoutes[country.name] || '/'}
             key={index}
             className="relative hover:scale-100 xl:hover:scale-105 lg:hover:scale-105 transition-custom lg:hover:shadow-large rounded-3xl overflow-hidden cursor-pointer"
-            onClick={() => handleImageClick(country.name)}
         >
             <Image
                 src={country.image}
-                alt={`Scenic view of ${country.name}`}
+                alt={`Education loan for ${country.name}`}
                 width={500}
                 height={500}
                 layout="responsive"
@@ -45,7 +41,7 @@ export default function DreamDestination() {
             <span className="h-12 bg-custom-blur absolute bottom-0 w-full rounded-b-[29px] lg:rounded-b-3xl xl:rounded-b-3xl text-center text-gray-300 py-2 pb-3 animate__animated animate__fadeInUp text-2xl lg:text-lg">
                 {country.name}
             </span>
-        </div>
+        </Link>
     );
 
     const items = countries.map((country, index) => (
@@ -86,16 +82,6 @@ export default function DreamDestination() {
             <div className="hidden lg:grid grid-cols-4 gap-6 px-6 md:px-10 lg:px-20">
                 {countries.map((country, index) => renderCountryCard(country, index))}
             </div>
-
-            {/* Claim Form Dialog */}
-            <ClaimFormCountry
-                country={selectedCountry || ''}
-                isShow={isDialogOpen}
-                onClose={handleFormClose}
-                prize="Country Explore"
-                leadBySource={selectedCountry || ''}
-                onClickName={`Home page-${selectedCountry}` || ''}
-            />
         </div>
     );
 }

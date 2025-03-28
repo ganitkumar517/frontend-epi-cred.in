@@ -160,7 +160,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
           >
             <Image
               src={Logo}
-              alt="Logo"
+              alt="EpiCred"
               width={142}
               height={34}
               layout="intrinsic"

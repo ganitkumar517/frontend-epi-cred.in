@@ -113,22 +113,22 @@ const OurTools: React.FC = () => {
                         </div>
                     </div>
                     <div className='relative bg-white'>
-                        <div className={`rounded-[32px] border ${selectedToolData.id % 2 === 0 ? "border-[#4479CE]" : "border-[#DA00FF]"} w-[350px] h-[400px] flex justify-between items-center flex-col text-center pt-32 pb-11`} >
+                        <div className={`rounded-[32px] border z-10 relative ${selectedToolData.id % 2 === 0 ? "border-[#4479CE]" : "border-[#DA00FF]"} w-[350px] h-[400px] flex justify-between items-center flex-col text-center pt-32 pb-11`} >
                             <div className='flex flex-col gap-6'>
                                 <h5 className='font-bold text-2xl  '>{selectedToolData.toolName || 'Tool Name'}</h5>
                                 <span className='text-base mx-3  '>{selectedToolData.description || 'Description not available.'}</span>
                             </div>
                             <button onClick={() => navigateTo(selectedToolData.toolName)} className='bg-custom-effect hover:scale-105 transition-custom py-3 px-6 rounded-lg w-44 z-50   text-white font-bold'>Use Tool</button>
                         </div>
-                        <div className='w-36 h-36 flex justify-center items-center bg-white border-gradient !rounded-full absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2'>
-                            <Image src={selectedToolData.icon || "/default-icon.png"} alt='icon' width={86} height={100} />
+                        <div className='w-36 h-36 flex justify-center items-center bg-white border-gradient !rounded-full absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10'>
+                            <Image src={selectedToolData.icon || "/default-icon.png"} alt={`${selectedToolData.toolName} icons`} width={86} height={100} />
                         </div>
-                        <div className='absolute bottom-0 overflow-hidden rounded-[35px]'>
+                        <div className='absolute bottom-0 overflow-hidden rounded-[35px] '>
                             <Image src={selectedToolData.id % 2 === 0 ? BlueCircle : PinkCircle} alt='circle' />
                         </div>
                     </div>
                     <div className='border  '>
-                        <Image src={selectedToolData.screenshotImage} alt="screen-shot" width={590} height={460}/>
+                        <Image src={selectedToolData.screenshotImage} onClick={() => navigateTo(selectedToolData.toolName)} alt={`${selectedToolData.toolName} Screen-shot`} width={590} height={460}/>
                     </div>
                 </div>
                 <div className='xl:hidden lg:hidden'>

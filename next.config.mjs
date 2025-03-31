@@ -7,6 +7,16 @@ const nextConfig = {
         destination: '/scholarships',
         permanent: true,
       },
+      {
+        source: '/faqs',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/blog/create',
+        destination: '/blog',
+        permanent: true,
+      },
     ]
   },
   images: {

@@ -34,9 +34,9 @@ const Footer = () => {
     <Box className="bg-[#ECEDEE] text-black py-20 xl:px-16 lg:px-16 px-8 mt-8 pb-6 lg:pb-10 -mb-10">
       <Grid container spacing={3}>
         <Grid item xs={12} sm={6} md={4} className="p-4 !pr-0">
-          <div className="flex justify-center md:justify-start mb-6">
-            <Image src={FooterLogo} alt="Footer Logo" width={100} height={100} className=" w-auto h-auto" />
-          </div>
+          <a className="flex justify-center md:justify-start mb-6" href='/'>
+            <Image src={FooterLogo} alt="EpiCred " width={100} height={100} className=" w-auto h-auto" />
+          </a>
           <div className="bg-white rounded-2xl w-full md:w-[350px] md:mt-14 h-36 my-10 flex border p-6  " style={{ boxShadow: "0px 4px 4px 0px #0000001F" }}>
             <div className="flex flex-col justify-between h-full">
               <p className="text-xs !font-sarabun">
@@ -462,7 +462,7 @@ const Footer = () => {
             </Typography>
           ))}
         </Grid>
-        <Grid item xs={12} className='  ' sm={6} md={3}>
+        {/* <Grid item xs={12} className='  ' sm={6} md={3}>
           <Typography className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
             Most Popular Courses
           </Typography>
@@ -475,7 +475,7 @@ const Footer = () => {
               {item}
             </Typography>
           ))}
-        </Grid>
+        </Grid> */}
       </Grid>
       <hr className=" bg-[#3A3A3A] my-12   "></hr>
       <Grid container spacing={4}>
@@ -485,8 +485,8 @@ const Footer = () => {
               <FmdGoodOutlinedIcon /> {location.city}
             </Typography>
             <Typography
-              className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-              onClick={() => navigateTo("#")}
+              className=" text-[#2458CC] !font-sarabun"
+             
             >
               {location.address}
             </Typography>
@@ -505,7 +505,7 @@ const Footer = () => {
       <div className='text-[#3A3A3A] text-center mt-10 text-base'>
         <div className="flex justify-center items-center gap-4 text-xs lg:text-base">
           <span>Made with <span className="heart-gradient cursor-pointer">♡</span> from <span className='font-bold'>EpiCred</span></span>
-          <p>©2024, All Rights Reserved</p>
+          <p>©2025, All Rights Reserved</p>
         </div>
         <div className='my-2'>
           <span className='text-[#5a5a5a]'>Powered by <span className='text-[#2458CC]'>Epischolar Edtech</span></span>

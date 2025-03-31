@@ -226,9 +226,9 @@ const ForexTable = () => {
   return (
     <div className='flex flex-col justify-center items-center pt-8 py-20'>
       <div className=' py-6 md:py-10 text-center'>
-      <h1 className='text-2xl md:text-3xl text-[#3A3A3A] font-bold '>
+      <h2 className='text-2xl md:text-3xl text-[#3A3A3A] font-bold '>
         Our Trusted <span className='text-gradient'>Forex Card Partners</span>
-      </h1>
+      </h2>
       <p className='md:text-xl text-base text-[#3A3A3A] pt-2'>Partnering with Leading Global Brands to Offer You the Best Forex Card Options</p>
         
       </div>

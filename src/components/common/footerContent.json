@@ -1,22 +1,20 @@
 {
-  "company": ["Home", "About Us", "Refer & Earn", "Testimonials","Career"],
+  "company": [ "About Us", "Refer & Earn","Career"],
   "services": [
      "Abroad Education Loan","Scholarships", "Domestic Education Loan", "Credit Card", "Forex Card", "Flight Tickets", 
     "Health Insurance", "Travel Insurance", "Sim Card", "Refinancing", 
     "GIC","Block Account","Bank Account"
   ],
-  "resources":["Blog", "Webinars", "Offline Events", "Forums", "FAQs"],
+  "resources":["Blog", "Webinars", "Offline Events"],
   "academicTools": [
-    "GPA Calculator", "University Compare", "Admit Predictor", 
-    "Scholarship Predictor", "SOP Generator", "SOP Review"
+    "GPA Calculator", "SOP Generator"
   ],
   "loanTools": [
     "Education Loan Eligibility Checker", "Education Loan EMI Calculator", "Interest Calculator", 
     "Loan Repayment Calculator", "Bank Comparison Tool", "Compare Loan Offers"
   ],
   "travelAndInsuranceTools": [
-    "Student Packing List", "International Sim Cards & Internet Rates", 
-    "Study Visa Fee Calculator", "Health Insurance Compare"
+    "Student Packing List", "Health Insurance Compare"
   ],
   "financialPlanningTools": [
     "Cost of Studying Abroad", "Living Calculator", "ROI Calculator", 
@@ -26,9 +24,9 @@
     "Currency Converter", "Time Zone Converter", "Weather Abroad", "Budget Calculator"
   ],
   "loanPartners": [
-    "Abroad Education Loan", "Avanse Education Loan", "Incred Education Loan", 
-    "HDFC Credila Education Loan", "Axis Bank Education Loan", "Auxilo Education Loan", 
-    "Leap Finance Education Loan", "ICICI Bank Study Abroad Loan", "Bank Of Baroda Education Loan", 
+    "Avanse Education Loan", "Incred Education Loan", 
+    "HDFC Credila Education Loan", "Auxilo Education Loan", 
+     "ICICI Bank Study Abroad Loan",  
     "Prodigy Finance Education Loan", "IDFC Education Loan",  "Union Bank Of India Education Loan"
   ],
   "scholarships": [
@@ -57,7 +55,7 @@
   "locations": [
     {
       "city": "Gurugram, Haryana",
-      "address": "F12/8A, Golf Crse Rd, DLF Phase 1, Sector 26, Gurugram, Haryana 122009"
+      "address": "F12/8A, Golf Crse Rd, DLF Phase 1, Sector 27, Gurugram, Haryana 122009"
     },
     {
       "city": "New Delhi, Delhi",

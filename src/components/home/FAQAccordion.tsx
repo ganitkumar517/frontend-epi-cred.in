@@ -50,7 +50,7 @@ const FAQAccordion: React.FC<FAQAccordion> = ({ data }) => {
             }}
             className='border border-secondary-50'
           >
-            <Typography
+            <Typography variant='h3'
               className={`${expanded === `panel${index}` ? "!font-bold" : "font-normal"} text-[#3A3A3A] text-base !font-sarabun`}
               sx={{ width: "100%", flexShrink: 0 }}
             >

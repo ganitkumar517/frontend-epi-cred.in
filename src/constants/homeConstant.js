@@ -85,8 +85,8 @@ export const countries = [
         "image": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731410769/country-image/ws4lq8qtmfeha5hpaikg.svg"
     },
     {
-        "name": "Japan",
-        "image": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731410768/country-image/hlytyetrnvvkmyuut5yi.svg"
+        "name": "New Zealand",
+        "image": "/country-image/New-zealand.svg"
     },
     {
         "name": "United kingdom",

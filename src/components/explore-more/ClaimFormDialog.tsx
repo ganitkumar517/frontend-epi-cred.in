@@ -289,12 +289,12 @@ const ClaimFormDialog = ({
               </div>
               <div className='lg:px-8 hidden md:block text-start'>
                 <Image src='/icons/white-logo.svg' alt='' width={217} height={64} />
-                <h1 className='text-white text-lg sm:text-3xl font-semibold py-4 sm:py-8 '>Your Study Dreams Start Here!</h1>
+                <div className='text-white text-lg sm:text-3xl font-semibold py-4 sm:py-8 '>Your Study Dreams Start Here!</div>
                 <p className='text-white text-xs sm:text-lg text-justify py-2 sm:py-4  '>Fill in your details and take the first step toward securing your education loan with EpiCred. </p>
                 <p className='text-white text-xs sm:text-lg text-justify py-4 sm:pt-44 '>Let's make it happen—together!</p>
               </div>
               <div className="bg-[#F5F6F7] p-6 px-4 md:rounded-lg shadow-lg w-full lg:w-[600px] md:scale-95">
-                <h2 className="text-2xl font-bold mb-4">Fill your details to apply</h2>
+                <div className="text-2xl font-bold mb-4">Fill your details to apply</div>
                 <div className="mb-2">
                   <label htmlFor="prize" className="block text-sm font-medium text-gray-700 mb-1">
                     Type

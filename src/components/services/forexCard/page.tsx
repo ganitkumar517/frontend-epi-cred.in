@@ -70,7 +70,7 @@ const page = () => {
             title="Forex Card!"
             isLoading={isLoading}
           />
-          <FAQ topic="services/forex-card" />
+          {/* <FAQ topic="services/forex-card" /> */}
         </div>
         <Footer />
       </Nav>

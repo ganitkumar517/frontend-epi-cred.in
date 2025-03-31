@@ -6,7 +6,6 @@ export const navContent = [
             { "name": "Domestic Education Loan", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/o3prfk1av8codagwzuej" },
             { "name": "Forex Card", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/ydqknsubkmgryr7xnry2" },
             { "name": "Travel Insurance", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/aiazajsnxifhagqeipbc" },
-            
             { "name": "Flight Tickets", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/hbscyxhyspk91ttnybey" },
             { "name": "Sim Card", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/kxg96wscm5ewsv1esylp" },
             { "name": "Credit Card", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/ry9sjinamhtse4meez5g" },
@@ -24,11 +23,11 @@ export const navContent = [
                 "name": "ACADEMIC TOOLS",
                 "subItems": [
                     { "name": "GPA Calculator", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/nm6jnt8wsusubmprllir" },
-                    { "name": "University Compare", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/qkirv1i3did9blegxpa9" },
-                    { "name": "Admit Predictor", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/ns3wg8hfeyhxmfswfnox" },
-                    { "name": "Scholarship Predictor", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/uviqhkyzsfoums2ih4jq" },
+                    // { "name": "University Compare", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/qkirv1i3did9blegxpa9" },
+                    // { "name": "Admit Predictor", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/ns3wg8hfeyhxmfswfnox" },
+                    // { "name": "Scholarship Predictor", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/uviqhkyzsfoums2ih4jq" },
                     { "name": "SOP Generator", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/f7tpb1z6735qmxoozxij" },
-                    { "name": "SOP Review", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/cpxetsy0oir2zsg7oeu7" }
+                    // { "name": "SOP Review", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/cpxetsy0oir2zsg7oeu7" }
                 ]
             },
             {
@@ -46,8 +45,8 @@ export const navContent = [
                 "name": "TRAVEL & INSURANCE TOOLS",
                 "subItems": [
                     { "name": "Student Packing List", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/dba9h9nqwkvh6ciwwtgb" },
-                    { "name": "International Sim Cards & Internet Rates", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/rxw3ozcjcsbmetyfwu0z" },
-                    { "name": "Visa Fee Calculator", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/fmho1aqjwckqrh0ia7ld" },
+                    // { "name": "International Sim Cards & Internet Rates", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/rxw3ozcjcsbmetyfwu0z" },
+                    // { "name": "Visa Fee Calculator", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/fmho1aqjwckqrh0ia7ld" },
                     { "name": "Health Insurance Compare", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/lwv7k20sr3szx018haip" }
                 ]
             },
@@ -78,8 +77,8 @@ export const navContent = [
             { "name": "Blog", "icon": "/vectors/blog-icon.svg" },
             { "name": "Webinars", "icon": "/vectors/webinars-icon.svg" },
             { "name": "Offline Events", "icon": "/vectors/offline-event-icon.svg" },
-            { "name": "Forums", "icon": "/vectors/forums-icon.svg" },
-            { "name": "FAQs", "icon": "/vectors/faq-icon.svg" },
+            // { "name": "Forums", "icon": "/vectors/forums-icon.svg" },
+            // { "name": "FAQs", "icon": "/vectors/faq-icon.svg" },
           
         ]
     },
@@ -92,11 +91,11 @@ export const navContent = [
                     { "name": "Avanse Education Loan", "icon": "/vectors/trending-icon.svg" },
                     { "name": "Incred Education Loan", "icon": "/vectors/trending-icon.svg" },
                     { "name": "HDFC Credila Education Loan", "icon": "/vectors/trending-icon.svg" },
-                    { "name": "Axis Bank Education Loan", "icon": "/vectors/trending-icon.svg" },
+                    // { "name": "Axis Bank Education Loan", "icon": "/vectors/trending-icon.svg" },
                     { "name": "Auxilo Education Loan", "icon": "/vectors/trending-icon.svg" },
                     { "name": "Leap Finance Education Loan", "icon": "/vectors/trending-icon.svg" },
                     { "name": "ICICI Bank Study Abroad Loan", "icon": "/vectors/trending-icon.svg" },
-                    { "name": "Bank Of Baroda Education Loan", "icon": "/vectors/trending-icon.svg" },
+                    // { "name": "Bank Of Baroda Education Loan", "icon": "/vectors/trending-icon.svg" },
                     { "name": "Prodigy Finance Education Loan", "icon": "/vectors/trending-icon.svg" },
                     { "name": "IDFC Education Loan", "icon": "/vectors/trending-icon.svg" },
                     { "name": "Union Bank Of India Education Loan", "icon": "/vectors/trending-icon.svg" }

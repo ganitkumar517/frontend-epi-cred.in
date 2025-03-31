@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 import { Select, MenuItem } from "@mui/material";
 import { useRouter } from 'next/navigation';
-import EastIcon from '@mui/icons-material/East';
+import Image from "next/image";
+import Search from '../../../public/svgs/search-icon.png'
 
 interface FilterOption {
   id: string;
@@ -34,20 +35,23 @@ const BannerSearch = () => {
   ];
 
   return (
-    <div className="lg:bg-white bg-[#4479CE1A] xl:p-4 md:p-3 p-2 rounded-2xl border border-[#E6E6E6] w-full lg:w-[660px]  max-w-4xl">
+    <div className="lg:bg-white bg-[#4479CE1A] xl:p-4 md:p-3 p-2 rounded-2xl border border-[#E6E6E6] w-full xl:w-[660px]  max-w-4xl">
       <div className="flex md:justify-between gap-1.5 md:gap-0 lg:mb-8 mb-4 border-b-2 border-black py-3">
         <button className="bg-[#36013F] text-white lg:w-[300px] md:w-[200px] text-nowrap w-full px-2  font-bold py-4 rounded-xl lg:text-base mxs:text-[13px] text-[10px] transition">
           Search for Scholarship
         </button>
+        <div className='hover:!rounded-xl border-grad-hover  rounded-xl lg:w-[300px]  text-center text-nowrap   md:w-[200px] w-full'>
         <button
           onClick={() => (window.location.href = "/education-loan")}
-          className="text-[#36013F] hover:bg-[#36013F]  lg:w-[300px]    md:w-[200px] w-full px-3 py-3 text-nowrap  rounded-xl  lg:text-base mxs:text-[13px] text-[10px]  hover:text-white hover:font-bold"
+          className=" !text-[#36013F] hover:text-gradient   px-3 py-3    lg:text-base mxs:text-[13px] text-[10px]   hover:font-bold"
         >
-          Get an Education Loan
+       <div className=""> Get an Education Loan</div>
         </button>
+
+        </div>
       </div>
 
-      <div className="flex flex-col md:flex-row lg:space-x-4 md:space-x-2 space-y-4 md:space-y-0 items-center">
+      <div className="flex flex-col md:flex-row lg:space-x-4 md:space-x-1 space-y-4 md:space-y-0 items-center">
         {/* Course Level Select */}
         <Select
           className="!rounded-lg lg:px-3 px-1 w-full bg-[#F5F6F7] !text-[#000A69] lg:!text-base !text-xs"
@@ -86,7 +90,7 @@ const BannerSearch = () => {
 
         {/* Country Select */}
         <Select
-          className="!rounded-lg lg:px-3 px-1 w-full bg-[#F5F6F7] !text-[#000A69] lg:!text-base !text-xs"
+          className="!rounded-lg lg:px-5 px-1 w-full bg-[#F5F6F7] !text-[#000A69] lg:!text-base !text-xs"
           value={country}
           onChange={(e) => setCountry(e.target.value)}
           displayEmpty
@@ -105,9 +109,9 @@ const BannerSearch = () => {
         {/* Search Button */}
         <button
           onClick={handleSearch}
-          className=" md:rounded-full rounded-lg md:w-36 px-3 py-3 w-full flex justify-center items-center   bg-custom-effect text-white text-center"
+          className="border border-[#E6E6E6] rounded-lg   lg:py-4 py-3  w-full flex justify-center items-center   bg-[#F5F6F7] text-white text-center"
         >
-         <EastIcon/>
+         <Image src={Search} alt='search' width={24} height={32} className="mx-1 w-[24px] " />
         </button>
       </div>
     </div>

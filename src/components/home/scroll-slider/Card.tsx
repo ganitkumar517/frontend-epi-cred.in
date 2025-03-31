@@ -76,9 +76,9 @@ const Card: React.FC<CardProps> = ({ i, title, description, buttonText, svgs, pr
        
 
         {/* Content */}
-        <div className='flex md:flex-row flex-col md:justify-center items-center '>
+        <div className='flex md:flex-row flex-col md:justify-center items-center mt-6'>
         <div className="z-10 flex flex-col items-center p-4">
-          <h2 className="text-start lg:text-3xl text-xl font-bold text-[#02347D]">{title}</h2>
+          <h2 className="text-start lg:text-2xl mxs:text-xl text-base font-bold text-[#02347D]">{title}</h2>
           <p className="lg:text-base text-xs text-black mt-4 max-w-md">{description}</p>
           <button className="mt-6 border border-[#02347D] md:px-6 px-4 text-center w-full md:w-auto  lg:py-3 py-2 lg:text-base md:text-sm text-xs bg-white text-[#02347D] rounded-lg  transition">
             {buttonText}
@@ -89,7 +89,7 @@ const Card: React.FC<CardProps> = ({ i, title, description, buttonText, svgs, pr
           alt="large-right"
           width={550}
           height={500}
-          className="lg:w-[550px] lg:h-[500px] md:w-[350px] md:h-[350px] w-full h-full "
+          className='md:w-[400px] lg:w-[500px]  xl:w-auto '
         />
 
         </div>

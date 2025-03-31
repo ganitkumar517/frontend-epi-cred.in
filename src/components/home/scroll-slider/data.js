@@ -4,11 +4,11 @@ export const projects = [
     description: "We will start by checking your eligibility! Our short and simple eligibility check will ensure you meet the basic requirements for a loan without any hassle.",
     buttonText: "Check Eligibility Now",
     svgs: {
-      topLeft: "/svgs/top-left.svg",
+      topLeft: "/svgs/top-left.png",
       topRight: "/svgs/top-right.svg",
       bottomLeft: "/svgs/bottom-left.svg",
       bottomRight: "/svgs/bottom-right.svg",
-      largeRight: "/svgs/large-right.svg",
+      largeRight: "/svgs/large-right.png",
     },
   },
   {
@@ -16,11 +16,11 @@ export const projects = [
     description: "Are you confused about your options? Don’t worry, our experienced loan advisors will guide you, answering all your queries and helping you find the best financial solution for your studies.",
     buttonText: "Schedule a Call",
     svgs: {
-      topLeft: "/svgs/second-top-left.svg",
+      topLeft: "/svgs/second-top-left.png",
       topRight: "/svgs/second-top-right.svg",
       bottomLeft: "/svgs/second-bottom-left.svg",
       bottomRight: "/svgs/second-bottom-right.svg",
-      largeRight: "/svgs/second-large-right.svg",
+      largeRight: "/svgs/second-large-right.png",
     },
   },
   {
@@ -28,11 +28,11 @@ export const projects = [
     description: "No hassle of paperwork! Just put in the documents, we will verify the rest and move forward.",
     buttonText: "Upload Documents",
     svgs: {
-      topLeft: "/svgs/third-top-left.svg",
+      topLeft: "/svgs/third-top-left.png",
       topRight: "/svgs/third-top-right.svg",
       bottomLeft: "/svgs/third-bottom-left.svg",
       bottomRight: "/svgs/third-bottom-right.svg",
-      largeRight: "/svgs/third-large-right.svg",
+      largeRight: "/svgs/third-large-right.png",
     },
   },
   {
@@ -40,11 +40,11 @@ export const projects = [
     description: "We will provide you with a list of loan offers and competitive rates to choose from.",
     buttonText: "View Offers",
     svgs: {
-      topLeft: "/svgs/four-top-left.svg",
+      topLeft: "/svgs/four-top-left.png",
       topRight: "/svgs/four-top-right.svg",
       bottomLeft: "/svgs/four-bottom-left.svg",
       bottomRight: "/svgs/four-bottom-right.svg",
-      largeRight: "/svgs/four-large-right.svg",
+      largeRight: "/svgs/four-large-right.png",
     },
   },
   {
@@ -52,11 +52,11 @@ export const projects = [
     description: "Say goodbye to long waits! Once everything is in place, your loan gets approved within 48 hours. We will ensure you're all set for your study abroad dream.",
     buttonText: "Apply Now",
     svgs: {
-      topLeft: "/svgs/five-top-right.svg",
+      topLeft: "/svgs/five-top-left.png",
       topRight: "/svgs/five-top-left.svg",
       bottomLeft: "/svgs/five-bottom-left.svg",
       bottomRight: "/svgs/five-bottom-right.svg",
-      largeRight: "/svgs/five-large-right.svg",
+      largeRight: "/svgs/five-large-right.png",
     },
   },
 ];

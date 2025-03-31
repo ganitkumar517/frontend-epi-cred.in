@@ -24,13 +24,14 @@ export default function ScrollSlider() {
     }, []);
 
     return (
-        <main ref={container} className="relative mt-10">
+        <main ref={container} className="relative mt-10 mb-96">
             {
                 projects.map((project, i) => {
                     const targetScale = 1 - ((projects.length - i) * 0.05);
                     return <Card key={`p_${i}`} i={i} {...project} progress={scrollYProgress} range={[i * 0.25, 1]} targetScale={targetScale} />
                 })
             }
+           <div className='h-[50vh] -mb-[50vh]'></div>
         </main>
     );
 } 

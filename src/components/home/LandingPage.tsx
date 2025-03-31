@@ -4,16 +4,14 @@ const BannerImage = "https://res.cloudinary.com/dydvnnl6r/image/upload/v17313185
 import Image from 'next/image';
 import { TypeAnimation } from 'react-type-animation';
 import { textSequenceLandingPage } from '../../constants/homeConstant';
-import ContactFormDialog from '../common/ContactFormDialog';
-import ClaimFormDialog from '../explore-more/ClaimFormDialog';
-import Banner from '../../../public/icons/epicred-banner.svg'
+import Banner from '../../../public/svgs/home-banner.png'
 import BannerTab from '../../../public/icons/home-banner-tab.svg'
 import BannerSearch from './BannerSearch';
 
 export default function LandingPage() {
 
   
-  const [isDialogOpen, setDialogOpen] = useState(false);
+  
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -86,7 +84,7 @@ export default function LandingPage() {
           </div>
         </div>
         <div className="relative mt-11 lg:mt-0 flex flex-col items-center lg:items-end">
-          <Image src={Banner} width={460} height={500} alt='Student gets graduated with affordable student loan' priority className='w-[548px] h-[400px] lg:block hidden' />
+          <Image src={Banner} width={540} height={400} alt='Student gets graduated with affordable student loan' priority className='xl:w-auto lg:w-[400px] lg:block hidden' />
           <Image src={BannerTab} width={291} height={241} alt='Student gets graduated with affordable student loan' priority className=' w-[291px] h-[241px] md:block lg:hidden hidden ' />
         </div>
       </div>

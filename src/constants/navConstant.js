@@ -19,6 +19,7 @@ export const navContent = [
     {
         "name": "Tools",
         "categories": [
+           
             {
                 "name": "ACADEMIC TOOLS",
                 "subItems": [
@@ -28,17 +29,6 @@ export const navContent = [
                     // { "name": "Scholarship Predictor", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/uviqhkyzsfoums2ih4jq" },
                     { "name": "SOP Generator", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/f7tpb1z6735qmxoozxij" },
                     // { "name": "SOP Review", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/cpxetsy0oir2zsg7oeu7" }
-                ]
-            },
-            {
-                "name": "LOAN TOOLS",
-                "subItems": [
-                    { "name": "Compare Loan Offers", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/m339p7wzirrmavp4cfgs" },
-                    { "name": "Interest Calculator", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/xovtj5romhv6jev7eyxj" },
-                    { "name": "Loan Repayment Calculator", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/sznfdyvy4vmqu0ltk9gx" },
-                    { "name": "Education Loan Eligibility Checker", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/t5aunrdekoq53vipz5c0" },
-                    { "name": "Education Loan EMI Calculator", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/tso2pknei9zxxiuttifo" },
-                    { "name": "Bank Comparison Tool", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/cx2v61mecnuzerx9lehz" }
                 ]
             },
             {
@@ -67,7 +57,18 @@ export const navContent = [
                     { "name": "ROI Calculator", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/k23wbi6x6x9wnlobaj1y" },
                     { "name": "Estimate Future Earnings", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/ru56jofa300126fxdp0i" }
                 ]
-            }
+            },
+            {
+                "name": "LOAN TOOLS",
+                "subItems": [
+                    { "name": "Compare Loan Offers", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/m339p7wzirrmavp4cfgs" },
+                    { "name": "Interest Calculator", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/xovtj5romhv6jev7eyxj" },
+                    { "name": "Loan Repayment Calculator", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/sznfdyvy4vmqu0ltk9gx" },
+                    { "name": "Education Loan Eligibility Checker", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/t5aunrdekoq53vipz5c0" },
+                    { "name": "Education Loan EMI Calculator", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/tso2pknei9zxxiuttifo" },
+                    { "name": "Bank Comparison Tool", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/cx2v61mecnuzerx9lehz" }
+                ]
+            },
         ]
     },
     {

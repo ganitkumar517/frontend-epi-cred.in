@@ -418,8 +418,8 @@ const Footer = () => {
         </Grid>
       </div>
       <hr className=" bg-[#3A3A3A] my-12   "></hr>
-      <Grid container spacing={4}>
-        <Grid item xs={12} className='  ' sm={6} md={3}>
+      <Grid container spacing={3}>
+        <Grid item xs={12} className='  ' sm={6} md={4}>
           <Typography className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
             Our Loan Partners
           </Typography>
@@ -434,7 +434,7 @@ const Footer = () => {
           ))}
 
         </Grid>
-        <Grid item xs={12} className='  ' sm={6} md={3}>
+        <Grid item xs={12} className='  ' sm={6} md={4}>
           <Typography className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
             Top Scholarships
           </Typography>
@@ -448,7 +448,7 @@ const Footer = () => {
             </Typography>
           ))}
         </Grid>
-        <Grid item xs={12} className='  ' sm={6} md={3}>
+        <Grid item xs={12} className='  ' sm={6} md={4}>
           <Typography className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
             Top Dream Destinations
           </Typography>

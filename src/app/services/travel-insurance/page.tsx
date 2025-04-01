@@ -24,6 +24,8 @@ export const metadata: Metadata = {
 };
 
 export default function TravelInsurancePage() {
-    return
- <TravelInsurance />;
+    return<div>
+
+        <TravelInsurance />;
+    </div>
 }

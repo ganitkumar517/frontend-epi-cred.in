@@ -184,6 +184,7 @@ const Page = () => {
     }
   };
 
+
   const handleFetchToolContactForm = async () => {
     setDownloadFilename('ToolContactForm');
     setSelectedCategory('Applied Tool Contact Form');
@@ -251,6 +252,17 @@ const Page = () => {
     }
   };
 
+  const extractUtmMedium = (url: string): string => {
+    if (!url || !url.includes('utm_medium=')) return 'NA';
+    
+    try {
+      const urlParams = new URLSearchParams(url.split('?')[1]);
+      return urlParams.get('utm_medium') || 'NA';
+    } catch (error) {
+      return 'NA';
+    }
+  };
+  
   const handleFetchAndViewContactForm = async () => {
     setDownloadFilename('ContactForm');
     setSelectedCategory('Applied Contact Form');
@@ -260,89 +272,65 @@ const Page = () => {
     if (data) {
       const groupedData: Record<string, any> = {};
   
-      data.forEach((item: { name: any; number: any; email: any; _id: any; targetCountry: any; price: any; leadBySource: any; onClickName: any; createdAt: any; updatedAt: any; loanAmount: any; lenders: any; status: any; loanType: any; }) => {
-        const name = item.name || '';
-        const number = formatPhoneNumber(item.number) || '';
-        const email = item.email || '';
+      data.forEach((item: { 
+        name: any; 
+        number: any; 
+        email: any; 
+        _id: any; 
+        targetCountry: any; 
+        price: any; 
+        leadBySource: any; 
+        onClickName: any; 
+        createdAt: string | number | dayjs.Dayjs | Date | null | undefined; 
+        updatedAt: string | number | dayjs.Dayjs | Date | null | undefined; 
+        loanAmount: any; 
+        lenders: any; 
+        status: any; 
+        loanType: any; 
+      }) => {
+        const key = `${item.name}-${item.number}-${item.email}`;
   
-        // Define keys for grouping
-        const nameNumberKey = `NN-${name}-${number}`;
-        const nameEmailKey = `NE-${name}-${email}`;
-        const numberEmailKey = `NU-${number}-${email}`;
-  
-        let keyToUse = '';
-        let groupType = '';
-  
-        // Prioritize number-email match first if number and email are identical
-        if (number && email && groupedData[numberEmailKey]) {
-          keyToUse = numberEmailKey;
-          groupType = 'number-email';
-        } else if (name && number && groupedData[nameNumberKey]) {
-          keyToUse = nameNumberKey;
-          groupType = 'name-number';
-        } else if (name && email && groupedData[nameEmailKey]) {
-          keyToUse = nameEmailKey;
-          groupType = 'name-email';
-        } else {
-          // If no match, check which pair to use based on data
-          if (number && email) {
-            keyToUse = numberEmailKey;
-            groupType = 'number-email';
-          } else if (name && number) {
-            keyToUse = nameNumberKey;
-            groupType = 'name-number';
-          } else if (name && email) {
-            keyToUse = nameEmailKey;
-            groupType = 'name-email';
-          } else {
-            keyToUse = `${item._id}`; // Fallback to unique ID if no pairs match
-            groupType = 'none';
-          }
-        }
-  
-        if (!groupedData[keyToUse]) {
-          groupedData[keyToUse] = {
+        if (!groupedData[key]) {
+          groupedData[key] = {
             _id: item._id,
-            name: groupType === 'number-email' ? [name] : name,
-            'Phone Number': groupType === 'name-email' ? [number] : number,
-            email: groupType === 'name-number' ? [email] : email,
-            targetCountry: item.targetCountry || '',
-            price: item.price || '',
+            name: item.name,
+            'Phone Number': formatPhoneNumber(item.number),
+            email: item.email,
+            targetCountry: item.targetCountry ? [item.targetCountry] : [],
+            price: item.price ? [item.price] : [],
             leadBySource: item.leadBySource ? [item.leadBySource] : [],
+            campaignName: item.leadBySource ? [extractUtmMedium(item.leadBySource)] : [],
             whereClicked: item.onClickName ? [item.onClickName] : [],
             createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
             updatedAt: dayjs(item.updatedAt).format('DD/MM/YYYY'),
             loanAmount: item.loanAmount || '',
             lenders: item.lenders || '',
             status: item.status || '',
-            loanType: item.loanType || '',
+            loanType: item.loanType || ''
           };
         } else {
-          const existing = groupedData[keyToUse];
-          if (groupType === 'name-number' && !existing.email.includes(email)) {
-            existing.email = Array.isArray(existing.email) ? [...existing.email, email] : [existing.email, email];
+          if (item.targetCountry && !groupedData[key].targetCountry.includes(item.targetCountry)) {
+            groupedData[key].targetCountry.push(item.targetCountry);
           }
-          if (groupType === 'number-email' && !existing.name.includes(name)) {
-            existing.name = Array.isArray(existing.name) ? [...existing.name, name] : [existing.name, name];
+          if (item.price && !groupedData[key].price.includes(item.price)) {
+            groupedData[key].price.push(item.price);
           }
-          if (groupType === 'name-email' && !existing['Phone Number'].includes(number)) {
-            existing['Phone Number'] = Array.isArray(existing['Phone Number']) ? [...existing['Phone Number'], number] : [existing['Phone Number'], number];
+          if (item.leadBySource && !groupedData[key].leadBySource.includes(item.leadBySource)) {
+            groupedData[key].leadBySource.push(item.leadBySource);
+            groupedData[key].campaignName.push(extractUtmMedium(item.leadBySource));
           }
-          if (item.leadBySource && !existing.leadBySource.includes(item.leadBySource)) {
-            existing.leadBySource.push(item.leadBySource);
-          }
-          if (item.onClickName && !existing.whereClicked.includes(item.onClickName)) {
-            existing.whereClicked.push(item.onClickName);
+          if (item.onClickName && !groupedData[key].whereClicked.includes(item.onClickName)) {
+            groupedData[key].whereClicked.push(item.onClickName);
           }
         }
       });
   
       const filteredData = Object.values(groupedData).map((item: any) => ({
         ...item,
-        name: Array.isArray(item.name) ? item.name.join(", ") : item.name,
-        'Phone Number': Array.isArray(item['Phone Number']) ? item['Phone Number'].join(", ") : item['Phone Number'],
-        email: Array.isArray(item.email) ? item.email.join(", ") : item.email,
+        targetCountry: item.targetCountry.join(", "),
+        price: item.price.join(", "),
         leadBySource: item.leadBySource.join(", "),
+        campaignName: item.campaignName.join(", "),
         whereClicked: item.whereClicked.join(", "),
       }));
   
@@ -350,7 +338,7 @@ const Page = () => {
       setHeaders(Object.keys(filteredData[0] || {}));
     }
   };
-
+  
   const handleFetchAndViewUnVerifyContactForm = async () => {
     setDownloadFilename('unverifiedContactForm');
     setSelectedCategory('Applied unVerified Contact Form');
@@ -360,65 +348,61 @@ const Page = () => {
     if (data) {
       const groupedData: Record<string, any> = {};
   
-      data.forEach((item: { name: any; number: any; email: any; _id: any; targetCountry: any; price: any; leadBySource: any; onClickName: any; createdAt: any; updatedAt: any; verified: any; }) => {
-        const name = item.name || '';
-        const number = formatPhoneNumber(item.number) || '';
-        const email = item.email || '';
+      data.forEach((item: { 
+        name: any; 
+        number: any; 
+        email: any; 
+        _id: any; 
+        targetCountry: any; 
+        price: any; 
+        leadBySource: any; 
+        onClickName: any; 
+        createdAt: string | number | dayjs.Dayjs | Date | null | undefined; 
+        updatedAt: string | number | dayjs.Dayjs | Date | null | undefined; 
+        verified: any; 
+      }) => {
+        const key = `${item.name}-${item.number}-${item.email}`;
   
-        // Find any existing group that matches name, number, or email
-        const matchingGroupKey = Object.keys(groupedData).find(key => {
-          const group = groupedData[key];
-          return (
-            (name && group.name.includes(name)) ||
-            (number && group['Phone Number'].includes(number)) ||
-            (email && group.email.includes(email))
-          );
-        });
-  
-        if (matchingGroupKey) {
-          // Merge into existing group
-          const group = groupedData[matchingGroupKey];
-          if (name && !group.name.includes(name)) group.name.push(name);
-          if (number && !group['Phone Number'].includes(number)) group['Phone Number'].push(number);
-          if (email && !group.email.includes(email)) group.email.push(email);
-          if (item.targetCountry && !group.targetCountry.includes(item.targetCountry)) group.targetCountry.push(item.targetCountry);
-          if (item.price && !group.price.includes(item.price)) group.price.push(item.price);
-          if (item.leadBySource && !group.leadBySource.includes(item.leadBySource)) group.leadBySource.push(item.leadBySource);
-          if (item.onClickName && !group.whereClicked.includes(item.onClickName)) group.whereClicked.push(item.onClickName);
-        } else {
-          // Create a new group with the _id as the key initially
-          groupedData[item._id] = {
+        if (!groupedData[key]) {
+          groupedData[key] = {
             _id: item._id,
             'Phone Verified': item.verified || '',
-            name: [name],
-            'Phone Number': [number],
-            email: [email],
+            name: item.name,
+            'Phone Number': formatPhoneNumber(item.number),
+            email: item.email,
             targetCountry: item.targetCountry ? [item.targetCountry] : [],
             price: item.price ? [item.price] : [],
             leadBySource: item.leadBySource ? [item.leadBySource] : [],
+            campaignName: item.leadBySource ? [extractUtmMedium(item.leadBySource)] : [],
             whereClicked: item.onClickName ? [item.onClickName] : [],
             createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
             updatedAt: dayjs(item.updatedAt).format('DD/MM/YYYY'),
           };
+        } else {
+          if (item.targetCountry && !groupedData[key].targetCountry.includes(item.targetCountry)) {
+            groupedData[key].targetCountry.push(item.targetCountry);
+          }
+          if (item.price && !groupedData[key].price.includes(item.price)) {
+            groupedData[key].price.push(item.price);
+          }
+          if (item.leadBySource && !groupedData[key].leadBySource.includes(item.leadBySource)) {
+            groupedData[key].leadBySource.push(item.leadBySource);
+            groupedData[key].campaignName.push(extractUtmMedium(item.leadBySource));
+          }
+          if (item.onClickName && !groupedData[key].whereClicked.includes(item.onClickName)) {
+            groupedData[key].whereClicked.push(item.onClickName);
+          }
         }
       });
   
-      // Log the grouped data for debugging
-      console.log('Grouped Data:', JSON.stringify(groupedData, null, 2));
-  
       const filteredData = Object.values(groupedData).map((item: any) => ({
         ...item,
-        name: item.name.join(", "),
-        'Phone Number': item['Phone Number'].join(", "),
-        email: item.email.join(", "),
         targetCountry: item.targetCountry.join(", "),
         price: item.price.join(", "),
         leadBySource: item.leadBySource.join(", "),
+        campaignName: item.campaignName.join(", "),
         whereClicked: item.whereClicked.join(", "),
       }));
-  
-      // Log the final table data
-      console.log('Filtered Data:', JSON.stringify(filteredData, null, 2));
   
       setTableData(filteredData);
       setHeaders(Object.keys(filteredData[0] || {}));

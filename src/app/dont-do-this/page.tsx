@@ -5,9 +5,11 @@ import {
   useEditContactMutation,
   useEditLoanApplicationMutation,
   useEditServiceMutation,
+  useLazyGetAllAdsFormQuery,
   useLazyGetAllContactFormQuery,
   useLazyGetAllLoanApplicationQuery,
   useLazyGetAllServicesApplicationQuery,
+  useLazyGetAllUnverifiedAdsFormQuery,
   useLazyGetAllUnverifiedContactFormQuery,
 } from '@/store/api/homeApi';
 import React, { useState } from 'react';
@@ -66,6 +68,8 @@ const Page = () => {
   const [getAllServicesApplication, { isLoading: servicesLoading }] = useLazyGetAllServicesApplicationQuery();
   const [getAllContactForm, { isLoading: contactFormLoading }] = useLazyGetAllContactFormQuery();
   const [getAllUnVerifiedContactForm, { isLoading: unverifiedContactFormLoading }] = useLazyGetAllUnverifiedContactFormQuery();
+  const [getAllUnVerifiedAdsForm, { isLoading: unverifiedAdsFormLoading }] = useLazyGetAllUnverifiedAdsFormQuery();
+  const [getAllAdsForm, { isLoading: adsFormLoading }] = useLazyGetAllAdsFormQuery();
   const [getAllLoanEligibility, { isLoading: eligibilityFormLoading }] = useLazyGetCheckLoanEligibilityDataQuery();
   const [getAllToolContactForm, { isLoading: ToolFormloading }] = useLazyGetToolContactFormDataQuery();
   const [getAllLoanApplication, { isLoading: loanApplicationLoading }] = useLazyGetAllLoanApplicationQuery();
@@ -254,7 +258,7 @@ const Page = () => {
 
   const extractUtmMedium = (url: string): string => {
     if (!url || !url.includes('utm_medium=')) return 'NA';
-    
+
     try {
       const urlParams = new URLSearchParams(url.split('?')[1]);
       return urlParams.get('utm_medium') || 'NA';
@@ -262,34 +266,34 @@ const Page = () => {
       return 'NA';
     }
   };
-  
+
   const handleFetchAndViewContactForm = async () => {
     setDownloadFilename('ContactForm');
     setSelectedCategory('Applied Contact Form');
-  
+
     const { data } = await getAllContactForm({});
-  
+
     if (data) {
       const groupedData: Record<string, any> = {};
-  
-      data.forEach((item: { 
-        name: any; 
-        number: any; 
-        email: any; 
-        _id: any; 
-        targetCountry: any; 
-        price: any; 
-        leadBySource: any; 
-        onClickName: any; 
-        createdAt: string | number | dayjs.Dayjs | Date | null | undefined; 
-        updatedAt: string | number | dayjs.Dayjs | Date | null | undefined; 
-        loanAmount: any; 
-        lenders: any; 
-        status: any; 
-        loanType: any; 
+
+      data.forEach((item: {
+        name: any;
+        number: any;
+        email: any;
+        _id: any;
+        targetCountry: any;
+        price: any;
+        leadBySource: any;
+        onClickName: any;
+        createdAt: string | number | dayjs.Dayjs | Date | null | undefined;
+        updatedAt: string | number | dayjs.Dayjs | Date | null | undefined;
+        loanAmount: any;
+        lenders: any;
+        status: any;
+        loanType: any;
       }) => {
         const key = `${item.name}-${item.number}-${item.email}`;
-  
+
         if (!groupedData[key]) {
           groupedData[key] = {
             _id: item._id,
@@ -324,7 +328,7 @@ const Page = () => {
           }
         }
       });
-  
+
       const filteredData = Object.values(groupedData).map((item: any) => ({
         ...item,
         targetCountry: item.targetCountry.join(", "),
@@ -333,36 +337,36 @@ const Page = () => {
         campaignName: item.campaignName.join(", "),
         whereClicked: item.whereClicked.join(", "),
       }));
-  
+
       setTableData(filteredData);
       setHeaders(Object.keys(filteredData[0] || {}));
     }
   };
-  
+
   const handleFetchAndViewUnVerifyContactForm = async () => {
     setDownloadFilename('unverifiedContactForm');
     setSelectedCategory('Applied unVerified Contact Form');
-  
+
     const { data } = await getAllUnVerifiedContactForm({});
-  
+
     if (data) {
       const groupedData: Record<string, any> = {};
-  
-      data.forEach((item: { 
-        name: any; 
-        number: any; 
-        email: any; 
-        _id: any; 
-        targetCountry: any; 
-        price: any; 
-        leadBySource: any; 
-        onClickName: any; 
-        createdAt: string | number | dayjs.Dayjs | Date | null | undefined; 
-        updatedAt: string | number | dayjs.Dayjs | Date | null | undefined; 
-        verified: any; 
+
+      data.forEach((item: {
+        name: any;
+        number: any;
+        email: any;
+        _id: any;
+        targetCountry: any;
+        price: any;
+        leadBySource: any;
+        onClickName: any;
+        createdAt: string | number | dayjs.Dayjs | Date | null | undefined;
+        updatedAt: string | number | dayjs.Dayjs | Date | null | undefined;
+        verified: any;
       }) => {
         const key = `${item.name}-${item.number}-${item.email}`;
-  
+
         if (!groupedData[key]) {
           groupedData[key] = {
             _id: item._id,
@@ -394,7 +398,7 @@ const Page = () => {
           }
         }
       });
-  
+
       const filteredData = Object.values(groupedData).map((item: any) => ({
         ...item,
         targetCountry: item.targetCountry.join(", "),
@@ -403,7 +407,7 @@ const Page = () => {
         campaignName: item.campaignName.join(", "),
         whereClicked: item.whereClicked.join(", "),
       }));
-  
+
       setTableData(filteredData);
       setHeaders(Object.keys(filteredData[0] || {}));
     }
@@ -501,25 +505,25 @@ const Page = () => {
   const handleFetchAndViewEligibility = async () => {
     setDownloadFilename('CheckLoanEligibility');
     setSelectedCategory('Applied Check-loan-eligibility-tool');
-  
+
     const { data } = await getAllLoanEligibility({});
-  
+
     if (data) {
       const groupedData: Record<string, any> = {};
-  
+
       data.forEach((item: any) => {
         const name = item.name || '';
         const number = formatPhoneNumber(item.mobileNumber) || '';
         const email = item.email || '';
-  
+
         // Define keys for grouping
         const nameNumberKey = `NN-${name}-${number}`;
         const nameEmailKey = `NE-${name}-${email}`;
         const numberEmailKey = `NU-${number}-${email}`;
-  
+
         let keyToUse = '';
         let groupType = '';
-  
+
         // Prioritize number-email match first if number and email are identical
         if (number && email && groupedData[numberEmailKey]) {
           keyToUse = numberEmailKey;
@@ -546,7 +550,7 @@ const Page = () => {
             groupType = 'none';
           }
         }
-  
+
         if (!groupedData[keyToUse]) {
           groupedData[keyToUse] = {
             _id: item._id,
@@ -588,18 +592,145 @@ const Page = () => {
           }
         }
       });
-  
+
       const filteredData = Object.values(groupedData).map((item: any) => ({
         ...item,
         name: Array.isArray(item.name) ? item.name.join(", ") : item.name,
         'Phone Number': Array.isArray(item['Phone Number']) ? item['Phone Number'].join(", ") : item['Phone Number'],
         email: Array.isArray(item.email) ? item.email.join(", ") : item.email,
       }));
-  
+
       setTableData(filteredData);
       setHeaders(Object.keys(filteredData[0] || {}));
     }
   };
+
+  const handleFetchAndViewAdsForm = async () => {
+    setDownloadFilename('new-ads-form');
+    setSelectedCategory('Applied Ads Contact Form');
+
+    const { data } = await getAllAdsForm({});
+
+    if (data) {
+      const groupedData: Record<string, any> = {};
+
+      data.forEach((item: {
+        loanType: any;
+        fullName: any;
+        mobileNumber: any;
+        email: any;
+        _id: any;
+        targetCountry: any;
+        intake: any;
+        courseLevel: any;
+        loanAmount: any;
+        testTaken: any;
+        websiteUrl: any;
+        status: any;
+        createdAt: string | number | dayjs.Dayjs | Date | null | undefined;
+        updatedAt: string | number | dayjs.Dayjs | Date | null | undefined;
+      }) => {
+        const key = `${item.fullName}-${item.mobileNumber}-${item.email}`;
+
+        if (!groupedData[key]) {
+          groupedData[key] = {
+            _id: item._id,
+            LoanType: item.loanType || '',
+            fullName: item.fullName || '',
+            mobileNumber: formatPhoneNumber(item.mobileNumber),
+            email: item.email,
+            targetCountry: item.targetCountry || '',
+            intake: item.intake || '',
+            courseLevel: item.courseLevel || '',
+            LoanAmount: item.loanAmount || '',
+            testTaken: item.testTaken ? item.testTaken : [],
+            websiteUrl: item.websiteUrl || '',
+            createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
+            updatedAt: dayjs(item.updatedAt).format('DD/MM/YYYY'),
+            status: item.status || '',
+          };
+        } else {
+          const existing = groupedData[key];
+          if (item.testTaken && !existing.testTaken.includes(item.testTaken)) {
+            existing.testTaken.push(item.testTaken);
+          }
+        }
+      });
+
+      const filteredData = Object.values(groupedData).map((item: any) => ({
+        ...item,
+        testTaken: item.testTaken.join(", "),
+      }));
+
+      setTableData(filteredData);
+      setHeaders(Object.keys(filteredData[0] || {}));
+    }
+  };
+
+  const handleFetchAndViewUnVerifyAdsForm = async () => {
+    setDownloadFilename('unverifiedAdsForm');
+    setSelectedCategory('Applied unVerified Ads Contact Form');
+
+    const { data } = await getAllUnVerifiedAdsForm({});
+
+    if (data) {
+      const groupedData: Record<string, any> = {};
+
+      data.forEach((item: {
+        loanType: any;
+        fullName: any;
+        mobileNumber: any;
+        email: any;
+        _id: any;
+        targetCountry: any;
+        intake: any;
+        courseLevel: any;
+        loanAmount: any;
+        testTaken: any;
+        websiteUrl: any;
+        verified: any;
+        status: any;
+        createdAt: string | number | dayjs.Dayjs | Date | null | undefined;
+        updatedAt: string | number | dayjs.Dayjs | Date | null | undefined;
+      }) => {
+        const key = `${item.fullName}-${item.mobileNumber}-${item.email}`;
+
+        if (!groupedData[key]) {
+          groupedData[key] = {
+            _id: item._id,
+            'Phone Verified': item.verified || '',
+            LoanType: item.loanType || '',
+            fullName: item.fullName || '',
+            mobileNumber: formatPhoneNumber(item.mobileNumber),
+            email: item.email,
+            targetCountry: item.targetCountry || '',
+            intake: item.intake || '',
+            courseLevel: item.courseLevel || '',
+            LoanAmount: item.loanAmount || '',
+            testTaken: item.testTaken ? item.testTaken : [],
+            websiteUrl: item.websiteUrl || '',
+            createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
+            updatedAt: dayjs(item.updatedAt).format('DD/MM/YYYY'),
+            status: item.status || '',
+          };
+        } else {
+          const existing = groupedData[key];
+          if (item.testTaken && !existing.testTaken.includes(item.testTaken)) {
+            existing.testTaken.push(item.testTaken);
+          }
+        }
+      });
+
+      const filteredData = Object.values(groupedData).map((item: any) => ({
+        ...item,
+        testTaken: item.testTaken.join(", "),
+      }));
+
+      setTableData(filteredData);
+      setHeaders(Object.keys(filteredData[0] || {}));
+    }
+  };
+
 
   const amountOptions = ["5L", "10L", "15L", "20L", "30L", "50L", "75L", "1Cr+"];
 
@@ -666,8 +797,8 @@ const Page = () => {
           selectedCategory === "Applied Loan Application"
             ? row["loanDetails.loanAmount"] || ""
             : selectedCategory === "Applied Check-loan-eligibility-tool"
-            ? row.Amount || ""
-            : row.loanAmount || "";
+              ? row.Amount || ""
+              : row.loanAmount || "";
         const amount = parseLoanAmount(amountValue);
 
         const fromAmount = amountFrom ? parseLoanAmount(amountFrom) : null;
@@ -803,48 +934,65 @@ const Page = () => {
   return (
     <Nav>
       <div className='px-28'>
-        <div className="flex justify-between">
+        <div className="flex flex-wrap gap-10 mt-20">
           <button
-            className="shin bg-custom-effect p-2 rounded-10 mt-16 mr-8 text-white font-bold hover:scale-105 transition-custom"
+            className="shin bg-custom-effect p-2 rounded-10 text-white font-bold hover:scale-105 transition-custom"
             onClick={handleFetchAndViewServices}
             disabled={servicesLoading}
           >
             {servicesLoading ? 'loading...' : 'View All Services Applications'}
           </button>
           <button
-            className="shin bg-custom-effect p-2 rounded-10 mt-16 mr-8 text-white font-bold hover:scale-105 transition-custom"
+            className="shin bg-custom-effect p-2 rounded-10 text-white font-bold hover:scale-105 transition-custom"
             onClick={handleFetchAndViewContactForm}
             disabled={contactFormLoading}
           >
             {contactFormLoading ? 'loading...' : 'View All Contact Form'}
           </button>
           <button
-            className="shin bg-custom-effect p-2 rounded-10 mt-16 mr-8 text-white font-bold hover:scale-105 transition-custom"
+            className="shin bg-custom-effect p-2 rounded-10 text-white font-bold hover:scale-105 transition-custom"
             onClick={handleFetchAndViewLoanApplications}
             disabled={loanApplicationLoading}
           >
             {loanApplicationLoading ? 'loading...' : 'View All Loan Applications'}
           </button>
           <button
-            className="shin bg-custom-effect p-2 rounded-10 mt-16 mr-8 text-white font-bold hover:scale-105 transition-custom"
+            className="shin bg-custom-effect p-2 rounded-10 text-white font-bold hover:scale-105 transition-custom"
             onClick={handleFetchAndViewEligibility}
           >
             {eligibilityFormLoading ? 'loading...' : 'View Check loan Eligibility'}
           </button>
           <button
-            className="bg-custom-effect p-2 rounded-10 mt-16 mr-8 text-white font-bold hover:scale-105 transition-custom"
+            className="bg-custom-effect p-2 rounded-10 text-white font-bold hover:scale-105 transition-custom"
             onClick={handleFetchToolContactForm}
             disabled={ToolFormloading}
           >
             {ToolFormloading ? 'Loading...' : 'View All Tool Contact Forms'}
           </button>
           <button
-            className="shin bg-custom-effect p-2 rounded-10 mt-16 mr-8 text-white font-bold hover:scale-105 transition-custom"
+            className="shin bg-custom-effect p-2 rounded-10 text-white font-bold hover:scale-105 transition-custom"
             onClick={handleFetchAndViewUnVerifyContactForm}
             disabled={unverifiedContactFormLoading}
           >
             {unverifiedContactFormLoading ? 'loading...' : 'View All Unverified Contact Form'}
           </button>
+
+          <button
+            className="shin bg-custom-effect p-2 rounded-10 text-white font-bold hover:scale-105 transition-custom"
+            onClick={handleFetchAndViewAdsForm}
+            disabled={adsFormLoading}
+          >
+            {adsFormLoading ? 'loading...' : 'View All Ads Form'}
+          </button>
+
+          <button
+            className="shin bg-custom-effect p-2 rounded-10 text-white font-bold hover:scale-105 transition-custom"
+            onClick={handleFetchAndViewUnVerifyAdsForm}
+            disabled={unverifiedAdsFormLoading}
+          >
+            {unverifiedAdsFormLoading ? 'loading...' : 'View All Unverified Ads Form'}
+          </button>
+
         </div>
       </div>
       <div className='mt-8 px-6'>

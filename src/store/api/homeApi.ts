@@ -35,6 +35,20 @@ export const homeApi = createApi({
       }),
       // invalidatesTags: ['unverified-contact-form'],
     }),
+    createUnverifiedAdsForm: builder.mutation({
+      query: (body) => ({
+        method: "post",
+        url: "/form/create-unverified-ads-page-form",
+        body,
+      }),
+    }),
+    createAdsForm: builder.mutation({
+      query: (body) => ({
+        method: "post",
+        url: "/form/create-ads-page-form",
+        body,
+      }),
+    }),
     getFaqs: builder.mutation({
       query: (body) => ({
         method: "post",
@@ -149,4 +163,6 @@ export const {
   useUnverifiedContactFormMutation,
   useLazyGetAllUnverifiedContactFormQuery,
   useGetAllUnverifiedContactFormQuery,
+  useCreateAdsFormMutation,
+  useCreateUnverifiedAdsFormMutation
 } = homeApi;

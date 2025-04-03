@@ -1,8 +1,8 @@
-'use client'
-
-import React from 'react';
-import { Formik, Form, Field, ErrorMessage } from 'formik';
+import React, { useState, useEffect } from 'react';
+import { useFormik } from 'formik';
 import * as Yup from 'yup';
+import { useContactFormMutation, useUnverifiedContactFormMutation } from "@/store/api/homeApi";
+import toast from "react-hot-toast";
 import {
   TextField,
   Select,
@@ -14,76 +14,261 @@ import {
   FormControlLabel,
   Checkbox,
   FormLabel,
+  Button,
 } from '@mui/material';
 import Slider from '@mui/material/Slider';
+import Image from 'next/image';
+import { Dialog } from '@mui/material';
+import CloseIcon from '@mui/icons-material/Close';
+import { useRouter } from 'next/navigation';
+import OTP from '@/constants/OtpInput';
+import LoadingGif from '../../../public/icons/loading.gif';
 
-// Yup Validation Schema
-const validationSchema = Yup.object({
-  loanType: Yup.string().required('Loan Type is required'),
-  fullName: Yup.string().required('Full Name is required'),
-  mobileNumber: Yup.string()
-    .matches(/^[0-9]{10}$/, 'Mobile Number must be exactly 10 digits')
-    .required('Mobile Number is required'),
-  email: Yup.string()
-    .email('Invalid email address')
-    .required('Email is required'),
-  hasAdmissionLetter: Yup.string().required('Please select an option'),
-  targetCountry: Yup.string().required('Target Country is required'),
-  courseYear: Yup.string().required('Tentative Course Year is required'),
-  courseLevel: Yup.string().required('Target Course Level is required'),
+type ClaimFormDialogProps = {
+  isShow: boolean;
+  onClose: (formSubmitted: boolean) => void;
+  prize: string | undefined;
+  leadBySource: string;
+  onClickName: string;
+  selectedBank: { name: string; image: string } | null;
+};
+
+const currencies = [
+  { code: "IN", countryCode: "+91" },
+  { code: "US", countryCode: "+1" },
+  { code: "GB", countryCode: "+44" },
+];
+
+// Define a mapping of bank names to colors
+const bankColors: { [key: string]: string } = {
+  idfc: '#FF5733',
+  Sbi: '#003087',
+  Auxilo: '#F5A623',
+  Union: '#D32F2F',
+  Avanse: '#4CAF50',
+  Icici: '#D81B60',
+  Axis: '#B71C1C',
+  'Bank of Baroda': '#EF5350',
+  Credila: '#0288D1',
+  Tata: '#1976D2',
+  Incred: '#FF9800',
+  Punjab: '#4A148C',
+  Propelld: '#7B1FA2',
+  'Leap finance': '#388E3C',
+  Prodigy: '#0288D1',
+};
+
+// Define a mapping of bank names to custom SVGs
+const customSvgMapping: { [key: string]: string } = {
+  idfc: '/icons/custom-idfc.svg',
+  Sbi: '/icons/custom-sbi.svg',
+  Auxilo: '/icons/custom-auxilo.svg',
+  Union: '/icons/custom-union.svg',
+  Avanse: '/icons/custom-avanse.svg',
+  Icici: '/icons/custom-icici.svg',
+  Axis: '/icons/custom-axis.svg',
+  'Bank of Baroda': '/icons/custom-baroda.svg',
+  Credila: '/icons/custom-credila.svg',
+  Tata: '/icons/custom-tata.svg',
+  Incred: '/icons/custom-incred.svg',
+  Punjab: '/icons/custom-punjab.svg',
+  Propelld: '/icons/custom-propelld.svg',
+  'Leap finance': '/icons/custom-leap-finance.svg',
+  Prodigy: '/icons/custom-prodigy.svg',
+};
+
+const validationSchemaPersonal = Yup.object({
+  name: Yup.string().required("Required"),
+  email: Yup.string().email("Invalid email").required("Required"),
+  phoneNumber: Yup.string()
+    .transform((value) => {
+      if (!value) return value;
+      return value.replace(/^\+91|^0/, '');
+    })
+    .matches(/^[0-9]{10}$/, 'Mobile number must be 10 digits')
+    .required('Mobile number is required'),
   loanAmount: Yup.number()
     .required('Required Loan Amount is required')
-    .min(150000, 'Minimum 1L ')
-    .test(
-      'min-for-others',
-      'MAximum 1.5 Cr ',
-      function (value) {
-        const { courseLevel } = this.parent;
-        if (courseLevel && courseLevel !== 'ug' && value < 500000) {
-          return false;
-        }
-        return true;
-      }
-    ),
-  tests: Yup.object().shape({
-    gre: Yup.boolean(),
-    gmat: Yup.boolean(),
-    ielts: Yup.boolean(),
-    toefl: Yup.boolean(),
-  }),
+    .min(150000, 'Minimum 1L')
+    .max(15000000, 'Maximum 1.5 Cr'),
+  loanType: Yup.string().required('Please select a loan type'),
+  country: Yup.string().required("Required"),
+  countryCode: Yup.string().required("Required"),
 });
 
-const EducationLoanForm: React.FC = () => {
-  // Initial form values
-  const initialValues = {
-    loanType: '',
-    fullName: '',
-    mobileNumber: '',
-    email: '',
-    hasAdmissionLetter: '',
-    targetCountry: '',
-    courseYear: '',
-    courseLevel: '',
-    loanAmount: '',
-    tests: {
-      gre: false,
-      gmat: false,
-      ielts: false,
-      toefl: false,
+const ClaimFormAdsDialog = ({
+  isShow,
+  onClose,
+  prize,
+  leadBySource,
+  onClickName,
+  selectedBank,
+}: ClaimFormDialogProps) => {
+  const [open, setOpen] = useState(false);
+  const [contactForm, { isLoading }] = useContactFormMutation();
+  const router = useRouter();
+  const [mobileVerified, setMobileVerified] = useState<boolean>(false);
+  const [otpUniqueId, setOtpUniqueId] = useState('');
+  const [otp, setOtp] = React.useState('');
+  const [otpLoading, setOtpLoading] = useState(false);
+  const [otpTimer, setOtpTimer] = useState<number>(60);
+  const [otpTimerStart, setOtpTimerStart] = useState(false);
+  const [unverifiedContactForm] = useUnverifiedContactFormMutation();
+
+  useEffect(() => {
+    const searchParams = new URLSearchParams(window.location.search);
+
+    if (open) {
+      searchParams.set("contact", "true");
+    } else {
+      searchParams.delete("contact");
+    }
+    const path = window.location.pathname.endsWith("/") && window.location.pathname !== "/"
+      ? window.location.pathname.slice(0, -1)
+      : window.location.pathname;
+
+    const newUrl = path + (searchParams.toString() ? `?${searchParams.toString()}` : "");
+
+    router.replace(newUrl, { scroll: false });
+  }, [open]);
+
+  useEffect(() => {
+    setOpen(isShow || false);
+  }, [isShow]);
+
+  useEffect(() => {
+    let timer: NodeJS.Timeout;
+    if (otpTimerStart) {
+      setOtpTimer(60);
+      timer = setInterval(() => {
+        setOtpTimer((prev) => {
+          if (prev <= 1) {
+            clearInterval(timer);
+            setOtpTimerStart(false);
+            return 0;
+          }
+          return prev - 1;
+        });
+      }, 1000);
+    }
+    return () => clearInterval(timer);
+  }, [otpTimerStart]);
+
+  const handleClose = (formSubmitted: boolean = false) => {
+    setMobileVerified(false);
+    setOtp('');
+    setOtpTimer(60);
+    setOtpTimerStart(false);
+    setOtpUniqueId('');
+    setOpen(false);
+    onClose(formSubmitted);
+  };
+
+  const formikPersonal = useFormik({
+    initialValues: {
+      name: "",
+      email: "",
+      phoneNumber: "",
+      loanType: "",
+      loanAmount: 150000,
+      onClickName: '',
     },
-  };
+    validationSchema: validationSchemaPersonal,
+    onSubmit: async (values, { resetForm }) => {
+      setOtpLoading(true);
+      if (!mobileVerified) {
+        await unverifiedContactForm({
+          name: values.name,
+          number: `${values.phoneNumber}`,
+          email: values.email,
+          loanAmount: values.loanAmount.toString(),
+          loanType: values.loanType,
+          leadBySource,
+          price: prize,
+          onClickName,
+        });
 
-  // Handle form submission
-  const handleSubmit = (values: typeof initialValues) => {
+        sendOtp(values.phoneNumber);
+      } else {
+        const options = {
+          method: 'POST',
+          headers: {
+            clientId: 'QUY9MNQMOF4SFSU85ZGX84A170ZO17TQ',
+            clientSecret: 'f5p05lr9gv32m000oyxsmke7j3024lkd',
+            'Content-Type': 'application/json',
+          },
+          body: `{"requestId":"${otpUniqueId}","otp":"${otp}"}`,
+        };
 
-  };
+        fetch('https://auth.otpless.app/auth/v1/verify/otp', options)
+          .then(async (response) => {
+            if (!response.ok) {
+              throw new Error('Network response was not ok');
+            }
+            console.log(response);
+            setOtpLoading(false);
+            try {
+              await contactForm({
+                name: values.name,
+                number: `${values.phoneNumber}`,
+                email: values.email,
+                loanAmount: values.loanAmount.toString(),
+                loanType: values.loanType,
+                leadBySource,
+                price: prize,
+                onClickName,
+              }).unwrap();
+              localStorage.setItem("leadForm", JSON.stringify({
+                name: values.name,
+                number: `${values.phoneNumber}`,
+                email: values.email,
+                loanAmount: values.loanAmount.toString(),
+                loanType: values.loanType,
+                leadBySource,
+                price: prize,
+                onClickName,
+              }));
+              toast.success("Submit successfully!", {
+                style: { marginTop: "80px" },
+              });
+              handleClose(true);
+              resetForm();
+              window.open('/success', '_blank');
+            } catch (error: any) {
+              if (error?.status === 409) {
+                localStorage.setItem("leadForm", JSON.stringify({
+                  name: values.name,
+                  number: `${values.phoneNumber}`,
+                  email: values.email,
+                  loanAmount: values.loanAmount.toString(),
+                  loanType: values.loanType,
+                  leadBySource,
+                  price: prize,
+                  onClickName,
+                }));
+                router.push("/success");
+              } else {
+                toast.error("Failed to submit the form.", {
+                  style: { marginTop: "80px" },
+                });
+              }
+            }
+          })
+          .catch(err => {
+            console.error(err);
+            setOtpLoading(false);
+            toast.error('OTP Verify Failed!', {
+              style: { marginTop: "80px" },
+            });
+          });
+      }
+    },
+  });
 
   const formatLoanAmount = (value: number): string => {
     if (value >= 10000000) {
-      // For amounts >= 1 Cr, show as 1.1 Cr, 1.2 Cr, etc.
       return `${(value / 10000000).toFixed(1)} Cr`;
     }
-    // For amounts < 1 Cr, show in lakhs (e.g., 1,00,000)
     return new Intl.NumberFormat('en-IN', {
       style: 'currency',
       currency: 'INR',
@@ -93,7 +278,6 @@ const EducationLoanForm: React.FC = () => {
       .replace('₹', '');
   };
 
-  // Helper function to convert number to words (e.g., 100000 to "One Lakh")
   const numberToWords = (value: number): string => {
     if (value >= 10000000) {
       return `${(value / 10000000).toFixed(1)} Crore`;
@@ -125,354 +309,289 @@ const EducationLoanForm: React.FC = () => {
     }
   };
 
+  const popularCountries = [
+    { code: "US", name: "United States" },
+    { code: "CA", name: "Canada" },
+    { code: "GB", name: "United Kingdom" },
+    { code: "AU", name: "Australia" },
+    { code: "DE", name: "Germany" },
+    { code: "FR", name: "France" },
+    { code: "JP", name: "Japan" },
+    { code: "IRE", name: "Ireland" },
+    { code: "OTH", name: "Others" },
+  ];
+
+  const sendOtp = (phoneNumber: any) => {
+    const optionsSentOtp = {
+      method: 'POST',
+      headers: {
+        clientId: 'QUY9MNQMOF4SFSU85ZGX84A170ZO17TQ',
+        clientSecret: 'f5p05lr9gv32m000oyxsmke7j3024lkd',
+        'Content-Type': 'application/json',
+      },
+      body: `{"phoneNumber":"+91${phoneNumber}","expiry":60,"otpLength":4,"channels":["SMS"],"metadata":{"key1":"Data1","key2":"Data2"}}`,
+    };
+
+    fetch('https://auth.otpless.app/auth/v1/initiate/otp', optionsSentOtp)
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error('Network response was not ok');
+        }
+        return response.json();
+      })
+      .then((data) => {
+        console.log(data);
+        setOtpUniqueId(data.requestId);
+        setOtpLoading(false);
+        setOtpTimerStart(true);
+        setMobileVerified(true);
+        toast.success('OTP Sent!', {
+          style: { marginTop: "80px" },
+        });
+      })
+      .catch(err => {
+        console.error(err);
+        setOtpLoading(false);
+        toast.error('OTP Failed!', {
+          style: { marginTop: "80px" },
+        });
+      });
+  };
+
+  const resendOtp = (phoneNumber: any) => {
+    setOtpLoading(true);
+    setOtpTimerStart(true);
+    sendOtp(phoneNumber);
+  };
+
+  const listItems: any[] = ["Compare 15+ Lenders", "Lowest Interest Rates", "Hassle Free Process", "Free of Cost Services"];
+
+  // Get the submit button color based on the selected bank
+  const submitButtonColor = selectedBank && bankColors[selectedBank.name] ? bankColors[selectedBank.name] : '#4479CE';
+
   return (
-    <div className="xl:w-[790px] lg:w-[550px] w-full p-6 bg-white rounded-lg shadow-lg">
-      <Formik
-        initialValues={initialValues}
-        validationSchema={validationSchema}
-        onSubmit={handleSubmit}
-      >
-        {({ values, setFieldValue, errors, touched }) => (
-          <Form>
-            {/* Basic Details Section */}
-            <div className="mb-8">
-              <h2 className="lg:text-2xl md:text-xl text-sm font-bold text-[#3a3a3a] underline mb-2">Basic Details</h2>
-              <p className="lg:text-xl md:text-base text-sm  font-semibold my-6">
-                Fill in the details below & we’ll find the best education loan for you
-              </p>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-9">
-                {/* Loan Type */}
-                <FormControl fullWidth error={touched.loanType && !!errors.loanType}>
-                <label htmlFor="email" className="block md:text-sm text-xs font-medium text-gray-700 mb-1">
-    Loan Type <span className='text-red-600'>*</span>
-  </label>
-                  <Field
-                    as={Select}
-                    labelId="loan-type-label"
-                    name="loanType"
-                   placefolder="Select Loan Type"
-                    onChange={(e: any) => setFieldValue('loanType', e.target.value)}
-                    value={values.loanType}
-                    className='!rounded-xl'
-                  >
-                    <MenuItem value="">Select Loan Type</MenuItem>
-                    <MenuItem value="secured">Secured Loan</MenuItem>
-                    <MenuItem value="unsecured">Unsecured Loan</MenuItem>
-                    <MenuItem value="no-coapplicant">Without Co-applicant & Without Collateral</MenuItem>
-                  </Field>
-                  <ErrorMessage
-                    name="loanType"
-                    component="div"
-                    className="text-red-500 text-sm mt-1"
-                  />
-                </FormControl>
-
-                {/* Full Name */}
-                <div>
-                  <label htmlFor="name" className="block md:text-sm text-xs font-medium text-gray-700 mb-1">
-                    Full Name <span className='text-red-600'>*</span>
-                  </label>
-                  <Field
-                    as={TextField}
-                    placefolder="What do we Call you?"
-                    name="fullName"
-                    fullWidth
-                    error={touched.fullName && !!errors.fullName}
-                    helperText={<ErrorMessage name="fullName" />}
-                    className="!rounded-[12px]" // Tailwind for 12px border radius
-                    InputProps={{
-                      sx: { borderRadius: "12px" }, // MUI inline style for rounded input
-                    }}
+    <Dialog open={open} onClose={() => handleClose(false)} fullWidth maxWidth={!mobileVerified ? "md" : "xs"} className="mt-10">
+      {otpLoading ? (
+        <div className='mt-10 fixed right-0 top-0 left-0 bottom-0 flex justify-center items-center'>
+          <Image src={LoadingGif} alt='loading-gif' className='' />
+        </div>
+      ) : (
+        <form onSubmit={formikPersonal.handleSubmit}>
+          {!mobileVerified ? (
+            <div className="flex flex-col sm:flex-row items-start justify-center md:px-6 p-0 md:py-4 lg:py-8">
+              <div className='absolute md:right-2 lg:right-4 right-1 top-1 md:top-2' onClick={() => handleClose(false)}>
+                <CloseIcon className='text-black md:text-white cursor-pointer hover:scale-125' />
+              </div>
+              <div className='lg:px-8 hidden md:block text-start'>
+                <div className='p-3 shadow-[0px_4px_32px_0px_#4479CE4D]'>
+                  {/* Use the custom SVG based on the selected bank */}
+                  <Image
+                    src={
+                      selectedBank && customSvgMapping[selectedBank.name]
+                        ? customSvgMapping[selectedBank.name]
+                        : '/icons/custom-logo.svg' // Fallback SVG
+                    }
+                    alt={selectedBank ? `${selectedBank.name}-custom-logo` : 'custom-logo'}
+                    width={160}
+                    height={64}
                   />
                 </div>
-
-                {/* Mobile Number */}
-                <div>
-                  <label htmlFor="mobile-number" className="block md:text-sm text-xs font-medium text-gray-700 mb-1">
-                    Mobile Number 
-                  </label>
-                  <Field
-                    as={TextField}
-                    placefolder="Mobile Number *"
-                    name="mobileNumber"
-                    fullWidth
-                    type="tel"
-                    error={touched.mobileNumber && !!errors.mobileNumber}
-                    helperText={<ErrorMessage name="mobileNumber" />}
-                    className="!rounded-[12px]" // Tailwind for 12px border radius
-                    InputProps={{
-                      sx: { borderRadius: "12px" }, // MUI inline style for rounded input
-                    }}
-                  />
+                <div className='text-lg sm:text-3xl font-semibold py-4 sm:py-8'>
+                  Why <span className='text-gradient'>EpiCred?</span>
                 </div>
+                <ul className="flex flex-col gap-2 text-xl">
+                  {listItems.map((item, index) => (
+                    <li key={index} className="flex items-center gap-2">
+                      <Image
+                        src="/refer-earn/check-box.png"
+                        alt="check-box"
+                        width={18}
+                        height={18}
+                      />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <p className='text-xs sm:text-xl text-justify py-4 sm:pt-24'>
+                  Need Quick Loan Assistance? Chat With Our Experts on
+                </p>
+              </div>
+              <div className="p-6 px-4 md:rounded-lg w-full lg:w-[600px] md:scale-95 shadow-[0px_4px_32px_0px_#4479CE4D]">
+                <div className="text-2xl font-bold mb-4 text-center">Start Your Journey Now</div>
 
-                {/* Email */}
-                <div>
-                  <label htmlFor="email" className="block md:text-sm text-xs font-medium text-gray-700 mb-1">
-                    Email <span className='text-red-600'>*</span>
+                <div className="mb-2">
+                  <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
+                    Full Name
                   </label>
-                  <Field
-                    as={TextField}
-                    placefolder="type your email"
-                    name="email"
-                    fullWidth
-                    type="email"
-                    error={touched.email && !!errors.email}
-                    helperText={<ErrorMessage name="email" />}
-                    className="!rounded-[12px]" // Tailwind for 12px border radius
-                    InputProps={{
-                      sx: { borderRadius: "12px" }, // MUI inline style for rounded input
-                    }}
+                  <input
+                    id="name"
+                    name="name"
+                    type="text"
+                    className="w-full p-2 border border-gray-300 rounded-lg"
+                    value={formikPersonal.values.name}
+                    onChange={formikPersonal.handleChange}
                   />
+                  {formikPersonal.touched.name && formikPersonal.errors.name && (
+                    <p className="text-sm text-red-500 mt-1">{formikPersonal.errors.name}</p>
+                  )}
                 </div>
-              </div>
-            </div>
-
-            {/* Additional Details Section */}
-            <div className="mb-8">
-              <h2 className="lg:text-2xl md:text-xl text-sm font-bold text-[#3a3a3a] underline my-6">Additional Details</h2>
-              <p className="lg:text-xl md:text-base text-sm font-semibold my-6">
-                Tell us more about the education you want to finance
-              </p>
-
-              {/* Have you received an offer letter? */}
-              <div className="mb-6 flex flex-col md:flex-row items-start justify-between">
-                <FormLabel component="legend" className="text-gray-800 font-medium">
-                  Have you received an offer letter from the university? <span className='text-red-600'>*</span>
-                </FormLabel>
-                <RadioGroup
-                  row
-                  name="hasAdmissionLetter"
-                  value={values.hasAdmissionLetter}
-                  onChange={(e) => setFieldValue('hasAdmissionLetter', e.target.value)}
-                >
-                  <FormControlLabel value="yes" control={<Radio />} label="Yes" />
-                  <FormControlLabel value="no" control={<Radio />} label="No" />
-                </RadioGroup>
-                <ErrorMessage
-                  name="hasAdmissionLetter"
-                  component="div"
-                  className="text-red-500 text-sm mt-1"
-                />
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {/* Target Country */}
-                <FormControl fullWidth error={touched.targetCountry && !!errors.targetCountry}>
-                <label htmlFor="target-country" className="block md:text-sm text-xs font-medium text-gray-700 mb-1">
-                Target Country <span className='text-red-600'>*</span>
-  </label>
-                 
-                  <Field
-                    as={Select}
-                    labelId="target-country-label"
-                    name="targetCountry"
-                    placeholder="Target Country *"
-                    onChange={(e: any) => setFieldValue('targetCountry', e.target.value)}
-                    value={values.targetCountry}
-                    className='!rounded-xl'
-                  >
-                    <MenuItem value="">Select Country</MenuItem>
-                    <MenuItem value="usa">USA</MenuItem>
-                    <MenuItem value="canada">Canada</MenuItem>
-                    <MenuItem value="uk">UK</MenuItem>
-                    <MenuItem value="australia">Australia</MenuItem>
-                    <MenuItem value="ireland">Ireland</MenuItem>
-                    <MenuItem value="germany">Germany</MenuItem>
-                    <MenuItem value="france">France</MenuItem>
-                    <MenuItem value="japan">Japan</MenuItem>
-                    <MenuItem value="other">Other</MenuItem>
-                  </Field>
-                  <ErrorMessage
-                    name="targetCountry"
-                    component="div"
-                    className="text-red-500 text-sm mt-1"
-                  />
-                </FormControl>
-
-                {/* Tentative Course Year */}
-                <FormControl fullWidth error={touched.courseYear && !!errors.courseYear}>
-                <label htmlFor="tentative-course" className="block md:text-sm text-xs font-medium text-gray-700 mb-1">
-                Tentative Course Year <span className='text-red-600'>*</span>
-  </label>
-                 
-                  <Field
-                    as={Select}
-                    labelId="course-year-label"
-                    name="courseYear"
-                    label="Tentative Course Year *"
-                    onChange={(e: any) => setFieldValue('courseYear', e.target.value)}
-                    value={values.courseYear}
-                    className='!rounded-xl'
-                  >
-                    <MenuItem value="">Select Year</MenuItem>
-                    <MenuItem value="2023">2023</MenuItem>
-                    <MenuItem value="2024">2024</MenuItem>
-                    <MenuItem value="2025">2025</MenuItem>
-                    <MenuItem value="2026">2026</MenuItem>
-                  </Field>
-                  <ErrorMessage
-                    name="courseYear"
-                    component="div"
-                    className="text-red-500 text-sm mt-1"
-                  />
-                </FormControl>
-              </div>
-
-              {/* Target Course Level */}
-              <div className="mt-6">
-                <FormLabel component="legend" className="text-gray-800 font-medium md:text-sm text-xs">
-                  Target Course Level <span className='text-red-600'>*</span>
-                </FormLabel>
-                <RadioGroup
-                  row
-                  name="courseLevel"
-                  value={values.courseLevel}
-                  onChange={(e) => setFieldValue('courseLevel', e.target.value)}
-                >
-                  <FormControlLabel value="ug" control={<Radio />} label="UG" />
-                  <FormControlLabel value="pg" control={<Radio />} label="PG" />
-                  <FormControlLabel value="doctorate" control={<Radio />} label="Doctorate" />
-                  <FormControlLabel value="ug-diploma" control={<Radio />} label="UG Diploma" />
-                  <FormControlLabel value="pg-diploma" control={<Radio />} label="PG Diploma" />
-                  <FormControlLabel value="certificate" control={<Radio />} label="Certificate & Others" />
-                </RadioGroup>
-                <ErrorMessage
-                  name="courseLevel"
-                  component="div"
-                  className="text-red-500 text-sm mt-1"
-                />
-              </div>
-
-              {/* Required Loan Amount */}
-              <div className="mt-6">
-                <FormLabel component="legend" className="text-gray-800 font-medium md:text-sm text-xs">
-                  Required Loan Amount (INR) <span className='text-red-600'>*</span>
-                </FormLabel>
-                <Field name="loanAmount">
-                  {({ field, form }: any) => (
-                    <Slider
-                      {...field}
-                      min={100000} // Minimum 1.5L
-                      max={15000000} // Maximum 1.5 Cr
-                      step={100000} // Step by 1 Lakh
-                      value={field.value || 150000}
-                      onChange={(event, newValue) => {
-                        form.setFieldValue('loanAmount', newValue);
-                      }}
-                      valueLabelDisplay="auto"
-                      valueLabelFormat={(value) => formatLoanAmount(value)}
-                      sx={{
-                        color: '#4975EE', // Track color
-                        '& .MuiSlider-thumb': {
-                          backgroundColor: '#DA00FF', // Thumb (button) color
-                        },
-                        '& .MuiSlider-rail': {
-                          backgroundColor: '#d3d3d3', // Rail (background) color
-                        },
+                <div className="mb-2 flex flex-col gap-2">
+                  <div>
+                    <label htmlFor="phoneNumber" className="block text-sm font-medium text-gray-700 mb-1">
+                      Mobile number
+                    </label>
+                    <input
+                      disabled={mobileVerified}
+                      id="phoneNumber"
+                      name="phoneNumber"
+                      type="text"
+                      className="w-full p-2 border border-gray-300 rounded-lg"
+                      value={formikPersonal.values.phoneNumber}
+                      onChange={(e) => {
+                        let value = e.target.value.replace(/^\+91|^0/, '');
+                        formikPersonal.setFieldValue("phoneNumber", value);
                       }}
                     />
-                  )}
-                </Field>
-                <div className="text-gray-800 md:text-sm text-xs mt-2">
-                  {values.loanAmount ? (
-                    <>
-                      <span className="font-medium">{formatLoanAmount(values.loanAmount)}</span> (
-                      {numberToWords(values.loanAmount)})
-                    </>
-                  ) : (
-                    'Select an amount'
+                    {formikPersonal.touched.phoneNumber && formikPersonal.errors.phoneNumber && (
+                      <p className="text-sm text-red-500 mt-1">{formikPersonal.errors.phoneNumber}</p>
+                    )}
+                  </div>
+                </div>
+                <div className="mb-2">
+                  <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
+                    Email
+                  </label>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    className="w-full p-2 border border-gray-300 rounded-lg"
+                    value={formikPersonal.values.email}
+                    onChange={formikPersonal.handleChange}
+                  />
+                  {formikPersonal.touched.email && formikPersonal.errors.email && (
+                    <p className="text-sm text-red-500 mt-1">{formikPersonal.errors.email}</p>
                   )}
                 </div>
-                <ErrorMessage
-                  name="loanAmount"
-                  component="div"
-                  className="text-red-500 md:text-sm text-xs mt-1"
-                />
-                {(!touched.loanAmount || !errors.loanAmount) && (
-                  <div className="text-gray-500 text-sm mt-1">
-                    Minimum 1L and Maximum 1.5 Cr
+                <div className="mt-6">
+                  <FormLabel component="legend" className="text-gray-800 font-medium md:text-sm text-xs">
+                    Required Loan Amount (INR) <span className="text-red-600">*</span>
+                  </FormLabel>
+                  <Slider
+                    name="loanAmount"
+                    min={100000}
+                    max={15000000}
+                    step={100000}
+                    value={formikPersonal.values.loanAmount}
+                    onChange={(event, newValue) => {
+                      formikPersonal.setFieldValue('loanAmount', newValue);
+                    }}
+                    valueLabelDisplay="auto"
+                    valueLabelFormat={(value) => formatLoanAmount(value)}
+                    sx={{
+                      color: '#4975EE',
+                      '& .MuiSlider-thumb': {
+                        backgroundColor: '#DA00FF',
+                      },
+                      '& .MuiSlider-rail': {
+                        backgroundColor: '#d3d3d3',
+                      },
+                    }}
+                  />
+                  <div className="text-gray-800 md:text-sm text-xs mt-2">
+                    {formikPersonal.values.loanAmount ? (
+                      <>
+                        <span className="font-medium">{formatLoanAmount(formikPersonal.values.loanAmount)}</span> (
+                        {numberToWords(formikPersonal.values.loanAmount)})
+                      </>
+                    ) : (
+                      'Select an amount'
+                    )}
                   </div>
+                  {formikPersonal.touched.loanAmount && formikPersonal.errors.loanAmount && (
+                    <p className="text-red-500 md:text-sm text-xs mt-1">{formikPersonal.errors.loanAmount}</p>
+                  )}
+                  {(!formikPersonal.touched.loanAmount || !formikPersonal.errors.loanAmount) && (
+                    <div className="text-gray-500 text-sm mt-1">
+                      Minimum 1L and Maximum 1.5 Cr
+                    </div>
+                  )}
+                </div>
+                {/* Loan Type Radio Buttons */}
+                <div className="mt-6">
+                  <FormLabel component="legend" className="text-gray-800 font-medium text-xs md:text-sm">
+                    Select Your Loan Type <span className="text-red-600">*</span>
+                  </FormLabel>
+                  <RadioGroup
+                    row
+                    name="loanType"
+                    value={formikPersonal.values.loanType}
+                    onChange={formikPersonal.handleChange}
+                    className="flex flex-row items-center gap-2"
+                  >
+                    <FormControlLabel
+                      value="abroad"
+                      control={<Radio size="small" />}
+                      label={<span className="text-[12px]">Abroad Education Loan</span>}
+                      className="text-xs"
+                    />
+                    <FormControlLabel
+                      value="domestic"
+                      control={<Radio size="small" />}
+                      label={<span className="text-[12px]">Domestic Education Loan</span>}
+                      className="text-xs"
+                    />
+                  </RadioGroup>
+                  {formikPersonal.touched.loanType && formikPersonal.errors.loanType && (
+                    <p className="text-red-500 md:text-sm text-xs mt-1">{formikPersonal.errors.loanType}</p>
+                  )}
+                </div>
+                <div className="w-full pt-2">
+                  <button
+                    type="submit"
+                    className={`font-bold text-white py-2 w-full rounded-lg`}
+                    style={{ backgroundColor: submitButtonColor }}
+                  >
+                    Submit
+                  </button>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div className='p-4 sm:p-6 w-full flex flex-col gap-6'>
+              <div className='absolute right-2 top-2 border rounded-lg' onClick={() => handleClose(false)}>
+                <CloseIcon className='text-black cursor-pointer hover:scale-125' />
+              </div>
+              <div className='flex flex-col gap-2'>
+                <p className='text-xl md:text-3xl text-[#525252]'>Verify your mobile number</p>
+                <div className='text-xs md:text-base'>
+                  Enter the OTP sent to <span className='text-[#4479CE]'>{formikPersonal.values.phoneNumber}</span>
+                </div>
+              </div>
+              <div className='mx-auto'>
+                <OTP separator={<span>-</span>} value={otp} onChange={setOtp} length={4} />
+              </div>
+              <button
+                type="submit"
+                disabled={otp.length !== 4}
+                className={`font-bold text-white py-2 w-full rounded-lg ${otp.length !== 4 ? 'bg-slate-400' : ''}`}
+                style={{ backgroundColor: otp.length !== 4 ? undefined : submitButtonColor }}
+              >
+                Verify
+              </button>
+              <div className='text-center text-xs md:text-base'>
+                {otpTimer > 0 ? `Resend OTP in (${otpTimer} sec)` : (
+                  <button className='underline text-blue-600' type='button' onClick={() => resendOtp(formikPersonal.values.phoneNumber)}>
+                    Resend OTP
+                  </button>
                 )}
               </div>
-
-              {/* Tests Taken */}
-              <div className="mt-6">
-                <FormLabel component="legend" className="text-gray-800 font-medium md:text-sm text-xs">
-                  Please mention the test(s) you have taken
-                </FormLabel>
-                <div className="flex flex-col gap-2">
-                  <FormControlLabel
-                    control={
-                      <Field
-                        as={Checkbox}
-                        name="tests.gre"
-                        checked={values.tests.gre}
-                        onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                          setFieldValue('tests.gre', e.target.checked)
-                        }
-                      />
-                    }
-                    label="GRE"
-                  />
-                  <FormControlLabel
-                    control={
-                      <Field
-                        as={Checkbox}
-                        name="tests.gmat"
-                        checked={values.tests.gmat}
-                        onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                          setFieldValue('tests.gmat', e.target.checked)
-                        }
-                      />
-                    }
-                    label="GMAT"
-                  />
-                  <FormControlLabel
-                    control={
-                      <Field
-                        as={Checkbox}
-                        name="tests.ielts"
-                        checked={values.tests.ielts}
-                        onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                          setFieldValue('tests.ielts', e.target.checked)
-                        }
-                      />
-                    }
-                    label="IELTS"
-                  />
-                  <FormControlLabel
-                    control={
-                      <Field
-                        as={Checkbox}
-                        name="tests.toefl"
-                        checked={values.tests.toefl}
-                        onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                          setFieldValue('tests.toefl', e.target.checked)
-                        }
-                      />
-                    }
-                    label="TOEFL"
-                  />
-                </div>
-              </div>
             </div>
-
-            {/* Submit Button */}
-            <div className="text-center">
-              <button
-                type='submit'
-                className="shin bg-custom-effect p-2 w-[160px] sm:w-full rounded-lg text-white font-bold hover:scale-105 transition-custom"
-              >
-                Submit
-              </button>
-            </div>
-          </Form>
-        )}
-      </Formik>
-    </div>
+          )}
+        </form>
+      )}
+    </Dialog>
   );
 };
 
-export default EducationLoanForm;
+export default ClaimFormAdsDialog;

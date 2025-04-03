@@ -8,7 +8,7 @@ const LandingPage = () => {
       <div className='flex lg:flex-row flex-col justify-center lg:items-start items-center py-12 xl:px-24 lg:px-12 md:px-7 px-5 gap-20'>
       <div className='flex flex-col justify-center items-center gap-4'>
         <p className='xl:text-4xl md:text-3xl text-xl text-[#02347D] font-bold'>Secure the Best Education Loan for Study Abroad Journey</p>
-        <div className='flex lg:flex-col md:flex-row  flex-col lg:gap-12 gap-5 mt-9'>
+        <div className='flex lg:flex-col md:flex-row  flex-col lg:gap-12 gap-5 mt-9 items-center'>
         <Image src='/icons/ad-page.svg' alt="ad-page" width={220} height={200} className='hidden md:block' />
             <div className='flex gap-4 items-center'>
             <Image src='/icons/loan-offer.svg' alt="ad-page" width={64} height={64} className='hidden md:block'/>

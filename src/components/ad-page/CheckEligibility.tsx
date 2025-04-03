@@ -1,20 +1,25 @@
-import React from 'react'
+import React from "react";
 
 const CheckEligibility = () => {
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" }); // Smooth scroll to top
+  };
+
   return (
-    <div className='w-full bg-[#001E4B] my-12'>
-        <div className='flex flex-col md:flex-row justify-between md:gap-0 gap-8 items-center p-8'>
-        <p className='lg:text-4xl md:text-xl text-sm text-white font-bold'>Find the loan options available for you</p>
+    <div className="w-full bg-[#001E4B] my-12">
+      <div className="flex flex-col md:flex-row justify-between md:gap-0 gap-8 items-center p-8">
+        <p className="lg:text-4xl md:text-xl text-sm text-white font-bold">
+          Find the loan options available for you
+        </p>
         <button
-            className=" bg-white p-2 w-[160px] sm:w-[180px] rounded-lg text-[#DA00FF] font-bold hover:scale-105 transition-custom"
-          >
-           Check Eligibility
-          </button>
-        </div>
+          onClick={scrollToTop} // Added scroll to top
+          className="bg-white p-2 w-[160px] sm:w-[180px] rounded-lg text-[#DA00FF] font-bold hover:scale-105 transition-custom"
+        >
+          Check Eligibility
+        </button>
+      </div>
     </div>
-  )
-}
+  );
+};
 
-export default CheckEligibility
-
-      
+export default CheckEligibility;

@@ -71,7 +71,7 @@ export default function Spiral() {
     );
 
     return (
-        <div className="spiral-container h-[200vh] " ref={containerRef}>
+        <div className="spiral-container h-[230vh] " ref={containerRef}>
             <div className="">
                 <div className="spiral-wrapper">
                     <div className="spiral-item">

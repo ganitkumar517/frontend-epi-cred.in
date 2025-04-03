@@ -23,6 +23,8 @@ import CloseIcon from '@mui/icons-material/Close';
 import { useRouter } from 'next/navigation';
 import OTP from '@/constants/OtpInput';
 import LoadingGif from '../../../public/icons/loading.gif';
+import LocalPhoneIcon from '@mui/icons-material/LocalPhone';
+import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 
 type ClaimFormDialogProps = {
   isShow: boolean;
@@ -92,14 +94,11 @@ const validationSchemaPersonal = Yup.object({
     .min(150000, 'Minimum 1L')
     .max(15000000, 'Maximum 1.5 Cr'),
   loanType: Yup.string().required('Please select a loan type'),
-  country: Yup.string().required("Required"),
-  countryCode: Yup.string().required("Required"),
 });
 
 const ClaimFormAdsDialog = ({
   isShow,
   onClose,
-  prize,
   leadBySource,
   onClickName,
   selectedBank,
@@ -183,8 +182,8 @@ const ClaimFormAdsDialog = ({
           email: values.email,
           loanAmount: values.loanAmount.toString(),
           loanType: values.loanType,
-          leadBySource,
-          price: prize,
+          websiteUrl: leadBySource,
+          
           onClickName,
         });
 
@@ -214,8 +213,8 @@ const ClaimFormAdsDialog = ({
                 email: values.email,
                 loanAmount: values.loanAmount.toString(),
                 loanType: values.loanType,
-                leadBySource,
-                price: prize,
+                websiteUrl: leadBySource,
+               
                 onClickName,
               }).unwrap();
               localStorage.setItem("leadForm", JSON.stringify({
@@ -224,8 +223,7 @@ const ClaimFormAdsDialog = ({
                 email: values.email,
                 loanAmount: values.loanAmount.toString(),
                 loanType: values.loanType,
-                leadBySource,
-                price: prize,
+                websiteUrl: leadBySource,
                 onClickName,
               }));
               toast.success("Submit successfully!", {
@@ -242,8 +240,7 @@ const ClaimFormAdsDialog = ({
                   email: values.email,
                   loanAmount: values.loanAmount.toString(),
                   loanType: values.loanType,
-                  leadBySource,
-                  price: prize,
+                  websiteUrl: leadBySource,
                   onClickName,
                 }));
                 router.push("/success");
@@ -378,12 +375,12 @@ const ClaimFormAdsDialog = ({
       ) : (
         <form onSubmit={formikPersonal.handleSubmit}>
           {!mobileVerified ? (
-            <div className="flex flex-col sm:flex-row items-start justify-center md:px-6 p-0 md:py-4 lg:py-8">
+            <div className="flex flex-col sm:flex-row items-start justify-center md:px-3 p-0 md:py-4 lg:py-8">
               <div className='absolute md:right-2 lg:right-4 right-1 top-1 md:top-2' onClick={() => handleClose(false)}>
                 <CloseIcon className='text-black md:text-white cursor-pointer hover:scale-125' />
               </div>
-              <div className='lg:px-8 hidden md:block text-start'>
-                <div className='p-3 shadow-[0px_4px_32px_0px_#4479CE4D]'>
+              <div className='lg:px-6  hidden md:block text-start'>
+                <div className='p-3 w-[200px] rounded-lg flex flex-col justify-center items-center shadow-[0px_4px_32px_0px_#4479CE4D]'>
                   {/* Use the custom SVG based on the selected bank */}
                   <Image
                     src={
@@ -412,12 +409,23 @@ const ClaimFormAdsDialog = ({
                     </li>
                   ))}
                 </ul>
-                <p className='text-xs sm:text-xl text-justify py-4 sm:pt-24'>
+                <p className='text-xs sm:text-sm text-justify py-4 sm:pt-24 '>
                   Need Quick Loan Assistance? Chat With Our Experts on
                 </p>
+                <div className='flex gap-2 justify-between'>
+                  <div className='flex gap-1'>
+                    <LocalPhoneIcon className='text-blue-400'/>
+                    <p className='text-xl font-bold'>8130478386</p>
+                  </div>
+                  <div className='flex gap-1'>
+                    <WhatsAppIcon className='text-green-500'/>
+                    <p className='text-xl font-bold'>8968839609</p>
+                  </div>
+                </div>
               </div>
-              <div className="p-6 px-4 md:rounded-lg w-full lg:w-[600px] md:scale-95 shadow-[0px_4px_32px_0px_#4479CE4D]">
-                <div className="text-2xl font-bold mb-4 text-center">Start Your Journey Now</div>
+              <div className="p-6 px-4 md:rounded-lg w-full lg:w-[450px] md:scale-95 shadow-[0px_4px_32px_0px_#4479CE4D]">
+                <div className="text-2xl font-bold mb-2 text-center">Start Your Journey Now</div>
+                <p className='text-xs text-[rgba(0,0,0,0.60)] text-center '>Help us with few details</p>
 
                 <div className="mb-2">
                   <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
@@ -518,7 +526,7 @@ const ClaimFormAdsDialog = ({
                   )}
                 </div>
                 {/* Loan Type Radio Buttons */}
-                <div className="mt-6">
+                <div className="mt-2">
                   <FormLabel component="legend" className="text-gray-800 font-medium text-xs md:text-sm">
                     Select Your Loan Type <span className="text-red-600">*</span>
                   </FormLabel>

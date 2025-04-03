@@ -79,8 +79,8 @@ export default function BankLenders() {
                     onClose={handleFormClose}
                     prize={"Banks Lenders"}
                     leadBySource={typeof window !== "undefined" ? window.location.href : "fallback-url"}
-                    onClickName="Education loan Ads"
-                    selectedBank={selectedBank} // Pass the selected bank to the dialog
+                    onClickName={selectedBank?.name || ''}
+                    selectedBank={selectedBank} 
                 />
             )}
         </div>

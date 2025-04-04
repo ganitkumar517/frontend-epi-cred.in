@@ -184,7 +184,7 @@ const ClaimFormAdsDialog = ({
           loanAmount: values.loanAmount.toString(),
           loanType: values.loanType,
           websiteUrl: leadBySource,
-          
+
           onClickName,
         });
 
@@ -379,7 +379,7 @@ const ClaimFormAdsDialog = ({
           {!mobileVerified ? (
             <div className="flex flex-col sm:flex-row items-start justify-between md:px-3 p-0 md:py-4 lg:py-4">
               <div className='absolute md:right-2 lg:right-4 right-1 top-1 md:top-2' onClick={() => handleClose(false)}>
-                <CloseIcon className='text-black md:text-white cursor-pointer hover:scale-125' />
+               
               </div>
               <div className='lg:px-6 lg:pl-12 md:flex flex-col lg:gap-16 gap-12 pt-4  hidden  text-start'>
                 <div className='p-3 w-[200px] rounded-lg flex flex-col justify-center items-center shadow-[0px_4px_32px_0px_#4479CE4D]'>
@@ -395,101 +395,189 @@ const ClaimFormAdsDialog = ({
                     height={64}
                   />
                 </div>
-                  
+
                 <div className='text-lg sm:text-3xl font-semibold '>
                   Why <span className='text-gradient'>EpiCred?</span>
                 </div>
                 <ul className="flex flex-col gap-2 lg:text-xl text-sm">
                   {listItems.map((item, index) => (
                     <li key={index} className="flex items-center gap-2 font-bold">
-                      <DoneIcon className='text-green-600'/>
+                      <DoneIcon className='text-green-600' />
                       {item}
                     </li>
                   ))}
                 </ul>
-                <img 
-    src="/icons/opacity.svg" 
-    alt="Background" 
-    className="absolute lg:w-[300px] lg:h-[300px] w-[150px] h-[150px] top-1/2 xl:left-[45%] left-[34%] -translate-x-1/2 -translate-y-1/2  object-contain z-10" 
-  />
-  <div>
-                <p className='text-xs lg:text-sm text-justify  '>
-                  Need Quick Loan Assistance? <br className='lg:hidden'/> Chat With Our Experts on
-                </p>
-                <div className='flex flex-col lg:flex-row gap-2 justify-between py-2'>
-                  <div className='flex gap-1 cursor-pointer'  onClick={() => (window.location.href = "tel:+918968839609")}>
-                    <LocalPhoneIcon className='text-blue-400'/>
-                    <p className='lg:text-xl text-sm font-bold'>8130478386</p>
+                <img
+                  src="/icons/opacity.svg"
+                  alt="Background"
+                  className="absolute lg:w-[300px] lg:h-[300px] w-[150px] h-[150px] top-1/2 xl:left-[45%] left-[34%] -translate-x-1/2 -translate-y-1/2  object-contain z-10"
+                />
+                <div>
+                  <p className='text-xs lg:text-sm text-justify  '>
+                    Need Quick Loan Assistance? <br className='lg:hidden' /> Chat With Our Experts on
+                  </p>
+                  <div className='flex flex-col lg:flex-row gap-2 justify-between py-2'>
+                    <div className='flex gap-1 cursor-pointer' onClick={() => (window.location.href = "tel:+918968839609")}>
+                      <LocalPhoneIcon className='text-blue-400' />
+                      <p className='lg:text-xl text-sm font-bold'>8130478386</p>
+                    </div>
+                    <div className='flex gap-1  cursor-pointer' onClick={() => {
+                      window.open(whatsappMessage, '_blank');
+                    }}>
+                      <WhatsAppIcon className='text-green-500' />
+                      <p className='lg:text-xl text-sm font-bold'>8968839609</p>
+                    </div>
                   </div>
-                  <div className='flex gap-1  cursor-pointer' onClick={() => {
-   window.open(whatsappMessage, '_blank');
-  }}>
-                    <WhatsAppIcon className='text-green-500'/>
-                    <p className='lg:text-xl text-sm font-bold'>8968839609</p>
-                  </div>
-                </div>
 
-  </div>
+                </div>
               </div>
               <div className="p-6 z-20 px-4 md:rounded-lg w-full md:w-[350px] lg:w-[450px] lg:scale-95 shadow-[0px_4px_32px_0px_#4479CE4D]">
                 <div className="text-2xl font-bold mb-2 text-center">Start Your Journey Now</div>
                 <p className='text-xs text-[rgba(0,0,0,0.60)] text-center '>Help us with few details</p>
 
-                <div className="mb-2">
-                  <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
-                    Full Name
-                  </label>
-                  <input
+                <div className="my-5 ">
+                  <TextField
+                    label='Full Name'
+                    placeholder='What do we call you?'
                     id="name"
                     name="name"
                     type="text"
-                    className="w-full p-2 border border-gray-300 rounded-lg"
+                    variant="outlined"
+                    fullWidth
+                    InputProps={{
+                      sx: {
+                        height: '48px',
+                        alignItems: 'center', // vertically center placeholder
+                      },
+                    }}
+                    InputLabelProps={{
+                      shrink: true, // forces label to float (so it's not overlapping)
+                      sx: {
+                        fontSize: '0.875rem', // matches text-sm
+                      },
+                    }}
                     value={formikPersonal.values.name}
                     onChange={formikPersonal.handleChange}
+                    error={formikPersonal.touched.name && Boolean(formikPersonal.errors.name)}
+                    helperText={formikPersonal.touched.name && formikPersonal.errors.name}
+                    sx={{
+                      '& .MuiOutlinedInput-root': {
+                        borderRadius: '8px', // Matches rounded-lg (adjust if your rounded-lg is different)
+                        '& fieldset': {
+                          borderColor: '#d1d5db', // Matches border-gray-300
+                        },
+                        '&:hover fieldset': {
+                          borderColor: '#d1d5db', // Keep border color on hover
+                        },
+                        '&.Mui-focused fieldset': {
+                          borderColor: '#d1d5db', // Keep border color on focus (or change to a focus color if desired)
+                        },
+                      },
+                      '& .MuiFormHelperText-root': {
+                        fontSize: '0.875rem', // Matches text-sm (14px)
+                        color: '#ef4444', // Matches text-red-500
+                      },
+                    }}
                   />
-                  {formikPersonal.touched.name && formikPersonal.errors.name && (
-                    <p className="text-sm text-red-500 mt-1">{formikPersonal.errors.name}</p>
-                  )}
                 </div>
-                <div className="mb-2 flex flex-col gap-2">
+                <div className="my-5 flex flex-col gap-2">
                   <div>
-                    <label htmlFor="phoneNumber" className="block text-sm font-medium text-gray-700 mb-1">
-                      Mobile number
-                    </label>
-                    <input
-                      disabled={mobileVerified}
+
+                    <TextField
+                      label="Phone Number"
+                      placeholder="Enter your phone number"
                       id="phoneNumber"
                       name="phoneNumber"
                       type="text"
-                      className="w-full p-2 border border-gray-300 rounded-lg"
+                      InputProps={{
+                        sx: {
+                          height: '48px',
+                          alignItems: 'center', // vertically center placeholder
+                        },
+                      }}
+                      InputLabelProps={{
+                        shrink: true, // forces label to float (so it's not overlapping)
+                        sx: {
+                          fontSize: '0.875rem', // matches text-sm
+                        },
+                      }}
+                      fullWidth
+                      disabled={mobileVerified}
                       value={formikPersonal.values.phoneNumber}
                       onChange={(e) => {
-                        let value = e.target.value.replace(/^\+91|^0/, '');
+                        const value = e.target.value.replace(/^\+91|^0/, '');
                         formikPersonal.setFieldValue("phoneNumber", value);
                       }}
+                      error={formikPersonal.touched.phoneNumber && Boolean(formikPersonal.errors.phoneNumber)}
+                      helperText={formikPersonal.touched.phoneNumber && formikPersonal.errors.phoneNumber}
+                      sx={{
+                        '& .MuiOutlinedInput-root': {
+                          borderRadius: '8px', // Same as rounded-lg
+                          '& fieldset': {
+                            borderColor: '#d1d5db', // Tailwind's border-gray-300
+                          },
+                          '&:hover fieldset': {
+                            borderColor: '#d1d5db',
+                          },
+                          '&.Mui-focused fieldset': {
+                            borderColor: '#d1d5db',
+                          },
+                        },
+                        '& .MuiFormHelperText-root': {
+                          fontSize: '0.875rem', // text-sm
+                          color: '#ef4444', // text-red-500
+                        },
+                      }}
                     />
-                    {formikPersonal.touched.phoneNumber && formikPersonal.errors.phoneNumber && (
-                      <p className="text-sm text-red-500 mt-1">{formikPersonal.errors.phoneNumber}</p>
-                    )}
                   </div>
                 </div>
-                <div className="mb-2">
-                  <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
-                    Email
-                  </label>
-                  <input
+                <div className="my-5">
+
+                  <TextField
+                    label="Email"
+                    placeholder="Enter your email"
                     id="email"
                     name="email"
                     type="email"
-                    className="w-full p-2 border border-gray-300 rounded-lg"
+                    fullWidth
+                    InputProps={{
+                      sx: {
+                        height: '48px',
+                        alignItems: 'center', // vertically center placeholder
+                      },
+                    }}
+                    InputLabelProps={{
+                      shrink: true, // forces label to float (so it's not overlapping)
+                      sx: {
+                         // adjust this for perfect alignment (can tweak)
+                        fontSize: '0.875rem', // matches text-sm
+                      },
+                    }}
                     value={formikPersonal.values.email}
                     onChange={formikPersonal.handleChange}
+                    error={formikPersonal.touched.email && Boolean(formikPersonal.errors.email)}
+                    helperText={formikPersonal.touched.email && formikPersonal.errors.email}
+                    sx={{
+                      '& .MuiOutlinedInput-root': {
+                        borderRadius: '8px', // Same as Tailwind's rounded-lg
+                        '& fieldset': {
+                          borderColor: '#d1d5db', // Tailwind's border-gray-300
+                        },
+                        '&:hover fieldset': {
+                          borderColor: '#d1d5db',
+                        },
+                        '&.Mui-focused fieldset': {
+                          borderColor: '#d1d5db',
+                        },
+                      },
+                      '& .MuiFormHelperText-root': {
+                        fontSize: '0.875rem', // Tailwind's text-sm
+                        color: '#ef4444',     // Tailwind's text-red-500
+                      },
+                    }}
                   />
-                  {formikPersonal.touched.email && formikPersonal.errors.email && (
-                    <p className="text-sm text-red-500 mt-1">{formikPersonal.errors.email}</p>
-                  )}
                 </div>
-                <div className="mt-6">
+                <div className="mt-6 px-2">
                   <FormLabel component="legend" className="text-gray-800 font-medium md:text-sm text-xs">
                     Required Loan Amount (INR) <span className="text-red-600">*</span>
                   </FormLabel>

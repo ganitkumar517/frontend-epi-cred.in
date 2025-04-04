@@ -601,7 +601,7 @@ const EducationLoanForm: React.FC = () => {
                     <FormLabel component="legend" className="text-gray-800 font-medium md:text-sm text-xs">
                       Please mention the test(s) you have taken
                     </FormLabel>
-                    <div className='flex flex-wrap justify-between'>
+                    <div className='flex flex-wrap gap-2'>
 
                      
                         <FormControlLabel

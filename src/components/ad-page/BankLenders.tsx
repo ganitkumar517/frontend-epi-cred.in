@@ -73,7 +73,7 @@ export default function BankLenders() {
     const displayedMoreBanks = moreBanks.slice(0, moreBanksToShow);
 
     return (
-        <div className='lg:py-16 py-10 lg:px-20 px-4 flex flex-col gap-16'>
+        <div className='lg:py-16 py-10 lg:px-20 px-4 flex flex-col gap-10'>
             <div className='md:text-4xl text-xl font-bold text-center'>
                 Compare Interest from <span className='text-gradient'>15+ lenders</span>
             </div>
@@ -89,7 +89,7 @@ export default function BankLenders() {
                 ))}
             </div>
             {seeMore && (
-                <div className='grid grid-cols-3 xl:gap-2 xl:grid-cols-5 items-center justify-between -mt-10'>
+                <div className='grid grid-cols-3 xl:gap-2 xl:grid-cols-5 items-center justify-between -mt-8'>
                     {displayedMoreBanks.map((bank, index) => (
                         <div
                             key={index}
@@ -105,7 +105,7 @@ export default function BankLenders() {
                 className='text-end text-sm md:text-base -mt-10 md:mr-4 lg:mr-10 mr-0 xl:mr-0 hover:text-blue-600 cursor-pointer hover:underline'
                 onClick={() => setSeeMore(!seeMore)}
             >
-                {seeMore ? 'See Less' : 'and more....'}
+                {seeMore ? 'view Less' : 'view more....'}
             </p>
             {isDialogOpen && (
                 <ClaimFormAdsDialog

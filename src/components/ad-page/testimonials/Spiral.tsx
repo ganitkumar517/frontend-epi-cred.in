@@ -67,11 +67,11 @@ export default function Spiral() {
     const translateY = useTransform(
         scrollYProgress,
         [0, 1.7],
-        [0, -49.995]
+        [0, 189.995]
     );
 
     return (
-        <div className="spiral-container h-[230vh]  " ref={containerRef}>
+        <div className="spiral-container lg:h-[240vh] h-[200vh] -mb-80 lg:mb-0  " ref={containerRef}>
             <div className="">
                 <div className="spiral-wrapper">
                     <div className="spiral-item">
@@ -82,6 +82,7 @@ export default function Spiral() {
                                 transform: `translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateZ(0deg) skew(0deg, 0deg)`,
                                 transformStyle: 'preserve-3d',
                                 rotateY: rotateY,
+                                translateY: translateY,
                             }}
                         >
                             <div className="spiral-box">

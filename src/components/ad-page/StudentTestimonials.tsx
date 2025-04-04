@@ -9,7 +9,7 @@ export default function StudentTestimonials() {
             <div className='md:text-4xl text-2xl font-bold text-center'>Trusted by 1,000+  <span className='text-gradient'>Indian Student</span></div>
             <p className='text-center text-[10px] md:text-base'>Since 2023, EpiCred, India’s trusted education loan marketplace, connects students with the right lenders to help them save more. We simplify the process, offering no-collateral loans and negotiating the best deals—at no cost to you. Our goal is simple: no student should ever give up on their dreams due to financial challenges.</p>
             </div>
-            <div className='lg:scale-100 md:scale-75 scale-[.65] -mt-40 lg:mt-0'>
+            <div className='lg:scale-100 md:scale-75 scale-[.65] -mt-80 md:-mt-40 lg:mt-0'>
                 <Spiral />
             </div>
         </div>

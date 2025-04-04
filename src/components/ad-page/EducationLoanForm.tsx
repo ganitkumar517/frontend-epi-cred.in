@@ -15,6 +15,10 @@ import {
   Checkbox,
   FormLabel,
   Button,
+  Dialog,
+  DialogContent,
+  DialogContentText,
+  DialogActions,
 } from '@mui/material';
 import Slider from '@mui/material/Slider';
 import toast from 'react-hot-toast';
@@ -75,6 +79,7 @@ const EducationLoanForm: React.FC = () => {
   };
 
   // State for OTP verification
+  const [personalLoan, setPersonalLoan] = useState<boolean>(false);
   const [mobileVerified, setMobileVerified] = useState<boolean>(false);
   const [otpUniqueId, setOtpUniqueId] = useState('');
   const [otp, setOtp] = useState('');
@@ -281,13 +286,13 @@ const EducationLoanForm: React.FC = () => {
     ];
 
     if (lakhs < 10) {
-      return `${units[Math.floor(lakhs)]} Lakh`;
+      return `${units[Math.floor(lakhs)]} Lakhs`;
     } else if (lakhs < 20) {
-      return `${teens[Math.floor(lakhs) - 10]} Lakh`;
+      return `${teens[Math.floor(lakhs) - 10]} Lakhs`;
     } else {
       const ten = Math.floor(lakhs / 10);
       const unit = Math.floor(lakhs % 10);
-      return `${tens[ten]}${unit > 0 ? `-${units[unit].toLowerCase()}` : ''} Lakh`;
+      return `${tens[ten]}${unit > 0 ? `-${units[unit].toLowerCase()}` : ''} Lakhs`;
     }
   };
 
@@ -339,7 +344,7 @@ const EducationLoanForm: React.FC = () => {
                         </MenuItem>
                         <MenuItem value="abroad">Abroad Education Loan</MenuItem>
                         <MenuItem value="domestic">Domestic Education Loan</MenuItem>
-                        <MenuItem value="personal">Personal Loan</MenuItem>
+                        <MenuItem value="personal" onClick={() => setPersonalLoan(true)}>Personal Loan</MenuItem>
                         <MenuItem value="business">Business Loan</MenuItem>
                       </Field>
                       <ErrorMessage
@@ -603,90 +608,90 @@ const EducationLoanForm: React.FC = () => {
                     </FormLabel>
                     <div className='flex flex-wrap gap-2'>
 
-                     
-                        <FormControlLabel
-                          control={
-                            <Field
-                              as={Checkbox}
-                              name="tests.gre"
-                              checked={values.tests.gre}
-                              onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                                setFieldValue('tests.gre', e.target.checked)
-                              }
-                            />
-                          }
-                          label="GRE"
-                        />
-                        <FormControlLabel
-                          control={
-                            <Field
-                              as={Checkbox}
-                              name="tests.gmat"
-                              checked={values.tests.gmat}
-                              onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                                setFieldValue('tests.gmat', e.target.checked)
-                              }
-                            />
-                          }
-                          label="GMAT"
-                        />
-                        <FormControlLabel
-                          control={
-                            <Field
-                              as={Checkbox}
-                              name="tests.ielts"
-                              checked={values.tests.ielts}
-                              onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                                setFieldValue('tests.ielts', e.target.checked)
-                              }
-                            />
-                          }
-                          label="IELTS"
-                        />
 
-                     
-                     
-                        <FormControlLabel
-                          control={
-                            <Field
-                              as={Checkbox}
-                              name="tests.toefl"
-                              checked={values.tests.toefl}
-                              onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                                setFieldValue('tests.toefl', e.target.checked)
-                              }
-                            />
-                          }
-                          label="TOEFL"
-                        />
-                        <FormControlLabel
-                          control={
-                            <Field
-                              as={Checkbox}
-                              name="tests.pte"
-                              checked={values.tests.pte}
-                              onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                                setFieldValue('tests.pte', e.target.checked)
-                              }
-                            />
-                          }
-                          label="PTE"
-                        />
-                        <FormControlLabel
-                          control={
-                            <Field
-                              as={Checkbox}
-                              name="tests.duolongo"
-                              checked={values.tests.duolingo}
-                              onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                                setFieldValue('tests.duolingo', e.target.checked)
-                              }
-                            />
-                          }
-                          label="Duolingo"
-                        />
+                      <FormControlLabel
+                        control={
+                          <Field
+                            as={Checkbox}
+                            name="tests.gre"
+                            checked={values.tests.gre}
+                            onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                              setFieldValue('tests.gre', e.target.checked)
+                            }
+                          />
+                        }
+                        label="GRE"
+                      />
+                      <FormControlLabel
+                        control={
+                          <Field
+                            as={Checkbox}
+                            name="tests.gmat"
+                            checked={values.tests.gmat}
+                            onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                              setFieldValue('tests.gmat', e.target.checked)
+                            }
+                          />
+                        }
+                        label="GMAT"
+                      />
+                      <FormControlLabel
+                        control={
+                          <Field
+                            as={Checkbox}
+                            name="tests.ielts"
+                            checked={values.tests.ielts}
+                            onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                              setFieldValue('tests.ielts', e.target.checked)
+                            }
+                          />
+                        }
+                        label="IELTS"
+                      />
 
-                    
+
+
+                      <FormControlLabel
+                        control={
+                          <Field
+                            as={Checkbox}
+                            name="tests.toefl"
+                            checked={values.tests.toefl}
+                            onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                              setFieldValue('tests.toefl', e.target.checked)
+                            }
+                          />
+                        }
+                        label="TOEFL"
+                      />
+                      <FormControlLabel
+                        control={
+                          <Field
+                            as={Checkbox}
+                            name="tests.pte"
+                            checked={values.tests.pte}
+                            onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                              setFieldValue('tests.pte', e.target.checked)
+                            }
+                          />
+                        }
+                        label="PTE"
+                      />
+                      <FormControlLabel
+                        control={
+                          <Field
+                            as={Checkbox}
+                            name="tests.duolongo"
+                            checked={values.tests.duolingo}
+                            onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                              setFieldValue('tests.duolingo', e.target.checked)
+                            }
+                          />
+                        }
+                        label="Duolingo"
+                      />
+
+
                     </div>
                   </div>
                 </div>
@@ -739,6 +744,19 @@ const EducationLoanForm: React.FC = () => {
           </Form>
         )}
       </Formik>
+      <Dialog
+        open={personalLoan}
+      >
+        <DialogContent>
+          <DialogContentText id="alert-dialog-description" className='lg:text-xl text-base flex flex-col gap-6'>
+            <div className='h-16 bg-[#001e4b] -mx-6 -mt-6 text-white flex justify-center items-center'>Message ℹ️</div>
+            <p>We’re sorry, but we don’t offer <span className='font-bold'>Business Loan/Personal Loan</span>. However, if you need an <span className='font-bold underline cursor-pointer' onClick={() => window.location.href = "/about-us"}>Education Loan</span>, EpiCred is here to make the process easy</p>
+          </DialogContentText>
+        </DialogContent>
+        <DialogActions className='flex justify-center'>
+          <button className='bg-[#001e4b] text-white hover:bg-slate-600 py-2 px-8 rounded-lg transition-all mb-4' onClick={() => window.location.href = "/"}>Close</button>
+        </DialogActions>
+      </Dialog>
     </div>
   );
 };

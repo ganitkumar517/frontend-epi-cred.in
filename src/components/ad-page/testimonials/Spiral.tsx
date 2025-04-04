@@ -23,43 +23,43 @@ export default function Spiral() {
 
     const countryData = [
         {
-            name: "Dinesh",
-            college: "Regent College",
+            name: "Amisha",
+            college: "University Of Bolton",
             course: "30 Lakhs",
-            description: 'Epicred made the whole loan process simple and stress-free for my studies in UK. Their team was super supportive, and I’m really thankful for their help!',
-            image: '/home/testimonials/karampreet-singh.svg',
+            description: `I am Amisha. When I first considered taking an educational loan, I was overwhelmed by the options and worried about making the wrong choice. EpiCred changed my perspective completely. Their personalized approach made me feel valued from the first consultation. They patiently explained each detail and alleviated my concerns. This helped me choose the best financial plan for my studies, and I got 30 Lakhs as an education loan. I am now studying at the University of Bolton. Today, I can proudly say that EpiCred not only funded my education but also supported me emotionally through the entire process.`,
+            image: '/home/testimonials/amisha.svg',
             flag: '/home/testimonials/country/uk.svg'
         },
         {
             name: "Amma Zaid",
-            college: "Parsons School of Design",
+            college: "Parsons School Of Design",
             course: "70 Lakhs",
-            description: 'Epicred made my loan process smooth and stress-free for studying at Parsons. They also guided me with scholarship options.',
-            image: '/home/testimonials/ritu-rani.svg',
+            description: `Hey, I’m Amma Zaid. Let me tell you, deciding on an educational loan isn't easy. I spent days researching, comparing rates, and feeling lost in the sea of information. EpiCred stood out because they didn't just offer loans. They offered clarity and reassurance. The team answered every question patiently. I received a huge amount of 70 lakhs that has helped release the financial burden on me. Thank you, EpiCred!`,
+            image: '/home/testimonials/amma-zaid.svg',
             flag: '/home/testimonials/country/usa.svg'
         },
         {
             name: "Annish",
             college: "Griffith College",
             course: "20 Lakhs",
-            description: 'Epicred made my study abroad loan process easy and smooth. Their team supported me at every step, and I’m really grateful for their help!',
-            image: '/home/testimonials/mohd-moin.svg',
+            description: `Taking an educational loan was one of the scariest choices I ever made. I can still recall how unsure I was about my future, wondering if I could ever afford to follow my dreams. EpiCred was a lifesaver, like a beacon of hope. Their team offered me financial aid and empathized with my fears, walking me through each step with care and compassion. I'm really grateful to the EpiCred team. I'm currently enrolled at my dream university and confident that my future is in safe hands.`,
+            image: '/home/testimonials/annish.svg',
             flag: '/home/testimonials/country/ireland.svg'
         },
         {
-            name: "Amarjeet Singh",
-            college: "Canadore College",
-            course: "18 Lakhs",
-            description: 'Epicred made my loan process smooth and stress-free for Canadore College, Canada. Their team was helpful and supportive at every step. I’m really happy with their service!',
-            image: '/home/testimonials/saranjeet-kaur.svg',
+            name: "Dinesh",
+            college: "Regent College",
+            course: "30 Lakhs",
+            description: 'I always dreamed of studying abroad, but financing my education felt like an impossible hurdle. I didn’t have any collateral to secure a loan, and even though my academics were strong, my financial situation wasn’t stable enough to fund my studies on my own. At one point, I genuinely felt like giving up. Every bank I approached either asked for collateral or complicated documentation that I couldn’t provide. Then, I came across EpiCred. Their team assured me that a collateral-free loan was possible and guided me through the entire process with clarity. They broke down my options, helped me understand the requirements, and even took care of my documentation. What once felt like an impossible dream is now my reality. I’m studying at Regent College, and it’s all thanks to EpiCred. I can’t express how grateful I am for their support.',
+            image: '/home/testimonials/dinesh.svg',
             flag: '/home/testimonials/country/canada.svg'
         },
         {
-            name: "BS Sagar",
-            college: "Drexel University",
-            course: "40 Lakhs",
-            description: "It was a great experience to sanctioned my education loan through EpiCred.They supported like friend throughout the process",
-            image: '/home/testimonials/karan-dass.svg',
+            name: "Ramandeep Kaur",
+            college: "University Of Bedfordshire",
+            course: "30 Lakhs",
+            description: "Selecting EpiCred for my student loan was seriously the a good decision. At first, I was kind of on the fence, unsure if I could handle the money side of things. When I started looking, I was totally puzzled by all the confusing stuff like collateral vs. non-collateral loans, interest rates, repayment schedules, and an endless list of paperwork. I was totally lost! But from the first time I called EpiCred, their experts were totally professional and friendly, which totally put my nerves at ease. They took the time to explain everything, figured out what kind of loan was best for me, and even helped me get my paperwork in order without any hassle. Thanks to EpiCred, with a loan of 30 lakhs, I'm now pursuing my dreams with financial security and peace of mind, without the overwhelming stress I initially felt.",
+            image: '/home/testimonials/ramandeep.svg',
             flag: '/home/testimonials/country/usa.svg'
         },
     ];

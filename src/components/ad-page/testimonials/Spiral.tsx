@@ -67,11 +67,22 @@ export default function Spiral() {
     const translateY = useTransform(
         scrollYProgress,
         [0, 1.7],
-        [0, 189.995]
+        [0, 389.995]
     );
 
+    const translateYAllDesktop = useTransform(scrollYProgress, [0, 1], [0, 0]);
+    const translateYAllMobile = useTransform(scrollYProgress, [0, 1], [0, 100]);
+
+    const [isMobile, setIsMobile] = useState(false);
+
+    useEffect(() => {
+        const checkScreenSize = () => setIsMobile(window.innerWidth < 768);
+        checkScreenSize(); // Initial check
+        window.addEventListener("resize", checkScreenSize);
+        return () => window.removeEventListener("resize", checkScreenSize);
+    }, []);
     return (
-        <div className="spiral-container lg:h-[240vh] h-[200vh] -mb-80 lg:mb-0  " ref={containerRef}>
+        <div className="spiral-container h-[200vh] -mb-20 lg:mb-40 md:mt-0 mt-10" ref={containerRef}>
             <div className="">
                 <div className="spiral-wrapper">
                     <div className="spiral-item">
@@ -82,7 +93,7 @@ export default function Spiral() {
                                 transform: `translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateZ(0deg) skew(0deg, 0deg)`,
                                 transformStyle: 'preserve-3d',
                                 rotateY: rotateY,
-                                translateY: translateY,
+                                translateY: isMobile ? translateYAllMobile : translateYAllDesktop,
                             }}
                         >
                             <div className="spiral-box">
@@ -92,22 +103,23 @@ export default function Spiral() {
                                         willChange: 'transform',
                                         transform: `translate3d(0px, ${translateY.get()}rem, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg)`,
                                         transformStyle: 'preserve-3d',
-                                        translateY: translateY,
+                                        // translateY: translateY,
                                     }}
                                 >
                                     <div className="card-content-block overflow-hidden">
                                         <div className='flex gap-8 items-center justify-between self-start w-full'>
-                                            <div>
-                                                <div className="service-title !text-start text-2xl">{countryData[0].name}</div>
+                                            <div className='flex flex-col gap-2 w-full items-start '>
+                                                <div className='mb-4'>
+                                                    <div className="service-title !text-start text-2xl">{countryData[0].name}</div>
+                                                </div>
+                                                <div className="text-[10px] font-bold flex items-start gap-2 text-[#5D0033]"><span className='flex items-center gap-2 font-normal text-black'>College <AccountBalanceIcon className='text-xs' /></span>{countryData[0].college}</div>
+                                                <div className="text-[10px] font-bold flex  gap-2 text-[#5D0033]"><span className='flex items-center gap-2  font-normal text-black'>Loan Amount <CurrencyRupeeIcon className='text-xs' /></span>{countryData[0].course}</div>
                                             </div>
-                                            <div className='max-w-[90px] max-h-[90px] w-full h-full rounded-lg overflow-hidden'>
-                                                <Image src={countryData[0].image} width={90} height={90} loading="lazy" alt="priya-sharma-image" className='w-full h-full' />
+                                            <div className='max-w-[120px] max-h-[120px] w-full h-full rounded-lg overflow-hidden'>
+                                                <Image src={countryData[0].image} width={120} height={120} loading="lazy" alt="priya-sharma-image" className='w-full h-full' />
                                             </div>
                                         </div>
-                                        <div className='flex flex-col gap-2 w-full items-start '>
-                                            <div className="text-[10px] font-bold flex  gap-2 text-[#5D0033]"><span className='flex items-center gap-2 font-normal text-black'>College <AccountBalanceIcon className='text-xs' /></span>{countryData[0].college}</div>
-                                            <div className="text-[10px] font-bold flex  gap-2 text-[#5D0033]"><span className='flex items-center gap-2  font-normal text-black'>Loan Amount <CurrencyRupeeIcon className='text-xs' /></span>{countryData[0].course}</div>
-                                        </div>
+
                                         <div className='flex justify-center items-center h-full'>
                                             <div className='bg-[rgba(255,255,255,0.90)] z-10 relative p-2 rounded-lg overflow-scroll  max-h-32 h-auto'>
                                                 <p className="card-description !text-justify">{countryData[0].description}</p>
@@ -130,17 +142,18 @@ export default function Spiral() {
 
                                         <div className="card-content-block overflow-hidden">
                                             <div className='flex gap-8 items-center justify-between self-start w-full'>
-                                                <div>
-                                                    <div className="service-title !text-start text-2xl">{countryData[1].name}</div>
+                                                <div className='flex flex-col gap-2 w-full items-start'>
+                                                    <div className='mb-4'>
+                                                        <div className="service-title !text-start text-2xl">{countryData[1].name}</div>
+                                                    </div>
+                                                    <div className="text-[10px] font-bold flex items-start whitespace-nowrap gap-2 text-[#5D0033]"><span className='flex font-normal items-center gap-2 text-black'>College <AccountBalanceIcon className='text-xs' /></span>{countryData[1].college}</div>
+                                                    <div className="text-[10px] font-bold flex  gap-2 text-[#5D0033]"><span className='flex  font-normal items-center gap-2 text-black'>Loan Amount <CurrencyRupeeIcon className='text-xs' /></span>{countryData[1].course}</div>
                                                 </div>
-                                                <div className='max-w-[90px] max-h-[90px] w-full h-full rounded-lg overflow-hidden'>
-                                                    <Image src={countryData[1].image} width={90} height={90} loading="lazy" alt="priya-sharma-image" className='w-full h-full' />
+                                                <div className='max-w-[120px] max-h-[120px] w-full h-full rounded-lg overflow-hidden'>
+                                                    <Image src={countryData[1].image} width={120} height={120} loading="lazy" alt="priya-sharma-image" className='w-full h-full' />
                                                 </div>
                                             </div>
-                                            <div className='flex flex-col gap-2 w-full items-start'>
-                                                <div className="text-[10px] font-bold flex  gap-2 text-[#5D0033]"><span className='flex font-normal items-center gap-2 text-black'>College <AccountBalanceIcon className='text-xs' /></span>{countryData[1].college}</div>
-                                                <div className="text-[10px] font-bold flex  gap-2 text-[#5D0033]"><span className='flex  font-normal items-center gap-2 text-black'>Loan Amount <CurrencyRupeeIcon className='text-xs' /></span>{countryData[1].course}</div>
-                                            </div>
+
                                             <div className='flex justify-center items-center h-full'>
                                                 <div className='bg-[rgba(255,255,255,0.90)] z-10 relative p-2 rounded-lg overflow-scroll  max-h-32 h-auto'>
                                                     <p className="card-description !text-justify">{countryData[1].description}</p>
@@ -163,16 +176,16 @@ export default function Spiral() {
 
                                             <div className="card-content-block overflow-hidden">
                                                 <div className='flex gap-8 items-center justify-between self-start w-full'>
-                                                    <div>
-                                                        <div className="service-title !text-start text-2xl">{countryData[2].name}</div>
+                                                    <div className='flex flex-col gap-2 w-full items-start'>
+                                                        <div className='mb-4'>
+                                                            <div className="service-title !text-start text-2xl">{countryData[2].name}</div>
+                                                        </div>
+                                                        <div className="text-[10px] font-bold flex items-start gap-2 text-[#5D0033]"><span className='flex font-normal items-center gap-2 text-black'>College <AccountBalanceIcon className='text-xs' /></span>{countryData[2].college}</div>
+                                                        <div className="text-[10px] font-bold flex  gap-2 text-[#5D0033]"><span className='flex  font-normal  items-center gap-2 text-black'>Loan Amount <CurrencyRupeeIcon className='text-xs' /></span>{countryData[2].course}</div>
                                                     </div>
-                                                    <div className='max-w-[90px] max-h-[90px] w-full h-full rounded-lg overflow-hidden'>
-                                                        <Image src={countryData[2].image} width={90} height={90} loading="lazy" alt="priya-sharma-image" className='w-full h-full' />
+                                                    <div className='max-w-[120px] max-h-[120px] w-full h-full rounded-lg overflow-hidden'>
+                                                        <Image src={countryData[2].image} width={120} height={120} loading="lazy" alt="priya-sharma-image" className='w-full h-full' />
                                                     </div>
-                                                </div>
-                                                <div className='flex flex-col gap-2 w-full items-start'>
-                                                    <div className="text-[10px] font-bold flex  gap-2 text-[#5D0033]"><span className='flex font-normal items-center gap-2 text-black'>College <AccountBalanceIcon className='text-xs' /></span>{countryData[2].college}</div>
-                                                    <div className="text-[10px] font-bold flex  gap-2 text-[#5D0033]"><span className='flex  font-normal  items-center gap-2 text-black'>Loan Amount <CurrencyRupeeIcon className='text-xs' /></span>{countryData[2].course}</div>
                                                 </div>
                                                 <div className='flex justify-center items-center h-full'>
                                                     <div className='bg-[rgba(255,255,255,0.90)] z-10 relative p-2 rounded-lg overflow-scroll  max-h-32 h-auto'>
@@ -195,17 +208,18 @@ export default function Spiral() {
                                             >
                                                 <div className="card-content-block overflow-hidden">
                                                     <div className='flex gap-8 items-center justify-between self-start w-full'>
-                                                        <div>
-                                                            <div className="service-title !text-start text-2xl">{countryData[3].name}</div>
+                                                        <div className='flex flex-col gap-2 w-full items-start'>
+                                                            <div className='mb-4'>
+                                                                <div className="service-title !text-start text-2xl">{countryData[3].name}</div>
+                                                            </div>
+                                                            <div className="text-[10px] font-bold flex items-start gap-2 text-[#5D0033]"><span className='flex items-center font-normal gap-2 text-black'>College <AccountBalanceIcon className='text-xs' /></span>{countryData[3].college}</div>
+                                                            <div className="text-[10px] font-bold flex  gap-2 text-[#5D0033]"><span className='flex items-center font-normal gap-2 text-black'>Loan Amount <CurrencyRupeeIcon className='text-xs' /></span>{countryData[3].course}</div>
                                                         </div>
-                                                        <div className='max-w-[90px] max-h-[90px] w-full h-full rounded-lg overflow-hidden'>
-                                                            <Image src={countryData[3].image} width={90} height={90} loading="lazy" alt="priya-sharma-image" className='w-full h-full' />
+                                                        <div className='max-w-[120px] max-h-[120px] w-full h-full rounded-lg overflow-hidden'>
+                                                            <Image src={countryData[3].image} width={120} height={120} loading="lazy" alt="priya-sharma-image" className='w-full h-full' />
                                                         </div>
                                                     </div>
-                                                    <div className='flex flex-col gap-2 w-full items-start'>
-                                                        <div className="text-[10px] font-bold flex  gap-2 text-[#5D0033]"><span className='flex items-center font-normal gap-2 text-black'>College <AccountBalanceIcon className='text-xs' /></span>{countryData[3].college}</div>
-                                                        <div className="text-[10px] font-bold flex  gap-2 text-[#5D0033]"><span className='flex items-center font-normal gap-2 text-black'>Loan Amount <CurrencyRupeeIcon className='text-xs' /></span>{countryData[3].course}</div>
-                                                    </div>
+
                                                     <div className='flex justify-center items-center h-full'>
                                                         <div className='bg-[rgba(255,255,255,0.90)] z-10 relative p-2 rounded-lg overflow-scroll  max-h-32 h-auto'>
                                                             <p className="card-description !text-justify">{countryData[3].description}</p>
@@ -227,17 +241,18 @@ export default function Spiral() {
                                                 >
                                                     <div className="card-content-block overflow-hidden">
                                                         <div className='flex gap-8 items-center justify-between self-start w-full'>
-                                                            <div>
-                                                                <div className="service-title !text-start text-2xl">{countryData[4].name}</div>
+                                                            <div className='flex flex-col gap-2 w-full items-start'>
+                                                                <div className='mb-4'>
+                                                                    <div className="service-title !text-start text-2xl">{countryData[4].name}</div>
+                                                                </div>
+                                                                <div className="text-[10px] font-bold flex items-start whitespace-nowrap gap-2 text-[#5D0033]"><span className='flex items-center gap-2 font-normal text-black'>College <AccountBalanceIcon className='text-xs' /></span>{countryData[4].college}</div>
+                                                                <div className="text-[10px] font-bold flex  gap-2 text-[#5D0033]"><span className='flex items-center gap-2 font-normal text-black'>Loan Amount <CurrencyRupeeIcon className='text-xs' /></span>{countryData[4].course}</div>
                                                             </div>
-                                                            <div className='max-w-[90px] max-h-[90px] w-full h-full rounded-lg overflow-hidden'>
-                                                                <Image src={countryData[4].image} width={90} height={90} loading="lazy" alt="priya-sharma-image" className='w-full h-full' />
+                                                            <div className='max-w-[120px] max-h-[120px] w-full h-full rounded-lg overflow-hidden'>
+                                                                <Image src={countryData[4].image} width={120} height={120} loading="lazy" alt="priya-sharma-image" className='w-full h-full' />
                                                             </div>
                                                         </div>
-                                                        <div className='flex flex-col gap-2 w-full items-start'>
-                                                            <div className="text-[10px] font-bold flex  gap-2 text-[#5D0033]"><span className='flex items-center gap-2 font-normal text-black'>College <AccountBalanceIcon className='text-xs' /></span>{countryData[4].college}</div>
-                                                            <div className="text-[10px] font-bold flex  gap-2 text-[#5D0033]"><span className='flex items-center gap-2 font-normal text-black'>Loan Amount <CurrencyRupeeIcon className='text-xs' /></span>{countryData[4].course}</div>
-                                                        </div>
+
                                                         <div className='flex justify-center items-center h-full'>
                                                             <div className='bg-[rgba(255,255,255,0.90)] z-10 relative p-2 rounded-lg overflow-scroll  max-h-32 h-auto'>
                                                                 <p className="card-description !text-justify">{countryData[4].description}</p>

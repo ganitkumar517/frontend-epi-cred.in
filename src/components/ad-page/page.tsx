@@ -43,7 +43,7 @@ const page = () => {
             <BankLenders />
             <CheckEligibility />
             <StudentTestimonials />
-            <FAQ topic='home-page' />
+            {/* <FAQ topic='home-page' /> */}
             <CheckEligibility />
         </div>
     )

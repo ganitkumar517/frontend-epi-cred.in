@@ -6,10 +6,12 @@ import {
   useEditLoanApplicationMutation,
   useEditServiceMutation,
   useLazyGetAllAdsFormQuery,
+  useLazyGetAllBankContactFormQuery,
   useLazyGetAllContactFormQuery,
   useLazyGetAllLoanApplicationQuery,
   useLazyGetAllServicesApplicationQuery,
   useLazyGetAllUnverifiedAdsFormQuery,
+  useLazyGetAllUnverifiedBankContactFormQuery,
   useLazyGetAllUnverifiedContactFormQuery,
 } from '@/store/api/homeApi';
 import React, { useState } from 'react';
@@ -69,6 +71,8 @@ const Page = () => {
   const [getAllContactForm, { isLoading: contactFormLoading }] = useLazyGetAllContactFormQuery();
   const [getAllUnVerifiedContactForm, { isLoading: unverifiedContactFormLoading }] = useLazyGetAllUnverifiedContactFormQuery();
   const [getAllUnVerifiedAdsForm, { isLoading: unverifiedAdsFormLoading }] = useLazyGetAllUnverifiedAdsFormQuery();
+  const [getAllBankContactForm, { isLoading: bankContactFormLoading }] = useLazyGetAllBankContactFormQuery();
+  const [getAllUnVerifiedBankContactForm, { isLoading: unverifiedBankContactFormLoading }] = useLazyGetAllUnverifiedBankContactFormQuery();
   const [getAllAdsForm, { isLoading: adsFormLoading }] = useLazyGetAllAdsFormQuery();
   const [getAllLoanEligibility, { isLoading: eligibilityFormLoading }] = useLazyGetCheckLoanEligibilityDataQuery();
   const [getAllToolContactForm, { isLoading: ToolFormloading }] = useLazyGetToolContactFormDataQuery();
@@ -731,6 +735,102 @@ const Page = () => {
     }
   };
 
+  const handleFetchAndViewBankForm = async () => {
+    setDownloadFilename('bank-contact-form');
+    setSelectedCategory('Applied Bank Contact Form');
+
+    const { data } = await getAllBankContactForm({});
+
+    if (data) {
+      const groupedData: Record<string, any> = {};
+
+      data.forEach((item: {
+        _id: { $oid: string };
+        name: string;
+        number: string;
+        email: string;
+        loanAmount: string;
+        websiteUrl: string;
+        loanType: string;
+        verified: string;
+        createdAt: any;
+        updatedAt: any;
+      }) => {
+        const key = `${item.name}-${item.number}-${item.email}`;
+
+        if (!groupedData[key]) {
+          groupedData[key] = {
+            _id: item._id,
+            LoanType: item.loanType || '',
+            fullName: item.name || '',
+            mobileNumber: formatPhoneNumber(item.number),
+            email: item.email,
+            websiteUrl: item.websiteUrl || '',
+            LoanAmount: item.loanAmount || '',
+            createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
+            updatedAt: dayjs(item.updatedAt).format('DD/MM/YYYY'),
+            status: '', // status is not provided in the data
+          };
+        }
+      });
+
+      const filteredData = Object.values(groupedData).map((item: any) => ({
+        ...item,
+      }));
+
+      setTableData(filteredData);
+      setHeaders(Object.keys(filteredData[0] || {}));
+    }
+  };
+
+  const handleFetchAndViewUnVerifyBankForm = async () => {
+    setDownloadFilename('unverifiedBankForm');
+    setSelectedCategory('Applied unVerified Bank Contact Form');
+
+    const { data } = await getAllUnVerifiedBankContactForm({});
+
+    if (data) {
+      const groupedData: Record<string, any> = {};
+
+      data.forEach((item: {
+        _id: { $oid: string };
+        name: string;
+        number: string;
+        email: string;
+        loanAmount: string;
+        websiteUrl: string;
+        loanType: string;
+        verified: string;
+        createdAt: any;
+        updatedAt: any;
+      }) => {
+        const key = `${item.name}-${item.number}-${item.email}`;
+
+        if (!groupedData[key]) {
+          groupedData[key] = {
+            _id: item._id,
+            'Phone Verified': item.verified || '',
+            LoanType: item.loanType || '',
+            fullName: item.name || '',
+            mobileNumber: formatPhoneNumber(item.number),
+            email: item.email,
+            websiteUrl: item.websiteUrl || '',
+            LoanAmount: item.loanAmount || '',
+            createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
+            updatedAt: dayjs(item.updatedAt).format('DD/MM/YYYY'),
+            status: '', // status is not provided in the data
+          };
+        }
+      });
+
+      const filteredData = Object.values(groupedData).map((item: any) => ({
+        ...item,
+      }));
+
+      setTableData(filteredData);
+      setHeaders(Object.keys(filteredData[0] || {}));
+    }
+  };
 
   const amountOptions = ["5L", "10L", "15L", "20L", "30L", "50L", "75L", "1Cr+"];
 
@@ -933,7 +1033,7 @@ const Page = () => {
 
   return (
     <Nav>
-      <div className='px-28'>
+      <div className='px-10'>
         <div className="flex flex-wrap gap-10 mt-20">
           <button
             className="shin bg-custom-effect p-2 rounded-10 text-white font-bold hover:scale-105 transition-custom"
@@ -991,6 +1091,22 @@ const Page = () => {
             disabled={unverifiedAdsFormLoading}
           >
             {unverifiedAdsFormLoading ? 'loading...' : 'View All Unverified Ads Form'}
+          </button>
+
+          <button
+            className="shin bg-custom-effect p-2 rounded-10 text-white font-bold hover:scale-105 transition-custom"
+            onClick={handleFetchAndViewBankForm}
+            disabled={bankContactFormLoading}
+          >
+            {bankContactFormLoading ? 'loading...' : 'View All Bank Contact Form'}
+          </button>
+
+          <button
+            className="shin bg-custom-effect p-2 rounded-10 text-white font-bold hover:scale-105 transition-custom"
+            onClick={handleFetchAndViewUnVerifyBankForm}
+            disabled={unverifiedBankContactFormLoading}
+          >
+            {unverifiedBankContactFormLoading ? 'loading...' : 'View All Unverified Bank Contact Form'}
           </button>
 
         </div>

@@ -142,6 +142,22 @@ export const homeApi = createApi({
       transformResponse: (response: any) => response.data,
       // providesTags: ['unverified-contact-form']
     }),
+    getAllBankContactForm: builder.query({
+      query: () => ({
+        method: "get",
+        url: "/form/get-all-bank-contact-form",
+      }),
+      transformResponse: (response: any) => response.data,
+      // providesTags: ['contact-form']
+    }),
+    getAllUnverifiedBankContactForm: builder.query({
+      query: () => ({
+        method: "get",
+        url: "/form/get-all-unverified-bank-contact-form",
+      }),
+      transformResponse: (response: any) => response.data,
+      // providesTags: ['unverified-contact-form']
+    }),
   }),
 });
 
@@ -167,4 +183,6 @@ export const {
   useGetAllUnverifiedContactFormQuery,
   useLazyGetAllAdsFormQuery,
   useLazyGetAllUnverifiedAdsFormQuery,
+  useLazyGetAllBankContactFormQuery,
+  useLazyGetAllUnverifiedBankContactFormQuery,
 } = homeApi;

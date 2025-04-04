@@ -1,15 +1,40 @@
 import Image from 'next/image';
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import ClaimFormAdsDialog from './ClaimFormAdsDialog';
+
+// Custom hook to detect screen size
+const useWindowSize = () => {
+    const [isBelowXL, setIsBelowXL] = useState(false);
+
+    useEffect(() => {
+        const handleResize = () => {
+            setIsBelowXL(window.innerWidth < 1280); // Tailwind's XL breakpoint is 1280px
+        };
+
+        // Initial check
+        handleResize();
+
+        // Add event listener for window resize
+        window.addEventListener('resize', handleResize);
+
+        // Cleanup on unmount
+        return () => window.removeEventListener('resize', handleResize);
+    }, []);
+
+    return isBelowXL;
+};
 
 export default function BankLenders() {
     const [seeMore, setSeeMore] = useState(false);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const [selectedBank, setSelectedBank] = useState<{ name: string; image: string } | null>(null);
 
+    // Use the custom hook to detect if the screen is below XL
+    const isBelowXL = useWindowSize();
+
     const handleFormClose = () => {
         setIsDialogOpen(false);
-        setSelectedBank(null); // Reset selected bank when dialog closes
+        setSelectedBank(null);
     };
 
     const banks = [
@@ -31,6 +56,7 @@ export default function BankLenders() {
         { name: 'Propelld', image: '/banks/propelld.svg' },
         { name: 'Leap finance', image: '/banks/leap-finance.svg' },
         { name: 'Prodigy', image: '/banks/prodigy.svg' },
+        { name: 'Tata', image: '/banks/tata.svg' },
     ];
 
     const handleBankClick = (bank: { name: string; image: string }) => {
@@ -38,16 +64,24 @@ export default function BankLenders() {
         setIsDialogOpen(true);
     };
 
+    // Determine how many banks to show based on screen size
+    const initialBanksToShow = isBelowXL ? 9 : 10;
+    const moreBanksToShow = isBelowXL ? 6 : 5;
+
+    // Slice the banks arrays accordingly
+    const displayedBanks = banks.slice(0, initialBanksToShow);
+    const displayedMoreBanks = moreBanks.slice(0, moreBanksToShow);
+
     return (
         <div className='lg:py-16 py-10 lg:px-20 px-4 flex flex-col gap-16'>
             <div className='md:text-4xl text-xl font-bold text-center'>
-                Get an Education Loan for Your <span className='text-gradient'>Preferred Country</span>
+                Compare Interest from <span className='text-gradient'>15+ lenders</span>
             </div>
             <div className='grid grid-cols-3 xl:gap-2 xl:grid-cols-5 items-center justify-between'>
-                {banks.map((bank, index) => (
+                {displayedBanks.map((bank, index) => (
                     <div
                         key={index}
-                        className='text-center md:mx-auto flex flex-col justify-center items-center md:py-6 py-3 md:w-[300px] md:px-12 px-4 gap-1 cursor-pointer'
+                        className='text-center md:mx-auto flex flex-col justify-center items-center md:py-6 py-3 lg:w-[300px] md:px-12 px-4 gap-1 cursor-pointer'
                         onClick={() => handleBankClick(bank)}
                     >
                         <Image src={bank.image} alt={`${bank.name}-flag`} width={280} height={200} />
@@ -56,10 +90,10 @@ export default function BankLenders() {
             </div>
             {seeMore && (
                 <div className='grid grid-cols-3 xl:gap-2 xl:grid-cols-5 items-center justify-between -mt-10'>
-                    {moreBanks.map((bank, index) => (
+                    {displayedMoreBanks.map((bank, index) => (
                         <div
                             key={index}
-                            className='text-center md:mx-auto flex flex-col justify-center items-center md:py-6 py-3 md:w-[300px] md:px-12 px-4 gap-1 cursor-pointer'
+                            className='text-center md:mx-auto flex flex-col justify-center items-center md:py-6 py-3 lg:w-[300px] md:px-12 px-4 gap-1 cursor-pointer'
                             onClick={() => handleBankClick(bank)}
                         >
                             <Image src={bank.image} alt={`${bank.name}`} width={280} height={200} />
@@ -80,7 +114,7 @@ export default function BankLenders() {
                     prize={"Banks Lenders"}
                     leadBySource={typeof window !== "undefined" ? window.location.href : "fallback-url"}
                     onClickName={selectedBank?.name || ''}
-                    selectedBank={selectedBank} 
+                    selectedBank={selectedBank}
                 />
             )}
         </div>

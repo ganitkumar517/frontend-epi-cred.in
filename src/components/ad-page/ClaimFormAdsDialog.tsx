@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
-import { useContactFormMutation, useUnverifiedContactFormMutation } from "@/store/api/homeApi";
+import { useBankContactCreateFormMutation, useBankContactUnVerifyCreateFormMutation } from "@/store/api/homeApi";
 import toast from "react-hot-toast";
 import {
   TextField,
@@ -25,6 +25,7 @@ import OTP from '@/constants/OtpInput';
 import LoadingGif from '../../../public/icons/loading.gif';
 import LocalPhoneIcon from '@mui/icons-material/LocalPhone';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
+import DoneIcon from '@mui/icons-material/Done';
 
 type ClaimFormDialogProps = {
   isShow: boolean;
@@ -43,20 +44,20 @@ const currencies = [
 
 // Define a mapping of bank names to colors
 const bankColors: { [key: string]: string } = {
-  idfc: '#FF5733',
+  idfc: '#910000',
   Sbi: '#003087',
   Auxilo: '#F5A623',
   Union: '#D32F2F',
-  Avanse: '#4CAF50',
-  Icici: '#D81B60',
-  Axis: '#B71C1C',
-  'Bank of Baroda': '#EF5350',
-  Credila: '#0288D1',
+  Avanse: '#6dd1d1',
+  Icici: '#a50100',
+  Axis: '#ac1b5c',
+  'Bank of Baroda': '#f25929',
+  Credila: '#174786',
   Tata: '#1976D2',
   Incred: '#FF9800',
-  Punjab: '#4A148C',
-  Propelld: '#7B1FA2',
-  'Leap finance': '#388E3C',
+  Punjab: '#9f1a45',
+  Propelld: '#003c92',
+  'Leap finance': '#443ffe',
   Prodigy: '#0288D1',
 };
 
@@ -69,7 +70,7 @@ const customSvgMapping: { [key: string]: string } = {
   Avanse: '/icons/avanse.svg',
   Icici: '/icons/icici.svg',
   Axis: '/icons/axis.svg',
-  Baroda: '/icons/baroda.svg',
+  'Bank of Baroda': '/icons/baroda.svg',
   Credila: '/icons/credila.svg',
   Tata: '/icons/tata.svg',
   Incred: '/icons/incred.svg',
@@ -104,7 +105,7 @@ const ClaimFormAdsDialog = ({
   selectedBank,
 }: ClaimFormDialogProps) => {
   const [open, setOpen] = useState(false);
-  const [contactForm, { isLoading }] = useContactFormMutation();
+  const [contactForm, { isLoading }] = useBankContactCreateFormMutation();
   const router = useRouter();
   const [mobileVerified, setMobileVerified] = useState<boolean>(false);
   const [otpUniqueId, setOtpUniqueId] = useState('');
@@ -112,7 +113,7 @@ const ClaimFormAdsDialog = ({
   const [otpLoading, setOtpLoading] = useState(false);
   const [otpTimer, setOtpTimer] = useState<number>(60);
   const [otpTimerStart, setOtpTimerStart] = useState(false);
-  const [unverifiedContactForm] = useUnverifiedContactFormMutation();
+  const [unverifiedContactForm] = useBankContactUnVerifyCreateFormMutation();
 
   useEffect(() => {
     const searchParams = new URLSearchParams(window.location.search);
@@ -214,7 +215,6 @@ const ClaimFormAdsDialog = ({
                 loanAmount: values.loanAmount.toString(),
                 loanType: values.loanType,
                 websiteUrl: leadBySource,
-               
                 onClickName,
               }).unwrap();
               localStorage.setItem("leadForm", JSON.stringify({
@@ -361,13 +361,15 @@ const ClaimFormAdsDialog = ({
     sendOtp(phoneNumber);
   };
 
+  const whatsappMessage = `https://wa.me/918968839609?text=Hello%20Epicred%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services.`;
+
   const listItems: any[] = ["Compare 15+ Lenders", "Lowest Interest Rates", "Hassle Free Process", "Free of Cost Services"];
 
   // Get the submit button color based on the selected bank
   const submitButtonColor = selectedBank && bankColors[selectedBank.name] ? bankColors[selectedBank.name] : '#4479CE';
 
   return (
-    <Dialog open={open} onClose={() => handleClose(false)} fullWidth maxWidth={!mobileVerified ? "md" : "xs"} className="mt-10">
+    <Dialog open={open} onClose={() => handleClose(false)} fullWidth maxWidth={!mobileVerified ? "lg" : "xs"} className="mt-10">
       {otpLoading ? (
         <div className='mt-10 fixed right-0 top-0 left-0 bottom-0 flex justify-center items-center'>
           <Image src={LoadingGif} alt='loading-gif' className='' />
@@ -375,11 +377,11 @@ const ClaimFormAdsDialog = ({
       ) : (
         <form onSubmit={formikPersonal.handleSubmit}>
           {!mobileVerified ? (
-            <div className="flex flex-col sm:flex-row items-start justify-center md:px-3 p-0 md:py-4 lg:py-8">
+            <div className="flex flex-col sm:flex-row items-start justify-between md:px-3 p-0 md:py-4 lg:py-4">
               <div className='absolute md:right-2 lg:right-4 right-1 top-1 md:top-2' onClick={() => handleClose(false)}>
                 <CloseIcon className='text-black md:text-white cursor-pointer hover:scale-125' />
               </div>
-              <div className='lg:px-6  hidden md:block text-start'>
+              <div className='lg:px-6 lg:pl-12 md:flex flex-col lg:gap-16 gap-12 pt-4  hidden  text-start'>
                 <div className='p-3 w-[200px] rounded-lg flex flex-col justify-center items-center shadow-[0px_4px_32px_0px_#4479CE4D]'>
                   {/* Use the custom SVG based on the selected bank */}
                   <Image
@@ -393,37 +395,43 @@ const ClaimFormAdsDialog = ({
                     height={64}
                   />
                 </div>
-                <div className='text-lg sm:text-3xl font-semibold py-4 sm:py-8'>
+                  
+                <div className='text-lg sm:text-3xl font-semibold '>
                   Why <span className='text-gradient'>EpiCred?</span>
                 </div>
-                <ul className="flex flex-col gap-2 text-xl">
+                <ul className="flex flex-col gap-2 lg:text-xl text-sm">
                   {listItems.map((item, index) => (
-                    <li key={index} className="flex items-center gap-2">
-                      <Image
-                        src="/refer-earn/check-box.png"
-                        alt="check-box"
-                        width={18}
-                        height={18}
-                      />
+                    <li key={index} className="flex items-center gap-2 font-bold">
+                      <DoneIcon className='text-green-600'/>
                       {item}
                     </li>
                   ))}
                 </ul>
-                <p className='text-xs sm:text-sm text-justify py-4 sm:pt-24 '>
-                  Need Quick Loan Assistance? Chat With Our Experts on
+                <img 
+    src="/icons/opacity.svg" 
+    alt="Background" 
+    className="absolute lg:w-[300px] lg:h-[300px] w-[150px] h-[150px] top-1/2 xl:left-[45%] left-[34%] -translate-x-1/2 -translate-y-1/2  object-contain z-10" 
+  />
+  <div>
+                <p className='text-xs lg:text-sm text-justify  '>
+                  Need Quick Loan Assistance? <br className='lg:hidden'/> Chat With Our Experts on
                 </p>
-                <div className='flex gap-2 justify-between'>
-                  <div className='flex gap-1'>
+                <div className='flex flex-col lg:flex-row gap-2 justify-between py-2'>
+                  <div className='flex gap-1 cursor-pointer'  onClick={() => (window.location.href = "tel:+918968839609")}>
                     <LocalPhoneIcon className='text-blue-400'/>
-                    <p className='text-xl font-bold'>8130478386</p>
+                    <p className='lg:text-xl text-sm font-bold'>8130478386</p>
                   </div>
-                  <div className='flex gap-1'>
+                  <div className='flex gap-1  cursor-pointer' onClick={() => {
+   window.open(whatsappMessage, '_blank');
+  }}>
                     <WhatsAppIcon className='text-green-500'/>
-                    <p className='text-xl font-bold'>8968839609</p>
+                    <p className='lg:text-xl text-sm font-bold'>8968839609</p>
                   </div>
                 </div>
+
+  </div>
               </div>
-              <div className="p-6 px-4 md:rounded-lg w-full lg:w-[450px] md:scale-95 shadow-[0px_4px_32px_0px_#4479CE4D]">
+              <div className="p-6 z-20 px-4 md:rounded-lg w-full md:w-[350px] lg:w-[450px] lg:scale-95 shadow-[0px_4px_32px_0px_#4479CE4D]">
                 <div className="text-2xl font-bold mb-2 text-center">Start Your Journey Now</div>
                 <p className='text-xs text-[rgba(0,0,0,0.60)] text-center '>Help us with few details</p>
 

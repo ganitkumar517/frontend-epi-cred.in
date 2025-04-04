@@ -32,7 +32,7 @@ const page = () => {
                 </a>
 
                 {/* Centered text */}
-                <div className="flex-1  justify-center items-center text-center hidden md:block text-base lg:text-xl xl:text-3xl">
+                <div className="flex-1  justify-center items-center text-center hidden md:block text-base lg:text-xl xl:text-2xl">
                     Check Your Study Abroad Education Loan Eligibility in Just 2 Minutes
 
                 </div>
@@ -43,7 +43,7 @@ const page = () => {
             <BankLenders />
             <CheckEligibility />
             <StudentTestimonials />
-            <FAQ topic='home-page' />
+            {/* <FAQ topic='home-page' /> */}
             <CheckEligibility />
         </div>
     )

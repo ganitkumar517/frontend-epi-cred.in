@@ -5,7 +5,7 @@ import './style.css'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import Image from 'next/image';
 import AccountBalanceIcon from '@mui/icons-material/AccountBalance';
-import LibraryBooksIcon from '@mui/icons-material/LibraryBooks';
+import CurrencyRupeeIcon from '@mui/icons-material/CurrencyRupee';
 
 export default function Spiral() {
     const containerRef = useRef(null);
@@ -23,44 +23,44 @@ export default function Spiral() {
 
     const countryData = [
         {
-            name: "Karampreet Singh",
-            college: "Richmond American University",
-            course: "BA in Business Management (International Business)",
-            description: "I'm Karampreet Singh, and Admitio made my study abroad dream a reality. With a two-year gap after my 12th, many consultancies said I had no chance of getting a UK student visa. But Admitio guided me at every step—helping me pick the right university, answering all my questions, and simplifying the process. Thanks to their support, I’m now studying in London and excited about my future!",
+            name: "Dinesh",
+            college: "Regent College",
+            course: "30 Lakhs",
+            description: 'Epicred made the whole loan process simple and stress-free for my studies in UK. Their team was super supportive, and I’m really thankful for their help!',
             image: '/home/testimonials/karampreet-singh.svg',
             flag: '/home/testimonials/country/uk.svg'
         },
         {
-            name: "Mohd Moin",
-            college: "Charles Darwin University",
-            course: "Master's in Information Technology (AI)",
-            description: "I'm Mohd Moin, and Admitio was a game-changer for me. Navigating university applications, visas, and loans seemed overwhelming, especially since my parents couldn’t sponsor my education. But with Admitio’s expert guidance, I secured admission to Charles Darwin University, and I’m now pursuing my Master’s in AI!",
-            image: '/home/testimonials/mohd-moin.svg',
-            flag: '/home/testimonials/country/australia.svg'
-        },
-        {
-            name: "Ritu Rani",
-            college: "University of Law",
-            course: "Msc Project management",
-            description: "I'm Ritu Rani, and I’m grateful to Admitio for making my study abroad process smooth and stress-free. They helped me choose the perfect course and were always available to clear my doubts. Their guidance made everything easy, and today, I’m pursuing my MSc in Project Management at the University of Law!",
+            name: "Amma Zaid",
+            college: "Parsons School of Design",
+            course: "70 Lakhs",
+            description: 'Epicred made my loan process smooth and stress-free for studying at Parsons. They also guided me with scholarship options.',
             image: '/home/testimonials/ritu-rani.svg',
-            flag: '/home/testimonials/country/uk.svg'
+            flag: '/home/testimonials/country/usa.svg'
         },
         {
-            name: "Saranjeet Kaur",
-            college: "Aston University",
-            course: "MSc in Business and Management",
-            description: "I'm Saranjeet Kaur, and Admitio played a crucial role in my study abroad journey. From selecting the right course to helping me secure an education loan, they made the entire process hassle-free. Thanks to their support, I got into Aston University, a top-ranked institution for business education!",
+            name: "Annish",
+            college: "Griffith College",
+            course: "20 Lakhs",
+            description: 'Epicred made my study abroad loan process easy and smooth. Their team supported me at every step, and I’m really grateful for their help!',
+            image: '/home/testimonials/mohd-moin.svg',
+            flag: '/home/testimonials/country/ireland.svg'
+        },
+        {
+            name: "Amarjeet Singh",
+            college: "Canadore College",
+            course: "18 Lakhs",
+            description: 'Epicred made my loan process smooth and stress-free for Canadore College, Canada. Their team was helpful and supportive at every step. I’m really happy with their service!',
             image: '/home/testimonials/saranjeet-kaur.svg',
-            flag: '/home/testimonials/country/uk.svg'
+            flag: '/home/testimonials/country/canada.svg'
         },
         {
-            name: "Karan Das",
-            college: "University of Law",
-            course: "Msc Project management",
-            description: "Admitio made my study abroad experience seamless! Their AI Course Finder helped me shortlist universities, and their team guided me through the loan process. I highly recommend their free and reliable services. Thanks to them, I’m now pursuing my MSc in Project Management at the University of Law!",
+            name: "BS Sagar",
+            college: "Drexel University",
+            course: "40 Lakhs",
+            description: "It was a great experience to sanctioned my education loan through EpiCred.They supported like friend throughout the process",
             image: '/home/testimonials/karan-dass.svg',
-            flag: '/home/testimonials/country/uk.svg'
+            flag: '/home/testimonials/country/usa.svg'
         },
     ];
 
@@ -71,7 +71,7 @@ export default function Spiral() {
     );
 
     return (
-        <div className="spiral-container h-[230vh] " ref={containerRef}>
+        <div className="spiral-container h-[230vh]  " ref={containerRef}>
             <div className="">
                 <div className="spiral-wrapper">
                     <div className="spiral-item">
@@ -104,11 +104,11 @@ export default function Spiral() {
                                             </div>
                                         </div>
                                         <div className='flex flex-col gap-2 w-full items-start '>
-                                            <div className="text-[10px] font-normal flex  gap-2 text-[#5D0033]"><span className='flex items-center gap-2 text-black'>College <AccountBalanceIcon /></span>{countryData[0].college}</div>
-                                            <div className="text-[10px] font-normal flex  gap-2 text-[#5D0033]"><span className='flex items-center gap-2 text-black'>Course <LibraryBooksIcon /></span>{countryData[0].course}</div>
+                                            <div className="text-[10px] font-bold flex  gap-2 text-[#5D0033]"><span className='flex items-center gap-2 font-normal text-black'>College <AccountBalanceIcon className='text-xs' /></span>{countryData[0].college}</div>
+                                            <div className="text-[10px] font-bold flex  gap-2 text-[#5D0033]"><span className='flex items-center gap-2  font-normal text-black'>Loan Amount <CurrencyRupeeIcon className='text-xs' /></span>{countryData[0].course}</div>
                                         </div>
                                         <div className='flex justify-center items-center h-full'>
-                                            <div className='bg-[rgba(255,255,255,0.90)] z-10 relative p-2 rounded-lg overflow-scroll  max-h-32 h-full'>
+                                            <div className='bg-[rgba(255,255,255,0.90)] z-10 relative p-2 rounded-lg overflow-scroll  max-h-32 h-auto'>
                                                 <p className="card-description !text-justify">{countryData[0].description}</p>
                                             </div>
                                             <Image src={countryData[0].flag} width={380} height={190} alt='country-flag' className='absolute bottom-0 left-0 right-0 z-0   ' />
@@ -137,11 +137,11 @@ export default function Spiral() {
                                                 </div>
                                             </div>
                                             <div className='flex flex-col gap-2 w-full items-start'>
-                                                <div className="text-[10px] font-normal flex  gap-2 text-[#5D0033]"><span className='flex items-center gap-2 text-black'>College <AccountBalanceIcon /></span>{countryData[1].college}</div>
-                                                <div className="text-[10px] font-normal flex  gap-2 text-[#5D0033]"><span className='flex items-center gap-2 text-black'>Course <LibraryBooksIcon /></span>{countryData[1].course}</div>
+                                                <div className="text-[10px] font-bold flex  gap-2 text-[#5D0033]"><span className='flex font-normal items-center gap-2 text-black'>College <AccountBalanceIcon className='text-xs' /></span>{countryData[1].college}</div>
+                                                <div className="text-[10px] font-bold flex  gap-2 text-[#5D0033]"><span className='flex  font-normal items-center gap-2 text-black'>Loan Amount <CurrencyRupeeIcon className='text-xs' /></span>{countryData[1].course}</div>
                                             </div>
                                             <div className='flex justify-center items-center h-full'>
-                                                <div className='bg-[rgba(255,255,255,0.90)] z-10 relative p-2 rounded-lg overflow-scroll  max-h-32 h-full'>
+                                                <div className='bg-[rgba(255,255,255,0.90)] z-10 relative p-2 rounded-lg overflow-scroll  max-h-32 h-auto'>
                                                     <p className="card-description !text-justify">{countryData[1].description}</p>
                                                 </div>
                                                 <Image src={countryData[1].flag} width={380} height={190} alt='country-flag' className='absolute bottom-0 left-0 right-0 z-0 h-auto' />
@@ -170,11 +170,11 @@ export default function Spiral() {
                                                     </div>
                                                 </div>
                                                 <div className='flex flex-col gap-2 w-full items-start'>
-                                                    <div className="text-[10px] font-normal flex  gap-2 text-[#5D0033]"><span className='flex items-center gap-2 text-black'>College <AccountBalanceIcon /></span>{countryData[2].college}</div>
-                                                    <div className="text-[10px] font-normal flex  gap-2 text-[#5D0033]"><span className='flex items-center gap-2 text-black'>Course <LibraryBooksIcon /></span>{countryData[2].course}</div>
+                                                    <div className="text-[10px] font-bold flex  gap-2 text-[#5D0033]"><span className='flex font-normal items-center gap-2 text-black'>College <AccountBalanceIcon className='text-xs' /></span>{countryData[2].college}</div>
+                                                    <div className="text-[10px] font-bold flex  gap-2 text-[#5D0033]"><span className='flex  font-normal  items-center gap-2 text-black'>Loan Amount <CurrencyRupeeIcon className='text-xs' /></span>{countryData[2].course}</div>
                                                 </div>
                                                 <div className='flex justify-center items-center h-full'>
-                                                    <div className='bg-[rgba(255,255,255,0.90)] z-10 relative p-2 rounded-lg overflow-scroll  max-h-32 h-full'>
+                                                    <div className='bg-[rgba(255,255,255,0.90)] z-10 relative p-2 rounded-lg overflow-scroll  max-h-32 h-auto'>
                                                         <p className="card-description !text-justify">{countryData[2].description}</p>
                                                     </div>
                                                     <Image src={countryData[2].flag} width={380} height={190} alt='country-flag' className='absolute bottom-0 left-0 right-0 z-0 h-auto' />
@@ -202,11 +202,11 @@ export default function Spiral() {
                                                         </div>
                                                     </div>
                                                     <div className='flex flex-col gap-2 w-full items-start'>
-                                                        <div className="text-[10px] font-normal flex  gap-2 text-[#5D0033]"><span className='flex items-center gap-2 text-black'>College <AccountBalanceIcon /></span>{countryData[3].college}</div>
-                                                        <div className="text-[10px] font-normal flex  gap-2 text-[#5D0033]"><span className='flex items-center gap-2 text-black'>Course <LibraryBooksIcon /></span>{countryData[3].course}</div>
+                                                        <div className="text-[10px] font-bold flex  gap-2 text-[#5D0033]"><span className='flex items-center font-normal gap-2 text-black'>College <AccountBalanceIcon className='text-xs' /></span>{countryData[3].college}</div>
+                                                        <div className="text-[10px] font-bold flex  gap-2 text-[#5D0033]"><span className='flex items-center font-normal gap-2 text-black'>Loan Amount <CurrencyRupeeIcon className='text-xs' /></span>{countryData[3].course}</div>
                                                     </div>
                                                     <div className='flex justify-center items-center h-full'>
-                                                        <div className='bg-[rgba(255,255,255,0.90)] z-10 relative p-2 rounded-lg overflow-scroll  max-h-32 h-full'>
+                                                        <div className='bg-[rgba(255,255,255,0.90)] z-10 relative p-2 rounded-lg overflow-scroll  max-h-32 h-auto'>
                                                             <p className="card-description !text-justify">{countryData[3].description}</p>
                                                         </div>
                                                         <Image src={countryData[3].flag} width={380} height={190} alt='country-flag' className='absolute bottom-0 left-0 right-0 z-0 h-auto' />
@@ -234,11 +234,11 @@ export default function Spiral() {
                                                             </div>
                                                         </div>
                                                         <div className='flex flex-col gap-2 w-full items-start'>
-                                                            <div className="text-[10px] font-normal flex  gap-2 text-[#5D0033]"><span className='flex items-center gap-2 text-black'>College <AccountBalanceIcon /></span>{countryData[4].college}</div>
-                                                            <div className="text-[10px] font-normal flex  gap-2 text-[#5D0033]"><span className='flex items-center gap-2 text-black'>Course <LibraryBooksIcon /></span>{countryData[4].course}</div>
+                                                            <div className="text-[10px] font-bold flex  gap-2 text-[#5D0033]"><span className='flex items-center gap-2 font-normal text-black'>College <AccountBalanceIcon className='text-xs' /></span>{countryData[4].college}</div>
+                                                            <div className="text-[10px] font-bold flex  gap-2 text-[#5D0033]"><span className='flex items-center gap-2 font-normal text-black'>Loan Amount <CurrencyRupeeIcon className='text-xs' /></span>{countryData[4].course}</div>
                                                         </div>
                                                         <div className='flex justify-center items-center h-full'>
-                                                            <div className='bg-[rgba(255,255,255,0.90)] z-10 relative p-2 rounded-lg overflow-scroll  max-h-32 h-full'>
+                                                            <div className='bg-[rgba(255,255,255,0.90)] z-10 relative p-2 rounded-lg overflow-scroll  max-h-32 h-auto'>
                                                                 <p className="card-description !text-justify">{countryData[4].description}</p>
                                                             </div>
                                                             <Image src={countryData[4].flag} width={380} height={190} alt='country-flag' className='absolute bottom-0 left-0 right-0 z-0 h-auto' />

@@ -601,9 +601,9 @@ const EducationLoanForm: React.FC = () => {
                     <FormLabel component="legend" className="text-gray-800 font-medium md:text-sm text-xs">
                       Please mention the test(s) you have taken
                     </FormLabel>
-                    <div className='flex gap-14'>
+                    <div className='flex flex-wrap justify-between'>
 
-                      <div className="flex flex-col gap-2">
+                     
                         <FormControlLabel
                           control={
                             <Field
@@ -644,8 +644,8 @@ const EducationLoanForm: React.FC = () => {
                           label="IELTS"
                         />
 
-                      </div>
-                      <div className="flex flex-col gap-2">
+                     
+                     
                         <FormControlLabel
                           control={
                             <Field
@@ -686,7 +686,7 @@ const EducationLoanForm: React.FC = () => {
                           label="Duolingo"
                         />
 
-                      </div>
+                    
                     </div>
                   </div>
                 </div>

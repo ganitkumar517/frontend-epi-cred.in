@@ -35,6 +35,34 @@ export const homeApi = createApi({
       }),
       // invalidatesTags: ['unverified-contact-form'],
     }),
+    createUnverifiedAdsForm: builder.mutation({
+      query: (body) => ({
+        method: "post",
+        url: "/form/create-unverified-ads-page-form",
+        body,
+      }),
+    }),
+    createAdsForm: builder.mutation({
+      query: (body) => ({
+        method: "post",
+        url: "/form/create-ads-page-form",
+        body,
+      }),
+    }),
+    bankContactUnVerifyCreateForm: builder.mutation({
+      query: (body) => ({
+        method: "post",
+        url: "/form/unverified-bank-contact-form",
+        body,
+      }),
+    }),
+    bankContactCreateForm: builder.mutation({
+      query: (body) => ({
+        method: "post",
+        url: "/form/create-bank-contact-form",
+        body,
+      }),
+    }),
     getFaqs: builder.mutation({
       query: (body) => ({
         method: "post",
@@ -92,7 +120,6 @@ export const homeApi = createApi({
         url: "/form/get-all-unverified-contact-form",
       }),
       transformResponse: (response: any) => response.data,
-      // providesTags: ['unverified-contact-form']
     }),
     getAllLoanApplication: builder.query({
       query: () => ({
@@ -181,6 +208,10 @@ export const {
   useUnverifiedContactFormMutation,
   useLazyGetAllUnverifiedContactFormQuery,
   useGetAllUnverifiedContactFormQuery,
+  useCreateAdsFormMutation,
+  useCreateUnverifiedAdsFormMutation,
+  useBankContactCreateFormMutation,
+  useBankContactUnVerifyCreateFormMutation,
   useLazyGetAllAdsFormQuery,
   useLazyGetAllUnverifiedAdsFormQuery,
   useLazyGetAllBankContactFormQuery,

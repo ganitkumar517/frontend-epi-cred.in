@@ -29,7 +29,8 @@ export default function DialogForm() {
             "/profile",
             "/success",
             "/education-loan-eligibility-checker",
-            "/dont-do-this"
+            "/dont-do-this",
+            "abroad-study-loan"
         ];
 
         const isExcludedRoute = excludedRoutes.some(route => pathName.includes(route));

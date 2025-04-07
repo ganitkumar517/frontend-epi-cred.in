@@ -1,0 +1,110 @@
+.spiral-container {
+    width: 100%;
+}
+.spiral-sticky {
+    width: 100%;
+    position: sticky;
+    top: 0;
+}
+
+.spiral-wrapper {
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 85vh;
+    display: flex;
+}
+.spiral-item {
+    perspective: 90rem;
+    width: 24rem;
+    height: 24rem;
+    position: relative;
+    transform: perspective(902px);
+}
+.spiral-block.first {
+    transform-style: preserve-3d;
+    transform: rotateX(0) rotateY(-3deg) rotateZ(0);
+}
+.spiral-block {
+    transform-style: preserve-3d;
+    width: 24rem;
+    height: 24rem;
+    position: absolute;
+    inset: 0%;
+    transform: rotateX(0) rotateY(45deg) rotateZ(0);
+}
+.spiral-box {
+    transform-style: preserve-3d;
+    width: 24rem;
+    height: 24rem;
+    transform: translate3d(0, 0, 30rem);
+}
+.spiral-block {
+    transform-style: preserve-3d;
+    width: 24rem;
+    height: 24rem;
+    position: absolute;
+    inset: 0%;
+    transform: rotateX(0) rotateY(45deg) rotateZ(0);
+}
+
+.spiral-content-block {
+    object-fit: cover;
+    border-radius: 1rem;
+    width: 24rem;
+    height: 24rem;
+    position: absolute;
+    inset: 0%;
+}
+.card-content-block {
+    /* grid-column-gap: 1rem;
+    grid-row-gap: 1rem; */
+    border: 1px solid #A3A3A3;
+    /* box-shadow: 0 4px 0 0 var(--black); */
+    background-color: #FFF;
+    /* box-shadow: 4px 4px 32px 0px rgba(0, 0, 0, 0.25) inset; */
+    border-radius: 16px;
+    flex-flow: column;
+    justify-content: space-between;
+    align-items: center;
+    width: 380px;
+    height: 380px;
+    padding: 28px 28px 0px; /* Updated padding-bottom to 48px */
+    display: flex;
+    gap: 16px;
+    justify-content: space-between;
+    align-items: center;
+    scale: .90;
+}
+
+.service-title {
+    color: #660038;
+    text-align: center;
+    text-transform: uppercase;
+    margin-bottom: .5rem;
+    font-family: Roboto, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+}
+.card-description {
+    color: #10141f;
+    text-align: center;
+    font-size: 12px;
+}
+.spiral-box._01 {
+    transform-style: preserve-3d;
+    transform: translate3d(0, 10rem, 30rem);
+}
+.spiral-box._02 {
+    transform-style: preserve-3d;
+    transform: translate3d(0, 20rem, 30rem);
+}
+.spiral-box._03 {
+    transform-style: preserve-3d;
+    transform: translate3d(0, 30rem, 30rem);
+}
+.spiral-box._04 {
+    transform-style: preserve-3d;
+    transform: translate3d(0, 40rem, 30rem);
+}

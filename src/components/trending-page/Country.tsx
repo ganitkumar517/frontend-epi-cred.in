@@ -32,7 +32,7 @@ export default function Country() {
     return (
         <div className='lg:py-16 py-10 lg:px-20 px-4 flex flex-col gap-16'>
             <div className='md:text-4xl text-xl font-bold text-center'>
-                Get an Education Loan for Your <span className='text-gradient'>Preferred Country</span>
+               Compare <span className='text-gradient'>15+ Lenders</span>
             </div>
             <div className='grid grid-cols-3 xl:gap-16 gap-6 xl:grid-cols-6 items-center justify-between'>
                 {countries.map((country, index) => (

@@ -208,7 +208,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                                               ? handleOnClickToggle(
                                                   category.name === 'OUR LENDING PARTNERS'
                                                     ? `Bank/${subItem.name}`
-                                                    : `Country-Page/${subItem.name}`
+                                                    : `services/abroad-education-loan/${subItem.name}`
                                                 )
                                               : handleOnClickToggle(subItem.name)
                                           }
@@ -232,7 +232,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                                     className="hover:bg-[#EDF3FD] rounded-[4px] py-2 px-2 cursor-pointer font-bold flex items-center gap-3 justify-center pl-10 max-w-72"
                                     onClick={() =>
                                       handleOnClickToggle(
-                                        menuItem.name === 'Our Services' ? `services/${subItem.name}` : subItem.name
+                                        menuItem.name === 'Our Services' ? `${subItem.name}` : subItem.name
                                       )
                                     }
                                   >

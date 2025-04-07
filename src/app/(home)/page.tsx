@@ -14,26 +14,28 @@ import Services from '@/components/home/Services'
 import StudentStories from '@/components/home/StudentStories'
 import React from 'react'
 import type { Metadata } from 'next'
+import StudentTestimonials from '@/components/ad-page/StudentTestimonials'
+import BankLenders from '@/components/ad-page/BankLenders'
 
 export const metadata: Metadata = {
+  title: 'EpiCred – Easy Education Loans for India & Abroad | Compare & Apply',
+  description:
+    'Get the best education loan for studying in India and abroad with EpiCred. Compare loan options, interest rates, and eligibility from top banks and lenders. Apply hassle-free today!',
+  openGraph: {
     title: 'EpiCred – Easy Education Loans for India & Abroad | Compare & Apply',
     description:
-        'Get the best education loan for studying in India and abroad with EpiCred. Compare loan options, interest rates, and eligibility from top banks and lenders. Apply hassle-free today!',
-    openGraph: {
-        title: 'EpiCred – Easy Education Loans for India & Abroad | Compare & Apply',
-        description:
-            'Get the best education loan for studying in India and abroad with EpiCred. Compare loan options, interest rates, and eligibility from top banks and lenders. Apply hassle-free today!',
-        type: 'website',
-        images: [
-            {
-                url: 'https://res.cloudinary.com/dydvnnl6r/image/upload/v1741584377/og-images/kltzyifb6xmnyp8eozbj.png',
-                alt: 'EpiCred Home page Image',
-            },
-        ],
-    },
-    alternates: {
-        canonical: 'https://epicred.in',
-    },
+      'Get the best education loan for studying in India and abroad with EpiCred. Compare loan options, interest rates, and eligibility from top banks and lenders. Apply hassle-free today!',
+    type: 'website',
+    images: [
+      {
+        url: 'https://res.cloudinary.com/dydvnnl6r/image/upload/v1741584377/og-images/kltzyifb6xmnyp8eozbj.png',
+        alt: 'EpiCred Home page Image',
+      },
+    ],
+  },
+  alternates: {
+    canonical: 'https://epicred.in',
+  },
 }
 
 
@@ -46,10 +48,12 @@ export default function page() {
         <LandingPage />
         <HowItWorks />
         <DreamDestination />
-        <OurLoanPartners />
+        <BankLenders />
+        {/* <OurLoanPartners /> */}
         <ImpactNumbers />
         <OurTools />
-        <StudentStories />
+        {/* <StudentStories /> */}
+        <StudentTestimonials />
         <Services />
         <FAQ topic='home-page' />
         <BookSession />

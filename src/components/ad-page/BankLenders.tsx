@@ -1,3 +1,4 @@
+'use client'
 import Image from 'next/image';
 import React, { useState, useEffect } from 'react';
 import ClaimFormAdsDialog from './ClaimFormAdsDialog';
@@ -75,7 +76,7 @@ export default function BankLenders() {
     return (
         <div className='lg:py-16 py-10 lg:px-20 px-4 flex flex-col gap-10'>
             <div className='md:text-4xl text-xl font-bold text-center'>
-                Compare Interest from <span className='text-gradient'>15+ lenders</span>
+                Compare Interest from <span className='text-gradient'>15+ Lenders</span>
             </div>
             <div className='grid grid-cols-3 xl:gap-2 xl:grid-cols-5 items-center justify-between'>
                 {displayedBanks.map((bank, index) => (
@@ -88,19 +89,19 @@ export default function BankLenders() {
                     </div>
                 ))}
             </div>
-            {seeMore && (
-                <div className='grid grid-cols-3 xl:gap-2 xl:grid-cols-5 items-center justify-between -mt-8'>
-                    {displayedMoreBanks.map((bank, index) => (
-                        <div
-                            key={index}
-                            className='text-center md:mx-auto flex flex-col justify-center items-center md:py-6 py-3 lg:w-[300px] md:px-12 px-4 gap-1 cursor-pointer'
-                            onClick={() => handleBankClick(bank)}
-                        >
-                            <Image src={bank.image} alt={`${bank.name}`} width={280} height={200} />
-                        </div>
-                    ))}
-                </div>
-            )}
+            <div
+                className={`grid grid-cols-3 xl:gap-2 xl:grid-cols-5 items-center justify-between -mt-8 overflow-hidden transition-all duration-500 ease-in-out ${seeMore ? 'max-h-[1000px] opacity-100' : 'max-h-0 opacity-0'}`}
+            >
+                {displayedMoreBanks.map((bank, index) => (
+                    <div
+                        key={index}
+                        className='text-center md:mx-auto flex flex-col justify-center items-center md:py-6 py-3 lg:w-[300px] md:px-12 px-4 gap-1 cursor-pointer'
+                        onClick={() => handleBankClick(bank)}
+                    >
+                        <Image src={bank.image} alt={`${bank.name}`} width={280} height={200} />
+                    </div>
+                ))}
+            </div>
             <p
                 className='text-end text-sm md:text-base -mt-10 md:mr-4 lg:mr-10 mr-0 xl:mr-0 hover:text-blue-600 cursor-pointer hover:underline'
                 onClick={() => setSeeMore(!seeMore)}

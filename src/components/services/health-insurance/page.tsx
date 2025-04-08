@@ -9,6 +9,7 @@ import Footer from '@/components/common/Footer';
 import Compare from './Compare';
 import { useApplyServicesMutation } from '@/store/api/servicesApi';
 import toast from 'react-hot-toast';
+import ServiceBanner from '@/components/common/ServiceBanner';
 
 interface FormValues {
     name: string;
@@ -44,10 +45,21 @@ const page = () => {
         <div>
             <Nav>
                 <div className='home-page'>
-                    <Banner title={<>Health Insurance</>}
-                        description={<>Cheap Insurance Solutions for Every Indian Student!</>}
-                        imageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/v1/services/nmqvch2reaecltg5kq8p"
-                    />
+                <ServiceBanner
+            title="HEALTH INSURANCE"
+            listItems={[
+              "Comprehensive Medical Coverage Abroad",
+              "Covers Emergency Hospitalization",
+              "Meets University Health Requirements",
+              "Cashless Treatment Facilities",
+            ]}
+            button1Text="Check Eligibility"
+            button2Text="Apply Now"
+            rightImageSrc="/refer-earn/banner-pic.png"
+            absoluteImageSrc="/refer-earn/health.png"
+            absoluteImageWidth={500}
+            absoluteImageHeight={500}
+          />
                     <Compare />
 
 

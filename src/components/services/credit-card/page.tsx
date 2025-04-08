@@ -12,6 +12,7 @@ import Services from '../common/Services';
 import Footer from '@/components/common/Footer';
 import { useApplyServicesMutation } from '@/store/api/servicesApi';
 import toast from 'react-hot-toast';
+import ServiceBanner from '@/components/common/ServiceBanner';
 
 interface FormValues {
     name: string;
@@ -47,10 +48,21 @@ const page = () => {
         <div>
             <Nav>
                 <div className='home-page'>
-                    <Banner title={<>Credit Card USA</>}
-                        description={<>Understanding Credit Cards in the USA: Your Financial Powerhouse</>}
-                        imageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/v1/services/ry9sjinamhtse4meez5g"
-                    />
+                   <ServiceBanner
+                                            title="Student Credit Card"
+                                            listItems={[
+                                              "No Credit History Required",
+                                              "Build Your U.S. Credit Score from Day One",
+                                              "Easy Online Application",
+                                              "Exclusive Student Rewards",
+                                            ]}
+                                            button1Text="Check Eligibility"
+                                            button2Text="Apply Now"
+                                            rightImageSrc="/refer-earn/banner-pic.png"
+                                            absoluteImageSrc="/refer-earn/credit.png"
+                                            absoluteImageWidth = {400}
+                                            absoluteImageHeight = {400}
+                                          />
                     <History
                         heading="Indian Credit History to U.S."
                         highlight="Credit Card"

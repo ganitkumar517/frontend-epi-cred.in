@@ -10,6 +10,7 @@ import ForexChoose from "./ForexChoose";
 import ForexTable from "./ForexTable";
 import Services from "../common/Services";
 import Footer from "@/components/common/Footer";
+import ServiceBanner from "@/components/common/ServiceBanner";
 
 interface FormValues {
   name: string;
@@ -48,12 +49,20 @@ const page = () => {
     <div>
       <Nav>
         <div className="home-page">
-          <Banner
-            title={<>Forex Cards</>}
-            description={
-              <>Understanding Forex Cards: Your Global Money Companion</>
-            }
-            imageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/v1/services/ydqknsubkmgryr7xnry2"
+          <ServiceBanner
+            title="FOREX CARD"
+            listItems={[
+              "Zero Currency Conversion Charges",
+              "Safer than Cash During Travel",
+              "Easy Online Reload Anytime",
+              "Accepted Worldwide for Payments & Withdrawals",
+            ]}
+            button1Text="Check Eligibility"
+            button2Text="Apply Now"
+            rightImageSrc="/refer-earn/banner-pic.png"
+            absoluteImageSrc="/refer-earn/forex.png"
+            absoluteImageWidth={700}
+            absoluteImageHeight={500}
           />
           <History
             heading="Compare and Get the Best Forex Card for "

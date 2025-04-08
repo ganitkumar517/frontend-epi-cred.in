@@ -10,6 +10,7 @@ import Footer from '@/components/common/Footer';
 import { useApplyServicesMutation } from '@/store/api/servicesApi';
 import toast from 'react-hot-toast';
 import Services from '../common/Services';
+import ServiceBanner from '@/components/common/ServiceBanner';
 
 interface FormValues {
     name: string;
@@ -45,10 +46,19 @@ const page = () => {
         <div>
             <Nav>
                 <div className='home-page'>
-                    <Banner title={<>Block Account (Germany)</>}
-                        description={<>Get your German account Fast, Easy, Hassle-Free</>}
-                        imageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/services/lpqfq8k94e8vyk581w6k.svg"
-                    />
+                    <ServiceBanner
+                                             title="Block Account"
+                                             listItems={[
+                                               "Essential for German Student Visa",
+                                               "Easy Online Setup",
+                                               "Fast Processing & Approval",
+                                               "Government-Approved Providers",
+                                             ]}
+                                             button1Text="Start Application"
+                                             button2Text="Know more"
+                                             rightImageSrc="/refer-earn/banner-pic.png"
+                                             absoluteImageSrc="/refer-earn/germany.png"
+                                           />
                     <History
                         heading="What is "
                         highlight="blocked account?"

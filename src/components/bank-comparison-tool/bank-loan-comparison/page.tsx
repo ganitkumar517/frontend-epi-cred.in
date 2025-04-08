@@ -2,17 +2,27 @@ import React from 'react'
 import Loan_Comparison from './bank-Loan_Comparison'
 import Nav from '@/components/common/Nav'
 import Footer from '@/components/common/Footer'
-import Banner from '../../common/Banner'
+import ToolBanner from '@/components/common/ToolBanner'
 
 export default function page() {
     return (
         <div>
             <Nav>
                 <div className='home-page'>
-                    <Banner title={<>Bank Comparison</>}
-                        description={<>Compare loan offers from different banks.</>}
-                        imageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/h_320,w_320/tools/our-tools/cx2v61mecnuzerx9lehz.svg"
-                    />
+                   <ToolBanner
+                               title="BANK COMPARISON TOOL"
+                               listItems={[
+                                 "Compare interest rates",
+                                 "Check processing fees",
+                                 "View loan tenures",
+                                 "Choose the top lender",
+                               ]}
+                               button1Text="Compare Banks"
+                               rightImageSrc="/refer-earn/banner-pic.png"
+                               absoluteImageSrc="/refer-earn/comparison.png"
+                               absoluteImageWidth={380}
+                               absoluteImageHeight={380}
+                             />
                     <Loan_Comparison />
                 </div>
                 <Footer />

@@ -12,6 +12,7 @@ import WhoChoose from './WhoChoose'
 import Nav from '@/components/common/Nav'
 import Footer from '@/components/common/Footer'
 import FAQ from '@/components/home/FAQ'
+import ServiceBanner from '@/components/common/ServiceBanner'
 
 interface FormValues {
     name: string;
@@ -47,10 +48,19 @@ export default function page() {
         <div>
             <Nav>
                 <div className='home-page'>
-                    <Banner title={<>UK Bank Account</>}
-                        description={<>Cheap Travel Insurance Solutions for Every Indian Student!</>}
-                        imageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/services/sxf9hf0oggqs0fg8pjax.svg"
-                    />
+                   <ServiceBanner
+                         title="UK Bank Account"
+                         listItems={[
+                           "Zero Balance Student Accounts",
+                           "No Monthly Fees ",
+                           "Explore Banks",
+                           "Apply now",
+                         ]}
+                         button1Text="Check Plans"
+                         button2Text="Apply Now"
+                         rightImageSrc="/refer-earn/banner-pic.png"
+                         absoluteImageSrc="/refer-earn/city.png"
+                       />
                     <History
                         heading="Gateway to "
                         highlight="Hassle-free banking"

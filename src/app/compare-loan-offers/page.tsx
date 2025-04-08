@@ -4,6 +4,7 @@ import Nav from '@/components/common/Nav'
 import Banner from '@/components/common/Banner'
 import CompareTable from '@/components/compare-loan-offers/CompareTable'
 import type { Metadata } from 'next'
+import ToolBanner from '@/components/common/ToolBanner'
 
 export const metadata: Metadata = {
     title: 'Compare Education Loan Offers – Find the Best Study Loan Deal',
@@ -30,13 +31,20 @@ const Page = () => {
     return (
         <div>
           <Nav>
-            <Banner
-                title={<>Compare Loan Offers</>}
-                description={
-                  <>Compare Student loan options from various lenders for Master's</>
-                }
-                imageSrc="/tools/Compare-loan.svg"
-            />
+            <ToolBanner
+                                                          title="COMPARE LOAN OFFER"
+                                                          listItems={[
+                                                            "Side-by-side lender comparison",
+                                                            "Lowest interest rates & charges",
+                                                            "Filter by loan amount & tenure",
+                                                            "Instant eligibility check",
+                                                          ]}
+                                                          button1Text="Compare Now"
+                                                          rightImageSrc="/refer-earn/banner-pic.png"
+                                                          absoluteImageSrc="/refer-earn/compare.png"
+                                                          absoluteImageWidth={320}
+                                                          absoluteImageHeight={320}
+                                                        />
             <CompareTable />
             <Footer />
                 </Nav>

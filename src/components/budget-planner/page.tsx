@@ -11,6 +11,7 @@ import Nav from '../common/Nav';
 import Footer from '../common/Footer';
 import Banner from '../common/Banner';
 import { categories, getBalancesByMonthAndYear, getExpensesByMonthAndYear, getIncomeByMonthAndYear } from './constant';
+import ToolBanner from '../common/ToolBanner';
 
 
 export default function Page() {
@@ -83,11 +84,20 @@ export default function Page() {
     <div>
       <Nav>
         <div className="home-page">
-          <Banner
-            title={<>Budget Calculator</>}
-            description={<>Plan your study abroad budget efficiently.</>}
-            imageSrc="/tools/budget-calculator.svg"
-          />
+        <ToolBanner
+                               title="BUDGET CALCULATOR"
+                               listItems={[
+                                 "Plan monthly expenses",
+                                 "Track savings goals",
+                                 "Manage tuition and living costs",
+                                 "Stay financially secure abroad",
+                               ]}
+                               button1Text="Create Budget"
+                               rightImageSrc="/refer-earn/banner-pic.png"
+                               absoluteImageSrc="/refer-earn/budget.png"
+                               absoluteImageWidth={380}
+                               absoluteImageHeight={380}
+                             />
           <div className="flex flex-col lg:flex-row">
             <div className="xl:w-3/4 lg:w-2/3 w-full">
               <BudgetReport expenses={expenses} incomes={incomes} setDateFilter={setDateFilter} data={data} totalBalances={totalBalances} />

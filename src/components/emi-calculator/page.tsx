@@ -7,6 +7,7 @@ import SliderForms from './SliderForms';
 import Results from './Results';
 import Footer from '@/components/common/Footer';
 import Description from './Description';
+import ToolBanner from '../common/ToolBanner';
 
 const Page = () => {
 
@@ -37,7 +38,20 @@ const Page = () => {
     <div>
       <Nav>
         <div className='home-page' >
-          <Banner />
+          <ToolBanner
+            title="EMI CALCULATOR"
+            listItems={[
+              "Affordable Data Plans",
+              "Active Before You Fly",
+              "No Hidden Roaming Charges",
+              "24x7 Support Available",
+            ]}
+            button1Text="Calculate EMI"
+            rightImageSrc="/refer-earn/banner-pic.png"
+            absoluteImageSrc="/refer-earn/emi.png"
+            absoluteImageWidth={480}
+            absoluteImageHeight={480}
+          />
           <div className="flex lg:flex-row flex-col lg:justify-between lg:mx-20   gap-4 items-start pt-10  " ref={stepComponentRef}>
             <SliderForms setEmiResult={setEmiResult} />
             {emiResult && <Results type="emi" emiResult={emiResult} />}

@@ -11,6 +11,7 @@ import ScholarshipCard from './ScholarshipCard';
 import SideAccordian from './SideAccordian';
 import { useLazyConvertCurrencyQuery } from '@/store/api/toolsApi';
 import { useSearchParams } from 'next/navigation'; // Import useSearchParams
+import ServiceBanner from '@/components/common/ServiceBanner';
 
 interface FormValues {
     name: string;
@@ -240,11 +241,21 @@ const Page = () => {
         <div>
             <Nav>
                 <div className="home-page">
-                    <Banner
-                        title={<>Scholarships</>}
-                        description={<>Explore the scholarships based on your merits and needs.</>}
-                        imageSrc="/services/scholarship.svg"
-                    />
+                     <ServiceBanner
+                                                    title="SCHOLARSHIPS"
+                                                    listItems={[
+                                                      "Find Scholarships for Your Course & Country",
+                                                      "Apply with Expert Guidance",
+                                                      "Get Funding for Tuition & Living Costs",
+                                                      "Scholarships with No Repayment Option",
+                                                    ]}
+                                                    button1Text="Explore Scholarships"
+                                                    button2Text="Apply Now"
+                                                    rightImageSrc="/refer-earn/banner-pic.png"
+                                                    absoluteImageSrc="/refer-earn/scholarship.png"
+                                                    absoluteImageWidth={500}
+                                                    absoluteImageHeight={500}
+                                                  />
                     <div className="flex flex-col lg:flex-row justify-center gap-10">
                         <SideAccordian
                             selectedFiltersQuery={selectedFiltersQuery}

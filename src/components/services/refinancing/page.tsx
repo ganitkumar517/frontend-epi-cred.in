@@ -14,6 +14,7 @@ import Footer from '@/components/common/Footer'
 import FAQ from '@/components/home/FAQ'
 import HowTransfer from './HowTransfer';
 import BalanceTransfer from './BalanceTransfer';
+import ServiceBanner from '@/components/common/ServiceBanner';
 
 interface FormValues {
     name: string;
@@ -49,10 +50,21 @@ export default function page() {
         <div>
             <Nav>
                 <div className='home-page'>
-                    <Banner title={<>Refinancing (Balance Transfer)</>}
-                        description={<>Refinance your education loan to lower interest rates and payments.</>}
-                        imageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/h_320,w_320/v1/services/yvpo5tmxqwpmnw4r3sz6"
-                    />
+                     <ServiceBanner
+                                title="REFINANCING"
+                                listItems={[
+                                  "Lowest Interest Rates for Existing Loans",
+                                  "Reduce Your Monthly Emi Burden",
+                                  "Flexible Repayment Options",
+                                  "Transfer Your Loan to Better Lenders",
+                                ]}
+                                button1Text="Check Eligibility"
+                                button2Text="Apply Now"
+                                rightImageSrc="/refer-earn/banner-pic.png"
+                                absoluteImageSrc="/refer-earn/refinancing.png"
+                                absoluteImageWidth={500}
+                                absoluteImageHeight={500}
+                              />
                     <History
                         heading="What is "
                         highlight="Balance Transfer?"

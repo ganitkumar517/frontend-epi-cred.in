@@ -12,6 +12,7 @@ import HowToFind from './HowToFind';
 import { useApplyServicesMutation } from '@/store/api/servicesApi';
 import toast from 'react-hot-toast';
 import Services from '../common/Services';
+import ServiceBanner from '@/components/common/ServiceBanner';
 
 interface FormValues {
   name: string;
@@ -47,7 +48,21 @@ const page = () => {
     <div>
       <Nav>
         <div className='home-page'>
-          <Banner />
+          <ServiceBanner
+                                                                         title="DOMESTIC EDUCATION LOAN"
+                                                                         listItems={[
+                                                                           "Low Interest Rates",
+                                                                           "Quick Approval Process",
+                                                                           "Flexible Repayment Options",
+                                                                           "Covers Different Options",
+                                                                         ]}
+                                                                         button1Text="Check Eligibility"
+                                                                         button2Text="Apply Now"
+                                                                         rightImageSrc="/refer-earn/banner-pic.png"
+                                                                         absoluteImageSrc="/refer-earn/dpmestic.png"
+                                                                         absoluteImageWidth = {700}
+                                                                         absoluteImageHeight = {500}
+                                                                       />
           <History
             heading="What We  "
             highlight="Do?"

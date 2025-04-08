@@ -11,6 +11,7 @@ import Footer from '@/components/common/Footer';
 import { useApplyServicesMutation } from '@/store/api/servicesApi';
 import toast from 'react-hot-toast';
 import Services from '../common/Services';
+import ServiceBanner from '@/components/common/ServiceBanner';
 
 interface FormValues {
     name: string;
@@ -46,10 +47,21 @@ const page = () => {
         <div>
             <Nav>
                 <div className='home-page'>
-                    <Banner title={<>GIC (Canada)</>}
-                        description={<>Secure your GIC with EpiCred's expert guidance</>}
-                        imageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/services/w17prfdokaf5czimddkd.svg"
-                    />
+                     <ServiceBanner
+                                                                title="GIC ACCOUNT"
+                                                                listItems={[
+                                                                  "Fast & Hassle-Free Process",
+                                                                  "Competitive Interest Rates",
+                                                                  "Guaranteed Investment Certificate for Visa",
+                                                                  "Approved by IRCC Canada",
+                                                                ]}
+                                                                button1Text="Check Eligibility"
+                                                                button2Text="Apply Now"
+                                                                rightImageSrc="/refer-earn/banner-pic.png"
+                                                                absoluteImageSrc="/refer-earn/gic.png"
+                                                                absoluteImageWidth = {400}
+                                                                absoluteImageHeight = {400}
+                                                              />
                     <History
                         heading="What is "
                         highlight="GIC?"

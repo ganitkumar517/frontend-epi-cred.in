@@ -11,6 +11,7 @@ import FAQ from '@/components/home/FAQ';
 import Footer from '@/components/common/Footer';
 import { useApplyServicesMutation } from '@/store/api/servicesApi';
 import toast from 'react-hot-toast';
+import ServiceBanner from '@/components/common/ServiceBanner';
 
 interface FormValues {
   name: string;
@@ -46,9 +47,20 @@ const page = () => {
     <div>
       <Nav>
         <div className='home-page'>
-          <Banner title={<>International Sim Cards</>}
-            description={<>This tool is to explore sim cards which can be used internationally without interruption.</>}
-            imageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/v1/services/kxg96wscm5ewsv1esylp"
+        <ServiceBanner
+            title="INTERNATIONAL SIM CARD"
+            listItems={[
+              "Affordable Data Plans",
+              "Active Before You Fly",
+              "No Hidden Roaming Charges",
+              "24x7 Support Available",
+            ]}
+            button1Text="Check Eligibility"
+            button2Text="Apply Now"
+            rightImageSrc="/refer-earn/banner-pic.png"
+            absoluteImageSrc="/refer-earn/international.png"
+            absoluteImageWidth={350}
+            absoluteImageHeight={350}
           />
           <History
             heading="Choose the Best SIM Card for Your "

@@ -67,10 +67,10 @@ const ServiceBanner: React.FC<ServiceBannerProps> = ({
             ))}
           </ul>
           <div className="flex gap-8 mt-4">
-            <button className="shin bg-white border-gradient p-2 w-[160px] sm:w-[180px] rounded-lg font-bold hover:scale-105 transition-custom">
+            <button className="shin bg-white border-gradient p-2 w-[160px] sm:w-[200px] rounded-lg font-bold hover:scale-105 transition-custom text-nowrap">
               <div className="text-gradient">{button1Text}</div>
             </button>
-            <button className="shin bg-custom-effect p-2 w-[160px] sm:w-[180px] rounded-lg text-white font-bold hover:scale-105 transition-custom">
+            <button className="shin bg-custom-effect p-2 w-[160px] sm:w-[200px] rounded-lg text-white font-bold hover:scale-105 transition-custom">
               {button2Text}
             </button>
           </div>

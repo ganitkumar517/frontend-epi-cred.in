@@ -14,6 +14,7 @@ import SpecialBenefits from './SpecialBenefits';
 import ReadyApply from '../common/ReadyApply';
 import { useApplyServicesMutation } from '@/store/api/servicesApi';
 import toast from 'react-hot-toast';
+import ServiceBanner from '@/components/common/ServiceBanner';
 
 interface FormValues {
   name: string;
@@ -49,7 +50,19 @@ const page = () => {
     <div>
       <Nav>
         <div className='home-page'>
-          <Banner />
+        <ServiceBanner
+      title="Abroad Education Loan"
+      listItems={[
+        "Zero Processing Fee",
+        "Pay Tuition Fee After Visa Approval",
+        "Study Gap Accepted",
+        "No Requirement for Old Funds",
+      ]}
+      button1Text="Check Eligibility"
+      button2Text="Apply Now"
+      rightImageSrc="/refer-earn/banner-pic.png"
+      absoluteImageSrc="/refer-earn/airplane.png"
+    />
           <History
             heading="What We  "
             highlight="Do?"

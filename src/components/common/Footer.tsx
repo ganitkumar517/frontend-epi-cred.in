@@ -152,7 +152,7 @@ const Footer = () => {
               <Typography
                 key={index}
                 className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-                onClick={() => router.push(`/services/${item.split(' ').join('-').toLowerCase()}`)}
+                onClick={() => router.push(`/${item.split(' ').join('-').toLowerCase()}`)}
               >
                 {item}
               </Typography>
@@ -325,7 +325,7 @@ const Footer = () => {
               <Typography
                 key={index}
                 className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-                onClick={() => router.push(`/services/${item.split(' ').join('-').toLowerCase()}`)}
+                onClick={() => router.push(`/${item.split(' ').join('-').toLowerCase()}`)}
               >
                 {item}
               </Typography>
@@ -456,7 +456,7 @@ const Footer = () => {
             <Typography
               key={index}
               className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-              onClick={() => router.push(`/country-page/${item.split(' ').join('-').toLowerCase()}`)}
+              onClick={() => router.push(`/services/abroad-education-loan/${item.split(' ').join('-').toLowerCase()}`)}
             >
               {item}
             </Typography>

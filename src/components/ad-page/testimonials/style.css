@@ -71,7 +71,7 @@
     height: 380px;
     padding: 28px 28px 0px; /* Updated padding-bottom to 48px */
     display: flex;
-    gap: 16px;
+    gap: 60px;
     justify-content: space-between;
     align-items: center;
     scale: .90;

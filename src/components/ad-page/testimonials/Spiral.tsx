@@ -9,11 +9,34 @@ import CurrencyRupeeIcon from '@mui/icons-material/CurrencyRupee';
 
 export default function Spiral() {
     const containerRef = useRef(null);
+    const scrollableRefs = useRef<HTMLDivElement[]>([]);
 
     const { scrollYProgress } = useScroll({
         target: containerRef,
         offset: ["start start", "end end"]
     });
+
+    // Add refs for scrollable content
+    useEffect(() => {
+        // Find all scrollable content divs
+        const scrollableElements = document.querySelectorAll('.scrollable-content');
+        scrollableRefs.current = Array.from(scrollableElements) as HTMLDivElement[];
+
+        // Add event listeners to prevent scroll propagation
+        const handleWheel = (e: WheelEvent) => {
+            e.stopPropagation();
+        };
+
+        scrollableRefs.current.forEach(element => {
+            element.addEventListener('wheel', handleWheel, { passive: false });
+        });
+
+        return () => {
+            scrollableRefs.current.forEach(element => {
+                element.removeEventListener('wheel', handleWheel);
+            });
+        };
+    }, []);
 
     const rotateY = useTransform(
         scrollYProgress,
@@ -115,13 +138,13 @@ export default function Spiral() {
                                                 <div className="text-[10px] font-bold flex items-start gap-2 text-[#5D0033]"><span className='flex items-center gap-2 font-normal text-black'>College <AccountBalanceIcon className='text-xs' /></span>{countryData[0].college}</div>
                                                 <div className="text-[10px] font-bold flex  gap-2 text-[#5D0033]"><span className='flex items-center gap-2  font-normal text-black'>Loan Amount <CurrencyRupeeIcon className='text-xs' /></span>{countryData[0].course}</div>
                                             </div>
-                                            <div className='max-w-[120px] max-h-[120px] w-full h-full rounded-lg overflow-hidden'>
+                                            <div className='max-w-[100px] max-h-[120px] w-full h-full rounded-lg overflow-hidden'>
                                                 <Image src={countryData[0].image} width={120} height={120} loading="lazy" alt="priya-sharma-image" className='w-full h-full' />
                                             </div>
                                         </div>
 
                                         <div className='flex justify-center items-center h-full'>
-                                            <div className='bg-[rgba(255,255,255,0.90)] z-10 relative p-2 rounded-lg overflow-scroll  max-h-32 h-auto'>
+                                            <div className='bg-[rgba(255,255,255,0.90)] z-10 relative p-2 rounded-lg  overflow-y-auto max-h-32 h-auto scrollable-content'>
                                                 <p className="card-description !text-justify">{countryData[0].description}</p>
                                             </div>
                                             <Image src={countryData[0].flag} width={380} height={190} alt='country-flag' className='absolute bottom-0 left-0 right-0 z-0   ' />
@@ -149,13 +172,13 @@ export default function Spiral() {
                                                     <div className="text-[10px] font-bold flex items-start whitespace-nowrap gap-2 text-[#5D0033]"><span className='flex font-normal items-center gap-2 text-black'>College <AccountBalanceIcon className='text-xs' /></span>{countryData[1].college}</div>
                                                     <div className="text-[10px] font-bold flex  gap-2 text-[#5D0033]"><span className='flex  font-normal items-center gap-2 text-black'>Loan Amount <CurrencyRupeeIcon className='text-xs' /></span>{countryData[1].course}</div>
                                                 </div>
-                                                <div className='max-w-[120px] max-h-[120px] w-full h-full rounded-lg overflow-hidden'>
+                                                <div className='max-w-[100px] max-h-[120px] w-full h-full rounded-lg overflow-hidden'>
                                                     <Image src={countryData[1].image} width={120} height={120} loading="lazy" alt="priya-sharma-image" className='w-full h-full' />
                                                 </div>
                                             </div>
 
                                             <div className='flex justify-center items-center h-full'>
-                                                <div className='bg-[rgba(255,255,255,0.90)] z-10 relative p-2 rounded-lg overflow-scroll  max-h-32 h-auto'>
+                                                <div className='bg-[rgba(255,255,255,0.90)] z-10 relative p-2 rounded-lg  overflow-y-auto max-h-32 h-auto scrollable-content'>
                                                     <p className="card-description !text-justify">{countryData[1].description}</p>
                                                 </div>
                                                 <Image src={countryData[1].flag} width={380} height={190} alt='country-flag' className='absolute bottom-0 left-0 right-0 z-0 h-auto' />
@@ -183,12 +206,12 @@ export default function Spiral() {
                                                         <div className="text-[10px] font-bold flex items-start gap-2 text-[#5D0033]"><span className='flex font-normal items-center gap-2 text-black'>College <AccountBalanceIcon className='text-xs' /></span>{countryData[2].college}</div>
                                                         <div className="text-[10px] font-bold flex  gap-2 text-[#5D0033]"><span className='flex  font-normal  items-center gap-2 text-black'>Loan Amount <CurrencyRupeeIcon className='text-xs' /></span>{countryData[2].course}</div>
                                                     </div>
-                                                    <div className='max-w-[120px] max-h-[120px] w-full h-full rounded-lg overflow-hidden'>
+                                                    <div className='max-w-[100px] max-h-[120px] w-full h-full rounded-lg overflow-hidden'>
                                                         <Image src={countryData[2].image} width={120} height={120} loading="lazy" alt="priya-sharma-image" className='w-full h-full' />
                                                     </div>
                                                 </div>
                                                 <div className='flex justify-center items-center h-full'>
-                                                    <div className='bg-[rgba(255,255,255,0.90)] z-10 relative p-2 rounded-lg overflow-scroll  max-h-32 h-auto'>
+                                                    <div className='bg-[rgba(255,255,255,0.90)] z-10 relative p-2 rounded-lg  overflow-y-auto max-h-32 h-auto scrollable-content'>
                                                         <p className="card-description !text-justify">{countryData[2].description}</p>
                                                     </div>
                                                     <Image src={countryData[2].flag} width={380} height={190} alt='country-flag' className='absolute bottom-0 left-0 right-0 z-0 h-auto' />
@@ -215,13 +238,13 @@ export default function Spiral() {
                                                             <div className="text-[10px] font-bold flex items-start gap-2 text-[#5D0033]"><span className='flex items-center font-normal gap-2 text-black'>College <AccountBalanceIcon className='text-xs' /></span>{countryData[3].college}</div>
                                                             <div className="text-[10px] font-bold flex  gap-2 text-[#5D0033]"><span className='flex items-center font-normal gap-2 text-black'>Loan Amount <CurrencyRupeeIcon className='text-xs' /></span>{countryData[3].course}</div>
                                                         </div>
-                                                        <div className='max-w-[120px] max-h-[120px] w-full h-full rounded-lg overflow-hidden'>
+                                                        <div className='max-w-[100px] max-h-[120px] w-full h-full rounded-lg overflow-hidden'>
                                                             <Image src={countryData[3].image} width={120} height={120} loading="lazy" alt="priya-sharma-image" className='w-full h-full' />
                                                         </div>
                                                     </div>
 
                                                     <div className='flex justify-center items-center h-full'>
-                                                        <div className='bg-[rgba(255,255,255,0.90)] z-10 relative p-2 rounded-lg overflow-scroll  max-h-32 h-auto'>
+                                                        <div className='bg-[rgba(255,255,255,0.90)] z-10 relative p-2 rounded-lg  overflow-y-auto max-h-32 h-auto scrollable-content'>
                                                             <p className="card-description !text-justify">{countryData[3].description}</p>
                                                         </div>
                                                         <Image src={countryData[3].flag} width={380} height={190} alt='country-flag' className='absolute bottom-0 left-0 right-0 z-0 h-auto' />
@@ -248,13 +271,13 @@ export default function Spiral() {
                                                                 <div className="text-[10px] font-bold flex items-start whitespace-nowrap gap-2 text-[#5D0033]"><span className='flex items-center gap-2 font-normal text-black'>College <AccountBalanceIcon className='text-xs' /></span>{countryData[4].college}</div>
                                                                 <div className="text-[10px] font-bold flex  gap-2 text-[#5D0033]"><span className='flex items-center gap-2 font-normal text-black'>Loan Amount <CurrencyRupeeIcon className='text-xs' /></span>{countryData[4].course}</div>
                                                             </div>
-                                                            <div className='max-w-[120px] max-h-[120px] w-full h-full rounded-lg overflow-hidden'>
+                                                            <div className='max-w-[100px] max-h-[120px] w-full h-full rounded-lg overflow-hidden'>
                                                                 <Image src={countryData[4].image} width={120} height={120} loading="lazy" alt="priya-sharma-image" className='w-full h-full' />
                                                             </div>
                                                         </div>
 
                                                         <div className='flex justify-center items-center h-full'>
-                                                            <div className='bg-[rgba(255,255,255,0.90)] z-10 relative p-2 rounded-lg overflow-scroll  max-h-32 h-auto'>
+                                                            <div className='bg-[rgba(255,255,255,0.90)] z-10 relative p-2 rounded-lg  overflow-y-auto max-h-32 h-auto scrollable-content'>
                                                                 <p className="card-description !text-justify">{countryData[4].description}</p>
                                                             </div>
                                                             <Image src={countryData[4].flag} width={380} height={190} alt='country-flag' className='absolute bottom-0 left-0 right-0 z-0 h-auto' />

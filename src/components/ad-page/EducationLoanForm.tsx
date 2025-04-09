@@ -80,7 +80,7 @@ const EducationLoanForm: React.FC = () => {
 
   useEffect(() => {
     const loanToken = localStorage.getItem('loanRestrictionToken');
-    if (loanToken || typeof window !== undefined) {
+    if (loanToken && typeof window !== undefined) {
       window.location.href = "/"
     }
   }, []);
@@ -303,9 +303,7 @@ const EducationLoanForm: React.FC = () => {
     }
   };
 
-  const personalloanuser = () => {
-   
-  }
+
 
   return (
     <div className="xl:w-[790px] lg:w-[550px] w-full p-6 bg-white rounded-lg shadow-lg relative">
@@ -349,7 +347,7 @@ const EducationLoanForm: React.FC = () => {
                           const selectedValue = e.target.value;
                           setFieldValue("loanType", selectedValue);
                           if (selectedValue === "personal" || selectedValue === "business") {
-                            setPersonalLoan(true); 
+                            setPersonalLoan(true);
                             localStorage.setItem('loanRestrictionToken', 'restricted');
                           }
                         }}

@@ -681,7 +681,7 @@ const ClaimFormAdsDialog = ({
                 className={`font-bold text-white py-2 w-full rounded-lg ${otp.length !== 4 ? 'bg-slate-400' : ''}`}
                 style={{ backgroundColor: otp.length !== 4 ? undefined : submitButtonColor }}
               >
-                Verify
+                Verify Details
               </button>
               <div className='text-center text-xs md:text-base'>
                 {otpTimer > 0 ? `Resend OTP in (${otpTimer} sec)` : (

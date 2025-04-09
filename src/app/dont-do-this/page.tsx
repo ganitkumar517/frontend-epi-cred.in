@@ -271,16 +271,23 @@ const Page = () => {
     }
   };
 
-  const handleFetchAndViewContactForm = async () => {
-    setDownloadFilename('ContactForm');
-    setSelectedCategory('Applied Contact Form');
-
-    const { data } = await getAllContactForm({});
-
-    if (data) {
+  const handleFetchAndViewAllContactForms = async () => {
+    setDownloadFilename('AllContactForms');
+    setSelectedCategory('Applied All Contact Forms');
+  
+    const [verifiedResponse, unverifiedResponse] = await Promise.all([
+      getAllContactForm({}),
+      getAllUnVerifiedContactForm({})
+    ]);
+  
+    const verifiedData = verifiedResponse.data || [];
+    const unverifiedData = unverifiedResponse.data || [];
+  
+    if (verifiedData || unverifiedData) {
       const groupedData: Record<string, any> = {};
-
-      data.forEach((item: {
+  
+      // Process verified data
+      verifiedData.forEach((item: {
         name: any;
         number: any;
         email: any;
@@ -297,24 +304,25 @@ const Page = () => {
         loanType: any;
       }) => {
         const key = `${item.name}-${item.number}-${item.email}`;
-
+  
         if (!groupedData[key]) {
           groupedData[key] = {
-            _id: item._id,
+            campaignName: item.leadBySource ? [extractUtmMedium(item.leadBySource)] : [],
+            createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
             name: item.name,
             'Phone Number': formatPhoneNumber(item.number),
+            genuine: 'Verified',
             email: item.email,
             targetCountry: item.targetCountry ? [item.targetCountry] : [],
             price: item.price ? [item.price] : [],
             leadBySource: item.leadBySource ? [item.leadBySource] : [],
-            campaignName: item.leadBySource ? [extractUtmMedium(item.leadBySource)] : [],
             whereClicked: item.onClickName ? [item.onClickName] : [],
-            createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
             updatedAt: dayjs(item.updatedAt).format('DD/MM/YYYY'),
             loanAmount: item.loanAmount || '',
             lenders: item.lenders || '',
             status: item.status || '',
-            loanType: item.loanType || ''
+            loanType: item.loanType || '',
+            _id: item._id,
           };
         } else {
           if (item.targetCountry && !groupedData[key].targetCountry.includes(item.targetCountry)) {
@@ -332,31 +340,9 @@ const Page = () => {
           }
         }
       });
-
-      const filteredData = Object.values(groupedData).map((item: any) => ({
-        ...item,
-        targetCountry: item.targetCountry.join(", "),
-        price: item.price.join(", "),
-        leadBySource: item.leadBySource.join(", "),
-        campaignName: item.campaignName.join(", "),
-        whereClicked: item.whereClicked.join(", "),
-      }));
-
-      setTableData(filteredData);
-      setHeaders(Object.keys(filteredData[0] || {}));
-    }
-  };
-
-  const handleFetchAndViewUnVerifyContactForm = async () => {
-    setDownloadFilename('unverifiedContactForm');
-    setSelectedCategory('Applied unVerified Contact Form');
-
-    const { data } = await getAllUnVerifiedContactForm({});
-
-    if (data) {
-      const groupedData: Record<string, any> = {};
-
-      data.forEach((item: {
+  
+      // Process unverified data
+      unverifiedData.forEach((item: {
         name: any;
         number: any;
         email: any;
@@ -370,23 +356,28 @@ const Page = () => {
         verified: any;
       }) => {
         const key = `${item.name}-${item.number}-${item.email}`;
-
+  
         if (!groupedData[key]) {
           groupedData[key] = {
+            campaignName: item.leadBySource ? [extractUtmMedium(item.leadBySource)] : [],
+            createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
             _id: item._id,
-            'Phone Verified': item.verified || '',
             name: item.name,
             'Phone Number': formatPhoneNumber(item.number),
+            genuine: 'Unverified',
             email: item.email,
             targetCountry: item.targetCountry ? [item.targetCountry] : [],
             price: item.price ? [item.price] : [],
             leadBySource: item.leadBySource ? [item.leadBySource] : [],
-            campaignName: item.leadBySource ? [extractUtmMedium(item.leadBySource)] : [],
             whereClicked: item.onClickName ? [item.onClickName] : [],
-            createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
             updatedAt: dayjs(item.updatedAt).format('DD/MM/YYYY'),
+            loanAmount: '',
+            lenders: '',
+            status: '',
+            loanType: '',
           };
         } else {
+          // If this entry already exists from verified data, keep it as Verified
           if (item.targetCountry && !groupedData[key].targetCountry.includes(item.targetCountry)) {
             groupedData[key].targetCountry.push(item.targetCountry);
           }
@@ -402,7 +393,7 @@ const Page = () => {
           }
         }
       });
-
+  
       const filteredData = Object.values(groupedData).map((item: any) => ({
         ...item,
         targetCountry: item.targetCountry.join(", "),
@@ -411,7 +402,7 @@ const Page = () => {
         campaignName: item.campaignName.join(", "),
         whereClicked: item.whereClicked.join(", "),
       }));
-
+  
       setTableData(filteredData);
       setHeaders(Object.keys(filteredData[0] || {}));
     }
@@ -609,16 +600,23 @@ const Page = () => {
     }
   };
 
-  const handleFetchAndViewAdsForm = async () => {
-    setDownloadFilename('new-ads-form');
-    setSelectedCategory('Applied Ads Contact Form');
-
-    const { data } = await getAllAdsForm({});
-
-    if (data) {
+  const handleFetchAndViewAllAdsForms = async () => {
+    setDownloadFilename('AllAdsForms');
+    setSelectedCategory('Applied All Ads Contact Forms');
+  
+    const [verifiedResponse, unverifiedResponse] = await Promise.all([
+      getAllAdsForm({}),
+      getAllUnVerifiedAdsForm({})
+    ]);
+  
+    const verifiedData = verifiedResponse.data || [];
+    const unverifiedData = unverifiedResponse.data || [];
+  
+    if (verifiedData || unverifiedData) {
       const groupedData: Record<string, any> = {};
-
-      data.forEach((item: {
+  
+      // Process verified ads data
+      verifiedData.forEach((item: {
         loanType: any;
         fullName: any;
         mobileNumber: any;
@@ -635,52 +633,39 @@ const Page = () => {
         updatedAt: string | number | dayjs.Dayjs | Date | null | undefined;
       }) => {
         const key = `${item.fullName}-${item.mobileNumber}-${item.email}`;
-
+  
         if (!groupedData[key]) {
           groupedData[key] = {
-            _id: item._id,
+            campaignName: item.websiteUrl ? [extractUtmMedium(item.websiteUrl)] : ['NA'],
+            createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
             LoanType: item.loanType || '',
             fullName: item.fullName || '',
             mobileNumber: formatPhoneNumber(item.mobileNumber),
+            genuine: 'Verified',
             email: item.email,
             targetCountry: item.targetCountry || '',
             intake: item.intake || '',
             courseLevel: item.courseLevel || '',
             LoanAmount: item.loanAmount || '',
-            testTaken: item.testTaken ? item.testTaken : [],
+            testTaken: item.testTaken ? [item.testTaken] : [],
             websiteUrl: item.websiteUrl || '',
-            createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
             updatedAt: dayjs(item.updatedAt).format('DD/MM/YYYY'),
             status: item.status || '',
+            _id: item._id,
           };
         } else {
           const existing = groupedData[key];
           if (item.testTaken && !existing.testTaken.includes(item.testTaken)) {
             existing.testTaken.push(item.testTaken);
           }
+          if (item.websiteUrl && !existing.campaignName.includes(extractUtmMedium(item.websiteUrl))) {
+            existing.campaignName.push(extractUtmMedium(item.websiteUrl));
+          }
         }
       });
-
-      const filteredData = Object.values(groupedData).map((item: any) => ({
-        ...item,
-        testTaken: item.testTaken.join(", "),
-      }));
-
-      setTableData(filteredData);
-      setHeaders(Object.keys(filteredData[0] || {}));
-    }
-  };
-
-  const handleFetchAndViewUnVerifyAdsForm = async () => {
-    setDownloadFilename('unverifiedAdsForm');
-    setSelectedCategory('Applied unVerified Ads Contact Form');
-
-    const { data } = await getAllUnVerifiedAdsForm({});
-
-    if (data) {
-      const groupedData: Record<string, any> = {};
-
-      data.forEach((item: {
+  
+      // Process unverified ads data
+      unverifiedData.forEach((item: {
         loanType: any;
         fullName: any;
         mobileNumber: any;
@@ -698,53 +683,66 @@ const Page = () => {
         updatedAt: string | number | dayjs.Dayjs | Date | null | undefined;
       }) => {
         const key = `${item.fullName}-${item.mobileNumber}-${item.email}`;
-
+  
         if (!groupedData[key]) {
           groupedData[key] = {
-            _id: item._id,
-            'Phone Verified': item.verified || '',
+            campaignName: item.websiteUrl ? [extractUtmMedium(item.websiteUrl)] : ['NA'],
+            createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
             LoanType: item.loanType || '',
             fullName: item.fullName || '',
             mobileNumber: formatPhoneNumber(item.mobileNumber),
+            genuine: 'Unverified',
             email: item.email,
             targetCountry: item.targetCountry || '',
             intake: item.intake || '',
             courseLevel: item.courseLevel || '',
             LoanAmount: item.loanAmount || '',
-            testTaken: item.testTaken ? item.testTaken : [],
+            testTaken: item.testTaken ? [item.testTaken] : [],
             websiteUrl: item.websiteUrl || '',
-            createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
             updatedAt: dayjs(item.updatedAt).format('DD/MM/YYYY'),
             status: item.status || '',
+            _id: item._id,
           };
         } else {
           const existing = groupedData[key];
           if (item.testTaken && !existing.testTaken.includes(item.testTaken)) {
             existing.testTaken.push(item.testTaken);
           }
+          if (item.websiteUrl && !existing.campaignName.includes(extractUtmMedium(item.websiteUrl))) {
+            existing.campaignName.push(extractUtmMedium(item.websiteUrl));
+          }
         }
       });
-
+  
       const filteredData = Object.values(groupedData).map((item: any) => ({
         ...item,
         testTaken: item.testTaken.join(", "),
+        campaignName: item.campaignName.join(", "),
       }));
-
+  
       setTableData(filteredData);
       setHeaders(Object.keys(filteredData[0] || {}));
     }
   };
-
-  const handleFetchAndViewBankForm = async () => {
-    setDownloadFilename('bank-contact-form');
-    setSelectedCategory('Applied Bank Contact Form');
-
-    const { data } = await getAllBankContactForm({});
-
-    if (data) {
+  
+  // Updated handleFetchAndViewAllBankForms
+  const handleFetchAndViewAllBankForms = async () => {
+    setDownloadFilename('AllBankContactForms');
+    setSelectedCategory('Applied All Bank Contact Forms');
+  
+    const [verifiedResponse, unverifiedResponse] = await Promise.all([
+      getAllBankContactForm({}),
+      getAllUnVerifiedBankContactForm({})
+    ]);
+  
+    const verifiedData = verifiedResponse.data || [];
+    const unverifiedData = unverifiedResponse.data || [];
+  
+    if (verifiedData || unverifiedData) {
       const groupedData: Record<string, any> = {};
-
-      data.forEach((item: {
+  
+      // Process verified bank data
+      verifiedData.forEach((item: {
         _id: { $oid: string };
         name: string;
         number: string;
@@ -757,42 +755,32 @@ const Page = () => {
         updatedAt: any;
       }) => {
         const key = `${item.name}-${item.number}-${item.email}`;
-
+  
         if (!groupedData[key]) {
           groupedData[key] = {
-            _id: item._id,
+            campaignName: item.websiteUrl ? [extractUtmMedium(item.websiteUrl)] : ['NA'],
+            createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
             LoanType: item.loanType || '',
             fullName: item.name || '',
             mobileNumber: formatPhoneNumber(item.number),
+            genuine: 'Verified',
             email: item.email,
             websiteUrl: item.websiteUrl || '',
             LoanAmount: item.loanAmount || '',
-            createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
             updatedAt: dayjs(item.updatedAt).format('DD/MM/YYYY'),
-            status: '', // status is not provided in the data
+            status: '', // status is not provided in the original data
+            _id: item._id,
           };
+        } else {
+          const existing = groupedData[key];
+          if (item.websiteUrl && !existing.campaignName.includes(extractUtmMedium(item.websiteUrl))) {
+            existing.campaignName.push(extractUtmMedium(item.websiteUrl));
+          }
         }
       });
-
-      const filteredData = Object.values(groupedData).map((item: any) => ({
-        ...item,
-      }));
-
-      setTableData(filteredData);
-      setHeaders(Object.keys(filteredData[0] || {}));
-    }
-  };
-
-  const handleFetchAndViewUnVerifyBankForm = async () => {
-    setDownloadFilename('unverifiedBankForm');
-    setSelectedCategory('Applied unVerified Bank Contact Form');
-
-    const { data } = await getAllUnVerifiedBankContactForm({});
-
-    if (data) {
-      const groupedData: Record<string, any> = {};
-
-      data.forEach((item: {
+  
+      // Process unverified bank data
+      unverifiedData.forEach((item: {
         _id: { $oid: string };
         name: string;
         number: string;
@@ -805,28 +793,35 @@ const Page = () => {
         updatedAt: any;
       }) => {
         const key = `${item.name}-${item.number}-${item.email}`;
-
+  
         if (!groupedData[key]) {
           groupedData[key] = {
-            _id: item._id,
-            'Phone Verified': item.verified || '',
+            campaignName: item.websiteUrl ? [extractUtmMedium(item.websiteUrl)] : ['NA'],
+            createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
             LoanType: item.loanType || '',
             fullName: item.name || '',
             mobileNumber: formatPhoneNumber(item.number),
+            genuine: 'Unverified',
             email: item.email,
             websiteUrl: item.websiteUrl || '',
             LoanAmount: item.loanAmount || '',
-            createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
             updatedAt: dayjs(item.updatedAt).format('DD/MM/YYYY'),
-            status: '', // status is not provided in the data
+            status: '', // status is not provided in the original data
+            _id: item._id,
           };
+        } else {
+          const existing = groupedData[key];
+          if (item.websiteUrl && !existing.campaignName.includes(extractUtmMedium(item.websiteUrl))) {
+            existing.campaignName.push(extractUtmMedium(item.websiteUrl));
+          }
         }
       });
-
+  
       const filteredData = Object.values(groupedData).map((item: any) => ({
         ...item,
+        campaignName: item.campaignName.join(", "),
       }));
-
+  
       setTableData(filteredData);
       setHeaders(Object.keys(filteredData[0] || {}));
     }
@@ -851,7 +846,7 @@ const Page = () => {
       );
     } else if (selectedCategory === 'Applied Contact Form') {
       editContactForm({ formId: id, key: field, value }).then((res: any) => {
-        handleFetchAndViewContactForm();
+        handleFetchAndViewAllContactForms();
         toast.success(res.data.message, { style: { marginTop: "80px" } });
       }).catch((err: any) =>
         toast.error('Failed to update contact form application', { style: { marginTop: "80px" } })
@@ -1043,12 +1038,12 @@ const Page = () => {
             {servicesLoading ? 'loading...' : 'View All Services Applications'}
           </button>
           <button
-            className="shin bg-custom-effect p-2 rounded-10 text-white font-bold hover:scale-105 transition-custom"
-            onClick={handleFetchAndViewContactForm}
-            disabled={contactFormLoading}
-          >
-            {contactFormLoading ? 'loading...' : 'View All Contact Form'}
-          </button>
+  className="shin bg-custom-effect p-2 rounded-10 text-white font-bold hover:scale-105 transition-custom"
+  onClick={handleFetchAndViewAllContactForms}
+  disabled={contactFormLoading || unverifiedContactFormLoading}
+>
+  {(contactFormLoading || unverifiedContactFormLoading) ? 'loading...' : 'View All Contact Forms'}
+</button>
           <button
             className="shin bg-custom-effect p-2 rounded-10 text-white font-bold hover:scale-105 transition-custom"
             onClick={handleFetchAndViewLoanApplications}
@@ -1070,44 +1065,20 @@ const Page = () => {
             {ToolFormloading ? 'Loading...' : 'View All Tool Contact Forms'}
           </button>
           <button
-            className="shin bg-custom-effect p-2 rounded-10 text-white font-bold hover:scale-105 transition-custom"
-            onClick={handleFetchAndViewUnVerifyContactForm}
-            disabled={unverifiedContactFormLoading}
-          >
-            {unverifiedContactFormLoading ? 'loading...' : 'View All Unverified Contact Form'}
-          </button>
+  className="shin bg-custom-effect p-2 rounded-10 text-white font-bold hover:scale-105 transition-custom"
+  onClick={handleFetchAndViewAllAdsForms}
+  disabled={adsFormLoading || unverifiedAdsFormLoading}
+>
+  {(adsFormLoading || unverifiedAdsFormLoading) ? 'loading...' : 'View All Ads Forms'}
+</button>
 
-          <button
-            className="shin bg-custom-effect p-2 rounded-10 text-white font-bold hover:scale-105 transition-custom"
-            onClick={handleFetchAndViewAdsForm}
-            disabled={adsFormLoading}
-          >
-            {adsFormLoading ? 'loading...' : 'View All Ads Form'}
-          </button>
-
-          <button
-            className="shin bg-custom-effect p-2 rounded-10 text-white font-bold hover:scale-105 transition-custom"
-            onClick={handleFetchAndViewUnVerifyAdsForm}
-            disabled={unverifiedAdsFormLoading}
-          >
-            {unverifiedAdsFormLoading ? 'loading...' : 'View All Unverified Ads Form'}
-          </button>
-
-          <button
-            className="shin bg-custom-effect p-2 rounded-10 text-white font-bold hover:scale-105 transition-custom"
-            onClick={handleFetchAndViewBankForm}
-            disabled={bankContactFormLoading}
-          >
-            {bankContactFormLoading ? 'loading...' : 'View All Bank Contact Form'}
-          </button>
-
-          <button
-            className="shin bg-custom-effect p-2 rounded-10 text-white font-bold hover:scale-105 transition-custom"
-            onClick={handleFetchAndViewUnVerifyBankForm}
-            disabled={unverifiedBankContactFormLoading}
-          >
-            {unverifiedBankContactFormLoading ? 'loading...' : 'View All Unverified Bank Contact Form'}
-          </button>
+<button
+  className="shin bg-custom-effect p-2 rounded-10 text-white font-bold hover:scale-105 transition-custom"
+  onClick={handleFetchAndViewAllBankForms}
+  disabled={bankContactFormLoading || unverifiedBankContactFormLoading}
+>
+  {(bankContactFormLoading || unverifiedBankContactFormLoading) ? 'loading...' : 'View All Bank Contact Forms'}
+</button>
 
         </div>
       </div>

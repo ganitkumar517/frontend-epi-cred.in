@@ -78,6 +78,13 @@ const EducationLoanForm: React.FC = () => {
     },
   };
 
+  useEffect(() => {
+    const loanToken = localStorage.getItem('loanRestrictionToken');
+    if (loanToken && typeof window !== undefined) {
+      window.location.href = "/"
+    }
+  }, []);
+
   // State for OTP verification
   const [personalLoan, setPersonalLoan] = useState<boolean>(false);
   const [mobileVerified, setMobileVerified] = useState<boolean>(false);
@@ -296,6 +303,8 @@ const EducationLoanForm: React.FC = () => {
     }
   };
 
+
+
   return (
     <div className="xl:w-[790px] lg:w-[550px] w-full p-6 bg-white rounded-lg shadow-lg relative">
       {otpLoading && (
@@ -334,7 +343,14 @@ const EducationLoanForm: React.FC = () => {
                       <Field
                         as={Select}
                         name="loanType"
-                        onChange={(e: any) => setFieldValue("loanType", e.target.value)}
+                        onChange={(e: any) => {
+                          const selectedValue = e.target.value;
+                          setFieldValue("loanType", selectedValue);
+                          if (selectedValue === "personal" || selectedValue === "business") {
+                            setPersonalLoan(true);
+                            localStorage.setItem('loanRestrictionToken', 'restricted');
+                          }
+                        }}
                         value={values.loanType}
                         displayEmpty
                         className="!rounded-xl"
@@ -344,8 +360,8 @@ const EducationLoanForm: React.FC = () => {
                         </MenuItem>
                         <MenuItem value="abroad">Abroad Education Loan</MenuItem>
                         <MenuItem value="domestic">Domestic Education Loan</MenuItem>
-                        <MenuItem value="personal" onClick={() => setPersonalLoan(true)}>Personal Loan</MenuItem>
-                        <MenuItem value="business">Business Loan</MenuItem>
+                        <MenuItem value="personal">Personal Loan</MenuItem>
+                        <MenuItem value="business" >Business Loan</MenuItem>
                       </Field>
                       <ErrorMessage
                         name="loanType"
@@ -724,7 +740,7 @@ const EducationLoanForm: React.FC = () => {
                   className={`font-bold text-white py-2 w-full rounded-lg ${otp.length !== 4 ? 'bg-slate-400' : 'bg-custom-effect'
                     }`}
                 >
-                  Verify
+                  Verify Mobile No.
                 </button>
                 <div className="text-center text-xs md:text-base">
                   {otpTimer > 0 ? (

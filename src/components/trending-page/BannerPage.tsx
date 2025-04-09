@@ -105,7 +105,7 @@ export default function BannerPage() {
         {["Payback tenure of 8-15 years", "Loan approval in 48 hours", "Save upto 8-10 lakhs", "Unsecured loans upto INR 1.5 Cr"].map((text, index) => (
           <button
             key={index}
-            className="py-3 px-4 bg-[#10104e] rounded-md text-white md:text-base text-xs hover:scale-105 transition-custom ease-in-out"
+            className="py-2.5 px-4 bg-white border-gradient rounded-md text-black md:text-base text-xs hover:scale-105 transition-custom ease-in-out"
             onClick={handleFormOpen}
           >
             {text}

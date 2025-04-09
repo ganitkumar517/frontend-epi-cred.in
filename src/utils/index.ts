@@ -15,6 +15,14 @@ const getAccessToken = (): string | null => {
     return null;
 };
 
+const getAdminAccessToken = (): string | null => {
+    if (isBrowser) {
+        return localStorage.getItem("token");
+    }
+    return null;
+};
+
+
 // Get the profile picture URL from localStorage
 const getProfilePic = (): string | null => {
     if (isBrowser) {
@@ -23,6 +31,12 @@ const getProfilePic = (): string | null => {
     return null;
 };
 
+const getAdminProfilePic = (): string | null => {
+    if (isBrowser) {
+        return localStorage.getItem("userImage");
+    }
+    return null;
+};
 // Update the profile picture URL in localStorage
 const updateProfilePic = (url: string): void => {
     if (isBrowser) {
@@ -41,6 +55,18 @@ const logOut = (): void => {
         window.location.href = "/auth"
     }
 };
+
+const logOutAdmin = (): void => {
+    if (isBrowser) {
+        localStorage.removeItem("AdminToken");
+        localStorage.removeItem("AdminRefresh");
+        localStorage.removeItem("isAdminLoggedIn");
+        localStorage.removeItem("AdminUser");
+        toast.success('Logout successfully')
+        window.location.href = "/"
+    }
+};
+
 
 const logOutAccess = (): void => {
     if (isBrowser) {
@@ -80,4 +106,4 @@ const getDataByToken = (token: string | null): { decoded?: TokenData; isError: b
     }
 };
 
-export { isLoggedIn, logOut, getTokenData, getDataByToken, getAccessToken, getProfilePic, updateProfilePic, logOutAccess };
+export { isLoggedIn, logOut, getTokenData, getDataByToken, getAccessToken, getProfilePic, updateProfilePic, logOutAccess, logOutAdmin, getAdminAccessToken, getAdminProfilePic };

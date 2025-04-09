@@ -1,0 +1,1041 @@
+'use client';
+
+import Nav from '@/components/common/Nav';
+import {
+  useEditContactMutation,
+  useEditLoanApplicationMutation,
+  useEditServiceMutation,
+  useLazyGetAllAdsFormQuery,
+  useLazyGetAllBankContactFormQuery,
+  useLazyGetAllContactFormQuery,
+  useLazyGetAllLoanApplicationQuery,
+  useLazyGetAllServicesApplicationQuery,
+  useLazyGetAllUnverifiedAdsFormQuery,
+  useLazyGetAllUnverifiedBankContactFormQuery,
+  useLazyGetAllUnverifiedContactFormQuery,
+} from '@/store/api/homeApi';
+import React, { useState } from 'react';
+import * as XLSX from 'xlsx';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Paper,
+  Button,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  Typography,
+  Grid,
+  IconButton,
+  Box,
+} from '@mui/material';
+import { useSearchParams } from 'next/navigation';
+import DatePicker from "react-datepicker";
+import "react-datepicker/dist/react-datepicker.css";
+import TuneIcon from '@mui/icons-material/Tune';
+import VisibilityIcon from '@mui/icons-material/Visibility';
+import { useLazyGetCheckLoanEligibilityDataQuery, useLazyGetToolContactFormDataQuery } from '@/store/api/toolsApi';
+import dayjs from 'dayjs';
+import isSameOrAfter from 'dayjs/plugin/isSameOrAfter';
+import isSameOrBefore from 'dayjs/plugin/isSameOrBefore';
+import toast from 'react-hot-toast';
+
+// Extend dayjs with the plugins
+dayjs.extend(isSameOrAfter);
+dayjs.extend(isSameOrBefore);
+
+const formatPhoneNumber = (phone: string | number | undefined): string => {
+  if (!phone) return '';
+  const cleaned = phone.toString().replace(/\D/g, '');
+  if (cleaned.length === 12 && cleaned.startsWith('91')) {
+    return cleaned.slice(2);
+  }
+  if (cleaned.length === 10) {
+    return cleaned;
+  }
+  return cleaned;
+};
+
+const formatColumnHeader = (header: string): string => {
+  const parts = header.replace(/['"]/g, '').split('.');
+  const lastPart = parts[parts.length - 1];
+  const formatted = lastPart
+    .replace(/([A-Z])/g, ' $1')
+    .replace(/^./, (str) => str.toUpperCase());
+  return formatted
+    .replace('Id', 'ID')
+    .replace('Url', 'URL')
+    .replace('Pg', 'PG')
+    .replace('Ug', 'UG');
+};
+
+const Leads = () => {
+  const [getAllServicesApplication, { isLoading: servicesLoading }] = useLazyGetAllServicesApplicationQuery();
+  const [getAllContactForm, { isLoading: contactFormLoading }] = useLazyGetAllContactFormQuery();
+  const [getAllUnVerifiedContactForm, { isLoading: unverifiedContactFormLoading }] = useLazyGetAllUnverifiedContactFormQuery();
+  const [getAllUnVerifiedAdsForm, { isLoading: unverifiedAdsFormLoading }] = useLazyGetAllUnverifiedAdsFormQuery();
+  const [getAllBankContactForm, { isLoading: bankContactFormLoading }] = useLazyGetAllBankContactFormQuery();
+  const [getAllUnVerifiedBankContactForm, { isLoading: unverifiedBankContactFormLoading }] = useLazyGetAllUnverifiedBankContactFormQuery();
+  const [getAllAdsForm, { isLoading: adsFormLoading }] = useLazyGetAllAdsFormQuery();
+  const [getAllLoanEligibility, { isLoading: eligibilityFormLoading }] = useLazyGetCheckLoanEligibilityDataQuery();
+  const [getAllToolContactForm, { isLoading: ToolFormloading }] = useLazyGetToolContactFormDataQuery();
+  const [getAllLoanApplication, { isLoading: loanApplicationLoading }] = useLazyGetAllLoanApplicationQuery();
+  const [downloadFilename, setDownloadFilename] = useState<string>('');
+  const [selectedCategory, setSelectedCategory] = useState<string>('');
+  const [tableData, setTableData] = useState<any[]>([]);
+  const [headers, setHeaders] = useState<string[]>([]);
+  const searchParams = useSearchParams();
+  const id = searchParams.get('id');
+  const [isOpen, setIsOpen] = useState(false);
+  const [dateFrom, setDateFrom] = useState(null);
+  const [dateTo, setDateTo] = useState(null);
+  const [amountFrom, setAmountFrom] = useState("");
+  const [amountTo, setAmountTo] = useState("");
+  const [order, setOrder] = useState("");
+  const [lender, setLender] = useState("");
+  const [status, setStatus] = useState("");
+  const [loanType, setLoanType] = useState("");
+  const [country, setCountry] = useState("");
+  const [searchTerm, setSearchTerm] = useState<string>('');
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [selectedRow, setSelectedRow] = useState<any>(null);
+  const [dialogOpen, setDialogOpen] = useState<boolean>(false);
+
+  const [editContactForm] = useEditContactMutation();
+  const [editServiceForm] = useEditServiceMutation();
+  const [editLoanApplicationForm] = useEditLoanApplicationMutation();
+
+  const togglePopup = () => setIsOpen(!isOpen);
+  const handleDialogOpen = (row: any) => {
+    setSelectedRow(row);
+    setDialogOpen(true);
+  };
+  const handleDialogClose = () => {
+    setDialogOpen(false);
+    setSelectedRow(null);
+  };
+
+  const resetFilters = () => {
+    setDateFrom(null);
+    setDateTo(null);
+    setAmountFrom("");
+    setAmountTo("");
+    setOrder("");
+    setLender("");
+    setStatus("");
+    setLoanType("");
+    setCountry("");
+  };
+
+  const downloadExcel = (data: any, filename: string) => {
+    const worksheet = XLSX.utils.json_to_sheet(data);
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, 'Sheet1');
+    XLSX.writeFile(workbook, `${filename}.xlsx`);
+  };
+
+  const extractUtmMedium = (url: string): string => {
+    if (!url || !url.includes('utm_medium=')) return 'NA';
+
+    try {
+      const urlParams = new URLSearchParams(url.split('?')[1]);
+      return urlParams.get('utm_medium') || 'NA';
+    } catch (error) {
+      return 'NA';
+    }
+  };
+
+  const handleFetchAllData = async () => {
+    setIsLoading(true);
+    setDownloadFilename('AllLeads');
+    setSelectedCategory('All Leads');
+
+    try {
+      // Fetch all data in parallel
+      const [
+        servicesResponse,
+        contactFormResponse,
+        unverifiedContactFormResponse,
+        adsFormResponse,
+        unverifiedAdsFormResponse,
+        bankContactFormResponse,
+        unverifiedBankContactFormResponse,
+        loanApplicationResponse,
+        loanEligibilityResponse,
+        toolContactFormResponse
+      ] = await Promise.all([
+        getAllServicesApplication({}),
+        getAllContactForm({}),
+        getAllUnVerifiedContactForm({}),
+        getAllAdsForm({}),
+        getAllUnVerifiedAdsForm({}),
+        getAllBankContactForm({}),
+        getAllUnVerifiedBankContactForm({}),
+        getAllLoanApplication({}),
+        getAllLoanEligibility({}),
+        getAllToolContactForm({})
+      ]);
+
+      // Process all data and combine into a single array
+      const allData: any[] = [];
+
+      // Process services data
+      if (servicesResponse.data) {
+        servicesResponse.data.forEach((item: any) => {
+          allData.push({
+            _id: item._id,
+            name: item.name || '',
+            email: item.email || '',
+            'Phone Number': formatPhoneNumber(item.number) || '',
+            campaignName: 'N/A',
+            createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
+            status: item.status || '',
+            buttonName: 'Services',
+            verified: 'Verified',
+            fullData: item
+          });
+        });
+      }
+
+      // Process contact form data
+      if (contactFormResponse.data) {
+        contactFormResponse.data.forEach((item: any) => {
+          allData.push({
+            _id: item._id,
+            name: item.name || '',
+            email: item.email || '',
+            'Phone Number': formatPhoneNumber(item.number) || '',
+            campaignName: item.leadBySource ? extractUtmMedium(item.leadBySource) : 'Contact Form',
+            createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
+            status: item.status || '',
+            buttonName: 'Pop-up Contact Form',
+            verified: 'Verified',
+            fullData: item
+          });
+        });
+      }
+
+      // Process unverified contact form data
+      if (unverifiedContactFormResponse.data) {
+        unverifiedContactFormResponse.data.forEach((item: any) => {
+          allData.push({
+            _id: item._id,
+            name: item.name || '',
+            email: item.email || '',
+            'Phone Number': formatPhoneNumber(item.number) || '',
+            campaignName: item.leadBySource ? extractUtmMedium(item.leadBySource) : 'Contact Form',
+            createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
+            status: item.status || '',
+            buttonName: 'Pop-up Contact Form',
+            verified: 'Unverified',
+            fullData: item
+          });
+        });
+      }
+
+      // Process ads form data
+      if (adsFormResponse.data) {
+        adsFormResponse.data.forEach((item: any) => {
+          allData.push({
+            _id: item._id,
+            name: item.fullName || '',
+            email: item.email || '',
+            'Phone Number': formatPhoneNumber(item.mobileNumber) || '',
+            campaignName: item.websiteUrl ? extractUtmMedium(item.websiteUrl) : 'Ads Form',
+            createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
+            status: item.status || '',
+            buttonName: 'New Ads Form',
+            verified: 'Verified',
+            fullData: item
+          });
+        });
+      }
+
+      // Process unverified ads form data
+      if (unverifiedAdsFormResponse.data) {
+        unverifiedAdsFormResponse.data.forEach((item: any) => {
+          allData.push({
+            _id: item._id,
+            name: item.fullName || '',
+            email: item.email || '',
+            'Phone Number': formatPhoneNumber(item.mobileNumber) || '',
+            campaignName: item.websiteUrl ? extractUtmMedium(item.websiteUrl) : 'Ads Form',
+            createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
+            status: item.status || '',
+            buttonName: 'New Ads Form',
+            verified: 'Unverified',
+            fullData: item
+          });
+        });
+      }
+
+      // Process bank contact form data
+      if (bankContactFormResponse.data) {
+        bankContactFormResponse.data.forEach((item: any) => {
+          allData.push({
+            _id: item._id,
+            name: item.name || '',
+            email: item.email || '',
+            'Phone Number': formatPhoneNumber(item.number) || '',
+            campaignName: item.websiteUrl ? extractUtmMedium(item.websiteUrl) : 'Bank Contact Form',
+            createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
+            status: item.status || '',
+            buttonName: 'Bank Contact Form',
+            verified: 'Verified',
+            fullData: item
+          });
+        });
+      }
+
+      // Process unverified bank contact form data
+      if (unverifiedBankContactFormResponse.data) {
+        unverifiedBankContactFormResponse.data.forEach((item: any) => {
+          allData.push({
+            _id: item._id,
+            name: item.name || '',
+            email: item.email || '',
+            'Phone Number': formatPhoneNumber(item.number) || '',
+            campaignName: item.websiteUrl ? extractUtmMedium(item.websiteUrl) : 'Bank Contact Form',
+            createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
+            status: item.status || '',
+            buttonName: 'Bank Contact Form',
+            verified: 'Unverified',
+            fullData: item
+          });
+        });
+      }
+
+      // Process loan application data
+      if (loanApplicationResponse.data) {
+        loanApplicationResponse.data.forEach((item: any) => {
+          allData.push({
+            _id: item._id,
+            name: item.name || '',
+            email: item.email || '',
+            'Phone Number': formatPhoneNumber(item.phoneNumber) || '',
+            campaignName: 'N/A',
+            createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
+            status: item.loanDetails?.applicationStatus || '',
+            buttonName: 'Loan Application Dashboard',
+            verified: 'Verified',
+            fullData: item
+          });
+        });
+      }
+
+      // Process loan eligibility data
+      if (loanEligibilityResponse.data) {
+        loanEligibilityResponse.data.forEach((item: any) => {
+          allData.push({
+            _id: item._id,
+            name: item.name || '',
+            email: item.email || '',
+            'Phone Number': formatPhoneNumber(item.mobileNumber) || '',
+            campaignName: 'N/A',
+            createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
+            status: item.eligibility || '',
+            buttonName: 'Loan Eligibility Tool',
+            verified: 'Verified',
+            fullData: item
+          });
+        });
+      }
+
+      // Process tool contact form data
+      if (toolContactFormResponse.data) {
+        toolContactFormResponse.data.forEach((item: any) => {
+          allData.push({
+            _id: item._id,
+            name: item.name || '',
+            email: item.email || '',
+            'Phone Number': formatPhoneNumber(item.number) || '',
+            campaignName: 'N/A',
+            createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
+            status: '',
+            buttonName: 'Tool Contact Form',
+            verified: 'Verified',
+            fullData: item
+          });
+        });
+      }
+
+      // Set the table data and headers
+      setTableData(allData);
+      setHeaders([
+        'createdAt',
+        'buttonName',
+        'campaignName',
+        'verified',
+        'name',
+        'email',
+        'Phone Number',
+        'status',
+        'websiteUrl',
+        'lenders',
+        'services',
+        'tool',
+        'whereClicked',
+      ]);
+    } catch (error) {
+      console.error('Error fetching data:', error);
+      toast.error('Failed to fetch data', { style: { marginTop: "80px" } });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleFieldChange = (id: string, field: string, value: any) => {
+    if (selectedRow?.buttonName === 'Services') {
+      editServiceForm({ serviceId: id, key: field, value }).then((res: any) => {
+        handleFetchAllData();
+        toast.success(res.data.message, { style: { marginTop: "80px" } });
+      }).catch((err: any) =>
+        toast.error('Failed to update service form application', { style: { marginTop: "80px" } })
+      );
+    } else if (selectedRow?.buttonName === 'Contact Form') {
+      editContactForm({ formId: id, key: field, value }).then((res: any) => {
+        handleFetchAllData();
+        toast.success(res.data.message, { style: { marginTop: "80px" } });
+      }).catch((err: any) =>
+        toast.error('Failed to update contact form application', { style: { marginTop: "80px" } })
+      );
+    } else if (selectedRow?.buttonName === 'Loan Application') {
+      editLoanApplicationForm({ submittedLoanId: id, key: field, value }).then((res: any) => {
+        handleFetchAllData();
+        toast.success(res.data.message, { style: { marginTop: "80px" } });
+      }).catch((err) =>
+        toast.error('Failed to update loan application', { style: { marginTop: "80px" } })
+      );
+    }
+    console.log(`${field} changed to ${value}`);
+  };
+
+  const parseLoanAmount = (amount: string | number): number => {
+    if (!amount) return 0;
+    const amountStr = typeof amount === "number" ? amount.toString() : amount;
+    const cleanedValue = amountStr.replace("L", "").replace("Cr+", "100");
+    return parseFloat(cleanedValue) * (amountStr.includes("Cr+") ? 100 : 1);
+  };
+
+  const renderTableHeaders = () =>
+    headers.map((header, index) => (
+      <TableCell key={index} style={{ fontWeight: 'bold', color: '#B5B7C0' }} >
+        {formatColumnHeader(header)}
+      </TableCell>
+    ));
+
+  const renderTableData = () =>
+    tableData
+      .filter((row) => {
+        const matchesSearchTerm =
+          (row.name?.toLowerCase() || "").includes(searchTerm.toLowerCase()) ||
+          (row.email?.toLowerCase() || "").includes(searchTerm.toLowerCase()) ||
+          (row['Phone Number'] || "").includes(searchTerm);
+        return matchesSearchTerm;
+      })
+      .filter((row) => {
+        const createdAt = dayjs(row.createdAt, "DD/MM/YYYY");
+        const isWithinDateRange =
+          (!dateFrom || createdAt.isSameOrAfter(dayjs(dateFrom).startOf('day'))) &&
+          (!dateTo || createdAt.isSameOrBefore(dayjs(dateTo).endOf('day')));
+
+        const rowLender = row.fullData?.lenders || row.fullData?.loanDetails?.lenders || "";
+        const matchesLender = !lender || rowLender.includes(lender);
+
+        const rowStatus = row.status || "";
+        const matchesStatus = !status || rowStatus.includes(status);
+
+        const rowLoanType = row.fullData?.loanType || row.fullData?.loanDetails?.loanType || "";
+        const matchesLoanType = !loanType || rowLoanType.includes(loanType);
+
+        const rowCountry = row.fullData?.country || row.fullData?.loanDetails?.country || row.fullData?.targetCountry || "";
+        const matchesCountry = !country || rowCountry.includes(country);
+
+        return (
+          isWithinDateRange &&
+          matchesLender &&
+          matchesStatus &&
+          matchesLoanType &&
+          matchesCountry
+        );
+      })
+      .sort((a, b) => {
+        if (order) {
+          const aAmount = parseLoanAmount(a.fullData?.loanAmount || a.fullData?.loanDetails?.loanAmount || 0);
+          const bAmount = parseLoanAmount(b.fullData?.loanAmount || b.fullData?.loanDetails?.loanAmount || 0);
+          return order === "low-high" ? aAmount - bAmount : bAmount - aAmount;
+        }
+        // Sort by createdAt in descending order (newest first)
+        const dateA = new Date(a.createdAt.split('/').reverse().join('-'));
+        const dateB = new Date(b.createdAt.split('/').reverse().join('-'));
+        return dateB.getTime() - dateA.getTime();
+      })
+      .map((row, rowIndex) => (
+        <TableRow key={rowIndex}>
+          <TableCell><div className='w-20'>{row.createdAt}</div></TableCell>
+          <TableCell><div className='w-40'>{row.buttonName}</div></TableCell>
+          <TableCell>{row.campaignName}</TableCell>
+          <TableCell>{row.verified}</TableCell>
+          <TableCell>{row.name}</TableCell>
+          <TableCell>{row.email}</TableCell>
+          <TableCell>{row['Phone Number']}</TableCell>
+          <TableCell>
+            <select
+              value={row.status || ''}
+              className='border border-black p-2 rounded-lg bg-neutral-100 w-40'
+              onChange={(e) => {
+                const id = row.fullData?.loanDetails?._id || row._id;
+                const field = row.fullData?.loanDetails ? 'applicationStatus' : 'status';
+                handleFieldChange(id, field, e.target.value);
+              }}
+            >
+              <option value="" disabled>Select Status</option>
+              <option value="submitted">Submitted</option>
+              <option value="Application filed">Application Filed</option>
+              <option value="Amount Disbursed">Amount Disbursed</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </TableCell>
+          <TableCell>
+            <div className='w-full' title={row.fullData?.websiteUrl || row.fullData?.loanDetails?.websiteUrl || 'N/A'}>
+              {row.fullData?.websiteUrl?.split("?utm_source")[0] || row.fullData?.loanDetails?.websiteUrl?.split("?utm_source")[0] || 'N/A'}
+            </div>
+          </TableCell>
+          <TableCell>
+            <div className='w-40 truncate' title={row.fullData?.lenders || row.fullData?.loanDetails?.lenders || 'N/A'}>
+              {row.fullData?.lenders || row.fullData?.loanDetails?.lenders || 'N/A'}
+            </div>
+          </TableCell>
+          <TableCell>
+            <div className='w-40 truncate' title={row.fullData?.service || 'N/A'}>
+              {row.fullData?.service || 'N/A'}
+            </div>
+          </TableCell>
+          <TableCell>
+            <div className='w-40 truncate' title={row.fullData?.tool || 'N/A'}>
+              {row.fullData?.tool || 'N/A'}
+            </div>
+          </TableCell>
+          <TableCell>
+            <div className='max-w-80 w-full min-w-60 ' title={row.fullData?.onClickName || 'N/A'}>
+              {row.fullData?.onClickName || 'N/A'}
+            </div>
+          </TableCell>
+          <TableCell>
+            <IconButton
+              color="primary"
+              onClick={() => handleDialogOpen(row)}
+              aria-label="view details"
+            >
+              <VisibilityIcon />
+            </IconButton>
+          </TableCell>
+        </TableRow>
+      ));
+
+  const renderDetailDialog = () => {
+    if (!selectedRow) return null;
+
+    const fullData = selectedRow.fullData;
+    const buttonName = selectedRow.buttonName;
+
+    return (
+      <Dialog
+        open={dialogOpen}
+        onClose={handleDialogClose}
+        maxWidth="md"
+        fullWidth
+      >
+        <DialogTitle>
+          <Typography variant="h6" component="div">
+            {selectedRow.name} - {buttonName} Details
+          </Typography>
+        </DialogTitle>
+        <DialogContent dividers>
+          <Grid container spacing={2}>
+            <Grid item xs={12}>
+              <Typography variant="h6" gutterBottom>
+                Basic Information
+              </Typography>
+            </Grid>
+            <Grid item xs={6}>
+              <Typography variant="subtitle2" color="textSecondary">Name</Typography>
+              <Typography variant="body1">{selectedRow.name}</Typography>
+            </Grid>
+            <Grid item xs={6}>
+              <Typography variant="subtitle2" color="textSecondary">Email</Typography>
+              <Typography variant="body1">{selectedRow.email}</Typography>
+            </Grid>
+            <Grid item xs={6}>
+              <Typography variant="subtitle2" color="textSecondary">Phone Number</Typography>
+              <Typography variant="body1">{selectedRow['Phone Number']}</Typography>
+            </Grid>
+            <Grid item xs={6}>
+              <Typography variant="subtitle2" color="textSecondary">Campaign Name</Typography>
+              <Typography variant="body1">{selectedRow.campaignName}</Typography>
+            </Grid>
+            <Grid item xs={6}>
+              <Typography variant="subtitle2" color="textSecondary">Created At</Typography>
+              <Typography variant="body1">{selectedRow.createdAt}</Typography>
+            </Grid>
+            <Grid item xs={6}>
+              <Typography variant="subtitle2" color="textSecondary">Status</Typography>
+              <select
+                value={selectedRow.status || ''}
+                className='border border-black p-2 rounded-lg bg-neutral-100 w-full mt-1'
+                onChange={(e) => {
+                  const id = fullData?.loanDetails?._id || selectedRow._id;
+                  const field = fullData?.loanDetails ? 'applicationStatus' : 'status';
+                  handleFieldChange(id, field, e.target.value);
+                }}
+              >
+                <option value="" disabled>Select Status</option>
+                <option value="submitted">Submitted</option>
+                <option value="Application filed">Application Filed</option>
+                <option value="Amount Disbursed">Amount Disbursed</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+            </Grid>
+            <Grid item xs={6}>
+              <Typography variant="subtitle2" color="textSecondary">Lenders</Typography>
+              <select
+                value={fullData?.lenders || fullData?.loanDetails?.lenders || ''}
+                className='border border-black p-2 rounded-lg bg-neutral-100 w-full mt-1'
+                onChange={(e) => {
+                  const id = fullData?.loanDetails?._id || selectedRow._id;
+                  const field = 'lenders';
+                  handleFieldChange(id, field, e.target.value);
+                }}
+              >
+                <option value="" disabled>Select Lender</option>
+                {[
+                  "Avanse", "Incred", "Credila", "SBI", "Auxilo", "Leap Finance", "ICICI Bank",
+                  "Bank of Baroda", "Prodigy Finance", "Axis Bank", "Punjab National Bank", "IDFC",
+                  "Tata Capital", "Union Bank", "Propelld", "Others",
+                ].map((lender) => (
+                  <option key={lender} value={lender}>{lender}</option>
+                ))}
+              </select>
+            </Grid>
+            <Grid item xs={6}>
+              <Typography variant="subtitle2" color="textSecondary">Country</Typography>
+              <select
+                value={fullData?.country || fullData?.loanDetails?.country || fullData?.targetCountry || ''}
+                className='border border-black p-2 rounded-lg bg-neutral-100 w-full mt-1'
+                onChange={(e) => {
+                  const id = fullData?.loanDetails?._id || selectedRow._id;
+                  const field = fullData?.loanDetails ? 'country' : 'targetCountry';
+                  handleFieldChange(id, field, e.target.value);
+                }}
+              >
+                <option value="" disabled>Select Country</option>
+                {selectedCategory === "Applied Contact Form" ? (
+                  ["United States", "Canada", "United Kingdom", "Australia", "Ireland", "Germany", "France", "Japan", "Other"].map((country) => (
+                    <option key={country} value={country}>{country}</option>
+                  ))
+                ) : (
+                  ["USA", "Canada", "UK", "Australia", "Ireland", "Germany", "France", "Japan", "Other"].map((country) => (
+                    <option key={country} value={country}>{country}</option>
+                  ))
+                )}
+              </select>
+            </Grid>
+            <Grid item xs={6}>
+              <Typography variant="subtitle2" color="textSecondary">Loan Type</Typography>
+              <select
+                value={fullData?.loanType || fullData?.loanDetails?.loanType || ''}
+                className='border border-black p-2 rounded-lg bg-neutral-100 w-full mt-1'
+                onChange={(e) => {
+                  const id = fullData?.loanDetails?._id || selectedRow._id;
+                  const field = 'loanType';
+                  handleFieldChange(id, field, e.target.value);
+                }}
+              >
+                <option value="" disabled>Select Loan Type</option>
+                <option value="Secured Loan">Secured Loan</option>
+                <option value="Unsecured Loan">Unsecured Loan</option>
+                <option value="Without co-applicant & without collateral">Without co-applicant & without collateral</option>
+              </select>
+            </Grid>
+            <Grid item xs={6}>
+              <Typography variant="subtitle2" color="textSecondary">Loan Amount</Typography>
+              <select
+                value={fullData?.loanAmount || fullData?.loanDetails?.loanAmount || ''}
+                className='border border-black p-2 rounded-lg bg-neutral-100 w-full mt-1'
+                onChange={(e) => {
+                  const id = fullData?.loanDetails?._id || selectedRow._id;
+                  const field = 'loanAmount';
+                  handleFieldChange(id, field, e.target.value);
+                }}
+              >
+                <option value="" disabled>Select Amount Range</option>
+                {["5L", "10L", "15L", "20L", "30L", "50L", "75L", "1Cr+"].map((amount) => (
+                  <option key={amount} value={amount}>{amount}</option>
+                ))}
+              </select>
+            </Grid>
+            <Grid item xs={6}>
+              <Typography variant="subtitle2" color="textSecondary">Verified</Typography>
+              <Typography variant="body1">{selectedRow.verified}</Typography>
+            </Grid>
+            <Grid item xs={6}>
+              <Typography variant="subtitle2" color="textSecondary">Form Type</Typography>
+              <Typography variant="body1">{buttonName}</Typography>
+            </Grid>
+
+            <Grid item xs={12}>
+              <Typography variant="h6" gutterBottom sx={{ mt: 2 }}>
+                Additional Details
+              </Typography>
+            </Grid>
+
+            {buttonName === 'Services' && (
+              <>
+                <Grid item xs={6}>
+                  <Typography variant="subtitle2" color="textSecondary">Service</Typography>
+                  <Typography variant="body1">{fullData.service || 'N/A'}</Typography>
+                </Grid>
+              </>
+            )}
+
+            {buttonName === 'Contact Form' && (
+              <>
+                <Grid item xs={6}>
+                  <Typography variant="subtitle2" color="textSecondary">Price</Typography>
+                  <Typography variant="body1">{fullData.price || 'N/A'}</Typography>
+                </Grid>
+                <Grid item xs={6}>
+                  <Typography variant="subtitle2" color="textSecondary">Lead By Source</Typography>
+                  <Typography variant="body1">{fullData.leadBySource || 'N/A'}</Typography>
+                </Grid>
+                <Grid item xs={6}>
+                  <Typography variant="subtitle2" color="textSecondary">Where Clicked</Typography>
+                  <Typography variant="body1">{fullData.onClickName || 'N/A'}</Typography>
+                </Grid>
+              </>
+            )}
+
+            {buttonName === 'Loan Application' && (
+              <>
+                <Grid item xs={6}>
+                  <Typography variant="subtitle2" color="textSecondary">Profile Picture</Typography>
+                  <Typography variant="body1">{fullData.profilePicUrl || 'N/A'}</Typography>
+                </Grid>
+                <Grid item xs={6}>
+                  <Typography variant="subtitle2" color="textSecondary">Active</Typography>
+                  <Typography variant="body1">{fullData.active ? 'Yes' : 'No'}</Typography>
+                </Grid>
+                <Grid item xs={6}>
+                  <Typography variant="subtitle2" color="textSecondary">Role</Typography>
+                  <Typography variant="body1">{fullData.role || 'N/A'}</Typography>
+                </Grid>
+                <Grid item xs={6}>
+                  <Typography variant="subtitle2" color="textSecondary">Phone Verified</Typography>
+                  <Typography variant="body1">{fullData.isPhoneverified ? 'Yes' : 'No'}</Typography>
+                </Grid>
+                <Grid item xs={6}>
+                  <Typography variant="subtitle2" color="textSecondary">Email Verified</Typography>
+                  <Typography variant="body1">{fullData.isEmailverified ? 'Yes' : 'No'}</Typography>
+                </Grid>
+                <Grid item xs={12}>
+                  <Typography variant="subtitle1" gutterBottom sx={{ mt: 2 }}>
+                    Academic Details
+                  </Typography>
+                </Grid>
+                <Grid item xs={6}>
+                  <Typography variant="subtitle2" color="textSecondary">Admission Status</Typography>
+                  <Typography variant="body1">{fullData.acadmicDetails?.admissionStatus || 'N/A'}</Typography>
+                </Grid>
+                <Grid item xs={6}>
+                  <Typography variant="subtitle2" color="textSecondary">University</Typography>
+                  <Typography variant="body1">{fullData.acadmicDetails?.university || 'N/A'}</Typography>
+                </Grid>
+                <Grid item xs={6}>
+                  <Typography variant="subtitle2" color="textSecondary">Course Type</Typography>
+                  <Typography variant="body1">{fullData.acadmicDetails?.courseType || 'N/A'}</Typography>
+                </Grid>
+                <Grid item xs={6}>
+                  <Typography variant="subtitle2" color="textSecondary">Course Name</Typography>
+                  <Typography variant="body1">{fullData.acadmicDetails?.courseName || 'N/A'}</Typography>
+                </Grid>
+              </>
+            )}
+
+            {buttonName === 'Loan Eligibility' && (
+              <>
+                <Grid item xs={6}>
+                  <Typography variant="subtitle2" color="textSecondary">Country Code</Typography>
+                  <Typography variant="body1">{fullData.countryCode || 'N/A'}</Typography>
+                </Grid>
+                <Grid item xs={6}>
+                  <Typography variant="subtitle2" color="textSecondary">Agree Terms</Typography>
+                  <Typography variant="body1">{fullData.agreeTerms ? 'Yes' : 'No'}</Typography>
+                </Grid>
+                <Grid item xs={6}>
+                  <Typography variant="subtitle2" color="textSecondary">Course</Typography>
+                  <Typography variant="body1">{fullData.course || 'N/A'}</Typography>
+                </Grid>
+                <Grid item xs={6}>
+                  <Typography variant="subtitle2" color="textSecondary">Intake</Typography>
+                  <Typography variant="body1">{fullData.intake || 'N/A'}</Typography>
+                </Grid>
+                <Grid item xs={6}>
+                  <Typography variant="subtitle2" color="textSecondary">University</Typography>
+                  <Typography variant="body1">{fullData.university || 'N/A'}</Typography>
+                </Grid>
+                <Grid item xs={6}>
+                  <Typography variant="subtitle2" color="textSecondary">Admission Status</Typography>
+                  <Typography variant="body1">{fullData.admissionStatus || 'N/A'}</Typography>
+                </Grid>
+                <Grid item xs={6}>
+                  <Typography variant="subtitle2" color="textSecondary">Loan Tenure</Typography>
+                  <Typography variant="body1">{fullData.loanTenure || 'N/A'}</Typography>
+                </Grid>
+                <Grid item xs={6}>
+                  <Typography variant="subtitle2" color="textSecondary">Score</Typography>
+                  <Typography variant="body1">{fullData.score || 'N/A'}</Typography>
+                </Grid>
+                <Grid item xs={6}>
+                  <Typography variant="subtitle2" color="textSecondary">Eligibility</Typography>
+                  <Typography variant="body1">{fullData.eligibility || 'N/A'}</Typography>
+                </Grid>
+              </>
+            )}
+
+            {buttonName === 'Tool Contact Form' && (
+              <>
+                <Grid item xs={6}>
+                  <Typography variant="subtitle2" color="textSecondary">Lead By Source</Typography>
+                  <Typography variant="body1">{fullData.leadBySource || 'N/A'}</Typography>
+                </Grid>
+              </>
+            )}
+
+            {buttonName === 'Ads Form' && (
+              <>
+                <Grid item xs={6}>
+                  <Typography variant="subtitle2" color="textSecondary">Intake</Typography>
+                  <Typography variant="body1">{fullData.intake || 'N/A'}</Typography>
+                </Grid>
+                <Grid item xs={6}>
+                  <Typography variant="subtitle2" color="textSecondary">Course Level</Typography>
+                  <Typography variant="body1">{fullData.courseLevel || 'N/A'}</Typography>
+                </Grid>
+                <Grid item xs={6}>
+                  <Typography variant="subtitle2" color="textSecondary">Test Taken</Typography>
+                  <Typography variant="body1">{fullData.testTaken || 'N/A'}</Typography>
+                </Grid>
+                <Grid item xs={6}>
+                  <Typography variant="subtitle2" color="textSecondary">Website URL</Typography>
+                  <Typography variant="body1">{fullData.websiteUrl || 'N/A'}</Typography>
+                </Grid>
+              </>
+            )}
+
+            {buttonName === 'Bank Contact Form' && (
+              <>
+                <Grid item xs={6}>
+                  <Typography variant="subtitle2" color="textSecondary">Website URL</Typography>
+                  <Typography variant="body1">{fullData.websiteUrl || 'N/A'}</Typography>
+                </Grid>
+              </>
+            )}
+          </Grid>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={handleDialogClose}>Close</Button>
+        </DialogActions>
+      </Dialog>
+    );
+  };
+
+  return (
+    <div>
+      <div className='px-10'>
+        <div className="flex flex-wrap gap-10 mt-20">
+          <button
+            className="shin bg-custom-effect p-2 rounded-10 text-white font-bold hover:scale-105 transition-custom"
+            onClick={handleFetchAllData}
+            disabled={isLoading}
+          >
+            {isLoading ? 'Loading...' : 'View All Leads'}
+          </button>
+        </div>
+      </div>
+      <div className='mt-8 px-6'>
+        {selectedCategory ? (
+          <div className="border border-[#DFE2E6] p-6 rounded-3xl">
+            <p className='font-bold text-center py-10 text-3xl'>{selectedCategory}</p>
+
+            {tableData.length > 0 && (
+              <>
+                <div className='flex justify-between'>
+                  <div className='flex items-start gap-2'>
+                    <p className='text-3xl font-semibold'>All Leads</p>
+                    <Button
+                      color="secondary"
+                      onClick={() => downloadExcel(tableData, downloadFilename)}
+                    >
+                      Download Excel
+                    </Button>
+                  </div>
+                  <div className='flex gap-3'>
+                    <form>
+                      <label className="mb-2 text-sm font-medium text-gray-900 sr-only dark:text-white">Search</label>
+                      <div className="relative">
+                        <div className="absolute inset-y-0 start-0 flex items-center ps-2 pointer-events-none">
+                          <svg className="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z" />
+                          </svg>
+                        </div>
+                        <input
+                          type="search"
+                          id="search"
+                          className="block w-full px-7 py-2 text-sm text-gray-900 border border-[#4479CE] bg-[#F9FBFF] rounded-lg"
+                          placeholder="Search"
+                          required
+                          value={searchTerm}
+                          onChange={(e) => setSearchTerm(e.target.value)}
+                        />
+                      </div>
+                    </form>
+                    <button
+                      onClick={togglePopup}
+                      className="border border-[#4479CE] bg-[#F9FBFF] rounded-lg py-1 w-[160px] sm:w-[180px]"
+                    >
+                      <div className="text-gray-400 flex justify-between">Filter <TuneIcon /></div>
+                    </button>
+                    {isOpen && (
+                      <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
+                        <div className="bg-white rounded-lg p-6 w-[400px] sm:w-[500px] shadow-lg">
+                          <div className="flex justify-between items-center mb-4">
+                            <h3 className="text-lg font-semibold">Filters</h3>
+                            <button onClick={togglePopup} className="text-gray-500 text-lg">✖</button>
+                          </div>
+                          <div className="flex flex-col mb-4">
+                            <label className="text-gray-600 mb-1">By Amount</label>
+                            <div className="flex space-x-2">
+                              <select className="border p-2 rounded w-1/2" value={amountFrom} onChange={(e) => setAmountFrom(e.target.value)}>
+                                <option value="">From</option>
+                                {["5L", "10L", "15L", "20L", "30L", "50L", "75L", "1Cr+"].map((amt) => (
+                                  <option key={amt} value={amt}>{amt}</option>
+                                ))}
+                              </select>
+                              <select className="border p-2 rounded w-1/2" value={amountTo} onChange={(e) => setAmountTo(e.target.value)}>
+                                <option value="">To</option>
+                                {["5L", "10L", "15L", "20L", "30L", "50L", "75L", "1Cr+"].map((amt) => (
+                                  <option key={amt} value={amt}>{amt}</option>
+                                ))}
+                              </select>
+                            </div>
+                          </div>
+                          <div className="mb-4">
+                            <label className="block text-gray-600">By Order</label>
+                            <select
+                              className="w-full border p-2 rounded"
+                              value={order}
+                              onChange={(e) => setOrder(e.target.value)}
+                            >
+                              <option value="">Select Order</option>
+                              <option value="low-high">Low to High</option>
+                              <option value="high-low">High to Low</option>
+                            </select>
+                          </div>
+                          <div className="mb-4">
+                            <label className="block text-gray-600">By Lender</label>
+                            <select
+                              className="w-full border p-2 rounded"
+                              value={lender}
+                              onChange={(e) => setLender(e.target.value)}
+                            >
+                              <option value="">Select Lender</option>
+                              {[
+                                "Avanse", "Incred", "Credila", "SBI", "Auxilo", "Leap Finance", "ICICI Bank",
+                                "Bank of Baroda", "Prodigy Finance", "Axis Bank", "Punjab National Bank", "IDFC",
+                                "Tata Capital", "Union Bank", "Propelld", "Others",
+                              ].map((lend) => (
+                                <option key={lend} value={lend}>{lend}</option>
+                              ))}
+                            </select>
+                          </div>
+                          <div className="mb-4">
+                            <label className="block text-gray-600">By Status</label>
+                            <select
+                              className="w-full border p-2 rounded"
+                              value={status}
+                              onChange={(e) => setStatus(e.target.value)}
+                            >
+                              <option value="">Select Status</option>
+                              {["Application filed", "Amount Disbursed", "Rejected"].map((stat) => (
+                                <option key={stat} value={stat}>{stat}</option>
+                              ))}
+                            </select>
+                          </div>
+                          <div className="mb-4">
+                            <label className="block text-gray-600">By Loan Type</label>
+                            <select
+                              className="w-full border p-2 rounded"
+                              value={loanType}
+                              onChange={(e) => setLoanType(e.target.value)}
+                            >
+                              <option value="">Select Type</option>
+                              {["Secured Loan", "Unsecured Loan", "Without coapplicant & without collateral"].map((type) => (
+                                <option key={type} value={type}>{type}</option>
+                              ))}
+                            </select>
+                          </div>
+                          <div className="mb-4">
+                            <label className="block text-gray-600">By Country</label>
+                            <select
+                              className="w-full border p-2 rounded"
+                              value={country}
+                              onChange={(e) => setCountry(e.target.value)}
+                            >
+                              <option value="">Select Country</option>
+                              {["United States", "Canada", "United Kingdom", "Australia", "Ireland", "Germany", "France", "Japan", "Other"].map((country) => (
+                                <option key={country} value={country}>{country}</option>
+                              ))}
+                            </select>
+                          </div>
+                          <div className="flex justify-between mt-4">
+                            <button onClick={() => { togglePopup(); resetFilters(); }} className="border border-gray-400 px-4 py-2 rounded text-gray-600">
+                              Discard Filter
+                            </button>
+                            <button onClick={togglePopup} className="bg-gradient-to-r from-purple-500 to-blue-500 px-4 py-2 rounded text-white">
+                              See Filter Data
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+                <div className='mt-6'>
+                  <TableContainer component={Paper}>
+                    <Table>
+                      <TableHead>
+                        <TableRow>
+                          {renderTableHeaders()}
+                          <TableCell style={{ fontWeight: 'bold', color: '#B5B7C0' }}>Actions</TableCell>
+                        </TableRow>
+                      </TableHead>
+                      <TableBody>{renderTableData()}</TableBody>
+                    </Table>
+                  </TableContainer>
+                </div>
+              </>
+            )}
+          </div>
+        ) : <></>}
+      </div>
+      {renderDetailDialog()}
+    </div>
+  );
+};
+
+export default Leads;

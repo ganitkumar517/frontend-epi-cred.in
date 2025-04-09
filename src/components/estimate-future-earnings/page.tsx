@@ -3,6 +3,7 @@ import Nav from '@/components/common/Nav'
 import Footer from '@/components/common/Footer'
 import Banner from '../../components/common/Banner'
 import InputValue from './InputValue'
+import ToolBanner from '../common/ToolBanner'
 
 
 
@@ -10,10 +11,20 @@ export default function page() {
     return (
         <Nav>
             <div className='home-page'>
-                <Banner title={<>Estimate Future Earnings</>}
-                    description={<>Predict future earnings after completing your degree.</>}
-                    imageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/tools/our-tools/ru56jofa300126fxdp0i.svg"
-                />
+            <ToolBanner
+            title="ESTIMATE FUTURE EARNINGS"
+            listItems={[
+              "Country-wise salary insights",
+              "Industry-based projections",
+              "Helps set realistic goals",
+              "Supports financial planning",
+            ]}
+            button1Text="Check Earnings"
+            rightImageSrc="/refer-earn/banner-pic.png"
+            absoluteImageSrc="/refer-earn/future.png"
+            absoluteImageWidth={400}
+            absoluteImageHeight={400}
+          />
                 <InputValue />
             </div>
             <Footer />

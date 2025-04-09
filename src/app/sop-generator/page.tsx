@@ -5,6 +5,7 @@ import Banner from "@/components/common/Banner";
 import Steps from "@/components/sop-generator/Steps";
 import YourSop from "@/components/sop-generator/YourSop";
 import type { Metadata } from "next";
+import ToolBanner from "@/components/common/ToolBanner";
 
 export const metadata: Metadata = {
     title: "Free SOP Generator for Study Abroad",
@@ -28,11 +29,20 @@ export const metadata: Metadata = {
 export default function Page() {
     return (
         <Nav>
-            <Banner
-                title={<>SOP Generator</>}
-                description={<>Easily generate a statement of purpose for University applications</>}
-                imageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/tools/our-tools/f7tpb1z6735qmxoozxij.svg"
-            />
+            <ToolBanner
+                       title="SOP GENERATOR"
+                       listItems={[
+                         "AI-powered SOP creation",
+                         "Personalized and structured format",
+                         "Saves time and effort",
+                         "Ready-to-use drafts",
+                       ]}
+                       button1Text="Calculate ROI"
+                       rightImageSrc="/refer-earn/banner-pic.png"
+                       absoluteImageSrc="/refer-earn/sop.png"
+                       absoluteImageWidth={500}
+                       absoluteImageHeight={500}
+                     />
             <div className="block lg:flex justify-center">
                 <div className="mx-auto">
                     <Steps />

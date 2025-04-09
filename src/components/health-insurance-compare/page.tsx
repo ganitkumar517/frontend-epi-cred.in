@@ -7,6 +7,7 @@ import FAQ from '@/components/home/FAQ';
 import Footer from '@/components/common/Footer';
 import Compare from './Compare';
 import toast from 'react-hot-toast';
+import ToolBanner from '../common/ToolBanner';
 
 interface FormValues {
     name: string;
@@ -20,10 +21,20 @@ const page = () => {
         <div>
             <Nav>
                 <div className='home-page'>
-                    <Banner title={<>Health Insurance</>}
-                        description={<>Cheap Insurance Solutions for Every Indian Student!</>}
-                        imageSrc="/tools/health-insurance-tool.svg"
-                    />
+                <ToolBanner
+            title="HEALTH INSURANCE COMPARE"
+            listItems={[
+              "Compare top insurance providers",
+              "Affordable premium options",
+              "Country-specific plans",
+              "Quick online purchase",
+            ]}
+            button1Text="Compare Loans"
+            rightImageSrc="/refer-earn/banner-pic.png"
+            absoluteImageSrc="/refer-earn/future.png"
+            absoluteImageWidth={400}
+            absoluteImageHeight={400}
+          />
                     <Compare />
                     <FAQ topic='services/health-insurance' />
                 </div>

@@ -3,6 +3,7 @@ import Banner from '../common/Banner';
 import Nav from '@/components/common/Nav';
 import Footer from '@/components/common/Footer';
 import WeatherZone from './WeatherZone';
+import ToolBanner from '../common/ToolBanner';
 
 const page = () => {
   return (
@@ -10,11 +11,20 @@ const page = () => {
       <Nav>
         <div className='home-page'>
 
-          <Banner
-            title={<>Weather Abroad</>}
-            description={<>Check weather conditions in your destination country.</>}
-            imageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/tools/our-tools/cu1tspdmyjw6sxyz7qpn.svg"
-          />
+         <ToolBanner
+                                                title="WEATHER ABROAD"
+                                                listItems={[
+                                                  "Track current temperatures",
+                                                  "Plan your wardrobe smartly",
+                                                  "Know seasonal changes",
+                                                  "Stay ready for climate shifts",
+                                                ]}
+                                                button1Text="Check Weather"
+                                                rightImageSrc="/refer-earn/banner-pic.png"
+                                                absoluteImageSrc="/refer-earn/weather.png"
+                                                absoluteImageWidth={350}
+                                                absoluteImageHeight={300}
+                                              />
           <div>
             <WeatherZone />
           </div>

@@ -4,6 +4,7 @@ import Banner from '@/components/common/Banner'
 import PackingList from '@/components/student-packing-list/PackingList'
 import React from 'react'
 import type { Metadata } from 'next'
+import ToolBanner from '@/components/common/ToolBanner'
 
 export const metadata: Metadata = {
     title: 'Ultimate Student Packing List for Study Abroad',
@@ -30,11 +31,20 @@ const Page = () => {
     return (
         <div>
             <Nav>
-                <Banner
-                    title={<>Student Packing List Generator</>}
-                    description={<>Create a custom packing list for your study abroad trip.</>}
-                    imageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/services/d0he7kvqwrqj1n6ngmjs.svg"
-                />
+                <ToolBanner
+                                       title="STUDENT PACKING LIST GENERATOR"
+                                       listItems={[
+                                         "Personalized packing checklist",
+                                         "Country-specific recommendations",
+                                         "Never forget essentials",
+                                         "Downloadable and editable list",
+                                       ]}
+                                       button1Text="Calculate ROI"
+                                       rightImageSrc="/refer-earn/banner-pic.png"
+                                       absoluteImageSrc="/refer-earn/packing.png"
+                                       absoluteImageWidth={350}
+                                       absoluteImageHeight={300}
+                                     />
                 <PackingList />
                 <Footer />
             </Nav>

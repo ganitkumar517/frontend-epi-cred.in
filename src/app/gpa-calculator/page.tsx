@@ -4,6 +4,7 @@ import Footer from "@/components/common/Footer";
 import Banner from "@/components/common/Banner";
 import FAQ from "@/components/home/FAQ";
 import type { Metadata } from "next";
+import ToolBanner from "@/components/common/ToolBanner";
 
 export const metadata: Metadata = {
     title: "Epicred GPA Calculator - Calculate Your GPA Easily",
@@ -31,11 +32,20 @@ export default function Page() {
         <>
             <Nav >
             <div className="home-page">
-                <Banner
-                    title={<>GPA Converter</>}
-                    description={<>Quickly calculate your GPA to track academic performance.</>}
-                    imageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/services/lylbhaw1vxsxga6wyrik.svg"
-                />
+            <ToolBanner
+            title="GPA CALCULATOR"
+            listItems={[
+              "Supports Multiple Grading Systems",
+              "Instant & Reliable Calculations",
+              "Easy-to-Use Interface",
+              "Ideal for Study Abroad Applications",
+            ]}
+            button1Text="Calculate Now"
+            rightImageSrc="/refer-earn/banner-pic.png"
+            absoluteImageSrc="/refer-earn/gpa.png"
+            absoluteImageWidth={700}
+            absoluteImageHeight={700}
+          />
                 <Gpa_Calculator />
                 <FAQ topic="gpa-calculator" />
             </div>

@@ -5,6 +5,11 @@ import {
   useEditContactMutation,
   useEditLoanApplicationMutation,
   useEditServiceMutation,
+  useEditUnverifiedFormMutation,
+  useEditNewAdsFormMutation,
+  useEditUnverifiedNewAdsFormMutation,
+  useEditBankContactFormMutation,
+  useEditUnverifiedBankContactFormMutation,
   useLazyGetAllAdsFormQuery,
   useLazyGetAllBankContactFormQuery,
   useLazyGetAllContactFormQuery,
@@ -14,7 +19,7 @@ import {
   useLazyGetAllUnverifiedBankContactFormQuery,
   useLazyGetAllUnverifiedContactFormQuery,
 } from '@/store/api/homeApi';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import * as XLSX from 'xlsx';
 import {
   Table,
@@ -39,7 +44,7 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import TuneIcon from '@mui/icons-material/Tune';
 import VisibilityIcon from '@mui/icons-material/Visibility';
-import { useLazyGetCheckLoanEligibilityDataQuery, useLazyGetToolContactFormDataQuery } from '@/store/api/toolsApi';
+import { useEditCheckLoanEligibilityFormMutation, useEditToolContactFormMutation, useLazyGetCheckLoanEligibilityDataQuery, useLazyGetToolContactFormDataQuery } from '@/store/api/toolsApi';
 import dayjs from 'dayjs';
 import isSameOrAfter from 'dayjs/plugin/isSameOrAfter';
 import isSameOrBefore from 'dayjs/plugin/isSameOrBefore';
@@ -97,10 +102,12 @@ const Leads = () => {
   const [amountFrom, setAmountFrom] = useState("");
   const [amountTo, setAmountTo] = useState("");
   const [order, setOrder] = useState("");
+  const [verifiedStatus, setVerifiedStatus] = useState("");
   const [lender, setLender] = useState("");
   const [status, setStatus] = useState("");
   const [loanType, setLoanType] = useState("");
   const [country, setCountry] = useState("");
+  const [buttonName, setButtonName] = useState("");
   const [searchTerm, setSearchTerm] = useState<string>('');
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [selectedRow, setSelectedRow] = useState<any>(null);
@@ -109,6 +116,13 @@ const Leads = () => {
   const [editContactForm] = useEditContactMutation();
   const [editServiceForm] = useEditServiceMutation();
   const [editLoanApplicationForm] = useEditLoanApplicationMutation();
+  const [editUnverifiedForm] = useEditUnverifiedFormMutation();
+  const [editNewAdsForm] = useEditNewAdsFormMutation();
+  const [editUnverifiedNewAdsForm] = useEditUnverifiedNewAdsFormMutation();
+  const [editBankContactForm] = useEditBankContactFormMutation();
+  const [editUnverifiedBankContactForm] = useEditUnverifiedBankContactFormMutation();
+  const [editCheckLoanEligibilityForm] = useEditCheckLoanEligibilityFormMutation();
+  const [editToolContactForm] = useEditToolContactFormMutation();
 
   const togglePopup = () => setIsOpen(!isOpen);
   const handleDialogOpen = (row: any) => {
@@ -126,10 +140,12 @@ const Leads = () => {
     setAmountFrom("");
     setAmountTo("");
     setOrder("");
+    setVerifiedStatus("");
     setLender("");
     setStatus("");
     setLoanType("");
     setCountry("");
+    setButtonName("");
   };
 
   const downloadExcel = (data: any, filename: string) => {
@@ -338,7 +354,7 @@ const Leads = () => {
             'Phone Number': formatPhoneNumber(item.mobileNumber) || '',
             campaignName: 'N/A',
             createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
-            status: item.eligibility || '',
+            status: item.status || '',
             buttonName: 'Loan Eligibility Tool',
             verified: 'Verified',
             fullData: item
@@ -356,7 +372,7 @@ const Leads = () => {
             'Phone Number': formatPhoneNumber(item.number) || '',
             campaignName: 'N/A',
             createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
-            status: '',
+            status: item.status || '',
             buttonName: 'Tool Contact Form',
             verified: 'Verified',
             fullData: item
@@ -389,27 +405,126 @@ const Leads = () => {
     }
   };
 
-  const handleFieldChange = (id: string, field: string, value: any) => {
-    if (selectedRow?.buttonName === 'Services') {
+  const handleFieldChange = (id: string, field: string, value: any, row: any) => {
+    // Create a deep copy of the row to avoid reference issues
+    const updatedRow = JSON.parse(JSON.stringify(row));
+
+    // Update the field in the copied row
+    if (field === 'applicationStatus' || field === 'status') {
+      updatedRow.status = value;
+    } else if (field === 'lenders') {
+      if (updatedRow.fullData?.loanDetails) {
+        updatedRow.fullData.loanDetails.lenders = value;
+      } else {
+        updatedRow.fullData.lenders = value;
+      }
+    } else if (field === 'country' || field === 'targetCountry') {
+      if (updatedRow.fullData?.loanDetails) {
+        updatedRow.fullData.loanDetails.country = value;
+      } else {
+        updatedRow.fullData.targetCountry = value;
+      }
+    } else if (field === 'loanType') {
+      if (updatedRow.fullData?.loanDetails) {
+        updatedRow.fullData.loanDetails.loanType = value;
+      } else {
+        updatedRow.fullData.loanType = value;
+      }
+    } else if (field === 'loanAmount') {
+      if (updatedRow.fullData?.loanDetails) {
+        updatedRow.fullData.loanDetails.loanAmount = value;
+      } else {
+        updatedRow.fullData.loanAmount = value;
+      }
+    }
+
+    // Update the selectedRow state if we're in the dialog
+    if (dialogOpen && selectedRow && selectedRow._id === row._id) {
+      setSelectedRow(updatedRow);
+    }
+
+    // Update the table data
+    const updatedTableData = tableData.map(item =>
+      item._id === row._id ? updatedRow : item
+    );
+    setTableData(updatedTableData);
+
+    if (row?.buttonName === 'Services') {
       editServiceForm({ serviceId: id, key: field, value }).then((res: any) => {
         handleFetchAllData();
         toast.success(res.data.message, { style: { marginTop: "80px" } });
       }).catch((err: any) =>
         toast.error('Failed to update service form application', { style: { marginTop: "80px" } })
       );
-    } else if (selectedRow?.buttonName === 'Contact Form') {
-      editContactForm({ formId: id, key: field, value }).then((res: any) => {
-        handleFetchAllData();
-        toast.success(res.data.message, { style: { marginTop: "80px" } });
-      }).catch((err: any) =>
-        toast.error('Failed to update contact form application', { style: { marginTop: "80px" } })
-      );
-    } else if (selectedRow?.buttonName === 'Loan Application') {
+    } else if (row?.buttonName === 'Pop-up Contact Form') {
+      if (row.verified === 'Verified') {
+        editContactForm({ formId: id, key: field, value }).then((res: any) => {
+          handleFetchAllData();
+          toast.success(res.data.message, { style: { marginTop: "80px" } });
+        }).catch((err: any) =>
+          toast.error('Failed to update contact form application', { style: { marginTop: "80px" } })
+        );
+      } else {
+        editUnverifiedForm({ formId: id, key: field, value }).then((res: any) => {
+          handleFetchAllData();
+          toast.success(res.data.message, { style: { marginTop: "80px" } });
+        }).catch((err: any) =>
+          toast.error('Failed to update unverified contact form', { style: { marginTop: "80px" } })
+        );
+      }
+    } else if (row?.buttonName === 'Loan Application Dashboard') {
       editLoanApplicationForm({ submittedLoanId: id, key: field, value }).then((res: any) => {
         handleFetchAllData();
         toast.success(res.data.message, { style: { marginTop: "80px" } });
       }).catch((err) =>
         toast.error('Failed to update loan application', { style: { marginTop: "80px" } })
+      );
+    } else if (row?.buttonName === 'New Ads Form') {
+      if (row.verified === 'Verified') {
+        editNewAdsForm({ formId: id, key: field, value }).then((res: any) => {
+          handleFetchAllData();
+          toast.success(res.data.message, { style: { marginTop: "80px" } });
+        }).catch((err: any) =>
+          toast.error('Failed to update ads form', { style: { marginTop: "80px" } })
+        );
+      } else {
+        editUnverifiedNewAdsForm({ formId: id, key: field, value }).then((res: any) => {
+          handleFetchAllData();
+          toast.success(res.data.message, { style: { marginTop: "80px" } });
+        }).catch((err: any) =>
+          toast.error('Failed to update unverified ads form', { style: { marginTop: "80px" } })
+        );
+      }
+    } else if (row?.buttonName === 'Bank Contact Form') {
+      if (row.verified === 'Verified') {
+        editBankContactForm({ formId: id, key: field, value }).then((res: any) => {
+          handleFetchAllData();
+          toast.success(res.data.message, { style: { marginTop: "80px" } });
+        }).catch((err: any) =>
+          toast.error('Failed to update bank contact form', { style: { marginTop: "80px" } })
+        );
+      } else {
+        editUnverifiedBankContactForm({ formId: id, key: field, value }).then((res: any) => {
+          handleFetchAllData();
+          toast.success(res.data.message, { style: { marginTop: "80px" } });
+        }).catch((err: any) =>
+          toast.error('Failed to update unverified bank contact form', { style: { marginTop: "80px" } })
+        );
+      }
+    }
+    else if (row?.buttonName === "Loan Eligibility Tool") {
+      editCheckLoanEligibilityForm({ formId: id, key: field, value }).then((res: any) => {
+        handleFetchAllData();
+        toast.success(res.data.message, { style: { marginTop: "80px" } });
+      }).catch((err: any) =>
+        toast.error('Failed to loan eligibility contact form', { style: { marginTop: "80px" } })
+      );
+    } else if (row?.buttonName === "Tool Contact Form") {
+      editToolContactForm({ formId: id, key: field, value }).then((res: any) => {
+        handleFetchAllData();
+        toast.success(res.data.message, { style: { marginTop: "80px" } });
+      }).catch((err: any) =>
+        toast.error('Failed to tool contact form', { style: { marginTop: "80px" } })
       );
     }
     console.log(`${field} changed to ${value}`);
@@ -456,12 +571,18 @@ const Leads = () => {
         const rowCountry = row.fullData?.country || row.fullData?.loanDetails?.country || row.fullData?.targetCountry || "";
         const matchesCountry = !country || rowCountry.includes(country);
 
+        const matchesVerifiedStatus = !verifiedStatus || row.verified.toLowerCase() === verifiedStatus.toLowerCase();
+
+        const matchesButtonName = !buttonName || row.buttonName === buttonName;
+
         return (
           isWithinDateRange &&
           matchesLender &&
           matchesStatus &&
           matchesLoanType &&
-          matchesCountry
+          matchesCountry &&
+          matchesVerifiedStatus &&
+          matchesButtonName
         );
       })
       .sort((a, b) => {
@@ -491,7 +612,7 @@ const Leads = () => {
               onChange={(e) => {
                 const id = row.fullData?.loanDetails?._id || row._id;
                 const field = row.fullData?.loanDetails ? 'applicationStatus' : 'status';
-                handleFieldChange(id, field, e.target.value);
+                handleFieldChange(id, field, e.target.value, row);
               }}
             >
               <option value="" disabled>Select Status</option>
@@ -591,7 +712,7 @@ const Leads = () => {
                 onChange={(e) => {
                   const id = fullData?.loanDetails?._id || selectedRow._id;
                   const field = fullData?.loanDetails ? 'applicationStatus' : 'status';
-                  handleFieldChange(id, field, e.target.value);
+                  handleFieldChange(id, field, e.target.value, selectedRow);
                 }}
               >
                 <option value="" disabled>Select Status</option>
@@ -609,7 +730,7 @@ const Leads = () => {
                 onChange={(e) => {
                   const id = fullData?.loanDetails?._id || selectedRow._id;
                   const field = 'lenders';
-                  handleFieldChange(id, field, e.target.value);
+                  handleFieldChange(id, field, e.target.value, selectedRow);
                 }}
               >
                 <option value="" disabled>Select Lender</option>
@@ -630,7 +751,7 @@ const Leads = () => {
                 onChange={(e) => {
                   const id = fullData?.loanDetails?._id || selectedRow._id;
                   const field = fullData?.loanDetails ? 'country' : 'targetCountry';
-                  handleFieldChange(id, field, e.target.value);
+                  handleFieldChange(id, field, e.target.value, selectedRow);
                 }}
               >
                 <option value="" disabled>Select Country</option>
@@ -653,7 +774,7 @@ const Leads = () => {
                 onChange={(e) => {
                   const id = fullData?.loanDetails?._id || selectedRow._id;
                   const field = 'loanType';
-                  handleFieldChange(id, field, e.target.value);
+                  handleFieldChange(id, field, e.target.value, selectedRow);
                 }}
               >
                 <option value="" disabled>Select Loan Type</option>
@@ -670,7 +791,7 @@ const Leads = () => {
                 onChange={(e) => {
                   const id = fullData?.loanDetails?._id || selectedRow._id;
                   const field = 'loanAmount';
-                  handleFieldChange(id, field, e.target.value);
+                  handleFieldChange(id, field, e.target.value, selectedRow);
                 }}
               >
                 <option value="" disabled>Select Amount Range</option>
@@ -916,6 +1037,35 @@ const Leads = () => {
                           <div className="flex justify-between items-center mb-4">
                             <h3 className="text-lg font-semibold">Filters</h3>
                             <button onClick={togglePopup} className="text-gray-500 text-lg">✖</button>
+                          </div>
+                          <div className="mb-4">
+                            <label className="block text-gray-600">Verify Status</label>
+                            <select
+                              className="w-full border p-2 rounded"
+                              value={verifiedStatus}
+                              onChange={(e) => setVerifiedStatus(e.target.value)}
+                            >
+                              <option value="">Select Status</option>
+                              <option value="verified">verified</option>
+                              <option value="unverified">unverified</option>
+                            </select>
+                          </div>
+                          <div className="mb-4">
+                            <label className="block text-gray-600">By Button Name</label>
+                            <select
+                              className="w-full border p-2 rounded"
+                              value={buttonName}
+                              onChange={(e) => setButtonName(e.target.value)}
+                            >
+                              <option value="">Select Button Name</option>
+                              <option value="Services">Services</option>
+                              <option value="Pop-up Contact Form">Pop-up Contact Form</option>
+                              <option value="Loan Application Dashboard">Loan Application Dashboard</option>
+                              <option value="New Ads Form">New Ads Form</option>
+                              <option value="Bank Contact Form">Bank Contact Form</option>
+                              <option value="Loan Eligibility Tool">Loan Eligibility Tool</option>
+                              <option value="Tool Contact Form">Tool Contact Form</option>
+                            </select>
                           </div>
                           <div className="flex flex-col mb-4">
                             <label className="text-gray-600 mb-1">By Amount</label>

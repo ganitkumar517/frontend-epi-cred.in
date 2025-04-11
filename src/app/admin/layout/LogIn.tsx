@@ -16,8 +16,8 @@ import Grid from '@mui/material/Grid'
 // import { useLoginMutation } from '../../store/api/authApi'
 import { useRouter } from 'next/navigation'
 import toast, { Toaster } from 'react-hot-toast'
+import { useLoginMutation } from '@/store/api/agentApi'
 // import BackGroundGradient from '../../../public/image/background-gradient.svg'
-import { useLoginMutation } from '@/store/api/authApi'
 // Yup validation schema
 const SignupSchema = Yup.object().shape({
     email: Yup.string().email('Invalid email').required('Email is required'),
@@ -53,9 +53,9 @@ export default function LogIn() {
             .unwrap()
             .then((res) => {
                 toast.success('Login Successfully')
-                localStorage.setItem('agent-token', res?.token)
-                localStorage.setItem('user', JSON.stringify(res?.agent))
-                localStorage.setItem('userImage', res?.agent?.profilePicUrl)
+                localStorage.setItem('AdminToken', res?.token)
+                localStorage.setItem('user', JSON.stringify(res?.admin))
+                localStorage.setItem('isAdminLoggedIn', 'true')
 
                 if (values.rememberMe) {
                     const credentials = JSON.stringify({
@@ -67,8 +67,10 @@ export default function LogIn() {
                     localStorage.removeItem('rememberedCredentialsAgent');
                 }
 
-
-                router.push('/dashboard')
+                if (typeof window !== 'undefined') {
+                    window.location.href = '/admin/leads';
+                    // router.push('/admin/leads')
+                }
             })
             .catch((err) => {
                 toast.error(err?.data?.message)

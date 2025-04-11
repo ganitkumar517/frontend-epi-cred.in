@@ -156,16 +156,16 @@ export default function SideBarNav({ children }: { children: React.ReactNode }) 
                     </div>
                 </div>
                 <div
-                    className='flex gap-4 items-center cursor-pointer'
+                    className='flex flex-col gap-2 items-center cursor-pointer'
                     onMouseEnter={handleProfileMouseEnter}
                     onMouseLeave={handleProfileMouseLeave}
                 >
                     <div className='overflow-hidden w-10 h-10 rounded-full border-4 border-[#02347D] flex justify-center items-center' style={{ boxShadow: '8px 8px 48px 8px #0000003D' }}>
-                        <Image src={profilePic || ProfilePic} alt='profile' width={40} height={40} />
+                        <Image src={ProfilePic} alt='profile' width={40} height={40} />
                     </div>
                     <div>
-                        <p className='font-bold text-white'>{profile?.name}</p>
-                        <p className='text-white text-xs'>{profile?.email}</p>
+                        <p className='font-bold text-white text-center'>{profile?.name}</p>
+                        <p className='text-white text-xs text-center'>{profile?.email}</p>
                     </div>
                     <Popper
                         id={id}
@@ -177,12 +177,12 @@ export default function SideBarNav({ children }: { children: React.ReactNode }) 
                         {({ TransitionProps }) => (
                             <Fade {...TransitionProps} timeout={350}>
                                 <Box sx={{ p: 1, m: 2, bgcolor: '#FFFFFF', boxShadow: '0px 16px 32px 0px #4479CE29', borderRadius: '16px', display: 'flex', flexDirection: 'column', width: '200px' }}>
-                                    <button
+                                    {/* <button
                                         className='!py-2 hover:bg-gray-200 text-[#3A3A3A] rounded-lg font-bold'
                                         onClick={() => router.push('/dashboard/profile')}
                                     >
                                         Profile
-                                    </button>
+                                    </button> */}
                                     <button
                                         className='!py-2 hover:bg-gray-200 text-[#3A3A3A] rounded-lg font-bold'
                                         onClick={logOutAdmin}

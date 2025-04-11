@@ -17,7 +17,7 @@ const getAccessToken = (): string | null => {
 
 const getAdminAccessToken = (): string | null => {
     if (isBrowser) {
-        return localStorage.getItem("token");
+        return localStorage.getItem("AdminToken");
     }
     return null;
 };

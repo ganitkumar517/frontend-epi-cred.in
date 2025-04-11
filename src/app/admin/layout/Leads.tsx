@@ -1,6 +1,5 @@
 'use client';
 
-import Nav from '@/components/common/Nav';
 import {
   useEditContactMutation,
   useEditLoanApplicationMutation,
@@ -123,6 +122,8 @@ const Leads = () => {
   const [editUnverifiedBankContactForm] = useEditUnverifiedBankContactFormMutation();
   const [editCheckLoanEligibilityForm] = useEditCheckLoanEligibilityFormMutation();
   const [editToolContactForm] = useEditToolContactFormMutation();
+
+
 
   const togglePopup = () => setIsOpen(!isOpen);
   const handleDialogOpen = (row: any) => {
@@ -404,6 +405,11 @@ const Leads = () => {
       setIsLoading(false);
     }
   };
+
+  useEffect(() => {
+    handleFetchAllData();
+  }, []);
+
 
   const handleFieldChange = (id: string, field: string, value: any, row: any) => {
     // Create a deep copy of the row to avoid reference issues
@@ -977,21 +983,9 @@ const Leads = () => {
 
   return (
     <div>
-      <div className='px-10'>
-        <div className="flex flex-wrap gap-10 mt-20">
-          <button
-            className="shin bg-custom-effect p-2 rounded-10 text-white font-bold hover:scale-105 transition-custom"
-            onClick={handleFetchAllData}
-            disabled={isLoading}
-          >
-            {isLoading ? 'Loading...' : 'View All Leads'}
-          </button>
-        </div>
-      </div>
-      <div className='mt-8 px-6'>
+      <div className='px-6'>
         {selectedCategory ? (
           <div className="border border-[#DFE2E6] p-6 rounded-3xl">
-            <p className='font-bold text-center py-10 text-3xl'>{selectedCategory}</p>
 
             {tableData.length > 0 && (
               <>

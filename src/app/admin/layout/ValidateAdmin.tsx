@@ -13,12 +13,14 @@ export default function ValidationAdmin({ children }: ValidationAdminProps) {
         const storedLoginStatus = localStorage.getItem('isAdminLoggedIn');
         if (storedLoginStatus === 'false' || !storedLoginStatus) {
             setIsLoggedIn(false);
+        } else {
+            setIsLoggedIn(true);
         }
     }, []);
 
     return (
         <div>
-            {isLoggedIn ? (
+            {!isLoggedIn ? (
                 <LogIn />
             ) : (
                 children

@@ -1,13 +1,14 @@
 import React from 'react'
 import ValidationAdmin from '../layout/ValidateAdmin'
 import SideBarNav from '../layout/SideBarNav'
+import Agent from './Agent'
 
 export default function page() {
     return (
         <div>
             <ValidationAdmin>
                 <SideBarNav>
-                    <div>this is agent</div>
+                    <Agent />
                 </SideBarNav>
             </ValidationAdmin>
         </div>

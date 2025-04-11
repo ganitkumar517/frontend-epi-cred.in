@@ -1,6 +1,6 @@
 'use client'
 import Banner from '@/components/common/Banner'
-import React from 'react'
+import React, { useState } from 'react'
 import History from '../common/History'
 // import WhatNeed from './WhatNeed'
 // import OpenAccount from './OpenAccount'
@@ -15,6 +15,8 @@ import FAQ from '@/components/home/FAQ'
 import HowTransfer from './HowTransfer';
 import BalanceTransfer from './BalanceTransfer';
 import ServiceBanner from '@/components/common/ServiceBanner';
+import { useRouter } from 'next/navigation';
+import ClaimFormDialog from '@/components/trending-page/ClaimFormDialog';
 
 interface FormValues {
     name: string;
@@ -24,6 +26,12 @@ interface FormValues {
 }
 export default function page() {
     const [applyService, { isLoading }] = useApplyServicesMutation();
+     const router = useRouter();
+        const [isDialogOpen, setIsDialogOpen] = useState(false);
+      
+        const handleFormClose = () => {
+          setIsDialogOpen(false);
+        };
 
     const handleSubmitToggle = (values: FormValues) => {
         applyService({ ...values, service: 'refinancing', number: values.countryCode + values.number })
@@ -62,9 +70,22 @@ export default function page() {
                                 button2Text="Apply Now"
                                 rightImageSrc="/refer-earn/banner-pic.png"
                                 absoluteImageSrc="/refer-earn/refinancing.png"
+                                rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
+                                 absoluteImageClassName="xl:w-[500px] xl:h-[450px] lg:w-[400px] lg:h-[300px] w-[200px] h-[150px] "
                                 absoluteImageWidth={500}
                                 absoluteImageHeight={500}
-                              />
+                                onButton1Click={() => router.push('/education-loan-eligibility-checker')}
+                                onButton2Click={() => setIsDialogOpen(true)}
+                                  />
+                                  <ClaimFormDialog
+                                          isShow={isDialogOpen}
+                                          onClose={handleFormClose}
+                                          prize="Refinancing"
+                                          onClickName="Refinancing"
+                                          leadBySource={
+                                            typeof window !== 'undefined' ? window.location.href : 'fallback-url'
+                                          }
+                                        />
                     <History
                         heading="What is "
                         highlight="Balance Transfer?"

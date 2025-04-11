@@ -1,5 +1,5 @@
 'use client'
-import React from 'react'
+import React, { useRef, useState } from 'react'
 import Banner from '../../../components/common/Banner';
 import Nav from '@/components/common/Nav';
 import History from '../common/History';
@@ -12,6 +12,7 @@ import Footer from '@/components/common/Footer';
 import { useApplyServicesMutation } from '@/store/api/servicesApi';
 import toast from 'react-hot-toast';
 import ServiceBanner from '@/components/common/ServiceBanner';
+import ClaimFormDialog from '@/components/trending-page/ClaimFormDialog';
 
 interface FormValues {
   name: string;
@@ -22,6 +23,14 @@ interface FormValues {
 
 const page = () => {
   const [applyService, { isLoading }] = useApplyServicesMutation();
+   
+        const [isDialogOpen, setIsDialogOpen] = useState(false);
+      
+        const handleFormClose = () => {
+          setIsDialogOpen(false);
+        };
+
+        const internationalSectionRef = useRef<HTMLDivElement>(null);
 
   const handleSubmitToggle = (values: FormValues) => {
     applyService({ ...values, service: 'international-sim-card', number: values.countryCode + values.number })
@@ -55,19 +64,38 @@ const page = () => {
               "No Hidden Roaming Charges",
               "24x7 Support Available",
             ]}
-            button1Text="Check Eligibility"
+            button1Text="Check Plans"
             button2Text="Apply Now"
-            rightImageSrc="/refer-earn/banner-pic.png"
+            rightImageSrc="/refer-earn/international-sim.png"
             absoluteImageSrc="/refer-earn/international.png"
+            rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
+             absoluteImageClassName="xl:w-[350px] xl:h-[350px] lg:w-[200px] lg:h-[200px] w-[100px] h-[150px] "
             absoluteImageWidth={350}
             absoluteImageHeight={350}
-          />
+         onButton1Click={() => {
+          internationalSectionRef.current?.scrollIntoView({ behavior: 'smooth' });
+               }}
+               onButton2Click={() => setIsDialogOpen(true)}
+             />
+         
+             <ClaimFormDialog
+               isShow={isDialogOpen}
+               onClose={handleFormClose}
+               prize="International Sim Card"
+               onClickName="International Sim Card"
+               leadBySource={
+                 typeof window !== 'undefined' ? window.location.href : 'fallback-url'
+               }
+             />
+             <div  ref={internationalSectionRef} className='mt-12'>
+
           <History
             heading="Choose the Best SIM Card for Your "
             highlight="Global Studies"
             description1="Stay Connected Anywhere, Anytime with Student-Friendly Plans"
             description2="Traveling abroad? Stay connected with our most affordable and reliable international SIM cards designed specifically for Indian students planning to study abroad. We offer a range of options to suit needs of every student. Enjoy seamless communication, internet access, and affordable rates across the globe through EpiCred."
           />
+             </div>
           <WhyUsSimCard />
           <HowItWorks />
           <OurPartners />

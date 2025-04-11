@@ -15,6 +15,9 @@ interface ToolBannerProps {
   absoluteImageAlt?: string;
   absoluteImageWidth?: number;
   absoluteImageHeight?: number;
+  onButton1Click?: () => void;
+  rightImageClassName?: string;
+  absoluteImageClassName?: string;
 }
 
 const ToolBanner: React.FC<ToolBannerProps> = ({
@@ -29,9 +32,12 @@ const ToolBanner: React.FC<ToolBannerProps> = ({
   absoluteImageAlt = 'background',
   absoluteImageWidth = 650,
   absoluteImageHeight = 500,
+  onButton1Click,
+  rightImageClassName,
+  absoluteImageClassName
 }) => {
   return (
-    <div className="h-[430px] relative ">
+    <div className="xl:h-[430px] h-[300px] relative ">
       {/* Grid Overlay */}
       <div className="w-full h-full absolute left-0 right-0 top-0 z-10 ">
         <Grid />
@@ -43,15 +49,15 @@ const ToolBanner: React.FC<ToolBannerProps> = ({
         alt={absoluteImageAlt}
         width={absoluteImageWidth}
         height={absoluteImageHeight}
-        className="-z-10 absolute top-6 left-36"
+        className={`absolute top-14 left-20 -z-10  ${absoluteImageClassName || ''}`}
       />
 
       {/* Main Content */}
-      <div className="flex justify-between items-center z-20">
+      <div className="flex justify-between items-center z-30">
         {/* Left Section: Text and Buttons */}
-        <div className="pl-24 flex flex-col gap-10">
-          <p className="text-5xl text-gradient font-bold">{title}</p>
-          <ul className="grid lg:grid-cols-2 gap-6 text-base">
+        <div className="xl:pl-24 md:pl-12 pl-4 flex flex-col xl:gap-10 gap-4 mt-7">
+          <p className="xl:text-5xl lg:text-4xl md:text-2xl text-xl text-gradient font-bold">{title}</p>
+          <ul className="grid lg:grid-cols-2 xl:gap-6  gap-4 lg:text-base text-sm">
             {listItems.map((item, index) => (
               <li key={index} className="flex items-center gap-2">
                 <Image
@@ -64,8 +70,8 @@ const ToolBanner: React.FC<ToolBannerProps> = ({
               </li>
             ))}
           </ul>
-          <div className=" mt-4">
-          <button className="shin bg-custom-effect p-2 w-[160px] sm:w-[200px] rounded-lg text-white font-bold hover:scale-105 transition-custom">
+          <div className=" mt-4 z-30">
+          <button onClick={onButton1Click} className="shin bg-custom-effect p-2 w-[160px] sm:w-[200px] rounded-lg text-white font-bold hover:scale-105 transition-custom cursor-pointer">
               {button1Text}
             </button>
           </div>
@@ -77,7 +83,7 @@ const ToolBanner: React.FC<ToolBannerProps> = ({
           alt={rightImageAlt}
           width={rightImageWidth}
           height={rightImageHeight}
-          className="z-20"
+          className={` z-20 ${rightImageClassName || ''}`}
         />
       </div>
      

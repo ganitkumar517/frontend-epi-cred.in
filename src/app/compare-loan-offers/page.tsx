@@ -1,10 +1,7 @@
 import React from 'react'
-import Footer from '@/components/common/Footer'
-import Nav from '@/components/common/Nav'
-import Banner from '@/components/common/Banner'
-import CompareTable from '@/components/compare-loan-offers/CompareTable'
+import CompareLoan from '@/components/compare-loan-offers/page'
 import type { Metadata } from 'next'
-import ToolBanner from '@/components/common/ToolBanner'
+
 
 export const metadata: Metadata = {
     title: 'Compare Education Loan Offers – Find the Best Study Loan Deal',
@@ -30,24 +27,7 @@ export const metadata: Metadata = {
 const Page = () => {
     return (
         <div>
-          <Nav>
-            <ToolBanner
-                                                          title="COMPARE LOAN OFFER"
-                                                          listItems={[
-                                                            "Side-by-side lender comparison",
-                                                            "Lowest interest rates & charges",
-                                                            "Filter by loan amount & tenure",
-                                                            "Instant eligibility check",
-                                                          ]}
-                                                          button1Text="Compare Now"
-                                                          rightImageSrc="/refer-earn/banner-pic.png"
-                                                          absoluteImageSrc="/refer-earn/compare.png"
-                                                          absoluteImageWidth={320}
-                                                          absoluteImageHeight={320}
-                                                        />
-            <CompareTable />
-            <Footer />
-                </Nav>
+          <CompareLoan/>
         </div>
     )
 }

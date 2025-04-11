@@ -1,5 +1,5 @@
 'use client'
-import React from 'react'
+import React, { useRef, useState } from 'react'
 import Banner from '../../../components/common/Banner';
 import Nav from '@/components/common/Nav';
 import InsuranceComparisonTable from './InsuranceComparisonTable';
@@ -10,6 +10,7 @@ import Compare from './Compare';
 import { useApplyServicesMutation } from '@/store/api/servicesApi';
 import toast from 'react-hot-toast';
 import ServiceBanner from '@/components/common/ServiceBanner';
+import ClaimFormDialog from '@/components/trending-page/ClaimFormDialog';
 
 interface FormValues {
     name: string;
@@ -20,6 +21,13 @@ interface FormValues {
 
 const page = () => {
     const [applyService, { isLoading }] = useApplyServicesMutation();
+     const [isDialogOpen, setIsDialogOpen] = useState(false);
+              
+                const handleFormClose = () => {
+                  setIsDialogOpen(false);
+                };
+        
+                const internationalSectionRef = useRef<HTMLDivElement>(null);
 
     const handleSubmitToggle = (values: FormValues) => {
         applyService({ ...values, service: 'health-insurance', number: values.countryCode + values.number })
@@ -53,14 +61,31 @@ const page = () => {
               "Meets University Health Requirements",
               "Cashless Treatment Facilities",
             ]}
-            button1Text="Check Eligibility"
-            button2Text="Apply Now"
-            rightImageSrc="/refer-earn/banner-pic.png"
+            button1Text="Check Plans"
+            button2Text="Insured Now"
+            rightImageSrc="/refer-earn/heath-insure.png"
             absoluteImageSrc="/refer-earn/health.png"
+            rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
+             absoluteImageClassName="xl:w-[500px] xl:h-[400px] lg:w-[400px] lg:h-[300px] w-[200px] h-[150px] "
             absoluteImageWidth={500}
             absoluteImageHeight={500}
-          />
-                    <Compare />
+          onButton1Click={() => {
+                                     internationalSectionRef.current?.scrollIntoView({ behavior: 'smooth' });
+                                          }}
+                                          onButton2Click={() => setIsDialogOpen(true)}
+                                        />
+                                    
+                                        <ClaimFormDialog
+                                          isShow={isDialogOpen}
+                                          onClose={handleFormClose}
+                                          prize="Health Insurance"
+                                          onClickName="Health Insurance"
+                                          leadBySource={
+                                            typeof window !== 'undefined' ? window.location.href : 'fallback-url'
+                                          }
+                                        />
+                                        <div  ref={internationalSectionRef} className='mt-12'>
+                    <Compare /></div>
 
 
                     <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Health Insurance!" isLoading={isLoading} />

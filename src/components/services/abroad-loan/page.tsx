@@ -1,5 +1,5 @@
 'use client'
-import React from 'react'
+import React, { useState } from 'react'
 import Banner from './Banner';
 import Nav from '@/components/common/Nav';
 import Footer from '@/components/common/Footer';
@@ -15,6 +15,8 @@ import ReadyApply from '../common/ReadyApply';
 import { useApplyServicesMutation } from '@/store/api/servicesApi';
 import toast from 'react-hot-toast';
 import ServiceBanner from '@/components/common/ServiceBanner';
+import ClaimFormDialog from '@/components/trending-page/ClaimFormDialog';
+import { useRouter } from 'next/navigation';
 
 interface FormValues {
   name: string;
@@ -25,6 +27,12 @@ interface FormValues {
 
 const page = () => {
   const [applyService, { isLoading }] = useApplyServicesMutation();
+  const router = useRouter();
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+  const handleFormClose = () => {
+    setIsDialogOpen(false);
+  };
 
   const handleSubmitToggle = (values: FormValues) => {
     applyService({ ...values, service: 'Abroad-loan', number: values.countryCode + values.number })
@@ -60,9 +68,23 @@ const page = () => {
       ]}
       button1Text="Check Eligibility"
       button2Text="Apply Now"
+      rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
+      absoluteImageClassName="xl:w-[650px] xl:h-[350px] lg:w-[400px] lg:h-[300px] w-[200px] h-[150px] "
       rightImageSrc="/refer-earn/banner-pic.png"
       absoluteImageSrc="/refer-earn/airplane.png"
+      onButton1Click={() => router.push('/loan-eligibility-checker')}
+        onButton2Click={() => setIsDialogOpen(true)}
     />
+
+<ClaimFormDialog
+        isShow={isDialogOpen}
+        onClose={handleFormClose}
+        prize="Abroad-education-loan"
+        onClickName="Abroad-education-loan"
+        leadBySource={
+          typeof window !== 'undefined' ? window.location.href : 'fallback-url'
+        }
+      />
           <History
             heading="What We  "
             highlight="Do?"

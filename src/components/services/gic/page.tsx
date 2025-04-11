@@ -1,5 +1,5 @@
 'use client'
-import React from 'react'
+import React, { useState } from 'react'
 import Banner from '../../../components/common/Banner';
 import Nav from '@/components/common/Nav';
 import History from '../common/History';
@@ -12,6 +12,8 @@ import { useApplyServicesMutation } from '@/store/api/servicesApi';
 import toast from 'react-hot-toast';
 import Services from '../common/Services';
 import ServiceBanner from '@/components/common/ServiceBanner';
+import ClaimFormDialog from '@/components/trending-page/ClaimFormDialog';
+import { useRouter } from 'next/navigation';
 
 interface FormValues {
     name: string;
@@ -22,6 +24,12 @@ interface FormValues {
 
 const page = () => {
     const [applyService, { isLoading }] = useApplyServicesMutation();
+     const router = useRouter();
+      const [isDialogOpen, setIsDialogOpen] = useState(false);
+    
+      const handleFormClose = () => {
+        setIsDialogOpen(false);
+      };
 
     const handleSubmitToggle = (values: FormValues) => {
         applyService({ ...values, service: 'Gic', number: values.countryCode + values.number })
@@ -56,11 +64,25 @@ const page = () => {
                                                                   "Approved by IRCC Canada",
                                                                 ]}
                                                                 button1Text="Check Eligibility"
+                                                                rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
+                                                                 absoluteImageClassName="xl:w-[400px] xl:h-[350px] lg:w-[300px] lg:h-[200px] w-[200px] h-[150px] "
                                                                 button2Text="Apply Now"
-                                                                rightImageSrc="/refer-earn/banner-pic.png"
+                                                                rightImageSrc="/refer-earn/gic-account.png"
                                                                 absoluteImageSrc="/refer-earn/gic.png"
                                                                 absoluteImageWidth = {400}
                                                                 absoluteImageHeight = {400}
+                                                                onButton1Click={() => router.push('/education-loan-eligibility-checker')}
+                                                                onButton2Click={() => setIsDialogOpen(true)}
+                                                            />
+                                                        
+                                                        <ClaimFormDialog
+                                                                isShow={isDialogOpen}
+                                                                onClose={handleFormClose}
+                                                                prize="GIC Account"
+                                                                onClickName="GIC Account"
+                                                                leadBySource={
+                                                                  typeof window !== 'undefined' ? window.location.href : 'fallback-url'
+                                                                }
                                                               />
                     <History
                         heading="What is "

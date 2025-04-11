@@ -92,7 +92,7 @@ export default function Testimonials() {
         },
         {
             studentPicUrl: '/explore-more/student-review/annish.svg',
-            name: 'Annish',
+            name: "Annish D'Souza",
             review: 'Epicred made my study abroad loan process easy and smooth. Their team supported me at every step, and I’m really grateful for their help!',
             country: 'Ireland',
             loanAmount: '20 lakhs',

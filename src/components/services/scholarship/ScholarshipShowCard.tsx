@@ -31,9 +31,9 @@ const ScholarshipShowCard = ({ scholarships }: { scholarships: any }) => {
 
         <div className="sm:p-6 p-4 flex flex-col justify-between">
           <div className="flex justify-between items-start">
-            <p className="text-xl  text-[#02347D] font-bold">
+            <h1 className="text-xl  text-[#02347D] font-bold">
               {scholarships.title}
-            </p>
+            </h1>
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-28 items-start pt-4">

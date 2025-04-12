@@ -61,7 +61,7 @@ const DrawerContent: React.FC<DrawerContentProps> = ({ onClose }) => {
     const handleServiceClick = (event: React.MouseEvent, name: string) => {
         onClose(event);
         if (typeof window !== "undefined") {
-            window.location.href = `/services/${name.split(' ').join('-').toLowerCase()}`
+            window.location.href = `/${name.split(' ').join('-').toLowerCase()}`
         }
     }
     return (

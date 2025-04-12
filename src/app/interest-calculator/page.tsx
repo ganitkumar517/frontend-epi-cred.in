@@ -1,15 +1,16 @@
 'use client';
 
-import React, { useState } from 'react'
+import React, { useRef, useState } from 'react'
 import Banner from '../../components/common/Banner';
 import Nav from '@/components/common/Nav';
 import SliderForms from '../../components/emi-calculator/SliderForms';
 import Footer from '@/components/common/Footer';
 import Results from '../../components/emi-calculator/Results';
+import ToolBanner from '@/components/common/ToolBanner';
 
 
 const Page = () => {
-
+   const internationalSectionRef = useRef<HTMLDivElement>(null);
   const [emiResult, setEmiResult] = useState<{
     emi: number;
     totalInterest: number;
@@ -42,11 +43,26 @@ const Page = () => {
                 <link rel="canonical" href="https://epicred.in/interest-calculator" />
             </head>
         <div className='home-page'>
-          <Banner title={<>Interest Calculator</>}
-            description={<>Calculate your loan interest to understand payment terms. </>}
-            imageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/tools/our-tools/xovtj5romhv6jev7eyxj.svg"
-          />
-          <div className="flex lg:flex-row flex-col lg:justify-between lg:mx-20   gap-4 items-start pt-10  ">
+          <ToolBanner
+                      title="INTEREST CALCULATOR"
+                      listItems={[
+                        "Affordable Data Plans",
+                        "Active Before You Fly",
+                        "No Hidden Roaming Charges",
+                        "24x7 Support Available",
+                      ]}
+                      button1Text="Calculate Interest"
+                       rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
+                        absoluteImageClassName="xl:w-[480px] xl:h-[300px] lg:w-[280px] lg:h-[280px] w-[150px] h-[130px] "
+                      rightImageSrc="/refer-earn/banner-pic.png"
+                      absoluteImageSrc="/refer-earn/emi.png"
+                      absoluteImageWidth={480}
+                      absoluteImageHeight={480}
+                      onButton1Click={() => {
+                        internationalSectionRef.current?.scrollIntoView({ behavior: 'smooth' });
+                             }}
+                    />
+          <div ref={internationalSectionRef} className="flex lg:flex-row flex-col lg:justify-between lg:mx-20   gap-4 items-start pt-10  ">
             <SliderForms setEmiResult={setEmiResult} />
 
 

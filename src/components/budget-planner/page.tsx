@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import BudgetReport from './BudgetReport';
 import ExpenseAdd from './ExpenseAdd';
 import { useBudgetCalculatorDataQuery, useBudgetCalculatorAddIncomeMutation, useBudgetCalculatorAddExpenseMutation } from '@/store/api/toolsApi';
@@ -11,6 +11,7 @@ import Nav from '../common/Nav';
 import Footer from '../common/Footer';
 import Banner from '../common/Banner';
 import { categories, getBalancesByMonthAndYear, getExpensesByMonthAndYear, getIncomeByMonthAndYear } from './constant';
+import ToolBanner from '../common/ToolBanner';
 
 
 export default function Page() {
@@ -20,6 +21,8 @@ export default function Page() {
   const [dateFilter, setDateFilter] = useState<string | undefined>()
   const { data, isLoading, error } = useBudgetCalculatorDataQuery(null);
   const [totalBalances, setTotalBalances] = useState({});
+
+   const internationalSectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     // Check if token exists in localStorage to determine authentication status
@@ -83,12 +86,26 @@ export default function Page() {
     <div>
       <Nav>
         <div className="home-page">
-          <Banner
-            title={<>Budget Calculator</>}
-            description={<>Plan your study abroad budget efficiently.</>}
-            imageSrc="/tools/budget-calculator.svg"
-          />
-          <div className="flex flex-col lg:flex-row">
+        <ToolBanner
+                               title="BUDGET CALCULATOR"
+                               listItems={[
+                                 "Plan monthly expenses",
+                                 "Track savings goals",
+                                 "Manage tuition and living costs",
+                                 "Stay financially secure abroad",
+                               ]}
+                               button1Text="Create Budget"
+                                rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
+                                 absoluteImageClassName="xl:w-[380px] xl:h-[350px] lg:w-[200px] lg:h-[200px] w-[100px] h-[100px] "
+                               rightImageSrc="/refer-earn/banner-pic.png"
+                               absoluteImageSrc="/refer-earn/budget.png"
+                               onButton1Click={() => {
+                                internationalSectionRef.current?.scrollIntoView({ behavior: 'smooth' });
+                                     }}
+                               absoluteImageWidth={380}
+                               absoluteImageHeight={380}
+                             />
+          <div ref={internationalSectionRef} className="flex flex-col lg:flex-row">
             <div className="xl:w-3/4 lg:w-2/3 w-full">
               <BudgetReport expenses={expenses} incomes={incomes} setDateFilter={setDateFilter} data={data} totalBalances={totalBalances} />
             </div>

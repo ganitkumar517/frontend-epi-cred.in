@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import Banner from "../../../components/common/Banner";
 import { useApplyServicesMutation } from "@/store/api/servicesApi";
 import toast from "react-hot-toast";
@@ -10,6 +10,9 @@ import ForexChoose from "./ForexChoose";
 import ForexTable from "./ForexTable";
 import Services from "../common/Services";
 import Footer from "@/components/common/Footer";
+import ServiceBanner from "@/components/common/ServiceBanner";
+import { useRouter } from "next/navigation";
+import ClaimFormDialog from "@/components/trending-page/ClaimFormDialog";
 
 interface FormValues {
   name: string;
@@ -20,6 +23,12 @@ interface FormValues {
 
 const page = () => {
   const [applyService, { isLoading }] = useApplyServicesMutation();
+   const router = useRouter();
+      const [isDialogOpen, setIsDialogOpen] = useState(false);
+    
+      const handleFormClose = () => {
+        setIsDialogOpen(false);
+      };
 
   const handleSubmitToggle = (values: FormValues) => {
     applyService({
@@ -48,13 +57,34 @@ const page = () => {
     <div>
       <Nav>
         <div className="home-page">
-          <Banner
-            title={<>Forex Cards</>}
-            description={
-              <>Understanding Forex Cards: Your Global Money Companion</>
-            }
-            imageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/w_320,h_320/v1/services/ydqknsubkmgryr7xnry2"
+          <ServiceBanner
+            title="FOREX CARD"
+            listItems={[
+              "Zero Currency Conversion Charges",
+              "Safer than Cash During Travel",
+              "Easy Online Reload Anytime",
+              "Accepted Worldwide for Payments & Withdrawals",
+            ]}
+            button1Text="Check Eligibility"
+            rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
+             absoluteImageClassName="xl:w-[650px] xl:h-[350px] lg:w-[400px] lg:h-[300px] w-[200px] h-[150px] "
+            button2Text="Apply Now"
+            rightImageSrc="/refer-earn/forex-card.png"
+            absoluteImageSrc="/refer-earn/forex.png"
+            absoluteImageWidth={700}
+            absoluteImageHeight={500}
+            onButton1Click={() => router.push('/education-loan-eligibility-checker')}
+        onButton2Click={() => setIsDialogOpen(true)}
           />
+          <ClaimFormDialog
+                  isShow={isDialogOpen}
+                  onClose={handleFormClose}
+                  prize="forex-card"
+                  onClickName="forex-card"
+                  leadBySource={
+                    typeof window !== 'undefined' ? window.location.href : 'fallback-url'
+                  }
+                />
           <History
             heading="Compare and Get the Best Forex Card for "
             highlight="Study Abroad"

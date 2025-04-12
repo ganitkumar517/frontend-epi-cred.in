@@ -101,14 +101,20 @@ export default function Agent() {
                                     <TableCell>{student?.gender}</TableCell>
                                     <TableCell>{student?.phoneNumber}</TableCell>
                                     <TableCell>
-                                        <button
-                                            type="button"
-                                            className='bg-blue-600 text-white p-2 rounded-lg'
-                                            style={{ marginTop: '5px' }}
+                                        <TextField
+                                            type="text"
+                                            fullWidth
+                                            multiline
+                                            rows={1}
+                                            value={student?.remarks} // Display student remarks
                                             onClick={() => handleOpenDialog(student?._id, student?.remarks)}
-                                        >
-                                            Add/Edit Remarks
-                                        </button>
+                                            variant="outlined"
+                                            className='w-56'
+                                            style={{ marginTop: '5px' }}
+                                            InputProps={{
+                                                readOnly: true, // Make the TextField non-editable
+                                            }}
+                                        />
                                     </TableCell>
                                 </TableRow>
                             );

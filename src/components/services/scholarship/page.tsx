@@ -1,5 +1,5 @@
 'use client';
-import React, { useEffect, useState } from 'react';
+import React, { useRef, useEffect, useState } from 'react';
 import Banner from '../../../components/common/Banner';
 import Nav from '@/components/common/Nav';
 import FAQ from '@/components/home/FAQ';
@@ -10,7 +10,9 @@ import Services from '../common/Services';
 import ScholarshipCard from './ScholarshipCard';
 import SideAccordian from './SideAccordian';
 import { useLazyConvertCurrencyQuery } from '@/store/api/toolsApi';
-import { useSearchParams } from 'next/navigation'; // Import useSearchParams
+import { useRouter, useSearchParams } from 'next/navigation'; // Import useSearchParams
+import ServiceBanner from '@/components/common/ServiceBanner';
+import ClaimFormDialog from '@/components/trending-page/ClaimFormDialog';
 
 interface FormValues {
     name: string;
@@ -70,6 +72,12 @@ const Page = () => {
 
     const debouncedSliderValues = useDebounce(sliderValues, 100);
     const [fetchConversion] = useLazyConvertCurrencyQuery();
+    const router = useRouter();
+    const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+    const handleFormClose = () => {
+        setIsDialogOpen(false);
+    };
 
     const handleSliderChange = (title: 'Scholarship Amount' | 'Percentage', values: number[]) => {
         setActiveFilter(title);
@@ -78,6 +86,8 @@ const Page = () => {
             [title]: values,
         }));
     };
+
+    const scholarshipSectionRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         const convertCurrencies = async () => {
@@ -134,9 +144,9 @@ const Page = () => {
                             const scholarshipPercentage =
                                 typeof scholarship.TuitionFeesCoverage === 'string'
                                     ? parseInt(
-                                          scholarship.TuitionFeesCoverage.replace('%', '').trim(),
-                                          10
-                                      )
+                                        scholarship.TuitionFeesCoverage.replace('%', '').trim(),
+                                        10
+                                    )
                                     : null;
                             return (
                                 scholarshipPercentage !== null &&
@@ -238,32 +248,65 @@ const Page = () => {
 
     return (
         <div>
-            <Nav>
-                <div className="home-page">
-                    <Banner
-                        title={<>Scholarships</>}
-                        description={<>Explore the scholarships based on your merits and needs.</>}
-                        imageSrc="/services/scholarship.svg"
-                    />
-                    <div className="flex flex-col lg:flex-row justify-center gap-10">
-                        <SideAccordian
-                            selectedFiltersQuery={selectedFiltersQuery}
-                            onSliderChange={handleSliderChange}
-                            onClearAll={handleClearAllFilters}
-                            onFilterChange={handleFilterChange}
-                        />
-                        <ScholarshipCard
-                            selectedFilters={selectedFiltersQuery}
-                            onFilterRemove={handleFilterRemove}
-                            scholarships={filteredScholarships}
-                            isLoading={isLoadingScholarships}
-                        />
-                    </div>
-                    <FAQ topic="services/scholarship" />
-                    <Services handleSubmitToggle={handleSubmitToggle} title="Scholarship" isLoading={isLoading} />
-                </div>
-                <Footer />
-            </Nav>
+           <Nav>
+  <div className="home-page">
+    <ServiceBanner
+      title="SCHOLARSHIPS"
+      listItems={[
+        'Find Scholarships for Your Course & Country',
+        'Apply with Expert Guidance',
+        'Get Funding for Tuition & Living Costs',
+        'Scholarships with No Repayment Option',
+      ]}
+      button1Text="Explore Scholarships"
+      button2Text="Apply Now"
+      rightImageSrc="/refer-earn/scholarship-banner.png"
+      rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
+       absoluteImageClassName="xl:w-[500px] xl:h-[400px] lg:w-[400px] lg:h-[300px] w-[200px] h-[150px] "
+      absoluteImageSrc="/refer-earn/scholarship.png"
+      absoluteImageWidth={500}
+      absoluteImageHeight={500}
+      onButton1Click={() => {
+        scholarshipSectionRef.current?.scrollIntoView({ behavior: 'smooth' });
+      }}
+      onButton2Click={() => setIsDialogOpen(true)}
+    />
+
+    <ClaimFormDialog
+      isShow={isDialogOpen}
+      onClose={handleFormClose}
+      prize="Scholarship"
+      onClickName="Scholarship"
+      leadBySource={
+        typeof window !== 'undefined' ? window.location.href : 'fallback-url'
+      }
+    />
+
+    {/* 🎯 Scroll target */}
+    <div
+      ref={scholarshipSectionRef}
+      className="flex flex-col lg:flex-row justify-center gap-10 mt-20"
+    >
+      <SideAccordian
+        selectedFiltersQuery={selectedFiltersQuery}
+        onSliderChange={handleSliderChange}
+        onClearAll={handleClearAllFilters}
+        onFilterChange={handleFilterChange}
+      />
+      <ScholarshipCard
+        selectedFilters={selectedFiltersQuery}
+        onFilterRemove={handleFilterRemove}
+        scholarships={filteredScholarships}
+        isLoading={isLoadingScholarships}
+      />
+    </div>
+
+    <FAQ topic="services/scholarship" />
+    <Services handleSubmitToggle={handleSubmitToggle} title="Scholarship" isLoading={isLoading} />
+  </div>
+  <Footer />
+</Nav>
+
         </div>
     );
 };

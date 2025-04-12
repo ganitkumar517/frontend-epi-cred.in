@@ -470,7 +470,7 @@ const InputValue = () => {
 
   return (
     <div>
-      <div className="flex flex-col lg:flex-row justify-center gap-4">
+      <div className="flex flex-col lg:flex-row justify-center gap-4 mt-10">
         <ThemeProvider theme={theme}>
           <Box className="p-4 items-center w-full lg:w-[450px]">
             <div className="flex justify-between items-center gap-20 mb-2 border border-[#4479CE] p-1 rounded-md ">

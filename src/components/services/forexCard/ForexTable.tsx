@@ -233,7 +233,7 @@ const ForexTable = () => {
         
       </div>
       <div
-        className='w-full md:w-[976px] overflow-x-auto'
+        className='w-full lg:w-[976px] overflow-x-auto'
         style={{
           margin: '0 auto',
           padding: '3px',

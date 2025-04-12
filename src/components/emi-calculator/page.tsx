@@ -7,6 +7,7 @@ import SliderForms from './SliderForms';
 import Results from './Results';
 import Footer from '@/components/common/Footer';
 import Description from './Description';
+import ToolBanner from '../common/ToolBanner';
 
 const Page = () => {
 
@@ -31,17 +32,50 @@ const Page = () => {
   }, []); // Empty dependency array to run only on the first render
 
   const stepComponentRef = useRef<HTMLDivElement>(null);
+   const internationalSectionRef = useRef<HTMLDivElement>(null);
+
+   const mergeRefs = (...refs: any[]) => (el: any) => {
+    refs.forEach((ref) => {
+      if (typeof ref === 'function') {
+        ref(el);
+      } else if (ref) {
+        ref.current = el;
+      }
+    });
+  };
 
 
   return (
     <div>
       <Nav>
         <div className='home-page' >
-          <Banner />
-          <div className="flex lg:flex-row flex-col lg:justify-between lg:mx-20   gap-4 items-start pt-10  " ref={stepComponentRef}>
-            <SliderForms setEmiResult={setEmiResult} />
-            {emiResult && <Results type="emi" emiResult={emiResult} />}
-          </div>
+          <ToolBanner
+            title="EMI CALCULATOR"
+            listItems={[
+              "Affordable Data Plans",
+              "Active Before You Fly",
+              "No Hidden Roaming Charges",
+              "24x7 Support Available",
+            ]}
+            button1Text="Calculate EMI"
+             rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
+              absoluteImageClassName="xl:w-[480px] xl:h-[300px] lg:w-[280px] lg:h-[280px] w-[150px] h-[130px] "
+            rightImageSrc="/refer-earn/banner-pic.png"
+            absoluteImageSrc="/refer-earn/emi.png"
+            absoluteImageWidth={480}
+            absoluteImageHeight={480}
+            onButton1Click={() => {
+              internationalSectionRef.current?.scrollIntoView({ behavior: 'smooth' });
+                   }}
+          />
+          <div
+  className="flex lg:flex-row flex-col lg:justify-between lg:mx-20 gap-4 items-start pt-10"
+  ref={mergeRefs(stepComponentRef, internationalSectionRef)}
+>
+  <SliderForms setEmiResult={setEmiResult} />
+  {emiResult && <Results type="emi" emiResult={emiResult} />}
+</div>
+
           <Description />
         </div>
         <Footer />

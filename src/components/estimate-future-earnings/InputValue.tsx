@@ -268,7 +268,7 @@ const InputValue = () => {
     setResult({ yearWiseData: salaryProjection, country });
   };
   return (
-    <div>
+    <div className='mt-10'>
       <div className='flex flex-col lg:flex-row justify-center gap-0 lg:gap-8'>
         <FormControl sx={{ m: 1, minWidth: isMobile ? '' : 418 }}>
           <InputLabel id="select-current-education-label">Select Current Education</InputLabel>

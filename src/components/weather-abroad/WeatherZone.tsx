@@ -142,7 +142,7 @@ const WeatherZone: FC = () => {
     };
 
     return (
-        <div className="flex flex-col justify-center items-center lg:px-28 sm:px-12 px-8">
+        <div className="flex flex-col justify-center items-center lg:px-28 sm:px-12 px-8 mt-10">
             <div className="w-full rounded-2xl items-center" style={{ boxShadow: '0px 8px 32px 0px #00000029' }}>
                 <div className="lg:flex lg:justify-between space-y-8 lg:space-y-0 items-center p-6 font-semibold">
                     <div className="flex justify-center items-center text-center xl:px-9 py-2 gap-1  sm:text-lg text-[#3A3A3A]   rounded-xl">

@@ -71,7 +71,7 @@ const CityCard: FC<CityCardProps> = ({ city, inx, timeAdjustment }) => {
 
   return (
     <div
-      className="w-full md:h-full rounded-2xl lg:mt-8 mt-8 lg:px-20"
+      className="w-full md:h-full rounded-2xl lg:mt-12 mt-8 lg:px-20"
       style={{
         background: gradient,
         boxShadow: "4px 4px 48px 0px #407BFF29",

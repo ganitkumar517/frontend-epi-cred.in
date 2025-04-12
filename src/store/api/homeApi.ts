@@ -11,6 +11,8 @@ export const homeApi = createApi({
     'services',
     'loan-details',
     'contact-form',
+    'ads-form',
+    'bank-contact-form',
     // 'unverified-contact-form'
   ],
   endpoints: (builder) => ({
@@ -153,6 +155,46 @@ export const homeApi = createApi({
       }),
       invalidatesTags: ['loan-details']
     }),
+    editUnverifiedForm: builder.mutation({
+      query: (body) => ({
+        method: 'put',
+        url: '/form/edit-unverified-form',
+        body,
+      }),
+      invalidatesTags: ['contact-form']
+    }),
+    editNewAdsForm: builder.mutation({
+      query: (body) => ({
+        method: 'put',
+        url: '/form/edit-new-ads-form',
+        body,
+      }),
+      invalidatesTags: ['ads-form']
+    }),
+    editUnverifiedNewAdsForm: builder.mutation({
+      query: (body) => ({
+        method: 'put',
+        url: '/form/edit-unverified-new-ads-form',
+        body,
+      }),
+      invalidatesTags: ['ads-form']
+    }),
+    editBankContactForm: builder.mutation({
+      query: (body) => ({
+        method: 'put',
+        url: '/form/edit-bank-contact-form',
+        body,
+      }),
+      invalidatesTags: ['bank-contact-form']
+    }),
+    editUnverifiedBankContactForm: builder.mutation({
+      query: (body) => ({
+        method: 'put',
+        url: '/form/edit-unverified-bank-contact-form',
+        body,
+      }),
+      invalidatesTags: ['bank-contact-form']
+    }),
     getAllAdsForm: builder.query({
       query: () => ({
         method: "get",
@@ -205,6 +247,11 @@ export const {
   useEditContactMutation,
   useEditServiceMutation,
   useEditLoanApplicationMutation,
+  useEditUnverifiedFormMutation,
+  useEditNewAdsFormMutation,
+  useEditUnverifiedNewAdsFormMutation,
+  useEditBankContactFormMutation,
+  useEditUnverifiedBankContactFormMutation,
   useUnverifiedContactFormMutation,
   useLazyGetAllUnverifiedContactFormQuery,
   useGetAllUnverifiedContactFormQuery,

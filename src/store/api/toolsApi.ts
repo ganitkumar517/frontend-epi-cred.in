@@ -9,6 +9,8 @@ export const toolsApi = createApi({
     baseQuery: baseQueryWithRefreshToken,
     tagTypes: [
         'budget-planner',
+        'loan-eligibility',
+        'tool-contact-form',
     ],
     endpoints: (builder) => ({
         getBankList: builder.query({
@@ -174,6 +176,22 @@ export const toolsApi = createApi({
             }),
             transformResponse: (res: any) => res?.data,
         }),
+        editCheckLoanEligibilityForm: builder.mutation({
+            query: (body) => ({
+                method: 'put',
+                url: '/tools/edit-check-loan-eligibility-form',
+                body,
+            }),
+            invalidatesTags: ['loan-eligibility']
+        }),
+        editToolContactForm: builder.mutation({
+            query: (body) => ({
+                method: 'put',
+                url: '/tools/edit-tool-contact-form',
+                body,
+            }),
+            invalidatesTags: ['tool-contact-form']
+        }),
     }),
 });
 
@@ -204,5 +222,7 @@ export const {
     useScholarshipPredictorMutation,
     useLazyWeatherSearchCityQuery,
     useLazyGetCheckLoanEligibilityDataQuery,
-    useLazyGetToolContactFormDataQuery
+    useLazyGetToolContactFormDataQuery,
+    useEditCheckLoanEligibilityFormMutation,
+    useEditToolContactFormMutation
 } = toolsApi;

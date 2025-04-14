@@ -230,6 +230,7 @@ const Leads = () => {
             campaignName: item.leadBySource ? extractUtmMedium(item.leadBySource) : 'Contact Form',
             createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
             status: item.status || '',
+            websiteUrl: item.leadBySource || '',
             buttonName: 'Pop-up Contact Form',
             verified: 'Verified',
             fullData: item
@@ -248,6 +249,7 @@ const Leads = () => {
             campaignName: item.leadBySource ? extractUtmMedium(item.leadBySource) : 'Contact Form',
             createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
             status: item.status || '',
+            websiteUrl: item.leadBySource || '',
             buttonName: 'Pop-up Contact Form',
             verified: 'Unverified',
             fullData: item
@@ -266,6 +268,7 @@ const Leads = () => {
             campaignName: item.websiteUrl ? extractUtmMedium(item.websiteUrl) : 'Ads Form',
             createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
             status: item.status || '',
+            websiteUrl: item.websiteUrl || '',
             buttonName: 'New Ads Form',
             verified: 'Verified',
             fullData: item
@@ -284,6 +287,7 @@ const Leads = () => {
             campaignName: item.websiteUrl ? extractUtmMedium(item.websiteUrl) : 'Ads Form',
             createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
             status: item.status || '',
+            websiteUrl: item.websiteUrl || '',
             buttonName: 'New Ads Form',
             verified: 'Unverified',
             fullData: item
@@ -302,6 +306,7 @@ const Leads = () => {
             campaignName: item.websiteUrl ? extractUtmMedium(item.websiteUrl) : 'Bank Contact Form',
             createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
             status: item.status || '',
+            websiteUrl: item.websiteUrl || '',
             buttonName: 'Bank Contact Form',
             verified: 'Verified',
             fullData: item
@@ -320,6 +325,7 @@ const Leads = () => {
             campaignName: item.websiteUrl ? extractUtmMedium(item.websiteUrl) : 'Bank Contact Form',
             createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
             status: item.status || '',
+            websiteUrl: item.websiteUrl || '',
             buttonName: 'Bank Contact Form',
             verified: 'Unverified',
             fullData: item
@@ -629,8 +635,8 @@ const Leads = () => {
             </select>
           </TableCell>
           <TableCell>
-            <div className='w-full' title={row.fullData?.websiteUrl || row.fullData?.loanDetails?.websiteUrl || 'N/A'}>
-              {row.fullData?.websiteUrl?.split("?utm_source")[0] || row.fullData?.loanDetails?.websiteUrl?.split("?utm_source")[0] || 'N/A'}
+            <div className='w-full' title={row?.websiteUrl || 'N/A'}>
+              {row?.websiteUrl?.split("?utm_source")[0] || row.fullData?.loanDetails?.websiteUrl?.split("?utm_source")[0] || 'N/A'}
             </div>
           </TableCell>
           <TableCell>

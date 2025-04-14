@@ -30,7 +30,10 @@ export default function DialogForm() {
             "/success",
             "/education-loan-eligibility-checker",
             "/dont-do-this",
-            "abroad-study-loan"
+            "abroad-study-loan",
+            "/admin/leads",
+            "/admin",
+            "/admin/agent"
         ];
 
         const isExcludedRoute = excludedRoutes.some(route => pathName.includes(route));
@@ -47,7 +50,7 @@ export default function DialogForm() {
 
     return (
         <div>
-            <ClaimFormDialog isShow={isDialogOpen} onClose={handleFormClose} prize='Explore Best Loan Offers' onClickName='Pop Up Form' leadBySource="website other pages" />
+            <ClaimFormDialog isShow={isDialogOpen} onClose={handleFormClose} prize='Explore Best Loan Offers' onClickName='Pop Up Form' leadBySource={typeof window !== "undefined" ? window.location.href : "website other pages"} />
         </div>
     )
 }

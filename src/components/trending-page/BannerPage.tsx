@@ -124,7 +124,7 @@ export default function BannerPage() {
           isShow={isDialogOpenAdvice}
           onClose={handleFormCloseAdvice}
           prize={"Free Loan Advice"}
-          leadBySource="new-cta-page"
+          leadBySource={typeof window !== "undefined" ? window.location.href : "fallback-url"}
           onClickName="Education loan Page free-loan-advice"
         />
       </div>

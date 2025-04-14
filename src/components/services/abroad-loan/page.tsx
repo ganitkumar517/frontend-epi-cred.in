@@ -17,6 +17,7 @@ import toast from 'react-hot-toast';
 import ServiceBanner from '@/components/common/ServiceBanner';
 import ClaimFormDialog from '@/components/trending-page/ClaimFormDialog';
 import { useRouter } from 'next/navigation';
+import OurServices from './OurServices';
 
 interface FormValues {
   name: string;
@@ -86,15 +87,18 @@ const page = () => {
         }
       />
           <History
-            heading="What We  "
-            highlight="Do?"
-            description1="Bringing Global Education Within Reach"
-            description2="As an education loan marketplace, we bring you the best education loan offers from leading banks, NBFCs and international lenders. Whether you're planning to study in India or abroad, find the loan that fits your needs. "
+            heading="Education Loan for Abroad Studies: "
+            highlight=" A Complete Guide"
+            description1="We Compare, You Choose"
+            description2="Studying abroad is a dream for many students, but the expense could be a deterrent. That is why they utilize education loans to study abroad. This brings down the financial stress to a certain level. But nobody knows how to utilize education loans to study abroad. 
+
+So, in this blog, we are going to discuss in detail everything you should know about securing a study loan abroad. This will include the different types of loans available, eligibility criteria, the best banks that offer education loans, and the step-by-step application process. Adding to that, we will go through what are the documents you will be requiring in order to increase your chances of loan approval.  "
           />
           <HowItWorks />
           <ChooseLoanAbroad />
           <KeyFeatures />
           <SpecialBenefits />
+          <OurServices/>
           <ReadyApply />
           <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Abroad Loan!" isLoading={isLoading} />
           <FAQ topic='services/abroad-loan' />

@@ -157,13 +157,13 @@ const Leads = () => {
   };
 
   const extractUtmMedium = (url: string): string => {
-    if (!url || !url.includes('utm_medium=')) return 'NA';
+    if (!url || !url.includes('utm_medium=')) return 'N/A';
 
     try {
       const urlParams = new URLSearchParams(url.split('?')[1]);
-      return urlParams.get('utm_medium') || 'NA';
+      return urlParams.get('utm_medium') || 'N/A';
     } catch (error) {
-      return 'NA';
+      return 'N/A';
     }
   };
 
@@ -213,6 +213,9 @@ const Leads = () => {
             createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
             status: item.status || '',
             buttonName: 'Services',
+            subCategory: item.service || '',
+            websiteUrl: item.service || '',
+            onClickName: 'Fill this form to apply button',
             verified: 'Verified',
             fullData: item
           });
@@ -227,11 +230,12 @@ const Leads = () => {
             name: item.name || '',
             email: item.email || '',
             'Phone Number': formatPhoneNumber(item.number) || '',
-            campaignName: item.leadBySource ? extractUtmMedium(item.leadBySource) : 'Contact Form',
+            campaignName: item.leadBySource ? extractUtmMedium(item.leadBySource) : 'N/A',
             createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
             status: item.status || '',
-            websiteUrl: item.leadBySource || '',
-            buttonName: 'Pop-up Contact Form',
+            websiteUrl: item.leadBySource || 'Home-page',
+            buttonName: (extractUtmMedium(item.leadBySource) == 'N/A' && !item.leadBySource.includes('education-loan')) ? 'Pop-up Form' : 'Ads Page',
+            subCategory: (extractUtmMedium(item.leadBySource) == 'N/A' && !item.leadBySource.includes('education-loan')) ? 'Pop-up Form' : 'A1 (Feb 2025)',
             verified: 'Verified',
             fullData: item
           });
@@ -249,8 +253,9 @@ const Leads = () => {
             campaignName: item.leadBySource ? extractUtmMedium(item.leadBySource) : 'Contact Form',
             createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
             status: item.status || '',
-            websiteUrl: item.leadBySource || '',
-            buttonName: 'Pop-up Contact Form',
+            websiteUrl: item.leadBySource || 'Home-page',
+            buttonName: (extractUtmMedium(item.leadBySource) == 'N/A' && !item.leadBySource.includes('education-loan')) ? 'Pop-up Form' : 'Ads Page',
+            subCategory: (extractUtmMedium(item.leadBySource) == 'N/A' && !item.leadBySource.includes('education-loan')) ? 'Pop-up Form' : 'A1 (Feb 2025)',
             verified: 'Unverified',
             fullData: item
           });
@@ -269,7 +274,9 @@ const Leads = () => {
             createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
             status: item.status || '',
             websiteUrl: item.websiteUrl || '',
-            buttonName: 'New Ads Form',
+            buttonName: 'Ads Page',
+            onClickName: 'Submit Button > Verify OTP',
+            subCategory: 'A2 (April 2025)',
             verified: 'Verified',
             fullData: item
           });
@@ -288,14 +295,16 @@ const Leads = () => {
             createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
             status: item.status || '',
             websiteUrl: item.websiteUrl || '',
-            buttonName: 'New Ads Form',
+            buttonName: 'Ads Page',
+            onClickName: 'Submit Button',
+            subCategory: 'A2 (April 2025)',
             verified: 'Unverified',
             fullData: item
           });
         });
       }
 
-      // Process bank contact form data
+      // Process Ads Page data
       if (bankContactFormResponse.data) {
         bankContactFormResponse.data.forEach((item: any) => {
           allData.push({
@@ -303,18 +312,19 @@ const Leads = () => {
             name: item.name || '',
             email: item.email || '',
             'Phone Number': formatPhoneNumber(item.number) || '',
-            campaignName: item.websiteUrl ? extractUtmMedium(item.websiteUrl) : 'Bank Contact Form',
+            campaignName: item.websiteUrl ? extractUtmMedium(item.websiteUrl) : '',
             createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
             status: item.status || '',
             websiteUrl: item.websiteUrl || '',
-            buttonName: 'Bank Contact Form',
+            buttonName: 'Ads Page',
+            subCategory: 'A2 (April 2025) (Bank Lead Form)',
             verified: 'Verified',
             fullData: item
           });
         });
       }
 
-      // Process unverified bank contact form data
+      // Process unverified Ads Page data
       if (unverifiedBankContactFormResponse.data) {
         unverifiedBankContactFormResponse.data.forEach((item: any) => {
           allData.push({
@@ -322,11 +332,12 @@ const Leads = () => {
             name: item.name || '',
             email: item.email || '',
             'Phone Number': formatPhoneNumber(item.number) || '',
-            campaignName: item.websiteUrl ? extractUtmMedium(item.websiteUrl) : 'Bank Contact Form',
+            campaignName: item.websiteUrl ? extractUtmMedium(item.websiteUrl) : '',
             createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
             status: item.status || '',
             websiteUrl: item.websiteUrl || '',
-            buttonName: 'Bank Contact Form',
+            buttonName: 'Ads Page',
+            subCategory: 'A2  (April 2025) (Bank Lead Form)',
             verified: 'Unverified',
             fullData: item
           });
@@ -362,7 +373,10 @@ const Leads = () => {
             campaignName: 'N/A',
             createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
             status: item.status || '',
-            buttonName: 'Loan Eligibility Tool',
+            buttonName: 'Tool Contact Form',
+            onClickName: 'calculate button',
+            websiteUrl: 'education-loan-eligibility-checker',
+            subCategory: 'education-loan-eligibility-checker',
             verified: 'Verified',
             fullData: item
           });
@@ -372,6 +386,7 @@ const Leads = () => {
       // Process tool contact form data
       if (toolContactFormResponse.data) {
         toolContactFormResponse.data.forEach((item: any) => {
+          console.log(item, 'this is tool')
           allData.push({
             _id: item._id,
             name: item.name || '',
@@ -381,6 +396,9 @@ const Leads = () => {
             createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
             status: item.status || '',
             buttonName: 'Tool Contact Form',
+            websiteUrl: item.leadBySource.split('/')[1] || '',
+            subCategory: item.leadBySource.split('/')[1] || '',
+            onClickName: 'calculate button',
             verified: 'Verified',
             fullData: item
           });
@@ -391,18 +409,18 @@ const Leads = () => {
       setTableData(allData);
       setHeaders([
         'createdAt',
-        'buttonName',
-        'campaignName',
+        'Category Name',
+        'Sub Category Name',
+        'Website Page',
+        'Clicked Button Name',
+        'Campaign Name',
         'verified',
-        'name',
-        'email',
+        'Name',
+        'Email',
         'Phone Number',
-        'status',
-        'websiteUrl',
-        'lenders',
-        'services',
-        'tool',
-        'whereClicked',
+        'Status',
+        // 'Lenders',
+        'Applied Services Name',
       ]);
     } catch (error) {
       console.error('Error fetching data:', error);
@@ -468,7 +486,7 @@ const Leads = () => {
       }).catch((err: any) =>
         toast.error('Failed to update service form application', { style: { marginTop: "80px" } })
       );
-    } else if (row?.buttonName === 'Pop-up Contact Form') {
+    } else if (row?.buttonName === 'Ads Page') {
       if (row.verified === 'Verified') {
         editContactForm({ formId: id, key: field, value }).then((res: any) => {
           handleFetchAllData();
@@ -491,7 +509,7 @@ const Leads = () => {
       }).catch((err) =>
         toast.error('Failed to update loan application', { style: { marginTop: "80px" } })
       );
-    } else if (row?.buttonName === 'New Ads Form') {
+    } else if (row?.buttonName === 'Ads Page') {
       if (row.verified === 'Verified') {
         editNewAdsForm({ formId: id, key: field, value }).then((res: any) => {
           handleFetchAllData();
@@ -507,24 +525,24 @@ const Leads = () => {
           toast.error('Failed to update unverified ads form', { style: { marginTop: "80px" } })
         );
       }
-    } else if (row?.buttonName === 'Bank Contact Form') {
+    } else if (row?.buttonName === 'Ads Page') {
       if (row.verified === 'Verified') {
         editBankContactForm({ formId: id, key: field, value }).then((res: any) => {
           handleFetchAllData();
           toast.success(res.data.message, { style: { marginTop: "80px" } });
         }).catch((err: any) =>
-          toast.error('Failed to update bank contact form', { style: { marginTop: "80px" } })
+          toast.error('Failed to update Ads Page', { style: { marginTop: "80px" } })
         );
       } else {
         editUnverifiedBankContactForm({ formId: id, key: field, value }).then((res: any) => {
           handleFetchAllData();
           toast.success(res.data.message, { style: { marginTop: "80px" } });
         }).catch((err: any) =>
-          toast.error('Failed to update unverified bank contact form', { style: { marginTop: "80px" } })
+          toast.error('Failed to update unverified Ads Page', { style: { marginTop: "80px" } })
         );
       }
     }
-    else if (row?.buttonName === "Loan Eligibility Tool") {
+    else if (row?.buttonName === "Tool Contact Form") {
       editCheckLoanEligibilityForm({ formId: id, key: field, value }).then((res: any) => {
         handleFetchAllData();
         toast.success(res.data.message, { style: { marginTop: "80px" } });
@@ -612,6 +630,22 @@ const Leads = () => {
         <TableRow key={rowIndex}>
           <TableCell><div className='w-20'>{row.createdAt}</div></TableCell>
           <TableCell><div className='w-40'>{row.buttonName}</div></TableCell>
+          <TableCell>
+            <div className='max-w-80 w-full min-w-60 ' title={row.fullData?.subCategory || row.subCategory || 'N/A'}>
+              {row.fullData?.subCategory || row.subCategory || 'N/A'}
+            </div>
+          </TableCell>
+          <TableCell>
+            <div className='w-[200px]' title={row?.websiteUrl || 'N/A'}>
+              {row?.websiteUrl ? (row.websiteUrl.split('/').pop().split("?")[0] || 'Home-page') : (row.fullData?.loanDetails?.websiteUrl ? (row.fullData.loanDetails.websiteUrl.split('/').pop().split("?")[0] || 'Home-page') : 'N/A')}
+            </div>
+          </TableCell>
+
+          <TableCell>
+            <div className='max-w-80 w-full min-w-60 ' title={row.fullData?.onClickName || row.onClickName || 'N/A'}>
+              {row.fullData?.onClickName || row.onClickName || 'N/A'}
+            </div>
+          </TableCell>
           <TableCell>{row.campaignName}</TableCell>
           <TableCell>{row.verified}</TableCell>
           <TableCell>{row.name}</TableCell>
@@ -634,29 +668,16 @@ const Leads = () => {
               <option value="Rejected">Rejected</option>
             </select>
           </TableCell>
-          <TableCell>
-            <div className='w-full' title={row?.websiteUrl || 'N/A'}>
-              {row?.websiteUrl?.split("?utm_source")[0] || row.fullData?.loanDetails?.websiteUrl?.split("?utm_source")[0] || 'N/A'}
-            </div>
-          </TableCell>
-          <TableCell>
+
+
+          {/* <TableCell>
             <div className='w-40 truncate' title={row.fullData?.lenders || row.fullData?.loanDetails?.lenders || 'N/A'}>
               {row.fullData?.lenders || row.fullData?.loanDetails?.lenders || 'N/A'}
             </div>
-          </TableCell>
+          </TableCell> */}
           <TableCell>
             <div className='w-40 truncate' title={row.fullData?.service || 'N/A'}>
               {row.fullData?.service || 'N/A'}
-            </div>
-          </TableCell>
-          <TableCell>
-            <div className='w-40 truncate' title={row.fullData?.tool || 'N/A'}>
-              {row.fullData?.tool || 'N/A'}
-            </div>
-          </TableCell>
-          <TableCell>
-            <div className='max-w-80 w-full min-w-60 ' title={row.fullData?.onClickName || 'N/A'}>
-              {row.fullData?.onClickName || 'N/A'}
             </div>
           </TableCell>
           <TableCell>
@@ -970,7 +991,7 @@ const Leads = () => {
               </>
             )}
 
-            {buttonName === 'Bank Contact Form' && (
+            {buttonName === 'Ads Page' && (
               <>
                 <Grid item xs={6}>
                   <Typography variant="subtitle2" color="textSecondary">Website URL</Typography>
@@ -995,6 +1016,35 @@ const Leads = () => {
 
             {tableData.length > 0 && (
               <>
+                <div className='flex gap-6 mb-10'>
+                  <div className="mb-4">
+                    <label className="block text-gray-600 mt-2">Category</label>
+                    <select
+                      className="w-full  border p-2 rounded"
+                      value={buttonName}
+                      onChange={(e) => setButtonName(e.target.value)}
+                    >
+                      <option value="" >Select All</option>
+                      <option value="Services">Services</option>
+                      <option value="Ads Page">Ads Page</option>
+                      <option value="Loan Application Dashboard">Dashboard Leads</option>
+                      <option value="Tool Contact Form">Tool Contact Form</option>
+                      <option value="Pop-up Form">Website Pop-up Form</option>
+                    </select>
+                  </div>
+                  <div className="mb-4">
+                    <label className="block text-gray-600 mt-2">Verify Status</label>
+                    <select
+                      className="w-[300px] border p-2 rounded"
+                      value={verifiedStatus}
+                      onChange={(e) => setVerifiedStatus(e.target.value)}
+                    >
+                      <option value="">Select All</option>
+                      <option value="verified">verified</option>
+                      <option value="unverified">unverified</option>
+                    </select>
+                  </div>
+                </div>
                 <div className='flex justify-between'>
                   <div className='flex items-start gap-2'>
                     <p className='text-3xl font-semibold'>All Leads</p>
@@ -1038,35 +1088,7 @@ const Leads = () => {
                             <h3 className="text-lg font-semibold">Filters</h3>
                             <button onClick={togglePopup} className="text-gray-500 text-lg">✖</button>
                           </div>
-                          <div className="mb-4">
-                            <label className="block text-gray-600">Verify Status</label>
-                            <select
-                              className="w-full border p-2 rounded"
-                              value={verifiedStatus}
-                              onChange={(e) => setVerifiedStatus(e.target.value)}
-                            >
-                              <option value="">Select Status</option>
-                              <option value="verified">verified</option>
-                              <option value="unverified">unverified</option>
-                            </select>
-                          </div>
-                          <div className="mb-4">
-                            <label className="block text-gray-600">By Button Name</label>
-                            <select
-                              className="w-full border p-2 rounded"
-                              value={buttonName}
-                              onChange={(e) => setButtonName(e.target.value)}
-                            >
-                              <option value="">Select Button Name</option>
-                              <option value="Services">Services</option>
-                              <option value="Pop-up Contact Form">Pop-up Contact Form</option>
-                              <option value="Loan Application Dashboard">Loan Application Dashboard</option>
-                              <option value="New Ads Form">New Ads Form</option>
-                              <option value="Bank Contact Form">Bank Contact Form</option>
-                              <option value="Loan Eligibility Tool">Loan Eligibility Tool</option>
-                              <option value="Tool Contact Form">Tool Contact Form</option>
-                            </select>
-                          </div>
+
                           <div className="flex flex-col mb-4">
                             <label className="text-gray-600 mb-1">By Amount</label>
                             <div className="flex space-x-2">

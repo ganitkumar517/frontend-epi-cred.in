@@ -169,24 +169,24 @@ const CreateBlog: React.FC = () => {
   };
   return (
     <Nav>
-       <head>
-                <title>Effortlessly Publish Blogs with EpicRed -Fast & Easy Blogging</title>
-                <meta
-                    name="description"
-                    content="Stop Struggling with Blogging! EpicRed Offers Fast, Easy, and Effortless Blog Publishing. Create, Publish, and Share Your Content Seamlessly."
-                />
-                <meta
-                    property="og:title"
-                    content="Effortlessly Publish Blogs with EpicRed -Fast & Easy Blogging"
-                />
-                <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/v1731586240/HomePage/qsnxylb2tv9oe3fs0e0c.svg"/>
-                <meta
-                    property="og:description"
-                    content="Stop Struggling with Blogging! EpicRed Offers Fast, Easy, and Effortless Blog Publishing. Create, Publish, and Share Your Content Seamlessly."
-                />
-                <meta property="og:type" content="website" />
-                <link rel="canonical" href="https://epicred.in/blog/create" />
-            </head>
+      <head>
+        <title>Effortlessly Publish Blogs with EpicRed -Fast & Easy Blogging</title>
+        <meta
+          name="description"
+          content="Stop Struggling with Blogging! EpicRed Offers Fast, Easy, and Effortless Blog Publishing. Create, Publish, and Share Your Content Seamlessly."
+        />
+        <meta
+          property="og:title"
+          content="Effortlessly Publish Blogs with EpicRed -Fast & Easy Blogging"
+        />
+        <meta property="og:image" content="https://res.cloudinary.com/dydvnnl6r/image/upload/v1731586240/HomePage/qsnxylb2tv9oe3fs0e0c.svg" />
+        <meta
+          property="og:description"
+          content="Stop Struggling with Blogging! EpicRed Offers Fast, Easy, and Effortless Blog Publishing. Create, Publish, and Share Your Content Seamlessly."
+        />
+        <meta property="og:type" content="website" />
+        <link rel="canonical" href="https://epicred.in/blog/create" />
+      </head>
       <div id='blog-detail' className="home-page">
         <div
           style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }}
@@ -448,27 +448,23 @@ const CreateBlog: React.FC = () => {
                   </div>
 
                   <div
-                    className="rounded-2xl p-8 h-[400px]"
+                    className="rounded-2xl p-8"
                     style={{ boxShadow: "0px 4px 32px 0px #4479CE29" }}
                   >
                     <label className="text-[#02347D] font-bold">
-                      Blog Meta Code
+                      Blog Meta Description
                     </label>
                     <div className="mt-1">
-                      <FroalaEditorComponent
-                        model={blogCode}
-                        onModelChange={setBlogCode}
-                        config={{
-                          placeholderText: "Start writing...",
-                          height: 200,
-                          charCounterCount: true, // ✅ Character Counter
-                          pluginsEnabled: ["codeView"],
-                          toolbarButtons: ["html", "fullscreen"],
-                        }}
+                      <textarea
+                        value={blogCode}
+                        onChange={(e) => setBlogCode(e.target.value)}
+                        placeholder="Start writing..."
+                        className="w-full h-[150px] border rounded-lg p-2"
+                        maxLength={150} // Limit to 150 words
                       />
-                      {blogCode === "<p><br></p>" && (
+                      {blogCode.trim() === "" && (
                         <span className="ml-2 text-sm text-red-500">
-                          Code is required
+                          Meta Description Required
                         </span>
                       )}
                     </div>

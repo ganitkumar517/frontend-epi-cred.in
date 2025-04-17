@@ -23,16 +23,16 @@ export default function Country() {
         { name: 'Australia', image: 'https://res.cloudinary.com/dydvnnl6r/image/upload/v1740217848/explore-more/country-flags/h70wjdkkaijrrqypywtt.svg' },
         { name: 'Ireland', image: 'https://res.cloudinary.com/dydvnnl6r/image/upload/v1740217848/explore-more/country-flags/lgdcsa5tvr2lv8vm5mfe.svg' },
         { name: 'Germany', image: 'https://res.cloudinary.com/dydvnnl6r/image/upload/v1740217848/explore-more/country-flags/xh2yr6hasjhgvol3folp.svg' }
-        ];
-        
-        const moreCountries = [
+    ];
+
+    const moreCountries = [
         { name: 'France', image: 'https://res.cloudinary.com/dydvnnl6r/image/upload/v1740217848/explore-more/country-flags/pmmqu7arw5khmeshzzis.svg' },
         { name: 'Japan', image: 'https://res.cloudinary.com/dydvnnl6r/image/upload/v1740217848/explore-more/country-flags/kojgwabms8sd56bxopnu.svg' }
-        ];
+    ];
     return (
         <div className='lg:py-16 py-10 lg:px-20 px-4 flex flex-col gap-16'>
             <div className='md:text-4xl text-xl font-bold text-center'>
-               Compare <span className='text-gradient'>15+ Lenders</span>
+                Compare <span className='text-gradient'>15+ Lenders</span>
             </div>
             <div className='grid grid-cols-3 xl:gap-16 gap-6 xl:grid-cols-6 items-center justify-between'>
                 {countries.map((country, index) => (
@@ -52,8 +52,8 @@ export default function Country() {
                     ))}
                 </div>
             )}
-            <p 
-                className='text-end text-sm md:text-base -mt-10 md:mr-4 lg:mr-10 mr-0 xl:mr-0 hover:text-blue-600 cursor-pointer hover:underline' 
+            <p
+                className='text-end text-sm md:text-base -mt-10 md:mr-4 lg:mr-10 mr-0 xl:mr-0 hover:text-blue-600 cursor-pointer hover:underline'
                 onClick={() => setSeeMore(!seeMore)}
             >
                 {seeMore ? 'See Less' : 'and more....'}
@@ -63,7 +63,7 @@ export default function Country() {
                 isShow={isDialogOpen}
                 onClose={handleFormClose}
                 prize='Country Explore'
-                leadBySource={selectedCountry}
+                leadBySource={typeof window !== "undefined" ? window.location.href : selectedCountry}
                 onClickName={`Education-loan-page-${selectedCountry}` || ''}
             />
         </div>

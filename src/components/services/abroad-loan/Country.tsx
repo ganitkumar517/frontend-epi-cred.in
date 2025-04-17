@@ -1,0 +1,99 @@
+'use client'
+
+import React from 'react';
+import Image from 'next/image';
+import AliceCarousel from 'react-alice-carousel';
+import 'react-alice-carousel/lib/alice-carousel.css';
+import Link from 'next/link';
+
+export default function CountryCard() {
+    interface Country {
+        image: string;
+        name: string;
+    }
+
+    // Country route mapping
+    const countryRoutes: { [key: string]: string } = {
+        'Canada': 'https://epicred.in/services/abroad-education-loan/student-loan-canada',
+        'Germany': 'https://epicred.in/services/abroad-education-loan/student-loan-germany',
+        'United kingdom': 'https://epicred.in/services/abroad-education-loan/student-loan-uk',
+        'United States': 'https://epicred.in/services/abroad-education-loan/us-student-loans',
+    };
+
+    const countries = [
+       
+        {
+            "name": "Canada",
+            "image": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731410770/country-image/bffw36jm3uc2g7zqgewu.svg"
+        },
+        {
+            "name": "Germany",
+            "image": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731410771/country-image/llly8scgyogl2tvdkfs9.svg"
+        },
+        {
+            "name": "United kingdom",
+            "image": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731410768/country-image/spnjnw19uvqdomcmjj3x.svg"
+        },
+        {
+            "name": "United States",
+            "image": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731410769/country-image/jzm7ygh3tdmhdcjw7i7s.svg"
+        }
+    ]
+
+    const renderCountryCard = (country: Country, index: number) => (
+        <Link
+            href={countryRoutes[country.name] || '/'}
+            key={index}
+            className="relative hover:scale-100 xl:hover:scale-105 lg:hover:scale-105 transition-custom lg:hover:shadow-large rounded-3xl overflow-hidden cursor-pointer"
+        >
+            <Image
+                src={country.image}
+                alt={`Education loan for ${country.name}`}
+                width={500}
+                height={500}
+                layout="responsive"
+            />
+            <span className="h-12 bg-custom-blur absolute bottom-0 w-full rounded-b-[29px] lg:rounded-b-3xl xl:rounded-b-3xl text-center text-gray-300 py-2 pb-3 animate__animated animate__fadeInUp text-2xl lg:text-lg">
+                {country.name}
+            </span>
+        </Link>
+    );
+
+    const items = countries.map((country, index) => (
+        <div key={index} className="p-2">
+            {renderCountryCard(country, index)}
+        </div>
+    ));
+
+    const responsive = {
+        0: { items: 1 },
+        600: { items: 3 },
+        1024: { items: 3 },
+    };
+
+    return (
+        <div className="py-20 flex flex-col justify-center items-center">
+            <div className="lg:mb-28 xl:mb-28 mb-10 text-center flex justify-center flex-col items-center">
+                <h2 className="text-[#3A3A3A] font-bold lg:text-4xl xl:text-4xl md:text-4xl text-2xl relative">
+                   Famous
+                    <h2 className="text-gradient ml-2 lg:inline xl:inline md:inline">Countries</h2>
+                </h2>
+            </div>
+            <div className="block lg:hidden w-full px-4">
+                <AliceCarousel
+                    items={items}
+                    responsive={responsive}
+                    autoPlay={true}
+                    autoPlayInterval={2000}
+                    infinite={true}
+                    disableDotsControls={false}
+                    disableButtonsControls={true}
+                />
+            </div>
+
+            <div className="hidden lg:grid grid-cols-4 gap-6 px-6 md:px-10 lg:px-20">
+                {countries.map((country, index) => renderCountryCard(country, index))}
+            </div>
+        </div>
+    );
+}

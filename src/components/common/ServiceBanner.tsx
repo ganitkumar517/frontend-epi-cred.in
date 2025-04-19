@@ -58,7 +58,7 @@ const ServiceBanner: React.FC<ServiceBannerProps> = ({
       {/* Main Content */}
       <div className="flex justify-between  items-center z-20">
         {/* Left Section: Text and Buttons */}
-        <div className="xl:pl-24 md:pl-12 pl-4 flex flex-col xl:gap-10 gap-4 mt-7">
+        <div className="xl:pl-24 md:pl-12 pl-4 flex flex-col xl:gap-10 gap-4 mt-7 z-30">
           <p className="xl:text-5xl lg:text-4xl md:text-2xl text-xl text-gradient font-bold">{title}</p>
           <ul className="grid lg:grid-cols-2 xl:gap-6  gap-4 lg:text-base text-sm">
             {listItems.map((item, index) => (
@@ -73,11 +73,11 @@ const ServiceBanner: React.FC<ServiceBannerProps> = ({
               </li>
             ))}
           </ul>
-          <div className="flex gap-8 mt-4 z-30">
-            <button onClick={onButton1Click} className="shin bg-white border-gradient p-2 w-[160px] lg:w-[200px] rounded-lg font-bold hover:scale-105 transition-custom text-nowrap cursor-pointer">
+          <div className="flex mxs:gap-8 gap-4  mt-4 z-30">
+            <button onClick={onButton1Click} className="shin bg-white border-gradient xs:text-base text-sm p-2 w-[130px] xs:w-[160px] lg:w-[200px] rounded-lg font-bold hover:scale-105 transition-custom text-nowrap cursor-pointer">
               <div className="text-gradient">{button1Text}</div>
             </button>
-            <button  onClick={onButton2Click} className="shin bg-custom-effect p-2 w-[160px] lg:w-[200px] rounded-lg text-white font-bold hover:scale-105 transition-custom cursor-pointer">
+            <button  onClick={onButton2Click} className="shin bg-custom-effect p-2 xs:text-base text-sm xs:w-[160px] w-[130px] lg:w-[200px] rounded-lg text-white font-bold hover:scale-105 transition-custom cursor-pointer">
               {button2Text}
             </button>
           </div>

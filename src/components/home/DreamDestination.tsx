@@ -15,14 +15,14 @@ export default function DreamDestination() {
 
     // Country route mapping
     const countryRoutes: { [key: string]: string } = {
-        'Australia': 'https://epicred.in/country-page/student-loan-australia',
-        'Canada': 'https://epicred.in/country-page/student-loan-canada',
-        'France': 'https://epicred.in/country-page/student-loan-france',
-        'Germany': 'https://epicred.in/country-page/student-loan-germany',
-        'Ireland': 'https://epicred.in/country-page/education-loan-for-ireland',
-        'United Kingdom': 'https://epicred.in/country-page/student-loan-uk',
-        'United States': 'https://epicred.in/country-page/us-student-loans',
-        'New Zealand': 'https://epicred.in/country-page/education-loan-new-zealand'
+        'Australia': 'https://epicred.in/services/abroad-education-loan/student-loan-australia',
+        'Canada': 'https://epicred.in/services/abroad-education-loan/student-loan-canada',
+        'France': 'https://epicred.in/services/abroad-education-loan/student-loan-france',
+        'Germany': 'https://epicred.in/services/abroad-education-loan/student-loan-germany',
+        'Ireland': 'https://epicred.in/services/abroad-education-loan/education-loan-for-ireland',
+        'United kingdom': 'https://epicred.in/services/abroad-education-loan/student-loan-uk',
+        'United States': 'https://epicred.in/services/abroad-education-loan/us-student-loans',
+        'New Zealand': 'https://epicred.in/services/abroad-education-loan/education-loan-new-zealand'
     };
 
     const renderCountryCard = (country: Country, index: number) => (

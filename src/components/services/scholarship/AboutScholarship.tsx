@@ -180,14 +180,14 @@ export default function AboutScholarship({ scholarships }: AboutScholarshipProps
                 {/* Tab Panels Section */}
                 <CustomTabPanel value={value} index={0}>
           <div className="space-y-6">
-          <h1 className='text-3xl font-bold text-['>About the Scholarship</h1>
+          <h2 className='text-3xl font-bold text-['>About the Scholarship</h2>
             {renderBulletPoints(scholarships.scrapedDetails.description)}
             {renderTable(scholarships.scrapedDetails.table)}
           </div>
         </CustomTabPanel>
         <CustomTabPanel value={value} index={1}>
   <div className="space-y-6">
-    <h1 className="text-3xl font-bold">Benefits</h1>
+    <h2 className="text-3xl font-bold">Benefits</h2>
     {renderBulletPoints(scholarships.scrapedDetails.Benefits)}
     <div className="grid sm:grid-cols-2 lg:grid-cols-4 md:grid-cols-3 gap-4 md:gap-6 justify-items-center lg:w-[900px] w-full md:mx-auto py-10">
       {scholarships.scrapedDetails.benefitsTable.map((benefit: BenefitItem, index: number) => {
@@ -207,7 +207,7 @@ export default function AboutScholarship({ scholarships }: AboutScholarshipProps
             className="w-48 h-48 text-[#02347D] gap-4 justify-center items-center bg-white border border-gradient !rounded-lg shadow-md p-4 flex flex-col text-center hover:shadow-[0px_12px_32px_0px_rgba(68,121,206,0.32)] transition-shadow duration-300"
           >
             <div className="flex items-end gap-2">
-              <h2 className="font-semibold">{benefit.header}</h2>
+              <h3 className="font-semibold">{benefit.header}</h3>
             </div>
             <p className={`text-xl font-bold ${textColor}`}>{benefit.value}</p>
           </div>
@@ -219,7 +219,7 @@ export default function AboutScholarship({ scholarships }: AboutScholarshipProps
 
         <CustomTabPanel value={value} index={2}>
           <div className="space-y-6">
-            <h1 className='text-3xl font-bold text-['>Eligibility Criteria</h1>
+            <h2 className='text-3xl font-bold text-['>Eligibility Criteria</h2>
             {renderBulletPoints(scholarships.scrapedDetails.eligibilityCriteria)}
             <h1 className='text-3xl font-bold text-['>How to Apply</h1>
             {renderBulletPoints(

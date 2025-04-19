@@ -68,6 +68,9 @@ interface FormValues {
   thumbnail: File | null;
   topics: string[];
   readTime: string;
+  blogCode: string;
+  metaTitle: string;
+  metaDescription: string;
 }
 
 
@@ -81,6 +84,9 @@ const validationSchema = Yup.object().shape({
     .min(1, "At least one topic is required")
     .required("Topics are required"),
   readTime: Yup.string().required("Read Duration is required"),
+  blogCode: Yup.string().required("Meta Description is required"),
+  metaTitle: Yup.string().required("Meta Title is required"),
+  metaDescription: Yup.string().required("Meta Description is required"),
 });
 
 const CreateBlog: React.FC = () => {
@@ -88,7 +94,6 @@ const CreateBlog: React.FC = () => {
   const [createBlog, { isLoading }] = useCreateBlogMutation();
   const { data: topics } = useGetAllTopicQuery(null);
   const [blogContent, setBlogContent] = useState<string>("");
-  const [blogCode, setBlogCode] = useState<string>("");
 
   const initialValues: FormValues = {
     blogTitle: "",
@@ -97,6 +102,9 @@ const CreateBlog: React.FC = () => {
     thumbnail: null,
     topics: [],
     readTime: "",
+    blogCode: "",
+    metaTitle: "",
+    metaDescription: ""
   };
 
   const onSubmit = async (
@@ -105,14 +113,6 @@ const CreateBlog: React.FC = () => {
   ) => {
     if (blogContent === "<p><br></p>") {
       toast.error("Blog content is required", {
-        style: {
-          marginTop: "80px",
-        },
-      });
-      setSubmitting(false);
-      return;
-    } else if (blogCode === "<p><br></p>") {
-      toast.error("Meta code is required", {
         style: {
           marginTop: "80px",
         },
@@ -132,8 +132,10 @@ const CreateBlog: React.FC = () => {
       formData.append("title", values.blogTitle);
       formData.append("slug_url", values.slug);
       formData.append("content", blogContent);
-      formData.append("metaData", blogCode);
+      formData.append("metaData", values.blogCode);
       formData.append("summary", values.desc);
+      formData.append("metaTitle", values.metaTitle);
+      formData.append("metaDescription", values.metaDescription);
       if (values.thumbnail) {
         formData.append("thumbnailImage", values.thumbnail);
       }
@@ -452,19 +454,19 @@ const CreateBlog: React.FC = () => {
                     style={{ boxShadow: "0px 4px 32px 0px #4479CE29" }}
                   >
                     <label className="text-[#02347D] font-bold">
-                      Blog Meta Description
+                      Blog FAQ Schema
                     </label>
                     <div className="mt-1">
-                      <textarea
-                        value={blogCode}
-                        onChange={(e) => setBlogCode(e.target.value)}
+                      <Field
+                        as="textarea"
+                        name="blogCode"
                         placeholder="Start writing..."
                         className="w-full h-[150px] border rounded-lg p-2"
-                        maxLength={150} // Limit to 150 words
+                        maxLength={150}
                       />
-                      {blogCode.trim() === "" && (
+                      {touched.blogCode && errors.blogCode && (
                         <span className="ml-2 text-sm text-red-500">
-                          Meta Description Required
+                          {errors.blogCode}
                         </span>
                       )}
                     </div>
@@ -491,6 +493,56 @@ const CreateBlog: React.FC = () => {
                         min: 1, // Ensures only positive numbers greater than 0
                         step: 1, // Optional: Allows only whole numbers
                       }}
+                      InputProps={{
+                        sx: {
+                          borderRadius: "16px",
+                        },
+                      }}
+                    />
+                  </div>
+
+                  <div
+                    className="rounded-2xl p-8 flex flex-col"
+                    style={{ boxShadow: "0px 4px 32px 0px #4479CE29" }}
+                  >
+                    <label className="text-[#02347D] font-bold mb-1">
+                      Meta Title
+                    </label>
+                    <Field
+                      as={TextField}
+                      required
+                      fullWidth
+                      id="metaTitle"
+                      name="metaTitle"
+                      placeholder="Enter meta title for SEO"
+                      error={touched.metaTitle && Boolean(errors.metaTitle)}
+                      helperText={touched.metaTitle && errors.metaTitle}
+                      InputProps={{
+                        sx: {
+                          borderRadius: "16px",
+                        },
+                      }}
+                    />
+                  </div>
+
+                  <div
+                    className="rounded-2xl p-8 flex flex-col"
+                    style={{ boxShadow: "0px 4px 32px 0px #4479CE29" }}
+                  >
+                    <label className="text-[#02347D] font-bold mb-1">
+                      Meta Description
+                    </label>
+                    <Field
+                      as={TextField}
+                      required
+                      fullWidth
+                      id="metaDescription"
+                      name="metaDescription"
+                      placeholder="Enter meta description for SEO"
+                      multiline
+                      rows={1}
+                      error={touched.metaDescription && Boolean(errors.metaDescription)}
+                      helperText={touched.metaDescription && errors.metaDescription}
                       InputProps={{
                         sx: {
                           borderRadius: "16px",

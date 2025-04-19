@@ -63,11 +63,11 @@ export async function generateMetadata({
         // Extract the first image URL after the H1 tag from the blog content
 
         return {
-            title: data.title,
-            description: data.metaData,
+            title: data.metaTitle,
+            description: data.metaDescription,
             openGraph: {
-                title: data.title,
-                description: data.metaData,
+                title: data.metaTitle,
+                description: data.metaDescription,
                 images: [{ url: data.thumbnail_url }],
                 type: "article",
                 url: `https://epicred.in/blog/${data.slug_url}`, // Replace with your actual URL structure

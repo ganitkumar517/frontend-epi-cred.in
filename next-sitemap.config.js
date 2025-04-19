@@ -18,6 +18,7 @@ module.exports = {
         '/auth',
         '/verify',
         '/create-career',
+        '/education-loan'
     ],
 
     transform: async (config, path) => {
@@ -51,7 +52,7 @@ module.exports = {
             const scholarships = scholarshipsResponse.data;
             scholarships.data.forEach((item) => {
                 paths.push({
-                    loc: `${config.siteUrl}/scholarship/${item.title.toLowerCase().replace(/ /g, "-")}`,
+                    loc: `${config.siteUrl}/scholarships/${item.title.toLowerCase().replace(/ /g, "-")}`,
                     changefreq: 'weekly',
                     priority: 0.7,
                     lastmod: new Date(item.updatedAt || item.createdAt).toISOString(),

@@ -55,7 +55,7 @@ export default function RecentBlog() {
                                     {blog.userName} • {formatDate(blog.createdAt)}
                                 </p>
                                 <div className='flex justify-between items-center'>
-                                    <h3 className="text-2xl font-semibold">{blog.title}</h3>
+                                    <div className="text-2xl font-semibold">{blog.title.split(' ').slice(0, 10).join(' ')}{blog.title.split(' ').length > 10 ? '...' : ''}</div>
                                     <CallMadeIcon />
                                 </div>
                                 <p className="text-[#667085] h-12 text-ellipsis overflow-hidden">{blog.summary}</p>

@@ -16,8 +16,29 @@ export const servicesApi = createApi({
                 body,
             }),
         }),
+        addCountryData: builder.mutation({
+            query: (body) => ({
+                method: "post",
+                url: "/services/add-country-page-data",
+                body,
+            }),
+        }),
+        addBankData: builder.mutation({
+            query: (body) => ({
+                method: "post",
+                url: "/services/add-bank-page-data",
+                body,
+            }),
+        }),
+        addScholarship: builder.mutation({
+            query: (body) => ({
+                method: "post",
+                url: "/services/add-scholarships",
+                body,
+            }),
+        }),
 
     }),
 });
 
-export const { useApplyServicesMutation } = servicesApi;
+export const { useApplyServicesMutation, useAddBankDataMutation, useAddCountryDataMutation, useAddScholarshipMutation } = servicesApi;

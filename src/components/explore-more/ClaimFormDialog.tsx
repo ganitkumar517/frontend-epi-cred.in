@@ -288,7 +288,7 @@ const ClaimFormDialog = ({
                 <CloseIcon className='text-black md:text-white cursor-pointer hover:scale-125' />
               </div>
               <div className='lg:px-8 hidden md:block text-start'>
-                <Image src='/icons/white-logo.svg' alt='' width={217} height={64} />
+                <Image src='/icons/white-logo.svg' alt='EpiCred Logo' width={217} height={64} />
                 <div className='text-white text-lg sm:text-3xl font-semibold py-4 sm:py-8 '>Your Study Dreams Start Here!</div>
                 <p className='text-white text-xs sm:text-lg text-justify py-2 sm:py-4  '>Fill in your details and take the first step toward securing your education loan with EpiCred. </p>
                 <p className='text-white text-xs sm:text-lg text-justify py-4 sm:pt-44 '>Let's make it happen—together!</p>

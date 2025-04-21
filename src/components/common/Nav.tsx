@@ -208,7 +208,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                                               ? handleOnClickToggle(
                                                   category.name === 'OUR LENDING PARTNERS'
                                                     ? `Bank/${subItem.name}`
-                                                    : `services/abroad-education-loan/${subItem.name}`
+                                                    : `abroad-education-loan/${subItem.name}`
                                                 )
                                               : handleOnClickToggle(subItem.name)
                                           }

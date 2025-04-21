@@ -210,7 +210,7 @@ const Leads = () => {
             email: item.email || '',
             'Phone Number': formatPhoneNumber(item.number) || '',
             campaignName: 'N/A',
-            createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
+            createdAt: item.createdAt || '',
             status: item.status || '',
             buttonName: 'Services',
             subCategory: item.service || '',
@@ -231,7 +231,7 @@ const Leads = () => {
             email: item.email || '',
             'Phone Number': formatPhoneNumber(item.number) || '',
             campaignName: item.leadBySource ? extractUtmMedium(item.leadBySource) : 'N/A',
-            createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
+            createdAt: item.createdAt || '',
             status: item.status || '',
             websiteUrl: item.leadBySource || 'Home-page',
             buttonName: (extractUtmMedium(item.leadBySource) == 'N/A' && !item.leadBySource.includes('education-loan')) ? 'Pop-up Form' : 'Ads Page',
@@ -251,7 +251,7 @@ const Leads = () => {
             email: item.email || '',
             'Phone Number': formatPhoneNumber(item.number) || '',
             campaignName: item.leadBySource ? extractUtmMedium(item.leadBySource) : 'Contact Form',
-            createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
+            createdAt: item.createdAt || '',
             status: item.status || '',
             websiteUrl: item.leadBySource || 'Home-page',
             buttonName: (extractUtmMedium(item.leadBySource) == 'N/A' && !item.leadBySource.includes('education-loan')) ? 'Pop-up Form' : 'Ads Page',
@@ -271,7 +271,7 @@ const Leads = () => {
             email: item.email || '',
             'Phone Number': formatPhoneNumber(item.mobileNumber) || '',
             campaignName: item.websiteUrl ? extractUtmMedium(item.websiteUrl) : 'Ads Form',
-            createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
+            createdAt: item.createdAt || '',
             status: item.status || '',
             websiteUrl: item.websiteUrl || '',
             buttonName: 'Ads Page',
@@ -292,7 +292,7 @@ const Leads = () => {
             email: item.email || '',
             'Phone Number': formatPhoneNumber(item.mobileNumber) || '',
             campaignName: item.websiteUrl ? extractUtmMedium(item.websiteUrl) : 'Ads Form',
-            createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
+            createdAt: item.createdAt || '',
             status: item.status || '',
             websiteUrl: item.websiteUrl || '',
             buttonName: 'Ads Page',
@@ -313,7 +313,7 @@ const Leads = () => {
             email: item.email || '',
             'Phone Number': formatPhoneNumber(item.number) || '',
             campaignName: item.websiteUrl ? extractUtmMedium(item.websiteUrl) : '',
-            createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
+            createdAt: item.createdAt || '',
             status: item.status || '',
             websiteUrl: item.websiteUrl || '',
             buttonName: 'Ads Page',
@@ -333,7 +333,7 @@ const Leads = () => {
             email: item.email || '',
             'Phone Number': formatPhoneNumber(item.number) || '',
             campaignName: item.websiteUrl ? extractUtmMedium(item.websiteUrl) : '',
-            createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
+            createdAt: item.createdAt || '',
             status: item.status || '',
             websiteUrl: item.websiteUrl || '',
             buttonName: 'Ads Page',
@@ -353,7 +353,7 @@ const Leads = () => {
             email: item.email || '',
             'Phone Number': formatPhoneNumber(item.phoneNumber) || '',
             campaignName: 'N/A',
-            createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
+            createdAt: item.createdAt || '',
             status: item.loanDetails?.applicationStatus || '',
             buttonName: 'Loan Application Dashboard',
             verified: 'Verified',
@@ -371,7 +371,7 @@ const Leads = () => {
             email: item.email || '',
             'Phone Number': formatPhoneNumber(item.mobileNumber) || '',
             campaignName: 'N/A',
-            createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
+            createdAt: item.createdAt || '',
             status: item.status || '',
             buttonName: 'Tool Contact Form',
             onClickName: 'calculate button',
@@ -393,7 +393,7 @@ const Leads = () => {
             email: item.email || '',
             'Phone Number': formatPhoneNumber(item.number) || '',
             campaignName: 'N/A',
-            createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
+            createdAt: item.createdAt || '',
             status: item.status || '',
             buttonName: 'Tool Contact Form',
             websiteUrl: item.leadBySource.split('/')[1] || '',
@@ -574,6 +574,13 @@ const Leads = () => {
       </TableCell>
     ));
 
+  const parseDate = (dateStr: any) => {
+    if (!dateStr) return null;
+    // Parse ISO 8601 format (e.g., "2025-04-20T06:20:20.942Z")
+    const parsed = dayjs(dateStr);
+    return parsed.isValid() ? parsed : null;
+  };
+
   const renderTableData = () =>
     tableData
       .filter((row) => {
@@ -622,13 +629,16 @@ const Leads = () => {
           return order === "low-high" ? aAmount - bAmount : bAmount - aAmount;
         }
         // Sort by createdAt in descending order (newest first)
-        const dateA = new Date(a.createdAt.split('/').reverse().join('-'));
-        const dateB = new Date(b.createdAt.split('/').reverse().join('-'));
-        return dateB.getTime() - dateA.getTime();
+        const dateA = parseDate(a.createdAt);
+        const dateB = parseDate(b.createdAt);
+
+        if (!dateA) return 1; // Invalid or missing dates go to the end
+        if (!dateB) return -1;
+        return dateB.valueOf() - dateA.valueOf(); // Newest first (by full timestamp)
       })
       .map((row, rowIndex) => (
         <TableRow key={rowIndex}>
-          <TableCell><div className='w-20'>{row.createdAt}</div></TableCell>
+          <TableCell><div className='w-20'>{dayjs(row.createdAt).format('DD/MM/YYYY')}</div></TableCell>
           <TableCell><div className='w-40'>{row.buttonName}</div></TableCell>
           <TableCell>
             <div className='max-w-80 w-full min-w-60 ' title={row.fullData?.subCategory || row.subCategory || 'N/A'}>
@@ -735,7 +745,7 @@ const Leads = () => {
             </Grid>
             <Grid item xs={6}>
               <Typography variant="subtitle2" color="textSecondary">Created At</Typography>
-              <Typography variant="body1">{selectedRow.createdAt}</Typography>
+              <Typography variant="body1">{dayjs(selectedRow.createdAt).format('DD/MM/YYYY')}</Typography>
             </Grid>
             <Grid item xs={6}>
               <Typography variant="subtitle2" color="textSecondary">Status</Typography>

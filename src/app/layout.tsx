@@ -5,11 +5,11 @@ import { Provider } from "react-redux";
 import { store } from "../store/Store";
 import { Suspense, useEffect, useState } from "react";
 import { Toaster } from "react-hot-toast";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname } from "next/navigation";
 import Script from "next/script"; // ✅ Import Next.js Script component
 
 import dynamic from 'next/dynamic';
-import ClaimFormDialog from "@/components/explore-more/ClaimFormDialog";
+import DialogForm from "./DialogForm";
 
 const WhatsAppIcon = dynamic(() => import("@mui/icons-material/WhatsApp"));
 const Image = dynamic(() => import("next/image"));
@@ -24,48 +24,7 @@ export default function RootLayout({
 }>) {
   const [screenSize, setScreenSize] = useState(100);
   const pathName = usePathname();
-  const [isDialogOpen, setDialogOpen] = useState(false);
-  const searchParams = useSearchParams();
-  const [showOneTime, setShowOneTime] = useState(false);
 
-  const handleFormClose = () => {
-    setDialogOpen(false);
-    setShowOneTime(true);
-  };
-
-  const handleButtonClicked = () => {
-    setDialogOpen(true);
-  };
-
-  const isContactQueryPresent = searchParams.get("contact") === "true";
-
-  useEffect(() => {
-    const leadFormExist = localStorage.getItem("leadForm");
-    const excludedRoutes = [
-      "/auth",
-      "/verify",
-      "/dashboard",
-      "/profile",
-      "/success",
-      "/education-loan-eligibility-checker",
-      "/dont-do-this",
-      "/abroad-study-loan",
-      "/admin/leads",
-      "/admin",
-      "/admin/agent"
-    ];
-
-    const isExcludedRoute = excludedRoutes.some(route => pathName.includes(route));
-
-
-    if (!leadFormExist && !isExcludedRoute && !isContactQueryPresent && !showOneTime) {
-      const timer = setTimeout(() => {
-        handleButtonClicked();
-      }, 20000);
-
-      return () => clearTimeout(timer);
-    }
-  }, [isContactQueryPresent, pathName]);
 
 
   useEffect(() => {
@@ -147,8 +106,10 @@ export default function RootLayout({
         <Toaster position="top-right" />
         <Suspense fallback={<div>...loading</div>}>
           <Provider store={store}>
-            <ValidateRoute>{children}</ValidateRoute>
-            <ClaimFormDialog isShow={isDialogOpen} onClose={handleFormClose} prize='Explore Best Loan Offers' onClickName='Pop Up Form' leadBySource={typeof window !== "undefined" ? window.location.href : "website other pages"} />
+            <ValidateRoute>
+              <DialogForm>{children}</DialogForm>
+            </ValidateRoute>
+
             <button
               onClick={handleWhatsAppClick}
               className="fixed bottom-4 right-4 animate-bounce-3s w-[48px] h-[48px] bg-green-500 rounded-full p-1 shadow-lg hover:bg-green-600 transition-all"

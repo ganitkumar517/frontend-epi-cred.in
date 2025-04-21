@@ -1,6 +1,5 @@
 'use client'
 import React, { useState } from 'react'
-import Banner from '../../../components/common/Banner';
 import Nav from '@/components/common/Nav';
 import History from '../common/History';
 import WhyUsGic from './WhyUsGic';
@@ -14,6 +13,15 @@ import Services from '../common/Services';
 import ServiceBanner from '@/components/common/ServiceBanner';
 import ClaimFormDialog from '@/components/trending-page/ClaimFormDialog';
 import { useRouter } from 'next/navigation';
+import AccountRequired from './AccountRequired';
+import BenefitsGIC from './BenefitsGic';
+import TypesGic from './TypesGic';
+import DocumentsGic from './DocumentsGic';
+import TopBanks from './TopBanks';
+import ChooseGic from './ChooseGic';
+import OurServices from '../abroad-loan/OurServices';
+import BankLenders from '@/components/ad-page/BankLenders';
+import CountryCard from '../abroad-loan/Country';
 
 interface FormValues {
     name: string;
@@ -90,9 +98,18 @@ const page = () => {
                         description1="Your Path to Financial Security in Canada"  
                         description2="A GIC (Guaranteed Investment Certificate) is a financial instrument required by Canadian immigration authorities to prove sufficient funds for your studies. We help Indian students secure their GICs quickly and easily. Get expert advice, fast processing, and comprehensive support throughout the application process.Apply now and start your Canadian adventure."
                     />
+                    <AccountRequired/>
+                    <BenefitsGIC/>
                     <WhyUsGic />
+                    <TypesGic/>
                     <StepGic />
                     <GicWorking />
+                    <DocumentsGic/>
+                    <TopBanks/>
+                    <ChooseGic/>
+                    <OurServices/>
+                    <BankLenders/>
+                    <CountryCard/>
                     <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="GIC (Canada)!" isLoading={isLoading} />
                     <FAQ topic='services/gic' />
                 </div>

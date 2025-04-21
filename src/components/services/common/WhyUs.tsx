@@ -50,7 +50,7 @@ const WhyUs: React.FC<ChooseProps> = ({ processData, heading, highlight ,  descr
         {processData.map((card, index) => (
           <div
             key={index}
-            className='flex flex-col justify-center w-full max-w-xs  h-[300px] border p-4 items-center rounded-xl transition-shadow duration-300 ease-in-out hover:shadow-[0_4px_32px_0px_#D5E3FA] border-grad-hover hover:!rounded-xl'
+            className='flex flex-col justify-center w-full max-w-xs   border p-4 items-center rounded-xl transition-shadow duration-300 ease-in-out hover:shadow-[0_4px_32px_0px_#D5E3FA] border-grad-hover hover:!rounded-xl'
           >
             <Image src={card.imageSrc} alt={card.title} width={100} height={100} />
             <p className='text-lg md:text-xl text-[#3A3A3A] text-center py-4 font-semibold'>{card.title}</p>

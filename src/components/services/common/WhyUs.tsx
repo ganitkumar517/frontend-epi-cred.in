@@ -42,7 +42,7 @@ const WhyUs: React.FC<ChooseProps> = ({ processData, heading, highlight ,  descr
   ));
   return (
     <div className='flex flex-col justify-center items-center pt-8 px-4 lg:px-10'>
-      <h1 className='text-3xl  text-[#3A3A3A] py-4 font-bold text-center'>
+      <h1 className='md:text-3xl mxs:text-2xl text-xl  text-[#3A3A3A] py-4 font-bold text-center'>
         {heading} <span className='text-gradient'>{highlight}</span>
       </h1>
       <p className='text-[#3A3A3A]  text-center py-2 md:text-xl text-base'>{description1}</p>

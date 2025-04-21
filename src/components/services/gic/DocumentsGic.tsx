@@ -43,29 +43,29 @@ const DocumentsGic = () => {
       
   return (
     <div>
-      <h1 className='text-3xl text-[#3A3A3A] py-4 font-bold text-center'>
-        Why is a
-        <span className='text-gradient'> GIC Account Required?</span>
+      <h1 className='md:text-3xl mxs:text-2xl text-xl text-[#3A3A3A] py-4 font-bold text-center'>
+      Documents Required For 
+        <span className='text-gradient'> Indian Student For GIC</span>
       </h1>
-      <div className='px-20 text-2xl'>
+      <div className='md:px-20 md:text-2xl mxs:text-base text-sm px-4'>
       <p >To be eligible for a Canadian Guaranteed Investment Certificate, you must fulfil the following requirements: </p>
-       <ul className='font-bold mt-12 text-2xl'>
+       <ul className='font-bold mt-12 md:text-2xl mxs:text-base text-sm'>
      <li>1. University offer letter or acceptance letter</li> 
      <li>2. Proof of enrollment or admission</li> 
      <li>3. PAN card</li> 
      <li>4. A copy of the student’s passport</li> 
        </ul>
       </div>
-      <div className='flex flex-col justify-center items-center mt-12'>
-      <h1 className='text-3xl text-[#3A3A3A] py-4 font-bold text-center'>
+      <div className='flex flex-col justify-center items-center mt-12 px-4'>
+      <h1 className='md:text-3xl mxs:text-2xl text-xl text-[#3A3A3A] py-4 font-bold text-center'>
       How To Transfer Funds To  
         <span className='text-gradient'> GIC Account From India?</span>
       </h1>
       <div className='grid grid-cols-1 lg:grid-cols-2 gap-5 mt-6'>
       {cardInfo.map((card, index) => (
-        <div key={index} className='w-[90%] max-w-[440px] h-auto p-5 border border-[#969696] rounded-2xl'>
-          <p className='text-xl font-bold mb-2'>{card.title}</p>
-          <ul className='list-disc list-inside text-[#8D8D8D] text-sm space-y-1'>
+        <div key={index} className='md:w-[90%] w-full max-w-[440px] h-auto p-5 border border-[#969696] rounded-2xl'>
+          <p className='md:text-xl text-base font-bold mb-2'>{card.title}</p>
+          <ul className='list-disc list-inside text-[#8D8D8D] md:text-sm  text-xs space-y-1'>
             {card.items.map((item, idx) => (
               <li key={idx}>{item}</li>
             ))}

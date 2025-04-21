@@ -72,6 +72,7 @@ interface FormValues {
   blogCode: string;
   metaTitle: string;
   metaDescription: string;
+  thumbnailAlt: string;
 }
 
 
@@ -88,6 +89,8 @@ const validationSchema = Yup.object().shape({
   blogCode: Yup.string().required("Meta Description is required"),
   metaTitle: Yup.string().required("Meta Title is required"),
   metaDescription: Yup.string().required("Meta Description is required"),
+  thumbnailAlt: Yup.string().required("Blog Thumbnail Alt is required")
+
 });
 
 const CreateBlog: React.FC = () => {
@@ -108,7 +111,9 @@ const CreateBlog: React.FC = () => {
     readTime: "",
     blogCode: "",
     metaTitle: "",
-    metaDescription: ""
+    metaDescription: "",
+    thumbnailAlt: ""
+
   });
   const [thumbnailFile, setThumbnailFile] = useState<{ url: string; name: string } | null>(null);
 
@@ -155,6 +160,8 @@ const CreateBlog: React.FC = () => {
       formData.append("summary", values.desc);
       formData.append("metaTitle", values.metaTitle);
       formData.append("metaDescription", values.metaDescription);
+      formData.append("thumbnailAlt", values.thumbnailAlt);
+
       if (values.thumbnail) {
         formData.append("thumbnailImage", values.thumbnail);
       }
@@ -202,6 +209,8 @@ const CreateBlog: React.FC = () => {
         blogCode: blog.metaData,
         metaTitle: blog.metaTitle,
         metaDescription: blog.metaDescription,
+        thumbnailAlt: blog.thumbnailAlt
+
       });
 
       setBlogContent(blog.content || "");
@@ -294,6 +303,30 @@ const CreateBlog: React.FC = () => {
                       placeholder="Blog Subtitle Here"
                       error={touched.desc && Boolean(errors.desc)}
                       helperText={touched.desc && errors.desc}
+                      InputProps={{
+                        sx: {
+                          borderRadius: "16px",
+                        },
+                      }}
+                    />
+                  </div>
+
+                  <div
+                    className="rounded-2xl p-8 flex flex-col"
+                    style={{ boxShadow: "0px 4px 32px 0px #4479CE29" }}
+                  >
+                    <label className="text-[#02347D] font-bold mb-1">
+                      Blog Thumbnail Alt Text
+                    </label>
+                    <Field
+                      as={TextField}
+                      required
+                      fullWidth
+                      id="thumbnailAlt"
+                      name="thumbnailAlt"
+                      placeholder="Blog Thumbnail Alt Here"
+                      error={touched.thumbnailAlt && Boolean(errors.thumbnailAlt)}
+                      helperText={touched.thumbnailAlt && errors.thumbnailAlt}
                       InputProps={{
                         sx: {
                           borderRadius: "16px",

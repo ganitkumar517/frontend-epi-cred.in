@@ -22,7 +22,7 @@ module.exports = {
     ],
 
     transform: async (config, path) => {
-        const priority = path === '/' ? 1.0 : 0.7;
+        const priority = path === '/' ? 1.0 : 0.8;
         return {
             loc: `${config.siteUrl}${path}`,
             changefreq: 'weekly',
@@ -42,7 +42,7 @@ module.exports = {
                 paths.push({
                     loc: `${config.siteUrl}/blog/${blog.slug_url}`,
                     changefreq: 'weekly',
-                    priority: 0.7,
+                    priority: 0.8,
                     lastmod: new Date(blog.updatedAt || blog.createdAt).toISOString() || new Date().toISOString(),
                 });
             });
@@ -54,7 +54,7 @@ module.exports = {
                 paths.push({
                     loc: `${config.siteUrl}/scholarships/${item.title.toLowerCase().replace(/ /g, "-")}`,
                     changefreq: 'weekly',
-                    priority: 0.7,
+                    priority: 0.8,
                     lastmod: new Date(item.updatedAt || item.createdAt).toISOString(),
                 });
             });
@@ -66,7 +66,7 @@ module.exports = {
                 paths.push({
                     loc: `${config.siteUrl}/abroad-education-loan/${item.title.split(' ').join('-').toLowerCase()}`,
                     changefreq: 'weekly',
-                    priority: 0.7,
+                    priority: 0.8,
                     lastmod: new Date(item.updatedAt || item.createdAt).toISOString(),
                 });
             });
@@ -78,7 +78,7 @@ module.exports = {
                 paths.push({
                     loc: `${config.siteUrl}/bank/${item.title.split(' ').join('-').toLowerCase()}`,
                     changefreq: 'weekly',
-                    priority: 0.7,
+                    priority: 0.8,
                     lastmod: new Date(item.updatedAt || item.createdAt).toISOString(),
                 });
             });

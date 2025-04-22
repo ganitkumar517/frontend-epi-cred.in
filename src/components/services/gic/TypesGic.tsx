@@ -28,7 +28,7 @@ const TypesGic = () => {
       Types of 
         <span className='text-gradient'> GIC Account For Indian Students</span>
       </h1>
-      <p className='text-[#3A3A3A] sm:text-center text-justify py-2 md:text-xl mxs:text-base text-sm md:px-20 px-4'>
+      <p className='text-[#3A3A3A]  text-justify py-2 lg:text-xl mxs:text-base text-sm lg:px-20 md:px-10 px-4'>
         If you are an Indian student studying in Canada, you need to have a GIC account, particularly if you are a candidate for the Student Direct Stream (SDS) program. Let us understand why it is so necessary to have a GIC account: 
       </p>
        <div className="overflow-auto w-full px-4 lg:px-20">

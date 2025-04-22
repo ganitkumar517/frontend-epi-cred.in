@@ -49,7 +49,7 @@ export default function RecentBlog() {
                                     width={560}
                                     height={196}
                                     alt={blog.title}
-                                    className='object-cover w-full h-[300px] mb-5'
+                                    className='object-cover w-full h-[290px]'
                                 />
                                 <p className="text-sm font-semibold text-[#6941C6]">
                                     {blog.userName} • {formatDate(blog.createdAt)}
@@ -101,7 +101,7 @@ export default function RecentBlog() {
                                     <p className="text-[#667085] h-[72px] text-ellipsis overflow-hidden">
                                         {blog.summary}
                                     </p>
-                                    <div className='w-full lg:w-[248px] overflow-scroll scroll-hide'>
+                                    <div className='w-full lg:w-[248px] xl:w-full overflow-scroll scroll-hide'>
                                         <Stack direction="row" spacing={1}>
                                             {blog.topic.map((tag: { topic: string }, tagIndex: number) => (
                                                 <Chip

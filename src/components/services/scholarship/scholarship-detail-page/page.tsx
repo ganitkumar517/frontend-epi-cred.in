@@ -103,7 +103,7 @@ const page = () => {
                             <ScholarshipShowCard scholarships={scholarshipDetails} />
                         </div>
                         <AboutScholarship scholarships={scholarshipDetails} />
-                        <FAQ topic='services/scholarship' />
+                        {/* <FAQ topic='services/scholarship' /> */}
                         <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Scholarship" isLoading={isLoading} />
                     </div>
                 </div>

@@ -485,7 +485,7 @@ const Footer = () => {
               <FmdGoodOutlinedIcon /> {location.city}
             </Typography>
             <Typography
-              className=" text-[#2458CC] !font-sarabun"
+              className=" text-black !font-sarabun"
              
             >
               {location.address}

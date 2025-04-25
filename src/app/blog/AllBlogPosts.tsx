@@ -107,7 +107,7 @@ export default function AllBlogPosts({ selectedChips, setSelectedChips }: { sele
                             <Image src={blog.thumbnail_url} width={384} height={240} alt={blog.title} className='object-cover w-full lg:w-[384px]  h-[180px] md:h-[240px]' />
                             <p className="text-sm font-semibold text-[#6941C6]">{blog.userName} • {formatDate(blog.createdAt)}</p>
                             <div className='flex justify-between items-center'>
-                                <h3 className="text-lg sm:text-xl md:text-2xl font-semibold text-[#3A3A3A]">{blog.title}</h3>
+                                <h3 className="text-lg sm:text-xl md:text-2xl font-semibold text-[#3A3A3A]">{blog.title.split(' ').slice(0, 8).join(' ')}{blog.title.split(' ').length > 8 ? '...' : ''}</h3>
                                 <CallMadeIcon />
                             </div>
                             <p className="text-[#667085] h-12 text-ellipsis overflow-hidden">{blog.summary}</p>

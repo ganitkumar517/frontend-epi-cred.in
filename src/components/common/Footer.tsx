@@ -26,7 +26,7 @@ const Footer = () => {
     setDialogOpen(false);
   };
   const navigateTo = (item: string): void => {
-    const path = `/${item.split(' ').join('-').toLowerCase()}`; // Ensure absolute path by adding '/'
+    const path = `/${item.split(' ').join('-').toLowerCase()}`; 
     router.push(path);
   };
 
@@ -456,7 +456,7 @@ const Footer = () => {
             <Typography
               key={index}
               className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun"
-              onClick={() => router.push(`/services/abroad-education-loan/${item.split(' ').join('-').toLowerCase()}`)}
+              onClick={() => router.push(`/abroad-education-loan/${item.split(' ').join('-').toLowerCase()}`)}
             >
               {item}
             </Typography>
@@ -485,7 +485,7 @@ const Footer = () => {
               <FmdGoodOutlinedIcon /> {location.city}
             </Typography>
             <Typography
-              className=" text-[#2458CC] !font-sarabun"
+              className=" text-black !font-sarabun"
              
             >
               {location.address}

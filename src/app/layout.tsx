@@ -106,8 +106,10 @@ export default function RootLayout({
         <Toaster position="top-right" />
         <Suspense fallback={<div>...loading</div>}>
           <Provider store={store}>
-            <ValidateRoute>{children}</ValidateRoute>
-            <DialogForm />
+            <ValidateRoute>
+              <DialogForm>{children}</DialogForm>
+            </ValidateRoute>
+
             <button
               onClick={handleWhatsAppClick}
               className="fixed bottom-4 right-4 animate-bounce-3s w-[48px] h-[48px] bg-green-500 rounded-full p-1 shadow-lg hover:bg-green-600 transition-all"

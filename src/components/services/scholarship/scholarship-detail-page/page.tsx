@@ -42,7 +42,16 @@ interface Scholarship {
 const page = () => {
     const [applyService, { isLoading }] = useApplyServicesMutation();
     const { scholarshipsId } = useParams();
-    const scholarshipDetails = scholarshipData.find((ele: Scholarship) => ele.title.split(' ').join('-').toLowerCase() === scholarshipsId.toLocaleString());
+    const normalize = (str: string) =>
+        str
+            .replace(/[\u2018\u2019\u201A\u201B\u2032\u2035]/g, "'") // replace fancy apostrophes with '
+            .split(' ')
+            .join('-')
+            .toLowerCase();
+
+    const scholarshipDetails = scholarshipData.find((ele: Scholarship) =>
+        normalize(ele.title) === normalize(scholarshipsId as string)
+    );
 
     if (!scholarshipDetails) {
         return <NotFound />;
@@ -94,7 +103,7 @@ const page = () => {
                             <ScholarshipShowCard scholarships={scholarshipDetails} />
                         </div>
                         <AboutScholarship scholarships={scholarshipDetails} />
-                        <FAQ topic='services/scholarship' />
+                        {/* <FAQ topic='services/scholarship' /> */}
                         <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Scholarship" isLoading={isLoading} />
                     </div>
                 </div>

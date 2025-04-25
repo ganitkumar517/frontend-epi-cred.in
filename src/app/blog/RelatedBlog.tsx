@@ -87,7 +87,7 @@ const RelatedBlog = ({ blogTopic }: { blogTopic: Array<Topic> }) => {
                                 {blog.userName} • {formatDate(blog.createdAt)}
                             </p>
                             <div className='flex justify-between items-center'>
-                                <h3 className="text-lg md:text-xl font-semibold text-[#3A3A3A]">{blog.title}</h3>
+                                <div className="text-lg md:text-xl font-semibold text-[#3A3A3A]">{blog.title.split(' ').slice(0, 10).join(' ')}{blog.title.split(' ').length > 10 ? '...' : ''}</div>
                                 <CallMadeIcon />
                             </div>
                             <p className="text-[#667085] text-sm md:text-base h-12 text-ellipsis overflow-hidden">

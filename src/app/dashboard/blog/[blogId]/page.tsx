@@ -30,12 +30,10 @@ const tools = [
     'SOP Generator',
     'EMI Calculator',
     'Health Insurance Comparison',
-    'Tool 5',
-    'Tool 6',
-    'Tool 7',
-    'Tool 8',
-    'Tool 9',
-    'Tool 10'
+    'Compare Loan',
+    'GPA Calculator',
+    'ROI Calculator',
+    'Weather Abroad'
 ]
 
 interface ShareUrls {
@@ -166,7 +164,7 @@ const ViewBlog = () => {
                             <div className="p-4 w-full">
                                 <p className="text-3xl my-5 font-bold text-[#3A3A3A]">{blog?.title}</p>
                                 <div className='flex justify-between items-center lg:text-sm md:text-[10px] text-[8px]'>
-                                    <div className='text-[#6941C6] flex items-center gap-1'>
+                                    <div className='text-neutral-600 flex items-center gap-1'>
                                         <CalendarTodayIcon fontSize='small' className='text-secondary-50' />
                                         {dayjs(blog?.createdAt).format('dddd, D MMMM, YYYY')}
                                     </div>
@@ -174,9 +172,9 @@ const ViewBlog = () => {
                                         <AccessTimeIcon fontSize='small' className='text-secondary-50' />
                                         {blog?.readTime + " min"}
                                     </div>
-                                    <div className='text-[#6941C6] flex items-center gap-1 cursor-pointer' onClick={() => router.push(`/writer-page/${overviewData.user}`)}>
+                                    <div className='text-neutral-600 flex items-center gap-1 cursor-pointer' >
                                         <DescriptionIcon fontSize='small' className='text-secondary-50' />
-                                        {"Written by: " + blog?.userName.split(' ')[0]}
+                                        <span className='cursor-default'>Written by: </span ><span className='hover:underline text-[#6941C6]' onClick={() => router.push(`/writer-page/${overviewData.user}`)}>{blog?.userName.split(' ')[0]}</span>
                                     </div>
                                     <div className='text-[#006400] flex items-center gap-1'>
                                         <VisibilityIcon fontSize='small' className='text-secondary-50' />
@@ -184,7 +182,7 @@ const ViewBlog = () => {
                                     </div>
                                 </div>
                                 <div className='my-12'>
-                                    <Image alt='BLog Thumbnail' src={blog?.thumbnail_url || "https://res.cloudinary.com/dydvnnl6r/image/upload/v1727241978/Blog/ohbndroceggjmofgmlzy.png"} width={800} height={500} className='object-cover w-full' priority layout="responsive" />
+                                    <Image alt={blog?.thumbnailAlt || 'BLog Thumbnail'} src={blog?.thumbnail_url || "https://res.cloudinary.com/dydvnnl6r/image/upload/v1727241978/Blog/ohbndroceggjmofgmlzy.png"} width={800} height={500} className='object-cover w-full' priority layout="responsive" />
                                 </div>
                                 {contentWithIds &&
                                     <div

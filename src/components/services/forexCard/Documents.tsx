@@ -1,45 +1,6 @@
 import React from 'react'
 
 const Documents = () => {
-
-    const cardInfo = [
-        {
-          title: "Get the Bank’s Wire Transfer Details",
-          items: [
-            "Bank name and address",
-            "SWIFT code (for international transfers)",
-            "Account number (where you need to send the funds)",
-            "Your unique reference number (if applicable)",
-          ],
-        },
-        {
-          title: "Initiate the Wire Transfer",
-          items: [
-            "Visit your local bank or use net banking",
-            "Provide the bank with the wire transfer details",
-            "Ensure correct entry of SWIFT code & reference number",
-            "Confirm charges and transfer timeline",
-          ],
-        },
-        {
-          title: "Track the Transfer",
-          items: [
-            "Ask for a receipt or confirmation number",
-            "Check with your bank for processing status",
-            "Track using reference or SWIFT message ID",
-            "Keep proof for future reference",
-          ],
-        },
-        {
-          title: "Confirmation from GIC Bank",
-          items: [
-            "You’ll receive an email once funds are received",
-            "Download the GIC certificate from your bank portal",
-            "Use this certificate for visa application",
-            "Contact support if confirmation is delayed",
-          ],
-        },
-      ]
       
   return (
     <div className='px-4'>

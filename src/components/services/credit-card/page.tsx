@@ -15,6 +15,8 @@ import toast from 'react-hot-toast';
 import ServiceBanner from '@/components/common/ServiceBanner';
 import { useRouter } from 'next/navigation';
 import ClaimFormDialog from '@/components/trending-page/ClaimFormDialog';
+import TypeCredit from './TypesCredit';
+import ChallengesCredit from './ChallengesCredit';
 
 interface FormValues {
     name: string;
@@ -84,15 +86,17 @@ const page = () => {
                                                               typeof window !== 'undefined' ? window.location.href : 'fallback-url'
                                                             }
                                                           />
-                    <History
+                    {/* <History
                         heading="Indian Credit History to U.S."
                         highlight="Credit Card"
                         description1="Seamlessly Transition Your Credit Profile Across Borders"  
                         description2="When you move to the U.S., you need a credit card to do many important things like renting a house, buying a car, getting a phone plan, or even getting a job. EpiCred, in partnership with Zolve, helps you use your Indian credit history to get a U.S. credit card with just few simple steps.Get a head start on your financial journey and build a strong U.S. credit score right from the beginning."
-                    />
-                    <CreditCardNeed />
-                    <CreditChoose />
-                    <Benefits />
+                    /> */}
+                    {/* <CreditCardNeed /> */}
+                    {/* <CreditChoose />
+                    <Benefits /> */}
+                    <TypeCredit/>
+                    <ChallengesCredit/>
                     <GetStarted />
                     <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Credit Card!" isLoading={isLoading} />
                    

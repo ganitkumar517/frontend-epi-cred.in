@@ -180,7 +180,7 @@ const CreateBlog: React.FC = () => {
           },
         });
 
-        router.push("/blog");
+        router.push("/dashboard/blog");
       } catch (error) {
         toast.error("Failed to update blog. Please try again later.", {
           style: {
@@ -640,7 +640,7 @@ const CreateBlog: React.FC = () => {
                   <button
                     type="button"
                     className="border-gradient py-2 w-32 rounded-lg"
-                    onClick={() => router.push("/blog")}
+                    onClick={() => router.push("/dashboard/blog")}
                   >
                     <div className="text-gradient font-bold">Back</div>
                   </button>

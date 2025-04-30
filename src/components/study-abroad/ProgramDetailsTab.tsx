@@ -71,6 +71,8 @@ const ProgramDetailsTab: React.FC<ProgramDetailsTabProps> = ({
 
   }, [programLevel, allPrograms])
 
+ 
+
   useEffect(() => {
     if (programList && programName !== "") {
       const programData = programList.filter(
@@ -92,8 +94,9 @@ const ProgramDetailsTab: React.FC<ProgramDetailsTabProps> = ({
       branchName: programLevel,
       programName,
       programFee: programFee,
+      programDuration: programDuration,
     }));
-  }, [programFee]);
+  }, [programFee, programDuration]);
 
   const handleSelectBranch = (value: string) => {
     setProgramLevel(value);
@@ -156,13 +159,6 @@ const ProgramDetailsTab: React.FC<ProgramDetailsTabProps> = ({
               <p className="font-bold text-md mb-3 text-[#4479CE]">
                 Program Name
               </p>
-              {/* <input
-                type="text"
-                placeholder="Enter school / College name ..."
-                value={programName}
-                onChange={(e) => setProgramName(e.target.value)}
-                className="w-[350px] p-3 border-2 rounded-2xl border-[#E6E6E6]"
-              /> */}
               <Autocomplete
                 value={programName}
                 inputValue={programName}

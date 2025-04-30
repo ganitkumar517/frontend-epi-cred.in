@@ -67,3 +67,7 @@
    padding: 8px;
   }
   
+  #blog-detail a {
+    color: blue;
+    text-decoration: underline;
+   }

@@ -48,11 +48,18 @@ module.exports = {
             });
 
             // Example: Scholarships
+            const normalize = (str) =>
+                str
+                  .replace(/[\u2018\u2019\u201A\u201B\u2032\u2035]/g, "'")
+                  .replace(/&/g, 'and') 
+                  .split(' ')
+                  .join('-')
+                  .toLowerCase();
             const scholarshipsResponse = await axios.get('https://api.epicred.in/api/v1/services/get-all-scholarships');
             const scholarships = scholarshipsResponse.data;
             scholarships.data.forEach((item) => {
                 paths.push({
-                    loc: `${config.siteUrl}/scholarships/${item.title.toLowerCase().replace(/ /g, "-")}`,
+                    loc: `${config.siteUrl}/scholarships/${normalize(item.title)}`,
                     changefreq: 'weekly',
                     priority: 0.8,
                     lastmod: new Date(item.updatedAt || item.createdAt).toISOString(),

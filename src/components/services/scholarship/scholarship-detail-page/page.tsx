@@ -45,6 +45,7 @@ const page = () => {
     const normalize = (str: string) =>
         str
             .replace(/[\u2018\u2019\u201A\u201B\u2032\u2035]/g, "'") // replace fancy apostrophes with '
+            .replace(/&/g, 'and') 
             .split(' ')
             .join('-')
             .toLowerCase();
@@ -103,7 +104,7 @@ const page = () => {
                             <ScholarshipShowCard scholarships={scholarshipDetails} />
                         </div>
                         <AboutScholarship scholarships={scholarshipDetails} />
-                        <FAQ topic='services/scholarship' />
+                        {/* <FAQ topic='services/scholarship' /> */}
                         <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Scholarship" isLoading={isLoading} />
                     </div>
                 </div>

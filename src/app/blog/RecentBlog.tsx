@@ -14,7 +14,8 @@ type blog = {
     summary: string,
     createdAt: any,
     topic: any,
-    slug_url: string
+    slug_url: string,
+    updatedAt:any
 };
 
 
@@ -52,7 +53,7 @@ export default function RecentBlog() {
                                     className='object-cover w-full h-[290px]'
                                 />
                                 <p className="text-sm font-semibold text-[#6941C6]">
-                                    {blog.userName} • {formatDate(blog.createdAt)}
+                                    {blog.userName} • {formatDate(blog.updatedAt)}
                                 </p>
                                 <div className='flex justify-between items-center'>
                                     <div className="text-2xl font-semibold">{blog.title.split(' ').slice(0, 10).join(' ')}{blog.title.split(' ').length > 10 ? '...' : ''}</div>

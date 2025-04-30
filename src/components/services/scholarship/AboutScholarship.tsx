@@ -108,7 +108,7 @@ export default function AboutScholarship({ scholarships }: AboutScholarshipProps
               className=" text-[#02347D]  gap-4 justify-center items-center "
             >
               <div className="flex flex-col items-start w-full">
-                <h2 className="font-bold text-base">{header}: <span className="text-base font-normal">{description}</span></h2> {/* Bold Header */}
+                <p className="font-bold text-base">{header}: <span className="text-base font-normal">{description}</span></p> {/* Bold Header */}
                 
               </div>
             </div>

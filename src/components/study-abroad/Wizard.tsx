@@ -156,7 +156,7 @@ const StepContent = ({
     // case 6:
     //   return <OthersTab setPayload={setPayload} costData={costData} />;
     case 7:
-      return <FinalTab costData={costData} step={step + 1} />;
+      return <FinalTab costData={costData} programListPayload={programListPayload} step={step + 1} />;
     default:
       return null;
   }

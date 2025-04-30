@@ -1,0 +1,129 @@
+import React from 'react';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Paper,
+} from '@mui/material';
+
+const rows = [
+  {
+    type: 'Proof Of Identity',
+    applicant: ['Aadhar card', 'Voter card', 'PAN card', 'Passport', 'Driving License'],
+    coApplicant: ['Aadhar card', 'Voter card', 'PAN card', 'Passport', 'Driving License'],
+  },
+  {
+    type: 'Proof Of Address',
+    applicant: ['Recent utility bill', 'Rental agreement (if applicable)'],
+    coApplicant: ['Recent utility bill', 'Rental agreement (if applicable)'],
+  },
+  {
+    type: 'Photographs',
+    applicant: ['2 passport-sized photographs'],
+    coApplicant: ['2 passport-sized photographs'],
+  },
+  {
+    type: 'Academic Records',
+    applicant: [
+      '10th and 12th mark sheets',
+      'Entrance exam results (if applicable)',
+      'Graduation mark sheets (if applicable)',
+      'College acceptance letter',
+    ],
+    coApplicant: ['Not required'],
+  },
+  {
+    type: 'Cost Of Education',
+    applicant: ['Statement of cost of study from the institution'],
+    coApplicant: ['Not required'],
+  },
+  {
+    type: 'Income Proof',
+    applicant: ['Not required'],
+    coApplicant: [
+      'For Salaried Co-applicants:',
+      'Last 3 months salary slips',
+      'Form 16 / income tax return for the last 2 years',
+      'Bank Statement for the last 6 months',
+      'For Self-employed Co-applicants:',
+      'Business address proof',
+      'ITR for last 2 years with income computation',
+      'Bank statement for the last 6 months',
+    ],
+  },
+  {
+    type: 'Affidavit/Declaration',
+    applicant: ['Affidavit confirming no existing loans from other banks'],
+    coApplicant: ['Not required'],
+  },
+  {
+    type: 'Property Documents (if collateral loan)',
+    applicant: ['Not required'],
+    coApplicant: ['Property documents if the collateral is being offered'],
+  },
+];
+
+const MuiDocumentTable = () => {
+  return (
+    <div>
+     <h1 className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center mt-10'> Documents Required For An  <span className='text-gradient'>Education Loan</span> </h1>
+     <div className="overflow-auto w-full px-4 lg:px-20 mt-10">
+
+    <TableContainer component={Paper}>
+      <Table sx={{ minWidth: 750 }}>
+        <TableHead sx={{ backgroundColor: '#640075' }}>
+          <TableRow>
+            {['Document Type', 'Applicant (student)', 'Co-Applicant'].map((title, i) => (
+              <TableCell
+                key={i}
+                sx={{
+                  color: '#fff',
+                  fontWeight: 'bold',
+                  borderRight: i !== 2 ? '1px solid #ccc' : 'none',
+                }}
+              >
+                {title}
+              </TableCell>
+            ))}
+          </TableRow>
+        </TableHead>
+        <TableBody>
+          {rows.map((row, index) => (
+            <TableRow
+              key={row.type}
+              sx={{
+                backgroundColor: index % 2 === 0 ?'#FFFFFF' : '#EFE5FF',
+                height: 64, 
+              }}
+            >
+              <TableCell sx={{ borderRight: '1px solid #ccc', width: '20%' }}>
+                <strong>{row.type}</strong>
+              </TableCell>
+              <TableCell sx={{ borderRight: '1px solid #ccc', width: '40%' }}>
+                <ul style={{ paddingLeft: '1rem', margin: 0 }}>
+                  {row.applicant.map((item, i) => (
+                    <li key={i}>{item}</li>
+                  ))}
+                </ul>
+              </TableCell>
+              <TableCell sx={{ width: '40%' }}>
+                <ul style={{ paddingLeft: '1rem', margin: 0 }}>
+                  {row.coApplicant.map((item, i) => (
+                    <li key={i}>{item}</li>
+                  ))}
+                </ul>
+              </TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </TableContainer>
+     </div>
+    </div>
+  );
+};
+
+export default MuiDocumentTable;

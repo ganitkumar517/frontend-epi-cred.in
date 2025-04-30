@@ -32,6 +32,8 @@ const DifferentCard = () => {
           rate: 'Universally accepted at ATMs and ,merchants worldwide.',
         }
       ];
+
+    
   return (
     <div className='flex flex-col justify-center items-center gap-8 '>
       <h1 className='md:text-3xl mxs:text-2xl text-xl text-[#3A3A3A] py-4 font-bold text-center'>

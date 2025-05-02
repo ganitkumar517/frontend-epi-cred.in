@@ -25,7 +25,7 @@ export default function Tools() {
                                 >
                                     <Image src={tool.icon} alt={tool.toolName} width={50} height={50} />
                                     <p className="text-center font-bold mt-4 text-xs">{tool.toolName}</p>
-                                    <button className="bg-blue-500 text-white px-6 py-2 rounded-xl mt-4 text-xs bg-custom-effect font-bold" onClick={() => navigateTo(tool.toolName)}>Use Tool</button>
+                                    <button className="bg-blue-500 text-white px-6 py-2 rounded-xl mt-4 text-xs bg-custom-effect font-bold" onClick={() => navigateTo(tool.navigate)}>Use Tool</button>
                                 </div>
                             ))}
                         </div>

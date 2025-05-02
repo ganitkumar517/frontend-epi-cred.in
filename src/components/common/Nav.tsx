@@ -24,6 +24,22 @@ const Nav: React.FC<NavProps> = ({ children }) => {
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const router = useRouter();
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const token = localStorage.getItem('token'); // or check session/cookie
+      setIsLoggedIn(!!token);
+    }
+  }, []);
+
+  const handleClick = () => {
+    if (typeof window !== 'undefined') {
+      window.location.href = isLoggedIn ? '/dashboard' : '/auth';
+    }
+  };
+
+
 
   useEffect(() => {
     const handleScroll = () => {
@@ -256,16 +272,23 @@ const Nav: React.FC<NavProps> = ({ children }) => {
               ))}
             </ul>
             <div className="flex items-center gap-4 md:gap-16 lg:gap-16">
-              <button
-                className="shin bg-custom-effect hover:scale-105 transition-custom rounded-lg text-white text-base h-10 nav-apply-now-button w-28 lg:w-36 font-bold"
-                onClick={() => {
-                  if (typeof window !== 'undefined') {
-                    window.location.href = '/auth';
-                  }
-                }}
-              >
-                Apply Now
-              </button>
+            {isLoggedIn ? (
+        <button
+          className="shin bg-white border-gradient p-2 w-[160px] sm:w-[180px] rounded-lg font-bold hover:scale-105 transition-custom"
+          onClick={handleClick}
+        >
+          <div className="text-gradient">Go to Dashboard</div>
+        </button>
+      ) : (
+        <button
+          className="shin bg-custom-effect hover:scale-105 transition-custom rounded-lg text-white text-base h-10 nav-apply-now-button w-28 lg:w-36 font-bold"
+          onClick={handleClick}
+        >
+          Apply Now
+        </button>
+      )}
+
+
               <div className="relative lg:hidden xl:hidden">
                 <button
                   type="button"

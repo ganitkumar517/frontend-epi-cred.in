@@ -67,7 +67,7 @@ const OurTools: React.FC = () => {
             <div className='relative  bg-white w-[275px] h-[300px] md:w-[350px] md:h-[300px] lg:w-[400px] lg:h-[350px]'>
                 <div className={`rounded-[32px] border ${item.id % 2 === 0 ? "border-[#4479CE]" : "border-[#DA00FF]"} w-full h-full flex justify-between items-center flex-col text-center pt-28 pb-6`}>
                     <div className='flex flex-col gap-4 sm:gap-6'>
-                        <h5 className='font-bold text-base sm:text-xl lg:text-2xl  '>{item.toolName || 'Tool Name'}</h5>
+                        <h2 className='font-bold text-base sm:text-xl lg:text-2xl cursor-pointer  ' onClick={() => navigateTo(selectedToolData.toolName)}>{item.toolName || 'Tool Name'}</h2>
                         <span className='text-xs sm:text-sm lg:text-base mx-2 sm:mx-3  '>{item.description || 'Description not available.'}</span>
                     </div>
                     <button  onClick={() => navigateTo(selectedToolData.toolName)} className='bg-custom-effect hover:scale-105 transition-custom py-2 sm:py-3 px-4 sm:px-6 rounded-lg w-32 sm:w-44 z-50   text-white font-bold text-xs sm:text-sm lg:text-base'>Use Tool</button>
@@ -115,7 +115,7 @@ const OurTools: React.FC = () => {
                     <div className='relative bg-white'>
                         <div className={`rounded-[32px] border z-10 relative ${selectedToolData.id % 2 === 0 ? "border-[#4479CE]" : "border-[#DA00FF]"} w-[350px] h-[400px] flex justify-between items-center flex-col text-center pt-32 pb-11`} >
                             <div className='flex flex-col gap-6'>
-                                <h5 className='font-bold text-2xl  '>{selectedToolData.toolName || 'Tool Name'}</h5>
+                                <h2 className='font-bold text-2xl cursor-pointer hover:underline ' onClick={() => navigateTo(selectedToolData.toolName)}>{selectedToolData.toolName || 'Tool Name'}</h2>
                                 <span className='text-base mx-3  '>{selectedToolData.description || 'Description not available.'}</span>
                             </div>
                             <button onClick={() => navigateTo(selectedToolData.toolName)} className='bg-custom-effect hover:scale-105 transition-custom py-3 px-6 rounded-lg w-44 z-50   text-white font-bold'>Use Tool</button>

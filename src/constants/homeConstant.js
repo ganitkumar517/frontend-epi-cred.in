@@ -220,7 +220,6 @@ export const HowItWorksCards = [
 export const faqCategory = ["General", "Student", "Loan", "Service", "Other"];
 
 export const toolCategory = {
-
     "Loan Tools": {
         "Compare Loan Offers": {
             "id": 1,
@@ -229,7 +228,7 @@ export const toolCategory = {
             "styleClassName": "compare-loan-offers",
             "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/m339p7wzirrmavp4cfgs",
             "description": "Compare loan offers from different providers.",
-            "navigate": "/compare-loan-offers"
+            "navigate": "Compare Loan Offers"
         },
         "Interest Calculator": {
             "id": 2,
@@ -238,7 +237,7 @@ export const toolCategory = {
             "styleClassName": "interest-calculator",
             "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/xovtj5romhv6jev7eyxj",
             "description": "Calculate interest rates for loans or investments.",
-            "navigate": "/interest-calculator"
+            "navigate": "Interest Calculator"
         },
         "Loan Repayment Calculator": {
             "id": 3,
@@ -247,7 +246,7 @@ export const toolCategory = {
             "styleClassName": "loan-repayment-calculator",
             "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/sznfdyvy4vmqu0ltk9gx",
             "description": "Plan your loan repayment schedule.",
-            "navigate": "/loan-repayment-calculator"
+            "navigate": "Loan Repayment Calculator"
         },
         "Check Loan Eligibility": {
             "id": 4,
@@ -256,7 +255,7 @@ export const toolCategory = {
             "styleClassName": "check-loan-eligibility",
             "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/t5aunrdekoq53vipz5c0",
             "description": "Check your eligibility for various loan options.",
-            "navigate": "/check-loan-eligibility"
+            "navigate": "Check Loan Eligibility"
         },
         "EMI Calculator": {
             "id": 5,
@@ -265,7 +264,7 @@ export const toolCategory = {
             "styleClassName": "emi-calculator",
             "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/tso2pknei9zxxiuttifo",
             "description": "Calculate your EMI (Equated Monthly Installment).",
-            "navigate": "/emi-calculator"
+            "navigate": "Education Loan EMI Calculator"
         },
         "Bank Comparison Tool": {
             "id": 6,
@@ -274,7 +273,7 @@ export const toolCategory = {
             "styleClassName": "bank-comparison",
             "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/cx2v61mecnuzerx9lehz",
             "description": "Compare banks and their financial products.",
-            "navigate": "/bank-comparison"
+            "navigate": "Bank Comparison Tool"
         }
     },
     "Academic Tools": {
@@ -285,34 +284,7 @@ export const toolCategory = {
             "styleClassName": "gpa-calculator",
             "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/nm6jnt8wsusubmprllir",
             "description": "Calculate your GPA with ease using our GPA Calculator.",
-            "navigate": "/gpa-calculator"
-        },
-        "University Compare Tool": {
-            "id": 2,
-            "toolName": "University Compare",
-            "screenshotImage": "/screen-shot/coming-soon.svg",
-            "styleClassName": "university-compare",
-            "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/qkirv1i3did9blegxpa9",
-            "description": "Compare university with easy steps. ",
-            "navigate": "/university-compare"
-        },
-        "Admit Predictor": {
-            "id": 3,
-            "toolName": "Admit Predictor",
-            "screenshotImage": "/screen-shot/coming-soon.svg",
-            "styleClassName": "admit-predictor",
-            "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/ns3wg8hfeyhxmfswfnox",
-            "description": "Predict your chances of admission to various universities.",
-            "navigate": "/admit-predictor"
-        },
-        "Scholarship Predictor": {
-            "id": 4,
-            "toolName": "Scholarship Predictor",
-            "screenshotImage": "/screen-shot/coming-soon.svg",
-            "styleClassName": "scholarship-predictor",
-            "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/uviqhkyzsfoums2ih4jq",
-            "description": "Estimate your eligibility for various scholarships.",
-            "navigate": "/scholarship-predictor"
+            "navigate": "GPA Calculator"
         },
         "SOP Generator": {
             "id": 5,
@@ -321,7 +293,7 @@ export const toolCategory = {
             "styleClassName": "sop-generator",
             "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/f7tpb1z6735qmxoozxij",
             "description": "Generate your SOP with easy steps. ",
-            "navigate": "/sop-generator"
+            "navigate": "SOP Generator"
         },
         "SOP Review": {
             "id": 6,
@@ -330,7 +302,7 @@ export const toolCategory = {
             "styleClassName": "sop-review",
             "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/cpxetsy0oir2zsg7oeu7",
             "description": "Get your Statement of Purpose reviewed by experts.",
-            "navigate": "/sop-review"
+            "navigate": "SOP Review"
         }
     },
     "Financial Planning Tools": {
@@ -341,7 +313,7 @@ export const toolCategory = {
             "styleClassName": "cost-of-study-abroad",
             "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/krkf8ybqmj1qdmorwwym",
             "description": "Estimate the cost of studying abroad.",
-            "navigate": "/cost-of-study-abroad"
+            "navigate": "Cost of Studying Abroad"
         },
         "Cost of Living Abroad": {
             "id": 2,
@@ -350,7 +322,7 @@ export const toolCategory = {
             "styleClassName": "cost-of-living-abroad",
             "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/ywegvjazayysvxy9cbou",
             "description": "Estimate the cost of living abroad.",
-            "navigate": "/cost-of-living-abroad"
+            "navigate": "Living calculator"
         },
         "ROI Calculator": {
             "id": 3,
@@ -359,7 +331,7 @@ export const toolCategory = {
             "styleClassName": "roi-calculator",
             "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/k23wbi6x6x9wnlobaj1y",
             "description": "Calculate the Return on Investment (ROI) for your education.",
-            "navigate": "/roi-calculator"
+            "navigate": "ROI Calculator"
         },
         "Future Earnings Calculator": {
             "id": 4,
@@ -368,7 +340,7 @@ export const toolCategory = {
             "styleClassName": "future-earnings-calculator",
             "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/ru56jofa300126fxdp0i",
             "description": "Estimate your future earnings potential based on your education.",
-            "navigate": "/future-earnings-calculator"
+            "navigate": "Estimate Future Earnings"
         },
     },
     "Travel & Insurance Tools": {
@@ -379,7 +351,7 @@ export const toolCategory = {
             "styleClassName": "student-packing-list-generator",
             "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/dba9h9nqwkvh6ciwwtgb",
             "description": "Generate a packing list for students traveling abroad.",
-            "navigate": "/student-packing-list-generator"
+            "navigate": "Student Packing List"
         },
         "International Sim Cards & Internet Rates": {
             "id": 2,
@@ -388,16 +360,7 @@ export const toolCategory = {
             "styleClassName": "international-sim-cards",
             "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/rxw3ozcjcsbmetyfwu0z",
             "description": "Compare international SIM cards and internet rates.",
-            "navigate": "/international-sim-cards"
-        },
-        "Visa Fee Calculator": {
-            "id": 3,
-            "toolName": "Visa Fee Calculator",
-            "screenshotImage": "/screen-shot/coming-soon.svg",
-            "styleClassName": "visa-fee-calculator",
-            "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/fmho1aqjwckqrh0ia7ld",
-            "description": "Calculate visa fees for different countries.",
-            "navigate": "/visa-fee-calculator"
+            "navigate": "International Sim Cards & Internet Rates"
         },
         "Health Insurance Compare": {
             "id": 4,
@@ -406,7 +369,7 @@ export const toolCategory = {
             "styleClassName": "health-insurance-compare",
             "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/lwv7k20sr3szx018haip",
             "description": "Compare health insurance plans.",
-            "navigate": "/health-insurance-compare"
+            "navigate": "Health Insurance Compare"
         }
     },
     "Utilities Tools": {
@@ -417,7 +380,7 @@ export const toolCategory = {
             "styleClassName": "time-zone-converter",
             "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/j5m03ugjxty6drobnonb",
             "description": "Convert between different time zones easily.",
-            "navigate": "/time-zone-converter"
+            "navigate": "Time Zone Converter"
         },
         "Weather Abroad": {
             "id": 1,
@@ -426,7 +389,7 @@ export const toolCategory = {
             "styleClassName": "Weather Abroad",
             "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/cu1tspdmyjw6sxyz7qpn",
             "description": "Convert between different time zones easily.",
-            "navigate": "/Weather-Abroad"
+            "navigate": "Weather Abroad"
         },
         "Budget Calculator": {
             "id": 2,
@@ -435,7 +398,7 @@ export const toolCategory = {
             "styleClassName": "budget-calculator",
             "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/vojs4fcz4lxhgpj9ztst",
             "description": "Calculate and manage your budget effectively.",
-            "navigate": "/budget-calculator"
+            "navigate": "Budget Calculator"
         },
         "Currency Converter": {
             "id": 3,
@@ -444,7 +407,7 @@ export const toolCategory = {
             "styleClassName": "currency-converter",
             "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/cxa99ldjfvvvnulwaahr",
             "description": "Convert currency values with up-to-date exchange rates.",
-            "navigate": "/currency-converter"
+            "navigate": "Currency Converter"
         }
     }
 };

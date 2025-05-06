@@ -59,13 +59,57 @@
     font-weight: bold;
   }
 
-  #blog-detail th , td {
+  p[data-f-id="pbf"] {
+    display: none !important;
+  }
+  
+  /* Table structure */
+  #blog-detail {
+    border-collapse: collapse;
+    width: 100%;
+  }
+  
+  #blog-detail th,
+  #blog-detail td {
     border: 1px solid;
+    padding: 8px;
+  }
+  
+  /* Header row */
+  #blog-detail thead th {
+    background-color: #640075;
+    color: white;
   }
 
-  #blog-detail td {
-   padding: 16px;
+  #blog-detail ul {
+    padding-left: 15px;
   }
+
+  #blog-detail ol {
+    padding-left: 15px;
+  }
+  
+  /* First tbody row: purple with white text */
+  #blog-detail tbody tr:first-child {
+    background-color: #640075;
+    color: white;
+  }
+  
+  /* 2nd, 4th, 6th... rows after header: white */
+  #blog-detail tbody tr:nth-child(2n+1):not(:first-child) {
+    background-color: #FFFFFF;
+    color: black;
+  }
+  
+  /* 3rd, 5th, 7th... rows after header: light purple */
+  #blog-detail tbody tr:nth-child(2n):not(:first-child) {
+    background-color: #EFE5FF;
+    color: black;
+  }
+  
+
+
+  
 
   #blog-detail a {
     color: blue;

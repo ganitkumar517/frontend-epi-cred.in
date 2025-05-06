@@ -3,10 +3,10 @@ import React from 'react'
 const ChooseGic = () => {
   return (
     <div className='flex flex-col justify-center items-center mt-14'>
-       <h1 className='md:text-3xl mxs:text-2xl text-xl text-[#3A3A3A] py-4 font-bold text-center'>
+       <h2 className='md:text-3xl mxs:text-2xl text-xl text-[#3A3A3A] py-4 font-bold text-center'>
        How To Choose  
         <span className='text-gradient'> The Right Canadian GIC?</span>
-      </h1>
+      </h2>
       <div className='lg:px-20 md:px-10 px-4'>
       <p className='text-[#3A3A3A] text-justify py-2 lg:text-xl mxs:text-base text-sm '>
       You are going far from your home and loved ones to study, and money is your only friend at your new place. The Canadian Guaranteed Investment Certificate takes care of all your expenses and is an excellent support for you financially. Use the tips below to choose the right GIC Canada. 

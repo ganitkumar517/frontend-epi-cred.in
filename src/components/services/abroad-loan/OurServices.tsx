@@ -11,7 +11,7 @@ const cardData = [
     description: 'Full transparency on fees, interest rates, and loan terms.'
   },
   {
-    title: 'Scholarship',
+    title: 'Credit Card US',
     imageSrc: Preadmission,
     description: 'Need a loan before getting an admission letter? We will get you the best deals.'
   },

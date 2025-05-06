@@ -59,10 +59,10 @@ const AdvantagesForex = () => {
 
     return (
         <div className='flex flex-col justify-center items-center px-4 md:px-8 lg:px-12 mt-10'>
-            <h1 className='mxs:text-2xl md:text-3xl text-xl text-[#3A3A3A] py-4 font-bold text-center'>
+            <h2 className='mxs:text-2xl md:text-3xl text-xl text-[#3A3A3A] py-4 font-bold text-center'>
             Advantages Of 
                 <span className='text-gradient'> Forex Card For Students</span>
-            </h1>
+            </h2>
             <p className='text-[#3A3A3A]   py-2 lg:text-xl mxs:text-base text-sm lg:px-20 md:px-10 px-4 '>A Forex card will help you a lot while you are studying abroad as this brings convenience and removes that extra effort. These are some of the major benefits of having a Forex card while studying abroad: </p>
 
            <div className="block md:hidden py-10 w-full">

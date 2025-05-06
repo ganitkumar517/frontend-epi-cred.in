@@ -18,6 +18,7 @@ import ActivateBlock from './ActivateBlock';
 import ListBlock from './ListBlock';
 import ChooseBlock from './ChooseBlock';
 import EssentialBlock from './EssentialBlock';
+import OurServices from '../abroad-loan/OurServices';
 
 interface FormValues {
     name: string;
@@ -110,9 +111,10 @@ const page = () => {
                     <ListBlock/>
                     <WhyUsBlocked />
                     <ChooseBlock/>
-                    <StepBlocked />
+                    {/* <StepBlocked /> */}
+                    <OurServices/>
                     <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Block Account (Germany)!" isLoading={isLoading} />
-                    <FAQ topic='services/blocked-account' />
+                    {/* <FAQ topic='services/blocked-account' /> */}
                 </div>
                 <Footer />
             </Nav>

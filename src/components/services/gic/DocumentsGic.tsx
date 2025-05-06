@@ -43,10 +43,10 @@ const DocumentsGic = () => {
       
   return (
     <div>
-      <h1 className='md:text-3xl mxs:text-2xl text-xl text-[#3A3A3A] py-4 font-bold text-center'>
+      <h2 className='md:text-3xl mxs:text-2xl text-xl text-[#3A3A3A] py-4 font-bold text-center'>
       Documents Required For 
         <span className='text-gradient'> Indian Student For GIC</span>
-      </h1>
+      </h2>
       <div className='lg:px-20 md:px-10 lg:text-2xl mxs:text-base text-sm px-4'>
       <p >To be eligible for a Canadian Guaranteed Investment Certificate, you must fulfil the following requirements: </p>
        <ul className='font-bold mt-12 lg:text-2xl mxs:text-base text-sm'>
@@ -57,14 +57,14 @@ const DocumentsGic = () => {
        </ul>
       </div>
       <div className='flex flex-col justify-center items-center mt-12 px-4'>
-      <h1 className='md:text-3xl mxs:text-2xl text-xl text-[#3A3A3A] py-4 font-bold text-center'>
+      <h2 className='md:text-3xl mxs:text-2xl text-xl text-[#3A3A3A] py-4 font-bold text-center'>
       How To Transfer Funds To  
         <span className='text-gradient'> GIC Account From India?</span>
-      </h1>
+      </h2>
       <div className='grid grid-cols-1 lg:grid-cols-2 gap-5 mt-6'>
       {cardInfo.map((card, index) => (
         <div key={index} className='md:w-[90%] w-full max-w-[440px] h-auto p-5 border border-[#969696] rounded-2xl'>
-          <p className='md:text-xl text-base font-bold mb-2'>{card.title}</p>
+          <h3 className='md:text-xl text-base font-bold mb-2'>{card.title}</h3>
           <ul className='list-disc list-inside text-[#8D8D8D] md:text-sm  text-xs space-y-1'>
             {card.items.map((item, idx) => (
               <li key={idx}>{item}</li>

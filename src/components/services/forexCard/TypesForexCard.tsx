@@ -36,10 +36,10 @@ const TypesForexCard = () => {
 
   return (
     <div className='flex flex-col justify-center items-center gap-8 mt-10'>
-      <h1 className='md:text-3xl mxs:text-2xl text-xl text-[#3A3A3A] py-4 font-bold text-center'>
+      <h2 className='md:text-3xl mxs:text-2xl text-xl text-[#3A3A3A] py-4 font-bold text-center'>
       Types of
         <span className='text-gradient'> Forex Card</span>
-      </h1>
+      </h2>
       <div className="overflow-auto w-full px-4 lg:px-20">
                 <TableContainer component={Paper}>
                   <Table sx={{ minWidth: 650 }} aria-label="loan comparison table">

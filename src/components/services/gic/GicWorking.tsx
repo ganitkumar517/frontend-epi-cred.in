@@ -65,10 +65,10 @@ const GicWorking = () => {
 
   return (
     <div className="flex flex-col justify-center items-center px-4 md:px-8 lg:px-12">
-      <h1 className="mxs:text-2xl md:text-3xl text-xl text-[#3A3A3A] py-4 font-bold text-center">
+      <h2 className="mxs:text-2xl md:text-3xl text-xl text-[#3A3A3A] py-4 font-bold text-center">
         Here’s an example of how the GIC program
         <span className="text-gradient"> works</span>
-      </h1>
+      </h2>
       <p className="text-[#3A3A3A] text-center py-2 md:text-xl mxs:text-base text-sm">
         To be eligible for a Canadian Guaranteed Investment Certificate, you
         must fulfil the following requirements:

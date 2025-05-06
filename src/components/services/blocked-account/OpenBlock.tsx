@@ -38,7 +38,7 @@ const OpenBlock = () => {
             className='flex flex-col justify-center w-full max-w-xs h-[320px] border border-[#E6E6E6] p-6 items-center rounded-xl mx-auto'
         >
             <Image src={card.imageSrc} alt="" width={100} height={100} className='py-3' />
-            <p className='text-xl text-[#3A3A3A] text-center py-2 font-semibold'>{card.title}</p>
+            <h3 className='text-xl text-[#3A3A3A] text-center py-2 font-semibold'>{card.title}</h3>
             <p className='text-base text-[#3A3A3A] pt-3 text-center h-[100px]'>{card.description}</p>
         </div>
     )
@@ -57,7 +57,7 @@ const OpenBlock = () => {
     return (
         <div>
             <div className='flex flex-col justify-center items-center pt-8 px-4'>
-                <h1 className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center'>How To Open A <span className='text-gradient'> Blocked Account With Epicred?</span> </h1>
+                <h2 className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center'>How To Open A <span className='text-gradient'> Blocked Account With Epicred?</span> </h2>
                 <p className='lg:text-xl mxs:text-base text-sm lg:px-20 md:px-10 px-4'>The first step is to figure out if you need a blocked account. A blocked account may be necessary for the following group of people to prove German authorities that they can survive in the country for a minimum duration of 12 months </p>
                 <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-12 py-10'>
                     {cardData.map((card, index) => (
@@ -67,7 +67,7 @@ const OpenBlock = () => {
                             className='flex flex-col justify-center w-full max-w-xs h-[320px] border border-[#E6E6E6] p-3 items-center rounded-xl mx-auto'
                         >
                             <Image src={card.imageSrc} alt="" width={100} height={100} className='py-3' />
-                            <p className='text-xl text-[#3A3A3A] text-center py-2 font-semibold'>{card.title}</p>
+                            <h3 className='text-xl text-[#3A3A3A] text-center py-2 font-semibold'>{card.title}</h3>
                             <p className='text-base text-[#3A3A3A] pt-3 text-center h-[100px]'>{card.description}</p>
                         </div>
                     ))}
@@ -87,10 +87,10 @@ const OpenBlock = () => {
                 <p className='lg:text-xl mxs:text-base text-sm  md:px-10 px-4'>Follow these three easy steps today and open a Blocked Account hassle-free.</p>
             </div>
             <div className='px-4 mt-16'>
-                <h1 className='md:text-3xl mxs:text-2xl text-xl text-[#3A3A3A] py-4 font-bold text-center'>
+                <h2 className='md:text-3xl mxs:text-2xl text-xl text-[#3A3A3A] py-4 font-bold text-center'>
                     Documents Required For Opening a
                     <span className='text-gradient'> Blocked Account?</span>
-                </h1>
+                </h2>
                 <div className='lg:text-xl mxs:text-base text-sm lg:px-20  md:px-10 px-4'>
                     <p >Here is a list of the documents that are commonly required for opening a blocked account in Germany :</p>
                     <ul className='list-decimal list-inside space-y-5 mt-12 font-semibold lg:text-xl mxs:text-base text-sm'>
@@ -102,18 +102,18 @@ const OpenBlock = () => {
                     <p className='mt-6'>Our experts will guide you through the entire process.</p>
                 </div>
             </div>
-            <h1 className='md:text-3xl mxs:text-2xl text-xl text-[#3A3A3A] py-4 font-bold text-center mt-16'>
-                Documents Required For Opening a
+            <h2 className='md:text-3xl mxs:text-2xl text-xl text-[#3A3A3A] py-4 font-bold text-center mt-16'>
+            What Is The Required Amount For A  
                 <span className='text-gradient'> Blocked Account?</span>
-            </h1>
+            </h2>
             <p className='lg:text-xl mxs:text-base text-sm lg:px-20 md:px-10 px-4'>German authorities have established the required amount for opening a blocked account. For international students applying for a visa, the law mandates a deposit of €11,904. This amount is necessary to meet the visa requirements.
                 This is changed by authorities regularly according to inflation. The calculation of the amount refers to the estimated annual cost of living for students in Germany according to the Federal Training Assistance Act (BAföG).
                 The mentioned amount of €11,904 is only the minimum amount required for a Blocked Account. Students can add funds to their blocked accounts for future use.
             </p>
-            <h1 className='md:text-3xl mxs:text-2xl text-xl text-[#3A3A3A] py-4 font-bold text-center mt-16'>
+            <h2 className='md:text-3xl mxs:text-2xl text-xl text-[#3A3A3A] py-4 font-bold text-center mt-16'>
                 How Much Time Does It Take To Open A
                 <span className='text-gradient'> Blocked Account?</span>
-            </h1>
+            </h2>
             <p className='lg:text-xl mxs:text-base text-sm lg:px-20 md:px-10 px-4'>Opening a German Blocked Account is quite a swift process. Verification and opening of a Blocked Account can take anywhere between 1hour- 24 hours only. The blocked account application process may take anywhere from one to six weeks. To avoid delays, it's important to begin the application well in advance. After receiving confirmation from the bank, you can begin your German Visa Application.
             </p>
         </div>

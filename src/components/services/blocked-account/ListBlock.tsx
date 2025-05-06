@@ -61,10 +61,10 @@ const ListBlock = () => {
   return (
     <div>
        <div className="mt-10">
-       <h1 className='md:text-3xl mxs:text-2xl text-xl text-[#3A3A3A] py-4 font-bold text-center'>
+       <h2 className='md:text-3xl mxs:text-2xl text-xl text-[#3A3A3A] py-4 font-bold text-center'>
        List Of German 
  <span className='text-gradient'> Blocked Account Providers</span>
-</h1>
+</h2>
         <p  className='lg:text-xl mxs:text-base text-sm  lg:px-20 md:px-10 px-4 mt-6'>Compare the list of German blocked account providers to figure out who suits your needs the best: </p>
         <div className="overflow-auto px-10 mt-10">
           <TableContainer component={Paper}>

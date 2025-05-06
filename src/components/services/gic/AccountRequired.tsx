@@ -32,10 +32,10 @@ const cardData = [
 const AccountRequired = () => {
   return (
     <div className='flex flex-col justify-center items-center  '>
-      <h1 className='md:text-3xl mxs:text-2xl text-xl text-[#3A3A3A] py-4 font-bold text-center'>
+      <h2 className='md:text-3xl mxs:text-2xl text-xl text-[#3A3A3A] py-4 font-bold text-center'>
         Why is a
         <span className='text-gradient'> GIC Account Required?</span>
-      </h1>
+      </h2>
       <p className='text-[#3A3A3A] text-justify py-2 lg:text-xl mxs:text-base text-sm lg:px-20 md:px-10 px-4'>
         If you are an Indian student studying in Canada, you need to have a GIC account, particularly if you are a candidate for the Student Direct Stream (SDS) program. Let us understand why it is so necessary to have a GIC account: 
       </p>
@@ -49,7 +49,7 @@ const AccountRequired = () => {
           >
             <Image src={card.imgSrc} alt={card.title} width={100} height={100} />
             <div className='ml-4'>
-              <p className='text-[#E4A321] text-2xl font-bold'>{card.title}</p>
+              <h3 className='text-[#E4A321] text-2xl font-bold'>{card.title}</h3>
               <p className='text-[#8D8D8D] text-base py-4'>{card.description}</p>
             </div>
           </div>

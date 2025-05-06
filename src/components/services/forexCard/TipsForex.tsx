@@ -3,10 +3,10 @@ import React from 'react'
 const TipsForex = () => {
     return (
         <div className='flex flex-col justify-center items-center  lg:px-20 md:px-10 px-4 mt-10'>
-            <h1 className='mxs:text-2xl md:text-3xl text-xl text-[#3A3A3A] py-4 font-bold text-center'>
+            <h2 className='mxs:text-2xl md:text-3xl text-xl text-[#3A3A3A] py-4 font-bold text-center'>
                 Tips To Choose The Best
                 <span className='text-gradient'> Forex Card For Students</span>
-            </h1>
+            </h2>
             <p className='text-[#3A3A3A]  text-justify py-2 lg:text-xl mxs:text-base text-sm'>Money is your best buddy when you move to a new country, and a Forex card can be a lifesaver! It’s super important to pick the right Forex card that matches your needs. Here are some easy tips to help you choose the best one: </p>
             <ul className="list-decimal  space-y-5 lg:text-xl mxs:text-base text-sm mt-8 px-4">
                 <li>

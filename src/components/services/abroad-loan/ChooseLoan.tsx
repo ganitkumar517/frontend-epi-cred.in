@@ -18,9 +18,9 @@ interface ChooseProps {
 const ChooseLoan: React.FC<ChooseProps> = ({ cardData, heading, paragraph, highlight }) => {
   return (
     <div className='flex flex-col justify-center items-center pt-8 px-4 md:px-8  py-10'>
-      <h1 className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center'>
+      <div className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center'>
         {heading} <span className='text-gradient'>{highlight}</span>
-      </h1>
+      </div>
       <p className='text-base sm:text-lg md:text-xl text-[#3A3A3A] text-center px-6 sm:px-12 md:px-32'>
         {paragraph}
       </p>

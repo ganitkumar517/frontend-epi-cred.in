@@ -42,9 +42,9 @@ const WhyUs: React.FC<ChooseProps> = ({ processData, heading, highlight ,  descr
   ));
   return (
     <div className='flex flex-col justify-center items-center pt-8 px-4 lg:px-10'>
-      <h1 className='md:text-3xl mxs:text-2xl text-xl  text-[#3A3A3A] py-4 font-bold text-center'>
+      <div className='md:text-3xl mxs:text-2xl text-xl  text-[#3A3A3A] py-4 font-bold text-center'>
         {heading} <span className='text-gradient'>{highlight}</span>
-      </h1>
+      </div>
       <p className='text-[#3A3A3A]  text-center py-2 md:text-xl text-base'>{description1}</p>
       <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-20 py-10 cursor-default'>
         {processData.map((card, index) => (

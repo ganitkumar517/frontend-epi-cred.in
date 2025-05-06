@@ -107,11 +107,13 @@ const Results: React.FC<ResultsProps> = ({ emiResult, type }) => {
   const [isFormFilled, setIsFormFilled] = useState(false);
 
   useEffect(() => {
-
-    if (localStorage.getItem("leadForm")) {
-      setIsFormFilled(true)
+    const isLeadFormFilled = localStorage.getItem("leadForm");
+    const isLoggedIn = localStorage.getItem("token"); // or "isLoggedIn", depending on your implementation
+    if (isLeadFormFilled || isLoggedIn) {
+      setIsFormFilled(true);
     }
-  }, [localStorage.getItem("leadForm")])
+  }, []);
+  
 
   const [isDialogOpen, setDialogOpen] = React.useState(false);
 

@@ -10,6 +10,7 @@ import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
 import dummyData from './comparetable.json';
 import ClaimFormDialog from '../explore-more/ClaimFormDialog';
+import { useEffect } from 'react';
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
     [`&.${tableCellClasses.head}`]: {
@@ -33,6 +34,13 @@ const StyledTableRow = styled(TableRow)(({ theme }) => ({
 const CompareTable: React.FC = () => {
     const [isDialogOpen, setDialogOpen] = React.useState(false);
     const [isFormFilled, setIsFormFilled] = React.useState(false);
+
+    useEffect(() => {
+        const isLoggedIn = localStorage.getItem("token"); // or "isLoggedIn", depending on your implementation
+        if (isLoggedIn) {
+          setIsFormFilled(true);
+        }
+      }, []);
 
     const handleButtonClick = () => {
         setDialogOpen(true);

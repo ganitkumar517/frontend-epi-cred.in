@@ -62,7 +62,7 @@ export default function ImpactNumbers() {
                         sectionRef={sectionRef}
                     />
                     <div>
-                        <Image src={VectorImage} alt='globIcon' width={300} height={320} className='w-auto h-auto' />
+                        <Image src={VectorImage} alt='globIcon' width={300} height={320} className=' h-auto' />
                     </div>
                     <RatingSection
                         number={impactData[3].number}

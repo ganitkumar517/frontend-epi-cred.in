@@ -36,7 +36,7 @@ export default function DreamDestination() {
                 alt={`Education loan for ${country.name}`}
                 width={500}
                 height={500}
-                layout="responsive"
+                // layout="responsive"
             />
             <span className="h-12 bg-custom-blur absolute bottom-0 w-full rounded-b-[29px] lg:rounded-b-3xl xl:rounded-b-3xl text-center text-gray-300 py-2 pb-3 animate__animated animate__fadeInUp text-2xl lg:text-lg">
                 {country.name}

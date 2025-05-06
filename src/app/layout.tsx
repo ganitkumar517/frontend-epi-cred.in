@@ -57,7 +57,7 @@ export default function RootLayout({
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <link rel="preconnect" href="https://fonts.gstatic.com" />
-        <link rel="icon" href="/image/titleLogo.png" type="image/x-icon" />
+        <link rel="icon" href="/logo.ico" type="image/x-icon" />
         <Script id="meta-pixel" strategy="lazyOnload">
           {`
             !function(f,b,e,v,n,t,s)

@@ -96,9 +96,10 @@ export const blogApi = createApi({
         getOverviewDataById: builder.query({
             query: (params) => ({
                 method: "get",
-                url: "/blog/get-overview-data",
+                url: "/blog/get-overview-ById",
                 params,
             }),
+            
             transformResponse: (response: any) => response.data,
             providesTags: ['userOverView'],
         }),

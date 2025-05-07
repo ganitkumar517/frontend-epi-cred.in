@@ -336,7 +336,73 @@ const nextConfig = {
         source: "/country-page/education-loan-new-zealand",
         destination: "/abroad-education-loan/education-loan-new-zealand",
         permanent: true
+      },
+      {
+        source: "/scholarships/fulbright-program",
+        destination: "/scholarships/fulbright-scholarship",
+        permanent: true
+      },
+      {
+        source: "/scholarships/aga-khan-foundation-international-scholarship-programme",
+        destination: "/scholarships/aga-khan-foundation-scholarship",
+        permanent: true
+      },
+      {
+        source: "/scholarships/chevening-scholarships",
+        destination: "/scholarships/chevening-scholarship",
+        permanent: true
+      },
+      {
+        source: "/scholarships/patrick-malone-&-associates-scholarship",
+        destination: "/scholarships/patrick-malone-and-associates-scholarship",
+        permanent: true
+      },
+      {
+        source: "/bank/abroad-education-loan",
+        destination: "/abroad-education-loan",
+        permanent: true
+      },
+      {
+        source: "/scholarships/allan-&-nesta-ferguson-scholarships",
+        destination: "/scholarships/allan-and-nesta-ferguson-scholarships",
+        permanent: true
+      },
+      {
+        source: "/scholarships/chancellor’s-non-resident-award",
+        destination: "/scholarships/chancellor's-non-resident-award",
+        permanent: true
+      },
+      {
+        source: "/scholarships/chancellor’s-non-resident-award",
+        destination: "/scholarships/chancellor's-non-resident-award",
+        permanent: true
+      },
+      {
+        source: "/scholarships/dean’s-scholarship",
+        destination: "/scholarships/dean's-scholarship",
+        permanent: true
+      },
+      {
+        source: "/scholarships/master’s-academic-merit-scholarships",
+        destination: "/scholarships/master's-academic-merit-scholarships",
+        permanent: true
+      },
+      {
+        source: "/scholarships/penn-gse-dean’s-scholarships",
+        destination: "/scholarships/penn-gse-dean's-scholarships",
+        permanent: true
+      },
+      {
+        source: "/scholarships/scholarships-awards-&-military-benefits",
+        destination: "/scholarships/scholarships-awards-and-military-benefits",
+        permanent: true
+      },
+      {
+        source: "/scholarships/vice-chancellor’s-scholarships",
+        destination: "/scholarships/vice-chancellor's-scholarships",
+        permanent: true
       }
+
     ]
   },
   images: {

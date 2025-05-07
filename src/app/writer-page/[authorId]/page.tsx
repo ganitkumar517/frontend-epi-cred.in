@@ -9,9 +9,9 @@ import AllBlog from '@/components/author-page/AllBlog'
 import { useParams } from "next/navigation";
 
 const page = () => {
-  const { Id } = useParams();
+  const { authorId } = useParams();
   // Fetching job data using the query hook
-  const { data, isLoading, isError } = useGetOverviewDataByIdQuery({ overviewId: Id });
+  const { data, isLoading, isError } = useGetOverviewDataByIdQuery({ overviewSlug : authorId });
 
   return (
     <div>

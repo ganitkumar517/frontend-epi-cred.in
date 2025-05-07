@@ -92,7 +92,7 @@
   /* First tbody row: purple with white text */
   #blog-detail tbody tr:first-child {
     background-color: #640075;
-    color: white;
+    color: white  !important;
   }
   
   /* 2nd, 4th, 6th... rows after header: white */

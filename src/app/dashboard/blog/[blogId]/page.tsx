@@ -20,7 +20,8 @@ import dayjs from 'dayjs'
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import DescriptionIcon from '@mui/icons-material/Description';
 import VisibilityIcon from '@mui/icons-material/Visibility';
-import './style.css'
+import '@/app/blog/[blogId]/style.css'
+
 import NavBreadcrumbs from '@/app/blog/NavBreadCrumbs'
 import RelatedBlog from '@/app/blog/RelatedBlog'
 import XIcon from '@mui/icons-material/X';

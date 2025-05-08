@@ -99,8 +99,8 @@ const Eligibility = () => {
 
     ];
     return (
-        <div className='flex flex-col justify-center gap-7 xl:px-32 lg:px-12 mt-7'>
-            <h1 className='text-[#4479CE] md:text-3xl text-xl'>Eligibility and Requirements </h1>
+        <div className='flex flex-col justify-center gap-7 lg:px-8 px-2 mt-7'>
+            <h2 className='text-[#4479CE] md:text-3xl text-xl'>Eligibility and Requirements </h2>
             <h2 className='text-[#4479CE] md:text-2xl text-base'>How to Apply for a Student Loan for Studying Abroad? </h2>
             <ul className="list-disc list-inside md:text-base text-xs text-gray-700 space-y-1 mt-2 ">
                 <li className='font-bold'>Step 1: <span className='font-normal'>Research & Compare Loan Options</span></li>
@@ -111,7 +111,7 @@ const Eligibility = () => {
             <h2 className='text-[#4479CE] md:text-2xl text-base'>Documents required to apply for a study abroad loan</h2>
             <p className='md:text-base text-xs'>You will need to submit a range of documents when you apply for study abroad loan. Here, we have listed all the common documents you will have to be ready with when applying for the loan.  </p>
             <h2 className='text-[#4479CE] md:text-2xl text-base'>For applicants:</h2>
-            <div className="overflow-x-auto mt-6 xl:px-72">
+            <div className=" mt-6 xl:px-72">
                 <TableContainer component={Paper} className="min-w-[600px]">
                     <Table aria-label="document table">
                         <TableHead>
@@ -141,7 +141,7 @@ const Eligibility = () => {
                 </TableContainer>
             </div>
             <h2 className='text-[#4479CE] md:text-2xl text-base'>For Co - applicants:</h2>
-            <div className="overflow-x-auto mt-6 xl:px-72">
+            <div className=" mt-6 xl:px-72">
                 <TableContainer component={Paper} className="min-w-[600px]">
                     <Table aria-label="document table">
                         <TableHead>

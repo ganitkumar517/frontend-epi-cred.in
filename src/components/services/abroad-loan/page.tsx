@@ -21,6 +21,7 @@ import StudyAbroadTabs from './StudyAbroadTabs';
 import BankLenders from '@/components/ad-page/BankLenders';
 import CountryCard from './Country';
 import Advantage from './Advantage';
+import FaqPage from './Faq';
 
 interface FormValues {
   name: string;
@@ -89,7 +90,7 @@ const Page = () => {
           <History
             heading="Education Loan for Abroad Studies: "
             highlight=" A Complete Guide"
-            description1="We Compare, You Choose"
+            description1=""
             description2="Studying abroad is a dream for many students, but the expense could be a deterrent. That is why they utilize education loans to study abroad. This brings down the financial stress to a certain level. But nobody knows how to utilize education loans to study abroad. 
 
              So, in this blog, we are going to discuss in detail everything you should know about securing a study loan abroad. This will include the different types of loans available, eligibility criteria, the best banks that offer education loans, and the step-by-step application process. Adding to that, we will go through what are the documents you will be requiring in order to increase your chances of loan approval. "
@@ -104,7 +105,7 @@ const Page = () => {
             description2="These loans not only cover tuition fees but also living costs, health insurance, study materials, and travel. More so, it helps students build their financial independence and they focus more on their studies not stressing about working part-time to meet their living expenses. Many banks and NBFCs offer flexible repayment options that allow students to start repaying once they secure a job after graduation.  "
           />
           <Advantage/>
-          <div className='xl:px-24 md:px-12 px-3 mt-8'>
+          <div className='xl:px-24 md:px-12 px-3 mt-20'>
 
           <StudyAbroadTabs />
           </div>
@@ -119,7 +120,7 @@ const Page = () => {
             title="Abroad Loan!"
             isLoading={isLoading}
           />
-          <FAQ topic="services/abroad-loan" />
+          <FaqPage/>
         </div>
         <Footer />
       </Nav>

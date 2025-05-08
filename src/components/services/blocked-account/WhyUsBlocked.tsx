@@ -19,16 +19,6 @@ const WhyUsBlocked = () => {
       description: 'Our experienced team provides personalized guidance and support throughout the GIC application process.'
     },
     {
-      title: 'Indian-Focused',
-      imageSrc: Indian,
-      description: 'We understand the unique needs of Indian students and provide tailored services to meet those needs.'
-    },
-    {
-      title: 'Seamless Coordination',
-      imageSrc: Seamless,
-      description: 'Efficient handling of the entire process with Coracle, ensuring everything runs smoothly.'
-    },
-    {
       title: 'Transparent Process',
       imageSrc: Simplified,
       description: 'We ensure clear communication and provide regular updates at every stage of the process.'
@@ -43,11 +33,6 @@ const WhyUsBlocked = () => {
       imageSrc: Affordable,
       description: 'We offer the best pricing options for Indian students, ensuring affordability without compromising quality.'
     },
-    {
-      title: 'Reliable Support',
-      imageSrc: Trusted,
-      description: 'Our team is dedicated to providing reliable assistance at every step of the GIC application process.'
-    }
   ];
   return (
     <div>

@@ -7,12 +7,23 @@ import Nav from "@/components/common/Nav";
 import History from "../common/History";
 import FAQ from "@/components/home/FAQ";
 import ForexChoose from "./ForexChoose";
-import ForexTable from "./ForexTable";
+import OurServices from '../abroad-loan/OurServices';
+import BankLenders from '@/components/ad-page/BankLenders';
+import CountryCard from '../abroad-loan/Country';
 import Services from "../common/Services";
 import Footer from "@/components/common/Footer";
 import ServiceBanner from "@/components/common/ServiceBanner";
 import { useRouter } from "next/navigation";
 import ClaimFormDialog from "@/components/trending-page/ClaimFormDialog";
+import DifferentCard from "./DifferenceCard";
+import TypesForexCard from "./TypesForexCard";
+import AdvantagesForex from "./AdvantagesForex";
+import TipsForex from "./TipsForex";
+import Documents from "./Documents";
+import ApplyForexCard from "./ApplyForexCard";
+import BestForexCard from "./BestForexCard";
+import Review from "../common/Review";
+import FaqPage from "./Faq";
 
 interface FormValues {
   name: string;
@@ -86,13 +97,18 @@ const page = () => {
                   }
                 />
           <History
-            heading="Compare and Get the Best Forex Card for "
-            highlight="Study Abroad"
-            description1="Explore, Compare, and Choose the Perfect Forex Card for Your International Studies"
-            description2="If you are going to study in another country, you will need money to pay for things like food, books, and transportation. But using your Indian bank card in another country can be expensive because of extra fees. That's where a Forex Card helps! A Forex Card is a special card that lets you use Indian money in other countries. You can add money to it in India, and then use it when you're abroad, without paying high fees."
+            heading="Why is a"
+            highlight=" Student Forex Card?"
+            description1="You're probably already acquainted with debit and credit card fees for international transactions. Imagine if you had a debit card that worked just like your debit card when you got to your study-abroad destination. You had the privilege of making transactions internationally with no extra fees. This is what a student Forex card does by facilitating your finances while studying abroad."
+            description2="If we put this into simple words, a Forex card is basically a prepaid card loaded with a specific amount in various currencies. These cards are widely accepted at hotels, shops, restaurants, and as well as for cash withdrawals from ATMs abroad. One of the prime advantages of a student Forex card is its excellent security. Students usually have to deal with cash loss or maybe theft during their stay abroad. So if you have a Forex card, there is no reason to worry about it."
           />
+          <DifferentCard/>
+          <TypesForexCard/>
+          <AdvantagesForex/>
+          <BestForexCard/>
+          <TipsForex/>
+          <ApplyForexCard/>
           <ForexChoose />
-          <ForexTable />
           <Services
             handleSubmitToggle={(values: FormValues) =>
               handleSubmitToggle(values)
@@ -100,7 +116,13 @@ const page = () => {
             title="Forex Card!"
             isLoading={isLoading}
           />
-          {/* <FAQ topic="services/forex-card" /> */}
+          <Documents/>
+          <OurServices/>
+          <BankLenders/>
+          <CountryCard/>
+          <Review/>
+          <FaqPage/>
+
         </div>
         <Footer />
       </Nav>

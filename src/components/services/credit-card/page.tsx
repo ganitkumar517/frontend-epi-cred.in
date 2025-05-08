@@ -17,6 +17,11 @@ import { useRouter } from 'next/navigation';
 import ClaimFormDialog from '@/components/trending-page/ClaimFormDialog';
 import TypeCredit from './TypesCredit';
 import ChallengesCredit from './ChallengesCredit';
+import Description from './Description';
+import OurServices from '../abroad-loan/OurServices';
+import CountryCard from '../abroad-loan/Country';
+import FaqPage from './Faq';
+import Review from '../common/Review';
 
 interface FormValues {
     name: string;
@@ -69,7 +74,7 @@ const page = () => {
                                             button1Text="Check Eligibility"
                                             button2Text="Apply Now"
                                             rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
-                                             absoluteImageClassName="xl:w-[400px] xl:h-[400px] lg:w-[300px] lg:h-[200px] w-[200px] h-[150px] "
+                                             absoluteImageClassName="xl:w-[400px] xl:h-[300px] lg:w-[300px] lg:h-[200px] w-[200px] h-[150px] "
                                             rightImageSrc="/refer-earn/credit-card.png"
                                             absoluteImageSrc="/refer-earn/credit.png"
                                             absoluteImageWidth = {400}
@@ -86,21 +91,15 @@ const page = () => {
                                                               typeof window !== 'undefined' ? window.location.href : 'fallback-url'
                                                             }
                                                           />
-                    {/* <History
-                        heading="Indian Credit History to U.S."
-                        highlight="Credit Card"
-                        description1="Seamlessly Transition Your Credit Profile Across Borders"  
-                        description2="When you move to the U.S., you need a credit card to do many important things like renting a house, buying a car, getting a phone plan, or even getting a job. EpiCred, in partnership with Zolve, helps you use your Indian credit history to get a U.S. credit card with just few simple steps.Get a head start on your financial journey and build a strong U.S. credit score right from the beginning."
-                    /> */}
-                    {/* <CreditCardNeed /> */}
-                    {/* <CreditChoose />
-                    <Benefits /> */}
+                    <Description/>
                     <TypeCredit/>
                     <ChallengesCredit/>
                     <GetStarted />
                     <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Credit Card!" isLoading={isLoading} />
-                   
-                    <FAQ topic='services/credit-card' />
+                    <OurServices/>
+                    <CountryCard/>
+                    <Review/>
+                    <FaqPage/>
                 </div>
                 <Footer />
             </Nav>

@@ -14,21 +14,40 @@ export default function CountryCard() {
 
     // Country route mapping
     const countryRoutes: { [key: string]: string } = {
+        'Australia': 'https://epicred.in/services/abroad-education-loan/student-loan-australia',
         'Canada': 'https://epicred.in/services/abroad-education-loan/student-loan-canada',
+        'France': 'https://epicred.in/services/abroad-education-loan/student-loan-france',
         'Germany': 'https://epicred.in/services/abroad-education-loan/student-loan-germany',
+        'Ireland': 'https://epicred.in/services/abroad-education-loan/education-loan-for-ireland',
         'United kingdom': 'https://epicred.in/services/abroad-education-loan/student-loan-uk',
         'United States': 'https://epicred.in/services/abroad-education-loan/us-student-loans',
+        'New Zealand': 'https://epicred.in/services/abroad-education-loan/education-loan-new-zealand'
     };
 
     const countries = [
-       
+        {
+            "name": "Australia",
+            "image": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731410768/country-image/hbp8utu4ijevgm9qxdj4.svg"
+        },
         {
             "name": "Canada",
             "image": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731410770/country-image/bffw36jm3uc2g7zqgewu.svg"
         },
         {
+            "name": "France",
+            "image": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731410768/country-image/jimx9jnqrv9xw7qirbee.svg"
+        },
+        {
             "name": "Germany",
             "image": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731410771/country-image/llly8scgyogl2tvdkfs9.svg"
+        },
+        {
+            "name": "Ireland",
+            "image": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731410769/country-image/ws4lq8qtmfeha5hpaikg.svg"
+        },
+        {
+            "name": "New Zealand",
+            "image": "/country-image/New-zealand.svg"
         },
         {
             "name": "United kingdom",
@@ -51,7 +70,7 @@ export default function CountryCard() {
                 alt={`Education loan for ${country.name}`}
                 width={500}
                 height={500}
-                layout="responsive"
+                
             />
             <span className="h-12 bg-custom-blur absolute bottom-0 w-full rounded-b-[29px] lg:rounded-b-3xl xl:rounded-b-3xl text-center text-gray-300 py-2 pb-3 animate__animated animate__fadeInUp text-2xl lg:text-lg">
                 {country.name}
@@ -74,9 +93,9 @@ export default function CountryCard() {
     return (
         <div className="py-20 flex flex-col justify-center items-center">
             <div className="lg:mb-28 xl:mb-28 mb-10 text-center flex justify-center flex-col items-center">
-                <h2 className="text-[#3A3A3A] font-bold lg:text-4xl xl:text-4xl md:text-4xl text-2xl relative">
+                <h2 className=" font-bold lg:text-4xl xl:text-4xl md:text-4xl text-2xl relative">
                    Famous
-                    <h2 className="text-gradient ml-2 lg:inline xl:inline md:inline">Countries</h2>
+                    <h2 className="text-gradient ml-2 lg:inline xl:inline md:inline">Countries For Abroad Studies</h2>
                 </h2>
             </div>
             <div className="block lg:hidden w-full px-4">

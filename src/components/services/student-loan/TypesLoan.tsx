@@ -53,7 +53,7 @@ const TypesLoan = () => {
     <div>
 
     <div  className='flex flex-col justify-center items-center pt-8 px-4' >
-      <h1 className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center'>Types of <span className='text-gradient'> Student Loan</span> </h1>
+      <h2 className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center'>Types of <span className='text-gradient'> Student Loan</span> </h2>
       <p  className=' md:px-10 lg:text-base text-sm px-4 py-3' >There are two types of loans that you can choose to finance your education. Let’s understand these: </p>
       <div className="overflow-auto w-full px-4 lg:px-20 mt-10">
                       <TableContainer component={Paper}>
@@ -85,7 +85,7 @@ const TypesLoan = () => {
                     </div>
                     </div>
                     <div className='mt-16 flex flex-col justify-center items-center  px-4'>
-      <h1 className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center'>Secured Vs Unsecured   <span className='text-gradient'> Education Loan</span> </h1>
+      <h2 className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center'>Secured Vs Unsecured   <span className='text-gradient'> Education Loan</span> </h2>
       <p  className='lg:px-20 md:px-10 lg:text-base text-sm px-4 py-3' >Now, let’s understand the major differences between these. </p>
       <div className="overflow-auto w-full px-4 lg:px-20 mt-10">
                       <TableContainer component={Paper}>

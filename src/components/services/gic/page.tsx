@@ -22,6 +22,7 @@ import ChooseGic from './ChooseGic';
 import OurServices from '../abroad-loan/OurServices';
 import BankLenders from '@/components/ad-page/BankLenders';
 import CountryCard from '../abroad-loan/Country';
+import FaqPage from './Faq';
 
 interface FormValues {
     name: string;
@@ -111,7 +112,7 @@ const page = () => {
                     <BankLenders/>
                     <CountryCard/>
                     <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="GIC (Canada)!" isLoading={isLoading} />
-                    {/* <FAQ topic='services/gic' /> */}
+                    <FaqPage/>
                 </div>
                 <Footer />
             </Nav>

@@ -18,9 +18,9 @@ interface ChooseProps {
 const WhyUsFeatures: React.FC<ChooseProps> = ({ cardData, heading, paragraph, highlight }) => {
   return (
     <div className='flex flex-col justify-center items-center pt-8 px-4 md:px-8'>
-      <h1 className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center'>
+      <h2 className='md:text-3xl text-2xl  py-4 font-bold text-center'>
         {heading} <span className='text-gradient'>{highlight}</span>
-      </h1>
+      </h2>
       <p className='text-base md:text-xl text-[#3A3A3A] text-center px-4 md:px-36'>
         {paragraph}
       </p>
@@ -31,10 +31,10 @@ const WhyUsFeatures: React.FC<ChooseProps> = ({ cardData, heading, paragraph, hi
             className='flex flex-col justify-center items-center w-full md:w-[225px] h-[320px] border border-[#E6E6E6] p-4 md:p-1 rounded-xl transition-shadow duration-300 ease-in-out hover:shadow-[0_4px_32px_0px_#D5E3FA] border-grad-hover cursor-default hover:!rounded-xl '
           >
             <Image src={card.imageSrc} alt={card.title} width={100} height={100} />
-            <p className='text-base text-[#02347D] text-center py-4 font-semibold'>
+            <h3 className='text-base text-[#02347D] text-center py-4 font-semibold'>
               {card.title}
-            </p>
-            <p className='text-sm text-[#c605e7] h-16 text-justify px-2 '>
+            </h3>
+            <p className='text-sm text-gray-500 h-16 text-justify px-2 '>
               {card.description}
             </p>
           </div>

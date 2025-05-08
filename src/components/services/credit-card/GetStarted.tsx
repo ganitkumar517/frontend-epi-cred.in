@@ -51,7 +51,7 @@ const GetStarted = () => {
             className='flex flex-col justify-center w-full max-w-xs h border border-[#E6E6E6] p-6 items-center rounded-xl mx-auto'
         >
             <Image src={card.imageSrc} alt="" width={160} height={150} className='py-3' />
-            <p className='text-xl text-[#3A3A3A] text-center py-2 font-semibold'>{card.title}</p>
+            <h3 className='text-xl text-[#3A3A3A] text-center py-2 font-semibold'>{card.title}</h3>
             <p className='text-base text-[#3A3A3A] pt-3 text-center'>{card.description}</p>
         </div>
     )
@@ -69,17 +69,17 @@ const GetStarted = () => {
 
     return (
         <div className='flex flex-col justify-center items-center pt-8 px-4'>
-            <h1 className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center'>How to<span className='text-gradient'> Get Started?</span> </h1>
+            <h2 className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center'>How to<span className='text-gradient'> Get Started?</span> </h2>
             <p className='text-[#3A3A3A]  text-center py-2 md:text-xl text-base'>Your U.S. Credit Journey Begins Here in 6 Easy Steps</p>
             <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-12 py-10'>
                 {cardData.map((card, index) => (
                     <div
                         key={index}
                         style={{ backgroundColor: card.backgroundColor }}
-                        className='flex flex-col justify-center w-full max-w-xs h-[390px] border border-[#E6E6E6] p-6 items-center rounded-xl mx-auto'
+                        className='flex flex-col justify-center w-full max-w-xs border border-[#E6E6E6] p-6 items-center rounded-xl mx-auto'
                     >
                         <Image src={card.imageSrc} alt="" width={160} height={150} className='py-3' />
-                        <p className='text-xl text-[#3A3A3A] text-center py-2 font-semibold'>{card.title}</p>
+                        <h3 className='text-xl text-[#3A3A3A] text-center py-2 font-semibold'>{card.title}</h3>
                         <p className='text-base text-[#3A3A3A] pt-3 text-center'>{card.description}</p>
                     </div>
                 ))}

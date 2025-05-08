@@ -37,7 +37,7 @@ const CalculateEmi = () => {
      <div key={card.id} className="relative bg-white">
        <div className={`rounded-[32px] border z-10 relative ${card.id % 2 === 0 ? 'border-[#4479CE]' : 'border-[#DA00FF]'} w-[350px] h-[400px] flex justify-between items-center flex-col text-center pt-32 pb-11`}>
          <div className="flex flex-col gap-6">
-           <h5 className="font-bold text-2xl">{card.toolName}</h5>
+           <h3 className="font-bold text-2xl">{card.toolName}</h3>
            <span className="text-base mx-3">{card.description}</span>
          </div>
          <button
@@ -63,7 +63,7 @@ const CalculateEmi = () => {
        <div className='relative bg-white w-[275px] h-[300px] md:w-[350px] md:h-[300px] lg:w-[400px] lg:h-[350px]'>
          <div className={`rounded-[32px] border ${item.id % 2 === 0 ? "border-[#4479CE]" : "border-[#DA00FF]"} w-full h-full flex justify-between items-center flex-col text-center pt-28 pb-6`}>
            <div className='flex flex-col gap-4 sm:gap-6'>
-             <h5 className='font-bold text-base sm:text-xl lg:text-2xl'>{item.toolName}</h5>
+             <h3 className='font-bold text-base sm:text-xl lg:text-2xl'>{item.toolName}</h3>
              <span className='text-xs sm:text-sm lg:text-base mx-2 sm:mx-3'>{item.description}</span>
            </div>
            <button
@@ -85,9 +85,9 @@ const CalculateEmi = () => {
 
   return (
     <div className="flex flex-col justify-center items-center px-4">
-      <h1 className="md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center mt-10">
+      <h2 className="md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center mt-10">
         How To Calculate <span className="text-gradient">Education Loan EMI</span>
-      </h1>
+      </h2>
 
       <div className="space-y-4 lg:px-20 md:px-10 lg:text-base text-sm px-4  text-center w-[320px] mxs:w-full  ">
         <p className='text-justify'>

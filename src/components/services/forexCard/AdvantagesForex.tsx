@@ -45,7 +45,7 @@ const AdvantagesForex = () => {
             height={240}
             className="py-3"
           />
-          <p className="text-sm md:text-base text-[#777474] pt-4 text-center">
+          <p className="text-sm md:text-base text-[#777474] pt-4 text-center h-[250px]">
             {card.description}
           </p>
         </div>

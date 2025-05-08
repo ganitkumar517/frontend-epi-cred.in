@@ -152,8 +152,8 @@ const BestEducationLoan = () => {
 
   return (
     <div className='flex flex-col justify-center items-center pt-8 px-4'>
-      <h1 className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center'>Best Education <span className='text-gradient'>  Loan in 2025</span> </h1>
-      <h1 className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center mt-10'>Private Sector <span className='text-gradient'> Banks</span> </h1>
+      <h2 className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center'>Best Education <span className='text-gradient'>  Loan in 2025</span> </h2>
+      <h3 className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center mt-10'>Private Sector <span className='text-gradient'> Banks</span> </h3>
       <div className="overflow-auto w-full px-4 lg:px-20 mt-10">
       <TableContainer component={Paper}>
       <Table  sx={{ minWidth: 650 }} >
@@ -179,7 +179,7 @@ const BestEducationLoan = () => {
       </Table>
     </TableContainer>
       </div>
-      <h1 className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center mt-10'>Public Sector <span className='text-gradient'> Banks</span> </h1>
+      <h3 className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center mt-10'>Public Sector <span className='text-gradient'> Banks</span> </h3>
       <div className="overflow-auto w-full px-4 lg:px-20 mt-10">
       <TableContainer component={Paper}>
       <Table  sx={{ minWidth: 650 }} >
@@ -205,7 +205,7 @@ const BestEducationLoan = () => {
       </Table>
     </TableContainer>
       </div>
-      <h1 className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center mt-10'> <span className='text-gradient'>NBFCs</span> </h1>
+      <h3 className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center mt-10'> <span className='text-gradient'>NBFCs</span> </h3>
       <div className="overflow-auto w-full px-4 lg:px-20 mt-10">
       <TableContainer component={Paper}>
       <Table  sx={{ minWidth: 650 }} >

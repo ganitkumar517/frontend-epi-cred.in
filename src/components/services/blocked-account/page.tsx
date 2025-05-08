@@ -19,6 +19,9 @@ import ListBlock from './ListBlock';
 import ChooseBlock from './ChooseBlock';
 import EssentialBlock from './EssentialBlock';
 import OurServices from '../abroad-loan/OurServices';
+import BankLenders from '@/components/ad-page/BankLenders';
+import CountryCard from '../abroad-loan/Country';
+import FaqPage from './Faq';
 
 interface FormValues {
     name: string;
@@ -99,22 +102,17 @@ const page = () => {
                     />
                     </div>
                     <NeedBlock/>
-                    {/* <History
-                        heading="Why is a"
-                        highlight="blocked account required??"
-                        description1="Essential for Visa Approval and Living Expenses"
-                        description2="The primary purpose of a blocked account is to demonstrate to the foreign government that you have sufficient financial resources to support yourself during your studies. It helps to prevent students from becoming a financial burden on the host country. "
-                    /> */}
                     <OpenBlock/>
                     <EssentialBlock/>
                     <ActivateBlock/>
                     <ListBlock/>
                     <WhyUsBlocked />
                     <ChooseBlock/>
-                    {/* <StepBlocked /> */}
                     <OurServices/>
                     <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Block Account (Germany)!" isLoading={isLoading} />
-                    {/* <FAQ topic='services/blocked-account' /> */}
+                    <BankLenders/>
+                    <CountryCard/>
+                    <FaqPage/>
                 </div>
                 <Footer />
             </Nav>

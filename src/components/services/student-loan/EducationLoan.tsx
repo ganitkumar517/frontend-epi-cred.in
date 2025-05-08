@@ -49,7 +49,7 @@ const EducationLoan = () => {
                     className='flex flex-col justify-center w-full max-w-xs h-[390px] border border-[#E6E6E6] p-6 items-center rounded-xl mx-auto'
                 >
                     <Image src={card.imageSrc} alt="" width={160} height={140} className='py-3' />
-                    <p className='text-xl text-[#3A3A3A] text-center py-2 font-semibold'>{card.title}</p>
+                    <h3 className='text-xl text-[#3A3A3A] text-center py-2 font-semibold'>{card.title}</h3>
                     <p className='text-base text-[#3A3A3A] pt-3 text-center h-[200px]'>{card.description}</p>
                 </div>
             )
@@ -67,7 +67,7 @@ const EducationLoan = () => {
         
             return (
                 <div className='flex flex-col justify-center items-center pt-8 px-4'>
-                    <h1 className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center'>Explore Our <span className='text-gradient'> Education Loans</span> </h1>
+                    <h2 className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center'>Explore Our <span className='text-gradient'> Education Loans</span> </h2>
                     <p  className='lg:px-20 md:px-10 lg:text-base text-sm px-4' >College is expensive, and generally, it's not possible to pay for it in advance. Student loans are convenient in that they cover tuition, rent, and other fees so that a student can take classes without ever having to concern themselves with payments. Student loans not only cover the expense of study but also provide many benefits that make it worthwhile to apply for them. Let's examine the principal advantages.</p>
                     <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-12 py-10'>
                         {cardData.map((card, index) => (
@@ -77,7 +77,7 @@ const EducationLoan = () => {
                                 className='flex flex-col justify-center w-full max-w-xs  border border-[#E6E6E6] p-6 items-center rounded-xl mx-auto'
                             >
                                 <Image src={card.imageSrc} alt="" width={160} height={140} className='py-3' />
-                                <p className='text-xl text-[#3A3A3A] text-center py-2 font-semibold'>{card.title}</p>
+                                <h3 className='text-xl text-[#3A3A3A] text-center py-2 font-semibold'>{card.title}</h3>
                                 <p className='text-base text-[#3A3A3A] pt-3 text-justify h-[200px] '>{card.description}</p>
                             </div>
                         ))}

@@ -22,6 +22,8 @@ import TipsForex from "./TipsForex";
 import Documents from "./Documents";
 import ApplyForexCard from "./ApplyForexCard";
 import BestForexCard from "./BestForexCard";
+import Review from "../common/Review";
+import FaqPage from "./Faq";
 
 interface FormValues {
   name: string;
@@ -118,7 +120,9 @@ const page = () => {
           <OurServices/>
           <BankLenders/>
           <CountryCard/>
-          {/* <FAQ topic="services/forex-card" /> */}
+          <Review/>
+          <FaqPage/>
+
         </div>
         <Footer />
       </Nav>

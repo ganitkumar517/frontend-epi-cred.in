@@ -274,10 +274,10 @@ const Nav: React.FC<NavProps> = ({ children }) => {
             <div className="flex items-center gap-4 md:gap-16 lg:gap-16">
             {isLoggedIn ? (
         <button
-          className="shin bg-white border-gradient p-2 w-[160px] sm:w-[180px] rounded-lg font-bold hover:scale-105 transition-custom"
+          className="shin bg-white border-gradient sm:text-base xs:text-sm text-xs p-2  sm:w-[180px] rounded-lg font-bold hover:scale-105 transition-custom"
           onClick={handleClick}
         >
-          <div className="text-gradient">Go to Dashboard</div>
+          <div className="text-gradient">Dashboard</div>
         </button>
       ) : (
         <button

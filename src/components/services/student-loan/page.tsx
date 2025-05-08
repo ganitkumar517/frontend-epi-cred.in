@@ -43,7 +43,7 @@ const page = () => {
                                             button1Text="Check Eligibility"
                                             button2Text="Apply Now"
                                             rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
-                                             absoluteImageClassName="xl:w-[400px] xl:h-[400px] lg:w-[300px] lg:h-[200px] w-[200px] h-[150px] "
+                                             absoluteImageClassName="xl:w-[400px] xl:h-[350px] lg:w-[300px] lg:h-[200px] w-[200px] h-[150px] "
                                             rightImageSrc="/refer-earn/credit-card.png"
                                             absoluteImageSrc="/refer-earn/credit.png"
                                             absoluteImageWidth = {400}
@@ -55,7 +55,7 @@ const page = () => {
                                                             isShow={isDialogOpen}
                                                             onClose={handleFormClose}
                                                             prize="Credit-card"
-                                                            onClickName="Credit-card"
+                                                            onClickName="Education-loan"
                                                             leadBySource={
                                                               typeof window !== 'undefined' ? window.location.href : 'fallback-url'
                                                             }

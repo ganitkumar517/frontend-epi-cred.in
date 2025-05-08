@@ -47,9 +47,9 @@ const TypeProvider = () => {
         className='py-3'
       />
       <div className='text-center'>
-        <p className='text-base md:text-lg text-[#3A3A3A] py-2 font-bold'>
+        <h3 className='text-base md:text-lg text-[#3A3A3A] py-2 font-bold'>
           {card.title}
-        </p>
+        </h3>
         <p className='text-sm md:text-base text-[#3A3A3A] pt-3'>
           {card.description}
         </p>
@@ -69,10 +69,10 @@ const TypeProvider = () => {
   ));
   return (
     <div className='flex flex-col justify-center items-center pt-8 '>
-      <h1 className='text-3xl  text-[#3A3A3A] py-4 font-bold text-center'>
+      <h2 className='text-3xl  text-[#3A3A3A] py-4 font-bold text-center'>
         Types of 
         <span className='text-gradient'> Education Loan Providers</span>
-      </h1>
+      </h2>
       <p className='text-[#3A3A3A]  text-justify py-2 lg:px-20 md:px-10 lg:text-base text-sm px-4'>You will have three primary options to fund your education, whether abroad or in India. All three types of institutions provide education loans with different terms and conditions. Below is a visual introduction to the loan providers, which you may select from: </p>
       <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-20 py-10 cursor-default'>
         {cardData.map((card, index) => (
@@ -92,9 +92,9 @@ const TypeProvider = () => {
               className='py-3'
             />
             <div className='text-center'>
-              <p className='text-base md:text-lg text-[#3A3A3A] py-2 font-bold'>
+              <h3 className='text-base md:text-lg text-[#3A3A3A] py-2 font-bold'>
                 {card.title}
-              </p>
+              </h3>
               <p className='text-sm md:text-base text-[#3A3A3A] pt-3 text-justify h-[200px]'>
                 {card.description}
               </p>

@@ -12,51 +12,46 @@ import 'react-alice-carousel/lib/alice-carousel.css';
 const GetStarted = () => {
     const cardData = [
         {
-            title: 'Sign Up Online',
+            title: 'Reached Out to EpiCred',
             imageSrc: Step1,
-            description: 'Visit the EpiCred website and fill out the simple online form. It only takes about 5 minutes to complete.',
+            description: 'For an international student, the criteria for getting a credit card can vary and completely depend on the issuer. Our experts at EpiCred will help you understand what you exactly need to so that you can get a Credit card for the USA.',
             backgroundColor: '#E2E2FF',
         },
         {
-            title: 'Submit Your Details',
+            title: 'Submit Your Documents',
             imageSrc: Step2,
             description: 'Provide your basic information like your visa, passport, and Indian credit score—no need for a U.S. credit history or SSN.',
             backgroundColor: '#FFD6CE',
         },
         {
-            title: 'Get Personalized Card Options',
+            title: 'Choose the type of Card',
             imageSrc: Step3,
-            description: 'Zolve will show you the best personalised credit card options based on your Indian credit history.',
+            description: 'On the basis of your requirements, we will guide help you decide the best card for you.  Accordingly, choose from student credit cards, secured credit cards, or no annual fee ones.',
             backgroundColor: '#EBFDFF',
         },
         {
-            title: 'Choose Your Card',
+            title: 'Show Income Proof',
             imageSrc: Step4,
-            description: 'Pick the card that suits your needs, with benefits like high credit limits and cashback rewards.',
+            description: 'If you are working part-time, many banks will accept this as your income proof. In some cases, they may not validate it. In such a situation, you can make someone your co-signer, such as your parents. So, basically, the card will be in your name, and you will be using it. But, your co-signer will also be legally liable to repay if you are not able to.',
             backgroundColor: '#FFFBD8',
         },
         {
-            title: 'Get Approved',
+            title: 'Review Terms & Conditions',
             imageSrc: Step5,
-            description: 'Once approved, you’ll receive your card and can start using it right away, even before you leave for the U.S.',
+            description: 'Before signing for anything, go through all the terms and conditions. Do not forget to check for any charges or fees, limits, etc.',
             backgroundColor: '#FFE7F0',
         },
-        {
-            title: 'Start Earning Rewards',
-            imageSrc: Step6,
-            description: 'Use your Zolve card for purchases and start earning cashback and other rewards from Day 1.',
-            backgroundColor: '#F8FFE6',
-        }
+       
     ];
 
     const renderCard = (card: any, index: number) => (
         <div
             key={index}
             style={{ backgroundColor: card.backgroundColor }}
-            className='flex flex-col justify-center w-full max-w-xs h-[390px] border border-[#E6E6E6] p-6 items-center rounded-xl mx-auto'
+            className='flex flex-col justify-center w-full max-w-xs h border border-[#E6E6E6] p-6 items-center rounded-xl mx-auto'
         >
             <Image src={card.imageSrc} alt="" width={160} height={150} className='py-3' />
-            <p className='text-xl text-[#3A3A3A] text-center py-2 font-semibold'>{card.title}</p>
+            <h3 className='text-xl text-[#3A3A3A] text-center py-2 font-semibold'>{card.title}</h3>
             <p className='text-base text-[#3A3A3A] pt-3 text-center'>{card.description}</p>
         </div>
     )
@@ -74,17 +69,17 @@ const GetStarted = () => {
 
     return (
         <div className='flex flex-col justify-center items-center pt-8 px-4'>
-            <h1 className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center'>How to<span className='text-gradient'> Get Started?</span> </h1>
+            <h2 className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center'>How to<span className='text-gradient'> Get Started?</span> </h2>
             <p className='text-[#3A3A3A]  text-center py-2 md:text-xl text-base'>Your U.S. Credit Journey Begins Here in 6 Easy Steps</p>
             <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-12 py-10'>
                 {cardData.map((card, index) => (
                     <div
                         key={index}
                         style={{ backgroundColor: card.backgroundColor }}
-                        className='flex flex-col justify-center w-full max-w-xs h-[390px] border border-[#E6E6E6] p-6 items-center rounded-xl mx-auto'
+                        className='flex flex-col justify-center w-full max-w-xs border border-[#E6E6E6] p-6 items-center rounded-xl mx-auto'
                     >
                         <Image src={card.imageSrc} alt="" width={160} height={150} className='py-3' />
-                        <p className='text-xl text-[#3A3A3A] text-center py-2 font-semibold'>{card.title}</p>
+                        <h3 className='text-xl text-[#3A3A3A] text-center py-2 font-semibold'>{card.title}</h3>
                         <p className='text-base text-[#3A3A3A] pt-3 text-center'>{card.description}</p>
                     </div>
                 ))}

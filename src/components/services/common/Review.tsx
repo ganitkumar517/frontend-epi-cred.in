@@ -83,7 +83,7 @@ const Review = () => {
 
     return (
         <div className='flex flex-col justify-center items-center pt-8 px-4'>
-            <h1 className='text-3xl text-gradient py-4 font-bold text-center'>Reviews</h1>
+            <h2 className='text-3xl text-gradient py-4 font-bold text-center'>Reviews</h2>
             <p className='md:text-xl text-base text-[#3A3A3A]  text-center'>Hear from Our Satisfied Students Who Trusted EpiCred for Their  Needs</p>
             <div className="hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 pt-6">
                 {cardsData.map((card, index) => (

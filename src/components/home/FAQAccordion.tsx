@@ -17,14 +17,14 @@ interface FAQAccordion {
 }
 
 const FAQAccordion: React.FC<FAQAccordion> = ({ data }) => {
-  const [expanded, setExpanded] = React.useState<string | false>(false);
+  const [expanded, setExpanded] = React.useState<string | true>(true);
 
   const handleChange = (panel: string) => (event: React.SyntheticEvent, isExpanded: boolean) => {
-    setExpanded(isExpanded ? panel : false);
+    setExpanded(isExpanded ? panel : true);
   };
 
   React.useEffect(() => {
-    setExpanded(false);
+    setExpanded(true);
   }, [data]);
 
   return (

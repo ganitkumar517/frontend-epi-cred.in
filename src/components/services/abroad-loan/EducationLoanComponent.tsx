@@ -114,7 +114,7 @@ const EducationLoanComponent = () => {
   ];
 
   return (
-    <div className="md:p-6 p-2 max-w-4xl mx-auto">
+    <div className=" p-2 w-full lg:px-8">
       <H2 variant="h2">Loan Schemes Offered by Indian Banks for Studying Abroad</H2>
       <p className='md:text-base text-xs py-2'>
         Here is a list of the Indian Banks and the study abroad loan schemes offered by them:

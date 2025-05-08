@@ -106,14 +106,14 @@ const ChooseLoanAbroad = () => {
         cardData={cardData}
       />
 
-      <div className='flex flex-col  xl:px-32 lg:px-12 '>
+      <div className='flex flex-col   lg:px-8 '>
 
       {contentData.map((section, idx) => (
   <div key={idx} className="my-6">
     {section.heading && (
-      <h1 className="text-[#4479CE] md:text-2xl text-base mb-2 font-semibold">
+      <h2 className="text-[#4479CE] md:text-2xl text-base mb-2 font-semibold">
         {section.heading}
-      </h1>
+      </h2>
     )}
 
     {section.paragraph && (
@@ -131,9 +131,9 @@ const ChooseLoanAbroad = () => {
 ))}
 
       <div className="mt-10">
-        <h1 className="text-[#4479CE] md:text-2xl text-base mb-4 font-semibold">
+        <h2 className="text-[#4479CE] md:text-2xl text-base mb-4 font-semibold">
           Compare Popular Lenders:
-        </h1>
+        </h2>
         <div className="overflow-auto">
           <TableContainer component={Paper}>
             <Table sx={{ minWidth: 650 }} aria-label="loan comparison table">

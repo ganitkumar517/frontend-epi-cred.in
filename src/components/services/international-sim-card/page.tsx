@@ -13,6 +13,13 @@ import { useApplyServicesMutation } from '@/store/api/servicesApi';
 import toast from 'react-hot-toast';
 import ServiceBanner from '@/components/common/ServiceBanner';
 import ClaimFormDialog from '@/components/trending-page/ClaimFormDialog';
+import EveryInternational from './EveryInternational';
+import GetInternationalSim from './GetInternationalSim';
+import OurServices from '../abroad-loan/OurServices';
+import CountryCard from '../abroad-loan/Country';
+import FaqPage from './Faq';
+import SimLocal from './SimLocal';
+import SimCardComparison from './SimCardComparison';
 
 interface FormValues {
   name: string;
@@ -90,17 +97,21 @@ const page = () => {
              <div  ref={internationalSectionRef} className='mt-12'>
 
           <History
-            heading="Choose the Best SIM Card for Your "
-            highlight="Global Studies"
-            description1="Stay Connected Anywhere, Anytime with Student-Friendly Plans"
-            description2="Traveling abroad? Stay connected with our most affordable and reliable international SIM cards designed specifically for Indian students planning to study abroad. We offer a range of options to suit needs of every student. Enjoy seamless communication, internet access, and affordable rates across the globe through EpiCred."
+            heading="What Is "
+            highlight="An International SIM Card?"
+            description1=""
+            description2="An International SIM card allows international students abroad to switch between domestic and foreign numbers. This SIM Card lets you use your phone in over 150 countries while you avoid a hefty roaming fee. They typically offer affordable data, call minutes, and text messaging plans making it a perfect tool for students."
           />
              </div>
+             <EveryInternational/>
           <WhyUsSimCard />
-          <HowItWorks />
-          <OurPartners />
+          <GetInternationalSim/>
+          <SimCardComparison/>
+          <SimLocal/>
+          <OurServices/>
+          <CountryCard/>
           <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="International Sim Card!" isLoading={isLoading} />
-          <FAQ topic='services/international-sim-card' />
+          <FaqPage/>
         </div>
         <Footer />
       </Nav>

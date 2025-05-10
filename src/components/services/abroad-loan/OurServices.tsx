@@ -36,7 +36,7 @@ const OurServices = () => {
   };
   
   return (
-        <div className='flex flex-col justify-center items-center pt-8 px-4 md:px-8  py-10'>
+        <div className='flex flex-col justify-center items-center pt-16 px-4 md:px-8  py-10'>
         <div className='md:text-3xl text-2xl  py-4 font-bold text-center'>
           Our <span className='text-gradient'>Services</span>
         </div>

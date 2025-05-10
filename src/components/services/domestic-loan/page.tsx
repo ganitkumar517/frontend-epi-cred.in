@@ -1,6 +1,5 @@
 'use client'
 import React, { useState } from 'react'
-import Banner from './Banner';
 import Nav from '@/components/common/Nav';
 import Footer from '@/components/common/Footer';
 import History from '@/components/services/common/History';
@@ -15,6 +14,18 @@ import Services from '../common/Services';
 import ServiceBanner from '@/components/common/ServiceBanner';
 import { useRouter } from 'next/navigation';
 import ClaimFormDialog from '@/components/trending-page/ClaimFormDialog';
+import NeedLoan from './NeedLoan';
+import ExpensesCover from './ExpensesCover';
+import TypeLoan from './TypesLoan';
+import ComparisonLoan from './ComparisonLoan';
+import StudentLoanIndia from './StudentLoanIndia';
+import DocumentStudent from './DocumentStudent';
+import ImportantTerm from './ImportantTerms';
+import BestEducationLoan from './BestEducationLoan';
+import CountryCard from '../abroad-loan/Country';
+import BankLenders from '@/components/ad-page/BankLenders';
+import OurServices from '../abroad-loan/OurServices';
+import FaqPage from './Faq';
 
 interface FormValues {
   name: string;
@@ -86,17 +97,32 @@ const page = () => {
         }
       />
           <History
-            heading="What We  "
-            highlight="Do?"
-            description1="Bringing Global Education Within Reach"
-            description2="At Epicred, we are committed to helping students finance their education in India through our comprehensive marketplace for Domestic Education Loans. With multiple options available, you can find the perfect loan to cover your tuition, living expenses, and other educational costs. "
+            heading="  "
+            highlight=""
+            description1=""
+            description2="The cost of education is increasing rapidly, and if you want to pursue higher education, you will have to spend a lot. This is why most of the students take education loans to ease the burden. Most aspiring students in India take out loans to fulfill their academic ambitions. If you are also an aspiring student looking to take a loan in India, there are many things that need to be considered. In this blog, I am going to talk about everything you need to know about taking an education loan in India.   "
           />
+          <NeedLoan/>
+          <ExpensesCover/>
+          <TypeLoan/>
+          <ComparisonLoan/>
+          <StudentLoanIndia/>
+          <DocumentStudent/>
+
+          <History
+            heading=" Who Is A   "
+            highlight="Co-applicant?"
+            description1=""
+            description2="Let’s break this down in simple words. A co-applicant, in the context of an education loan, is an individual who signs the loan document along with the main borrower, most commonly the student. He or she is responsible jointly for loan repayment and is bound legally to repay the loan in case the main borrower defaults."
+          />
+          <ImportantTerm/>
+          <BestEducationLoan/>
           <WhyChooseDomestic />
-          <FeaturesDomesticLoan />
-          <HowToFind />
-          <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Domestic Education Loan!" isLoading={isLoading} />
-          <FAQ topic='services/domestic-loan' />
+          <BankLenders/>
+          <OurServices/>
+          <CountryCard/>
           <ReadyApply />
+          <FaqPage/>
         </div>
         <Footer />
       </Nav>

@@ -24,6 +24,7 @@ import ApplyForexCard from "./ApplyForexCard";
 import BestForexCard from "./BestForexCard";
 import Review from "../common/Review";
 import FaqPage from "./Faq";
+import ReviewForex from "./ReviewForex";
 
 interface FormValues {
   name: string;
@@ -120,7 +121,7 @@ const page = () => {
           <OurServices/>
           <BankLenders/>
           <CountryCard/>
-          <Review/>
+          <ReviewForex/>
           <FaqPage/>
 
         </div>

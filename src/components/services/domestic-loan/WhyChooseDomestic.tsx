@@ -8,27 +8,33 @@ import WhyUsFeatures from '../common/WhyUsFeatures';
 const cardData = [
     {
       id: 'panel1',
-      title: 'Wide Selection of Lenders',
+      title: 'Research And Choose A Lender',
       imageSrc: Selection, 
-      description: 'Access a diverse range of loan options from top banks and financial institutions all in one place.'
+      description: 'Compare interest rates, eligibility, and terms from various banks and NBFCs.'
     },
     {
       id: 'panel2',
-      title: 'Competitive Rates',
+      title: 'Check Eligibility',
       imageSrc: Competetive, 
-      description: 'Benefit from attractive interest rates and favorable terms designed to fit your financial needs.'
+      description: 'Ensure you meet criteria (Indian citizen, age, academic qualification, and admission to a recognized institution.'
     },
     {
       id: 'panel3',
-      title: 'Streamlined Process',
+      title: 'Fill The Application',
       imageSrc: Simplified, 
-      description: 'Our user-friendly platform simplifies the application process, making it easier for you to secure funding quickly.'
+      description: 'Obtain and complete the application form online or at the bank branch.'
     },
     {
       id: 'panel4',
-      title: 'Expert Guidance',
+      title: 'Necessary Documents',
       imageSrc: Expert, 
-      description: 'Our team of experts is here to assist you in navigating your loan options and understanding the terms.'
+      description: 'Obtain and complete the application form online or at the bank branch.'
+    },
+    {
+      id: 'panel4',
+      title: 'Loan Disbursement',
+      imageSrc: Expert, 
+      description: 'Wait for loan approval after document verification; a co-borrower/ guarant or is usually required '
     }
   ];
 
@@ -36,9 +42,9 @@ const WhyChooseDomestic = () => {
   return (
     <div>
       <WhyUsFeatures 
-        heading="Why Choose Epicred for  " 
-        highlight="Domestic Education Loans?"
-        paragraph="Empowering Your Education, Right Here at Home"
+        heading="How To Apply For An  " 
+        highlight="Education Loan In India"
+        paragraph="Here’s how to apply for an education loan in India: "
         cardData={cardData} 
       />
     </div>

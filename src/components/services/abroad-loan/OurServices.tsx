@@ -10,9 +10,9 @@ import { useRouter } from 'next/navigation';
 
 const cardData = [
   {
-    title: 'Forex Card',
+    title: 'Travel Insurance',
     imageSrc: Hidden,
-    description: 'Full transparency on fees, interest rates, and loan terms.'
+    description: 'Insure your travel journey with Insurance with minimum charges'
   },
   {
     title: 'Abroad Education Loan',

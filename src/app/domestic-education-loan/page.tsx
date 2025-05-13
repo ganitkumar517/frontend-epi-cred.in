@@ -19,7 +19,7 @@ export const metadata: Metadata = {
         ],
     },
     alternates: {
-        canonical: "https://epicred.in/services/domestic-education-loan",
+        canonical: "https://epicred.in/domestic-education-loan",
     },
 };
 

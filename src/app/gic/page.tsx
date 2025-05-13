@@ -19,7 +19,7 @@ export const metadata: Metadata = {
         ],
     },
     alternates: {
-        canonical: "https://epicred.in/services/gic",
+        canonical: "https://epicred.in/gic",
     },
 };
 

@@ -19,7 +19,7 @@ export const metadata: Metadata = {
         ],
     },
     alternates: {
-        canonical: "https://epicred.in/services/health-insurance",
+        canonical: "https://epicred.in/health-insurance",
     },
 };
 

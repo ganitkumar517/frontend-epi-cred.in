@@ -28,7 +28,7 @@ const WhyUsFeatures: React.FC<ChooseProps> = ({ cardData, heading, paragraph, hi
         {cardData.map((card, index) => (
           <div
             key={index}
-            className='flex flex-col justify-center items-center w-full md:w-[225px]  border border-[#E6E6E6] p-4 md:p-1 rounded-xl transition-shadow duration-300 ease-in-out hover:shadow-[0_4px_32px_0px_#D5E3FA] border-grad-hover cursor-default hover:!rounded-xl '
+            className='flex flex-col justify-center items-center w-full md:w-[300px]  border border-[#E6E6E6] p-4 md:p-1 rounded-xl transition-shadow duration-300 ease-in-out hover:shadow-[0_4px_32px_0px_#D5E3FA] border-grad-hover cursor-default hover:!rounded-xl '
           >
             <Image src={card.imageSrc} alt={card.title} width={100} height={100} />
             <h3 className='text-base text-[#02347D] text-center py-4 font-semibold'>

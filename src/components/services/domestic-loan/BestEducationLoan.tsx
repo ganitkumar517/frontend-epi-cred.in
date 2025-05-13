@@ -117,7 +117,7 @@ const BestEducationLoan = () => {
   return (
     <div className='flex flex-col justify-center items-center pt-8 px-4'>
       <h2 className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center'>Best Education <span className='text-gradient'>  Loan in 2025</span> </h2>
-      <p className='lg:text-xl md:text-base text-sm py-8 px-4 md:px-10 lg:px-20'>When it comes to taking a loan for higher studies in India, there are some popular and reliable lenders that have helped many students. In the sections below I have discussed the best from each category. </p>
+      <p className='lg:text-xl md:text-base text-sm py-8 px-4 md:px-10 lg:px-20 font-light'>When it comes to taking a loan for higher studies in India, there are some popular and reliable lenders that have helped many students. In the sections below I have discussed the best from each category. </p>
       <h3 className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center mt-10'>Private Sector <span className='text-gradient'> Banks</span> </h3>
       <div className="overflow-auto w-full px-4 lg:px-20 mt-10">
       <TableContainer component={Paper}>

@@ -8,7 +8,7 @@ const Documents = () => {
             <h2 className='text-2xl  md:text-3xl  font-bold text-center'>
             Documents required For   <span className='text-gradient'> Education Loan Refinancing</span>
       </h2>
-      <div className="flex flex-col gap-10 xl:px-24 px-4 mt-10">
+      <div className="flex flex-col gap-10 xl:px-24 px-4 mt-10 font-light">
   <p className="md:text-base lg:text-xl text-sm">
     Listed are the required documents students need to provide for refinancing their education loans: 
   </p>

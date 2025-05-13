@@ -33,7 +33,7 @@ const GetInternationalSim = () => {
       </h2>
 
       <div className="flex flex-col gap-10 xl:px-24 px-4 mt-10">
-        <p className='md:text-base lg:text-xl text-sm'>If you are struggling with the huge financial burden of a study loan here are a couple of listed benefits you can avail of by refinancing your education loan:</p>
+        <p className='md:text-base lg:text-xl text-sm font-light'>If you are struggling with the huge financial burden of a study loan here are a couple of listed benefits you can avail of by refinancing your education loan:</p>
         {loanTypes.map((item, index) => (
           <div key={index} className="flex items-start gap-4">
             <SendIcon className="text-[#1F3F77] mt-1" />

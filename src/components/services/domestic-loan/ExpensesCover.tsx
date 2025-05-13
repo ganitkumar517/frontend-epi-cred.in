@@ -101,7 +101,7 @@ const ExpensesCover = () => {
                     mouseTracking={true}
                 />
             </div>
-            <p className='lg:text-xl md:text-base text-sm py-8 px-4 md:px-10 lg:px-20'>Please note that different loan options have different expenses covered. Not all education loans will cover all the expenses in one. Some cover only the tuition fees and some mix of it. It is wise to take the loan that meets your requirements. </p>
+            <p className='lg:text-xl md:text-base text-sm py-8 px-4 md:px-10 lg:px-20 font-light'>Please note that different loan options have different expenses covered. Not all education loans will cover all the expenses in one. Some cover only the tuition fees and some mix of it. It is wise to take the loan that meets your requirements. </p>
         </div>
     );
 }

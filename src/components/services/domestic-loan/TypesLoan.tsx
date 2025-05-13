@@ -25,7 +25,7 @@ const TypeLoan = () => {
         Type Of 
         <span className='text-gradient'>  Education Loan</span>
       </h2>
-       <p className='lg:text-xl md:text-base text-sm py-8 px-4 md:px-10 lg:px-20'>Education loans are divided into two main categories: </p>
+       <p className='lg:text-xl md:text-base text-sm py-8 px-4 md:px-10 lg:px-20 font-light'>Education loans are divided into two main categories: </p>
       <div className='flex flex-col lg:flex-row justify-center items-center xl:gap-28 gap-12 mt-6'>
         {/* Domestic Loan Card */}
         <div className='flex flex-col justify-center items-center gap-4 md:p-3 border p-4 border-[#969696] w-full md:w-[450px] rounded-2xl '>

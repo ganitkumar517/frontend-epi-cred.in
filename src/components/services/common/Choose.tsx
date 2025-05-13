@@ -45,7 +45,7 @@ const Choose: React.FC<ChooseProps> = ({ cardData, heading, paragraph, highlight
       <div className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center'>
         {heading} <span className='text-gradient'>{highlight}</span>
       </div>
-      <p className='md:text-xl text-base text-[#3A3A3A] px-4 md:px-10 lg:px-36 text-justify'>{paragraph}</p>
+      <p className='md:text-xl text-base text-[#3A3A3A] px-4 md:px-10 lg:px-36 text-justify font-light'>{paragraph}</p>
 
       {/* Adjust the grid layout based on screen size */}
       <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 py-10 cursor-default'>

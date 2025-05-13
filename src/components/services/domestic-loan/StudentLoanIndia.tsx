@@ -21,7 +21,7 @@ const StudentLoanIndia = () => {
       </h2>
 
       <div className="flex flex-col gap-10 xl:px-24 px-4 mt-10">
-        <p className='md:text-base lg:text-xl text-sm'>As an Indian student trying to get financial assistance, you will come across two types of lenders for your loan.</p>
+        <p className='md:text-base lg:text-xl text-sm font-light'>As an Indian student trying to get financial assistance, you will come across two types of lenders for your loan.</p>
 
         {loanTypes.map((item, index) => (
           <div key={index} className="flex items-start gap-4">

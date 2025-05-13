@@ -71,7 +71,7 @@ const DocumentStudent = () => {
     <div>
      <h2 className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center mt-10'> Documents Required For An  <span className='text-gradient'> Student Loan in India</span> </h2>
      <div className="overflow-auto w-full px-4 lg:px-20 mt-3">
-    <p className='lg:text-xl md:text-base text-sm py-8'>You will need a long list of documents to get your education loan approved. The table below has the list of documents required to take an education loan in India for both applicants and co-applicants: </p>
+    <p className='lg:text-xl md:text-base text-sm py-8 font-light' >You will need a long list of documents to get your education loan approved. The table below has the list of documents required to take an education loan in India for both applicants and co-applicants: </p>
     <TableContainer component={Paper}>
       <Table sx={{ minWidth: 750 }}>
         <TableHead sx={{ backgroundColor: '#640075' }}>

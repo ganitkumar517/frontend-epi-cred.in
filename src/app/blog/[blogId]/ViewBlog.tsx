@@ -162,7 +162,8 @@ const ViewBlog = () => {
                                         <ContentCopy width={24} height={24} className='cursor-pointer' onClick={handleCopyClick} />
                                     </div>
                                     <p className=" text-[#3A3A3A] font-bold text-2xl mb-7">TABLE OF CONTENT</p>
-                                    <div className="toc"></div> {/* TOC will be generated here */}
+                                    <div className="toc"></div> 
+{/* TOC will be generated here */}
 
                                 </div>
                                 <div className="p-4 w-full">
@@ -194,7 +195,9 @@ const ViewBlog = () => {
                                             dangerouslySetInnerHTML={{ __html: contentWithIds }}
                                         />
                                     }
+
                                 </div>
+                                
                             </div>
                             <div className="hidden xl:block max-w-xs p-4 h-screen sticky overflow-y-scroll top-14 pb-14  w-1/4">
                                 <div className='py-3'>
@@ -323,12 +326,12 @@ const ViewBlog = () => {
                                 </div>
                             </div>
                         </div>
-                        <div className='mt-10'>
-
-                            <RelatedBlog blogTopic={blog?.topic} />
-                        </div>
+                        <div className='mt-10 md:pl-64  '>
+                     <RelatedBlog blogTopic={blog?.topic} />
+                </div>
                     </div>
                 </div>
+
                 <Footer />
             </Nav>
         </>

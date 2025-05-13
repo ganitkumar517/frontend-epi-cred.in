@@ -29,7 +29,7 @@ const Types = () => {
       </h2>
 
       <div className="flex flex-col gap-10 xl:px-24 px-4 mt-10">
-        <p className='md:text-base lg:text-xl text-sm'>There are four types of study loan transfers.  </p>
+        <p className='md:text-base lg:text-xl text-sm font-light'>There are four types of study loan transfers.  </p>
 
         {loanTypes.map((item, index) => (
           <div key={index} className="flex items-start gap-4">

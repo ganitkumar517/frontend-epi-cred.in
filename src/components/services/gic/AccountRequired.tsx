@@ -45,7 +45,7 @@ const AccountRequired = () => {
         {cardData.map((card, index) => (
           <div
             key={index}
-            className='flex xl:flex-row flex-col justify-between gap-3 items-center w-[90%] max-w-[600px]  border border-[#E6E6E6] p-6 rounded-[40px]  border-gradient-hover hover:!rounded-[40px] shadow-sm'
+            className='flex xl:flex-row flex-col justify-between gap-3 items-center w-[90%] max-w-[600px]  border border-[#E6E6E6] p-6 rounded-[40px]  border-grad-hover hover:!rounded-[40px] shadow-sm'
           >
             <Image src={card.imgSrc} alt={card.title} width={100} height={100} />
             <div className='ml-4'>

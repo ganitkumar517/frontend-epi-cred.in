@@ -1,22 +1,21 @@
 'use client'
 import React, { useRef, useState } from 'react'
-import Banner from '../../../components/common/Banner';
 import Nav from '@/components/common/Nav';
 import History from '../common/History';
-import InsuranceComparisonTable from './InsuranceComparisonTable';
 import Services from '../common/Services';
-import FAQ from '@/components/home/FAQ';
 import Footer from '@/components/common/Footer';
 import Compare from './Compare';
 import { useApplyServicesMutation } from '@/store/api/servicesApi';
 import toast from 'react-hot-toast';
 import ServiceBanner from '@/components/common/ServiceBanner';
 import ClaimFormDialog from '@/components/trending-page/ClaimFormDialog';
-import InsuranceCards from './InsuranceCards';
 import CountriesHealth from './CountriesHealth';
 import StudentsNeed from './StudentsNeed';
 import FaqPage from './Faq';
 import HealthInsureChoose from './HealthInsureChoose';
+import HealthService from './HealthService';
+import ExpenseInsurance from './ExpenseInsurance';
+
 
 interface FormValues {
     name: string;
@@ -55,6 +54,10 @@ const page = () => {
                 })
             })
     }
+
+
+    
+
     return (
         <div>
             <Nav>
@@ -100,8 +103,10 @@ const page = () => {
                         description2="A comprehensive health insurance plan is the first step towards safeguarding your well-being in a foreign country. It provides financial protection against unexpected medical costs when students are studying abroad. Think of it like a membership where you pay a premium fee (a fixed amount) to the lender and they provide you with a financial safety net  "
                     />
                     <StudentsNeed/>
+                    <ExpenseInsurance/>
                     <HealthInsureChoose/>
 
+                    <HealthService/>
                    <FaqPage/>
                     <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Health Insurance!" isLoading={isLoading} />
                 </div>

@@ -68,7 +68,7 @@ export default function page() {
                          button2Text="Apply Now"
                          rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
                           absoluteImageClassName="xl:w-[650px] xl:h-[350px] lg:w-[400px] lg:h-[300px] w-[200px] h-[150px] "
-                         rightImageSrc="/refer-earn/banl-account.png"
+                         rightImageSrc="/refer-earn/bank-account.png"
                          absoluteImageSrc="/refer-earn/city.png"
                          onButton1Click={() => {
                             internationalSectionRef.current?.scrollIntoView({ behavior: 'smooth' });

@@ -97,19 +97,8 @@ const SimCardComparison = () => {
       </h2>
 
       {/* Grid view for desktop */}
-      <div className="hidden md:grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className=" grid grid-cols-1 md:grid-cols-3 gap-6">
         {simCards.map((card) => renderCard(card))}
-      </div>
-
-      {/* Carousel for mobile */}
-      <div className="block md:hidden">
-        <AliceCarousel
-          mouseTracking
-          items={simCards.map((card) => renderCard(card))}
-          responsive={responsive}
-          disableDotsControls={false}
-          disableButtonsControls={true}
-        />
       </div>
     </div>
   );

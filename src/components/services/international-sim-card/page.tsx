@@ -103,11 +103,12 @@ const page = () => {
             description2="An International SIM card allows international students abroad to switch between domestic and foreign numbers. This SIM Card lets you use your phone in over 150 countries while you avoid a hefty roaming fee. They typically offer affordable data, call minutes, and text messaging plans making it a perfect tool for students."
           />
              </div>
+             <SimCardComparison/>
+             <SimLocal/>
              <EveryInternational/>
           <WhyUsSimCard />
           <GetInternationalSim/>
-          <SimCardComparison/>
-          <SimLocal/>
+
           <OurServices/>
           <CountryCard/>
           <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="International Sim Card!" isLoading={isLoading} />

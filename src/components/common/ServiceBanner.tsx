@@ -40,6 +40,7 @@ const ServiceBanner: React.FC<ServiceBannerProps> = ({
   rightImageClassName,
   absoluteImageClassName
 }) => {
+  
   return (
     <div className="xl:h-[430px] h-[300px] relative ">
       {/* Grid Overlay */}

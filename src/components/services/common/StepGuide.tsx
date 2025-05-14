@@ -14,9 +14,10 @@ interface ChooseProps {
   heading: string;
   highlight: string;
   description1: string;
+  description2?: string;
 }
 
-const StepGuide: React.FC<ChooseProps> = ({ cardData, heading, highlight , description1}) => {
+const StepGuide: React.FC<ChooseProps> = ({ cardData, heading, highlight , description1, description2}) => {
   const renderCard = (card: any, index: number) => (
     <div
       key={index}

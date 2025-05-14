@@ -19,7 +19,7 @@ export const metadata: Metadata = {
         ],
     },
     alternates: {
-        canonical: "https://epicred.in/services/credit-card",
+        canonical: "https://epicred.in/credit-card",
     },
 };
 

@@ -401,7 +401,69 @@ const nextConfig = {
         source: "/scholarships/vice-chancellor’s-scholarships",
         destination: "/scholarships/vice-chancellor's-scholarships",
         permanent: true
+      },
+      {
+        source: "/services/forex-card",
+        destination: "/forex-card",
+        permanent: true
+      },
+      {
+        source: "/services/abroad-education-loan",
+        destination: "/abroad-education-loan",
+        permanent: true
+      },
+      {
+        source: "/services/domestic-education-loan",
+        destination: "/domestic-education-loan",
+        permanent: true
+      },
+      {
+        source: "/services/travel-insurance",
+        destination: "/travel-insurance",
+        permanent: true
+      },
+      {
+        source: "/services/sim-card",
+        destination: "/sim-card",
+        permanent: true
+      },
+      {
+        source: "/services/credit-card",
+        destination: "/credit-card",
+        permanent: true
+      },
+      {
+        source: "/services/health-insurance",
+        destination: "/health-insurance",
+        permanent: true
+      },
+      {
+        source: "/services/refinancing",
+        destination: "/refinancing",
+        permanent: true
+      },
+      {
+        source: "/services/gic",
+        destination: "/gic",
+        permanent: true
+      },
+      {
+        source: "/services/block-account",
+        destination: "/block-account",
+        permanent: true
+      },
+      {
+        source: "/services/bank-account",
+        destination: "/bank-account",
+        permanent: true
+      },
+      {
+        source: "/emi-calculator",
+        destination: "/education-loan-emi-calculator",
+        permanent: true
       }
+
+      
 
     ]
   },

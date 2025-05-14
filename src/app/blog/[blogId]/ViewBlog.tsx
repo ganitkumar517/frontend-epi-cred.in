@@ -24,6 +24,7 @@ import VisibilityIcon from '@mui/icons-material/Visibility';
 import './style.css'
 import { parse } from "node-html-parser";
 import XIcon from '@mui/icons-material/X';
+import Head from 'next/head'; // Import next/head
 
 const tools = [
     'Cost of living abroad',
@@ -42,7 +43,6 @@ interface ShareUrls {
     whatsapp: string;
     twitter: string;
 }
-
 
 const ViewBlog = () => {
     const { blogId } = useParams()
@@ -77,10 +77,10 @@ const ViewBlog = () => {
                         tocSelector: '.toc',
                         contentSelector: '.blog-content',
                         headingSelector: 'h1, h2, h3, h4 ,h5, h6',
-                        headingsOffset: 20, // Adjust this to better detect sections
-                        scrollSmoothOffset: -130, // Adjust this for correct alignment when scrolling
-                        activeLinkClass: 'is-active-link', // Ensure this class is correctly applied
-                        throttleTimeout: 100, // Reduce throttling for more responsive updates
+                        headingsOffset: 20,
+                        scrollSmoothOffset: -130,
+                        activeLinkClass: 'is-active-link',
+                        throttleTimeout: 100,
                     });
 
                     setTimeout(() => {
@@ -91,13 +91,12 @@ const ViewBlog = () => {
                 });
             };
 
-            // Reinitialize tocbot only when content changes
             initializeTocbot();
         }
 
-        // Clean up the previous instance when content changes
         return () => tocbot.destroy();
     }, [contentWithIds]);
+
     const [showMore, setShowMore] = useState(false)
     const toolsToShow = showMore ? tools : tools.slice(0, 4)
     const currentUrl =
@@ -113,7 +112,6 @@ const ViewBlog = () => {
     const handleShareClick = (platform: keyof ShareUrls) => {
         const shareUrl = shareUrls[platform];
         if (shareUrl) {
-            // Open the appropriate share URL in a new tab
             window.open(shareUrl, "_blank");
         } else {
             console.warn(`Share URL not found for platform: ${platform}`);
@@ -127,9 +125,17 @@ const ViewBlog = () => {
     };
 
     const metaData = parse(blog?.metaData || "");
+    const schemaData = metaData?.querySelector('script[type="application/ld+json"]')?.innerHTML || '';
 
     return (
         <>
+
+                {schemaData && (
+                    <script
+                        type="application/ld+json"
+                        dangerouslySetInnerHTML={{ __html: schemaData }}
+                    />
+                )}
             <Nav>
                 <div id='blog-detail' className='home-page'>
                     <div className={`${loading ? "block" : "hidden"}`}>
@@ -152,7 +158,7 @@ const ViewBlog = () => {
 
                         <div className="flex justify-between sticky ">
                             <div className='flex xl:w-3/4 gap-6 w-full'>
-                                <div className="hidden md:block max-w-64 p-4 pb-14  sticky h-screen top-14">
+                                <div className="hidden md:block max-w-64 p-4 pb-14 sticky h-screen top-14">
                                     <div className='flex justify-start items-center gap-4 py-3 px-1 border-b w-[250px] '>
                                         <p className='text-[20px]'>Share</p>
                                         <LinkedIn style={{ color: "#1da1f2", cursor: "pointer" }} width={24} height={24} onClick={() => handleShareClick("linkedin")} />
@@ -161,9 +167,8 @@ const ViewBlog = () => {
                                         <XIcon style={{ color: "#000000", cursor: "pointer" }} width={24} height={24} onClick={() => handleShareClick("twitter")} />
                                         <ContentCopy width={24} height={24} className='cursor-pointer' onClick={handleCopyClick} />
                                     </div>
-                                    <p className=" text-[#3A3A3A] font-bold text-2xl mb-7">TABLE OF CONTENT</p>
-                                    <div className="toc"></div> {/* TOC will be generated here */}
-
+                                    <p className="text-[#3A3A3A] font-bold text-2xl mb-7">TABLE OF CONTENT</p>
+                                    <div className="toc"></div>
                                 </div>
                                 <div className="p-4 w-full">
                                     <h1 className="text-3xl my-5 font-bold text-[#3A3A3A]">{blog?.title}</h1>
@@ -194,11 +199,12 @@ const ViewBlog = () => {
                                             dangerouslySetInnerHTML={{ __html: contentWithIds }}
                                         />
                                     }
-                                </div>
-                            </div>
-                            <div className="hidden xl:block max-w-xs p-4 h-screen sticky overflow-y-scroll top-14 pb-14  w-1/4">
-                                <div className='py-3'>
 
+                                </div>
+                                
+                            </div>
+                            <div className="hidden xl:block max-w-xs p-4 h-screen sticky overflow-y-scroll top-14 pb-14 w-1/4">
+                                <div className='py-3'>
                                     <div className="border bg-white rounded-lg ">
                                         <div className="p-3 w-full ">
                                             <span className="font-bold">
@@ -210,7 +216,7 @@ const ViewBlog = () => {
                                             <Box component="form" onSubmit={(event) => event.preventDefault()} sx={{ mt: 1 }}>
                                                 <Grid container spacing={2}>
                                                     <Grid item xs={12}>
-                                                        <label className="mb-1 text-xs  ">Name</label>
+                                                        <label className="mb-1 text-xs">Name</label>
                                                         <TextField
                                                             required
                                                             fullWidth
@@ -223,7 +229,7 @@ const ViewBlog = () => {
                                                         />
                                                     </Grid>
                                                     <Grid item xs={12}>
-                                                        <label className="mb-1 text-xs  ">Email</label>
+                                                        <label className="mb-1 text-xs">Email</label>
                                                         <TextField
                                                             required
                                                             fullWidth
@@ -236,24 +242,21 @@ const ViewBlog = () => {
                                                         />
                                                     </Grid>
                                                     <Grid item xs={10}>
-                                                        <label className="  -mb-4 text-xs">Mobile number</label>
+                                                        <label className="-mb-4 text-xs">Mobile number</label>
                                                     </Grid>
-                                                    <Grid item xs={4} className="!pt-0 ">
+                                                    <Grid item xs={4} className="!pt-0">
                                                         <FormControl fullWidth>
                                                             <Select
                                                                 labelId="country-code-label"
                                                                 id="outlined-select-currency"
                                                                 value="IN"
-                                                                onChange={() => { }}
+                                                                onChange={() => {}}
                                                                 sx={{ height: "30px", fontSize: '12px', width: "85px" }}
-                                                            // inputProps={{ style: { height: '30px', padding: '6px 8px', fontSize: '2px' } }}
-
-
                                                             >
                                                                 {[
                                                                     { code: 'IN', countryCode: '+91' }
                                                                 ].map((currency) => (
-                                                                    <MenuItem key={currency.code} value={currency.code} className="flex ">
+                                                                    <MenuItem key={currency.code} value={currency.code} className="flex">
                                                                         <img
                                                                             src={`https://flagsapi.com/${currency.code.toUpperCase()}/flat/24.png`}
                                                                             alt={`${currency.countryCode} flag`}
@@ -282,17 +285,17 @@ const ViewBlog = () => {
                                                 <div className="mt-2 text-[11px] font-sarabun">
                                                     An OTP will be sent to this number for verification.
                                                 </div>
-                                                <Box className="mt-4 ">
+                                                <Box className="mt-4">
                                                     <div className="text-[11px] font-sarabun text-center">
                                                         By continuing, I have read Epicred’s <span className="text-[#3A71FF]">terms</span> and <span className="text-[#3A71FF]">privacy policy.</span>
                                                     </div>
-                                                    <Box className="flex gap-4 justify-center mt-2  ">
+                                                    <Box className="flex gap-4 justify-center mt-2">
                                                         <button type="submit" className="bg-custom-effect hover:scale-105 transition-custom py-3 text-xs px-5 w-60 rounded-lg text-white my-2 font-bold">
                                                             Continue Booking
                                                         </button>
                                                     </Box>
-                                                    <Box className="mt-4  ">
-                                                        <div className=" text-[11px] font-sarabun text-center">
+                                                    <Box className="mt-4">
+                                                        <div className="text-[11px] font-sarabun text-center">
                                                             Already have an account? <span className="text-[#0099FF]">Click here</span>
                                                         </div>
                                                     </Box>
@@ -300,9 +303,8 @@ const ViewBlog = () => {
                                             </Box>
                                         </div>
                                     </div>
-
                                 </div>
-                                <div className="border bg-white rounded-lg ">
+                                <div className="border bg-white rounded-lg">
                                     <div className='p-3 w-full border-b'>
                                         <span className="font-bold">Our <span className='text-gradient'>Tools</span></span>
                                     </div>
@@ -323,12 +325,12 @@ const ViewBlog = () => {
                                 </div>
                             </div>
                         </div>
-                        <div className='mt-10'>
-
-                            <RelatedBlog blogTopic={blog?.topic} />
-                        </div>
+                        <div className='mt-10 md:pl-64  '>
+                     <RelatedBlog blogTopic={blog?.topic} />
+                </div>
                     </div>
                 </div>
+
                 <Footer />
             </Nav>
         </>
@@ -336,4 +338,3 @@ const ViewBlog = () => {
 }
 
 export default ViewBlog
-

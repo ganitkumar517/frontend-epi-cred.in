@@ -20,6 +20,7 @@ import CountryCard from '../abroad-loan/Country';
 import Review from '../common/Review';
 import Footer from '@/components/common/Footer';
 import Nav from '@/components/common/Nav';
+import FaqPage from './Faq';
 
 const page = () => {
      const router = useRouter();
@@ -74,6 +75,7 @@ const page = () => {
                                                           <CalculateEmi/>
                                                           <CountryCard/>
                                                           <Review/>
+                                                          <FaqPage/>
                                                           <Footer/>
     </div>
     </Nav>

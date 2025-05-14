@@ -8,7 +8,7 @@ const Advantage = () => {
             <h2 className='text-2xl  md:text-3xl  font-bold text-center'>
             Advantages Of Study  <span className='text-gradient'> Loan for Abroad Studies</span>
       </h2>
-      <div className="flex flex-col gap-10  xl:px-24 px-4 mt-10">
+      <div className="flex flex-col gap-10  xl:px-24 px-4 mt-10 font-light" >
   {[
     "You can adjust the repayment plan of an education loan based on your financial situation.",
     "A student loan for studying abroad covers multiple expenses like tuition fees and living costs.",

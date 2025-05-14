@@ -98,7 +98,6 @@ const page = () => {
                     <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Credit Card!" isLoading={isLoading} />
                     <OurServices/>
                     <CountryCard/>
-                    <Review/>
                     <FaqPage/>
                 </div>
                 <Footer />

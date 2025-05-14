@@ -17,6 +17,18 @@ import BalanceTransfer from './BalanceTransfer';
 import ServiceBanner from '@/components/common/ServiceBanner';
 import { useRouter } from 'next/navigation';
 import ClaimFormDialog from '@/components/trending-page/ClaimFormDialog';
+import Introducation from './Introducation';
+import StudentWork from './StudentWork';
+import Types from './Types';
+import BenefitsRefinance from './BenefitsRefinance';
+import Eligibilty from './Eligibilty';
+import Documents from './Documents';
+import FactorsRefinance from './FactorsRefinance';
+import OurServices from '../abroad-loan/OurServices';
+import CountryCard from '../abroad-loan/Country';
+import FaqPage from './Faq';
+import ProcesssRefinance from './ProcessRefinance';
+import FinancialService from '../student-loan/FinancialService';
 
 interface FormValues {
     name: string;
@@ -71,7 +83,7 @@ export default function page() {
                                 rightImageSrc="/refer-earn/banner-pic.png"
                                 absoluteImageSrc="/refer-earn/refinancing.png"
                                 rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
-                                 absoluteImageClassName="xl:w-[500px] xl:h-[450px] lg:w-[400px] lg:h-[300px] w-[200px] h-[150px] "
+                                 absoluteImageClassName="xl:w-[500px] xl:h-[350px] lg:w-[400px] lg:h-[300px] w-[200px] h-[150px] "
                                 absoluteImageWidth={500}
                                 absoluteImageHeight={500}
                                 onButton1Click={() => router.push('/education-loan-eligibility-checker')}
@@ -86,28 +98,25 @@ export default function page() {
                                             typeof window !== 'undefined' ? window.location.href : 'fallback-url'
                                           }
                                         />
+                                        <Introducation/>
                     <History
                         heading="What is "
-                        highlight="Balance Transfer?"
-                        description1= "Simplify Loan Repayments by Moving to Better Terms"  
-                        description2="A balance transfer of an education loan means moving your loan from one bank to another. This is often done to get a lower interest rate. With this transfer, students can also ask for extra money if they need it. "
+                        highlight="Education Loan Refinancing?"
+                        description1= "Education loan refinancing is the process of taking out a new loan at a reduced interest rate to pay off the existing education loan. Refinancing aims to reduce your interest rate thus effectively saving money in the long run. When students refinance their loans to a new lender, they pay off the entire principal amount and the interest accrued to the previous lender. Subsequently, any further payments are made to the new lender until the balance is fully paid off"  
+                        description2="This allows students to switch to a loan with more favourable terms than their current one. Most Indian sector banks both public and private and NBFCs offer refinancing of education loans. "
                     />
-                    <History
-                        heading="Why Consider a "
-                        highlight="Balance Transfer?"
-                        description1="Lower Interest Rates and Improved Financial Flexibility"  
-                        description2="Sometimes, students take loans without checking all their options. They might miss out on benefits like lower interest rates or tax savings. For example, loans from many non-banking financial companies (NBFCs) don’t qualify for tax benefits under Section 80E of the Income Tax Act, except for HDFC Credila. So, many students choose to transfer their loans from NBFCs to private banks. "
-                    />
-                    <HowTransfer />
-                    <History
-                        heading="Benefits of a "
-                        highlight="Balance Transfer?"
-                        description1=" Save More, Pay Less, and Manage Your Loan Efficiently "
-                        description2=" "
-                    />
-                    <BalanceTransfer />
+                    <StudentWork/>
+                    <Types/>
+                    <BenefitsRefinance/>
+                    <Eligibilty/>
+                    <Documents/>
+                    <ProcesssRefinance/>
+                    <FinancialService/>
+                    <FactorsRefinance/>
+                    <OurServices/>
+                    <CountryCard/>
                     <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Refinancing (Balance Transfer)!" isLoading={isLoading} />
-                    <FAQ topic='services/refinancing' />
+                    <FaqPage/>
                 </div>
                 <Footer />
             </Nav>

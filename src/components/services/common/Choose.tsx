@@ -41,22 +41,22 @@ const Choose: React.FC<ChooseProps> = ({ cardData, heading, paragraph, highlight
     </div>
   ));
   return (
-    <div className='flex flex-col justify-center items-center pt-8'>
+    <div className='flex flex-col justify-center items-center pt-8 px-4'>
       <div className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center'>
         {heading} <span className='text-gradient'>{highlight}</span>
       </div>
-      <p className='md:text-xl text-base text-[#3A3A3A] px-4 md:px-10 lg:px-36 text-justify'>{paragraph}</p>
+      <p className='md:text-xl text-base text-[#3A3A3A] px-4 md:px-10 lg:px-36 text-justify font-light'>{paragraph}</p>
 
       {/* Adjust the grid layout based on screen size */}
-      <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 py-10 cursor-default'>
+      <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 py-10 cursor-default '>
         {cardData.map((card, index) => (
           <div
             key={index}
-            className='flex flex-col justify-center w-full max-w-[300px] h-auto border border-[#E6E6E6] p-6 items-center rounded-xl transition-shadow duration-300 ease-in-out hover:shadow-[0_4px_32px_0px_#D5E3FA] border-grad-hover hover:rounded-xl mx-auto'
+            className='flex flex-col justify-center w-full max-w-[330px] h-auto border border-[#E6E6E6] p-6 items-center rounded-xl transition-shadow duration-300 ease-in-out hover:shadow-[0_4px_32px_0px_#D5E3FA] border-grad-hover hover:rounded-xl mx-auto'
           >
             <p className='text-xl text-[#3A3A3A] text-center py-4 font-semibold'>{card.title}</p>
             <Image src={card.imageSrc} alt={card.title} width={100} height={100} />
-            <p className='text-base text-[#3A3A3A] py-3 text-justify'>{card.description}</p>
+            <p className='text-base text-[#3A3A3A] pt-8 text-justify h-[180px]'>{card.description}</p>
           </div>
         ))}
       </div>

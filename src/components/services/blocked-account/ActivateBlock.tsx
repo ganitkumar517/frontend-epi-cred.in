@@ -9,8 +9,8 @@ How Do I Activate My
  <span className='text-gradient'> Blocked Account In Germany</span>
 </h2>
 <div className='lg:text-xl mxs:text-base text-sm  lg:px-20 md:px-10 px-4'>
-<p className='font-bold mt-6' >After you arrive in Germany, you need to: </p>
-<ul className='list-decimal list-inside space-y-5  mt-6 lg:text-xl mxs:text-base text-sm'>
+<p className=' mt-6 font-normal' >After you arrive in Germany, you need to: </p>
+<ul className='list-decimal list-inside space-y-5  mt-6 lg:text-xl mxs:text-base text-sm font-light '>
 <li>Apply for a German residence permit, also known as Ausländerbehörde within three months of entering Germany.</li> 
 <li>You must open a current account in Germany with your registered address certificate. You can open the current account with the same bank or a new one.</li> 
 <li>Now you can receive monthly transfer from your Blocked Account.</li> 
@@ -21,7 +21,7 @@ Moving to another country is hectic but our expert consultants are here to guide
 Can I Withdraw Money From 
  <span className='text-gradient'> A Blocked Account </span>
 </h2>
-<p className="mt-3">Yes, you can withdraw funds from the blocked account once you move to Germany. The monthly withdrawal amount is limited to 992 Euros according to regulations.  The specifically set amount of money flows from your German Blocked Account to your German current bank account every month. Once the money enters your current account, you can access it.  In case you had deposited more than the minimum payment in your German Blocked Account, your monthly withdrawal limit also increases. It is important to note that not all providers allow you to deposit more than the minimum amount.</p>
+<p className="mt-3 font-light">Yes, you can withdraw funds from the blocked account once you move to Germany. The monthly withdrawal amount is limited to 992 Euros according to regulations.  The specifically set amount of money flows from your German Blocked Account to your German current bank account every month. Once the money enters your current account, you can access it.  In case you had deposited more than the minimum payment in your German Blocked Account, your monthly withdrawal limit also increases. It is important to note that not all providers allow you to deposit more than the minimum amount.</p>
 </div>
 </div>
 </div>

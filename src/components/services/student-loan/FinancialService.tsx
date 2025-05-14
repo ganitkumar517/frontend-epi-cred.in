@@ -91,7 +91,7 @@ const FinancialService = () => {
       </h2>
 
       {/* Desktop Layout */}
-      <div className="hidden md:flex flex-wrap gap-16 xl:gap-8 justify-center mt-24 ">
+      <div className="hidden md:flex flex-wrap gap-16 xl:gap-12 justify-center mt-24 ">
         {cardData.map(desktopCard)}
       </div>
 

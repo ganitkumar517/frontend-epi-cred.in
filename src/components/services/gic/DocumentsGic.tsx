@@ -47,9 +47,9 @@ const DocumentsGic = () => {
       Documents Required For 
         <span className='text-gradient'> Indian Student For GIC</span>
       </h2>
-      <div className='lg:px-20 md:px-10 lg:text-2xl mxs:text-base text-sm px-4'>
+      <div className='lg:px-20 md:px-10 lg:text-2xl mxs:text-base text-sm px-4 font-light'>
       <p >To be eligible for a Canadian Guaranteed Investment Certificate, you must fulfil the following requirements: </p>
-       <ul className='font-bold mt-12 lg:text-2xl mxs:text-base text-sm'>
+       <ul className='font-normal mt-12 lg:text-2xl mxs:text-base text-sm'>
      <li>1. University offer letter or acceptance letter</li> 
      <li>2. Proof of enrollment or admission</li> 
      <li>3. PAN card</li> 

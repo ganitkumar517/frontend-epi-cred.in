@@ -30,10 +30,13 @@ const ExploreLoan = () => {
         {/* Domestic Loan Card */}
         <div className='flex flex-col justify-center items-center gap-4 md:p-3 border p-4 border-[#969696] w-full md:w-[450px] rounded-2xl '>
           <Image src={Loan} alt='domestic-loan' width={100} height={100} />
-          <h3 className='text-xl text-[#3A3A3A] font-semibold text-center mt-2'>
-            Domestic
-            <span className='text-gradient'>  Education Loans</span>
-          </h3>
+          <a href="/domestic-education-loan">
+  <h3 className='text-xl text-[#3A3A3A] font-semibold text-center mt-2 cursor-pointer hover:underline'>
+    Domestic
+    <span className='text-gradient'> Education Loans</span>
+  </h3>
+</a>
+
           <ul className='text-[#8D8D8D] md:text-base text-sm list-disc px-4'>
             <li>For UG and PG programs across India</li>
             <li>Covers tuition, hostel, books, and more</li>
@@ -50,10 +53,13 @@ const ExploreLoan = () => {
         {/* Abroad Loan Card */}
         <div className='flex flex-col justify-center items-center gap-4 md:p-3 p-4 border border-[#969696] w-full md:w-[450px] rounded-2xl '>
           <Image src={Globe} alt='abroad-loan' width={100} height={100} />
-          <h3 className='text-xl text-[#3A3A3A] font-semibold text-center mt-2'>
+          <a href="/abroad-education-loan">
+          <h3 className='text-xl text-[#3A3A3A] font-semibold text-center mt-2 hover:underline cursor-pointer'>
             Abroad
             <span className='text-gradient'>  Education Loans</span>
           </h3>
+          </a>
+
           <ul className='text-[#8D8D8D] md:text-base text-sm list-disc px-4'>
             <li>Covers top countries: US, UK, Canada, Europe & more</li>
             <li>Pre-admission loan availability</li>

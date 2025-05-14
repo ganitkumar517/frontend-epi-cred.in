@@ -80,7 +80,7 @@ const GetStarted = () => {
                     >
                         <Image src={card.imageSrc} alt="" width={160} height={150} className='py-3' />
                         <h3 className='text-xl text-[#3A3A3A] text-center py-2 font-semibold'>{card.title}</h3>
-                        <p className='text-base text-[#3A3A3A] pt-3 text-center'>{card.description}</p>
+                        <p className='text-base text-[#3A3A3A] pt-3 text-justify h-[250px]'>{card.description}</p>
                     </div>
                 ))}
             </div>

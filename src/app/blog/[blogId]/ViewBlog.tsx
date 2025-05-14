@@ -199,7 +199,9 @@ const ViewBlog = () => {
                                             dangerouslySetInnerHTML={{ __html: contentWithIds }}
                                         />
                                     }
+
                                 </div>
+                                
                             </div>
                             <div className="hidden xl:block max-w-xs p-4 h-screen sticky overflow-y-scroll top-14 pb-14 w-1/4">
                                 <div className='py-3'>
@@ -323,11 +325,12 @@ const ViewBlog = () => {
                                 </div>
                             </div>
                         </div>
-                        <div className='mt-10'>
-                            <RelatedBlog blogTopic={blog?.topic} />
-                        </div>
+                        <div className='mt-10 md:pl-64  '>
+                     <RelatedBlog blogTopic={blog?.topic} />
+                </div>
                     </div>
                 </div>
+
                 <Footer />
             </Nav>
         </>

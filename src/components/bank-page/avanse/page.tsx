@@ -1,0 +1,55 @@
+import BankBanner from '@/components/common/BankBanner'
+import Nav from '@/components/common/Nav'
+import React from 'react'
+import Introducation from './Introducation'
+import Types from './Types'
+import InterestCard from './InterestRate'
+import Expenses from './Expenses'
+import CoursesEligible from './CoursesEligible'
+import KeyBenefits from './KeyBenefits'
+import Footer from '@/components/common/Footer'
+import FaqPage from './Faq'
+import EligibilityCriteria from './EligibilityCriteria'
+import RepaymentTerms from './RepaymentTerms'
+import CalculateEmi from './CalculateEmi'
+import ApplyEpicred from './ApplyEpicred'
+import EssentialTerms from './EssentialTerms'
+import CoapplicantDoc from './CoapplicantDoc'
+import ToolService from './ToolService'
+
+const page = () => {
+  return (
+    <div>
+      <Nav>
+      <BankBanner
+      bgColor="#16717D"
+      textColor="#16717D"
+      title="Avanse Education Loan"
+      descriptionColor="#52C8C9"
+      logoSrc="/bank-logo/avanse.svg"
+      logoAlt="avanse"
+      interestRate="Starting from 10.50%"
+      serviceCharge="No Cost"
+      marginMoney="nill"
+    />  
+    <Introducation/>
+    <Types/>
+    <InterestCard/>
+    <CoursesEligible/>
+    <Expenses/>
+    <KeyBenefits/>
+    <EligibilityCriteria/>
+    <EssentialTerms/>
+    <CoapplicantDoc/>
+    <ToolService/>
+    <CalculateEmi/>
+    <RepaymentTerms/>
+    <ApplyEpicred/>
+    <FaqPage/>
+    <Footer/>
+      </Nav>
+    </div>
+  )
+}
+
+export default page

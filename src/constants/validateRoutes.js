@@ -9,7 +9,6 @@ export const validateRoutes = [
     "University Compare",
     "SOP Review",
     "Study Visa Fee Calculator",
-    "Avanse Education Loan",
     "Incred Education Loan",
     "HDFC Credila Education Loan",
     "Axis Bank Education Loan",

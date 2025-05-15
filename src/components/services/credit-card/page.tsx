@@ -22,7 +22,6 @@ import OurServices from '../abroad-loan/OurServices';
 import CountryCard from '../abroad-loan/Country';
 import FaqPage from './Faq';
 import Review from '../common/Review';
-import ReviewCredit from './ReviewCredit';
 
 interface FormValues {
     name: string;
@@ -99,7 +98,6 @@ const page = () => {
                     <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Credit Card!" isLoading={isLoading} />
                     <OurServices/>
                     <CountryCard/>
-                    <ReviewCredit/>
                     <FaqPage/>
                 </div>
                 <Footer />

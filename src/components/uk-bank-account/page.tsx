@@ -11,6 +11,7 @@ import StepsOpen from './StepsOpen'
 import History from '../services/common/History'
 import Faq from './Faq'
 import SendIcon from '@mui/icons-material/Send';
+import TypesTable from './Typestable'
 
 export default function Page() {
     const internationalSectionRef = useRef<HTMLDivElement>(null);
@@ -19,11 +20,12 @@ export default function Page() {
             <Nav>
                 <div className="home-page">
                     <ServiceBanner 
-                        title="United States Education Loan"
+                        title="UK Bank Account"
                         listItems={[
-                            "Interest Rates",
-                            "Service Charge",
-                            "Margin Money"
+                            "Zero Balance Student Accounts",
+                            "Explore Banks",
+                            "No Monthly Fees",
+                            "Apply Now"
 
                         ]}
                         // subtitle="Get the best education loan to study in the USA with EpiCred"
@@ -65,7 +67,7 @@ export default function Page() {
                             description1="Coming to the UK to study is a big decision, and perhaps one of the most practical things Indian students should do when they arrive (or even prior to this) is to open a UK bank account. If you choose to use your Indian account for transactions in the UK, you will be charged a transaction fee every time you make a payment or withdraw Cash. These rates fluctuate a lot, and this will add fuel to the fire making it hard for you to follow a financial plan. "
                             description2="Here are more benefits of opening a bank account in the UK for students:"
                         />
-                        <div className="flex flex-col gap-10  xl:px-24 px-4 mt-10">
+                        <div className="flex flex-col gap-10  xl:px-24 px-4">
                             {[
                                 "Easy going loan disbursal",
                                 "Save on forex charges",
@@ -87,8 +89,8 @@ export default function Page() {
                             heading="Different Types Of"
                             highlight="Student Bank Accounts In The US"
                             description1="When choosing a bank account in the United Kingdom, Indian students are offered a range of options that are determined by the duration of stay, particular banking needs, and personal preference. "
-                            description2=""
                         />
+                        <TypesTable />
 
                     </div>
 
@@ -107,7 +109,7 @@ export default function Page() {
                             description1="For Indian students visiting the UK to pursue further studies, opening the account with ICICI Bank UK can provide various benefits as per their needs "
                             description2=""
                         />
-                        <div className="flex flex-col gap-10  xl:px-24 px-4 mt-10">
+                        <div className="flex flex-col gap-10  xl:px-24 px-4">
                             {[
                                 "The account comes with a free VISA debit card that can be used worldwide. You can choose to have the physical card delivered either to your address in India or the UK",
                                 "ICICI Bank UK is owned exclusively by ICICI Bank India and has a longstanding history of engaging with Indian clients",
@@ -128,7 +130,7 @@ export default function Page() {
                             description1="Indian students have to meet some eligibility requirements to open a UK bank account. Though these differ from bank to bank, most of them follow a typical checklist of identification, student status, and proof of residence."
                             description2=""
                         />
-                        <div className="flex flex-col gap-10  xl:px-24 px-4 mt-10">
+                        <div className="flex flex-col gap-10  xl:px-24 px-4">
                             {[
                                 "You must be at least 18 years old. Some banks may have youth accounts for students aged 16–17, but those are limited in features.",
                                 "Utility bill, tenancy agreement, or a letter from your university confirming your UK residence (Note: Some banks allow you to open an account after arrival once you secure local accommodation.)",
@@ -150,7 +152,7 @@ export default function Page() {
                             description1="We’ve made it easier for you! Through our partnership with ICICI Bank UK, you can start the account-opening process while still in India. Here’s what you’ll need:"
                             description2=""
                         />
-                        <div className="flex flex-col gap-10  xl:px-24 px-4 mt-10">
+                        <div className="flex flex-col gap-10  xl:px-24 px-4">
                             {[
                                 "Valid Indian passport",
                                 "Passport-size photograph",
@@ -174,7 +176,7 @@ export default function Page() {
                             description1="By opening an account with ICICI, you are going to get plenty of benefits. This is what you get:"
                             description2=""
                         />
-                        <div className="flex flex-col gap-10  xl:px-24 px-4 mt-10">
+                        <div className="flex flex-col gap-10  xl:px-24 px-4">
                             {[
                                 "You will get a globally accepted visa card.",
                                 "You can access the account anytime through the internet. It will be available 24/7",

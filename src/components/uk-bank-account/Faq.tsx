@@ -1,4 +1,4 @@
-import FaqAccordion from '../../components/services/common/FaqServices';
+import FaqAccordion from '../services/common/FaqServices';
 
 const faqDataEducationLoan = [
     {

@@ -5,7 +5,7 @@ interface HistoryProps {
     heading: string;
     highlight: string;
     description1: string;
-    description2: string;
+    description2?: string;
 }
 
 const History: React.FC<HistoryProps> = ({ heading, highlight, description1, description2 }) => {

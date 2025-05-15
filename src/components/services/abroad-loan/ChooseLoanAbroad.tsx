@@ -56,7 +56,7 @@ const tableData = [
     bank: 'Credila',
     amount: 'up to 65 lakhs without collateral',
     rate: 'Floating rate of interest',
-    tenure: 'Up to 15 years',
+    tenure: 'Up to 15 years', 
     collateral: 'Movable + Fixed Deposit with HDFC Bank or HL with HDFC Ltd',
   },
   {

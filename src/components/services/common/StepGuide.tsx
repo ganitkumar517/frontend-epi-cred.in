@@ -61,6 +61,7 @@ const StepGuide: React.FC<ChooseProps> = ({ cardData, heading, highlight , descr
         <span className='text-gradient'>{highlight}</span>
       </div>
       <p className='text-[#3A3A3A]  text-center py-2 md:text-xl text-base'>{description1}</p>
+      <p className='text-[#3A3A3A]  text-center py-2 md:text-xl text-base'>{description2}</p>
       <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-20 py-10 cursor-default'>
         {cardData.map((card, index) => (
           <div
@@ -69,7 +70,7 @@ const StepGuide: React.FC<ChooseProps> = ({ cardData, heading, highlight , descr
               backgroundColor: card.backgroundColor,
               boxShadow: '0px 12px 32px 10px #F0F0F0',
             }}
-            className='flex flex-col justify-center w-full max-w-[220px] h-[300px] border border-[#E6E6E6] p-4 items-center rounded-3xl'
+            className='flex flex-col justify-center w-full max-w-[332px] h-[352px] border border-[#E6E6E6] p-4 items-center rounded-3xl'
           >
             <Image
               src={card.imageSrc}

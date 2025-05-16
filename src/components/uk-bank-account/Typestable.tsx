@@ -50,7 +50,7 @@ export default function Typestable() {
     ]
 
     return (
-        <div className='mt-10'>
+        <div className='md:px-10 lg:px-24'>
         <div className="overflow-auto">
             <TableContainer component={Paper}>
                 <Table sx={{ minWidth: 650 }} aria-label="types of account table">

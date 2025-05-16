@@ -13,7 +13,7 @@ const KeyBenefits = () => {
       description: "Abroad education loan by Avanse covers 100% of your education costs including tuition fees, utilities costs, airfare costs, and accommodation.",
     },
     {
-      title: " 100% loan coverage",
+      title: " Long Repayment Tenure",
       description: "Students can opt for a long repayment tenure of up to 15 years including the moratorium period to repay their education loan.",
     },
     {

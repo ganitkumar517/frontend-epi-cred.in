@@ -32,6 +32,16 @@ const BankBanner = ({
     setIsDialogOpen(false);
   };
 
+  const getPrizeFromUrl = () => {
+    if (typeof window !== 'undefined') {
+      const path = window.location.pathname; // e.g., "/forex-card"
+      const segments = path.split('/').filter(segment => segment); // Split and remove empty segments
+      return segments[segments.length - 1] || 'fallback-prize'; // Return last segment or fallback
+    }
+    return 'fallback-prize'; // Fallback for server-side rendering
+  };
+
+
   return (
     <div className="xl:h-[430px] md:h-[300px] relative">
       <div className="flex flex-col md:flex-row items-center">
@@ -107,7 +117,7 @@ const BankBanner = ({
       <ClaimFormDialog
         isShow={isDialogOpen}
         onClose={handleFormClose}
-        prize="forex-card"
+        prize={getPrizeFromUrl()}
         onClickName="forex-card"
         leadBySource={typeof window !== 'undefined' ? window.location.href : 'fallback-url'}
       />

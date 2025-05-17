@@ -1,0 +1,124 @@
+import React from 'react';
+import SendIcon from '@mui/icons-material/Send';
+import {
+    Table, TableBody, TableCell, TableContainer,
+    TableHead, TableRow, Paper
+} from '@mui/material';
+
+const EligibilityCredila = () => {
+
+    const documenttabledata = [
+        { type: 'Identity Proof', applicable: "PAN/Passport/Driver's License/ Voter ID card or government-issued identification document." },
+        { type: 'Address Proof', applicable: "Recent utility bills (telephone, electricity, water, gas), driving license, Aadhaar card." },
+        { type: 'Academic Records', applicable: "1. 10th-grade mark sheet\n2. 12th-grade mark sheet\n3. Undergraduate results (semester-wise).\nEntrance exam results (e.g., GMAT, GRE, TOEFL, IELTS)" },
+        { type: 'Statement of Expenses', applicable: "Detailed breakdown of educational expenses provided by the university" },
+        { type: 'Passport-Sized Photographs', applicable: "Recent photographs of the applicant and co-applicants" },
+    ];
+
+    const coApplicantDocumentsData = [
+        { type: 'Identity Proof', applicable: "PAN Card, Passport, Driver's License, Voter ID or any other government-issued identification document" },
+        { type: 'Address Proof', applicable: "Recent copy of telephone bill, electricity bill, water bill, piped gas bill, driving license, or Aadhaar card" },
+        {
+            type: 'Income Documents', applicable: "For Salaried Co-Applicants:\n• Latest 2 salary slips\n• Latest 6 months bank statement of the salary account\n\nFor Self-Employed Co-Applicants:\n• Last 2 years ITR with computation of income\n• Last 2 years audited balance sheet\n• Last 6 months bank statement\n• Proof of turnover (latest sales/service tax return)"
+        },
+        { type: 'Collateral Documents\n(If Applicable)', applicable: "Property Documents: Original property documents if property is used as collateral\nFixed Deposit Receipt: Original fixed deposit receipt if used as collateral" },
+    ];
+
+    return (
+        <div className='flex flex-col gap-6 lg:text-xl mxs:text-base text-sm lg:px-20 md:px-10 px-4 mt-16 font-light'>
+            <h2 className='md:text-3xl mxs:text-2xl text-xl text-[#3A3A3A] font-bold text-center mt-8'>
+                Eligibility Requirements for Securing 
+                <span className='text-gradient'> an Credila Education Loan</span>
+            </h2>
+            <p className='items-start lg:text-xl md:text-base text-sm py-8 font-light'>
+                Here are the basic general eligibility criteria you will need to fulfill to get an Education Loan from Credila:
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-1 gap-10">
+                {[
+                    "First, you need to be an Indian citizen, and your age should be between 18 to 35 years.",
+                    "A good academic background is also essential. Specific marks are not required but a good academic performance will increase your chances to get an education loan.",
+                    "While Credila does pre-admission loans, it is necessary that you get an offer of admission from a recognized university. After this, the amount will be disbursed to your account.",
+                    "A co-applicant is necessary if you are choosing to apply for an unsecured loan.",
+                    "If you are applying for a secure loan, you will have to put up something as collateral. This could be residential"
+                ].map((text, index) => (
+                    <div key={index} className="flex items-center gap-4">
+                        <SendIcon className="text-[#1F3F77] mt-1" />
+                        <p className="md:text-base lg:text-xl text-sm">{text}</p>
+                    </div>
+                ))}
+            </div>
+
+
+            <h2 className='md:text-3xl mxs:text-2xl text-xl text-[#3A3A3A] font-bold text-center mt-8'>
+                Documentation Checklist for 
+                <span className='text-gradient'> Credila Student Loans</span>
+            </h2>
+            <p>To apply for an education loan, you will need to provide a comprehensive set of documents. Below, we have created a complete list of documents that you will require to apply for Credila education loan:</p>
+            <h2 className='md:text-3xl mxs:text-2xl text-xl text-[#3A3A3A] font-bold text-center mt-8'>
+                Applicant's
+                <span className='text-gradient'>Documents</span>
+            </h2>
+
+            <div className='flex flex-col justify-center items-center pt-8 px-4'>
+                <div className="overflow-auto w-full px-4 lg:px-20">
+                    <TableContainer component={Paper}>
+                        <Table sx={{ minWidth: 650 }} aria-label="applicant document checklist table">
+                            <TableHead>
+                                <TableRow sx={{ backgroundColor: '#640075' }}>
+                                    <TableCell sx={{ color: '#fff', fontWeight: 'bold' }}>Document Type</TableCell>
+                                    <TableCell sx={{ color: '#fff', fontWeight: 'bold' }}>Documents Applicable</TableCell>
+                                </TableRow>
+                            </TableHead>
+                            <TableBody>
+                                {documenttabledata.map((row, index) => (
+                                    <TableRow
+                                        key={index}
+                                        sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#F3E5F5' }}
+                                    >
+                                        <TableCell>{row.type}</TableCell>
+                                        <TableCell sx={{ whiteSpace: 'pre-wrap' }}>{row.applicable}</TableCell>
+                                    </TableRow>
+                                ))}
+                            </TableBody>
+                        </Table>
+                    </TableContainer>
+                </div>
+            </div>
+
+            {/* Co-Applicant's Documents Section */}
+            <h2 className='md:text-3xl mxs:text-2xl text-xl text-[#3A3A3A] font-bold text-center mt-8'>
+                Co-Applicant's
+                <span className='text-gradient'> Documents</span>
+            </h2>
+
+            <div className='flex flex-col justify-center items-center pt-8 px-4'>
+                <div className="overflow-auto w-full px-4 lg:px-20">
+                    <TableContainer component={Paper}>
+                        <Table sx={{ minWidth: 650 }} aria-label="co-applicant document checklist table">
+                            <TableHead>
+                                <TableRow sx={{ backgroundColor: '#640075' }}> {/* Using a purple color from Figma */}
+                                    <TableCell sx={{ color: '#fff', fontWeight: 'bold' }}>Document Type</TableCell>
+                                    <TableCell sx={{ color: '#fff', fontWeight: 'bold' }}>Documents Applicable</TableCell>
+                                </TableRow>
+                            </TableHead>
+                            <TableBody>
+                                {coApplicantDocumentsData.map((row, index) => (
+                                    <TableRow
+                                        key={index}
+                                        sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#F3E5F5' }}
+                                    >
+                                        <TableCell>{row.type}</TableCell>
+                                        <TableCell sx={{ whiteSpace: 'pre-wrap' }}>{row.applicable}</TableCell> 
+                                    </TableRow>
+                                ))}
+                            </TableBody>
+                        </Table>
+                    </TableContainer>
+                </div>
+            </div>
+
+        </div>
+    );
+};
+
+export default EligibilityCredila;

@@ -20,7 +20,7 @@ import ToolService from './ToolService'
 const page = () => {
   return (
     <div>
-      <Nav>
+      <Nav> 
       <BankBanner
       bgColor="#16717D"
       textColor="#16717D"

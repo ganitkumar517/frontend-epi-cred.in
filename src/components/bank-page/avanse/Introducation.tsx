@@ -3,7 +3,7 @@ import {
     Table, TableBody, TableCell, TableContainer,
     TableHead, TableRow, Paper
 } from '@mui/material';
-
+ 
 const Introducation = () => {
     const table3Data = [
         {

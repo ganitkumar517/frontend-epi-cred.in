@@ -1,0 +1,49 @@
+import BankBanner from '@/components/common/BankBanner'
+import Footer from '@/components/common/Footer'
+import Nav from '@/components/common/Nav'
+import React from 'react'
+import History from '@/components/services/common/History'
+import TypeEducation from './TypeEducation'
+import ExpensesCover from './ExpensesCover'
+import CoursesEligible from './CoursesEligible'
+import MajorBenefits from './MajorBenefits'
+import EligibleRequire from './EligibilityRequire'
+import Documentation from './Documentation'
+import EducationLoanManualEMI from './EducationLoanManualEMI'
+import FaqPage from './Faq'
+import RateBreakdown from './RateBreakdown'
+
+
+const page = () => {
+  return (
+    <div>
+      <Nav>
+      <BankBanner/>  
+      <History
+            heading="Overview of  "
+            highlight=" InCred Education Loan"
+            description1=""
+            description2="InCred Finance, which is a NBFC, was established in 2016. The company provides education loans, personal loans, merchant loans and even business loans. The company has already helped students by providing them with tailored education loans for their studies abroad. InCred Finance become a unicorn in the year 2023 and received ET best brand award for 5 consecutive years. "
+          />
+          <TypeEducation/>
+          <RateBreakdown/>
+          <ExpensesCover/>
+          <CoursesEligible/>
+          <MajorBenefits/>
+          <EligibleRequire/>
+          <Documentation/>
+          <EducationLoanManualEMI/>
+          <History
+            heading="How to Apply for an    "
+            highlight=" InCred Education Loan Via EpiCred?"
+            description1=""
+            description2="Now, we understand that getting an education loan is quite a complex process. In order to make this process smooth and hustle free, you can contact EpiCred. Our education loan experts will help you in this process and will take care of everything from documentation to loan disbursal. You just need to wait for the money to be transferred to your bank account.  "
+          />
+           <FaqPage/>
+          <Footer/>
+      </Nav>
+    </div>
+  )
+}
+
+export default page

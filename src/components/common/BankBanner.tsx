@@ -44,7 +44,7 @@ const BankBanner = ({
 
   return (
     <div className="xl:h-[430px] md:h-[300px] relative">
-      <div className="flex flex-col md:flex-row items-center">
+      <div className="flex flex-col md:flex-row items-center gap-3 md:gap-0">
         <div
           className="md:w-2/5 w-full flex justify-center items-center md:p-8 lg:p-14 p-4 md:h-[280px] xl:h-[400px]"
           style={{ backgroundColor: bgColor }}

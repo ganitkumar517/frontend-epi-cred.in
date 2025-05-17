@@ -87,7 +87,7 @@ const BestForexCard = () => {
     return (
         <div className='flex flex-col justify-center items-center pt-8 px-4'>
             <h2 className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center'>Best<span className='text-gradient'> Forex Card For Students</span> </h2>
-            <p className='text-[#3A3A3A]   py-2 lg:text-xl mxs:text-base text-sm lg:px-20 md:px-10 px-4'>You are very well aware of the fact that there are a variety of student Forex cards, but we have chosen some of the best ones for you. View the list of the 5 best Forex cards for students. </p>
+            <p className='text-[#3A3A3A]   py-2 lg:text-xl mxs:text-base text-sm lg:px-20 md:px-10 px-4 font-light'>You are very well aware of the fact that there are a variety of student Forex cards, but we have chosen some of the best ones for you. View the list of the 5 best Forex cards for students. </p>
             <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-12 py-10 '>
                 {cardData.map((card, index) => (
                     <div

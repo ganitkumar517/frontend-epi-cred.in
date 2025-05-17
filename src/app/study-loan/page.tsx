@@ -26,7 +26,7 @@ export const metadata: Metadata = {
         ],
     },
     alternates: {
-        canonical: 'https://epicred.in/education-loan',
+        canonical: 'https://epicred.in/study-loan',
     },
 }
 

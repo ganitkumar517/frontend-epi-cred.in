@@ -22,6 +22,7 @@ import BankLenders from '@/components/ad-page/BankLenders';
 import CountryCard from './Country';
 import Advantage from './Advantage';
 import FaqPage from './Faq';
+import CustomIcon from '../../../../public/services/forex.png'
 
 interface FormValues {
   name: string;
@@ -57,6 +58,13 @@ const Page = () => {
         });
       });
   };
+
+  const customCard = {
+    title: 'Forex Card',
+    description: 'Get the best exchange rates for your international education journey.',
+    imageSrc: CustomIcon,
+  };
+
 
   return (
     <div>
@@ -111,7 +119,7 @@ const Page = () => {
           </div>
           <KeyFeatures />
           <SpecialBenefits />
-          <OurServices />
+          <OurServices customCard={customCard} />
           <BankLenders/>
           <CountryCard/>
           <ReadyApply />

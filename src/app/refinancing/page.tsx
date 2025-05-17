@@ -19,7 +19,7 @@ export const metadata: Metadata = {
         ],
     },
     alternates: {
-        canonical: "https://epicred.in/services/refinancing",
+        canonical: "https://epicred.in/refinancing",
     },
 };
 

@@ -15,16 +15,9 @@ const History: React.FC<HistoryProps> = ({ heading, highlight, description1, des
                 {heading}
                 <span className='text-gradient'> {highlight}</span>
             </h2>
-<<<<<<< HEAD
-            <div className='py-5 md:px-10 lg:px-20'>
-                <p className='lg:text-xl text-base text-[#3A3A3A]  text-justify'>{description1}</p>
-                {description2?<p className='lg:text-xl text-base text-[#3A3A3A] py-4 text-justify'>{description2}</p>:<p></p>}
-                
-=======
             <div className='py-5 md:px-10 lg:px-20 font-light'>
                 <p className='lg:text-xl text-base text-[#3A3A3A]  text-justify '>{description1}</p>
                 <p className='lg:text-xl text-base text-[#3A3A3A] py-4 text-justify '>{description2}</p>
->>>>>>> 0df1f38ad5136b368dc3a0b9e7fc4eab5de474eb
             </div>
         </div>
     );

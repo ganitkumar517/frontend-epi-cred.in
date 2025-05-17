@@ -23,7 +23,6 @@ export default function Page() {
                             "Explore Banks",
                             "No Monthly Fees",
                             "Apply Now"
-
                         ]}
                         button1Text="Check Plans"
                         button2Text="Apply Now"
@@ -199,3 +198,8 @@ export default function Page() {
         </div>
     );
 };
+
+
+
+
+                    

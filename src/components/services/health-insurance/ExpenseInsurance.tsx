@@ -53,11 +53,9 @@ const ExpenseInsurance = () => {
 
   ];
 
-  // Insert the custom card at the beginning if provided
 
-  const handleCardClick = (title: string) => {
-    router.push(`/${title.toLowerCase().replace(/\s+/g, '-')}`);
-  };
+
+  
 
   return (
     <div className='flex flex-col justify-center items-center pt-16 px-4 md:px-8 py-10'>
@@ -71,7 +69,6 @@ const ExpenseInsurance = () => {
         {cardData.map((card, index) => (
           <div
             key={index}
-            onClick={() => handleCardClick(card.title)}
             className='cursor-pointer flex flex-col justify-center w-full sm:w-[260px] md:w-[330px] h-auto border border-[#E6E6E6] p-6 items-center rounded-xl transition-shadow duration-300 ease-in-out shadow-[0_4px_32px_0px_#D5E3FA] hover:shadow-lg'
           >
             <Image src={card.imageSrc} alt={card.title} width={100} height={100} />

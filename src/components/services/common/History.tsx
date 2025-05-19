@@ -11,13 +11,13 @@ interface HistoryProps {
 const History: React.FC<HistoryProps> = ({ heading, highlight, description1, description2 }) => {
     return (
         <div className='flex flex-col justify-center items-center pt-8 px-4'>
-            <h2 className='md:text-3xl text-2xl  font-bold text-center'>
+            <h2 className='md:text-xl lg:text-2xl text-base  font-bold text-center'>
                 {heading}
                 <span className='text-gradient'> {highlight}</span>
             </h2>
-            <div className='py-5 md:px-10 lg:px-20 font-light'>
-                <p className='lg:text-xl text-base text-[#3A3A3A]  text-justify '>{description1}</p>
-                <p className='lg:text-xl text-base text-[#3A3A3A] py-4 text-justify '>{description2}</p>
+            <div className='py-5 md:px-12  lg:px-24 font-light '>
+                <p className='lg:text-base md:text-sm text-xs text-[#3A3A3A]  text-justify '>{description1}</p>
+                <p className='lg:text-base md:text-sm text-xs text-[#3A3A3A] py-4 text-justify '>{description2}</p>
             </div>
         </div>
     );

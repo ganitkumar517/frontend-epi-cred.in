@@ -64,9 +64,11 @@ const page = () => {
                                                           <ExploreLoan/>
                                                           <EducationLoan/>
                                                           <TypesLoan/>
+
                                                           <TypeProvider/>
-                                                          <ComparisonBanks/>
                                                           <BankLenders/>
+                                                          <ComparisonBanks/>
+
                                                           <DocumentLoan/>
                                                           <OurServices/>
                                                           <BestEducationLoan/>

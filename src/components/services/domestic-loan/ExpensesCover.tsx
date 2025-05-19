@@ -1,11 +1,11 @@
 import React from 'react'
 import Image from 'next/image'
-import Step1 from '../../../../public/services/right.png'
-import Step2 from '../../../../public/services/doc.png'
-import Step3 from '../../../../public/services/required.png'
-import Step4 from '../../../../public/services/forex.png'
-import Step5 from '../../../../public/services/moneyload.png'
-import Step6 from '../../../../public/services/activate.png'
+import Step1 from '../../../../public/services/tuition-fees.png'
+import Step2 from '../../../../public/services/exam-fees.png'
+import Step3 from '../../../../public/services/travel-expense.png'
+import Step4 from '../../../../public/services/study-material.png'
+import Step5 from '../../../../public/services/insurance.png'
+import Step6 from '../../../../public/services/hostel-expense.png'
 import AliceCarousel from 'react-alice-carousel';
 import 'react-alice-carousel/lib/alice-carousel.css';
 
@@ -42,7 +42,7 @@ const ExpensesCover = () => {
             backgroundColor: '#FFE7F0',
         },
         {
-            title: 'Travel Expenses ',
+            title: 'Accommodation ',
             imageSrc: Step6,
             description: 'This covers any accommodation fees charged by the education institution for a hostel or dormitory. ',
             backgroundColor: '#F8FFE6',

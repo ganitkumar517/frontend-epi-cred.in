@@ -142,7 +142,7 @@ export default function HowItWorks() {
 
     return (
         <div className='flex flex-col gap-16 py-20 md:px-12 px-4'>
-            <p className="text-gradient text-3xl font-bold text-center">How it Works?</p>
+            <p className="text-gradient lg:text-3xl md:text-2xl text-base font-bold text-center">How it Works?</p>
             <div className="flex justify-center items-center flex-col w-full gap-8">
                 {projectsData.map((project, index) => (
                     <div key={index} ref={project.ref} role="listitem" className="project-item w-dyn-item max-w-[1240px] w-full">

@@ -3,6 +3,7 @@ const TopBrandsImage = "https://res.cloudinary.com/dydvnnl6r/image/upload/v17314
 const GlobalCoverageImage = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731404886/services/cq3cyms0w3dbd6mevjdc.svg";
 const FlexiblePlansImage = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731404825/services/f4zw3iltdgznsowpbtco.svg";
 const SeamlessActivationImage = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731404814/services/ys4oeggrnllt00bazely.svg";
+import Seamless from './../../../../public/services/seamless.png'
 import WhyUsFeatures from '../common/WhyUsFeatures';
 
 const cardData = [
@@ -33,7 +34,7 @@ const cardData = [
   {
     id: 'panel4',
     title: '24/7 Support',
-    imageSrc: SeamlessActivationImage,
+    imageSrc: Seamless,
     description: 'Worried about facing issues once you move abroad? Our team is there to assist you with any questions or problems. You can reach us anytime.'
   }
 ];

@@ -124,18 +124,30 @@ const ViewBlog = () => {
         alert("URL copied to clipboard!");
     };
 
-    const metaData = parse(blog?.metaData || "");
-    const schemaData = metaData?.querySelector('script[type="application/ld+json"]')?.innerHTML || '';
+    const extractJsonFromScript = (scriptContent: string) => {
+        try {
+            const match = scriptContent.match(/<script[^>]*>([\s\S]*?)<\/script>/);
+            if (match && match[1]) {
+                return match[1].trim();
+            }
+            return scriptContent;
+        } catch (error) {
+            console.error('Error extracting JSON from script:', error);
+            return '';
+        }
+    };
+
+    const metaData = blog?.metaData ? extractJsonFromScript(blog.metaData) : "";
+    const schemaData = metaData;
 
     return (
         <>
-
-                {schemaData && (
-                    <script
-                        type="application/ld+json"
-                        dangerouslySetInnerHTML={{ __html: schemaData }}
-                    />
-                )}
+            {schemaData && (
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: schemaData }}
+                />
+            )}
             <Nav>
                 <div id='blog-detail' className='home-page'>
                     <div className={`${loading ? "block" : "hidden"}`}>
@@ -287,7 +299,7 @@ const ViewBlog = () => {
                                                 </div>
                                                 <Box className="mt-4">
                                                     <div className="text-[11px] font-sarabun text-center">
-                                                        By continuing, I have read Epicred’s <span className="text-[#3A71FF]">terms</span> and <span className="text-[#3A71FF]">privacy policy.</span>
+                                                        By continuing, I have read Epicred's <span className="text-[#3A71FF]">terms</span> and <span className="text-[#3A71FF]">privacy policy.</span>
                                                     </div>
                                                     <Box className="flex gap-4 justify-center mt-2">
                                                         <button type="submit" className="bg-custom-effect hover:scale-105 transition-custom py-3 text-xs px-5 w-60 rounded-lg text-white my-2 font-bold">

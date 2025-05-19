@@ -34,7 +34,7 @@ const cardData = [
   {
     id: 'panel4',
     title: '24/7 Support',
-    imageSrc: Seamless,
+    imageSrc: SeamlessActivationImage,
     description: 'Worried about facing issues once you move abroad? Our team is there to assist you with any questions or problems. You can reach us anytime.'
   }
 ];

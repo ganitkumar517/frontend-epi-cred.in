@@ -25,7 +25,7 @@ export default function StepsOpen() {
         {
             title: 'Application with ICICI Bank UK',
             imageSrc: Step3,
-            description: 'Our team will handle the backend process directly with the bank. You won’t have to worry about back-and-forth communication or compliance issues.',
+            description: 'Our team will handle the backend process directly with the bank. You won’t have to worry about back and forth communication or compliance issues.',
             backgroundColor: '#E5E5FF',
         },
         {

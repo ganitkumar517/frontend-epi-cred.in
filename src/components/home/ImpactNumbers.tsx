@@ -40,7 +40,7 @@ export default function ImpactNumbers() {
                 <p className='text-base lg:text-xl mt-4  '>Turning your study abroad dream into reality </p>
             </div>
             <div className='hidden xl:flex lg:flex justify-center flex-col items-center text-center' ref={sectionRef}>
-                <div className='flex w-full justify-evenly items-center -ml-[60px]  '>
+                <div className='flex w-full justify-evenly items-center gap-16 -ml-[40px]  '>
                     <RatingSection
                         number={impactData[0].number}
                         numberText={impactData[0].numberText}
@@ -54,7 +54,7 @@ export default function ImpactNumbers() {
                         sectionRef={sectionRef}
                     />
                 </div>
-                <div className='flex justify-evenly w-full gap-6 items-center  '>
+                <div className='flex justify-evenly w-full gap-10 items-center  '>
                     <RatingSection
                         number={impactData[2].number}
                         numberText={impactData[2].numberText}

@@ -157,8 +157,8 @@ export default function HowItWorks() {
                         >
                             <div className='w-full p-8 md:pl-16 lg:h-[500px] md:h-[302px] h-[600px] rounded-2xl relative bg-white flex md:flex-row flex-col justify-between items-center overflow-hidden gap-20' style={{ boxShadow: '0px 2.168px 17.342px 0px #DFE9F9' }}>
                                 <div className='lg:max-w-[440px] max-w-[340px] w-full flex flex-col gap-6 mt-16 md:mt-7'>
-                                    <p className='lg:text-4xl text-xl font-bold text-[#5D0033]'>{project.title}</p>
-                                    <p className='text-[#393397] font-bold lg:text-base text-[10px]'>{project.description}</p>
+                                    <p className='xl:text-4xl lg:text-xl text-xl font-bold text-[#5D0033]'>{project.title}</p>
+                                    <p className='text-[#393397] font-bold xl:text-base lg:text-sm text-[10px]'>{project.description}</p>
                                     <button className={`${index % 2 === 0 ? 'border-[#02347D] text-[#02347D]' : 'border-[#660038] text-[#660038]'} font-bold lg:text-xl text-[10px] border py-2.5 rounded-lg md:mt-7`}>Explore Now</button>
                                 </div>
                                 <div>

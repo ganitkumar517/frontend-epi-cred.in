@@ -104,8 +104,9 @@ export default function Spiral() {
         window.addEventListener("resize", checkScreenSize);
         return () => window.removeEventListener("resize", checkScreenSize);
     }, []);
+
     return (
-        <div className="spiral-container lg:h-[200vh] md:h-[150vh] h-[200vh] -mb-20 lg:mb-40 md:mt-0 mt-10" ref={containerRef}>
+        <div className="spiral-container lg:h-[200vh] md:h-[150vh] h-[180vh] -mb-20 lg:mb-40 md:mt-0 mt-10" ref={containerRef}>
             <div className="">
                 <div className="spiral-wrapper">
                     <div className="spiral-item">

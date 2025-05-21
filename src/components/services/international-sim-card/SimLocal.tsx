@@ -56,8 +56,8 @@ const SimLocal = () => {
       image: "/images/Canada.png",
       label: "Non-Plans For Australia ",
       icons: [
-        { icon: SendIcon, text: "1GB data" },
-        { icon: SendIcon, text: "From $5.00 " },
+        { icon: SendIcon, text: "3GB data" },
+        { icon: SendIcon, text: "From $7.50 " },
       ],
     },
     {
@@ -66,7 +66,7 @@ const SimLocal = () => {
       label: "Non-Plans For Canada ",
       icons: [
         { icon: SendIcon, text: "1GB data" },
-        { icon: SendIcon, text: "From $4.50" },
+        { icon: SendIcon, text: "From $5.00" },
       ],
     },
     {
@@ -74,8 +74,8 @@ const SimLocal = () => {
       image: "/images/Germany.png",
       label: "Non-Plans For Germany ",
       icons: [
-        { icon: SendIcon, text: "Protein rich" },
-        { icon: SendIcon, text: "Farm sourced" },
+        { icon: SendIcon, text: "1GB data " },
+        { icon: SendIcon, text: "From $4.50" },
       ],
     },
   ];
@@ -83,7 +83,7 @@ const SimLocal = () => {
   const renderCard = (card: typeof foodTypes[number], index: number) => (
     <div
       key={index}
-      className="p-2.5 border-[1px] w-full  rounded-xl cursor-pointer hover:border-gradient hover:border-2"
+      className="p-2.5 border-[1px] w-full  rounded-xl cursor-pointer "
     >
       <Image
         src={card.image}
@@ -92,13 +92,13 @@ const SimLocal = () => {
         className="w-full rounded-md"
         alt={card.label}
       />
-      <p className="font-montserrat text-base font-normal leading-7 text-start mt-3 text-[#4479ce]">
+      <p className="font-montserrat md:text-sm text-xs font-bold leading-7 text-start mt-3 text-black">
         {card.label}
       </p>
       {card.icons.map((item, i) => (
         <div key={i} className="flex items-center gap-4 my-4">
           <item.icon className="text-[#1F3F77] text-sm mt-1" />
-          <p className="text-sm">{item.text}</p>
+          <p className="md:text-sm text-xssm">{item.text}</p>
         </div>
       ))}
     </div>
@@ -112,7 +112,7 @@ const SimLocal = () => {
 
   return (
     <div className="mt-16">
-      <h2 className="text-2xl md:text-3xl font-bold text-center">
+      <h2 className="lg:text-2xl md:text-xl text-base font-bold text-center">
         Sim <span className="text-gradient">Local</span>
       </h2>
 

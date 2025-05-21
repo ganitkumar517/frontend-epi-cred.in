@@ -1,11 +1,11 @@
 const insuranceData = [
   {
     countryName : "Australia",
-    about : "Overseas Student Health Cover (OSHC) is compulsory for the students planning to study in Australia. It covers doctor visits, hospital stays, and prescription medications. OSHC plans vary based on insurance providers, and students must hold insurance for the duration of their study in Australia. At EpiCred, we understand that studying abroad is not an easy journey. Having the right insurance can help you provide the safety and protection without thinking about finances. Our insurance team helps students find the most affordable and customised plans that suit the needs of individual student. We compare different options from reliable and trusted companies, so that every student can get the best deal without searching multiple options themselves and can focus on their studies. ",
+    about : "Overseas Student Health Cover (OSHC) is compulsory for the students planning to study in Australia. It covers doctor Visits, hospital stays, and prescription medications. OSHC plans vary based on insurance providers, and students must hold insurance for the duration of their study in Australia. At EpiCred, we understand that studying abroad is not an easy journey. Having the right insurance can help you provide the safety and protection without thinking about finances. Our insurance team helps students find the most affordable and customised plans that suit the needs of individual student. We compare different options from reliable and trusted companies, so that every student can get the best deal without searching multiple options themselves and can focus on their studies. ",
     insuranceProvider : "CBHS, AHM, Nib, Allianz Care, Medibank, and Bupa ",
     companies :[
       {
-        "name": "AHM",
+        "name": "AHM Health Insurance",
         "logo": "/banks-logo/ahm-logo.png",
         "points": [
           "100% of shared/private room costs (overnight & same-day)",
@@ -31,7 +31,7 @@ const insuranceData = [
             "name": "Out of Hospital Medical Services",
             "tableContent": [
               {
-                "headerName": "Doctor Visits",
+                "headerName": "Doctor Visits (General , Practitioner Consultations)",
                 "context": "100% of the MBS fee"
               },
               {
@@ -132,7 +132,7 @@ const insuranceData = [
         ]
       },
       {
-        "name": "Allianz",
+        "name": "Allianz Health Insurance",
         "logo": "/banks-logo/allianz.png",
         "points": [
           "100% of shared/private room costs (overnight & same-day)",
@@ -158,7 +158,7 @@ const insuranceData = [
             "name": "Out of Hospital Medical Services",
             "tableContent": [
               {
-                "headerName": "Doctor Visits",
+                "headerName": "Doctor Visits (General , Practitioner Consultations)",
                 "context": "100% of the MBS fee"
               },
               {
@@ -259,7 +259,7 @@ const insuranceData = [
         ]
       },
       {
-        "name": "Bupa",
+        "name": "Bupa Health Insurance",
         "logo": "/banks-logo/bupa.png",
         "points": [
           "100% of shared/private room costs (overnight & same-day)",
@@ -285,7 +285,7 @@ const insuranceData = [
             "name": "Out of Hospital Medical Services",
             "tableContent": [
               {
-                "headerName": "Doctor Visits",
+                "headerName": "Doctor Visits (General , Practitioner Consultations)",
                 "context": "100% of the MBS fee"
               },
               {
@@ -386,7 +386,7 @@ const insuranceData = [
         ]
       },
       {
-        "name": "Medibank",
+        "name": "Medibank Health Insurance",
         "logo": "/banks-logo/medi-bank.png",
         "points": [
           "100% of shared/private room costs (overnight & same-day)",
@@ -412,7 +412,7 @@ const insuranceData = [
             "name": "Out of Hospital Medical Services",
             "tableContent": [
               {
-                "headerName": "Doctor Visits",
+                "headerName": "Doctor Visits (General , Practitioner Consultations)",
                 "context": "100% of the MBS fee"
               },
               {
@@ -513,7 +513,7 @@ const insuranceData = [
         ]
       },
       {
-        "name": "NIB",
+        "name": "NIB Health Insurance",
         "logo": "/banks-logo/nib.png",
         "points": [
           "100% of shared/private room costs (overnight & same-day)",
@@ -539,7 +539,7 @@ const insuranceData = [
             "name": "Out of Hospital Medical Services",
             "tableContent": [
               {
-                "headerName": "Doctor Visits",
+                "headerName": "Doctor Visits (General , Practitioner Consultations)",
                 "context": "100% of the MBS fee"
               },
               {
@@ -647,7 +647,7 @@ const insuranceData = [
     insuranceProvider : " Tata AIG , Bajaj Alliance ,Niva Bupa ,HDFC Ergo ,Royal Sundaram ,Star Health  ",
     companies :[
       {
-        "name": "Bajaj Allianz",
+        "name": "Bajaj Allianz Health Insurance",
         "logo": "/banks-logo/allianz.png",
         "points": ["Dental Treatment: $500 (Deductible $100, Med. Exp.)",
           "Mental & Nervous Disorders",
@@ -758,7 +758,7 @@ const insuranceData = [
         ]
       },
       {
-        "name": "HDFC Ergo",
+        "name": "HDFC ErgoHealth Insurance ",
         "logo": "/banks-logo/hdfc.png",
         "points": ["Dental Treatment: $500 (Deductible $100, Med. Exp.)",
           "Mental & Nervous Disorders",
@@ -1210,7 +1210,7 @@ const insuranceData = [
     insuranceProvider : "Southern Cross Travel Insurance (SCTI), Student Safe, Orbit Protect (Prime Plan), and Uni-Care ",
     companies: [
       {
-        "name": "SCTI",
+        "name": "SCTI Health Insurance",
         "logo": "/banks-logo/scti.png",
         "points": [
           "Medical Expense Coverage  ",
@@ -1243,7 +1243,7 @@ const insuranceData = [
             "tableContent": [
               {
                 "headerName": "",
-                "context": "Terrorism Cover-Up to NZ$100K"
+                "context": "Up to NZ$100K"
               }
             ]
           },
@@ -1252,7 +1252,7 @@ const insuranceData = [
             "tableContent": [
               {
                 "headerName": "",
-                "context": "Optical Cover: Up to NZ$300"
+                "context": " Up to NZ$300"
               }
             ]
           },
@@ -1261,7 +1261,7 @@ const insuranceData = [
             "tableContent": [
               {
                 "headerName": "",
-                "context": "Ancillary Services: Up to NZ$500"
+                "context": " Up to NZ$500"
               }
             ]
           },
@@ -1270,7 +1270,7 @@ const insuranceData = [
             "tableContent": [
               {
                 "headerName": "",
-                "context": "Mental Health: Up to NZ$30,000"
+                "context": " Up to NZ$30,000"
               }
             ]
           },
@@ -1279,7 +1279,7 @@ const insuranceData = [
             "tableContent": [
               {
                 "headerName": "",
-                "context": "Sexual Health: Up to NZ$250"
+                "context": " Up to NZ$250"
               }
             ]
           },
@@ -1288,7 +1288,7 @@ const insuranceData = [
             "tableContent": [
               {
                 "headerName": "",
-                "context": "Emergency Dental: Up to NZ$500"
+                "context": " Up to NZ$500"
               }
             ]
           },
@@ -1517,7 +1517,7 @@ const insuranceData = [
             "tableContent": [
               {
                 "headerName": "Medical Evacuation",
-                "context": "-Unlimited"
+                "context": "Unlimited"
               }
             ]
           },
@@ -2349,7 +2349,7 @@ const insuranceData = [
     about : "Countries like Ireland, France and Spain also require mandatory health insurance for international students. Plans are customized according to each country's healthcare system, ensuring that students are protected during their course of study in abroad. At EpiCred, we understand that studying abroad is not an easy journey. Having the right insurance can help you provide the safety and protection without thinking about finances. Our insurance team helps students find the most affordable and customised plans that suit the needs of individual student. We compare different options from reliable and trusted companies, so that every student can get the best deal without searching multiple options themselves and can focus on their studies. ",
     insuranceProvider : " Tata AIG , Bajaj Alliance ,Niva Bupa ,HDFC Ergo ,Royal Sundaram ,Star Health  ",
     companies : [{
-      name: "Bajaj Allianz",
+      name: "Bajaj Allianz Health Insurance",
       logo : "/banks-logo/allianz.png",
       "points": ["Dental Treatment: $500 (Deductible $100, Med. Exp.)",
         "Mental & Nervous Disorders",
@@ -2458,8 +2458,9 @@ const insuranceData = [
           ]
         }
       ]
-    },{
-      name: "HDFC Ergo",
+    },
+    {
+      name: "HDFC Ergo Health Insurance",
       logo : "/banks-logo/hdfc.png",
       "points": ["Dental Treatment: $250 (Deductible $100)",
         "Mental & Nervous Disorders",
@@ -2568,8 +2569,9 @@ const insuranceData = [
           ]
         }
       ]
-    },{
-      name: "Royal Sundaram",
+    },
+    {
+      name: "Royal Sundaram Health Insurance",
       logo : "/banks-logo/royal.png",
       "points": ["Dental Treatment: $250 ",
         "Pre-existing Cover",
@@ -2677,7 +2679,7 @@ const insuranceData = [
         }
       ]
     },{
-      name: "Star Health",
+      name: "Star Health Insurance",
       logo : "/services/star-health.svg",
       "points": ["Dental Treatment: $250 (Deductible $100, Med. Exp.)",
         "Sponsor Protection",
@@ -2786,8 +2788,9 @@ const insuranceData = [
       ]
     }
   ]
-  },{
-    name : "Tata AIG",
+  },
+  {
+    name : "Tata AIG Health Insurance",
     logo : "/banks-logo/tata.png",
     "points": ["Dental Treatment: $250 ",
       "Pre-existing Cover",

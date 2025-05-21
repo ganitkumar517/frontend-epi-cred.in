@@ -16,7 +16,7 @@ const Eligibility = () => {
             documents: [
                 'Aadhar card',
                 'Valid water/electricity/LPG Bill',
-                'Voter’s ID card',
+                'Voters ID card',
                 'Current house lease agreement',
                 'Valid passport',
             ],
@@ -100,24 +100,24 @@ const Eligibility = () => {
     ];
     return (
         <div className='flex flex-col justify-center gap-7 lg:px-8 px-2 mt-7'>
-            <h2 className='text-[#4479CE] md:text-3xl text-xl'>Eligibility and Requirements </h2>
-            <h2 className='text-[#4479CE] md:text-2xl text-base'>How to Apply for a Student Loan for Studying Abroad? </h2>
-            <ul className="list-disc list-inside md:text-base text-xs text-gray-700 space-y-1 mt-2 ">
+            <h2 className='text-[#4479CE] lg:text-4xl  md:text-xl text-base font-bold'>Eligibility and Requirements </h2>
+            <h2 className='text-[#4479CE] lg:text-2xl  md:text-xl text-base font-bold'>How to Apply for a Student Loan for Studying Abroad? </h2>
+            <ul className="list-disc list-inside md:text-sm text-xs text-gray-700 space-y-1 mt-2 ">
                 <li className='font-bold'>Step 1: <span className='font-normal'>Research & Compare Loan Options</span></li>
                 <li className='font-bold'>Step 2: <span className='font-normal'>Check Your Eligibility</span></li>
                 <li className='font-bold'>Step 3: <span className='font-normal'>Gather Required Documents</span></li>
                 <li className='font-bold'>Step 4: <span className='font-normal'>Submit Application & Verification Process</span></li>
             </ul>
-            <h2 className='text-[#4479CE] md:text-2xl text-base'>Documents required to apply for a study abroad loan</h2>
-            <p className='md:text-base text-xs'>You will need to submit a range of documents when you apply for study abroad loan. Here, we have listed all the common documents you will have to be ready with when applying for the loan.  </p>
-            <h2 className='text-[#4479CE] md:text-2xl text-base'>For applicants:</h2>
+            <h2 className='text-[#4479CE] lg:text-2xl  md:text-xl text-base font-bold'>Documents required to apply for a study abroad loan</h2>
+            <p className='md:text-sm text-xs'>You will need to submit a range of documents when you apply for study abroad loan. Here, we have listed all the common documents you will have to be ready with when applying for the loan.  </p>
+            <h2 className='text-[#4479CE] lg:text-2xl  md:text-xl text-base font-bold'>For applicants:</h2>
             <div className=" mt-6 xl:px-72">
                 <TableContainer component={Paper} className="min-w-[600px]">
-                    <Table aria-label="document table">
+                    <Table aria-label="document table" sx={{ border: '1px solid black' }}>
                         <TableHead>
                             <TableRow className="bg-[#640075]">
-                                <TableCell className="text-white font-bold">Document Type</TableCell>
-                                <TableCell className="text-white font-bold">Documents Applicable</TableCell>
+                                <TableCell className="text-white font-bold" sx={{ border: '1px solid black' }}>Document Type</TableCell>
+                                <TableCell className="text-white font-bold" sx={{ border: '1px solid black' }}>Documents Applicable</TableCell>
                             </TableRow>
                         </TableHead>
                         <TableBody>
@@ -126,9 +126,9 @@ const Eligibility = () => {
                                     key={index}
                                     className={index % 2 === 0 ? 'bg-white' : 'bg-[#EFE5FF]'}
                                 >
-                                    <TableCell className="font-semibold">{row.type}</TableCell>
-                                    <TableCell>
-                                        <ul className="list-disc list-inside space-y-1">
+                                    <TableCell className="font-semibold" sx={{ border: '1px solid black' }}>{row.type}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }}>
+                                        <ul className="list-disc list-inside space-y-1 text-sm">
                                             {row.documents.map((doc, i) => (
                                                 <li key={i}>{doc}</li>
                                             ))}
@@ -140,14 +140,14 @@ const Eligibility = () => {
                     </Table>
                 </TableContainer>
             </div>
-            <h2 className='text-[#4479CE] md:text-2xl text-base'>For Co - applicants:</h2>
+            <h2 className='text-[#4479CE] lg:text-2xl  md:text-xl text-base font-bold'>For Co - applicants:</h2>
             <div className=" mt-6 xl:px-72">
                 <TableContainer component={Paper} className="min-w-[600px]">
-                    <Table aria-label="document table">
+                    <Table aria-label="document table" sx={{ border: '1px solid black' }}>
                         <TableHead>
                             <TableRow className="bg-[#640075]">
-                                <TableCell className="text-white font-bold">Document Type</TableCell>
-                                <TableCell className="text-white font-bold">Documents Applicable</TableCell>
+                                <TableCell className="text-white font-bold" sx={{ border: '1px solid black' }}>Document Type</TableCell>
+                                <TableCell className="text-white font-bold" sx={{ border: '1px solid black' }}>Documents Applicable</TableCell>
                             </TableRow>
                         </TableHead>
                         <TableBody>
@@ -156,9 +156,9 @@ const Eligibility = () => {
                                     key={index}
                                     className={index % 2 === 0 ? 'bg-white' : 'bg-[#EFE5FF]'}
                                 >
-                                    <TableCell className="font-semibold">{row.type}</TableCell>
-                                    <TableCell>
-                                        <ul className="list-disc list-inside space-y-1">
+                                    <TableCell className="font-semibold" sx={{ border: '1px solid black' }}>{row.type}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }}>
+                                        <ul className="list-disc list-inside space-y-1 text-sm">
                                             {row.documents.map((doc, i) => (
                                                 <li key={i}>{doc}</li>
                                             ))}

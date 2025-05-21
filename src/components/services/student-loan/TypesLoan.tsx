@@ -53,11 +53,11 @@ const TypesLoan = () => {
   return (
     <div>
       <div className='flex flex-col justify-center items-center pt-8 px-4'>
-        <h2 className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center'>
+        <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center'>
           Types of <span className='text-gradient'> Student Loan</span>
         </h2>
-        <p className='md:px-10 lg:text-base text-sm px-4 py-3'>
-          There are two types of loans that you can choose to finance your education. Let’s understand these: 
+        <p className='md:px-10 md:text-sm text-xs px-4 py-3'>
+          There are two types of loans that you can choose to finance your education. Let's understand these:
         </p>
 
         {/* Cards instead of table */}
@@ -67,7 +67,7 @@ const TypesLoan = () => {
               key={index}
               className="bg-[#EFE5FF] rounded-xl shadow-md p-6 text-sm text-[#3A3A3A]"
             >
-              <h3 className="text-lg font-semibold text-[#640075] mb-2">
+              <h3 className="text-sm font-semibold text-[#640075] mb-2">
                 {index === 0 ? 'Secured Education Loan' : 'Unsecured Education Loan'}
               </h3>
               <p>{item.bank}</p>
@@ -78,7 +78,7 @@ const TypesLoan = () => {
               key={index + 1}
               className="bg-[#EFE5FF] rounded-xl shadow-md p-6 text-sm text-[#3A3A3A]"
             >
-              <h3 className="text-lg font-semibold text-[#640075] mb-2">
+              <h3 className="text-sm font-semibold text-[#640075] mb-2">
                 {index === 0 ? 'Unsecured Education Loan' : 'Secured Education Loan'}
               </h3>
               <p>{item.amount}</p>
@@ -88,20 +88,20 @@ const TypesLoan = () => {
       </div>
 
       <div className='mt-16 flex flex-col justify-center items-center px-4'>
-        <h2 className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center'>
+        <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center'>
           Secured Vs Unsecured <span className='text-gradient'> Education Loan</span>
         </h2>
-        <p className='lg:px-20 md:px-10 lg:text-base text-sm px-4 py-3'>
-          Now, let’s understand the major differences between these. 
+        <p className='lg:px-20 md:px-10 md:text-sm text-xs px-4 py-3'>
+          Now, let's understand the major differences between these.
         </p>
         <div className="overflow-auto w-full px-4 lg:px-20 mt-10">
           <TableContainer component={Paper}>
-            <Table sx={{ minWidth: 650 }} aria-label="loan comparison table">
+            <Table sx={{ minWidth: 650, border: '1px solid black' }} aria-label="loan comparison table">
               <TableHead>
                 <TableRow sx={{ backgroundColor: '#640075' }}>
                   {['Feature', 'Secured Education Loan', 'UnSecured Education Loan'].map(
                     (header, index) => (
-                      <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold' }}>
+                      <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }}>
                         {header}
                       </TableCell>
                     )
@@ -114,9 +114,9 @@ const TypesLoan = () => {
                     key={index}
                     sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                   >
-                    <TableCell sx={{ fontWeight: 'bold' }}>{row.bank}</TableCell>
-                    <TableCell>{row.amount}</TableCell>
-                    <TableCell>{row.rate}</TableCell>
+                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }}>{row.bank}</TableCell>
+                    <TableCell sx={{ border: '1px solid black' }}>{row.amount}</TableCell>
+                    <TableCell sx={{ border: '1px solid black' }}>{row.rate}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>

@@ -24,23 +24,30 @@ const FactorsRefinance = () => {
 
   return (
     <div className='mt-24'>
-      <h2 className='text-2xl md:text-3xl font-bold text-center'>
+      <h2 className='lg:text-2xl md:text-xl text-base font-bold text-center'>
       Factors To Consider while  <span className='text-gradient'>Refinancing Your Education Loan</span>
       </h2>
 
       <div className="flex flex-col gap-10 xl:px-24 px-4 mt-10">
-        <p className='md:text-base lg:text-xl text-sm'>There are four types of study loan transfers.  </p>
+        <p className='md:text-sm  text-xs'>While selecting a lender students need to keep in mind two important factors: interest rate and repayment policies. Choosing the correct lender based on these two factors can considerably reduce the amount you need to repay.  </p>
 
         {loanTypes.map((item, index) => (
           <div key={index} className="flex items-start gap-4">
             <SendIcon className="text-[#1F3F77] mt-1" />
             <div>
-              <p className="md:text-base lg:text-xl text-sm font-medium">{item.title}</p>
-              <p className="text-sm md:text-base text-[#555] mt-1">{item.description}</p>
+              <p className="md:text-sm  text-xs font-medium">{item.title}</p>
+              <p className="md:text-sm  text-xs text-[#555] mt-1">{item.description}</p>
             </div>
           </div>
         ))}
-        <p className='md:text-base lg:text-xl text-sm'>Do you want a stress-free transition from one study loan to a better loan? Talk to our experts at EpiCred today and let them handle everything. From researching a new lender to closure of your old loan our experts are there for you every step of the way.</p>
+        <p className='md:text-sm  text-xs'>Do you want a stress-free transition from one study loan to a better loan? Talk to our experts at EpiCred today and let them handle everything. From researching a new lender to closure of your old loan our experts are there for you every step of the way.</p>
+        <div className='flex flex-col justify-center items-center'>
+        <button
+            className="shin bg-custom-effect p-2 w-[160px] sm:w-[180px] rounded-lg text-white font-bold hover:scale-105 transition-custom"
+          >
+            Talk to our Expert
+          </button>
+        </div>
       </div>
     </div>
   );

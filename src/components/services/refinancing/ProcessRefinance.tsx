@@ -1,64 +1,64 @@
 import React from 'react';
 import Image from 'next/image';
-import Expert from '../../../../public/services/expert.svg';
+import Expert from '../../../../public/country-page/submitapp.png';
 import GIC from '../../../../public/services/gic.svg';
-import Simplified from '../../../../public/services/simplified.svg';
+import Simplified from '../../../../public/country-page/apply.png';
 import Process from '../../../../public/services/process.svg';
-import Trusted from '../../../../public/services/Trusted-partner.svg';
-import Seamless from '../../../../public/services/seamless-coordination.svg';
-import Affordable from '../../../../public/services/affordable-options.svg';
-import Indian from '../../../../public/services/indian-focused.svg';
+import Trusted from '../../../../public/country-page/submitapp.png';
+import Seamless from '../../../../public/country-page/expert-sup.png';
+import Affordable from '../../../../public/country-page/new.png';
+import Indian from '../../../../public/country-page/one.png';
 
 const ProcesssRefinance = () => {
   const processData = [
     {
-      title: 'One Streamlined Education Loan',
+      title: 'Submit Quick Application',
       imageSrc: Expert,
       description:
-        'If you have multiple education loans from different lenders...',
+        'Fill in basic details about your course, country/university(if abroad), and funding need through our easy form.',
     },
     {
-      title: 'Extra Funds For The Future ',
+      title: 'One To One Consultant ',
       imageSrc: Indian,
       description:
-        'The extra funds you save by switching to a loan with a lower interest rate...',
+        'Our education loan expert will personally reach out to understand your goals, financial background, and preferences , so we can guide your better.',
     },
     {
-      title: 'Longer Repayment Tenure',
+      title: 'Expert Support',
       imageSrc: Seamless,
       description:
-        'Students who are unable to repay their study loan in the specified tenure...',
+        'No more confusion, we’ll help you prepare and organize all necessary documents for your application, including co-applicant and collateral details(if needed).',
     },
     {
-      title: 'Saving Money',
+      title: 'Apply For Loan Foreclosure ',
       imageSrc: Simplified,
       description:
-        'With refinancing you can both lower your monthly payments and save on the interest...',
+        'Apply for loan foreclosure with your current lender.  ',
     },
     {
-      title: 'Trusted Financial Partner',
+      title: 'Hassel Free Document',
       imageSrc: Trusted,
       description:
-        'Partnering with reliable lenders ensures transparency and support during refinancing.',
+        'Hassle-free document submission via our experts.',
     },
     {
-      title: 'Affordable Options',
+      title: 'New Lender Approval',
       imageSrc: Affordable,
       description:
-        'Choose from a variety of refinancing options tailored to your financial capacity.',
+        'After approval, the new lender will issue a check of the outstanding amount to your previous lender.  ',
     },
   ];
 
   const renderCard = (card: any, index: number) => (
     <div
       key={index}
-      className='flex flex-col justify-center w-full max-w-xs border p-4 items-center rounded-xl transition-shadow duration-300 ease-in-out hover:shadow-[0_4px_32px_0px_#D5E3FA] border-grad-hover'
+      className='flex flex-col justify-center w-full max-w-xs border p-6 items-center rounded-xl transition-shadow duration-300 ease-in-out hover:shadow-[0_4px_32px_0px_#D5E3FA] '
     >
-      <Image src={card.imageSrc} alt={card.title} width={100} height={100} />
-      <h3 className='text-lg md:text-xl text-[#3A3A3A] text-center py-4 font-semibold'>
+      <Image src={card.imageSrc} alt={card.title} width={50} height={50} />
+      <h3 className='md:text-sm text-xs text-[#3A3A3A] text-center py-4 font-semibold'>
         {card.title}
       </h3>
-      <p className='text-sm md:text-base text-[#3A3A3A] py-3 text-justify'>
+      <p className='md:text-sm text-xs text-[#3A3A3A] py-3 text-justify'>
         {card.description}
       </p>
     </div>
@@ -73,26 +73,27 @@ const ProcesssRefinance = () => {
   // Paragraphs to inject between groups
   const paragraphTexts = [
     'EpiCred helps you identify the best lender suited to your financial situation and needs. With the detailed comprehensive and comparative analysis provided by our financial experts, you can focus on your education and career debt-free! ',
+     'Once you have chosen a new lender: ',
     'That’s it! After receiving the cheque your previous loan is closed, and you can start lesser EMI payments to your new lender.  ',
   ];
 
   return (
     <div className='flex flex-col justify-center items-center pt-16 px-4 md:px-10 lg:px-20'>
-      <h2 className='md:text-3xl text-xl text-[#3A3A3A] py-4 font-bold text-center'>
+      <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center'>
         Process Of  <span className='text-gradient'>Refinancing Your Education Loan With Epicred</span>
       </h2>
-      <p className='text-[#3A3A3A]  py-2 md:text-xl text-base'>
+      <p className='text-[#3A3A3A]  py-2 md:text-sm text-xs'>
       With EpiCred you can optimise your study loan by following these simple steps:  
       </p>
 
       {/* Render grouped cards with paragraph in between */}
-      <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5  py-10'>
+      <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5  md:max-w-[1100px]  py-10'>
         {groupedCards.map((group, groupIndex) => (
           <React.Fragment key={groupIndex}>
             {group.map((card, cardIndex) => renderCard(card, cardIndex + groupIndex * 3))}
             {groupIndex < paragraphTexts.length && (
-              <div className='col-span-full'>
-                <p className=' text-base md:text-lg text-[#3A3A3A] py-6'>
+              <div className='col-span-full w-full mx-auto'>
+                <p className=' md:text-sm text-xs text-[#3A3A3A] py-6'>
                   {paragraphTexts[groupIndex]}
                 </p>
               </div>

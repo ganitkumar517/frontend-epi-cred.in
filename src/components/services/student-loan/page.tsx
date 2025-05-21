@@ -21,6 +21,7 @@ import Review from '../common/Review';
 import Footer from '@/components/common/Footer';
 import Nav from '@/components/common/Nav';
 import FaqPage from './Faq';
+import ApplyEducationLoan from './ApplyEducationLoan';
 
 const page = () => {
      const router = useRouter();
@@ -73,6 +74,7 @@ const page = () => {
                                                           <OurServices/>
                                                           <BestEducationLoan/>
                                                           <FinancialService/>
+                                                          <ApplyEducationLoan/>
                                                           <RepaymentProcess/>
                                                           <CalculateEmi/>
                                                           <CountryCard/>

@@ -59,7 +59,7 @@ const ServiceBanner: React.FC<ServiceBannerProps> = ({
       <div className="flex justify-between  items-center z-20">
         {/* Left Section: Text and Buttons */}
         <div className="xl:pl-24 md:pl-12 pl-4 flex flex-col xl:gap-10 gap-4 mt-7 z-30">
-          <h1 className="xl:text-5xl lg:text-4xl md:text-2xl text-xl text-gradient font-bold">{title}</h1>
+          <h1 className=" lg:text-4xl md:text-3xl text-2xl text-gradient font-bold">{title}</h1>
           <ul className="grid lg:grid-cols-2 xl:gap-6  gap-4 lg:text-base text-sm">
             {listItems.map((item, index) => (
               <li key={index} className="flex items-center gap-2">

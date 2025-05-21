@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 
 type FAQItem = {
   question: string;
-  answer: string;
+  answer: string | JSX.Element;
 };
 
 type FaqAccordionProps = {
@@ -44,13 +44,13 @@ const FaqServices: React.FC<FaqAccordionProps> = ({ data }) => {
               {faq.question}
               <span>{isOpen ? '−' : '+'}</span>
             </h3>
-            <p
+            <div
               className={`transition-all duration-500 ease-in-out overflow-hidden ${
                 isOpen ? 'max-h-96 opacity-100 py-5' : 'max-h-0 opacity-0 py-0'
-              } bg-white md:text-sm text-xs whitespace-pre-line px-4 border   ${borderColor} border-t-0 rounded-md rounded-t-none`}
+              } bg-white md:text-sm text-xs whitespace-pre-line px-4 border ${borderColor} border-t-0 rounded-md rounded-t-none`}
             >
               {faq.answer}
-            </p>
+            </div>
           </div>
         );
       })}

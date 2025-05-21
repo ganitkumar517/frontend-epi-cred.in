@@ -1,13 +1,13 @@
 import React from 'react'
 import Image from 'next/image';
-import Expert from '../../../../public/services/expert.svg'
+import Expert from '../../../../public/country-page/streamline.png'
 import GIC from '../../../../public/services/gic.svg'
-import Simplified from '../../../../public/services/simplified.svg'
+import Simplified from '../../../../public/country-page/saving.png'
 import Process from '../../../../public/services/process.svg'
 import Trusted from '../../../../public/services/Trusted-partner.svg'
-import Seamless from '../../../../public/services/seamless-coordination.svg'
+import Seamless from '../../../../public/country-page/longer.png'
 import Affordable from '../../../../public/services/affordable-options.svg'
-import Indian from '../../../../public/services/indian-focused.svg'
+import Indian from '../../../../public/country-page/extra.png'
 import AliceCarousel from 'react-alice-carousel';
 import 'react-alice-carousel/lib/alice-carousel.css';
 
@@ -59,19 +59,19 @@ const BenefitsRefinance = () => {
   ));
   return (
     <div className='flex flex-col justify-center items-center pt-16 px-4 lg:px-10'>
-      <h2 className='md:text-3xl mxs:text-2xl text-xl  text-[#3A3A3A] py-4 font-bold text-center'>
+      <h2 className='md:text-xl lg:text-2xl text-base  text-[#3A3A3A] py-4 font-bold text-center'>
 Benefits of <span className='text-gradient'>Education Loan Refinancing</span>
       </h2>
-      <p className='text-[#3A3A3A]  text-center py-2 md:text-xl text-base'>If you are struggling with the huge financial burden of a study loan here are a couple of listed benefits you can avail of by refinancing your education loan:</p>
-      <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-20 py-10 cursor-default'>
+      <p className='text-[#3A3A3A]  text-center py-2 md:text-sm text-xs'>If you are struggling with the huge financial burden of a study loan here are a couple of listed benefits you can avail of by refinancing your education loan:</p>
+      <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 py-10 cursor-default'>
         {processData.map((card, index) => (
           <div
             key={index}
-            className='flex flex-col justify-center w-full max-w-xs   border p-4 items-center rounded-xl transition-shadow duration-300 ease-in-out hover:shadow-[0_4px_32px_0px_#D5E3FA] border-grad-hover hover:!rounded-xl'
+            className='flex flex-col justify-center w-full max-w-xs h-auto   border p-6 items-center rounded-xl transition-shadow duration-300 ease-in-out hover:shadow-[0_4px_32px_0px_#D5E3FA] border-grad-hover hover:!rounded-xl'
           >
-            <Image src={card.imageSrc} alt={card.title} width={100} height={100} />
-            <h3 className='text-lg md:text-xl text-[#3A3A3A] text-center py-4 font-semibold h-[40px] mt-5'>{card.title}</h3>
-            <p className='text-sm md:text-base text-[#3A3A3A] py-3 text-justify h-[200px] mt-6'>{card.description}</p>
+            <Image src={card.imageSrc} alt={card.title} width={50} height={50} />
+            <h3 className='md:text-sm text-xs text-[#3A3A3A] text-center py-4 font-semibold  mt-5'>{card.title}</h3>
+            <p className='tmd:text-sm text-xs text-[#3A3A3A] py-3 text-justify lg:h-[200px] xl:h-auto '>{card.description}</p>
           </div>
         ))}
       </div>

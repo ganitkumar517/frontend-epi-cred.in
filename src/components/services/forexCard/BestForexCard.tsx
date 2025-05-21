@@ -64,8 +64,8 @@ const BestForexCard = () => {
             className='flex flex-col justify-center w-full max-w-xs h-[390px] border border-[#E6E6E6] p-6 items-center rounded-xl mx-auto'
         >
             <Image src={card.imageSrc} alt="" width={200} height={100} className='py-3' />
-            <h3 className='text-xl text-[#3A3A3A] text-center py-2 font-semibold'>{card.title}</h3>
-            <ul className="list-disc list-outside pl-5 text-left text-[#8D8D8D] text-base space-y-1 h-[200px] overflow-auto w-full">
+            <h3 className='md:text-sm text-xs text-[#3A3A3A] text-center py-2 font-semibold'>{card.title}</h3>
+            <ul className="list-disc list-outside pl-5 text-left text-[#8D8D8D] md:text-sm text-xs  space-y-1 h-[200px] overflow-auto w-full">
   {card.description.map((item: string | number | bigint | boolean | React.ReactElement<any, string | React.JSXElementConstructor<any>> | Iterable<React.ReactNode> | React.ReactPortal | Promise<React.AwaitedReactNode> | null | undefined, idx: React.Key | null | undefined) => (
     <li key={idx}>{item}</li>
   ))}
@@ -86,8 +86,8 @@ const BestForexCard = () => {
 
     return (
         <div className='flex flex-col justify-center items-center pt-8 px-4'>
-            <h2 className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center'>Best<span className='text-gradient'> Forex Card For Students</span> </h2>
-            <p className='text-[#3A3A3A]   py-2 lg:text-xl mxs:text-base text-sm lg:px-20 md:px-10 px-4 font-light'>You are very well aware of the fact that there are a variety of student Forex cards, but we have chosen some of the best ones for you. View the list of the 5 best Forex cards for students. </p>
+            <h2 className='md:text-xl lg:text-2xl  text-base text-[#3A3A3A] py-4 font-bold text-center'>Best<span className='text-gradient'> Forex Card For Students</span> </h2>
+            <p className='text-[#3A3A3A]   py-2  md:text-sm text-xs lg:px-20 md:px-10 px-4 font-light'>You are very well aware of the fact that there are a variety of student Forex cards, but we have chosen some of the best ones for you. View the list of the 5 best Forex cards for students. </p>
             <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-12 py-10 '>
                 {cardData.map((card, index) => (
                     <div
@@ -95,8 +95,8 @@ const BestForexCard = () => {
                         className='flex flex-col justify-center w-full max-w-xs h-[390px] border-gradient p-6 items-center rounded-xl mx-auto'
                     >
                         <Image src={card.imageSrc} alt="" width={200} height={100} className='py-3' />
-                        <h3 className='text-xl text-[#3A3A3A] text-center py-2 font-semibold'>{card.title}</h3>
-                        <ul className="list-disc list-outside pl-5 text-left text-[#8D8D8D] text-base space-y-1 h-[200px] overflow-auto w-full">
+                        <h3 className='md:text-sm text-xs text-[#3A3A3A] text-center py-2 font-semibold'>{card.title}</h3>
+                        <ul className="list-disc list-outside pl-5 text-left text-[#8D8D8D] md:text-sm text-xs space-y-1 h-[200px] overflow-auto w-full">
   {card.description.map((item, idx) => (
     <li key={idx}>{item}</li>
   ))}

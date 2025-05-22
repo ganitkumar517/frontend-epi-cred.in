@@ -7,14 +7,14 @@ const EligibleRequire = () => {
 
   return (
     <div className='mt-16'>
-      <h2 className='text-2xl md:text-3xl font-bold text-center'>
+      <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center'>
       Eligibility Requirements for Securing    <span className='text-gradient'>an InCred Education Loan</span>
       </h2>
 
       <div className="flex flex-col gap-10 lg:px-20 md:px-10 px-4 mt-10">
-        <p className='md:text-base lg:text-xl text-sm font-light'>To apply for InCred’s Education Loan, you will need to fulfill some basic requirements. Now, if you are taking an unsecured loan, there will be specific requirements for co-applicant as well. Let’s list them down: </p>
+        <p className='md:text-sm text-xs font-light'>To apply for InCred’s Education Loan, you will need to fulfill some basic requirements. Now, if you are taking an unsecured loan, there will be specific requirements for co-applicant as well. Let’s list them down: </p>
 
-        <div className="grid grid-cols-1  md:gap-10 gap-5 rounded-lg border-l-4 border-[#07007D] p-4" style={{ background: 'linear-gradient(90deg, #EDF4FF 0%, #F7FAFF 100%)' }}>
+        <div className="grid grid-cols-1   gap-3 rounded-lg border-l-4 border-[#07007D] p-4" style={{ background: 'linear-gradient(90deg, #EDF4FF 0%, #F7FAFF 100%)' }}>
             <p className='text-xl font-normal'>Eligibility For Applicant</p>
     {[
       "You must be a citizen of India",
@@ -23,11 +23,11 @@ const EligibleRequire = () => {
     ].map((text, index) => (
       <div key={index} className="flex items-center gap-4 font-light">
         <SendIcon className="text-[#1F3F77] mt-1" />
-        <p className="md:text-base text-sm">{text}</p>
+        <p className="md:text-sm text-xs">{text}</p>
       </div>
     ))}
   </div>
-  <div className="grid grid-cols-1  md:gap-10 gap-5 rounded-lg border-l-4 border-[#07007D] p-4" style={{ background: 'linear-gradient(90deg, #EDF4FF 0%, #F7FAFF 100%)' }}>
+  <div className="grid grid-cols-1  gap-3 rounded-lg border-l-4 border-[#07007D] p-4" style={{ background: 'linear-gradient(90deg, #EDF4FF 0%, #F7FAFF 100%)' }}>
             <p className='text-xl font-normal'>Eligibility for Co-applicant </p>
     {[
       "Your co-applicant should have a stable source of income and a good credit history.  ",
@@ -35,18 +35,18 @@ const EligibleRequire = () => {
     ].map((text, index) => (
       <div key={index} className="flex items-center gap-4 font-light">
         <SendIcon className="text-[#1F3F77] mt-1" />
-        <p className="md:text-base  text-sm">{text}</p>
+        <p className="md:text-sm text-xs">{text}</p>
       </div>
     ))}
   </div>
-  <div className="grid grid-cols-1  md:gap-10 gap-5 rounded-lg border-l-4 border-[#07007D] p-4" style={{ background: 'linear-gradient(90deg, #EDF4FF 0%, #F7FAFF 100%)' }}>
+  <div className="grid grid-cols-1   gap-3 rounded-lg border-l-4 border-[#07007D] p-4" style={{ background: 'linear-gradient(90deg, #EDF4FF 0%, #F7FAFF 100%)' }}>
             <p className='text-xl font-normal'>Collateral </p>
     {[
       "Depending on the loan amount and applicant profile, collateral may be required. InCred offers both secured (with collateral) and unsecured (without collateral) education loans. ",
     ].map((text, index) => (
       <div key={index} className="flex items-center gap-4 font-light">
         <SendIcon className="text-[#1F3F77] mt-1" />
-        <p className="md:text-base  text-sm">{text}</p>
+        <p className="md:text-sm text-xs">{text}</p>
       </div>
     ))}
   </div>

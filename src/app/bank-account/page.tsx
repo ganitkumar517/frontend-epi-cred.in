@@ -1,5 +1,5 @@
 import React from "react";
-import BankAccount from "@/components/services/bank-account/page";
+import BankAccount from "@/components/uk-bank-account/page";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {

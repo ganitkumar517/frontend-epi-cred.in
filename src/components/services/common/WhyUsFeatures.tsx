@@ -24,7 +24,7 @@ const WhyUsFeatures: React.FC<ChooseProps> = ({ cardData, heading, paragraph, hi
       <p className='md:text-sm text-xs text-[#3A3A3A] text-center px-4 md:px-36'>
         {paragraph}
       </p>
-      <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 md:gap-20 py-10 '>
+      <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 sm:gap-10 md:gap-20 py-10 '>
         {cardData.map((card, index) => (
           <div
             key={index}

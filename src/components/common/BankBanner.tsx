@@ -64,13 +64,13 @@ const BankBanner = ({
             <Grid />
           </div>
           <p
-            className="xl:text-5xl lg:text-3xl text-2xl font-bold text-nowrap z-20"
+            className="xl:text-5xl lg:text-3xl mxs:text-2xl text-xl font-bold text-nowrap z-20 "
             style={{ color: textColor }}
           >
             {title}
           </p>
           <p
-            className="xl:text-2xl lg:text-xl text-base z-20"
+            className="xl:text-2xl lg:text-xl mxs:text-base text-sm z-20"
             style={{ color: descriptionColor }}
           >
            Unlock hassle-free education loan assistance with EpiCred!

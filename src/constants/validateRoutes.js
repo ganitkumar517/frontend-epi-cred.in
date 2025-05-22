@@ -12,7 +12,6 @@ export const validateRoutes = [
     "HDFC Credila Education Loan",
     "Axis Bank Education Loan",
     "Auxilo Education Loan",
-    "Leap Finance Education Loan",
     "ICICI Bank Study Abroad Loan",
     "Bank Of Baroda Education Loan",
     "Prodigy Finance Education Loan",

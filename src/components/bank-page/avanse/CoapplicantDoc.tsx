@@ -24,7 +24,7 @@ const CoapplicantDoc = () => {
         },
         {
             bank: 'Collateral Documents',
-            amount: '1-year loan account statement (if any existing loan with other banks). ',
+            amount: 'Legal and property documents for collateral ',
         },
         {
             bank: 'Co-borrower/Guarantor Bank Statement',
@@ -37,18 +37,18 @@ const CoapplicantDoc = () => {
     ];
   return (
     <div className='flex flex-col justify-center items-center pt-8 px-4' >
-              <h2 className='md:text-3xl mxs:text-2xl text-xl text-[#3A3A3A] py-4 font-bold text-center'>
+              <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center'>
               Co- Applicants 
         <span className='text-gradient'> Documents</span>
       </h2>
-                <div className=" overflow-auto  px-4 lg:px-20 mt-10  w-full">
+                <div className=" overflow-auto  px-4 lg:px-20 mt-10  max-w-[1074px] w-full">
                     <TableContainer component={Paper}>
                         <Table  sx={{minWidth: 650}} aria-label="loan comparison table">
                             <TableHead>
                                 <TableRow sx={{ backgroundColor: '#640075' }}>
                                     {['Expense Type', 'Coverage Details'].map(
                                         (header, index) => (
-                                            <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold' }}>
+                                            <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold' , border: '1px solid black' }}>
                                                 {header}
                                             </TableCell>
                                         )
@@ -61,15 +61,15 @@ const CoapplicantDoc = () => {
                                         key={index}
                                         sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                                     >
-                                        <TableCell sx={{ fontWeight: 'bold' }}>{row.bank}</TableCell>
-                                        <TableCell>{row.amount}</TableCell>
+                                        <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }}>{row.bank}</TableCell>
+                                        <TableCell sx={{border: '1px solid black'}}>{row.amount}</TableCell>
                                     </TableRow>
                                 ))}
                             </TableBody>
                         </Table>
                     </TableContainer>
                 </div>
-                <p className='lg:text-xl md:text-base text-sm py-8 px-4 md:px-10 lg:px-20 font-light'>Hate spending hours on paperwork and worrying about making mistakes. Now you can sit back and relax. How? Let EpiCred handle the documentation process.   </p>
+                <p className=' md:text-sm text-xs py-8 px-4 md:px-10  font-light'>Hate spending hours on paperwork and worrying about making mistakes. Now you can sit back and relax. How? Let EpiCred handle the documentation process.   </p>
             </div>
   )
 }

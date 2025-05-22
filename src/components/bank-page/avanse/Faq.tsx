@@ -39,7 +39,7 @@ import FaqAccordion from '../../services/common/FaqServices';
     {
       question: "Is Avanse recognised by the RBI?",
       answer:
-        "YeYes! Avanse Finacial Services is a Non-Banking Finacial Company (NBFC) recognised by the Reserve Bank of India. It is registered as a non-deposit-taking NBFC and regulated by the RBI.",
+        "Yes! Avanse Finacial Services is a Non-Banking Finacial Company (NBFC) recognised by the Reserve Bank of India. It is registered as a non-deposit-taking NBFC and regulated by the RBI.",
     },
   ];
 

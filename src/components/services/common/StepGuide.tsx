@@ -34,7 +34,7 @@ const StepGuide: React.FC<ChooseProps> = ({ cardData, heading, highlight , descr
         className='py-3'
       />
       <div className='text-center'>
-        <p className='text-base text-justify md:text-lg text-[#3A3A3A] py-2 font-bold'>
+        <p className='text-base text-center md:text-lg text-[#3A3A3A] py-2 font-bold'>
           {card.title}
         </p>
         <p className='text-sm text-justify md:text-base text-[#3A3A3A] pt-3'>
@@ -74,15 +74,15 @@ const StepGuide: React.FC<ChooseProps> = ({ cardData, heading, highlight , descr
             <Image
               src={card.imageSrc}
               alt={card.title}
-              width={50}
-              height={50}
+              width={100}
+              height={100}
               className='py-3'
             />
             <div className='text-center'>
               <p className='md:text-sm text-xs text-[#3A3A3A] py-2 font-bold'>
                 {card.title}
               </p>
-              <p className='md:text-sm text-xs text-[#3A3A3A] pt-3 text-justify'>
+              <p className='md:text-sm text-xs text-[#3A3A3A] pt-3 text-justify h-[150px]'>
                 {card.description}
               </p>
             </div>

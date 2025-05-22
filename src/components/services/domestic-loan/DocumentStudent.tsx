@@ -97,20 +97,21 @@ const DocumentStudent = () => {
               key={row.type}
               sx={{
                 backgroundColor: index % 2 === 0 ?'#FFFFFF' : '#EFE5FF',
-                height: 64, 
+                height: 64,
+                border: '1px solid #000000', 
               }}
             >
-              <TableCell sx={{ borderRight: '1px solid #000000', width: '20%' }}>
+              <TableCell sx={{ border: '1px solid #000000', width: '20%' }}>
                 <strong>{row.type}</strong>
               </TableCell>
-              <TableCell sx={{ borderRight: '1px solid #000000', width: '40%' }}>
+              <TableCell sx={{ border: '1px solid #000000', width: '40%' }}>
                 <ul style={{ paddingLeft: '1rem', margin: 0 }}>
                   {row.applicant.map((item, i) => (
                     <li className={row.applicant.length > 1 ? 'list-disc' : ''} key={i}>{item}</li>
                   ))}
                 </ul>
               </TableCell>
-              <TableCell sx={{ width: '40%' }}>
+              <TableCell sx={{ width: '40%', border: '1px solid #000000' }}>
                 <ul style={{ paddingLeft: '1rem', margin: 0 }}>
                   {row.coApplicant.map((item, i) => (
                     item && (

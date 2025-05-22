@@ -59,16 +59,16 @@ const EssentialBlock = () => {
 
     return (
         <div className='flex flex-col justify-center items-center pt-8 px-4'>
-            <h2 className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center'>Essential Things To Remember About Your <span className='text-gradient'> Blocked Account</span> </h2>
+            <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center'>Essential Things To Remember About Your <span className='text-gradient'> Blocked Account</span> </h2>
             <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 md:gap-8 lg:gap-12 py-10 '>
                 {cardData.map((card, index) => (
                     <div
                         key={index}
-                        className='flex flex-col justify-center w-full max-w-xs h-[330px] border-gradient p-6 items-center rounded-xl mx-auto'
+                        className='flex flex-col justify-center w-full max-w-[230px]   h-[290px]  p-6 pt-0 items-center rounded-xl mx-auto border  transition-shadow duration-300 ease-in-out hover:shadow-[0_4px_32px_0px_#D5E3FA] border-grad-hover '
                     >
-                        <Image src={card.imageSrc} alt="" width={100} height={100} className='py-3' />
-                        <h3 className='text-xl text-[#3A3A3A] text-center py-2 font-semibold'>{card.title}</h3>
-                        <p className='text-[#8D8D8D] text-base space-y-1 h-[100px]'>{card.description}</p>
+                        <Image src={card.imageSrc} alt="" width={50} height={50} className='py-3' />
+                        <h3 className='md:text-sm text-xs text-[#3A3A3A] text-center py-2 font-semibold'>{card.title}</h3>
+                        <p className='text-[#8D8D8D] md:text-sm text-xs space-y-1 h-[100px]'>{card.description}</p>
                     </div>
                 ))}
             </div>

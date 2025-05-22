@@ -51,19 +51,36 @@ const ComparisonLoan = () => {
 
   return (
     <div className='flex flex-col justify-center items-center gap-8 mt-10'>
-      <h2 className='md:text-3xl mxs:text-2xl text-xl text-[#3A3A3A] py-4 font-bold text-center'>
-      Types of
-        <span className='text-gradient'> Forex Card</span>
+      <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center'>
+      Comparison Between 
+        <span className='text-gradient'> Secured And Unsecured Education Loans</span>
       </h2>
-      <p>Let’s see what the main differences are between these two categories through the table below: </p>
+      <p className='md:text-sm text-xs py-8 px-4 md:px-12 lg:px-20  font-light'>Let's see what the main differences are between these two categories through the table below: </p>
       <div className="overflow-auto w-full px-4 lg:px-20">
                 <TableContainer component={Paper}>
-                  <Table sx={{ minWidth: 650 }} aria-label="loan comparison table">
+                  <Table 
+                    sx={{ 
+                      minWidth: 650,
+                      borderCollapse: 'collapse',
+                      '& th, & td': {
+                        border: '1px solid #000'
+                      }
+                    }} 
+                    aria-label="loan comparison table"
+                  >
                     <TableHead>
                       <TableRow sx={{ backgroundColor: '#640075' }}>
                         {['Feature', 'Collateral Education Loan', 'Collateral - Free Education Loan'].map(
                           (header, index) => (
-                            <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold' }}>
+                            <TableCell 
+                              key={index} 
+                              sx={{ 
+                                color: '#fff', 
+                                fontWeight: 'bold',
+                                border: '1px solid #000'
+                              }}
+                              className='w-1/3'
+                            >
                               {header}
                             </TableCell>
                           )
@@ -74,7 +91,12 @@ const ComparisonLoan = () => {
                       {tableData.map((row, index) => (
                         <TableRow
                           key={index}
-                          sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
+                          sx={{ 
+                            backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF',
+                            '& td': {
+                              border: '1px solid #000'
+                            }
+                          }}
                         >
                           <TableCell sx={{ fontWeight: 'bold' }}>{row.bank}</TableCell>
                           <TableCell>{row.amount}</TableCell>

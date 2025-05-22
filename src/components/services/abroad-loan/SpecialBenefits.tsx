@@ -28,7 +28,7 @@ const SpecialBenefits = () => {
       <ChooseLoan 
         heading="Special" 
         highlight="Benefits"
-        paragraph="Exclusive Perks for Your International Journey"
+        paragraph=""
         cardData={cardData} 
       />
     </div>

@@ -1,7 +1,7 @@
 import React from 'react'
-import Consultation from '../../../../public/services/consultation.svg'
-import Application from '../../../../public/services/application.svg'
-import Documentation from '../../../../public/services/documentation.svg'
+import Consultation from '../../../../public/country-page/public.png'
+import Application from '../../../../public/country-page/private.png'
+import Documentation from '../../../../public/country-page/nbfc.png'
 import Image, { StaticImageData } from 'next/image';
 import AliceCarousel from 'react-alice-carousel';
 import 'react-alice-carousel/lib/alice-carousel.css';
@@ -13,19 +13,19 @@ const TypeProvider = () => {
             title: 'Public Sector Bank',
             imageSrc: Consultation, 
             description: 'Public Sector Bank are government- owned institution that provide education loans at relatively lower interest rates compared to private banks.',
-            backgroundColor: '#E2E2FF',
+            backgroundColor: '#CBE8FF',
         },
         {
             title: 'Private Sector Bank',
             imageSrc: Documentation, 
             description: 'Private Banks in India are commercial banks that operate for profit and offer a variety of financial services, including education loans.',
-            backgroundColor: '#FFD6CE',
+            backgroundColor: '#DEFFD3',
         },
         {
             title: 'NBFC',
             imageSrc: Application, 
             description: 'NBFCs are financial entities that offer lending services without being classified as banks. They provide more flexible terms than traditional banks, making education loans accessible to a broader range of students. ',
-            backgroundColor: '#EBFDFF',
+            backgroundColor: '#F0F5CC',
         },
         ]
  
@@ -69,11 +69,11 @@ const TypeProvider = () => {
   ));
   return (
     <div className='flex flex-col justify-center items-center pt-8 '>
-      <h2 className='text-3xl  text-[#3A3A3A] py-4 font-bold text-center'>
+      <h2 className='md:text-xl lg:text-2xl text-base  text-[#3A3A3A] py-4 font-bold text-center'>
         Types of 
         <span className='text-gradient'> Education Loan Providers</span>
       </h2>
-      <p className='text-[#3A3A3A]  text-justify py-2 lg:px-20 md:px-10 lg:text-base text-sm px-4'>You will have three primary options to fund your education, whether abroad or in India. All three types of institutions provide education loans with different terms and conditions. Below is a visual introduction to the loan providers, which you may select from: </p>
+      <p className='text-[#3A3A3A]  text-justify py-2 lg:px-20 md:px-10 md:text-sm text-xs px-4'>You will have three primary options to fund your education, whether abroad or in India. All three types of institutions provide education loans with different terms and conditions. Below is a visual introduction to the loan providers, which you may select from: </p>
       <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-20 py-10 cursor-default'>
         {cardData.map((card, index) => (
           <div
@@ -87,15 +87,15 @@ const TypeProvider = () => {
             <Image
               src={card.imageSrc}
               alt={card.title}
-              width={100}
-              height={100}
+              width={50}
+              height={50}
               className='py-3'
             />
             <div className='text-center'>
-              <h3 className='text-base md:text-lg text-[#3A3A3A] py-2 font-bold'>
+              <h3 className='md:text-sm text-xs text-[#3A3A3A] py-2 font-bold'>
                 {card.title}
               </h3>
-              <p className='text-sm md:text-base text-[#3A3A3A] pt-3 text-justify h-[200px]'>
+              <p className='md:text-sm text-xs text-[#3A3A3A] pt-3 text-justify h-[150px]'>
                 {card.description}
               </p>
             </div>

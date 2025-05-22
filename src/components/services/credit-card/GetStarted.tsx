@@ -14,19 +14,19 @@ const GetStarted = () => {
         {
             title: 'Reached Out to EpiCred',
             imageSrc: Step1,
-            description: 'For an international student, the criteria for getting a credit card can vary and completely depend on the issuer. Our experts at EpiCred will help you understand what you exactly need to so that you can get a Credit card for the USA.',
+            description: 'For an international student, the criteria for getting a credit card can vary and completely depend on the issuer. Our experts at EpiCred will help you understand what you exactly need to so that you can get a Credit card for the USA.',
             backgroundColor: '#E2E2FF',
         },
         {
             title: 'Submit Your Documents',
             imageSrc: Step2,
-            description: 'After checking eligibility, gather all the documents required. They will basically ask for the following docs: Passport , Student visa (F-1 or J-1), Proof of U.S. address (such as a utility bill or lease agreement) ,SSN or ITIN (if applicable) ',
+            description: '1. After checking eligibility, gather all the documents required. Required documents include:\n• Passport\n• Student visa (F-1 or J-1)\n• Proof of U.S. address (such as a utility bill or lease agreement)\n• SSN or ITIN (if applicable)',
             backgroundColor: '#FFD6CE',
         },
         {
             title: 'Choose the type of Card',
             imageSrc: Step3,
-            description: 'On the basis of your requirements, we will guide help you decide the best card for you.  Accordingly, choose from student credit cards, secured credit cards, or no annual fee ones.',
+            description: 'On the basis of your requirements, we will guide help you decide the best card for you. Accordingly, choose from student credit cards, secured credit cards, or no annual fee ones.',
             backgroundColor: '#EBFDFF',
         },
         {
@@ -52,7 +52,7 @@ const GetStarted = () => {
         >
             <Image src={card.imageSrc} alt="" width={160} height={150} className='py-3' />
             <h3 className='text-xl text-[#3A3A3A] text-center py-2 font-semibold'>{card.title}</h3>
-            <p className='text-base text-[#3A3A3A] pt-3 text-center'>{card.description}</p>
+            <p className='text-base text-[#3A3A3A] pt-3 text-center whitespace-pre-line'>{card.description}</p>
         </div>
     )
     const responsive = {
@@ -68,19 +68,18 @@ const GetStarted = () => {
     ));
 
     return (
-        <div className='flex flex-col justify-center items-center pt-8 px-4'>
-            <h2 className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center'>How To Apply For A  <span className='text-gradient'> USA Credit Card As An International Students</span> </h2>
-            <p className='text-[#3A3A3A]  text-center py-2 md:text-xl text-base'>Your U.S. Credit Journey Begins Here in 6 Easy Steps</p>
+        <div className='flex flex-col justify-center items-center pt-16 px-4'>
+            <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center'>How To Apply For A  <span className='text-gradient'> USA Credit Card As An International Students</span> </h2>
             <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-12 py-10'>
                 {cardData.map((card, index) => (
                     <div
                         key={index}
                         style={{ backgroundColor: card.backgroundColor }}
-                        className='flex flex-col justify-center w-full max-w-xs border border-[#E6E6E6] p-6 items-center rounded-xl mx-auto'
+                        className='flex flex-col justify-center w-full md:w-[230px]  border border-[#E6E6E6] p-6 items-center rounded-xl mx-auto'
                     >
                         <Image src={card.imageSrc} alt="" width={160} height={150} className='py-3' />
-                        <h3 className='text-xl text-[#3A3A3A] text-center py-2 font-semibold'>{card.title}</h3>
-                        <p className='text-base text-[#3A3A3A] pt-3 text-justify h-[250px]'>{card.description}</p>
+                        <h3 className='md:text-sm text-xs text-[#3A3A3A] text-center py-2 font-semibold'>{card.title}</h3>
+                        <p className='md:text-sm text-xs text-[#3A3A3A] pt-3 text-justify whitespace-pre-line h-[250px]'>{card.description}</p>
                     </div>
                 ))}
             </div>

@@ -23,6 +23,7 @@ import OurServices from '../abroad-loan/OurServices';
 import BankLenders from '@/components/ad-page/BankLenders';
 import CountryCard from '../abroad-loan/Country';
 import FaqPage from './Faq';
+import ReadyApply from '../common/ReadyApply';
 
 interface FormValues {
     name: string;
@@ -96,12 +97,11 @@ const page = () => {
                     <History
                         heading="What is "
                         highlight="GIC?"
-                        description1=""  
-                        description2="A GIC (Guaranteed Investment Certificate) is a financial instrument required by Canadian immigration authorities to prove sufficient funds for your studies. We help Indian students secure their GICs quickly and easily. Get expert advice, fast processing, and comprehensive support throughout the application process.Apply now and start your Canadian adventure."
+                        description1="In simple words, a GIC account is a safe investment product from Canadian banks that guarantees you get your initial sum back along with some interest within a certain period. For Indian students, it proves to the Canadian government that they have enough cash to meet their living costs while studying in Canada. "  
+                        description2="From 2025 onward, the students need to deposit CAD 20,635 (approximately INR 12.34 lakhs) into their GIC account. This reflects how the living expenses in Canada have increased."
                     />
                     <AccountRequired/>
                     <BenefitsGIC/>
-                    <WhyUsGic />
                     <TypesGic/>
                     <StepGic />
                     <GicWorking />
@@ -111,7 +111,9 @@ const page = () => {
                     <OurServices/>
                     <BankLenders/>
                     <CountryCard/>
+                    <ReadyApply/>
                     <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="GIC (Canada)!" isLoading={isLoading} />
+
                     <FaqPage/>
                 </div>
                 <Footer />

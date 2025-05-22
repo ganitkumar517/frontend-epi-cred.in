@@ -59,7 +59,7 @@ export default function DreamDestination() {
     return (
         <div className="py-20 flex flex-col justify-center items-center">
             <div className="lg:mb-28 xl:mb-28 mb-10 text-center flex justify-center flex-col items-center">
-                <h2 className="text-[#3A3A3A] font-bold lg:text-4xl xl:text-4xl md:text-4xl text-2xl relative">
+                <h2 className="text-[#3A3A3A] font-bold lg:text-3xl md:text-2xl text-base relative">
                     Loan for your
                     <h2 className="text-gradient ml-2 lg:inline xl:inline md:inline">Dream Destination</h2>
                 </h2>

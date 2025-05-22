@@ -20,23 +20,23 @@ const EveryInternational = () => {
 
   return (
     <div className='mt-16'>
-      <h2 className='text-2xl md:text-3xl font-bold text-center'>
-        Types Of <span className='text-gradient'>Student Loan Transfer</span>
+      <h2 className='lg:text-2xl md:text-xl text-base font-bold text-center'>
+      Why Every Student Needs  <span className='text-gradient'>An International SIM Card</span>
       </h2>
 
       <div className="flex flex-col gap-10 xl:px-24 px-4 mt-10">
-        <p className='md:text-base lg:text-xl text-sm font-light'>You might be tempted to keep using your regular SIM card to escape the hassle of buying a new international SIM. With EpiCred the process the seamless.</p>
-         <p className='md:text-base lg:text-xl text-sm font-light'>Here we have highlighted all the benefits of using an International SIM Card.  </p>
+        <p className='md:text-sm  text-xs font-light'>You might be tempted to keep using your regular SIM card to escape the hassle of buying a new international SIM. With EpiCred the process the seamless.</p>
+         <p className='md:text-sm  text-xsfont-light'>Here we have highlighted all the benefits of using an International SIM Card.  </p>
         {loanTypes.map((item, index) => (
           <div key={index} className="flex items-start gap-4">
             <SendIcon className="text-[#1F3F77] mt-1" />
             <div>
-              <p className="md:text-base lg:text-xl text-sm font-medium">{item.title}</p>
-              <p className="text-sm md:text-base text-[#555] mt-1">{item.description}</p>
+              <p className="md:text-sm  text-xs font-medium">{item.title}</p>
+              <p className="md:text-sm  text-xs text-[#555] mt-1">{item.description}</p>
             </div>
           </div>
         ))}
-        <p className='md:text-base lg:text-xl text-sm font-light'>With EpiCred Stay Connected Anywhere, Anytime with Student-Friendly Plans</p>
+        <p className='md:text-sm  text-xs font-light'>With EpiCred Stay Connected Anywhere, Anytime with Student-Friendly Plans</p>
       </div>
     </div>
   );

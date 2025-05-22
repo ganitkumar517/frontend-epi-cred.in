@@ -9,7 +9,7 @@ const TypesGic = () => {
         {
           bank: 'Non - Cashable GIC',
           amount: 'Funds are locked for a specific term, similar to a fixed deposit.',
-          rate: 'Ideals for students who don’t need immediate access to funds.',
+          rate: 'Ideals for students who dont need immediate access to funds.',
         },
         {
           bank: 'Cashable GIC',
@@ -24,21 +24,21 @@ const TypesGic = () => {
       ];
   return (
     <div className='flex flex-col justify-center items-center gap-8 '>
-      <h2 className='md:text-3xl mxs:text-2xl text-xl text-[#3A3A3A] py-4 font-bold text-center'>
+      <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center'>
       Types of 
         <span className='text-gradient'> GIC Account For Indian Students</span>
       </h2>
-      <p className='text-[#3A3A3A]  text-justify py-2 lg:text-xl mxs:text-base text-sm lg:px-20 md:px-10 px-4'>
+      <p className='text-[#3A3A3A]  text-justify py-2 md:text-sm text-xs lg:px-20 md:px-10 px-4'>
         If you are an Indian student studying in Canada, you need to have a GIC account, particularly if you are a candidate for the Student Direct Stream (SDS) program. Let us understand why it is so necessary to have a GIC account: 
       </p>
-       <div className="overflow-auto w-full px-4 lg:px-20">
+       <div className="overflow-auto w-full max-w-[980px] px-4 lg:px-20">
                 <TableContainer component={Paper}>
-                  <Table sx={{ minWidth: 650 }} aria-label="loan comparison table">
+                  <Table sx={{ minWidth: 650, border: '1px solid black' }} aria-label="loan comparison table">
                     <TableHead>
                       <TableRow sx={{ backgroundColor: '#640075' }}>
                         {['Types of GIC', 'Description', 'Suitability'].map(
                           (header, index) => (
-                            <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold' }}>
+                            <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='w-1/3'>
                               {header}
                             </TableCell>
                           )
@@ -51,9 +51,9 @@ const TypesGic = () => {
                           key={index}
                           sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                         >
-                          <TableCell sx={{ fontWeight: 'bold' }}>{row.bank}</TableCell>
-                          <TableCell>{row.amount}</TableCell>
-                          <TableCell>{row.rate}</TableCell>
+                          <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }}>{row.bank}</TableCell>
+                          <TableCell sx={{ border: '1px solid black' }}>{row.amount}</TableCell>
+                          <TableCell sx={{ border: '1px solid black' }}>{row.rate}</TableCell>
                         </TableRow>
                       ))}
                     </TableBody>

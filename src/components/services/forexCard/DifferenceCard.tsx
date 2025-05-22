@@ -9,7 +9,7 @@ const DifferentCard = () => {
         {
           bank: 'Purpose',
           amount: 'Specifically designed for international travel, allowing users to preload foreign currencies.',
-          rate: 'Provides access to funds in the user’s bank account  for local and international transactions.',
+          rate: 'Provides access to funds in the users bank account  for local and international transactions.',
         },
         {
           bank: 'Currency Handling',
@@ -29,28 +29,28 @@ const DifferentCard = () => {
         {
           bank: 'Acceptance',
           amount: 'Widely accepted globally but may not be accepted at smaller vendor or in remote areas ',
-          rate: 'Universally accepted at ATMs and ,merchants worldwide.',
+          rate: 'Universally accepted at ATMs and merchants worldwide.',
         }
       ];
 
     
   return (
     <div className='flex flex-col justify-center items-center gap-8 '>
-      <h2 className='md:text-3xl mxs:text-2xl text-xl text-[#3A3A3A] py-4 font-bold text-center'>
+      <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center'>
       Difference Between 
         <span className='text-gradient'> Forex Card And Debit Card?</span>
       </h2>
-      <p className='text-[#3A3A3A]  text-justify py-2 lg:text-xl mxs:text-base text-sm lg:px-20 md:px-10 px-4 font-light'>
+      <p className='text-[#3A3A3A]  text-justify py-2 md:text-sm text-xs lg:px-20 md:px-10 px-4 font-light'>
       Forex cards and debit cards may appear alike, but they offer two very different services, especially when you study abroad. Forex cards allow you to cut down on cash transactions, while still connecting to your bank account online. Instead, Forex cards are developed specifically for foreign countries, promoting cashless transactions around the world without a significant financial strain to your budget. While debit cards are linked directly to your bank account, they can promote high foreign transaction fees to your account for using your bank account overseas and may even limit your transaction capabilities. Below will provide a comparison to each account specifically for student studying abroad. 
       </p>
        <div className="overflow-auto w-full px-4 lg:px-20">
                 <TableContainer component={Paper}>
-                  <Table sx={{ minWidth: 650 }} aria-label="loan comparison table">
+                  <Table sx={{ minWidth: 650, border: '1px solid black' }} aria-label="loan comparison table">
                     <TableHead>
                       <TableRow sx={{ backgroundColor: '#640075' }}>
                         {['Feature', 'Forex Card', 'Debit Card'].map(
                           (header, index) => (
-                            <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold' }}>
+                            <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }}>
                               {header}
                             </TableCell>
                           )
@@ -63,9 +63,9 @@ const DifferentCard = () => {
                           key={index}
                           sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                         >
-                          <TableCell sx={{ fontWeight: 'bold' }}>{row.bank}</TableCell>
-                          <TableCell>{row.amount}</TableCell>
-                          <TableCell>{row.rate}</TableCell>
+                          <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }}>{row.bank}</TableCell>
+                          <TableCell sx={{ border: '1px solid black' }}>{row.amount}</TableCell>
+                          <TableCell sx={{ border: '1px solid black' }}>{row.rate}</TableCell>
                         </TableRow>
                       ))}
                     </TableBody>

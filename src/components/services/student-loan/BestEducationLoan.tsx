@@ -152,16 +152,16 @@ const BestEducationLoan = () => {
 
   return (
     <div className='flex flex-col justify-center items-center pt-8 px-4'>
-      <h2 className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center'>Best Education <span className='text-gradient'>  Loan in 2025</span> </h2>
-      <h3 className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center mt-10'>Private Sector <span className='text-gradient'> Banks</span> </h3>
+      <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center'>Best Education <span className='text-gradient'>  Loan in 2025</span> </h2>
+      <h3 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center mt-10'>Private Sector <span className='text-gradient'> Banks</span> </h3>
       <div className="overflow-auto w-full px-4 lg:px-20 mt-10">
       <TableContainer component={Paper}>
-      <Table  sx={{ minWidth: 650 }} >
+      <Table sx={{ minWidth: 650, border: '1px solid black' }}>
         <TableHead>
           <TableRow sx={{ backgroundColor: '#640075' }}>
-            <TableCell sx={{ color: 'white', fontWeight: 'bold' }}>Name of the Bank</TableCell>
-            <TableCell sx={{ color: 'white', fontWeight: 'bold' }}>Interest Rate (p.a.)</TableCell>
-            <TableCell sx={{ color: 'white', fontWeight: 'bold' }}>Processing Fees</TableCell>
+            <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black' }}>Name of the Bank</TableCell>
+            <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black' }}>Interest Rate (p.a.)</TableCell>
+            <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black' }}>Processing Fees</TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
@@ -170,24 +170,24 @@ const BestEducationLoan = () => {
               key={row.bank}
               sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
             >
-              <TableCell sx={{ fontWeight: 'bold' }}>{row.bank}</TableCell>
-              <TableCell>{row.interestRate}</TableCell>
-              <TableCell>{row.processingFees}</TableCell>
+              <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }}>{row.bank}</TableCell>
+              <TableCell sx={{ border: '1px solid black' }}>{row.interestRate}</TableCell>
+              <TableCell sx={{ border: '1px solid black' }}>{row.processingFees}</TableCell>
             </TableRow>
           ))}
         </TableBody>
       </Table>
     </TableContainer>
       </div>
-      <h3 className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center mt-10'>Public Sector <span className='text-gradient'> Banks</span> </h3>
+      <h3 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center mt-10'>Public Sector <span className='text-gradient'> Banks</span> </h3>
       <div className="overflow-auto w-full px-4 lg:px-20 mt-10">
       <TableContainer component={Paper}>
-      <Table  sx={{ minWidth: 650 }} >
+      <Table sx={{ minWidth: 650, border: '1px solid black' }}>
         <TableHead>
           <TableRow sx={{ backgroundColor: '#640075' }}>
-            <TableCell sx={{ color: 'white', fontWeight: 'bold' }}>Name of the Bank</TableCell>
-            <TableCell sx={{ color: 'white', fontWeight: 'bold' }}>Interest Rate (p.a.)</TableCell>
-            <TableCell sx={{ color: 'white', fontWeight: 'bold' }}>Processing Fees</TableCell>
+            <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black' }}>Name of the Bank</TableCell>
+            <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black' }}>Interest Rate (p.a.)</TableCell>
+            <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black' }}>Processing Fees</TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
@@ -196,24 +196,24 @@ const BestEducationLoan = () => {
               key={row.bank}
               sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
             >
-              <TableCell sx={{ fontWeight: 'bold' }}>{row.bank}</TableCell>
-              <TableCell>{row.interestRate}</TableCell>
-              <TableCell>{row.processingFees}</TableCell>
+              <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }}>{row.bank}</TableCell>
+              <TableCell sx={{ border: '1px solid black' }}>{row.interestRate}</TableCell>
+              <TableCell sx={{ border: '1px solid black' }}>{row.processingFees}</TableCell>
             </TableRow>
           ))}
         </TableBody>
       </Table>
     </TableContainer>
       </div>
-      <h3 className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center mt-10'> <span className='text-gradient'>NBFCs</span> </h3>
+      <h3 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center mt-10'> <span className='text-gradient'>NBFCs</span> </h3>
       <div className="overflow-auto w-full px-4 lg:px-20 mt-10">
       <TableContainer component={Paper}>
-      <Table  sx={{ minWidth: 650 }} >
+      <Table sx={{ minWidth: 650, border: '1px solid black' }}>
         <TableHead>
           <TableRow sx={{ backgroundColor: '#640075' }}>
-            <TableCell sx={{ color: 'white', fontWeight: 'bold' }}>Name of the Bank</TableCell>
-            <TableCell sx={{ color: 'white', fontWeight: 'bold' }}>Interest Rate (p.a.)</TableCell>
-            <TableCell sx={{ color: 'white', fontWeight: 'bold' }}>Processing Fees</TableCell>
+            <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black' }}>Name of the Bank</TableCell>
+            <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black' }}>Interest Rate (p.a.)</TableCell>
+            <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black' }}>Processing Fees</TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
@@ -222,9 +222,9 @@ const BestEducationLoan = () => {
               key={row.bank}
               sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
             >
-              <TableCell sx={{ fontWeight: 'bold' }}>{row.bank}</TableCell>
-              <TableCell>{row.interestRate}</TableCell>
-              <TableCell>{row.processingFees}</TableCell>
+              <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }}>{row.bank}</TableCell>
+              <TableCell sx={{ border: '1px solid black' }}>{row.interestRate}</TableCell>
+              <TableCell sx={{ border: '1px solid black' }}>{row.processingFees}</TableCell>
             </TableRow>
           ))}
         </TableBody>

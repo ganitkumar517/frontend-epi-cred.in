@@ -73,22 +73,22 @@ const InsuranceCards = ({ selectedCountry }: Props) => {
   };
 
   return (
-    <div className="mt-16 flex flex-col xl:flex-row items-start gap-8">
-     <div className='flex flex-col gap-8'>
+    <div className="mt-16 flex flex-col xl:flex-row items-start gap-8 ">
+     <div className='flex flex-col gap-8 w-full '>
       {selectedCountry?.companies
         ?.slice(0, Math.ceil((selectedCountry.companies.length || 0) / 2))
         .map((company, cardIndex) => (
         <div
           key={company.name}
-          className="w-full p-6 rounded-2xl flex flex-col "
+          className="xl:w-[600px] w-full md:p-6 p-4 rounded-2xl flex flex-col  "
           style={{ boxShadow: '0px 4px 32px 0px #E4EEFF' }}
         >
           <div className="flex justify-between items-center">
-            <h3 className="text-2xl font-semibold">{company.name}</h3>
+            <h3 className="md:text-2xl text-xl font-semibold">{company.name}</h3>
             <Image src={company.logo} alt={`${company.name} logo`} width={120} height={60} />
           </div>
 
-          <div className="flex justify-between items-center mt-4">
+          <div className="flex flex-col md:flex-row justify-between gap-4 md:gap-0 md:items-center items-start mt-4">
             <div className="space-y-2">
               {company.points.map((text, index) => (
                 <div key={index} className="flex items-start gap-2">
@@ -97,7 +97,7 @@ const InsuranceCards = ({ selectedCountry }: Props) => {
                 </div>
               ))}
             </div>
-            <button className="shin bg-custom-effect p-2 w-[160px] sm:w-[180px] rounded-lg text-white font-bold hover:scale-105 transition-custom">
+            <button className="shin bg-custom-effect p-2 w-full sm:w-[180px] rounded-lg text-white font-bold hover:scale-105 transition-custom">
               Apply Now
             </button>
           </div>
@@ -134,13 +134,13 @@ const InsuranceCards = ({ selectedCountry }: Props) => {
                         section.tableContent.length > 0 &&
                         section.tableContent.map((item, idx) => (
                           <li key={idx} className="flex justify-between items-center gap-2 text-sm ">
-                            <div className='flex gap-1 items-center'>
-                            <SendIcon className="text-[#1F3F77] text-sm" />
+                            <div className='flex gap-3  items-start max-w-[200px] w-full'>
+                            <SendIcon className="text-[#1F3F77] text-sm mt-1" />
                             <p className="font-semibold  md:text-sm text-xs ">{item.headerName || section.name}</p>
 
                             </div>
 
-                            <span className='md:text-sm text-xs'>{item.context}</span>
+                            <span className='md:text-sm text-xs max-w-[200px] w-full'>{item.context}</span>
                           </li>
                         ))}
                     </ul>
@@ -152,7 +152,7 @@ const InsuranceCards = ({ selectedCountry }: Props) => {
         </div>
       ))}
       </div>
-      <div className='flex flex-col gap-8'>
+      <div className='flex flex-col gap-8 w-full'>
       {selectedCountry?.companies
         ?.slice(Math.ceil((selectedCountry.companies.length || 0) / 2), selectedCountry.companies.length)
         .map((company, idx) => {
@@ -160,7 +160,7 @@ const InsuranceCards = ({ selectedCountry }: Props) => {
           return (    
         <div
           key={company.name}
-          className="w-full p-6 rounded-2xl flex flex-col "
+          className="xl:w-[600px] w-full md:p-6 p-4 rounded-2xl flex flex-col "
           style={{ boxShadow: '0px 4px 32px 0px #E4EEFF' }}
         >
           <div className="flex justify-between items-center">
@@ -168,7 +168,7 @@ const InsuranceCards = ({ selectedCountry }: Props) => {
             <Image src={company.logo} alt={`${company.name} logo`} width={120} height={60} />
           </div>
 
-          <div className="flex justify-between items-center mt-4">
+          <div className="flex flex-col md:flex-row justify-between gap-4 md:gap-0 md:items-center items-start mt-4">
             <div className="space-y-2">
               {company.points.map((text, index) => (
                 <div key={index} className="flex items-start gap-2">
@@ -177,7 +177,7 @@ const InsuranceCards = ({ selectedCountry }: Props) => {
                 </div>
               ))}
             </div>
-            <button className="shin bg-custom-effect p-2 w-[160px] sm:w-[180px] rounded-lg text-white font-bold hover:scale-105 transition-custom">
+            <button className="shin bg-custom-effect p-2 w-full sm:w-[180px] rounded-lg text-white font-bold hover:scale-105 transition-custom">
               Apply Now
             </button>
           </div>
@@ -214,13 +214,13 @@ const InsuranceCards = ({ selectedCountry }: Props) => {
                         section.tableContent.length > 0 &&
                         section.tableContent.map((item, idx) => (
                           <li key={idx} className="flex justify-between items-center gap-2   ">
-                            <div className='flex gap-1 items-center '>
-                            <SendIcon className="text-[#1F3F77] " />
+                            <div className='flex gap-3  items-start max-w-[200px] w-full '>
+                            <SendIcon className="text-[#1F3F77] text-sm mt-1 " />
                             <p className="font-semibold  md:text-sm text-xs">{item.headerName || section.name}</p>
 
                             </div>
 
-                            <span className='md:text-sm text-xs'>{item.context}</span>
+                            <span className='md:text-sm text-xs max-w-[200px] w-full'>{item.context}</span>
                           </li>
                         ))}
                     </ul>

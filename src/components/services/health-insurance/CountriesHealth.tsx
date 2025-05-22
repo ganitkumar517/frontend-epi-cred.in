@@ -93,12 +93,12 @@ export default function CountriesHealth() {
     return (
         <div className="py-20 flex flex-col justify-center items-center">
             <div className=" text-center flex justify-center flex-col items-center">
-                <h2 className=" font-bold lg:text-4xl xl:text-4xl md:text-4xl text-2xl relative">
+                <h2 className=" font-bold lg:text-2xl md:text-xl text-base relative">
                 Countries Requiring Mandatory  
                     <h2 className="text-gradient ml-2 lg:inline xl:inline md:inline">Health Insurance</h2>
                 </h2>
             </div>
-             <p className='lg:text-xl mxs:text-base text-sm lg:px-20 md:px-10 px-4 py-16 font-light'>It is important to note that some countries mandate health insurance coverage for international students. If you want to study in any of the listed countries make sure to opt for a health insurance plan beforehand:</p>
+             <p className='md:text-sm text-xs lg:px-20 md:px-10 px-4 py-16 font-light'>It is important to note that some countries mandate health insurance coverage for international students. If you want to study in any of the listed countries make sure to opt for a health insurance plan beforehand:</p>
             <div className="block lg:hidden w-full px-4">
                 <AliceCarousel
                     items={items}
@@ -114,7 +114,7 @@ export default function CountriesHealth() {
             <div className="hidden lg:grid grid-cols-4 gap-6 px-6 md:px-10 lg:px-20">
                 {countries.map((country, index) => renderCountryCard(country, index))}
             </div>
-            <p className='lg:text-xl mxs:text-base text-sm lg:px-20 md:px-10 px-4 py-16 font-light'>Talk to our experts at EpiCred today and let us structure a comprehensive health insurance plan for a stress-free education experience abroad.  </p>
+            <p className='md:text-sm text-xs lg:px-20 md:px-10 px-4 py-16 font-light'>Talk to our experts at EpiCred today and let us structure a comprehensive health insurance plan for a stress-free education experience abroad.  </p>
         </div>
     );
 }

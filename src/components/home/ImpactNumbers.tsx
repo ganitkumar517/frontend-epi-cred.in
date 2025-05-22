@@ -88,7 +88,7 @@ export default function ImpactNumbers() {
                     />
                 </div>
                 <div>
-                    <Image src={VectorImage} alt='globIcon' width={300} height={320} className='w-auto h-auto' />
+                    <Image src={VectorImage} alt='globIcon' width={300} height={320} className='w-auto h-auto md:w-[300px] md:h-[320px]  ' />
                 </div>
                 <div className='flex justify-between w-full items-center  '>
                     <RatingSection

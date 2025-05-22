@@ -68,7 +68,7 @@ const page = () => {
       <Nav>
         <div className='home-page'>
         <ServiceBanner
-       title="DOMESTIC EDUCATION LOAN"
+       title=" EDUCATION LOAN IN INDIA"
        listItems={[
          "Low Interest Rates",
          "Quick Approval Process",
@@ -122,6 +122,7 @@ const page = () => {
           <OurServices/>
           <CountryCard/>
           <ReadyApply />
+          <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Domestic!" isLoading={isLoading} />
           <FaqPage/>
         </div>
         <Footer />

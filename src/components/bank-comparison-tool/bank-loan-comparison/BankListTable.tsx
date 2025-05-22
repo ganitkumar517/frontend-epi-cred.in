@@ -17,27 +17,27 @@ const StyledTableCell = styled(TableCell)(({ theme }) => ({
         color: theme.palette.common.white,
         zIndex: 2,
         textAlign: 'center',
-        minWidth: 300, // Large screen default width
+        minWidth: 300,
         minHeight: 100,
+        border: '1px solid black',
         '@media (max-width: 1024px)': {
             minWidth: 300,
             minHeight: 100,
         },
         '@media (max-width: 768px)': {
-            minWidth: 200, // Small screen adjustments
+            minWidth: 200,
             minHeight: 100,
-
         },
         '@media (max-width: 600px)': {
-            minWidth: 200, // Mobile view
+            minWidth: 200,
             minHeight: 100,
-
         },
     },
     [`&.${tableCellClasses.body}`]: {
         fontSize: 14,
+        border: '1px solid black',
         '@media (max-width: 768px)': {
-            fontSize: 12, // Smaller text for mobile/tablets
+            fontSize: 12,
         },
     },
 }));
@@ -48,7 +48,7 @@ const StickyFirstColumnHeader = styled(TableCell)(({ theme }) => ({
     background: 'linear-gradient(180deg, #390342 0%, #021339 100%)',
     color: theme.palette.common.white,
     zIndex: 3,
-    borderRight: '1px solid rgba(255, 255, 255, 0.12)',
+    border: '1px solid black',
     minWidth: 300,
     '@media (max-width: 1024px)': {
         minWidth: 300,
@@ -68,7 +68,7 @@ const StickyFirstColumnBody = styled(TableCell)(({ theme }) => ({
     textAlign: 'center',
     backgroundColor: theme.palette.background.default,
     zIndex: 1,
-    borderRight: '1px solid rgba(255, 255, 255, 0.12)',
+    border: '1px solid black',
     maxWidth: 300,
     minHeight: 100,
     '@media (max-width: 1024px)': {
@@ -89,6 +89,9 @@ const StickyFirstColumnBody = styled(TableCell)(({ theme }) => ({
 const StyledTableRow = styled(TableRow)(({ theme }) => ({
     '&:nth-of-type(odd)': {
         backgroundColor: theme.palette.action.hover,
+    },
+    '& td, & th': {
+        border: '1px solid black',
     },
 }));
 

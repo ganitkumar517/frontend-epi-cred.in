@@ -44,13 +44,14 @@ const rows = [
     type: 'Income Proof',
     applicant: ['Not required'],
     coApplicant: [
-      'For Salaried Co-applicants:',
-      'Last 3 months salary slips',
-      'Form 16 / income tax return for the last 2 years',
-      'Bank Statement for the last 6 months',
-      'For Self-employed Co-applicants:',
-      'Business address proof',
-      'ITR for last 2 years with income computation',
+      '<span class="ml-[-1.5rem] font-bold ">For Salaried Co-applicants:</span>',
+      ' Last 3 months salary slips',
+      ' Form 16 / income tax return for the last 2 years',
+      ' Bank Statement for the last 6 months',
+      ,
+      '<span class="ml-[-1.5rem] font-bold">For Self-employed Co-applicants:</span>',
+      ' Business address proof',
+      ' ITR for last 2 years with income computation',
       'Bank statement for the last 6 months',
     ],
   },
@@ -69,9 +70,9 @@ const rows = [
 const DocumentStudent = () => {
   return (
     <div>
-     <h2 className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center mt-10'> Documents Required For An  <span className='text-gradient'> Student Loan in India</span> </h2>
+     <h2 className='lg:text-2xl md:text-xl text-base text-[#3A3A3A] py-4 font-bold text-center mt-16'> Documents Required For An  <span className='text-gradient'> Student Loan in India</span> </h2>
      <div className="overflow-auto w-full px-4 lg:px-20 mt-3">
-    <p className='lg:text-xl md:text-base text-sm py-8 font-light' >You will need a long list of documents to get your education loan approved. The table below has the list of documents required to take an education loan in India for both applicants and co-applicants: </p>
+    <p className='md:text-sm  text-xs py-8 font-light' >You will need a long list of documents to get your education loan approved. The table below has the list of documents required to take an education loan in India for both applicants and co-applicants: </p>
     <TableContainer component={Paper}>
       <Table sx={{ minWidth: 750 }}>
         <TableHead sx={{ backgroundColor: '#640075' }}>
@@ -82,7 +83,7 @@ const DocumentStudent = () => {
                 sx={{
                   color: '#fff',
                   fontWeight: 'bold',
-                  borderRight: i !== 2 ? '1px solid #ccc' : 'none',
+                  borderRight: i !== 2 ? '1px solid #000000' : 'none',
                 }}
               >
                 {title}
@@ -99,20 +100,26 @@ const DocumentStudent = () => {
                 height: 64, 
               }}
             >
-              <TableCell sx={{ borderRight: '1px solid #ccc', width: '20%' }}>
+              <TableCell sx={{ borderRight: '1px solid #000000', width: '20%' }}>
                 <strong>{row.type}</strong>
               </TableCell>
-              <TableCell sx={{ borderRight: '1px solid #ccc', width: '40%' }}>
+              <TableCell sx={{ borderRight: '1px solid #000000', width: '40%' }}>
                 <ul style={{ paddingLeft: '1rem', margin: 0 }}>
                   {row.applicant.map((item, i) => (
-                    <li className='list-disc' key={i}>{item}</li>
+                    <li className={row.applicant.length > 1 ? 'list-disc' : ''} key={i}>{item}</li>
                   ))}
                 </ul>
               </TableCell>
               <TableCell sx={{ width: '40%' }}>
                 <ul style={{ paddingLeft: '1rem', margin: 0 }}>
                   {row.coApplicant.map((item, i) => (
-                    <li className='list-disc' key={i}>{item}</li>
+                    item && (
+                      <li 
+                        className={!item.includes('<span') ? 'list-disc' : ''} 
+                        key={i}
+                        dangerouslySetInnerHTML={{ __html: item }}
+                      />
+                    )
                   ))}
                 </ul>
               </TableCell>

@@ -51,11 +51,11 @@ const TypeEducation = () => {
       ]
   return (
     <div className='flex flex-col justify-center items-center gap-8 mt-12 '>
-      <h2 className='md:text-3xl mxs:text-2xl text-xl text-[#3A3A3A] py-4 font-bold text-center'>
+      <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center'>
       Top Banks That Offer 
         <span className='text-gradient'> GIC Canada For Indian Students</span>
       </h2>
-      <p className='text-[#3A3A3A] text-justify py-2 lg:text-xl mxs:text-base text-sm lg:px-20 md:px-10 px-4'>
+      <p className='text-[#3A3A3A] text-justify py-2 md:text-sm text-xs lg:px-20 md:px-10 px-4'>
       Below is a compact table of the banks from which Indian students can obtain a Guaranteed Investment Certificate account, with some relevant information for each of the listed institutions: 
       </p>
       <div className="w-full overflow-x-auto px-4 lg:px-20">

@@ -17,6 +17,7 @@ import Country from '@/components/trending-page/Country'
 import CountryCard from '@/components/services/abroad-loan/Country'
 import OurServices from '@/components/services/abroad-loan/OurServices'
 import MajorBenefits from './MajorBenefits'
+import HowToApply from './HowToApply'
 
 
 const page = () => {
@@ -27,12 +28,12 @@ const page = () => {
           bgColor="#443FFE"
           textColor="#1D196E"
           title="LeapFinance Education Loan"
-          descriptionColor="#000000"
+          descriptionColor="#000"
           logoSrc="/bank-logo/leap.png"
           logoAlt="leap"
           interestRate="Starting from 8.45%"
           serviceCharge="Free of Cost"
-          marginMoney="Nill"
+          marginMoney="NIL"
         />
         <p className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4 mt-16'>Leap Finance is an online financial platform that assists Indian students in securing education loans for studying abroad. It offers low-interest loans with no collateral requirement and can provide up to 100% of the tuition fees and other costs such as living costs and travel.</p>
         <History
@@ -49,8 +50,7 @@ const page = () => {
         <Documentation />
         <EducationStruggle />
         <RepaymentTerms />
-        <OurServices />
-        <CountryCard />
+        <HowToApply />
         <FaqPage />
 
         <Footer />

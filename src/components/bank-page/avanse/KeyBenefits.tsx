@@ -36,19 +36,19 @@ const KeyBenefits = () => {
 
   return (
     <div className='mt-16'>
-      <h2 className='text-2xl md:text-3xl font-bold text-center'>
+      <h2 className='lg:text-2xl md:text-xl text-base font-bold text-center'>
       Key Benefits of <span className='text-gradient'>Avanse Financial Services</span>
       </h2>
 
       <div className="flex flex-col gap-10 lg:px-20 md:px-10 px-4 mt-10">
-        <p className='md:text-base lg:text-xl text-sm font-light'>With an abroad education loan by Avanse Financial Services international students get many benefits  </p>
+        <p className='md:text-sm text-xs font-light'>With an abroad education loan by Avanse Financial Services international students get many benefits  </p>
 
         {loanTypes.map((item, index) => (
           <div key={index} className="flex items-start gap-4">
             <SendIcon className="text-[#1F3F77] mt-1" />
             <div>
-              <p className="md:text-base lg:text-xl text-sm font-medium">{item.title}</p>
-              <p className="text-sm md:text-base text-[#555] mt-1">{item.description}</p>
+              <p className="md:text-base  text-sm font-medium">{item.title}</p>
+              <p className="md:text-sm text-xs text-[#555] mt-1">{item.description}</p>
             </div>
           </div>
         ))}

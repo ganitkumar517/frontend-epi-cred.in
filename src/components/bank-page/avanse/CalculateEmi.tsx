@@ -3,11 +3,11 @@ import React from 'react'
 const CalculateEmi = () => {
   return (
     <div className="flex flex-col justify-center items-center px-4">
-      <h2 className="md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center mt-10">
+      <h2 className="md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center mt-10">
       Calculate your payments with <span className="text-gradient">EpiCred’s EMI calculator </span>
       </h2>
 
-      <div className="space-y-4 lg:px-20 md:px-10 lg:text-base text-sm px-4  text-center w-[320px] mxs:w-full  ">
+      <div className="space-y-4 lg:px-20 md:px-10 md:text-sm text-sm px-4  text-center w-[320px] mxs:w-full  ">
         <p className='text-justify'>
         Before applying for an education loan, students should calculate an estimated amount of their monthly payments. They can simplify their financial planning and can be better prepared
         </p>
@@ -34,13 +34,11 @@ const CalculateEmi = () => {
           </li>
         </ul>
 
-        <p>
-          <strong>Example:</strong>
-        </p>
+
         <p className='text-justify'>
-        if Rohit takes a loan for the amount of <strong>₹10,00,000 </strong> for a tenure of <strong>120 months</strong> at an annual interest rate of  <strong>13% </strong>his monthly EMI payment would amount to
+        For example ,if Rohit takes a loan for the amount of <strong>₹10,00,000 </strong> for a tenure of <strong>120 months</strong> at an annual interest rate of  <strong>13% </strong>his monthly EMI payment would amount to
         </p>
-       <p className='text-justify'><strong >EMI = Rs. 46,073</strong></p> 
+       <p className='text-justify'><strong >EMI =  ₹14,931.</strong></p> 
 
         <p className='text-justify'>
         With the help of this easy-to-use tool, you can try any combination of loan amount, tenure, and interest rate which helps you assess your financial responsibilities.  

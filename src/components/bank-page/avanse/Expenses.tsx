@@ -25,16 +25,16 @@ const Expenses = () => {
     ];
   return (
     <div className='flex flex-col justify-center items-center pt-8 px-4' >
-              <h2 className='md:text-3xl mxs:text-2xl text-xl text-[#3A3A3A] py-4 font-bold text-center'>
+              <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center'>
               Expenses Covered Under 
         <span className='text-gradient'> Education Loans</span>
       </h2>
-      <p className='lg:text-xl md:text-base text-sm py-8 px-4 md:px-10 lg:px-20 font-light'>For international students education costs exceed more than just tuition fees. It depends on various other factors like accommodation costs, airfare costs, and many more. With Avanse education loan students can focus more on their education and less on finances. Listed are the expenses covered by the education loan by Avanse</p>
-                <div className=" overflow-auto  px-4 lg:px-20 mt-10  w-full">
+      <p className='md:text-sm text-xs py-8 px-4 md:px-10 lg:px-20 font-light'>For international students education costs exceed more than just tuition fees. It depends on various other factors like accommodation costs, airfare costs, and many more. With Avanse education loan students can focus more on their education and less on finances. Listed are the expenses covered by the education loan by Avanse</p>
+                <div className=" overflow-auto max-w-[1070px]  px-4 lg:px-20 mt-10  w-full">
                     <TableContainer component={Paper}>
                         <Table  sx={{minWidth: 650}} aria-label="loan comparison table">
                             <TableHead>
-                                <TableRow sx={{ backgroundColor: '#640075' }}>
+                                <TableRow sx={{ backgroundColor: '#640075' , border: '1px solid black' }}>
                                     {['Expense Type', 'Coverage Details'].map(
                                         (header, index) => (
                                             <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold' }} className='w-1/2'>
@@ -50,15 +50,15 @@ const Expenses = () => {
                                         key={index}
                                         sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                                     >
-                                        <TableCell sx={{ fontWeight: 'bold' }}>{row.bank}</TableCell>
-                                        <TableCell>{row.amount}</TableCell>
+                                        <TableCell sx={{ fontWeight: 'bold'  , border: '1px solid black' }}>{row.bank}</TableCell>
+                                        <TableCell sx={{  border: '1px solid black' }}>{row.amount}</TableCell>
                                     </TableRow>
                                 ))}
                             </TableBody>
                         </Table>
                     </TableContainer>
                 </div>
-                <p className='lg:text-xl md:text-base text-sm py-8 px-4 md:px-10 lg:px-20 font-light'>Worried about your future out-of-pocket expenses? First, figure out what those would be. Talk to our financial experts today to understand the finances involved in pursuing your higher education.  </p>
+                <p className='md:text-sm text-sm py-8 px-4 md:px-10 lg:px-20 font-light'>Worried about your future out-of-pocket expenses? First, figure out what those would be. Talk to our financial experts today to understand the finances involved in pursuing your higher education.  </p>
             </div>
   )
 }

@@ -41,13 +41,13 @@ const CalculateEmi = () => {
                 Read here to know about Auxilo Finserv’s Education Loan Repayment policy:
             </p>
             <div className="grid grid-cols-1  gap-3 rounded-lg border-l-4 border-[#07007D] p-4" style={{ background: 'linear-gradient(90deg, #EDF4FF 0%, #F7FAFF 100%)' }}>
-                <p className='text-base font-normal'>Repayment Tenure</p>
+                <p className='text-xl font-normal'>Repayment Tenure</p>
                 {[
                     "Auxilo offers a repayment tenure of up to 12 years. Students choosing a shorter repayment ternure can save thousands on interest throughout the years. Although their monthly EMI payments are typically higher. Students with a longer repayment tenure can benefit from a lower monthly EMI while also managing other bills. Though a longer repayment tenure means a higher interest rate.",
                     "Auxilo also offers students a grace period of 6-12 months after they graduate. During this period students can get settled into their careers.",
                 ].map((text, index) => (
                     <div key={index} className="flex items-start gap-4 font-light">
-                        <SendIcon className="text-[#1F3F77]" />
+                        <SendIcon className="text-[#660038] w-5 h-5" />
                         <p className="md:text-sm text-xs">{text}</p>
                     </div>
                 ))}

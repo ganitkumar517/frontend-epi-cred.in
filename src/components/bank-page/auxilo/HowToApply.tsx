@@ -16,10 +16,10 @@ export default function HowToApply() {
                     How to apply for an <span className="text-gradient">Auxilo education loan via EpiCred</span>
                 </h2>
                 <p className="text-xs md:text-sm font-light">
-                    Apply to Auxilo for a customised education loan at a competitive interest rate today with EpiCred...
+                    Apply to Auxilo for a costomised education loan at a competitive interest rate today with EpiCred. Our financial experts guarantee a hassle-free experience. We strive to provide you the best deal available and provide you speedy service.
                 </p>
                 <p className="text-xs md:text-sm font-light">
-                    You can start your application in these three easy steps today:
+                    You can start your application in these three easy steps today :
                 </p>
 
                 <div className="mt-6 space-y-6 border-l-2 border-gray-300 pl-4">
@@ -49,7 +49,7 @@ export default function HowToApply() {
                     </button>
                 </div>
             </div>
-            <div className='flex items-end justify-end md:-mb-72 -mb-40'>
+            <div className='flex items-end justify-end md:-mb-44 -mb-40'>
                 <Image src={ImpactImage} alt="Impact Number Image" />
             </div>
         </div>

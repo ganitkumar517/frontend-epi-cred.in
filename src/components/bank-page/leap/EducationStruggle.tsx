@@ -7,15 +7,15 @@ import 'react-alice-carousel/lib/alice-carousel.css';
 const cardData = [
   {
     id: 1,
-    toolName: 'EMI Calculator',
-    description: 'Calculate your EMI  for loans or investments.',
-    icon: 'https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/m339p7wzirrmavp4cfgs',
-  },
-  {
-    id: 2,
     toolName: 'Interest Calculator',
     description: 'Calculate interest rates for loans or investments.',
     icon: 'https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/xovtj5romhv6jev7eyxj',
+  },
+  {
+    id: 2,
+    toolName: 'EMI Calculator',
+    description: 'Calculate your EMI  for loans or investments.',
+    icon: 'https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/m339p7wzirrmavp4cfgs',
   },
   {
     id: 3,
@@ -86,13 +86,13 @@ const EducationStruggle = () => {
 
   return (
     <div className='flex flex-col justify-center items-center mt-8'>
-              <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center'>
-               
-       <span className='text-gradient'> Get Your Education Loan</span> Without Any Struggle
-     </h2>
-     <p className='text-[#3A3A3A] text-justify  md:text-sm text-xs lg:px-20 md:px-10 px-4 font-light'>
-     Applying for an education loan can be exhaustive as you need to go through multiple terms and understand everything. One single mistake and you end up paying high interest. EpiCred has already helped many students secure and find the best loans. Want to know more?
-     </p>
+      <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center'>
+
+        <span className='text-gradient'>How Do You Calculate EMI for Your </span> Leap Education Loan?
+      </h2>
+      <p className='text-[#3A3A3A] text-justify  md:text-sm text-xs lg:px-20 md:px-10 px-4 font-light'>
+        Hi! Do you want to know what you will have to pay every month for your Leap Finance education loan? Don't fret. We've got you covered! Just use our simple Loan EMI Calculator to get a good estimate of your monthly outgo. If you're sealing your budget or simply want to know the numbers, our calculator will provide you with the answer in seconds. Click the link below and plan smart today!
+      </p>
 
       {/* Desktop Layout */}
       <div className="hidden md:flex flex-wrap gap-16 xl:gap-12 justify-center mt-24 ">

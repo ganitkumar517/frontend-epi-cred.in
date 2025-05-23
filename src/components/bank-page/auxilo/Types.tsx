@@ -43,7 +43,7 @@ const Types = () => {
             <div className="flex flex-col gap-10 lg:px-20 md:px-10 px-4 mt-10">
                 <p className='md:text-sm text-xs font-light text-justify'>Auxilio Finserv provides education loan to students with feasible and flexible terms. Based on their academic needs and goals students can choose from any of the following listed options.</p>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 md:gap-8 gap-5">
+                <div className="grid grid-cols-1 md:grid-cols-2 md:gap-6 gap-5">
                     {[
                         "Domestic Education Loan for India",
                         "Abroad Education Loan",
@@ -53,20 +53,20 @@ const Types = () => {
                         "Privilege Loans",
                     ].map((text, index) => (
                         <div key={index} className="flex items-center gap-4">
-                            <SendIcon className="text-[#1F3F77] mt-1" />
+                            <SendIcon className="text-[#1F3F77] w-5 h-5" />
                             <p className="md:text-sm text-xs">{text}</p>
                         </div>
                     ))}
                 </div>
                 <p className='md:text-sm text-xs font-light text-justify'>These types of loans usually differ on interest rate and loan amounts depending on collateral. Collateral is the asset or property pledged to the money lender/ banks as security for a loan. Students who are looking to opt for an education loan by Auxilo Finserv have two options they can choose from:</p>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 md:gap-8 gap-5">
+                <div className="grid grid-cols-1 md:grid-cols-2 md:gap-6 gap-5">
                     {[
                         "Secured Education Loan",
                         "Unsecured Education Loan",
                     ].map((text, index) => (
                         <div key={index} className="flex items-center gap-4">
-                            <SendIcon className="text-[#1F3F77] mt-1" />
+                            <SendIcon className="text-[#1F3F77] w-5 h-5" />
                             <p className="md:text-sm text-xs text-[#4479CE]">{text}</p>
                         </div>
                     ))}

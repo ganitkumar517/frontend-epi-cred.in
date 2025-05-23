@@ -4,21 +4,22 @@ import Loan from '../../../../public/services/loan.png'
 import Globe from '../../../../public/services/globe.png'
 
 const Types = () => {
-  
+
   return (
     <div className='px-4'>
-      <h2 className='md:text-3xl mxs:text-2xl text-xl text-[#3A3A3A] py-4 font-bold text-center mt-16'>
-      Explore Different Types of 
+
+      <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center mt-16'>
+        Explore Different Types of
         <span className='text-gradient'>  Education Loans by Avanse Financial Services</span>
       </h2>
-       <p className='md:text-sm text-xs py-8 px-4 md:px-10 lg:px-20 font-light'>With Avanse students can choose from different loan options after determining various factors. They are: </p>
-      <div className='flex flex-col lg:flex-row justify-center items-stretch xl:gap-28 gap-12 mt-6'>
+      <p className='md:text-sm text-xs py-8 px-4 md:px-10 lg:px-20 font-light'>With Avanse students can choose from different loan options after determining various factors. They are: </p>
+      <div className='flex flex-col lg:flex-row justify-center items-stretch xl:gap-28 gap-12 my-6'>
         {/* Domestic Loan Card */}
         <div className='flex flex-col justify-between items-center gap-4 p-6 border border-[#969696] w-full md:w-[450px] h-full rounded-2xl'>
           <div className='flex flex-col items-center gap-4'>
             <Image src={Loan} alt='domestic-loan' width={100} height={100} />
             <h3 className='text-xl text-[#3A3A3A] font-semibold text-center'>
-              Unsecured    
+              Unsecured
               <span className='text-gradient'> Education Loan</span>
             </h3>
           </div>
@@ -46,8 +47,7 @@ const Types = () => {
           </div>
         </div>
       </div>
-      <p className='md:text-sm text-xs py-8 px-4 md:px-10 lg:px-20 font-light'><strong>Note:-</strong> Depending on their financial needs and resources students can choose either a secured or an unsecured loan with Avanse. </p>
-
+      <p className='md:text-sm text-xs py-8 px-4 md:px-10 lg:px-20 font-light '><strong>Note:-</strong> Depending on their financial needs and resources students can choose either a secured or an unsecured loan with Avanse. </p>
     </div>
   );
 };

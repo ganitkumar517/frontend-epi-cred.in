@@ -61,7 +61,7 @@ export default function OverviewTable() {
                                     sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                                 >
                                     <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }}>{row.feature}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }}>{row.feature}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }}>{row.details}</TableCell>
 
                                 </TableRow>
                             ))}

@@ -10,7 +10,7 @@ const BankBanner = ({
   bgColor = '#F37A1D',
   textColor = '#F37A1D',
   title = 'InCred Education Loan',
-  descriptionColor = '#0C4799',
+  descriptionColor = '#000',
   logoSrc = '/banks-logo/incred.svg',
   logoAlt = 'incred-bank',
   interestRate = 'Starting from 9.05%',
@@ -73,7 +73,7 @@ const BankBanner = ({
             className="xl:text-2xl lg:text-xl mxs:text-base text-sm z-20"
             style={{ color: descriptionColor }}
           >
-           Unlock hassle-free education loan assistance with EpiCred!
+            Unlock hassle-free education loan assistance with EpiCred!
           </p>
           <div className="flex md:flex-nowrap flex-wrap gap-4 lg:gap-6 xl:gap-20 xl:pt-8 pt-4 z-20 xs:pl-6 md:pl-0">
             <div className="flex gap-2 items-center text-nowrap">

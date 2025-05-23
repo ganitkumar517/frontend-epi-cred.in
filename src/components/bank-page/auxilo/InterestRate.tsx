@@ -37,10 +37,6 @@ const InterestRate = () => {
                 Interest Rate for
                 <span className='text-gradient'>  Auxilo Education Loan</span>
             </h2>
-            <p className='text-[#3A3A3A] text-justify py-2 md:text-sm text-xs lg:px-20 md:px-10 px-4 font-light'>
-                When financing your higher education, it is important to know the interest rate. InCred Finance provides education loans at competitive interest rates.
-                InCred’s education loan interest rates start from 10.75%. This will change depending on various factors and thus can go upwards. Factors like whether you are taking a secured or unsecured loan, and your academic profile matter a lot. Plus, your target university and the chosen destination are also major factors.
-            </p>
             <div className="overflow-auto w-full px-4 lg:px-20 max-w-[950px]">
                 <TableContainer component={Paper}>
                     <Table sx={{ minWidth: 650 }} aria-label="loan comparison table">
@@ -82,7 +78,7 @@ const InterestRate = () => {
                         "Employment prospects post-course completion ",
                     ].map((text, index) => (
                         <div key={index} className="flex items-center gap-4">
-                            <SendIcon className="text-[#1F3F77] mt-1" />
+                            <SendIcon className="text-[#1F3F77] w-5 h-5" />
                             <p className="md:text-sm text-xs">{text}</p>
                         </div>
                     ))}

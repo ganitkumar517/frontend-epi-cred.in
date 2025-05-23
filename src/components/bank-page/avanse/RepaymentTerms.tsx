@@ -21,9 +21,9 @@ const RepaymentTerms = () => {
       description: "Students can start their repayment plan after the moratorium period so that they have an opportunity to start their careers.",
     },
     {
-        title: "Step-Up Repayment Facility",
-        description: "Students can gradually increase the monthly EMI amounts as their salary increases over the years to pay off the debt quickly.",
-      },
+      title: "Step-Up Repayment Facility",
+      description: "Students can gradually increase the monthly EMI amounts as their salary increases over the years to pay off the debt quickly.",
+    },
   ];
 
   return (
@@ -32,23 +32,23 @@ const RepaymentTerms = () => {
         <span className='text-gradient'>Avanse Education Loan</span> Repayment Terms
       </h2>
 
-      <div className="flex flex-col gap-10  lg:px-20 md:px-10 px-4 mt-10">
-      <p className='md:text-sm  text-xs font-light'>Avanse’s student-centric loans offer two repayment tenures. Students can choose from either one depending on their financial needs.</p>
-      <div className='flex flex-col md:flex-row md:gap-10 gap-5'>
-        <div className='flex gap-2 md:text-base text-sm'>
-        <SendIcon/>
-        <p className='md:text-sm text-xs'><strong>Minimum Tenure: </strong>12 Months</p>
+      <div className="flex flex-col gap-6  lg:px-20 md:px-10 px-4 mt-10">
+        <p className='md:text-sm  text-xs font-light'>Avanse’s student-centric loans offer two repayment tenures. Students can choose from either one depending on their financial needs.</p>
+        <div className='flex flex-col md:flex-row md:gap-10 gap-5'>
+          <div className='flex gap-2 md:text-base text-sm'>
+            <SendIcon className='w-5 h-5 text-[#1F3F77]' />
+            <p className='md:text-sm text-xs'><strong>Minimum Tenure: </strong>12 Months</p>
+          </div>
+          <div className='flex gap-2 md:text-sm text-xs'>
+            <SendIcon className='w-5 h-5 text-[#1F3F77]' />
+            <p><strong>Maximum Tenure: </strong>15 Years</p>
+          </div>
         </div>
-        <div className='flex gap-2 md:text-sm text-xs'>
-        <SendIcon />
-        <p><strong>Maximum Tenure: </strong>15 Years</p>
-        </div>
-      </div>
         <p className='md:text-sm text-xs font-light'>Students can also benefit from a grace period of 6 months from the day they finish their studies or 3 months from the first day of their employment.</p>
-       <p className='md:text-sm text-xs font-light my-2'>Now that you know about the repayment tenure let’s look at the various repayment options offered by Avanse:</p>
+        <p className='md:text-sm text-xs font-light my-2'>Now that you know about the repayment tenure let’s look at the various repayment options offered by Avanse:</p>
         {loanTypes.map((item, index) => (
           <div key={index} className="flex items-start gap-4">
-            <SendIcon className="text-[#1F3F77] mt-1" />
+            <SendIcon className="text-[#1F3F77] mt-1 w-5 h-5" />
             <div>
               <p className="md:text-base  text-sm font-medium">{item.title}</p>
               <p className="md:text-sm text-xs text-[#555] mt-1">{item.description}</p>

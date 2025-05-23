@@ -21,7 +21,7 @@ export default function page() {
             <Nav>
                 <BankBanner
                     bgColor="#F36E1C"
-                    textColor="##F36E1C"
+                    textColor="#F36E1C"
                     title="Auxilo Education Loan"
                     descriptionColor="#000"
                     logoSrc="/bank-logo/auxilo.svg"

@@ -20,35 +20,35 @@ import ToolService from './ToolService'
 const page = () => {
   return (
     <div>
-      <Nav> 
-      <BankBanner
-      bgColor="#16717D"
-      textColor="#16717D"
-      title="Avanse Education Loan"
-      descriptionColor="#52C8C9"
-      logoSrc="/bank-logo/avanse.svg"
-      logoAlt="avanse"
-      interestRate="Starting from 10.50%"
-      serviceCharge="No Cost"
-      marginMoney="nill"
-    />  
-    <Introducation/>
-    <Types/>
-    <InterestCard/>
-    <Expenses/>
-    <CoursesEligible/>
+      <Nav>
+        <BankBanner
+          bgColor="#16717D"
+          textColor="#16717D"
+          title="Avanse Education Loan"
+          descriptionColor="#000"
+          logoSrc="/bank-logo/avanse.svg"
+          logoAlt="avanse"
+          interestRate="Starting from 10.50%"
+          serviceCharge="Free of cost"
+          marginMoney="Nill"
+        />
+        <Introducation />
+        <Types />
+        <InterestCard />
+        <Expenses />
+        <CoursesEligible />
 
-    <KeyBenefits/>
-    <EligibilityCriteria/>
-    <EssentialTerms/>
-    <CoapplicantDoc/>
-    <CalculateEmi/>
-    <ToolService/>
+        <KeyBenefits />
+        <EligibilityCriteria />
+        <EssentialTerms />
+        <CoapplicantDoc />
+        <CalculateEmi />
+        <ToolService />
 
-    <RepaymentTerms/>
-    <ApplyEpicred/>
-    <FaqPage/>
-    <Footer/>
+        <RepaymentTerms />
+        <ApplyEpicred />
+        <FaqPage />
+        <Footer />
       </Nav>
     </div>
   )

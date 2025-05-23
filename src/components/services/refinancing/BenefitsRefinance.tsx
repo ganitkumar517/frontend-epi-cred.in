@@ -63,7 +63,7 @@ const BenefitsRefinance = () => {
 Benefits of <span className='text-gradient'>Education Loan Refinancing</span>
       </h2>
       <p className='text-[#3A3A3A]  text-center py-2 md:text-sm text-xs'>If you are struggling with the huge financial burden of a study loan here are a couple of listed benefits you can avail of by refinancing your education loan:</p>
-      <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 py-10 cursor-default'>
+      <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-10 lg:gap-12 py-10 cursor-default'>
         {processData.map((card, index) => (
           <div
             key={index}
@@ -71,7 +71,7 @@ Benefits of <span className='text-gradient'>Education Loan Refinancing</span>
           >
             <Image src={card.imageSrc} alt={card.title} width={50} height={50} />
             <h3 className='md:text-sm text-xs text-[#3A3A3A] text-center py-4 font-semibold  mt-5'>{card.title}</h3>
-            <p className='tmd:text-sm text-xs text-[#3A3A3A] py-3 text-justify lg:h-[200px] xl:h-auto '>{card.description}</p>
+            <p className='md:text-sm text-xs text-[#3A3A3A] py-3 text-justify lg:h-[100px]  '>{card.description}</p>
           </div>
         ))}
       </div>

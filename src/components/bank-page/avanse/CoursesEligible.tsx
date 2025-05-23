@@ -15,7 +15,7 @@ const CoursesEligible = () => {
         <p className='md:text-sm text-xs font-light'>Avanse Finacial Services offers education loans for a wide range of programs and universities. Students pursuing the following courses are eligible for an abroad education loan by Avanse : </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-    {[
+      {[
       "STEM Courses",
       "Post Graduate Program",
       "Job Oriented Technical and Vocational Courses",

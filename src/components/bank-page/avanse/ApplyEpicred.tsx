@@ -16,7 +16,7 @@ const ApplyEpicred = () => {
         {
             title: 'Submit Quick Application',
             imageSrc: Hidden,
-            description: 'Fill out your personal details',
+            description: 'Fill out your personal details', 
 
         },
         {

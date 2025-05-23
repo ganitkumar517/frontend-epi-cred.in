@@ -7,6 +7,7 @@ import Benefits from './Benefits'
 import Eligibility from './Eligibility'
 import Emi from './Emi'
 import Faq from './Faq'
+import ToolService from '../avanse/ToolService'
 
 const Page = () => {
     return (

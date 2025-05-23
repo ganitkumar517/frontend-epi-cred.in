@@ -10,7 +10,14 @@ const EligibilityCredila = () => {
     const documenttabledata = [
         { type: 'Identity Proof', applicable: "PAN/Passport/Driver's License/ Voter ID card or government-issued identification document." },
         { type: 'Address Proof', applicable: "Recent utility bills (telephone, electricity, water, gas), driving license, Aadhaar card." },
-        { type: 'Academic Records', applicable: "1. 10th-grade mark sheet\n2. 12th-grade mark sheet\n3. Undergraduate results (semester-wise).\nEntrance exam results (e.g., GMAT, GRE, TOEFL, IELTS)" },
+        {
+            type: 'Academic Records', applicable: <div className='flex flex-col gap-2'>
+                <p >1. 10th-grade mark sheet</p>
+                <p >2. 12th-grade mark sheet</p>
+                <p >3. Undergraduate results (semester-wise)</p>
+                <p >Entrance exam results (e.g., GMAT, GRE, TOEFL, IELTS)</p>
+            </div>
+        },
         { type: 'Statement of Expenses', applicable: "Detailed breakdown of educational expenses provided by the university" },
         { type: 'Passport-Sized Photographs', applicable: "Recent photographs of the applicant and co-applicants" },
     ];
@@ -19,21 +26,40 @@ const EligibilityCredila = () => {
         { type: 'Identity Proof', applicable: "PAN Card, Passport, Driver's License, Voter ID or any other government-issued identification document" },
         { type: 'Address Proof', applicable: "Recent copy of telephone bill, electricity bill, water bill, piped gas bill, driving license, or Aadhaar card" },
         {
-            type: 'Income Documents', applicable: "For Salaried Co-Applicants:\n• Latest 2 salary slips\n• Latest 6 months bank statement of the salary account\n\nFor Self-Employed Co-Applicants:\n• Last 2 years ITR with computation of income\n• Last 2 years audited balance sheet\n• Last 6 months bank statement\n• Proof of turnover (latest sales/service tax return)"
+            type: 'Income Documents', applicable: <div className='flex flex-col gap-2'>
+                <p className='font-bold'>For Salaried Co-Applicants:</p>
+                <ul className='list-disc pl-4'>
+                    <li>Latest 2 salary slips</li>
+                    <li>Latest 6 months bank statement of the salary account</li>
+                </ul>
+
+                <p className='font-bold'>For Self-Employed Co-Applicants:</p>
+                <ul className='list-disc pl-4'>
+                    <li>Last 2 years ITR with computation of income</li>
+                    <li>Last 2 years audited balance sheet</li>
+                    <li>Last 6 months bank statement</li>
+                    <li>Proof of turnover (latest sales/service tax return)</li>
+                </ul>
+            </div>
         },
-        { type: 'Collateral Documents\n(If Applicable)', applicable: "Property Documents: Original property documents if property is used as collateral\nFixed Deposit Receipt: Original fixed deposit receipt if used as collateral" },
+        {
+            type: 'Collateral Documents (If Applicable)', applicable: <div className='flex flex-col gap-2'>
+                <span> <span className='font-bold'>Property Documents:</span>  Original property documents if property is used as collateral</span>
+                <span> <span className='font-bold'>Fixed Deposit Receipt:</span>  Original fixed deposit receipt if used as collateral</span>
+            </div>
+        },
     ];
 
     return (
         <div className='flex flex-col gap-6 lg:text-xl mxs:text-base text-sm lg:px-20 md:px-10 px-4 mt-16 font-light'>
-            <h2 className='md:text-3xl mxs:text-2xl text-xl text-[#3A3A3A] font-bold text-center mt-8'>
-                Eligibility Requirements for Securing 
+            <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center'>
+                Eligibility Requirements for Securing
                 <span className='text-gradient'> an Credila Education Loan</span>
             </h2>
-            <p className='items-start lg:text-xl md:text-base text-sm py-8 font-light'>
+            <p className='text-[#3A3A3A] text-justify py-2 md:text-sm text-xs lg:px-20 md:px-10 px-4 font-light'>
                 Here are the basic general eligibility criteria you will need to fulfill to get an Education Loan from Credila:
             </p>
-            <div className="grid grid-cols-1 md:grid-cols-1 gap-10">
+            <div className="grid grid-cols-1  md:gap-5 gap-5">
                 {[
                     "First, you need to be an Indian citizen, and your age should be between 18 to 35 years.",
                     "A good academic background is also essential. Specific marks are not required but a good academic performance will increase your chances to get an education loan.",
@@ -43,30 +69,36 @@ const EligibilityCredila = () => {
                 ].map((text, index) => (
                     <div key={index} className="flex items-center gap-4">
                         <SendIcon className="text-[#1F3F77] mt-1" />
-                        <p className="md:text-base lg:text-xl text-sm">{text}</p>
+                        <p className="md:text-sm text-xs">{text}</p>
                     </div>
                 ))}
             </div>
 
 
-            <h2 className='md:text-3xl mxs:text-2xl text-xl text-[#3A3A3A] font-bold text-center mt-8'>
-                Documentation Checklist for 
+            <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center'>
+                Documentation Checklist for
                 <span className='text-gradient'> Credila Student Loans</span>
             </h2>
-            <p>To apply for an education loan, you will need to provide a comprehensive set of documents. Below, we have created a complete list of documents that you will require to apply for Credila education loan:</p>
-            <h2 className='md:text-3xl mxs:text-2xl text-xl text-[#3A3A3A] font-bold text-center mt-8'>
+            <p className='text-[#3A3A3A] text-justify py-2 md:text-sm text-xs lg:px-20 md:px-10 px-4 font-light'>
+                To apply for an education loan, you will need to provide a comprehensive set of documents. Below, we have created a complete list of documents that you will require to apply for Credila education loan:</p>
+            <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center'>
                 Applicant's
-                <span className='text-gradient'>Documents</span>
+                <span className='text-gradient'>  Documents</span>
             </h2>
 
             <div className='flex flex-col justify-center items-center pt-8 px-4'>
-                <div className="overflow-auto w-full px-4 lg:px-20">
+                <div className="overflow-auto w-full px-4 lg:px-20 max-w-[950px]">
                     <TableContainer component={Paper}>
                         <Table sx={{ minWidth: 650 }} aria-label="applicant document checklist table">
                             <TableHead>
                                 <TableRow sx={{ backgroundColor: '#640075' }}>
-                                    <TableCell sx={{ color: '#fff', fontWeight: 'bold' }}>Document Type</TableCell>
-                                    <TableCell sx={{ color: '#fff', fontWeight: 'bold' }}>Documents Applicable</TableCell>
+                                    {['Document Type', 'Documents Applicable'].map(
+                                        (header, index) => (
+                                            <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='w-1/2'>
+                                                {header}
+                                            </TableCell>
+                                        )
+                                    )}
                                 </TableRow>
                             </TableHead>
                             <TableBody>
@@ -75,8 +107,8 @@ const EligibilityCredila = () => {
                                         key={index}
                                         sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#F3E5F5' }}
                                     >
-                                        <TableCell>{row.type}</TableCell>
-                                        <TableCell sx={{ whiteSpace: 'pre-wrap' }}>{row.applicable}</TableCell>
+                                        <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }}>{row.type}</TableCell>
+                                        <TableCell sx={{ border: '1px solid black' }}>{row.applicable}</TableCell>
                                     </TableRow>
                                 ))}
                             </TableBody>
@@ -86,19 +118,24 @@ const EligibilityCredila = () => {
             </div>
 
             {/* Co-Applicant's Documents Section */}
-            <h2 className='md:text-3xl mxs:text-2xl text-xl text-[#3A3A3A] font-bold text-center mt-8'>
+            <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center'>
                 Co-Applicant's
                 <span className='text-gradient'> Documents</span>
             </h2>
 
             <div className='flex flex-col justify-center items-center pt-8 px-4'>
-                <div className="overflow-auto w-full px-4 lg:px-20">
+                <div className="overflow-auto w-full px-4 lg:px-20 max-w-[950px]">
                     <TableContainer component={Paper}>
                         <Table sx={{ minWidth: 650 }} aria-label="co-applicant document checklist table">
                             <TableHead>
-                                <TableRow sx={{ backgroundColor: '#640075' }}> {/* Using a purple color from Figma */}
-                                    <TableCell sx={{ color: '#fff', fontWeight: 'bold' }}>Document Type</TableCell>
-                                    <TableCell sx={{ color: '#fff', fontWeight: 'bold' }}>Documents Applicable</TableCell>
+                                <TableRow sx={{ backgroundColor: '#640075' }}>
+                                    {['Document Type', 'Documents Applicable'].map(
+                                        (header, index) => (
+                                            <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='w-1/2'>
+                                                {header}
+                                            </TableCell>
+                                        )
+                                    )}
                                 </TableRow>
                             </TableHead>
                             <TableBody>
@@ -107,8 +144,8 @@ const EligibilityCredila = () => {
                                         key={index}
                                         sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#F3E5F5' }}
                                     >
-                                        <TableCell>{row.type}</TableCell>
-                                        <TableCell sx={{ whiteSpace: 'pre-wrap' }}>{row.applicable}</TableCell> 
+                                        <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }}>{row.type}</TableCell>
+                                        <TableCell sx={{ border: '1px solid black' }}>{row.applicable}</TableCell>
                                     </TableRow>
                                 ))}
                             </TableBody>
@@ -116,7 +153,6 @@ const EligibilityCredila = () => {
                     </TableContainer>
                 </div>
             </div>
-
         </div>
     );
 };

@@ -142,7 +142,7 @@ export default function HowItWorks() {
 
     return (
         <div className='flex flex-col gap-16 py-20 md:px-12 px-4'>
-            <p className="text-gradient text-3xl font-bold text-center">How it Works?</p>
+            <p className="text-gradient lg:text-3xl md:text-2xl text-base font-bold text-center md:w-[210px] w-[120px] mx-auto">How it Works?</p>
             <div className="flex justify-center items-center flex-col w-full gap-8">
                 {projectsData.map((project, index) => (
                     <div key={index} ref={project.ref} role="listitem" className="project-item w-dyn-item max-w-[1240px] w-full">
@@ -156,9 +156,9 @@ export default function HowItWorks() {
                             }}
                         >
                             <div className='w-full p-8 md:pl-16 lg:h-[500px] md:h-[302px] h-[600px] rounded-2xl relative bg-white flex md:flex-row flex-col justify-between items-center overflow-hidden gap-20' style={{ boxShadow: '0px 2.168px 17.342px 0px #DFE9F9' }}>
-                                <div className='lg:max-w-[440px] max-w-[340px] w-full flex flex-col gap-6 mt-16 md:mt-7'>
-                                    <p className='lg:text-4xl text-xl font-bold text-[#5D0033]'>{project.title}</p>
-                                    <p className='text-[#393397] font-bold lg:text-base text-[10px]'>{project.description}</p>
+                                <div className='lg:max-w-[480px] max-w-[340px] w-full flex flex-col gap-6 mt-16 md:mt-7'>
+                                    <p className='xl:text-3xl lg:text-xl text-xl font-bold text-[#5D0033]'>{project.title}</p>
+                                    <p className='text-[#393397] font-bold xl:text-base lg:text-sm text-[10px]'>{project.description}</p>
                                     <button className={`${index % 2 === 0 ? 'border-[#02347D] text-[#02347D]' : 'border-[#660038] text-[#660038]'} font-bold lg:text-xl text-[10px] border py-2.5 rounded-lg md:mt-7`}>Explore Now</button>
                                 </div>
                                 <div>

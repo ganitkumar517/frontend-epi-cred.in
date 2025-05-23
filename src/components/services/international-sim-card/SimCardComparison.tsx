@@ -22,7 +22,7 @@ const simCards = [
       'Customizable Plans for Data, Calls, and Text',
       'Easy Set-Up and Management via App or Website',
       'No Need for Multiple SIM Cards While Traveling',
-      'Destinations: Europe, Asia, America and many more',
+      '<strong>Destinations</strong>: Europe, Asia, America and many more',
     ],
   },
   {
@@ -40,7 +40,7 @@ const simCards = [
       'Data Usage Customizable to Your Needs',
       'Seamless Connectivity for Students & Travelers',
       'Easy Online Management',
-      'Destinations: Europe, Asia, America and many more',
+      '<strong>Destinations</strong>: Europe, Asia, America and many more',
     ],
   },
   {
@@ -58,7 +58,7 @@ const simCards = [
       'No Hidden Fees',
       'Flexible Plans for Data, Talk, and Text',
       'User-Friendly Management via App or Website',
-      'Destinations: Europe, Asia, America and many more',
+      '<strong>Destinations</strong>: Europe, Asia, America and many more',
     ],
   },
 ];
@@ -66,14 +66,14 @@ const simCards = [
 const renderCard = (card: typeof simCards[number]) => (
   <div key={card.name} className="border rounded-xl p-6 shadow-sm hover:shadow-md transition w-full">
     <div className="flex justify-center mb-4">
-      <Image src={card.image} alt={card.name} width={60} height={60} />
+      <Image src={card.image} alt={card.name} width={200} height={93} />
     </div>
     <h3 className="text-xl text-center font-bold mb-4">{card.name}</h3>
     <ul className="space-y-5">
       {card.features.map((feature, i) => (
         <li key={i} className="flex items-start gap-3">
           <SendIcon className="text-[#1F3F77] mt-1" fontSize="small" />
-          <p className="text-sm">{feature}</p>
+          <p className="text-sm" dangerouslySetInnerHTML={{ __html: feature }} />
         </li>
       ))}
     </ul>
@@ -89,7 +89,7 @@ const responsive = {
 const SimCardComparison = () => {
   return (
     <div className="py-10 px-4 md:px-10 bg-white">
-      <h2 className="text-center text-2xl md:text-3xl font-semibold mb-10">
+      <h2 className="text-center lg:text-2xl md:text-xl text-base font-semibold mb-10">
         Comparison Of{' '}
         <span className="text-gradient bg-gradient-to-r from-[#7B61FF] to-[#FF4EAE] text-transparent bg-clip-text">
           International SIM Card Providers

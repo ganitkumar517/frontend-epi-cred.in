@@ -7,24 +7,24 @@ import Quick from '../../../../public/services/support.svg';
 
 const cardData = [
   {
-    title: 'Easy Comparison',
+    title: 'Compare & Choose the Best Card',
     imageSrc: Approval,
-    description: 'We help you compare different Forex Cards from trusted banks to find the most suitable one for you.'
+    description: 'First and foremost, we will help you compare Forex cards from trusted banks and find the one that fits your needs.'
   },
   {
-    title: 'Trusted Partners',
+    title: 'Reliable Partners',
     imageSrc: Hassle,
-    description: 'We work with reliable partrners like Niyo, WSFX, HDFC, and ICICI to give you good options.'
+    description: 'We work with Niyo, WSFX, HDFC, and ICICI, and this simply means that you are going to get the best options with top benefits.'
   },
   {
-    title: 'Home Delivery',
+    title: 'Convenience',
     imageSrc: Offers,
-    description: 'After you choose your card, we make sure it gets delivered to your home.'
+    description: 'Once you choose a card, we handle everything to get it delivered to your home.'
   },
   {
-    title: 'Support',
+    title: 'Expert Support',
     imageSrc: Quick,
-    description: 'We are here to help you every step of the way to make your study abroad experience seamless.'
+    description: 'We will be guiding you at every step, making sure it is a smooth and stress-free process.'
   }
 ];
 
@@ -32,9 +32,9 @@ const ForexChoose = () => {
   return (
     <div>
       <Choose 
-        heading="Why Choose EpiCred for Your " 
-        highlight="Forex Card?"
-        paragraph="Seamless Currency Exchange, Secure Transactions, and Student-Friendly Benefits"
+        heading="Why Should You Choose   " 
+        highlight="EpiCred For Your Forex Card"
+        paragraph="Purchasing a Forex card might seem simple; however, it is a complex process with a lot of time-consuming efforts. Shortlisting different banks, being cautious of extra charges, getting the best exchange rate, and going through lengthy documentation are required. On top of that, choosing a wrong card can lead to extra charges, limited usage, and possible security risk while traveling abroad for study. "
         cardData={cardData} 
       />
     </div>

@@ -3,6 +3,7 @@ const TopBrandsImage = "https://res.cloudinary.com/dydvnnl6r/image/upload/v17314
 const GlobalCoverageImage = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731404886/services/cq3cyms0w3dbd6mevjdc.svg";
 const FlexiblePlansImage = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731404825/services/f4zw3iltdgznsowpbtco.svg";
 const SeamlessActivationImage = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731404814/services/ys4oeggrnllt00bazely.svg";
+import Seamless from './../../../../public/services/seamless.png'
 import WhyUsFeatures from '../common/WhyUsFeatures';
 
 const cardData = [
@@ -27,7 +28,7 @@ const cardData = [
   {
     id: 'panel4',
     title: 'Seamless Activation',
-    imageSrc: SeamlessActivationImage,
+    imageSrc: Seamless,
     description: 'With the help of our user-friendly setup videos, you only need a few minutes to activate your International SIM cards.'
   },
   {
@@ -47,6 +48,7 @@ const WhyUsSimCard = () => {
         paragraph=""
         cardData={cardData}
       />
+      <p className='font-light md:text-sm text-xs lg:px-20 md:px-10 px-4'>You can get your International SIM Card today with EpiCred in just a few simple steps: </p>
     </div>
   );
 };

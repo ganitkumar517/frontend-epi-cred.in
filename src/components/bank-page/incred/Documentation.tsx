@@ -7,15 +7,15 @@ const Documentation = () => {
 
   return (
     <div className='mt-16'>
-      <h2 className='text-2xl md:text-3xl font-bold text-center'>
+      <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center'>
       Documentation Checklist for   <span className='text-gradient'>InCred Student Loans  </span>
       </h2>
 
       <div className="flex flex-col gap-10  lg:px-20 md:px-10 px-4 mt-10">
-        <p className='md:text-base lg:text-xl text-sm font-light'>You will need to submit a set of documents when applying for InCred Finance education loan. Here is the complete list:  </p>
+        <p className='md:text-sm text-xs font-light'>You will need to submit a set of documents when applying for InCred Finance education loan. Here is the complete list:  </p>
 
-        <div className="grid grid-cols-1  md:gap-10 gap-5 rounded-lg border-l-4 border-[#07007D] p-4" style={{ background: 'linear-gradient(90deg, #EDF4FF 0%, #F7FAFF 100%)' }}>
-            <p className='text-xl font-normal'>Documents from the Applicant (Student) </p>
+        <div className="grid grid-cols-1   gap-3 rounded-lg border-l-4 border-[#07007D] p-4" style={{ background: 'linear-gradient(90deg, #EDF4FF 0%, #F7FAFF 100%)' }}>
+            <p className='md:text-sm text-xs font-normal'>Documents from the Applicant (Student) </p>
     {[
       "Address proof",
       "Admission letter or offer letter from the institution ",
@@ -26,12 +26,12 @@ const Documentation = () => {
     ].map((text, index) => (
       <div key={index} className="flex items-center gap-4 font-light">
         <SendIcon className="text-[#1F3F77] mt-1" />
-        <p className="md:text-base text-sm">{text}</p>
+        <p className="md:text-sm text-xs">{text}</p>
       </div>
     ))}
   </div>
-  <div className="grid grid-cols-1  md:gap-10 gap-5 rounded-lg border-l-4 border-[#07007D] p-4" style={{ background: 'linear-gradient(90deg, #EDF4FF 0%, #F7FAFF 100%)' }}>
-            <p className='text-xl font-normal'>Documents from the Co-applicant (Parent/Guardian)</p>
+  <div className="grid grid-cols-1   gap-3 rounded-lg border-l-4 border-[#07007D] p-4" style={{ background: 'linear-gradient(90deg, #EDF4FF 0%, #F7FAFF 100%)' }}>
+            <p className='md:text-sm text-xs font-normal'>Documents from the Co-applicant (Parent/Guardian)</p>
     {[
       "Income proof (latest salary slips or IT returns)",
       "Identity and address proof",
@@ -40,12 +40,12 @@ const Documentation = () => {
     ].map((text, index) => (
       <div key={index} className="flex items-center gap-4 font-light">
         <SendIcon className="text-[#1F3F77] mt-1" />
-        <p className="md:text-base  text-sm">{text}</p>
+        <p className="md:text-sm text-xs">{text}</p>
       </div>
     ))}
   </div>
-  <div className="grid grid-cols-1  md:gap-10 gap-5 rounded-lg border-l-4 border-[#07007D] p-4" style={{ background: 'linear-gradient(90deg, #EDF4FF 0%, #F7FAFF 100%)' }}>
-            <p className='text-xl font-normal'>Collateral Documents (only if it’s a secured loan) </p>
+  <div className="grid grid-cols-1   gap-3 rounded-lg border-l-4 border-[#07007D] p-4" style={{ background: 'linear-gradient(90deg, #EDF4FF 0%, #F7FAFF 100%)' }}>
+            <p className='md:text-sm text-xs font-normal'>Collateral Documents (only if it’s a secured loan) </p>
     {[
       "Property valuation report (by approved valuer)",
       "Title deed",
@@ -53,7 +53,7 @@ const Documentation = () => {
     ].map((text, index) => (
       <div key={index} className="flex items-center gap-4 font-light">
         <SendIcon className="text-[#1F3F77] mt-1" />
-        <p className="md:text-base  text-sm">{text}</p>
+        <p className="md:text-sm text-xs">{text}</p>
       </div>
     ))}
   </div>

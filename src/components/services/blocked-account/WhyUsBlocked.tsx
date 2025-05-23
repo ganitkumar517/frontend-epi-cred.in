@@ -16,30 +16,32 @@ const WhyUsBlocked = () => {
     {
       title: 'Expert Guidance',
       imageSrc: Expert,
-      description: 'Our experienced team provides personalized guidance and support throughout the GIC application process.'
-    },
-    {
-      title: 'Transparent Process',
-      imageSrc: Simplified,
-      description: 'We ensure clear communication and provide regular updates at every stage of the process.'
+      description: 'Our team of financial experts are here at every step of the process. No matter where you’re headed, our expert services are here to ensure your relocation is smooth and hassle-free.'
     },
     {
       title: 'Fast Processing',
       imageSrc: Process,
-      description: 'Enjoy efficient application and approval times for a smooth and swift GIC process.'
+      description: 'Long gone are the days of weeks on anticipation. With us get your loan approved within a few minutes!'
+    },
+    {
+      title: 'Transparent Process',
+      imageSrc: Simplified,
+      description: 'Say no to hidden charges with EpiCred today. We make sure to communicate every charge and every fee before you pay it.'
     },
     {
       title: 'Affordable Options',
       imageSrc: Affordable,
-      description: 'We offer the best pricing options for Indian students, ensuring affordability without compromising quality.'
+      description: 'We believe everyone deserves the opportunity to chase their dreams without a financial burden. We have got something for everyone!'
     },
+    
+    
   ];
   return (
     <div>
       <WhyUs
-        heading="Why "
-        highlight="Us?"
-         description1="Trusted Solutions for Hassle-Free Blocked Account Setup"
+        heading="Why Choose"
+        highlight="Epicred?"
+         description1=""
         processData={processData} />
     </div>
   )

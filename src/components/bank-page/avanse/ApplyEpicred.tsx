@@ -34,14 +34,17 @@ const ApplyEpicred = () => {
 
     return (
         <div className='flex flex-col justify-center items-center pt-16 px-4  py-10'>
-            <div className='md:text-3xl text-2xl py-4 font-bold text-center'>
+            <div className='md:text-xl lg:text-2xl text-base py-4 font-bold text-center'>
                 How to apply for an  <span className='text-gradient'> Avanse education loan via EpiCred</span></div>
             <div>
-                <p className='md:text-base text-sm lg:text-xl text-[#3A3A3A] text-justify px-4 md:px-10 lg:px-20'>
+                <div className='px-4 md:px-10 text-start'>
+                <p className='md:text-sm text-xs text-[#3A3A3A] text-justify  py-7'>
                     If you are looking for an education loan via Avanse you can apply online through EpiCred for a hassle-free experience.              </p>
 
-                <p className='md:text-base text-sm lg:text-xl text-[#3A3A3A] text-justify px-4 md:px-10 lg:px-20'>Follow these three easy steps today to secure your academic future with an abroad education loan with Avanse:</p>
-            </div>
+                <p className='md:text-sm text-xs text-[#3A3A3A] text-justify '>Follow these three easy steps today to secure your academic future with an abroad education loan with Avanse:</p>
+           
+                </div>
+ </div>
             <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 xl:grid-cols-3 gap-6 sm:gap-10 md:gap-20 py-8 md:py-10'>
                 {defaultCards.map((card, index) => (
                     <div

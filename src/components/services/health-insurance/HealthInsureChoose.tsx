@@ -1,9 +1,10 @@
 import React from 'react';
 import Choose from '../common/Choose';
-import Approval from '../../../../public/services/easy-comparison.svg';
-import Hassle from '../../../../public/services/Trusted-partner.svg';
-import Offers from '../../../../public/services/home-delivery.svg';
+import Approval from '../../../../public/country-page/comprehensive.png';
+import Hassle from '../../../../public/country-page/premium.png';
+import Offers from '../../../../public/country-page/tailored.png';
 import Quick from '../../../../public/services/support.svg';
+import Quicks from '../../../../public/country-page/supports.png';
 
 const cardData = [
   {
@@ -18,17 +19,17 @@ const cardData = [
   },
   {
     title: 'Expert Advice',
-    imageSrc: Offers,
+    imageSrc: Quick,
     description: 'EpiCred’s globally trusted partners have helped thousands of students stationed worldwide. Talk to our experts today and get industry-niche advice on how to navigate your medical expenses.'
   },
   {
     title: 'Tailored Insurance Plan',
-    imageSrc: Quick,
+    imageSrc: Offers,
     description: 'EpiCred provides coverage on pre-existing conditions as well. Talk to our experts to figure out the best lender and plan type providing coverage for your medical condition.'
   },
   {
     title: 'Support throughout the years',
-    imageSrc: Quick,
+    imageSrc: Quicks,
     description: 'Our dedicated team is there for you even after you move abroad. EpiCred strives to provide around-the-clock customer support assisting you through your queries and emergencies.'
   }
 ];

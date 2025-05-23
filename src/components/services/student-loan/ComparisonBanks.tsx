@@ -51,7 +51,7 @@ const ComparisonBanks = () => {
         },
         {
             bank: 'Credit Score',
-            amount: 'A numerical representation of a borrower’s creditworthiness, influencing loan approval and interest rates..',
+            amount: 'A numerical representation of a borrowers creditworthiness, influencing loan approval and interest rates..',
         },
         {
             bank: 'Collateral',
@@ -130,16 +130,16 @@ const ComparisonBanks = () => {
     return (
         <div>
         <div className='flex flex-col justify-center items-center pt-8 px-4' >
-            <h2 className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center'>Comparison Of  <span className='text-gradient'> Private Banks, Public Banks and NBFC’s</span> </h2>
-            <p className=' md:px-10 lg:text-base text-sm px-4 py-3' >Selecting the correct education loan provider is crucial since all of them have varying advantages. Public banks provide lower rates of interest and government support, whereas private banks provide faster processing and convenient repayment facilities. NBFCs are ideal for those who lack collateral or a good credit rating. Here is a brief comparison:</p>
+            <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center'>Comparison Of  <span className='text-gradient'> Private Banks, Public Banks and NBFC's</span> </h2>
+            <p className=' md:px-10 md:text-sm text-xs px-4 py-3' >Selecting the correct education loan provider is crucial since all of them have varying advantages. Public banks provide lower rates of interest and government support, whereas private banks provide faster processing and convenient repayment facilities. NBFCs are ideal for those who lack collateral or a good credit rating. Here is a brief comparison:</p>
             <div className="overflow-auto w-full px-4 lg:px-20 mt-10">
                 <TableContainer component={Paper}>
-                    <Table sx={{ minWidth: 650 }} aria-label="loan comparison table">
+                    <Table sx={{ minWidth: 650, border: '1px solid black' }} aria-label="loan comparison table">
                         <TableHead>
                             <TableRow sx={{ backgroundColor: '#640075' }}>
                                 {['Factor', 'Private Banks', 'Public Sector Banks', 'NBFCs'].map(
                                     (header, index) => (
-                                        <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold' }}>
+                                        <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }}>
                                             {header}
                                         </TableCell>
                                     )
@@ -152,10 +152,10 @@ const ComparisonBanks = () => {
                                     key={index}
                                     sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                                 >
-                                    <TableCell sx={{ fontWeight: 'bold' }}>{row.bank}</TableCell>
-                                    <TableCell>{row.amount}</TableCell>
-                                    <TableCell>{row.rate}</TableCell>
-                                    <TableCell>{row.net}</TableCell>
+                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }}>{row.bank}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }}>{row.amount}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }}>{row.rate}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }}>{row.net}</TableCell>
                                 </TableRow>
                             ))}
                         </TableBody>
@@ -164,16 +164,16 @@ const ComparisonBanks = () => {
             </div>
             </div>
             <div className='mt-16 flex flex-col justify-center items-center pt-8 px-4'>
-                <h2 className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center'>Eligibility For an   <span className='text-gradient'> Education Loan</span> </h2>
-                <p className='lg:px-20 md:px-10 lg:text-base text-sm px-4 py-3' >Eligibility requirements for education loans vary marginally from bank to bank, but there are certain general requirements that are applicable to most institutions. In the table below, you can read through these general requirements to be eligible for an education loan: </p>
+                <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center'>Eligibility For an   <span className='text-gradient'> Education Loan</span> </h2>
+                <p className='lg:px-20 md:px-10 text-xs md:text-sm px-4 py-3' >Eligibility requirements for education loans vary marginally from bank to bank, but there are certain general requirements that are applicable to most institutions. In the table below, you can read through these general requirements to be eligible for an education loan: </p>
                 <div className="overflow-auto w-full px-4 lg:px-20 mt-10">
                     <TableContainer component={Paper}>
-                        <Table sx={{ minWidth: 650 }} aria-label="loan comparison table">
+                        <Table sx={{ minWidth: 650, border: '1px solid black' }} aria-label="loan comparison table">
                             <TableHead>
                                 <TableRow sx={{ backgroundColor: '#640075' }}>
                                     {['Criteria', 'Detail'].map(
                                         (header, index) => (
-                                            <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold' }}>
+                                            <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }}>
                                                 {header}
                                             </TableCell>
                                         )
@@ -186,8 +186,8 @@ const ComparisonBanks = () => {
                                         key={index}
                                         sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                                     >
-                                        <TableCell sx={{ fontWeight: 'bold' }}>{row.bank}</TableCell>
-                                        <TableCell>{row.amount}</TableCell>
+                                        <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }}>{row.bank}</TableCell>
+                                        <TableCell sx={{ border: '1px solid black' }}>{row.amount}</TableCell>
                                     </TableRow>
                                 ))}
                             </TableBody>
@@ -198,16 +198,16 @@ const ComparisonBanks = () => {
 
             </div>
             <div className='mt-16 flex flex-col justify-center items-center pt-8 px-4'>
-                <h2 className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center'>Terms To Remember While   <span className='text-gradient'> Taking An Education Loan</span> </h2>
-                <p className='lg:px-20 md:px-10 lg:text-base text-sm px-4 py-3' >If you are someone who is considering taking an education loan, there are certain terms you should keep in mind that will help you in this process and help you choose the right one according to your needs. In the image below, you can see some of the basic terms you should be aware of: </p>
+                <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center'>Terms To Remember While   <span className='text-gradient'> Taking An Education Loan</span> </h2>
+                <p className='lg:px-20 md:px-10 text-xs md:text-sm px-4 py-3' >If you are someone who is considering taking an education loan, there are certain terms you should keep in mind that will help you in this process and help you choose the right one according to your needs. In the image below, you can see some of the basic terms you should be aware of: </p>
                 <div className="overflow-auto w-full px-4 lg:px-20 mt-10">
                     <TableContainer component={Paper}>
-                        <Table sx={{ minWidth: 650 }} aria-label="loan comparison table">
+                        <Table sx={{ minWidth: 650, border: '1px solid black' }} aria-label="loan comparison table">
                             <TableHead>
                                 <TableRow sx={{ backgroundColor: '#640075' }}>
                                     {['Terms', 'Detail'].map(
                                         (header, index) => (
-                                            <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold' }}>
+                                            <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }}>
                                                 {header}
                                             </TableCell>
                                         )
@@ -220,8 +220,8 @@ const ComparisonBanks = () => {
                                         key={index}
                                         sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                                     >
-                                        <TableCell sx={{ fontWeight: 'bold' }}>{row.bank}</TableCell>
-                                        <TableCell>{row.amount}</TableCell>
+                                        <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }}>{row.bank}</TableCell>
+                                        <TableCell sx={{ border: '1px solid black' }}>{row.amount}</TableCell>
                                     </TableRow>
                                 ))}
                             </TableBody>

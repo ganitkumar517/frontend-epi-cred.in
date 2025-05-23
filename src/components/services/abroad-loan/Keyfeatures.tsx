@@ -38,7 +38,7 @@ const KeyFeatures = () => {
       <WhyUsFeatures 
         heading="Key " 
         highlight="Features"
-        paragraph="Tailored Loan Solutions for Every Student"
+        paragraph=""
         cardData={cardData} 
       />
     </div>

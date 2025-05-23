@@ -35,14 +35,16 @@ const page = () => {
     <Introducation/>
     <Types/>
     <InterestCard/>
-    <CoursesEligible/>
     <Expenses/>
+    <CoursesEligible/>
+
     <KeyBenefits/>
     <EligibilityCriteria/>
     <EssentialTerms/>
     <CoapplicantDoc/>
-    <ToolService/>
     <CalculateEmi/>
+    <ToolService/>
+
     <RepaymentTerms/>
     <ApplyEpicred/>
     <FaqPage/>

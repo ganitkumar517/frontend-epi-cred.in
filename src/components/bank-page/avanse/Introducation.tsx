@@ -44,19 +44,19 @@ const Introducation = () => {
         },
     ];
   return (
-    <div className='flex flex-col gap-6 lg:text-xl mxs:text-base text-sm lg:px-20 md:px-10 px-4 mt-16 font-light'>
+    <div className='flex flex-col gap-6 md:text-sm text-xs lg:px-20 md:px-10 px-4 mt-16 font-light'>
     <p>Avanse Financial Services is a Non-Banking Financial Service regulated by the RBI (Reserve Bank of India). It specializes in providing customized and collateral-free education loans to students pursuing higher studies in India or overseas. Students can experience a hassle-free loan process regardless of their financial background</p>
     <p>Overseas Education loan offered by Avanse typically covers over 2000+ universities and colleges, as well as more than 27,000 pre-approved courses across 50+ countries. Students do not need to wait for months for approval and disbursement of funds anymore. With Avanse’s easy and efficient loan application process students can focus on their academic journey leaving behind any financial stress.</p>
     <p>Whether you are looking to pursue professional courses, vocational training, or higher education, Avanse ensures that students can secure the financial support necessary to make their dreams a reality. Read this article to get a comprehensive understanding of education loans by Avanse.</p>
-    <div className='flex flex-col justify-center items-center pt-8 px-4' >
-                <div className=" overflow-auto  w-full px-4 lg:px-20 mt-10 ">
+
+                <div className=" overflow-auto  w-full max-w-[758px] mx-auto  ">
                     <TableContainer component={Paper}>
-                        <Table  sx={{minWidth: 750}} aria-label="loan comparison table">
+                        <Table   aria-label="loan comparison table">
                             <TableHead>
                                 <TableRow sx={{ backgroundColor: '#640075' }}>
                                     {['Features', 'Detail'].map(
                                         (header, index) => (
-                                            <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold' }} className='w-1/2'>
+                                            <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='w-1/2'>
                                                 {header}
                                             </TableCell>
                                         )
@@ -69,14 +69,14 @@ const Introducation = () => {
                                         key={index}
                                         sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                                     >
-                                        <TableCell sx={{ fontWeight: 'bold' }}>{row.bank}</TableCell>
-                                        <TableCell>{row.amount}</TableCell>
+                                        <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }}>{row.bank}</TableCell>
+                                        <TableCell sx={{ border: '1px solid black' }}>{row.amount}</TableCell>
                                     </TableRow>
                                 ))}
                             </TableBody>
                         </Table>
                     </TableContainer>
-                </div>
+                
             </div>
 
 </div>

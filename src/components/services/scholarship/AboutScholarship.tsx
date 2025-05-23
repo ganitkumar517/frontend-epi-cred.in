@@ -221,7 +221,7 @@ export default function AboutScholarship({ scholarships }: AboutScholarshipProps
           <div className="space-y-6">
             <h2 className='text-3xl font-bold text-['>Eligibility Criteria</h2>
             {renderBulletPoints(scholarships.scrapedDetails.eligibilityCriteria)}
-            <h1 className='text-3xl font-bold text-['>How to Apply</h1>
+            <h2 className='text-3xl font-bold text-['>How to Apply</h2>
             {renderBulletPoints(
               scholarships.scrapedDetails.applicationProcess.join("\r\n")
             )}

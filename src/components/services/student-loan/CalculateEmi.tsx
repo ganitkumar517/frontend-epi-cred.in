@@ -85,11 +85,11 @@ const CalculateEmi = () => {
 
   return (
     <div className="flex flex-col justify-center items-center px-4">
-      <h2 className="md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center mt-10">
+      <h2 className="md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center mt-10">
         How To Calculate <span className="text-gradient">Education Loan EMI</span>
       </h2>
 
-      <div className="space-y-4 lg:px-20 md:px-10 lg:text-base text-sm px-4  text-center w-[320px] mxs:w-full  ">
+      <div className="space-y-4 lg:px-20 md:px-10 md:text-sm text-xs px-4  text-center w-[320px] mxs:w-full  ">
         <p className='text-justify'>
           You can calculate your education loan EMI (Equated Monthly Instalment) using the following
           formula:

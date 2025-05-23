@@ -13,40 +13,30 @@ const WhyUsGic = () => {
     {
       title: 'Expert Guidance',
       imageSrc: Expert, 
-      description: 'Our experienced team provides personalized guidance and support throughout the GIC application process.'
+      description: 'Now, you can say goodbye to unnecessary visits! Our team of experts will assist you every step of the way. '
     },
     {
-      title: 'Simplified Process',
+      title: 'Hassle-Free Documentation',
       imageSrc: Simplified, 
-      description: 'We streamline the application process, saving you time and effort.'
+      description: 'No more worrying about paperwork. Just leave it to us! We"ll handle your documents with care to ensure accuracy and avoid errors.'
     },
     {
-      title: 'Fast Processing',
+      title: 'Easy and Simple Process',
       imageSrc: Process, 
-      description: 'Benefit from our efficient and expedited GIC application services.'
+      description: 'Relax and enjoy the application process without the burden of complexities. We"ve made things easier for you.'
     },
     {
-      title: 'Zero Processing Fees',
+      title: 'Proven Success',
       imageSrc: ZeroProcessing, 
-      description: 'The service is free of cost. Also, there are no processing fees for foreign currencies.'
+      description: 'We have already supported many students, and our expertise speaks for itself. Join the many who trusted us to achieve their dreams!'
     },
-    {
-      title: 'Trusted Partner',
-      imageSrc: Trusted, 
-      description: 'Count on EpiCred as your reliable partner for securing your Canadian study permit.'
-    },
-    {
-      title: 'Customer Satisfaction',
-      imageSrc: Customer, 
-      description: 'Our commitment to customer satisfaction is evident in our positive testimonials and reviews.'
-    }
   ];
   return (
     <div>
       <WhyUs
       heading="Why " 
       highlight="Us?"
-      description1=" Trusted Support for a Smooth GIC Application Process  "
+      description1="   "
       processData={processData} />
     </div>
   )

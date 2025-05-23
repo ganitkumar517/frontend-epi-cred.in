@@ -31,15 +31,15 @@ const InterestCard = () => {
 
   return (
     <div className='flex flex-col justify-center items-center gap-8 mt-10'>
-      <h2 className='md:text-3xl mxs:text-2xl text-xl text-[#3A3A3A] py-4 font-bold text-center'>
+      <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center'>
       Interest Rate of 
         <span className='text-gradient'> Education Loan by Avanse</span>
       </h2>
-      <div className="overflow-auto w-full px-4 lg:px-20">
+      <div className="overflow-auto w-full px-4 lg:px-20 max-w-[950px]">
                 <TableContainer component={Paper}>
                   <Table sx={{ minWidth: 650 }} aria-label="loan comparison table">
                     <TableHead>
-                      <TableRow sx={{ backgroundColor: '#640075' }}>
+                      <TableRow sx={{ backgroundColor: '#640075' , border: '1px solid black' }}>
                         {['Parameter ', 'Domestic Education ', 'International Education'].map(
                           (header, index) => (
                             <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold' }} className='w-1/3'>
@@ -55,9 +55,9 @@ const InterestCard = () => {
                           key={index}
                           sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                         >
-                          <TableCell sx={{ fontWeight: 'bold' }}>{row.bank}</TableCell>
-                          <TableCell>{row.amount}</TableCell>
-                          <TableCell>{row.rate}</TableCell>
+                          <TableCell sx={{ fontWeight: 'bold'  , border: '1px solid black' }}>{row.bank}</TableCell>
+                          <TableCell sx={{  border: '1px solid black' }}>{row.amount}</TableCell>
+                          <TableCell sx={{  border: '1px solid black' }}>{row.rate}</TableCell>
                         </TableRow>
                       ))}
                     </TableBody>

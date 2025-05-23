@@ -36,18 +36,18 @@ const TypesForexCard = () => {
 
   return (
     <div className='flex flex-col justify-center items-center gap-8 mt-10'>
-      <h2 className='md:text-3xl mxs:text-2xl text-xl text-[#3A3A3A] py-4 font-bold text-center'>
+      <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center'>
       Types of
         <span className='text-gradient'> Forex Card</span>
       </h2>
       <div className="overflow-auto w-full px-4 lg:px-20">
                 <TableContainer component={Paper}>
-                  <Table sx={{ minWidth: 650 }} aria-label="loan comparison table">
+                  <Table sx={{ minWidth: 650 , border: '1px solid black'}} aria-label="loan comparison table">
                     <TableHead>
                       <TableRow sx={{ backgroundColor: '#640075' }}>
                         {['Feature', 'Single Currency Forex Card', 'Multi Currency Forex Card'].map(
                           (header, index) => (
-                            <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold' }}>
+                            <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }}>
                               {header}
                             </TableCell>
                           )
@@ -60,9 +60,9 @@ const TypesForexCard = () => {
                           key={index}
                           sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                         >
-                          <TableCell sx={{ fontWeight: 'bold' }}>{row.bank}</TableCell>
-                          <TableCell>{row.amount}</TableCell>
-                          <TableCell>{row.rate}</TableCell>
+                          <TableCell sx={{ fontWeight: 'bold' ,  border: '1px solid black' }}>{row.bank}</TableCell>
+                          <TableCell sx={{ border: '1px solid black' }}>{row.amount}</TableCell>
+                          <TableCell sx={{ border: '1px solid black' }}>{row.rate}</TableCell>
                         </TableRow>
                       ))}
                     </TableBody>

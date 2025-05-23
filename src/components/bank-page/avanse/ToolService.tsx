@@ -5,17 +5,18 @@ import AliceCarousel from 'react-alice-carousel';
 import 'react-alice-carousel/lib/alice-carousel.css';
 
 const cardData = [
+
   {
     id: 1,
-    toolName: 'EMI Calculator',
-    description: 'Calculate your EMI  for loans or investments.',
-    icon: 'https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/m339p7wzirrmavp4cfgs',
-  },
-  {
-    id: 2,
     toolName: 'Interest Calculator',
     description: 'Calculate interest rates for loans or investments.',
     icon: 'https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/xovtj5romhv6jev7eyxj',
+  },
+  {
+    id: 2,
+    toolName: 'EMI Calculator',
+    description: 'Calculate your EMI  for loans or investments.',
+    icon: 'https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/m339p7wzirrmavp4cfgs',
   },
   {
     id: 3,

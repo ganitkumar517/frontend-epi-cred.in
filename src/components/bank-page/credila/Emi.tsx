@@ -85,7 +85,7 @@ const Emi = () => {
                 <span className='text-gradient'> Credila Education Loans</span>
             </h2>
 
-            <div className="grid grid-cols-1 md:grid-cols-1 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-1 gap-5 w-full">
                 {[
                     {
                         title: 'Moratorium Period', description:
@@ -103,12 +103,14 @@ const Emi = () => {
                                 'Borrowers can choose to prepay the loan as per their financial convenience, which can help reduce the total interest paid over time.',]
                     },
                 ].map((course, index) => (
-                    <div key={index} className="flex flex-col gap-2 p-4 rounded-md" style={{ backgroundColor: '#EDF4FF', borderLeft: '3px solid blue' }}>
+                    <div key={index} className="flex flex-col gap-2 p-4 rounded-md w-full" style={{ backgroundColor: '#EDF4FF', borderLeft: '3px solid blue' }}>
                         <p className='text-xl font-normal'>{course.title}</p>
-                        <div className="flex items-start gap-4">
-                            <SendIcon className="text-[#1F3F77] mt-0.5 w-5 h-5" />
-                            <p className="md:text-sm text-xs">{course.description}</p>
-                        </div>
+                        {course.description.map((desc, index) => (
+                            <div className="flex items-start gap-4 w-full">
+                                <SendIcon className="text-[#1F3F77] w-5 h-5" />
+                                <p className="md:text-sm text-xs">{desc}</p>
+                            </div>
+                        ))}
                     </div>
                 ))}
             </div>

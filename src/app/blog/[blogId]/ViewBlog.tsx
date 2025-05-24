@@ -26,6 +26,12 @@ import { parse } from "node-html-parser";
 import XIcon from '@mui/icons-material/X';
 import Head from 'next/head'; // Import next/head
 
+declare module 'tocbot' {
+    export function init(options: any): void;
+    export function destroy(): void;
+    export function refresh(): void;
+}
+
 const tools = [
     'Cost of living abroad',
     'SOP Generator',
@@ -213,7 +219,7 @@ const ViewBlog = () => {
                                     }
 
                                 </div>
-                                
+
                             </div>
                             <div className="hidden xl:block max-w-xs p-4 h-screen sticky overflow-y-scroll top-14 pb-14 w-1/4">
                                 <div className='py-3'>
@@ -262,7 +268,7 @@ const ViewBlog = () => {
                                                                 labelId="country-code-label"
                                                                 id="outlined-select-currency"
                                                                 value="IN"
-                                                                onChange={() => {}}
+                                                                onChange={() => { }}
                                                                 sx={{ height: "30px", fontSize: '12px', width: "85px" }}
                                                             >
                                                                 {[
@@ -338,8 +344,8 @@ const ViewBlog = () => {
                             </div>
                         </div>
                         <div className='mt-10 md:pl-64  '>
-                     <RelatedBlog blogTopic={blog?.topic} />
-                </div>
+                            <RelatedBlog blogTopic={blog?.topic} />
+                        </div>
                     </div>
                 </div>
 

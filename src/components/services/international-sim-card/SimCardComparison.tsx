@@ -66,7 +66,7 @@ const simCards = [
 const renderCard = (card: typeof simCards[number]) => (
   <div key={card.name} className="border rounded-xl p-6 shadow-sm hover:shadow-md transition w-full">
     <div className="flex justify-center mb-4">
-      <Image src={card.image} alt={card.name} width={200} height={93} />
+      <Image src={card.image} alt={card.name} width={100} height={100} />
     </div>
     <h3 className="text-xl text-center font-bold mb-4">{card.name}</h3>
     <ul className="space-y-5">

@@ -3,13 +3,13 @@ import HealthInsurance from "@/components/services/health-insurance/page";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Get Student Health Insurance Abroad",
+    title: "Medical Insurance for Indian Students Studying Abroad | Complete Guide 2025",
     description:
-        "Secure your health while studying abroad with the best international student health insurance plans. Compare and apply today.",
+        "Planning to study abroad? Learn why medical insurance is essential for Indian students, what it covers, top providers, and how to choose the best plan in 2025.",
     openGraph: {
-        title: "Get Student Health Insurance Abroad",
+        title: "Medical Insurance for Indian Students Studying Abroad | Complete Guide 2025",
         description:
-            "Secure your health while studying abroad with the best international student health insurance plans. Compare and apply today.",
+            "Planning to study abroad? Learn why medical insurance is essential for Indian students, what it covers, top providers, and how to choose the best plan in 2025.",
         type: "website",
         images: [
             {

@@ -14,6 +14,8 @@ import HowToApply from './HowToApply'
 import FaqPage from './Faq'
 import Nav from '@/components/common/Nav'
 import Footer from '@/components/common/Footer'
+import OurServices from '@/components/services/abroad-loan/OurServices'
+import CountryCard from '@/components/services/abroad-loan/Country'
 
 export default function page() {
     return (
@@ -42,6 +44,8 @@ export default function page() {
                 <CalculateEmi />
                 <RepaymentOption />
                 <HowToApply />
+                <OurServices />
+                <CountryCard />
                 <FaqPage />
                 <Footer />
             </Nav>

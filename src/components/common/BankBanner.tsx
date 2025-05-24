@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import Grid from '@/components/common/Grid';
 import ClaimFormDialog from "@/components/trending-page/ClaimFormDialog";
+import HomeOutlinedIcon from '@mui/icons-material/HomeOutlined';
 
 const BankBanner = ({
   bgColor = '#F37A1D',
@@ -44,6 +45,11 @@ const BankBanner = ({
 
   return (
     <div className="xl:h-[430px] md:h-[300px] relative">
+      <div className='flex items-center gap-1.5 md:hidden py-3 px-2 ' >
+        <HomeOutlinedIcon className="text-[#DA00FF] cursor-pointer" onClick={() => router.push('/')} />
+        <span className="text-[#02347D]">{'>'}</span>
+        <span className="text-[#02347D]">{title}</span>
+      </div>
       <div className="flex flex-col md:flex-row items-center gap-3 md:gap-0">
         <div
           className="md:w-2/5 w-full flex justify-center items-center md:p-8 lg:p-14 p-4 md:h-[280px] xl:h-[400px]"
@@ -62,6 +68,11 @@ const BankBanner = ({
         <div className="flex flex-col md:w-3/5 w-full items-center md:items-start justify-center gap-2 xl:h-[400px] md:h-[280px] relative lg:pl-16 md:pl-8 pl-4 xl:pt-14 lg:pt-7">
           <div className="w-full h-full absolute left-0 right-0 top-0 z-10">
             <Grid />
+          </div>
+          <div className='md:flex items-center gap-1.5 hidden py-2 z-20' >
+            <HomeOutlinedIcon className="text-[#DA00FF] cursor-pointer" onClick={() => router.push('/')} />
+            <span className="text-[#02347D]">{'>'}</span>
+            <span className="text-[#02347D]">{title}</span>
           </div>
           <p
             className="xl:text-5xl lg:text-3xl mxs:text-2xl text-xl font-bold text-nowrap z-20 "

@@ -51,6 +51,8 @@ const page = () => {
         <EducationStruggle />
         <RepaymentTerms />
         <HowToApply />
+        <OurServices />
+        <CountryCard />
         <FaqPage />
 
         <Footer />

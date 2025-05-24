@@ -36,23 +36,23 @@ const StudentsNeed = () => {
 
   return (
     <div className='mt-16'>
-      <h2 className='text-2xl md:text-3xl font-bold text-center'>
+      <h2 className='lg:text-2xl md:text-xl text-base font-bold text-center'>
       Why Do Students  <span className='text-gradient'>Need Health Insurance?</span>
       </h2>
 
-      <div className="flex flex-col gap-10 xl:px-24 px-4 mt-10">
-        <p className='md:text-base lg:text-xl text-sm font-light'>Now that you understand what is a health insurance plan let's look at the benefits of having a health insurance plan.  </p>
+      <div className="flex flex-col gap-10 lg:px-20 md:px-12  px-4 mt-10">
+        <p className=' md:text-sm text-xs font-light'>Now that you understand what is a health insurance plan let's look at the benefits of having a health insurance plan.  </p>
 
         {loanTypes.map((item, index) => (
           <div key={index} className="flex items-start gap-4">
             <SendIcon className="text-[#1F3F77] mt-1" />
             <div>
-              <p className="md:text-base lg:text-xl text-sm font-medium">{item.title}</p>
-              <p className="text-sm md:text-base text-[#555] mt-1">{item.description}</p>
+              <p className="md:text-sm text-xs font-medium">{item.title}</p>
+              <p className="md:text-sm text-xs text-[#555] mt-1">{item.description}</p>
             </div>
           </div>
         ))}
-        <p className='md:text-base lg:text-xl text-sm font-light'>Here at EpiCred, we understand that moving away from your friends and family is like moving away from your support system. No need to worry anymore! Our health insurance plans take care of your future.  </p>
+        <p className='md:text-sm text-xs font-light'>Here at EpiCred, we understand that moving away from your friends and family is like moving away from your support system. No need to worry anymore! Our health insurance plans take care of your future.  </p>
       </div>
     </div>
   );

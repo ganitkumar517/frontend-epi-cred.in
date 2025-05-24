@@ -149,12 +149,33 @@ const Leads = () => {
     setButtonName("");
   };
 
-  const downloadExcel = (data: any, filename: string) => {
-    const worksheet = XLSX.utils.json_to_sheet(data);
+  const downloadExcel = (data: any[], filename: string) => {
+    const updatedData = data.map((item) => {
+      try {
+        const url = new URL(item.websiteUrl);
+        const utmMedium = url.searchParams.get('utm_medium');
+
+        if (utmMedium) {
+          return { ...item, campaignURL: item.websiteUrl };
+        }
+      } catch (e) {
+        // Invalid URL, skip processing
+      }
+
+      return { ...item };
+    });
+
+    // Sort by createdAt descending
+    const sortedData = updatedData.sort(
+      (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+    );
+
+    const worksheet = XLSX.utils.json_to_sheet(sortedData);
     const workbook = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(workbook, worksheet, 'Sheet1');
     XLSX.writeFile(workbook, `${filename}.xlsx`);
   };
+
 
   const extractUtmMedium = (url: string): string => {
     if (!url || !url.includes('utm_medium=')) return 'N/A';
@@ -581,6 +602,15 @@ const Leads = () => {
     return parsed.isValid() ? parsed : null;
   };
 
+  const getWebsiteUrlIfHasUtm = (urlString: string | undefined) => {
+    try {
+      const url = new URL(urlString || '');
+      return url.searchParams.get('utm_medium') ? urlString : 'N/A';
+    } catch {
+      return 'N/A';
+    }
+  };
+
   const renderTableData = () =>
     tableData
       .filter((row) => {
@@ -699,6 +729,22 @@ const Leads = () => {
               <VisibilityIcon />
             </IconButton>
           </TableCell>
+          <TableCell>
+            <div
+              className="w-full cursor-pointer hover:underline"
+              title={getWebsiteUrlIfHasUtm(row?.websiteUrl)}
+              onClick={() => {
+                const url = getWebsiteUrlIfHasUtm(row?.websiteUrl);
+                if (url !== 'N/A') {
+                  navigator.clipboard.writeText(url as string);
+                  toast.success('URL copied to clipboard!');
+                }
+              }}
+            >
+              {getWebsiteUrlIfHasUtm(row?.websiteUrl)}
+            </div>
+          </TableCell>
+
         </TableRow>
       ));
 
@@ -1204,6 +1250,7 @@ const Leads = () => {
                         <TableRow>
                           {renderTableHeaders()}
                           <TableCell style={{ fontWeight: 'bold', color: '#B5B7C0' }}>Actions</TableCell>
+                          <TableCell style={{ fontWeight: 'bold', color: '#B5B7C0' }}>Full Website URL</TableCell>
                         </TableRow>
                       </TableHead>
                       <TableBody>{renderTableData()}</TableBody>

@@ -95,7 +95,8 @@ const page = () => {
                }
              />
              <div  ref={internationalSectionRef} className='mt-12'>
-
+         <p className='md:text-sm  text-xs font-light lg:px-20 md:px-10 px-4' >Are you a student planning to move abroad and worried about staying connected with everyone? While you are heading to a new country the last thing you need is a high roaming bill. That’s when you need an International SIM Card. It allows you to manage your phone bill while staying in touch with your loved ones.  </p>
+         <p className='md:text-sm  text-xs font-light lg:px-20 md:px-10 px-4 mt-4'>Keep reading to discover what can enhance your overseas study experience and keep you stress-free while you focus on your education.  </p>
           <History
             heading="What Is "
             highlight="An International SIM Card?"

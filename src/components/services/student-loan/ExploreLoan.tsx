@@ -21,7 +21,8 @@ const ExploreLoan = () => {
 
   return (
     <div className='px-4'>
-      <h2 className='md:text-3xl mxs:text-2xl text-xl text-[#3A3A3A] py-4 font-bold text-center mt-16'>
+      <p></p>
+      <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center mt-16'>
         Explore Our
         <span className='text-gradient'>  Education Loans</span>
       </h2>

@@ -51,7 +51,7 @@ const FAQAccordion: React.FC<FAQAccordion> = ({ data }) => {
             className='border border-secondary-50'
           >
             <Typography variant='h3'
-              className={`${expanded === `panel${index}` ? "!font-bold" : "font-normal"} text-[#3A3A3A] !text-base !font-sarabun`}
+              className={`${expanded === `panel${index}` ? "!font-bold" : "font-normal"} text-[#3A3A3A] !text-sm !font-sarabun`}
               sx={{ width: "100%", flexShrink: 0 }}
             >
               {item.question}
@@ -61,7 +61,7 @@ const FAQAccordion: React.FC<FAQAccordion> = ({ data }) => {
             </span>
           </AccordionSummary>
           <AccordionDetails>
-            <Typography className="text-[#3A3A3A] !font-sarabun  ">
+            <Typography className="text-[#3A3A3A] !font-sarabun  !text-sm">
               {item.answer}
             </Typography>
           </AccordionDetails>

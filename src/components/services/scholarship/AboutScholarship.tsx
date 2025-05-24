@@ -66,14 +66,9 @@ export default function AboutScholarship({ scholarships }: AboutScholarshipProps
                 maxWidth: '100%',
               }}>
                 <Table sx={{
-                  width: {
-                    xs: '100%', // 100% width on extra-small (mobile) screens
-                    sm: '100%', // 100% width on small (tablet) screens
-                    md: '800px', // Fixed width on medium (desktop) screens and larger
-                  },
-                  maxWidth: '100%',
-                }}></Table>
-            <Table>
+                  width: '100%',
+                  maxWidth: '100%'
+                }}>
                 <TableHead>
                      <TableRow
                                   sx={{
@@ -94,7 +89,6 @@ export default function AboutScholarship({ scholarships }: AboutScholarshipProps
                 </TableBody>
             </Table>
         </TableContainer>
-
         </div>
     );
 
@@ -109,14 +103,12 @@ export default function AboutScholarship({ scholarships }: AboutScholarshipProps
             >
               <div className="flex flex-col items-start w-full">
                 <p className="font-bold text-base">{header}: <span className="text-base font-normal">{description}</span></p> {/* Bold Header */}
-                
               </div>
             </div>
           );
         })}
       </div>
     );
-  
 
     return (
         <div className="flex flex-col justify-center items-center pt-16">
@@ -162,71 +154,78 @@ export default function AboutScholarship({ scholarships }: AboutScholarshipProps
                             }}
                         />
                         <Tab
-              label="Eligibility and Process"
-              {...a11yProps(2)}
-              sx={{
-                color: "black",
-                "&.Mui-selected": {
-                  color: "black",
-                  fontWeight: "600",
-                },
-                flexGrow: 1,
-                textAlign: "center",
-              }}
-            />
+                            label="Eligibility and Process"
+                            {...a11yProps(2)}
+                            sx={{
+                                color: "black",
+                                "&.Mui-selected": {
+                                    color: "black",
+                                    fontWeight: "600",
+                                },
+                                flexGrow: 1,
+                                textAlign: "center",
+                            }}
+                        />
                     </Tabs>
                 </Box>
 
                 {/* Tab Panels Section */}
                 <CustomTabPanel value={value} index={0}>
-          <div className="space-y-6">
-          <h2 className='text-3xl font-bold text-['>About the Scholarship</h2>
-            {renderBulletPoints(scholarships.scrapedDetails.description)}
-            {renderTable(scholarships.scrapedDetails.table)}
-          </div>
-        </CustomTabPanel>
-        <CustomTabPanel value={value} index={1}>
-  <div className="space-y-6">
-    <h2 className="text-3xl font-bold">Benefits</h2>
-    {renderBulletPoints(scholarships.scrapedDetails.Benefits)}
-    <div className="grid sm:grid-cols-2 lg:grid-cols-4 md:grid-cols-3 gap-4 md:gap-6 justify-items-center lg:w-[900px] w-full md:mx-auto py-10">
-      {scholarships.scrapedDetails.benefitsTable.map((benefit: BenefitItem, index: number) => {
-        // Determine text color based on the value
-        let textColor = '';
-        if (benefit.value.toLowerCase() === 'full covered') {
-          textColor = 'text-green-600'; // Full covered -> Green
-        } else if (benefit.value.toLowerCase() === 'partial covered') {
-          textColor = 'text-orange-500'; // Partial covered -> Orange
-        } else if (benefit.value.toLowerCase() === 'not covered') {
-          textColor = 'text-red-600'; // Not covered -> Red
-        }
+                    <div className="space-y-6">
+                        <h2 className='text-3xl font-bold'>About the Scholarship</h2>
+                        {renderBulletPoints(scholarships.scrapedDetails.description)}
+                        {renderTable(scholarships.scrapedDetails.table)}
+                    </div>
+                </CustomTabPanel>
+                <CustomTabPanel value={value} index={1}>
+                    <div className="space-y-6">
+                        <h2 className="text-3xl font-bold">Benefits</h2>
+                        {renderBulletPoints(scholarships.scrapedDetails.Benefits)}
+                        <div className="grid sm:grid-cols-2 lg:grid-cols-4 md:grid-cols-3 gap-4 md:gap-6 justify-items-center lg:w-[900px] w-full md:mx-auto py-10">
+                            {scholarships.scrapedDetails.benefitsTable.map((benefit: BenefitItem, index: number) => {
+                                // Determine text color based on the value
+                                let textColor = '';
+                                if (benefit.value.toLowerCase() === 'full covered') {
+                                    textColor = 'text-green-600'; // Full covered -> Green
+                                } else if (benefit.value.toLowerCase() === 'partial covered') {
+                                    textColor = 'text-orange-500'; // Partial covered -> Orange
+                                } else if (benefit.value.toLowerCase() === 'not covered') {
+                                    textColor = 'text-red-600'; // Not covered -> Red
+                                }
 
-        return (
-          <div
-            key={index}
-            className="w-48 h-48 text-[#02347D] gap-4 justify-center items-center bg-white border border-gradient !rounded-lg shadow-md p-4 flex flex-col text-center hover:shadow-[0px_12px_32px_0px_rgba(68,121,206,0.32)] transition-shadow duration-300"
-          >
-            <div className="flex items-end gap-2">
-              <h3 className="font-semibold">{benefit.header}</h3>
-            </div>
-            <p className={`text-xl font-bold ${textColor}`}>{benefit.value}</p>
-          </div>
-        );
-      })}
-    </div>
-  </div>
-</CustomTabPanel>
-
-        <CustomTabPanel value={value} index={2}>
-          <div className="space-y-6">
-            <h2 className='text-3xl font-bold text-['>Eligibility Criteria</h2>
-            {renderBulletPoints(scholarships.scrapedDetails.eligibilityCriteria)}
-            <h1 className='text-3xl font-bold text-['>How to Apply</h1>
-            {renderBulletPoints(
-              scholarships.scrapedDetails.applicationProcess.join("\r\n")
-            )}
-          </div>
-        </CustomTabPanel>
+                                return (
+                                    <div
+                                        key={index}
+                                        className="w-48 h-48 text-[#02347D] gap-4 justify-center items-center bg-white border border-gradient !rounded-lg shadow-md p-4 flex flex-col text-center hover:shadow-[0px_12px_32px_0px_rgba(68,121,206,0.32)] transition-shadow duration-300"
+                                    >
+                                        <div className="flex items-end gap-2">
+                                            <h3 className="font-semibold">{benefit.header}</h3>
+                                        </div>
+                                        <p className={`text-xl font-bold ${textColor}`}>{benefit.value}</p>
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    </div>
+                </CustomTabPanel>
+                <CustomTabPanel value={value} index={2}>
+                    <div className="space-y-6">
+                        <h2 className='text-3xl font-bold'>Eligibility Criteria</h2>
+                        {renderBulletPoints(scholarships.scrapedDetails.eligibilityCriteria)}
+                        <div itemScope itemType="http://schema.org/FAQPage">
+                            <div itemProp="mainEntity" itemScope itemType="http://schema.org/Question">
+                                <div itemProp="name">
+                                    <h2 className='text-3xl font-bold'>How to Apply</h2>
+                                </div>
+                                <div itemProp="acceptedAnswer" itemScope itemType="https://schema.org/Answer">
+                                    <div itemProp="text">
+                                        {renderBulletPoints(scholarships.scrapedDetails.applicationProcess.join("\r\n"))}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </CustomTabPanel>
             </Box>
         </div>
     );

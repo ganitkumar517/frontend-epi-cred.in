@@ -3,12 +3,12 @@ import React from 'react'
 const RepaymentProcess = () => {
     return (
         <div className='flex flex-col justify-center items-center  lg:px-20 md:px-10 px-4 mt-10'>
-            <h2 className='mxs:text-2xl md:text-3xl text-xl text-[#3A3A3A] py-4 font-bold text-center'>
+            <h2 className='lg:text-2xl md:text-xl text-base text-[#3A3A3A] py-4 font-bold text-center'>
             Repayment Process For 
                 <span className='text-gradient'> Education Loan</span>
             </h2>
-            <p className='text-[#3A3A3A]  text-justify py-2 lg:text-xl mxs:text-base text-sm'>The repayment period begins after you complete your education. You must plan accordingly to ensure you pay on time. Below are the key steps for repaying the loan:</p>
-            <ul className="list-decimal  space-y-5 lg:text-xl mxs:text-base text-sm mt-8 px-4">
+            <p className='text-[#3A3A3A]  text-justify py-2 md:text-sm text-xs' >The repayment period begins after you complete your education. You must plan accordingly to ensure you pay on time. Below are the key steps for repaying the loan:</p>
+            <ul className="list-decimal  space-y-5 md:text-sm text-xs mt-8 px-4">
                 <li>
                     <strong> Understanding the Moratorium Period:</strong> Most education loans come with a moratorium period of 6 months to 1 year after course completion. During this time, you are not required to make any payments. However, interest may still accrue during this time.
                 </li>

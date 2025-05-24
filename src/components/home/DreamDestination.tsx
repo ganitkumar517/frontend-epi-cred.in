@@ -36,16 +36,16 @@ export default function DreamDestination() {
                 alt={`Education loan for ${country.name}`}
                 width={500}
                 height={500}
-                // layout="responsive"
+            // layout="responsive"
             />
-            <span className="h-12 bg-custom-blur absolute bottom-0 w-full rounded-b-[29px] lg:rounded-b-3xl xl:rounded-b-3xl text-center text-gray-300 py-2 pb-3 animate__animated animate__fadeInUp text-2xl lg:text-lg">
+            <span className="h-12 bg-custom-blur absolute bottom-0 w-full rounded-b-[29px] lg:rounded-b-3xl xl:rounded-b-3xl text-center text-gray-300 py-2 pb-3 text-2xl lg:text-lg">
                 {country.name}
             </span>
         </Link>
     );
 
     const items = countries.map((country, index) => (
-        <div key={index} className="p-2">
+        <div key={index} className="p-2 flex justify-center items-center w-full">
             {renderCountryCard(country, index)}
         </div>
     ));
@@ -59,7 +59,7 @@ export default function DreamDestination() {
     return (
         <div className="py-20 flex flex-col justify-center items-center">
             <div className="lg:mb-28 xl:mb-28 mb-10 text-center flex justify-center flex-col items-center">
-                <h2 className="text-[#3A3A3A] font-bold lg:text-4xl xl:text-4xl md:text-4xl text-2xl relative">
+                <h2 className="text-[#3A3A3A] font-bold lg:text-3xl md:text-2xl text-base relative">
                     Loan for your
                     <h2 className="text-gradient ml-2 lg:inline xl:inline md:inline">Dream Destination</h2>
                 </h2>

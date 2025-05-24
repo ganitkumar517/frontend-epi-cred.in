@@ -1,0 +1,59 @@
+'use client'
+
+import BankBanner from '@/components/common/BankBanner'
+import Nav from '@/components/common/Nav'
+import React from 'react'
+import Footer from '@/components/common/Footer'
+import History from '@/components/services/common/History'
+import CountryCard from '@/components/services/abroad-loan/Country'
+import OurServices from '@/components/services/abroad-loan/OurServices'
+import TypesEducation from './TypesEducation'
+import RateBreakdown from './RateBreakdown'
+import ExpenseCover from './ExpenseCover'
+import CourseEligible from './CourseEligible'
+import MajorBenefits from './MajorBenefits'
+import EligibleRequire from './EligibleRequire'
+import Documentation from './Documentation'
+import CalculateEmi from './CalculateEmi'
+import RepaymentTerms from './RepaymentsTerms'
+import HowToApply from './HowToApply'
+import FaqPage from './Faq'
+
+
+
+const page = () => {
+    return (
+        <div>
+            <Nav>
+                <BankBanner
+                    bgColor="#036BA2"
+                    textColor="#036BA2"
+                    title="Prodigy Education Loan"
+                    descriptionColor="#000000"
+                    logoSrc="/banks-logo/prodigy.png"
+                    logoAlt="prodigy"
+                    interestRate="Starting from 9.34%"
+                    serviceCharge="Free of Cost"
+                    marginMoney="7%"
+                />
+                <p className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4 mt-16'>Prodigy Finance is a London-based financial technology firm that provides education loans to international postgraduate students. It was founded in 2007 by Cameron Stevens and two of his fellow INSEAD MBA class members. The firm was created to assist high-potential students who aspire to study abroad, particularly in highly ranked schools, with their financing issues.</p>
+                <TypesEducation />
+                <RateBreakdown />
+                <ExpenseCover />
+                <CourseEligible />
+                <MajorBenefits />
+                <EligibleRequire />
+                <Documentation />
+                <CalculateEmi />
+                <RepaymentTerms />
+                <HowToApply />
+                <OurServices />
+                <CountryCard />
+                <FaqPage />
+                <Footer />
+            </Nav>
+        </div>
+    )
+}
+
+export default page

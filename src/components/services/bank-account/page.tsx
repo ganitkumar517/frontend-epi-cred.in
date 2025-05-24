@@ -23,13 +23,13 @@ interface FormValues {
 }
 export default function page() {
     const [applyService, { isLoading }] = useApplyServicesMutation();
-     const [isDialogOpen, setIsDialogOpen] = useState(false);
+    const [isDialogOpen, setIsDialogOpen] = useState(false);
           
-            const handleFormClose = () => {
-              setIsDialogOpen(false);
-            };
+    const handleFormClose = () => {
+            setIsDialogOpen(false);
+        };
     
-            const internationalSectionRef = useRef<HTMLDivElement>(null);
+    const internationalSectionRef = useRef<HTMLDivElement>(null);
 
     const handleSubmitToggle = (values: FormValues) => {
         applyService({ ...values, service: 'bank-account', number: values.countryCode + values.number })
@@ -53,7 +53,7 @@ export default function page() {
     }
 
     return (
-        <div>
+        <div> 
             <Nav>
                 <div className='home-page'>
                    <ServiceBanner
@@ -72,20 +72,21 @@ export default function page() {
                          absoluteImageSrc="/refer-earn/city.png"
                          onButton1Click={() => {
                             internationalSectionRef.current?.scrollIntoView({ behavior: 'smooth' });
-                                 }}
-                                 onButton2Click={() => setIsDialogOpen(true)}
-                               />
+                         }}
+                         onButton2Click={() => setIsDialogOpen(true)}
+                    />
                            
-                               <ClaimFormDialog
-                                 isShow={isDialogOpen}
-                                 onClose={handleFormClose}
-                                 prize="UK Bank Account"
-                                 onClickName="UK Bank Account"
-                                 leadBySource={
-                                   typeof window !== 'undefined' ? window.location.href : 'fallback-url'
-                                 }
-                               />
-                               <div  ref={internationalSectionRef} className='mt-12'>
+                    <ClaimFormDialog
+                        isShow={isDialogOpen}
+                        onClose={handleFormClose}
+                        prize="UK Bank Account"
+                        onClickName="UK Bank Account"
+                        leadBySource={
+                            typeof window !== 'undefined' ? window.location.href : 'fallback-url'
+                        }
+                    />
+
+                    <div  ref={internationalSectionRef} className='mt-12'>
                     <History
                         heading="Gateway to "
                         highlight="Hassle-free banking"

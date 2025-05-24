@@ -5,8 +5,6 @@ import Nav from '@/components/common/Nav';
 import Footer from '@/components/common/Footer';
 import History from '@/components/services/common/History';
 import Services from '@/components/services/common/Services';
-import Review from '@/components/services/common/Review';
-import FAQ from '@/components/home/FAQ';
 import HowItWorks from './HowItworks';
 import KeyFeatures from './Keyfeatures';
 import SpecialBenefits from './SpecialBenefits';
@@ -96,8 +94,8 @@ const Page = () => {
             leadBySource={typeof window !== 'undefined' ? window.location.href : 'fallback-url'}
           />
           <History
-            heading="Education Loan for Abroad Studies: "
-            highlight=" A Complete Guide"
+            heading=""
+            highlight=" "
             description1=""
             description2="Studying abroad is a dream for many students, but the expense could be a deterrent. That is why they utilize education loans to study abroad. This brings down the financial stress to a certain level. But nobody knows how to utilize education loans to study abroad. 
 
@@ -123,11 +121,7 @@ const Page = () => {
           <BankLenders/>
           <CountryCard/>
           <ReadyApply />
-          <Services
-            handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)}
-            title="Abroad Loan!"
-            isLoading={isLoading}
-          />
+          <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Block Account (Germany)!" isLoading={isLoading} />
           <FaqPage/>
         </div>
         <Footer />

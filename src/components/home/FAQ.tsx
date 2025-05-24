@@ -35,7 +35,7 @@ export default function FAQ({ topic }: { topic: string }) {
                             className={`${selectFaqCategories === ele
                                 ? 'border-gradient font-bold'
                                 : 'border border-secondary-50'
-                                } text-[#3A3A3A] w-full px-10 py-2 !rounded-full flex items-center justify-center cursor-pointer`}
+                                } text-[#3A3A3A] w-full px-10 py-2 !rounded-full flex items-center justify-center cursor-pointer !text-base`}
                             onClick={() => setSelectFaqCategories(ele)}
                         >
                             {ele}

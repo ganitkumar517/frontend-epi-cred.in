@@ -26,6 +26,12 @@ import { parse } from "node-html-parser";
 import XIcon from '@mui/icons-material/X';
 import Head from 'next/head'; // Import next/head
 
+declare module 'tocbot' {
+    export function init(options: any): void;
+    export function destroy(): void;
+    export function refresh(): void;
+}
+
 const tools = [
     'Cost of living abroad',
     'SOP Generator',
@@ -124,18 +130,30 @@ const ViewBlog = () => {
         alert("URL copied to clipboard!");
     };
 
-    const metaData = parse(blog?.metaData || "");
-    const schemaData = metaData?.querySelector('script[type="application/ld+json"]')?.innerHTML || '';
+    const extractJsonFromScript = (scriptContent: string) => {
+        try {
+            const match = scriptContent.match(/<script[^>]*>([\s\S]*?)<\/script>/);
+            if (match && match[1]) {
+                return match[1].trim();
+            }
+            return scriptContent;
+        } catch (error) {
+            console.error('Error extracting JSON from script:', error);
+            return '';
+        }
+    };
+
+    const metaData = blog?.metaData ? extractJsonFromScript(blog.metaData) : "";
+    const schemaData = metaData;
 
     return (
         <>
-
-                {schemaData && (
-                    <script
-                        type="application/ld+json"
-                        dangerouslySetInnerHTML={{ __html: schemaData }}
-                    />
-                )}
+            {schemaData && (
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: schemaData }}
+                />
+            )}
             <Nav>
                 <div id='blog-detail' className='home-page'>
                     <div className={`${loading ? "block" : "hidden"}`}>
@@ -201,7 +219,7 @@ const ViewBlog = () => {
                                     }
 
                                 </div>
-                                
+
                             </div>
                             <div className="hidden xl:block max-w-xs p-4 h-screen sticky overflow-y-scroll top-14 pb-14 w-1/4">
                                 <div className='py-3'>
@@ -250,7 +268,7 @@ const ViewBlog = () => {
                                                                 labelId="country-code-label"
                                                                 id="outlined-select-currency"
                                                                 value="IN"
-                                                                onChange={() => {}}
+                                                                onChange={() => { }}
                                                                 sx={{ height: "30px", fontSize: '12px', width: "85px" }}
                                                             >
                                                                 {[
@@ -287,7 +305,7 @@ const ViewBlog = () => {
                                                 </div>
                                                 <Box className="mt-4">
                                                     <div className="text-[11px] font-sarabun text-center">
-                                                        By continuing, I have read Epicred’s <span className="text-[#3A71FF]">terms</span> and <span className="text-[#3A71FF]">privacy policy.</span>
+                                                        By continuing, I have read Epicred's <span className="text-[#3A71FF]">terms</span> and <span className="text-[#3A71FF]">privacy policy.</span>
                                                     </div>
                                                     <Box className="flex gap-4 justify-center mt-2">
                                                         <button type="submit" className="bg-custom-effect hover:scale-105 transition-custom py-3 text-xs px-5 w-60 rounded-lg text-white my-2 font-bold">
@@ -326,8 +344,8 @@ const ViewBlog = () => {
                             </div>
                         </div>
                         <div className='mt-10 md:pl-64  '>
-                     <RelatedBlog blogTopic={blog?.topic} />
-                </div>
+                            <RelatedBlog blogTopic={blog?.topic} />
+                        </div>
                     </div>
                 </div>
 

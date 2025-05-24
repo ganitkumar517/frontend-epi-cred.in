@@ -1,21 +1,22 @@
 import React from 'react';
-import Expert from '../../../../public/services/expert.svg'
+import Expert from '../../../../public/services/necessery-doc.png'
 import Simplified from '../../../../public/services/simplified.svg'
 import Selection from '../../../../public/services/wide-selection.svg';
-import Competetive from '../../../../public/services/competetive.svg';
+import Competetive from '../../../../public/services/research.png';
+import Loan from '../../../../public/services/loan-disburse.png';
 import WhyUsFeatures from '../common/WhyUsFeatures';
 
 const cardData = [
     {
       id: 'panel1',
       title: 'Research And Choose A Lender',
-      imageSrc: Selection, 
+      imageSrc: Competetive, 
       description: 'Compare interest rates, eligibility, and terms from various banks and NBFCs.'
     },
     {
       id: 'panel2',
       title: 'Check Eligibility',
-      imageSrc: Competetive, 
+      imageSrc: Selection, 
       description: 'Ensure you meet criteria (Indian citizen, age, academic qualification, and admission to a recognized institution.'
     },
     {
@@ -33,7 +34,7 @@ const cardData = [
     {
       id: 'panel4',
       title: 'Loan Disbursement',
-      imageSrc: Expert, 
+      imageSrc: Loan, 
       description: 'Wait for loan approval after document verification; a co-borrower/ guarant or is usually required '
     }
   ];

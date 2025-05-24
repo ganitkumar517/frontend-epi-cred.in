@@ -8,6 +8,7 @@ import Eligibility from './Eligibility'
 import Emi from './Emi'
 import Faq from './Faq'
 import ToolService from '../avanse/ToolService'
+import MajorBenefits from './MajorBenefits'
 
 const Page = () => {
     return (
@@ -23,11 +24,12 @@ const Page = () => {
                     logoAlt='Credila'
                     interestRate="Starting from 10.50%"
                     serviceCharge="No Cost"
-                    marginMoney="nil"
+                    marginMoney="NIL"
                 />
 
                 <Introduction />
-                <Benefits />
+                {/* <Benefits /> */}
+                <MajorBenefits />
                 <Eligibility />
                 <Emi />
                 <Faq />

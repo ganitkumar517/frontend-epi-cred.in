@@ -84,10 +84,8 @@ const Emi = () => {
                 Repayment Terms of
                 <span className='text-gradient'> Credila Education Loans</span>
             </h2>
-            <p className='text-[#3A3A3A] text-justify py-2 md:text-sm text-xs lg:px-20 md:px-10 px-4 font-light'>
-                Credila generally covers loans for a wide range of courses, both in India and abroad. These are some of the common courses covered under Credila education loan:
-            </p>
-            <div className="grid grid-cols-1 md:grid-cols-1 gap-10">
+
+            <div className="grid grid-cols-1 md:grid-cols-1 gap-5">
                 {[
                     {
                         title: 'Moratorium Period', description:
@@ -107,8 +105,8 @@ const Emi = () => {
                 ].map((course, index) => (
                     <div key={index} className="flex flex-col gap-2 p-4 rounded-md" style={{ backgroundColor: '#EDF4FF', borderLeft: '3px solid blue' }}>
                         <p className='text-xl font-normal'>{course.title}</p>
-                        <div className="flex items-center gap-4">
-                            <SendIcon className="text-[#1F3F77] mt-1" />
+                        <div className="flex items-start gap-4">
+                            <SendIcon className="text-[#1F3F77] mt-0.5 w-5 h-5" />
                             <p className="md:text-sm text-xs">{course.description}</p>
                         </div>
                     </div>
@@ -124,22 +122,28 @@ const Emi = () => {
                 <p className='text-[#3A3A3A] text-justify py-2 md:text-sm text-xs lg:px-20 md:px-10 px-4 font-light'>
                     Now we know that it is a quite complicated process to obtain an education loan. In order to make it smooth and hassle-free, you can contact EpiCred. Our education loan experts will assist you in this regard and will deal with everything right from documentation to disbursal of the loan.  </p>
             </div>
-            <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 xl:grid-cols-3 gap-6 sm:gap-10 md:gap-20 py-8 md:py-10'>
+            <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 xl:grid-cols-4 gap-6 sm:gap-10 md:gap-20 py-8 md:py-10'>
                 {defaultCards2.map((card, index) => (
                     <div
                         key={index}
                         className='cursor-pointer flex flex-col justify-center w-full sm:w-[260px] md:w-[300px] h-auto border border-[#E6E6E6] p-6 items-center rounded-xl transition-shadow duration-300 ease-in-out shadow-[0_4px_32px_0px_#D5E3FA] hover:shadow-lg'
                     >
-                        <Image src={card.imageSrc} alt={card.title} width={100} height={100} />
-                        <p className='text-lg sm:text-xl text-[#0d00a1] text-center py-3 font-semibold'>
+                        <Image src={card.imageSrc} alt={card.title} width={50} height={50} />
+                        <p className='sm:text-sm text-[#000] text-center py-3 font-semibold'>
                             {card.title}
                         </p>
-                        <p className='text-sm text-justify text-gray-600 py-2'>
+                        <p className='text-xs text-justify text-gray-600 py-2'>
                             {card.description}
                         </p>
                     </div>
                 ))}
             </div>
+            <p className='text-[#3A3A3A] text-justify py-2 md:text-sm text-xs font-light'>Looking for the best education loan options? Let us help you secure the right loan tailored to your study plans</p>
+            <button
+                className=" md:text-base my-4 text-xs shin bg-custom-effect p-2 w-[160px] sm:w-[200px] rounded-lg text-white font-bold hover:scale-105 transition-custom mx-auto"
+            >
+                Talk To our Expert
+            </button>
         </div>
     );
 };

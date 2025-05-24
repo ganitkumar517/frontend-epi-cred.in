@@ -51,12 +51,12 @@ const EligibilityCredila = () => {
     ];
 
     return (
-        <div className='flex flex-col gap-6 lg:text-xl mxs:text-base text-sm lg:px-20 md:px-10 px-4 mt-16 font-light'>
+        <div className='flex flex-col gap-10 lg:text-xl mxs:text-base text-sm lg:px-20 md:px-10 px-4  font-light'>
             <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center'>
                 Eligibility Requirements for Securing
                 <span className='text-gradient'> an Credila Education Loan</span>
             </h2>
-            <p className='text-[#3A3A3A] text-justify py-2 md:text-sm text-xs lg:px-20 md:px-10 px-4 font-light'>
+            <p className='text-[#3A3A3A] text-justify py-2 md:text-sm text-xs  font-light'>
                 Here are the basic general eligibility criteria you will need to fulfill to get an Education Loan from Credila:
             </p>
             <div className="grid grid-cols-1  md:gap-5 gap-5">
@@ -65,10 +65,10 @@ const EligibilityCredila = () => {
                     "A good academic background is also essential. Specific marks are not required but a good academic performance will increase your chances to get an education loan.",
                     "While Credila does pre-admission loans, it is necessary that you get an offer of admission from a recognized university. After this, the amount will be disbursed to your account.",
                     "A co-applicant is necessary if you are choosing to apply for an unsecured loan.",
-                    "If you are applying for a secure loan, you will have to put up something as collateral. This could be residential"
+                    "If you are applying for a secure loan, you will have to put up something as collateral. This could be residential property, non-agricultural land, or fixed deposits."
                 ].map((text, index) => (
                     <div key={index} className="flex items-center gap-4">
-                        <SendIcon className="text-[#1F3F77] mt-1" />
+                        <SendIcon className="text-[#1F3F77] w-5 h-5" />
                         <p className="md:text-sm text-xs">{text}</p>
                     </div>
                 ))}

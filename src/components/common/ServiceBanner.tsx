@@ -70,7 +70,7 @@ const ServiceBanner: React.FC<ServiceBannerProps> = ({
             <span className="text-[#02347D]">{title}</span>
           </div>
           <h1 className=" lg:text-4xl md:text-2xl text-gradient font-bold">{title}</h1>
-          <ul className="grid lg:grid-cols-2 xl:gap-6  gap-4 lg:text-base text-sm">
+          <ul className="grid lg:grid-cols-2 xl:gap-6  gap-4 xl:text-base text-sm">
             {listItems.map((item, index) => (
               <li key={index} className="flex items-center gap-2">
                 <Image

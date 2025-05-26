@@ -31,7 +31,7 @@ const RateBreakdown = () => {
         <div className='flex flex-col justify-center items-center gap-3 mt-16'>
             <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center'>
 
-                <span className='text-gradient'> Leap Finance Education Loan</span> Interest Rate Breakdown
+                <span className='text-gradient'> Prodigy Finance Education Loan</span> Interest Rate Breakdown
             </h2>
             <div className='lg:px-20 md:px-10 px-4 '>
                 <p className='text-[#3A3A3A] text-justify  md:text-sm text-xs  font-light'>

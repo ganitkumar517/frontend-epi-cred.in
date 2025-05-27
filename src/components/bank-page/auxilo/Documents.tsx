@@ -88,16 +88,16 @@ const Documents = () => {
 
     return (
         <div className='flex flex-col justify-center items-center mt-12'>
-            <div>
+            <div className='w-full'>
                 <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center'>
                     Essential Documents Required for Applying
                     <span className='text-gradient'>  for Education Loan with Auxilo</span>
                 </h2>
-                <p className=' text-justify py-6 md:text-sm text-xs lg:px-20 md:px-10 px-4 font-light'>
+                <p className='text-left w-full py-6 md:text-sm text-xs lg:px-20 md:px-10 px-4 font-light'>
                     Applicants and Co-Borrowers for an Auxilo Finserv education loan need to submit the following documents
                 </p>
             </div>
-            <h2 className='md:text-xl lg:text-2xl text-base  pt-4 font-bold text-center'>
+            <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center'>
                 Applicant’s
                 <span className='text-gradient'>  Documents</span>
             </h2>

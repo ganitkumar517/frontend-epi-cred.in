@@ -90,11 +90,11 @@ const KeyBenefits = () => {
     </div>
   ));
   return (
-    <div className='flex flex-col justify-center items-center pt-16 '>
+    <div className='flex flex-col justify-center items-center pt-12 '>
       <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center'>
         Key Benefits of  <span className='text-gradient'>  Auxilo Financial Services</span>
       </h2>
-      <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-10 py-16 cursor-default'>
+      <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-10 py-6 cursor-default'>
         {cardData.map((card, index) => (
           <div
             key={index}

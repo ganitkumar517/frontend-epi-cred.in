@@ -4,7 +4,7 @@ import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 const RepaymentTerms = () => {
     return (
         <div>
-            <h2 className='md:text-xl lg:text-2xl text-base  py-4 font-bold text-center mt-12'>
+            <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center mt-12'>
                 Repayment Terms of
                 <span className='text-gradient'> Prodigy Finance Education Loans</span>
             </h2>
@@ -24,7 +24,7 @@ const RepaymentTerms = () => {
                         ))}
                     </div>
                 </div>
-                <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6 mt-9 '>
+                <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6 mt-6 '>
                     <p className='md:text-base text-xs font-bold py-4'>Co-Applicant (Self-employed)</p>
                     <div className="grid grid-cols-1  gap-4">
                         {[
@@ -40,7 +40,7 @@ const RepaymentTerms = () => {
                         ))}
                     </div>
                 </div>
-                <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6 mt-9 '>
+                <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6 mt-6 '>
                     <div className="grid grid-cols-1  gap-4">
                         {[
                             <p><strong>Prepayment:</strong>There are no penalties or charges for prepayment of your education loan. If you have funds, you can simply clear your education loan early.</p>,

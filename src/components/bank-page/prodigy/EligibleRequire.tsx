@@ -4,7 +4,7 @@ import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 const EligibleRequire = () => {
     return (
         <div>
-            <h2 className='md:text-xl lg:text-2xl text-base  py-4 font-bold text-center mt-12'>
+            <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center mt-12'>
                 Eligibility Requirements for Securing a
                 <span className='text-gradient'> Prodigy Finance Education Loan</span>
             </h2>
@@ -14,7 +14,7 @@ const EligibleRequire = () => {
             <div className='lg:px-20 md:px-10 px-4'>
                 <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6  '>
                     <p className='md:text-base text-xs font-bold py-4'>Co-Applicant (Self-employed)</p>
-                    <div className="grid grid-cols-1  gap-4">
+                    <div className="grid grid-cols-1  gap-6">
                         {[
                             "You must be admitted to a university and program supported by Prodigy Finance",
                             "You must be planning to study outside your home country in a supported country (e.g., US, UK, Canada, Australia, Europe)",

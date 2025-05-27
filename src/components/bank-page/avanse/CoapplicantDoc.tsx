@@ -36,12 +36,12 @@ const CoapplicantDoc = () => {
         },
     ];
     return (
-        <div className='flex flex-col justify-center  pt-8 px-4' >
-            <h2 className='md:text-xl lg:text-2xl text-base  py-4 font-bold text-center'>
+        <div className='flex flex-col justify-center  pt-6 px-4' >
+            <h2 className='md:text-xl lg:text-2xl text-base font-bold py-4 text-center'>
                 Co- Applicants
                 <span className='text-gradient'> Documents</span>
             </h2>
-            <div className=" overflow-auto  mx-auto mt-10  max-w-[1074px] w-full">
+            <div className=" overflow-auto  mx-auto mt-6  max-w-[1074px] w-full">
                 <TableContainer component={Paper}>
                     <Table sx={{ minWidth: 650 }} aria-label="loan comparison table">
                         <TableHead>

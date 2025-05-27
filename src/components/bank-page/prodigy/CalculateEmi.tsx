@@ -85,8 +85,8 @@ const CalculateEmi = () => {
     );
 
     return (
-        <div className='flex flex-col justify-center items-center mt-8'>
-            <h2 className='md:text-xl lg:text-2xl text-base py-4 font-bold text-center'>
+        <div className='flex flex-col justify-center items-center mt-12'>
+            <h2 className='md:text-xl lg:text-2xl text-base  font-bold text-center'>
                 How Do You Calculate EMI for Your
                 <span className='text-gradient'>Prodigy Education Loan? </span>
             </h2>

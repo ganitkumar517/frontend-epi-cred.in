@@ -9,7 +9,7 @@ export default function RepaymentOption() {
             </h2>
 
             <div className="flex flex-col gap-6 lg:px-20 md:px-10 px-4 ">
-                <p className='md:text-sm text-xs font-light py-6'>Students can pay back their Auxilo education loan by various listed ways:</p>
+                <p className='md:text-sm text-xs font-light pt-6'>Students can pay back their Auxilo education loan by various listed ways:</p>
 
                 <div className="grid grid-cols-1   gap-3 rounded-lg border-l-4 border-[#07007D] p-4" style={{ background: 'linear-gradient(90deg, #EDF4FF 0%, #F7FAFF 100%)' }}>
                     <p className='md:text-base text-sm font-normal'>Electronic Clearing Service (ECS)</p>

@@ -8,7 +8,7 @@ const Types = () => {
   return (
     <div className='px-4'>
 
-      <h2 className='md:text-xl lg:text-2xl text-base  py-4 font-bold text-center mt-16'>
+      <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center mt-16'>
         Explore Different Types of
         <span className='text-gradient'>  Education Loans by Avanse Financial Services</span>
       </h2>

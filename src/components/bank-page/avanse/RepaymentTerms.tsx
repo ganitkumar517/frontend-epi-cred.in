@@ -32,8 +32,8 @@ const RepaymentTerms = () => {
         <span className='text-gradient'>Avanse Education Loan</span> Repayment Terms
       </h2>
 
-      <div className="flex flex-col gap-6  lg:px-20 md:px-10 px-4 mt-10">
-        <p className='md:text-sm  text-xs font-light'>Avanse’s student-centric loans offer two repayment tenures. Students can choose from either one depending on their financial needs.</p>
+      <div className="flex flex-col gap-6  lg:px-20 md:px-10 px-4">
+        <p className='md:text-sm  text-xs font-light py-6'>Avanse’s student-centric loans offer two repayment tenures. Students can choose from either one depending on their financial needs.</p>
         <div className='flex flex-col md:flex-row md:gap-10 gap-5'>
           <div className='flex gap-2 md:text-base text-sm'>
             <SendIcon className='w-5 h-5 text-[#1F3F77]' />

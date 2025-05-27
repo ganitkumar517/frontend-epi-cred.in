@@ -27,7 +27,7 @@ const TypesEducation = () => {
                         ))}
                     </div>
                 </div>
-                <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6 mt-9 '>
+                <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6 mt-6 '>
                     <p className='md:text-base text-xs font-bold py-4'>Co-signer Loans (For Indian Residents)</p>
                     <div className="grid grid-cols-1  gap-4">
                         {[

@@ -4,7 +4,7 @@ import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 const MajorBenefits = () => {
     return (
         <div>
-            <h2 className='md:text-xl lg:text-2xl text-base  py-4 font-bold text-center mt-12'>
+            <h2 className='md:text-xl lg:text-2xl text-base  font-bold text-center mt-12'>
                 Major Benefits of Taking an
                 <span className='text-gradient'> Education Loan from Prodigy Finance</span>
             </h2>
@@ -13,7 +13,7 @@ const MajorBenefits = () => {
             </p>
             <div className='lg:px-20 md:px-10 px-4'>
                 <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6  '>
-                    <div className="grid grid-cols-1  gap-4">
+                    <div className="grid grid-cols-1  gap-6">
                         {[
                             "Option of no collateral or co-signer so that you can easily get funding for your higher education",
                             "Flexible loan amounts and coverage will help you cover 100% of your fees and living expenses",

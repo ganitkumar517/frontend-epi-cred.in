@@ -32,8 +32,8 @@ const InterestRate = () => {
     ];
 
     return (
-        <div className='flex flex-col justify-center items-center gap-8 mt-12'>
-            <h2 className='md:text-xl lg:text-2xl text-base ]  font-bold text-center'>
+        <div className='flex flex-col justify-center items-center gap-6 mt-12'>
+            <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center'>
                 Interest Rate for
                 <span className='text-gradient'>  Auxilo Education Loan</span>
             </h2>

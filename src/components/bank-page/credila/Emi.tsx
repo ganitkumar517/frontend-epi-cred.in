@@ -65,27 +65,27 @@ const Emi = () => {
         // console.log(`Navigating to ${toolName}`);
         // // Your navigation logic here (e.g., router.push or window.location)
         //  };
-        <div className='flex flex-col gap-6 justify-center items-center lg:text-xl mxs:text-base text-sm lg:px-20 md:px-10 px-4 mt-16 font-light'>
+        <div className='flex flex-col  justify-center  lg:text-xl mxs:text-base text-sm lg:px-20 md:px-10 px-4 mt-12 font-light'>
             {/* section */}
             <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center'>
                 How to Calculate EMI for Your <span className='text-gradient'> Credila Education Loan?</span>
             </h2>
             <div>
-                <p className='text-[#3A3A3A] text-justify py-2 md:text-sm text-xs lg:px-20 md:px-10 px-4 font-light'>
+                <p className=' text-justify py-6 md:text-sm text-xs  font-light '>
                     When you make arrangements for financing your studies, EpiCred's EMI Calculator is one tool you can't afford to miss. The easy-to-use calculator allows you to compute how much you pay monthly based on the amount borrowed, interest rate, and loan term. By changing these parameters, you can determine a repayment plan that suits you, giving you transparent information and peace of mind as you pursue your tertiary studies.</p>
-                <p className='text-[#3A3A3A] text-justify py-2 md:text-sm text-xs lg:px-20 md:px-10 px-4 font-light'>
+                <p className=' text-justify py-2 md:text-sm text-xs  font-light'>
                     By using the EpiCred EMI Calculator before taking an education loan, you can modify the loan amount or the tenure to suit your repayment ability.  </p>
             </div>
             <ToolService />
 
 
             {/* section */}
-            <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center mt-16'>
+            <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center mt-12'>
                 Repayment Terms of
                 <span className='text-gradient'> Credila Education Loans</span>
             </h2>
 
-            <div className="grid grid-cols-1 md:grid-cols-1 gap-5 w-full">
+            <div className="grid grid-cols-1 md:grid-cols-1 gap-6 w-full py-6">
                 {[
                     {
                         title: 'Moratorium Period', description:
@@ -104,7 +104,7 @@ const Emi = () => {
                     },
                 ].map((course, index) => (
                     <div key={index} className="flex flex-col gap-2 p-4 rounded-md w-full" style={{ backgroundColor: '#EDF4FF', borderLeft: '3px solid blue' }}>
-                        <p className='text-xl font-normal'>{course.title}</p>
+                        <p className='md:text-base text-sm font-normal'>{course.title}</p>
                         {course.description.map((desc, index) => (
                             <div className="flex items-start gap-4 w-full">
                                 <SendIcon className="text-[#1F3F77] w-5 h-5" />
@@ -116,15 +116,15 @@ const Emi = () => {
             </div>
 
             {/* section */}
-            <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center'>
+            <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center mt-12'>
                 How to Apply for an
                 <span className='text-gradient'> Credila Education Loan Via EpiCred?</span>
             </h2>
             <div>
-                <p className='text-[#3A3A3A] text-justify py-2 md:text-sm text-xs lg:px-20 md:px-10 px-4 font-light'>
+                <p className=' text-justify py-6 md:text-sm text-xs  font-light'>
                     Now we know that it is a quite complicated process to obtain an education loan. In order to make it smooth and hassle-free, you can contact EpiCred. Our education loan experts will assist you in this regard and will deal with everything right from documentation to disbursal of the loan.  </p>
             </div>
-            <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 xl:grid-cols-4 gap-6 sm:gap-10 md:gap-20 py-8 md:py-10'>
+            <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 xl:grid-cols-4 gap-6 sm:gap-10 md:gap-20 py-6'>
                 {defaultCards2.map((card, index) => (
                     <div
                         key={index}
@@ -140,9 +140,9 @@ const Emi = () => {
                     </div>
                 ))}
             </div>
-            <p className='text-[#3A3A3A] text-justify py-2 md:text-sm text-xs font-light'>Looking for the best education loan options? Let us help you secure the right loan tailored to your study plans</p>
+            <p className=' text-justify py-2 md:text-sm text-xs font-light'>Looking for the best education loan options? Let us help you secure the right loan tailored to your study plans</p>
             <button
-                className=" md:text-base my-4 text-xs shin bg-custom-effect p-2 w-[160px] sm:w-[200px] rounded-lg text-white font-bold hover:scale-105 transition-custom mx-auto"
+                className=" md:text-base my-4 text-xs shin bg-custom-effect p-2 w-[160px] sm:w-[200px] rounded-lg text-white font-bold hover:scale-105 transition-custom mx-auto mt-5"
             >
                 Talk To our Expert
             </button>

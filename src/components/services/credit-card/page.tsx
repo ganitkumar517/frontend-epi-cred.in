@@ -32,12 +32,12 @@ interface FormValues {
 
 const page = () => {
     const [applyService, { isLoading }] = useApplyServicesMutation();
-     const router = useRouter();
-          const [isDialogOpen, setIsDialogOpen] = useState(false);
-        
-          const handleFormClose = () => {
-            setIsDialogOpen(false);
-          };
+    const router = useRouter();
+    const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+    const handleFormClose = () => {
+        setIsDialogOpen(false);
+    };
 
     const handleSubmitToggle = (values: FormValues) => {
         applyService({ ...values, service: 'credit-card', number: values.countryCode + values.number })
@@ -63,42 +63,42 @@ const page = () => {
         <div>
             <Nav>
                 <div className='home-page'>
-                   <ServiceBanner
-                                            title="Student Credit Card"
-                                            listItems={[
-                                              "No Credit History Required",
-                                              "Build Your U.S. Credit Score from Day One",
-                                              "Easy Online Application",
-                                              "Exclusive Student Rewards",
-                                            ]}
-                                            button1Text="Check Eligibility"
-                                            button2Text="Apply Now"
-                                            rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
-                                             absoluteImageClassName="xl:w-[400px] xl:h-[300px] lg:w-[300px] lg:h-[200px] w-[200px] h-[150px] "
-                                            rightImageSrc="/refer-earn/credit-card.png"
-                                            absoluteImageSrc="/refer-earn/credit.png"
-                                            absoluteImageWidth = {400}
-                                            absoluteImageHeight = {400}
-                                           onButton1Click={() => router.push('/education-loan-eligibility-checker')}
-                                                  onButton2Click={() => setIsDialogOpen(true)}
-                                                    />
-                                                    <ClaimFormDialog
-                                                            isShow={isDialogOpen}
-                                                            onClose={handleFormClose}
-                                                            prize="Credit-card"
-                                                            onClickName="Credit-card"
-                                                            leadBySource={
-                                                              typeof window !== 'undefined' ? window.location.href : 'fallback-url'
-                                                            }
-                                                          />
-                    <Description/>
-                    <TypeCredit/>
-                    <ChallengesCredit/>
+                    <ServiceBanner
+                        title="Student Credit Card"
+                        listItems={[
+                            "No Credit History Required",
+                            "Build Your U.S. Credit Score from Day One",
+                            "Easy Online Application",
+                            "Exclusive Student Rewards",
+                        ]}
+                        button1Text="Check Eligibility"
+                        button2Text="Apply Now"
+                        rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
+                        absoluteImageClassName="xl:w-[400px] xl:h-[300px] lg:w-[300px] lg:h-[200px] w-[200px] h-[150px] "
+                        rightImageSrc="/refer-earn/credit-card.png"
+                        absoluteImageSrc="/refer-earn/credit.png"
+                        absoluteImageWidth={400}
+                        absoluteImageHeight={400}
+                        onButton1Click={() => router.push('/education-loan-eligibility-checker')}
+                        onButton2Click={() => setIsDialogOpen(true)}
+                    />
+                    <ClaimFormDialog
+                        isShow={isDialogOpen}
+                        onClose={handleFormClose}
+                        prize="Credit-card"
+                        onClickName="Credit-card"
+                        leadBySource={
+                            typeof window !== 'undefined' ? window.location.href : 'fallback-url'
+                        }
+                    />
+                    <Description />
+                    <TypeCredit />
+                    <ChallengesCredit />
                     <GetStarted />
-                    <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Credit Card!" isLoading={isLoading} />
-                    <OurServices/>
-                    <CountryCard/>
-                    <FaqPage/>
+                    {/* <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Credit Card!" isLoading={isLoading} /> */}
+                    <OurServices />
+                    <CountryCard />
+                    <FaqPage />
                 </div>
                 <Footer />
             </Nav>

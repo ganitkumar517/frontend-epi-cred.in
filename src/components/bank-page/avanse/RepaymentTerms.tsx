@@ -27,7 +27,7 @@ const RepaymentTerms = () => {
   ];
 
   return (
-    <div className='mt-16'>
+    <div className='mt-16 px-4'>
       <h2 className='lg:text-2xl md:text-xl text-base font-bold text-center'>
         <span className='text-gradient'>Avanse Education Loan</span> Repayment Terms
       </h2>

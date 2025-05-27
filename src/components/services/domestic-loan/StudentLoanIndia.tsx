@@ -15,20 +15,20 @@ const StudentLoanIndia = () => {
   ];
 
   return (
-    <div className='mt-16'>
+    <div className='mt-12'>
       <h2 className='lg:text-2xl md:text-xl text-base font-bold text-center'>
-      Student Loan In India:  <span className='text-gradient'>Type Of Lenders</span>
+        Student Loan In India:  <span className='text-gradient'>Type Of Lenders</span>
       </h2>
 
-      <div className="flex flex-col gap-10 px-4 md:px-12 lg:px-20 mt-10">
+      <div className="flex flex-col md:gap-6 gap-5 px-4 md:px-12 lg:px-20 py-6">
         <p className='md:text-sm text-xs font-light'>As an Indian student trying to get financial assistance, you will come across two types of lenders for your loan.</p>
 
         {loanTypes.map((item, index) => (
-          <div key={index} className="flex items-start gap-4">
-            <SendIcon className="text-[#1F3F77] mt-1" />
+          <div key={index} className="flex items-start justify-start gap-4">
+            <SendIcon className="text-[#1F3F77] mt-0.5 w-5 h-5" />
             <div>
               <p className="md:text-base  text-sm font-medium">{item.title}</p>
-              <p className="md:text-sm text-xs text-[#555] mt-1">{item.description}</p>
+              <p className="md:text-sm text-xs  mt-1 font-light">{item.description}</p>
             </div>
           </div>
         ))}

@@ -49,8 +49,8 @@ const faqProdigy = [
 
 const FaqPage = () => {
     return (
-        <div className="mt-16">
-            <h2 className="text-[#3A3A3A] text-center py-10 font-bold lg:text-4xl xl:text-4xl md:text-4xl text-2xl relative">
+        <div className="mt-12">
+            <h2 className=" text-center py-10 font-bold lg:text-2xl md:text-xl text-base relative">
                 Frequently Asked
                 <h2 className="text-gradient ml-2 lg:inline xl:inline md:inline">Questions</h2>
             </h2>

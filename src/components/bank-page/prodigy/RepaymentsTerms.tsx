@@ -4,11 +4,11 @@ import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 const RepaymentTerms = () => {
     return (
         <div>
-            <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center mt-16'>
+            <h2 className='md:text-xl lg:text-2xl text-base  py-4 font-bold text-center mt-12'>
                 Repayment Terms of
                 <span className='text-gradient'> Prodigy Finance Education Loans</span>
             </h2>
-            <p className='text-[#3A3A3A] text-justify  md:text-sm text-xs lg:px-20 md:px-10 px-4 font-light py-9'>
+            <p className=' text-justify  md:text-sm text-xs lg:px-20 md:px-10 px-4 font-light py-6'>
                 Prodigy Finance’s repayment terms for their education loans are designed to be flexible and borrower friendly. Here are the key details:
             </p>
             <div className='lg:px-20 md:px-10 px-4'>

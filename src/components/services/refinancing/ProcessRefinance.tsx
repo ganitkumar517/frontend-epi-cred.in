@@ -55,10 +55,10 @@ const ProcesssRefinance = () => {
       className='flex flex-col justify-center w-full max-w-xs border p-6 items-center rounded-xl transition-shadow duration-300 ease-in-out hover:shadow-[0_4px_32px_0px_#D5E3FA] '
     >
       <Image src={card.imageSrc} alt={card.title} width={50} height={50} />
-      <h3 className='md:text-sm text-xs text-[#3A3A3A] text-center py-4 font-semibold'>
+      <h3 className='md:text-sm text-xs  text-center py-4 font-semibold'>
         {card.title}
       </h3>
-      <p className='md:text-sm text-xs text-[#3A3A3A] py-3 text-justify'>
+      <p className='md:text-sm text-xs text-[#505050] py-3 text-justify'>
         {card.description}
       </p>
     </div>
@@ -73,27 +73,29 @@ const ProcesssRefinance = () => {
   // Paragraphs to inject between groups
   const paragraphTexts = [
     'EpiCred helps you identify the best lender suited to your financial situation and needs. With the detailed comprehensive and comparative analysis provided by our financial experts, you can focus on your education and career debt-free! ',
-     'Once you have chosen a new lender: ',
+    'Once you have chosen a new lender: ',
     'That’s it! After receiving the cheque your previous loan is closed, and you can start lesser EMI payments to your new lender.  ',
   ];
 
   return (
-    <div className='flex flex-col justify-center items-center pt-16 px-4 md:px-10 lg:px-20'>
-      <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center'>
+    <div className='flex flex-col justify-center  pt-16 px-4 md:px-10 lg:px-20'>
+      <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center'>
         Process Of  <span className='text-gradient'>Refinancing Your Education Loan With Epicred</span>
       </h2>
-      <p className='text-[#3A3A3A]  py-2 md:text-sm text-xs'>
-      With EpiCred you can optimise your study loan by following these simple steps:  
+      <p className='  py-6 md:text-sm text-xs font-light'>
+        With EpiCred you can optimise your study loan by following these simple steps:
       </p>
 
       {/* Render grouped cards with paragraph in between */}
-      <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5  md:max-w-[1100px]  py-10'>
+      <div className='flex flex-col gap-6 py-10 flex-wrap'>
         {groupedCards.map((group, groupIndex) => (
           <React.Fragment key={groupIndex}>
-            {group.map((card, cardIndex) => renderCard(card, cardIndex + groupIndex * 3))}
+            <div className='md:max-w-[950px] mx-auto grid grid-cols-1 lg:grid-cols-3 md:grid-cols-2 gap-16'>
+              {group.map((card, cardIndex) => renderCard(card, cardIndex + groupIndex * 3))}
+            </div>
             {groupIndex < paragraphTexts.length && (
-              <div className='col-span-full w-full mx-auto'>
-                <p className=' md:text-sm text-xs text-[#3A3A3A] py-6'>
+              <div className='col-span-full w-full text-left '>
+                <p className=' md:text-sm text-xs  py-6 font-light'>
                   {paragraphTexts[groupIndex]}
                 </p>
               </div>

@@ -4,11 +4,11 @@ import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 const Documentation = () => {
     return (
         <div>
-            <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center mt-16'>
+            <h2 className='md:text-xl lg:text-2xl text-base  font-bold text-center mt-12'>
                 Documentation Checklist for
                 <span className='text-gradient'> Prodigy Student Loans</span>
             </h2>
-            <div className='lg:px-20 md:px-10 px-4'>
+            <div className='lg:px-20 md:px-10 px-4 mt-6'>
                 <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6  '>
                     <p className='md:text-base text-xs font-bold py-4'>For applicants</p>
                     <div className="grid grid-cols-1  gap-4">

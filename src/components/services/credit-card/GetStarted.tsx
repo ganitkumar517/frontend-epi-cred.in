@@ -41,7 +41,7 @@ const GetStarted = () => {
             description: 'Before signing for anything, go through all the terms and conditions. Do not forget to check for any charges or fees, limits, etc.',
             backgroundColor: '#FFE7F0',
         },
-       
+
     ];
 
     const renderCard = (card: any, index: number) => (
@@ -51,8 +51,8 @@ const GetStarted = () => {
             className='flex flex-col justify-center w-full max-w-xs h border border-[#E6E6E6] p-6 items-center rounded-xl mx-auto'
         >
             <Image src={card.imageSrc} alt="" width={160} height={150} className='py-3' />
-            <h3 className='text-xl text-[#3A3A3A] text-center py-2 font-semibold'>{card.title}</h3>
-            <p className='text-base text-[#3A3A3A] pt-3 text-center whitespace-pre-line'>{card.description}</p>
+            <h3 className='text-xl  text-center py-2 font-semibold'>{card.title}</h3>
+            <p className='text-base text-[#505050] pt-3 text-center whitespace-pre-line'>{card.description}</p>
         </div>
     )
     const responsive = {
@@ -68,9 +68,9 @@ const GetStarted = () => {
     ));
 
     return (
-        <div className='flex flex-col justify-center items-center pt-16 px-4'>
-            <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center'>How To Apply For A  <span className='text-gradient'> USA Credit Card As An International Students</span> </h2>
-            <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-12 py-10'>
+        <div className='flex flex-col justify-center items-center pt-12 px-4'>
+            <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4  font-bold text-center'>How To Apply For A  <span className='text-gradient'> USA Credit Card As An International Students</span> </h2>
+            <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-12 py-6'>
                 {cardData.map((card, index) => (
                     <div
                         key={index}
@@ -78,8 +78,8 @@ const GetStarted = () => {
                         className='flex flex-col justify-center w-full md:w-[230px]  border border-[#E6E6E6] p-6 items-center rounded-xl mx-auto'
                     >
                         <Image src={card.imageSrc} alt="" width={160} height={150} className='py-3' />
-                        <h3 className='md:text-sm text-xs text-[#3A3A3A] text-center py-2 font-semibold'>{card.title}</h3>
-                        <p className='md:text-sm text-xs text-[#3A3A3A] pt-3 text-justify whitespace-pre-line h-[250px]'>{card.description}</p>
+                        <h3 className='md:text-sm text-xs  text-center py-2 font-semibold'>{card.title}</h3>
+                        <p className='md:text-sm text-xs text-[#505050] pt-3 text-justify whitespace-pre-line h-[250px]'>{card.description}</p>
                     </div>
                 ))}
             </div>

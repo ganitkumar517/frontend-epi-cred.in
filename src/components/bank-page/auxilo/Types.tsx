@@ -35,12 +35,12 @@ const Types = () => {
 
 
     return (
-        <div className='mt-16'>
+        <div className='mt-12'>
             <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center'>
                 Explore Different Types of<span className='text-gradient'>  Education Loans by Auxilo Finserv</span>
             </h2>
 
-            <div className="flex flex-col gap-10 lg:px-20 md:px-10 px-4 mt-10">
+            <div className="flex flex-col gap-6 lg:px-20 md:px-10 px-4 mt-10">
                 <p className='md:text-sm text-xs font-light text-justify'>Auxilio Finserv provides education loan to students with feasible and flexible terms. Based on their academic needs and goals students can choose from any of the following listed options.</p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 md:gap-6 gap-5">

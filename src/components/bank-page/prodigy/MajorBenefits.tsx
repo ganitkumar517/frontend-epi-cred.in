@@ -4,11 +4,11 @@ import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 const MajorBenefits = () => {
     return (
         <div>
-            <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center mt-16'>
+            <h2 className='md:text-xl lg:text-2xl text-base  py-4 font-bold text-center mt-12'>
                 Major Benefits of Taking an
                 <span className='text-gradient'> Education Loan from Prodigy Finance</span>
             </h2>
-            <p className='text-[#3A3A3A] text-justify  md:text-sm text-xs lg:px-20 md:px-10 px-4 font-light py-9'>
+            <p className=' text-justify  md:text-sm text-xs lg:px-20 md:px-10 px-4 font-light py-6'>
                 The major benefits of taking an education loan from Prodigy Finance are:
             </p>
             <div className='lg:px-20 md:px-10 px-4'>

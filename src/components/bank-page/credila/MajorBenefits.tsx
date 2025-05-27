@@ -4,12 +4,12 @@ import Image from 'next/image';
 import AliceCarousel from 'react-alice-carousel';
 import 'react-alice-carousel/lib/alice-carousel.css';
 
-import Step1 from '../../../../public/services/us-bank-account/group_without_step1.webp'
-import Step2 from '../../../../public/services/us-bank-account/group_without_step2.webp'
-import Step3 from '../../../../public/services/us-bank-account/group_without_step3.webp'
-import Step4 from '../../../../public/services/us-bank-account/group_without_step4.webp'
-import Step5 from '../../../../public/services/us-bank-account/group_without_step5.webp'
-
+import Step1 from '../../../../public/services/step-1.svg'
+import Step2 from '../../../../public/services/step-2.svg'
+import Step3 from '../../../../public/services/step-3.svg'
+import Step4 from '../../../../public/services/step-4.svg'
+import Step5 from '../../../../public/services/step-5.svg'
+import Step6 from '../../../../public/services/step-6.svg'
 
 const MajorBenefits = () => {
     const cardData = [
@@ -62,10 +62,10 @@ const MajorBenefits = () => {
                 className='py-3'
             />
             <div className='text-center'>
-                <p className='text-base text-center md:text-lg text-[#3A3A3A] py-2 font-bold'>
+                <p className='text-base text-center md:text-lg  py-2 font-bold'>
                     {card.title}
                 </p>
-                <p className='text-sm text-justify md:text-base text-[#3A3A3A] pt-3'>
+                <p className='text-sm text-justify md:text-base text-[#505050] pt-3'>
                     {card.description}
                 </p>
             </div>
@@ -83,14 +83,14 @@ const MajorBenefits = () => {
         </div>
     ));
     return (
-        <div className='flex flex-col justify-center items-center pt-16 '>
+        <div className='flex flex-col justify-center  pt-12 '>
             <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center'>
-                Major Benefits of Taking and  <span className='text-gradient'>  Auxilo Financial Services</span>
+                Major Benefits of Taking and   <span className='text-gradient'>  Education Loan from Credila</span>
             </h2>
-            <p className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4 mt-10'>
+            <p className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4 py-6'>
                 Credila offers several benefits to students seeking education loans for higher studies in India or abroad. Below are the major advantages of taking an education loan from Credila:
             </p>
-            <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-10 py-16 cursor-default'>
+            <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-10 py-6 cursor-default lg:px-20 md:px-10 px-4 mx-auto'>
                 {cardData.map((card, index) => (
                     <div
                         key={index}
@@ -108,10 +108,10 @@ const MajorBenefits = () => {
                             className='py-3'
                         />
                         <div className='text-center flex flex-col gap-4'>
-                            <p className='md:text-sm text-xs text-[#3A3A3A] py-2 font-bold'>
+                            <p className='md:text-sm text-xs  py-2 font-bold'>
                                 {card.title}
                             </p>
-                            <p className='md:text-sm text-xs text-[#3A3A3A] pt-3 text-justify h-[150px]'>
+                            <p className='md:text-sm text-xs text-[#505050] pt-3 text-justify h-[150px]'>
                                 {card.description}
                             </p>
                         </div>

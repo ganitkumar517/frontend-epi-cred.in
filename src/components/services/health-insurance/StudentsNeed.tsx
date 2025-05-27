@@ -21,34 +21,34 @@ const StudentsNeed = () => {
       description: "Medical costs can also include preventive health checkups like annual medical exams, vaccinations, and screenings.",
     },
     {
-        title: "University Requirement",
-        description: "In compliance with country laws universities also require international students to be on some health insurance plan to pursue their higher studies.",
-      },
-      {
-        title: "Emergency Situations",
-        description: "Emergency room visits can cost thousands in many countries. Scrambling up those funds might prove to be difficult for international students away from their families and already restricted by a budget. Get yourself a comprehensive health insurance plan today to safeguard your future.",
-      },
-      {
-        title: "Peace of Mind",
-        description: "Our loved ones also deserve peace of mind when we move thousands of kilometers away from our homes to another corner of the world. Your family can’t control unforeseen situations but they can relax knowing you will be taken care of.",
-      },
+      title: "University Requirement",
+      description: "In compliance with country laws universities also require international students to be on some health insurance plan to pursue their higher studies.",
+    },
+    {
+      title: "Emergency Situations",
+      description: "Emergency room visits can cost thousands in many countries. Scrambling up those funds might prove to be difficult for international students away from their families and already restricted by a budget. Get yourself a comprehensive health insurance plan today to safeguard your future.",
+    },
+    {
+      title: "Peace of Mind",
+      description: "Our loved ones also deserve peace of mind when we move thousands of kilometers away from our homes to another corner of the world. Your family can’t control unforeseen situations but they can relax knowing you will be taken care of.",
+    },
   ];
 
   return (
     <div className='mt-16'>
       <h2 className='lg:text-2xl md:text-xl text-base font-bold text-center'>
-      Why Do Students  <span className='text-gradient'>Need Health Insurance?</span>
+        Why Do Students  <span className='text-gradient'>Need Health Insurance?</span>
       </h2>
 
-      <div className="flex flex-col gap-10 lg:px-20 md:px-12  px-4 mt-10">
+      <div className="flex flex-col gap-5 md:gap-6 lg:px-20 md:px-12  px-4 mt-10">
         <p className=' md:text-sm text-xs font-light'>Now that you understand what is a health insurance plan let's look at the benefits of having a health insurance plan.  </p>
 
         {loanTypes.map((item, index) => (
           <div key={index} className="flex items-start gap-4">
-            <SendIcon className="text-[#1F3F77] mt-1" />
+            <SendIcon className="text-[#1F3F77] mt-0.5 w-5 h-5" />
             <div>
               <p className="md:text-sm text-xs font-medium">{item.title}</p>
-              <p className="md:text-sm text-xs text-[#555] mt-1">{item.description}</p>
+              <p className="md:text-sm text-xs  mt-1 font-light">{item.description}</p>
             </div>
           </div>
         ))}

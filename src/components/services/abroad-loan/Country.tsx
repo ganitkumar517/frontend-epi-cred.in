@@ -70,7 +70,7 @@ export default function CountryCard() {
                 alt={`Education loan for ${country.name}`}
                 width={500}
                 height={500}
-                
+
             />
             <span className="h-12 bg-custom-blur absolute bottom-0 w-full rounded-b-[29px] lg:rounded-b-3xl xl:rounded-b-3xl text-center text-gray-300 py-2 pb-3 animate__animated animate__fadeInUp text-2xl lg:text-lg">
                 {country.name}
@@ -91,10 +91,10 @@ export default function CountryCard() {
     };
 
     return (
-        <div className="py-20 flex flex-col justify-center items-center">
-            <div className="lg:mb-28 xl:mb-28 mb-10 text-center flex justify-center flex-col items-center">
+        <div className="py-12 flex flex-col justify-center items-center">
+            <div className="lg:mb-12 mb-10 text-center flex justify-center flex-col items-center">
                 <h2 className=" font-bold lg:text-2xl md:text-xl relative">
-                   Famous
+                    Famous
                     <h2 className="text-gradient ml-2 lg:inline xl:inline md:inline">Countries For Abroad Studies</h2>
                 </h2>
             </div>

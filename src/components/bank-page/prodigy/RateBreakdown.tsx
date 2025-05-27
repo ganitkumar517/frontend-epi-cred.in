@@ -28,18 +28,18 @@ const RateBreakdown = () => {
         },
     ]
     return (
-        <div className='flex flex-col justify-center items-center gap-3 mt-16'>
-            <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center'>
+        <div className='flex flex-col justify-center items-center  mt-12'>
+            <h2 className='md:text-xl lg:text-2xl text-base  font-bold text-center '>
 
                 <span className='text-gradient'> Prodigy Finance Education Loan</span> Interest Rate Breakdown
             </h2>
-            <div className='lg:px-20 md:px-10 px-4 '>
-                <p className='text-[#3A3A3A] text-justify  md:text-sm text-xs  font-light'>
+            <div className='lg:px-20 md:px-10 px-4 py-6'>
+                <p className=' text-justify  md:text-sm text-xs  font-light'>
                     Prodigy Finance's interest rates and loan terms vary based on individual profiles, chosen universities, and programs. Here's an overview of their offerings as of April 2025:
                 </p>
             </div>
-            <div className='lg:px-20 md:px-10 px-4'>
-                <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6 mt-9 '>
+            <div className='lg:px-20 md:px-10 px-4 py-6'>
+                <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6  '>
                     <p className='md:text-base text-xs font-bold py-4'>Co-signer Loans (For Indian Residents)</p>
                     <div className="grid grid-cols-1  gap-4">
                         {[
@@ -55,7 +55,7 @@ const RateBreakdown = () => {
                 </div>
             </div>
 
-            <div className="w-full overflow-x-auto px-4 max-w-[680px]  lg:px-20 mt-9">
+            <div className="w-full overflow-x-auto px-4 max-w-[680px]  lg:px-20 py-6">
                 <TableContainer component={Paper}>
                     <Table sx={{ border: '1px solid black' }} aria-label="loan comparison table">
                         <TableHead>

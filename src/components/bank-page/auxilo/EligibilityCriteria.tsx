@@ -25,15 +25,15 @@ const EligibilityCriteria = () => {
     ];
 
     return (
-        <div className='flex flex-col justify-center items-center gap-8 mt-10'>
-            <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center'>
+        <div className='flex flex-col justify-center items-center  mt-12'>
+            <h2 className='md:text-xl lg:text-2xl text-base py-4 font-bold text-center'>
                 Eligibility criteria for
                 <span className='text-gradient'>  Auxilo Financial Services</span>
             </h2>
-            <p className='text-[#3A3A3A] text-justify py-2 md:text-sm text-xs lg:px-20 md:px-10 px-4 font-light'>
+            <p className=' text-justify py-6 md:text-sm text-xs lg:px-20 md:px-10 px-4 font-light'>
                 Listed are the eligibility criteria for both students and co-applicants for an Auxilo Finserv education loan:
             </p>
-            <div className="overflow-auto w-full px-4 lg:px-20 max-w-[780px]">
+            <div className="overflow-auto w-full  max-w-[780px] mx-auto">
                 <TableContainer component={Paper}>
                     <Table aria-label="loan comparison table">
                         <TableHead>

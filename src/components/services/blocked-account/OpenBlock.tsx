@@ -38,8 +38,8 @@ const OpenBlock = () => {
             className='flex flex-col justify-center w-full max-w-xs h-[320px] border border-[#E6E6E6] p-6 items-center rounded-xl mx-auto'
         >
             <Image src={card.imageSrc} alt="" width={100} height={100} className='py-3' />
-            <h3 className='text-xl text-[#3A3A3A] text-center py-2 font-semibold'>{card.title}</h3>
-            <p className='text-base text-[#3A3A3A] pt-3 text-center h-[100px]'>{card.description}</p>
+            <h3 className='text-xl  text-center py-2 font-semibold'>{card.title}</h3>
+            <p className='text-base text-[#505050] pt-3 text-center h-[100px]'>{card.description}</p>
         </div>
     )
     const responsive = {
@@ -56,10 +56,10 @@ const OpenBlock = () => {
 
     return (
         <div>
-            <div className='flex flex-col justify-center items-center pt-8 px-4'>
-                <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center'>How To Open A <span className='text-gradient'> Blocked Account With Epicred?</span> </h2>
-                <p className='md:text-sm text-xs lg:px-20 md:px-10 px-4 font-light' >Open a Blocked Account with EpiCred today by following these simple steps  </p>
-                <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-16 py-10'>
+            <div className='flex flex-col justify-center  pt-12 '>
+                <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center'>How To Open A <span className='text-gradient'> Blocked Account With Epicred?</span> </h2>
+                <p className='md:text-sm text-xs lg:px-20 md:px-10 px-4 font-light py-3' >Open a Blocked Account with EpiCred today by following these simple steps  </p>
+                <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-16 py-6 max-w-[700px] mx-auto'>
                     {cardData.map((card, index) => (
                         <div
                             key={index}
@@ -67,8 +67,8 @@ const OpenBlock = () => {
                             className='flex flex-col justify-center w-full max-w-[230px] h-[270px] border border-[#E6E6E6] p-3 items-center rounded-xl mx-auto'
                         >
                             <Image src={card.imageSrc} alt="" width={50} height={50} className='py-3' />
-                            <h3 className='md:text-sm text-xs text-[#3A3A3A] text-center py-2 font-semibold'>{card.title}</h3>
-                            <p className='md:text-sm text-xs text-[#3A3A3A] pt-3 text-center h-[100px]'>{card.description}</p>
+                            <h3 className='md:text-sm text-xs text-center py-2 font-semibold'>{card.title}</h3>
+                            <p className='md:text-sm text-xs text-[#505050] pt-3 text-center h-[100px]'>{card.description}</p>
                         </div>
                     ))}
                 </div>
@@ -84,10 +84,10 @@ const OpenBlock = () => {
                         mouseTracking={true}
                     />
                 </div>
-                <p className='md:text-sm text-xs  md:px-10 px-4'>Follow these three easy steps today and open a Blocked Account hassle-free.</p>
+                <p className='md:text-sm text-xs lg:px-20  md:px-10 px-4 font-light'>Follow these three easy steps today and open a Blocked Account hassle-free.</p>
             </div>
-            <div className='px-4 mt-16'>
-                <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center'>
+            <div className=' mt-16'>
+                <h2 className='md:text-xl lg:text-2xl text-base  py-4 font-bold text-center'>
                     Documents Required For Opening a
                     <span className='text-gradient'> Blocked Account?</span>
                 </h2>
@@ -102,15 +102,15 @@ const OpenBlock = () => {
                     <p className='mt-6'>Our experts will guide you through the entire process.</p>
                 </div>
             </div>
-            <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center mt-16'>
-            What Is The Required Amount For A  
+            <h2 className='md:text-xl lg:text-2xl text-base  py-4 font-bold text-center mt-16'>
+                What Is The Required Amount For A
                 <span className='text-gradient'> Blocked Account?</span>
             </h2>
             <p className='md:text-sm text-xs lg:px-20 md:px-10 px-4 font-light'>German authorities have established the required amount for opening a blocked account. For international students applying for a visa, the law mandates a deposit of €11,904. This amount is necessary to meet the visa requirements.
                 This is changed by authorities regularly according to inflation. The calculation of the amount refers to the estimated annual cost of living for students in Germany according to the Federal Training Assistance Act (BAföG).
                 The mentioned amount of €11,904 is only the minimum amount required for a Blocked Account. Students can add funds to their blocked accounts for future use.
             </p>
-            <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center mt-16'>
+            <h2 className='md:text-xl lg:text-2xl text-base  py-4 font-bold text-center mt-16'>
                 How Much Time Does It Take To Open A
                 <span className='text-gradient'> Blocked Account?</span>
             </h2>

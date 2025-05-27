@@ -6,7 +6,7 @@ const CoursesEligible = () => {
 
 
   return (
-    <div className='mt-16'>
+    <div className='mt-12 px-4'>
       <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center'>
         Courses Eligible for  <span className='text-gradient'>Avanse Education Loan</span>
       </h2>
@@ -20,8 +20,8 @@ const CoursesEligible = () => {
             "Post Graduate Program",
             "Job Oriented Technical and Vocational Courses",
           ].map((text, index) => (
-            <div key={index} className="flex items-center gap-4">
-              <SendIcon className="text-[#1F3F77] w-5 h-5" />
+            <div key={index} className="flex items-start justify-start gap-4">
+              <SendIcon className="text-[#1F3F77] mt-0.5 w-5 h-5" />
               <p className="md:text-sm text-xs">{text}</p>
             </div>
           ))}

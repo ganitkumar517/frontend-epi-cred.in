@@ -17,7 +17,7 @@ interface ChooseProps {
   description2?: string;
 }
 
-const StepGuide: React.FC<ChooseProps> = ({ cardData, heading, highlight , description1, description2}) => {
+const StepGuide: React.FC<ChooseProps> = ({ cardData, heading, highlight, description1, description2 }) => {
   const renderCard = (card: any, index: number) => (
     <div
       key={index}
@@ -34,10 +34,10 @@ const StepGuide: React.FC<ChooseProps> = ({ cardData, heading, highlight , descr
         className='py-3'
       />
       <div className='text-center'>
-        <p className='text-base text-center md:text-lg text-[#3A3A3A] py-2 font-bold'>
+        <p className='text-base text-center md:text-lg  py-2 font-bold'>
           {card.title}
         </p>
-        <p className='text-sm text-justify md:text-base text-[#3A3A3A] pt-3'>
+        <p className='text-sm text-justify md:text-base text-[#505050] pt-3'>
           {card.description}
         </p>
       </div>
@@ -55,13 +55,13 @@ const StepGuide: React.FC<ChooseProps> = ({ cardData, heading, highlight , descr
     </div>
   ));
   return (
-    <div className='flex flex-col justify-center items-center pt-8 '>
-      <div className='lg:text-2xl md:text-xl text-base  text-[#3A3A3A] py-4 font-bold text-center'>
+    <div className='flex flex-col justify-center items-center pt-12 '>
+      <div className='lg:text-2xl md:text-xl text-base    font-bold text-center'>
         {heading}{' '}
         <span className='text-gradient'>{highlight}</span>
       </div>
-      <p className='text-[#3A3A3A]  text-center py-2 md:text-sm text-xs'>{description1}</p>
-      <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-10  py-10 cursor-default'>
+      <p className='  text-justify  md:text-sm text-xs font-light py-6'>{description1}</p>
+      <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-10   cursor-default'>
         {cardData.map((card, index) => (
           <div
             key={index}
@@ -79,10 +79,10 @@ const StepGuide: React.FC<ChooseProps> = ({ cardData, heading, highlight , descr
               className='py-3'
             />
             <div className='text-center'>
-              <p className='md:text-sm text-xs text-[#3A3A3A] py-2 font-bold'>
+              <p className='md:text-sm text-xs  py-2 font-bold'>
                 {card.title}
               </p>
-              <p className='md:text-sm text-xs text-[#3A3A3A] pt-3 text-justify h-[150px]'>
+              <p className='md:text-sm text-xs text-[#505050] pt-3 text-justify h-[150px]'>
                 {card.description}
               </p>
             </div>

@@ -19,20 +19,20 @@ const EveryInternational = () => {
   ];
 
   return (
-    <div className='mt-16'>
+    <div className='mt-12'>
       <h2 className='lg:text-2xl md:text-xl text-base font-bold text-center'>
-      Why Every Student Needs  <span className='text-gradient'>An International SIM Card</span>
+        Why Every Student Needs  <span className='text-gradient'>An International SIM Card</span>
       </h2>
 
-      <div className="flex flex-col gap-10 xl:px-24 px-4 mt-10">
+      <div className="flex flex-col gap-5 md:gap-6 lg:px-20 md:px-10 px-4 py-6">
         <p className='md:text-sm  text-xs font-light'>You might be tempted to keep using your regular SIM card to escape the hassle of buying a new international SIM. With EpiCred the process the seamless.</p>
-         <p className='md:text-sm  text-xsfont-light'>Here we have highlighted all the benefits of using an International SIM Card.  </p>
+        <p className='md:text-sm  text-xs font-light'>Here we have highlighted all the benefits of using an International SIM Card.  </p>
         {loanTypes.map((item, index) => (
           <div key={index} className="flex items-start gap-4">
-            <SendIcon className="text-[#1F3F77] mt-1" />
+            <SendIcon className="text-[#1F3F77] mt-0.5 w-5 h-5" />
             <div>
               <p className="md:text-sm  text-xs font-medium">{item.title}</p>
-              <p className="md:text-sm  text-xs text-[#555] mt-1">{item.description}</p>
+              <p className="md:text-sm  text-xs  mt-1 font-light">{item.description}</p>
             </div>
           </div>
         ))}

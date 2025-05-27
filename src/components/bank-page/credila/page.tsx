@@ -19,7 +19,7 @@ const Page = () => {
                     bgColor='#154685'
                     textColor='#154685'
                     title="Credila Education Loan"
-                    descriptionColor='#3A3A3A'
+                    descriptionColor='#000000'
                     logoSrc='/bank-logo/credila.svg'
                     logoAlt='Credila'
                     interestRate="Starting from 10.50%"

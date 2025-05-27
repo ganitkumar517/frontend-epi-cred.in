@@ -2,7 +2,7 @@ import React from 'react'
 
 const Description = () => {
     return (
-        <div className='flex flex-col gap-6  md:text-sm text-xs lg:px-20 md:px-10 px-4 mt-16 font-light'>
+        <div className='flex flex-col gap-6  md:text-sm text-xs lg:px-20 md:px-10 px-4 mt-12 font-light'>
             <p>If you are going for your higher studies to the USA, you must have done research around how much you will be spending on different aspects such as tuition fees, accommodation, travel expenses and other expenses as well. But while you are studying in an US university, it would be feasible for you to think about your financial stability as well.</p>
 
             <p>So, here, having a credit card as an international student can help you in many ways. One of the biggest advantages of using a US credit card is that you will start building your strong credit history while studying. Many international students aspire to stay in the US only after their graduation, and it is a fact that in the US, your credit card becomes very vital when you try to rent apartments, take a loan, or even try to get a job in some particular industries. Thus, if you have a US credit card and you use it wisely, you can get an extra edge. </p>

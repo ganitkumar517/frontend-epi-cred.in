@@ -70,66 +70,66 @@ const rows = [
 const DocumentStudent = () => {
   return (
     <div>
-     <h2 className='lg:text-2xl md:text-xl text-base text-[#3A3A3A] py-4 font-bold text-center mt-16'> Documents Required For An  <span className='text-gradient'> Student Loan in India</span> </h2>
-     <div className="overflow-auto w-full px-4 lg:px-20 mt-3">
-    <p className='md:text-sm  text-xs py-8 font-light' >You will need a long list of documents to get your education loan approved. The table below has the list of documents required to take an education loan in India for both applicants and co-applicants: </p>
-    <TableContainer component={Paper}>
-      <Table sx={{ minWidth: 750 }}>
-        <TableHead sx={{ backgroundColor: '#640075' }}>
-          <TableRow>
-            {['Document Type', 'Applicant (student)', 'Co-Applicant'].map((title, i) => (
-              <TableCell
-                key={i}
-                sx={{
-                  color: '#fff',
-                  fontWeight: 'bold',
-                  borderRight: i !== 2 ? '1px solid #000000' : 'none',
-                }}
-              >
-                {title}
-              </TableCell>
-            ))}
-          </TableRow>
-        </TableHead>
-        <TableBody>
-          {rows.map((row, index) => (
-            <TableRow
-              key={row.type}
-              sx={{
-                backgroundColor: index % 2 === 0 ?'#FFFFFF' : '#EFE5FF',
-                height: 64,
-                border: '1px solid #000000', 
-              }}
-            >
-              <TableCell sx={{ border: '1px solid #000000', width: '20%' }}>
-                <strong>{row.type}</strong>
-              </TableCell>
-              <TableCell sx={{ border: '1px solid #000000', width: '40%' }}>
-                <ul style={{ paddingLeft: '1rem', margin: 0 }}>
-                  {row.applicant.map((item, i) => (
-                    <li className={row.applicant.length > 1 ? 'list-disc' : ''} key={i}>{item}</li>
-                  ))}
-                </ul>
-              </TableCell>
-              <TableCell sx={{ width: '40%', border: '1px solid #000000' }}>
-                <ul style={{ paddingLeft: '1rem', margin: 0 }}>
-                  {row.coApplicant.map((item, i) => (
-                    item && (
-                      <li 
-                        className={!item.includes('<span') ? 'list-disc' : ''} 
-                        key={i}
-                        dangerouslySetInnerHTML={{ __html: item }}
-                      />
-                    )
-                  ))}
-                </ul>
-              </TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
-    </TableContainer>
-     </div>
+      <h2 className='lg:text-2xl md:text-xl text-base  font-bold text-center mt-12'> Documents Required For An  <span className='text-gradient'> Student Loan in India</span> </h2>
+      <div className="overflow-auto w-full px-4 lg:px-20 ">
+        <p className='md:text-sm  text-xs py-6 font-light ' >You will need a long list of documents to get your education loan approved. The table below has the list of documents required to take an education loan in India for both applicants and co-applicants: </p>
+        <TableContainer component={Paper}>
+          <Table sx={{ minWidth: 750 }}>
+            <TableHead sx={{ backgroundColor: '#640075' }}>
+              <TableRow>
+                {['Document Type', 'Applicant (student)', 'Co-Applicant'].map((title, i) => (
+                  <TableCell
+                    key={i}
+                    sx={{
+                      color: '#fff',
+                      fontWeight: 'bold',
+                      borderRight: i !== 2 ? '1px solid #000000' : 'none',
+                    }}
+                  >
+                    {title}
+                  </TableCell>
+                ))}
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              {rows.map((row, index) => (
+                <TableRow
+                  key={row.type}
+                  sx={{
+                    backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF',
+                    height: 64,
+                    border: '1px solid #000000',
+                  }}
+                >
+                  <TableCell sx={{ border: '1px solid #000000', width: '20%' }}>
+                    <strong>{row.type}</strong>
+                  </TableCell>
+                  <TableCell sx={{ border: '1px solid #000000', width: '40%' }}>
+                    <ul style={{ paddingLeft: '1rem', margin: 0 }}>
+                      {row.applicant.map((item, i) => (
+                        <li className={row.applicant.length > 1 ? 'list-disc' : ''} key={i}>{item}</li>
+                      ))}
+                    </ul>
+                  </TableCell>
+                  <TableCell sx={{ width: '40%', border: '1px solid #000000' }}>
+                    <ul style={{ paddingLeft: '1rem', margin: 0 }}>
+                      {row.coApplicant.map((item, i) => (
+                        item && (
+                          <li
+                            className={!item.includes('<span') ? 'list-disc' : ''}
+                            key={i}
+                            dangerouslySetInnerHTML={{ __html: item }}
+                          />
+                        )
+                      ))}
+                    </ul>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </TableContainer>
+      </div>
     </div>
   );
 };

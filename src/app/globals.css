@@ -30,6 +30,11 @@ html {
   -webkit-text-fill-color: transparent;
 }
 
+.MuiTableCell-root {
+  font-family: 'Sarabun', sans-serif !important;
+}
+
+
 /* .logo {
   width: auto;
   height: auto;

@@ -22,12 +22,12 @@ const RateBreakdown = () => {
   ];
 
   return (
-    <div className='flex flex-col justify-center items-center gap-8 mt-10'>
-      <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center'>
+    <div className='flex flex-col justify-center items-center  mt-12'>
+      <h2 className='md:text-xl lg:text-2xl text-base  py-4 font-bold text-center'>
 
         <span className='text-gradient'>  InCred Finance Education Loan:</span> Interest Rate Breakdown
       </h2>
-      <p className='text-[#3A3A3A] text-justify py-2 md:text-sm text-xs lg:px-20 md:px-10 px-4 font-light'>
+      <p className=' text-justify py-6 md:text-sm text-xs lg:px-20 md:px-10 px-4 font-light'>
         When financing your higher education, it is important to know the interest rate. InCred Finance provides education loans at competitive interest rates.
         InCred’s education loan interest rates start from 10.75%. This will change depending on various factors and thus can go upwards. Factors like whether you are taking a secured or unsecured loan, and your academic profile matter a lot. Plus, your target university and the chosen destination are also major factors.
       </p>
@@ -60,10 +60,10 @@ const RateBreakdown = () => {
           </Table>
         </TableContainer>
       </div>
-      <div className="flex flex-col gap-10 lg:px-20 md:px-10 px-4 mt-10">
-        <p className='md:text-sm text-xs font-light text-justify'>If you take secured loans, it will generally come with lower interest rates unlike unsecured ones. But the main highlight of InCred’s is that it follows a flexible approach. So, even if you do not meet certain pre-defined criteria, they offer you customized loans as well. But interest rates for this customized plan are not fix and may vary on different factors like:</p>
+      <div className="flex flex-col  lg:px-20 md:px-10 px-4 mt-12">
+        <p className='md:text-sm text-xs font-light text-justify py-6'>If you take secured loans, it will generally come with lower interest rates unlike unsecured ones. But the main highlight of InCred’s is that it follows a flexible approach. So, even if you do not meet certain pre-defined criteria, they offer you customized loans as well. But interest rates for this customized plan are not fix and may vary on different factors like:</p>
 
-        <div className="grid grid-cols-1  md:gap-6 gap-5">
+        <div className="grid grid-cols-1  md:gap-6 gap-5 ">
           {[
             "Your academic profile ",
             "Ranking of the university where you want to study ",
@@ -71,15 +71,15 @@ const RateBreakdown = () => {
             "Repayment capacity of the co-borrower provided by you ",
             "Employment prospects post-course completion ",
           ].map((text, index) => (
-            <div key={index} className="flex items-center gap-4">
-              <SendIcon className="text-[#1F3F77] mt-1" />
+            <div key={index} className="flex items-start justify-start gap-4">
+              <SendIcon className="text-[#1F3F77] mt-0.5 w-5 h-5" />
               <p className="md:text-sm text-xs">{text}</p>
             </div>
           ))}
         </div>
-        <p className='md:text-sm text-xs font-light text-justify'>Need help getting an InCred Education Loan? Contact us today for expert guidance and a hassle-free loan process</p>
+        <p className='md:text-sm text-xs font-light text-justify py-3'>Need help getting an InCred Education Loan? Contact us today for expert guidance and a hassle-free loan process</p>
         <button
-          className="shin bg-custom-effect p-2 w-[160px] sm:w-[180px] rounded-lg text-white font-bold hover:scale-105 transition-custom mx-auto"
+          className="shin bg-custom-effect p-2 w-[160px] sm:w-[180px] rounded-lg text-white font-bold hover:scale-105 transition-custom mx-auto mt-4"
         >
           Talk To our Expert
         </button>

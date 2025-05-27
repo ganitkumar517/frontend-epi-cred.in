@@ -51,7 +51,7 @@ const GicWorking = () => {
         height={240}
         className="py-3"
       />
-      <p className="text-xs md:text-sm text-[#777474] pt-4 text-justify h-[200px]">
+      <p className="text-xs md:text-sm text-[#505050] pt-4 text-justify h-[200px]">
         {card.description}
       </p>
     </div>
@@ -64,17 +64,17 @@ const GicWorking = () => {
   };
 
   return (
-    <div className="flex flex-col justify-center items-center px-4 md:px-8 lg:px-12">
-      <h2 className="lg:text-2xl md:text-xl text-base text-[#3A3A3A] py-4 font-bold text-center">
-      Eligibility Criteria For 
+    <div className="flex flex-col justify-center  px-4 md:px-10 lg:px-20 pt-12">
+      <h2 className="lg:text-2xl md:text-xl text-base  font-bold text-center">
+        Eligibility Criteria For
         <span className="text-gradient"> Indian Student For GIC</span>
       </h2>
-      <p className="text-[#3A3A3A] text-center py-2 md:text-sm  text-xs">
-      To be eligible for a Canadian Guaranteed Investment Certificate, you must fulfil the following requirements: 
+      <p className="  py-6 md:text-sm  text-xs font-light">
+        To be eligible for a Canadian Guaranteed Investment Certificate, you must fulfil the following requirements:
       </p>
 
       {/* Carousel for small screens */}
-      <div className="block md:hidden py-10 w-full">
+      <div className="block md:hidden  w-full">
         <AliceCarousel
           mouseTracking
           items={cardData.map((card, index) => renderCard(card, index))}
@@ -86,7 +86,7 @@ const GicWorking = () => {
       </div>
 
       {/* Grid for md and up */}
-      <div className="hidden md:grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 py-10">
+      <div className="hidden md:grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 ">
         {cardData.map((card, index) => renderCard(card, index))}
       </div>
     </div>

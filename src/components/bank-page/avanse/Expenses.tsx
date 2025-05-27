@@ -24,13 +24,13 @@ const Expenses = () => {
         },
     ];
     return (
-        <div className='flex flex-col justify-center items-center pt-8 px-4' >
-            <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center'>
+        <div className='flex flex-col justify-center  pt-12 px-4' >
+            <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center'>
                 Expenses Covered Under
                 <span className='text-gradient'> Education Loans</span>
             </h2>
             <p className='md:text-sm text-xs py-8 px-4 md:px-10 lg:px-20 font-light'>For international students education costs exceed more than just tuition fees. It depends on various other factors like accommodation costs, airfare costs, and many more. With Avanse education loan students can focus more on their education and less on finances. Listed are the expenses covered by the education loan by Avanse</p>
-            <div className=" overflow-auto max-w-[1070px]  px-4 lg:px-20 my-10  w-full">
+            <div className=" overflow-auto max-w-[1070px]  mx-auto my-10  w-full">
                 <TableContainer component={Paper}>
                     <Table sx={{ minWidth: 650 }} aria-label="loan comparison table">
                         <TableHead>

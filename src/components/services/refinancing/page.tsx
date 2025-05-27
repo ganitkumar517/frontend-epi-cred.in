@@ -38,12 +38,12 @@ interface FormValues {
 }
 export default function page() {
     const [applyService, { isLoading }] = useApplyServicesMutation();
-     const router = useRouter();
-        const [isDialogOpen, setIsDialogOpen] = useState(false);
-      
-        const handleFormClose = () => {
-          setIsDialogOpen(false);
-        };
+    const router = useRouter();
+    const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+    const handleFormClose = () => {
+        setIsDialogOpen(false);
+    };
 
     const handleSubmitToggle = (values: FormValues) => {
         applyService({ ...values, service: 'refinancing', number: values.countryCode + values.number })
@@ -70,53 +70,53 @@ export default function page() {
         <div>
             <Nav>
                 <div className='home-page'>
-                     <ServiceBanner
-                                title="REFINANCING"
-                                listItems={[
-                                  "Lowest Interest Rates for Existing Loans",
-                                  "Reduce Your Monthly Emi Burden",
-                                  "Flexible Repayment Options",
-                                  "Transfer Your Loan to Better Lenders",
-                                ]}
-                                button1Text="Check Eligibility"
-                                button2Text="Apply Now"
-                                rightImageSrc="/refer-earn/banner-pic.png"
-                                absoluteImageSrc="/refer-earn/refinancing.png"
-                                rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
-                                 absoluteImageClassName="xl:w-[500px] xl:h-[350px] lg:w-[400px] lg:h-[300px] w-[200px] h-[150px] "
-                                absoluteImageWidth={500}
-                                absoluteImageHeight={500}
-                                onButton1Click={() => router.push('/education-loan-eligibility-checker')}
-                                onButton2Click={() => setIsDialogOpen(true)}
-                                  />
-                                  <ClaimFormDialog
-                                          isShow={isDialogOpen}
-                                          onClose={handleFormClose}
-                                          prize="Refinancing"
-                                          onClickName="Refinancing"
-                                          leadBySource={
-                                            typeof window !== 'undefined' ? window.location.href : 'fallback-url'
-                                          }
-                                        />
-                                        <Introducation/>
+                    <ServiceBanner
+                        title="Refinancing"
+                        listItems={[
+                            "Lowest Interest Rates for Existing Loans",
+                            "Reduce Your Monthly Emi Burden",
+                            "Flexible Repayment Options",
+                            "Transfer Your Loan to Better Lenders",
+                        ]}
+                        button1Text="Check Eligibility"
+                        button2Text="Apply Now"
+                        rightImageSrc="/refer-earn/banner-pic.png"
+                        absoluteImageSrc="/refer-earn/refinancing.png"
+                        rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
+                        absoluteImageClassName="xl:w-[500px] xl:h-[350px] lg:w-[400px] lg:h-[300px] w-[200px] h-[150px] "
+                        absoluteImageWidth={500}
+                        absoluteImageHeight={500}
+                        onButton1Click={() => router.push('/education-loan-eligibility-checker')}
+                        onButton2Click={() => setIsDialogOpen(true)}
+                    />
+                    <ClaimFormDialog
+                        isShow={isDialogOpen}
+                        onClose={handleFormClose}
+                        prize="Refinancing"
+                        onClickName="Refinancing"
+                        leadBySource={
+                            typeof window !== 'undefined' ? window.location.href : 'fallback-url'
+                        }
+                    />
+                    <Introducation />
                     <History
                         heading="What is "
                         highlight="Education Loan Refinancing?"
-                        description1= "Education loan refinancing is the process of taking out a new loan at a reduced interest rate to pay off the existing education loan. Refinancing aims to reduce your interest rate thus effectively saving money in the long run. When students refinance their loans to a new lender, they pay off the entire principal amount and the interest accrued to the previous lender. Subsequently, any further payments are made to the new lender until the balance is fully paid off"  
+                        description1="Education loan refinancing is the process of taking out a new loan at a reduced interest rate to pay off the existing education loan. Refinancing aims to reduce your interest rate thus effectively saving money in the long run. When students refinance their loans to a new lender, they pay off the entire principal amount and the interest accrued to the previous lender. Subsequently, any further payments are made to the new lender until the balance is fully paid off"
                         description2="This allows students to switch to a loan with more favourable terms than their current one. Most Indian sector banks both public and private and NBFCs offer refinancing of education loans. "
                     />
-                    <StudentWork/>
-                    <Types/>
-                    <BenefitsRefinance/>
-                    <Eligibilty/>
-                    <Documents/>
-                    <ProcesssRefinance/>
-                    <FinancialService/>
-                    <FactorsRefinance/>
-                    <OurServices/>
-                    <CountryCard/>
-                    <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Refinancing (Balance Transfer)!" isLoading={isLoading} />
-                    <FaqPage/>
+                    <StudentWork />
+                    <Types />
+                    <BenefitsRefinance />
+                    <Eligibilty />
+                    <Documents />
+                    <ProcesssRefinance />
+                    <FinancialService />
+                    <FactorsRefinance />
+                    <OurServices />
+                    <CountryCard />
+                    {/* <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Refinancing (Balance Transfer)!" isLoading={isLoading} /> */}
+                    <FaqPage />
                 </div>
                 <Footer />
             </Nav>

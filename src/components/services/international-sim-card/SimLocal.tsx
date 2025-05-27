@@ -98,7 +98,7 @@ const SimLocal = () => {
       {card.icons.map((item, i) => (
         <div key={i} className="flex items-center gap-4 my-4">
           <item.icon className="text-[#1F3F77] text-sm mt-1" />
-          <p className="md:text-sm text-xssm">{item.text}</p>
+          <p className="md:text-sm text-xs text-[#505050]">{item.text}</p>
         </div>
       ))}
     </div>
@@ -129,7 +129,7 @@ const SimLocal = () => {
           responsive={responsive}
           disableDotsControls={false}
           disableButtonsControls={true}
-          
+
         />
       </div>
     </div>

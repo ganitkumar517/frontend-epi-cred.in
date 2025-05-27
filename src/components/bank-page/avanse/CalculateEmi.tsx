@@ -3,7 +3,7 @@ import React from 'react'
 const CalculateEmi = () => {
   return (
     <div className="flex flex-col justify-center items-center px-4">
-      <h2 className="md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center mt-10">
+      <h2 className="md:text-xl lg:text-2xl text-base  py-4 font-bold text-center mt-10">
         Calculate your payments with <span className="text-gradient">EpiCred’s EMI calculator </span>
       </h2>
 

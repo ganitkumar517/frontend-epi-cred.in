@@ -16,30 +16,30 @@ const Introduction = () => {
     ];
 
     return (
-        <div className='flex flex-col gap-10 lg:text-xl mxs:text-base text-sm lg:px-20 md:px-10 px-4 mt-16 font-light'>
+        <div className='flex flex-col gap-6 lg:text-xl mxs:text-base text-sm lg:px-20 md:px-10 px-4 mt-12 font-light'>
             {/* Introductory Paragraphs */}
-            <p className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4'>Previously known as HDFC Credila, Credila has been a pioneering non-banking financial company in the nation, enabling numerous students to fulfill their educational dreams.</p>
-            <p className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4 mt-4'>Credila Financial Services, the pioneer education loan company of India, provides customized education loan solutions to study abroad aspirants. With coverage of more than 1000 institutes in 35 nations, Credila is unique in offering customized loan facilities depending on the course and country choice of the applicant. The Credila student loan customized solution makes sure that the specific finance requirement of every student is addressed, making Credila the study abroad aspirant's favored finance provider.</p>
+            <p className='md:text-sm text-xs font-light '>Previously known as HDFC Credila, Credila has been a pioneering non-banking financial company in the nation, enabling numerous students to fulfill their educational dreams.</p>
+            <p className='md:text-sm text-xs font-light  '>Credila Financial Services, the pioneer education loan company of India, provides customized education loan solutions to study abroad aspirants. With coverage of more than 1000 institutes in 35 nations, Credila is unique in offering customized loan facilities depending on the course and country choice of the applicant. The Credila student loan customized solution makes sure that the specific finance requirement of every student is addressed, making Credila the study abroad aspirant's favored finance provider.</p>
 
             {/* Types section */}
-            <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center'>
+            <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center mt-4'>
                 Types of Education Loans:
-                <span className='text-gradient'>Offered by Credila</span>
+                <span className='text-gradient'> Offered by Credila</span>
             </h2>
 
-            <p className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4'>
+            <p className='md:text-sm text-xs font-light '>
                 Credila provides loans for all types of your needs. Whether you want to pursue studies in India or abroad, Credila has got everything covered. You will be provided with both options collateral and even non-collateral. Credila is reported to have extremely low interest charges and full coverage of education expenses. Due to that, it is in most demand among students who would like to pursue studies in India or abroad.
             </p>
 
             {/* Interest Rate Breakdown Section */}
-            <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center'>
+            <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center mt-4'>
                 Credila Education Loan:
                 <span className='text-gradient'>   Interest Rate Breakdown</span>
             </h2>
-            <p className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4 '>When you finance your higher education, you must know the rate of interest. Credila provides education loans at competitive rates of interest. Credila's interest rates for education loans start from 10.25%. This will change depending on various factors and thus can go upwards. Factors like whether you are taking a secured or unsecured loan, and your academic profile matter a lot. Plus, your target university and the chosen destination are also major factors.</p>
+            <p className='md:text-sm text-xs font-light '>When you finance your higher education, you must know the rate of interest. Credila provides education loans at competitive rates of interest. Credila's interest rates for education loans start from 10.25%. This will change depending on various factors and thus can go upwards. Factors like whether you are taking a secured or unsecured loan, and your academic profile matter a lot. Plus, your target university and the chosen destination are also major factors.</p>
 
             {/* Interest Rate Breakdown Table */}
-            <div className='flex flex-col justify-center items-center px-4'>
+            <div className='flex flex-col justify-center items-center '>
                 <div className="overflow-auto w-full px-4 lg:px-20 max-w-[950px]">
                     <TableContainer component={Paper}>
                         <Table sx={{ minWidth: 650 }} aria-label="interest rate breakdown table">
@@ -72,7 +72,7 @@ const Introduction = () => {
             </div>
 
             {/* Factors Affecting Interest Rates */}
-            <p className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4 '>If you take secured loans, they typically have lower interest rates compared to unsecured loans. But the positive thing about Credila's is that it is flexible. So even if you do not qualify on some pre-set parameters, they also offer you tailor-made loans. But interest rates for this customized plan are not fix and may vary on different factors like:</p>
+            <p className='md:text-sm text-xs font-light '>If you take secured loans, they typically have lower interest rates compared to unsecured loans. But the positive thing about Credila's is that it is flexible. So even if you do not qualify on some pre-set parameters, they also offer you tailor-made loans. But interest rates for this customized plan are not fix and may vary on different factors like:</p>
             <div className="grid grid-cols-1  md:gap-5 gap-5">
                 {[
                     "Your academic profile",
@@ -81,8 +81,8 @@ const Introduction = () => {
                     "Repayment capacity of the co-borrower provided by you",
                     "Employment prospects post-course completion"
                 ].map((text, index) => (
-                    <div key={index} className="flex items-center gap-4">
-                        <SendIcon className="text-[#1F3F77]  w-5 h-5" />
+                    <div key={index} className="flex items-start justify-start gap-4">
+                        <SendIcon className="text-[#1F3F77] mt-0.5  w-5 h-5" />
                         <p className="md:text-sm text-xs"><strong>{text}</strong></p>
                     </div>
                 ))}
@@ -118,11 +118,11 @@ const Introduction = () => {
                 Talk To our Expert
             </button>
             {/* courses */}
-            <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center'>
+            <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center mt-4'>
                 Courses Eligible for
                 <span className='text-gradient'> Credila Education Loan</span>
             </h2>
-            <p className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4'>
+            <p className='md:text-sm text-xs font-light '>
                 Credila generally covers loans for a wide range of courses, both in India and abroad. These are some of the common courses covered under Credila education loan:
             </p>
             <div className="grid grid-cols-1  md:gap-5 gap-5">
@@ -133,9 +133,9 @@ const Introduction = () => {
                     { title: 'Skill Development Programs', description: 'Courses certified by Skill Development and Entrepreneurship organizations.' },
                 ].map((course, index) => (
                     <div key={index} className="flex flex-col gap-2 p-4 rounded-md" style={{ backgroundColor: '#EDF4FF', borderLeft: '3px solid blue' }}>
-                        <p className='md:text-base text-xs font-normal'>{course.title}</p>
+                        <p className='md:text-base text-sm font-normal'>{course.title}</p>
                         <div className="flex items-center gap-4 font-light">
-                            <SendIcon className="text-[#1F3F77] w-5 h-5" />
+                            <SendIcon className="text-[#1F3F77] mt-0.5 w-5 h-5" />
                             <p className="md:text-sm text-xs">{course.description}</p>
                         </div>
                     </div>

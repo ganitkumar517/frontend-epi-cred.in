@@ -67,7 +67,7 @@ const ServiceBanner: React.FC<ServiceBannerProps> = ({
           <div className='flex items-center gap-1.5 ' >
             <HomeOutlinedIcon className="text-[#DA00FF] cursor-pointer" onClick={() => router.push('/')} />
             <span className="text-[#02347D]">{'>'}</span>
-            <span className="text-[#02347D]">{title}</span>
+            <span className="text-[#02347D] lg:text-base md:text-sm text-xs">{title}</span>
           </div>
           <h1 className=" lg:text-4xl md:text-2xl text-gradient font-bold">{title}</h1>
           <ul className="grid lg:grid-cols-2 xl:gap-6  gap-4 xl:text-base text-sm">

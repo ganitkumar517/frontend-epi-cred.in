@@ -17,24 +17,24 @@ interface ChooseProps {
 
 const ChooseLoan: React.FC<ChooseProps> = ({ cardData, heading, paragraph, highlight }) => {
   return (
-    <div className='flex flex-col justify-center items-center pt-8 px-4 md:px-8  py-10'>
+    <div className='flex flex-col justify-center items-center pt-12 px-4 md:px-8'>
       <div className='md:text-xl lg:text-2xl text-base py-4 font-bold text-center'>
         {heading} <span className='text-gradient'>{highlight}</span>
       </div>
-      <p className='md:text-sm text-xs text-[#3A3A3A] text-center px-6 sm:px-12 md:px-32'>
+      <p className='md:text-sm text-xs text-[#3A3A3A] text-center px-6 sm:px-12 md:px-32 py-6'>
         {paragraph}
       </p>
-      <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 xl:grid-cols-3 gap-6 sm:gap-10 md:gap-20 py-8 md:py-10'>
+      <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 xl:grid-cols-3 gap-6 sm:gap-10 md:gap-20 '>
         {cardData.map((card, index) => (
           <div
             key={index}
             className='flex flex-col justify-center w-full md:w-[232px] h-[271px] border border-[#E6E6E6] p-6 items-center rounded-xl transition-shadow duration-300 ease-in-out shadow-[0_4px_32px_0px_#D5E3FA] hover:shadow-lg'
           >
             <Image src={card.imageSrc} alt={card.title} width={50} height={50} />
-            <p className='text-xs md:text-sm text-[#0d00a1] text-center py-3 font-semibold'>
+            <p className='text-xs md:text-sm  text-center py-3 font-semibold'>
               {card.title}
             </p>
-            <p className='text-xs md:text-sm text-justify text-[#757575] py-2 h-[100px]'>
+            <p className='text-xs md:text-sm text-justify text-[#505050] py-2 h-[100px]'>
               {card.description}
             </p>
           </div>

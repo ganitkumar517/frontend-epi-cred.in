@@ -88,7 +88,7 @@ const CalculateEmi = () => {
         <div className='flex flex-col justify-center items-center mt-8'>
             <h2 className='md:text-xl lg:text-2xl text-base py-4 font-bold text-center'>
                 How Do You Calculate EMI for Your
-                <span className='text-gradient'>Prodigy Education Loan? </span>
+                <span className='text-gradient'> Prodigy Education Loan? </span>
             </h2>
             <p className='text-justify  md:text-sm text-xs lg:px-20 md:px-10 px-4 font-light py-6'>
                 Do you want to know what you will have to pay every month for your Prodigy Finance education loan? Don't fret. We've got you covered! Just use our simple Loan EMI Calculator to get a good estimate of your monthly outgo. If you're sealing your budget or simply want to know the numbers, our calculator will provide you with the answer in seconds. Loan EMI Calculator

@@ -12,13 +12,13 @@ const TypesEducation = () => {
             imageSrc: Tuition,
             title: "Baroda Vidya",
             description: "Designed for school education from Nursery to Class XII, offering loans up to ₹4 lakh.",
-            color: '#FFF0F1'
+            color: '#FAEBFF'
         },
         {
             imageSrc: ExaminationFee,
             title: "Baroda Gyan",
             description: "For higher education within India, covering graduation, post-graduation, and professional courses the maximum loan offered is ₹125 lakhs. ",
-            color: '#FAEBFF'
+            color: '#FFF0F1'
         },
         {
             imageSrc: Travel,
@@ -36,7 +36,7 @@ const TypesEducation = () => {
             imageSrc: LivingCost,
             title: "Baroda Digital Education Loan",
             description: "An online application process for education loans, providing convenience and quick processing for eligible courses. Bank of Baroda",
-            color: '#EBF3FF'
+            color: '#FAEBFF'
         }
     ]
 
@@ -49,7 +49,7 @@ const TypesEducation = () => {
             <div className="flex flex-col gap-6">
                 <p className='md:text-sm text-xs font-light text-justify pt-6'>Bank of Baroda offers a variety of education loan schemes to cater to students' diverse academic needs, both in India and abroad:</p>
                 <div className='overflow-x-auto'>
-                    <div className='flex gap-8  w-[1440px]'>
+                    <div className='flex gap-8  w-[1280px] py-6 xl:w-full'>
                         {cardData.map((card, index) => (
                             <div
                                 key={index}

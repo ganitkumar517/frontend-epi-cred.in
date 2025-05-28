@@ -11,6 +11,8 @@ import Documentation from './Documentation'
 import HowToApply from './HowToApply'
 import FaqPage from './Faq'
 import ExpenseCover from './ExpensesCover'
+import CalculateEmi from './CalculateEmi'
+import RepaymentTerms from './RepaymentTerms'
 
 const Page = () => {
     return (
@@ -36,6 +38,8 @@ const Page = () => {
                     <MajorBenefits />
                     <Eligbility />
                     <Documentation />
+                    <CalculateEmi />
+                    <RepaymentTerms />
                     <HowToApply />
                     <FaqPage />
                 </div>

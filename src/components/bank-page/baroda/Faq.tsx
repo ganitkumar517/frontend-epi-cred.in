@@ -14,7 +14,7 @@ const faqBaroda = [
     {
         question: "How long does Bank of Baroda take to approve? ",
         answer:
-            "Prodigy Finance does not ask for any collateral for education loans. They offer loans in two categories, co-signer and no co-signer loans. So, you can choose any one of theseBank of Baroda loan processing time is 7-14 working days. Through EpiCred, you can get your Bank of Baroda Finance education loan process done within 5 to 7 working days.",
+            "Bank of Baroda loan processing time is 7-14 working days. Through EpiCred, you can get your Bank of Baroda Finance education loan process done within 5 to 7 working days.",
     },
     {
         question: "Can I apply for a Bank of Baroda education loan if I haven't received my final admission letter yet?",

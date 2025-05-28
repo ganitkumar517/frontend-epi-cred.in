@@ -15,9 +15,9 @@ const CourseEligible = () => {
                 <div className="grid grid-cols-1 gap-4 rounded-lg border-l-4 border-[#07007D] p-4" style={{ background: 'linear-gradient(90deg, #EDF4FF 0%, #F7FAFF 100%)' }}>
                     <p className='md:text-sm text-xs font-normal'>Graduate Courses</p>
                     {[
-                        <div className="flex flex-col gap-4">
+                        <div className="flex flex-col gap-4 w-full">
                             <p><strong>Courses Eligible in India (under Baroda Gyan Scheme)</strong> </p>
-                            <div className="flex items-center gap-4">
+                            <div className="flex md:flex-row flex-col items-start md:items-center gap-4 md:max-w-full xl:pr-20 pr-0 justify-between">
                                 <p>→ B.Tech / B.E.</p>
                                 <p>→ MBBS / BDS / B.Sc. / B.Com. / B.A.</p>
                                 <p>→ Hotel Management</p>
@@ -28,22 +28,22 @@ const CourseEligible = () => {
                         </div>,
                         <div className="flex flex-col gap-4">
                             <p><strong>Postgraduate Courses</strong></p>
-                            <div className="flex items-center gap-4">
+                            <div className="flex md:flex-row flex-col items-start md:items-center gap-4 max-w-full md:max-w-[502px] justify-between">
                                 <p>→ M.Tech / M.E.</p>
                                 <p>→ MBA / MCA / M.Sc. / M.A. / M.Com.</p>
                             </div>
                         </div>,
                         <div className="flex flex-col gap-4">
                             <p><strong>Professional Courses</strong></p>
-                            <div className="flex items-center gap-4">
+                            <div className="flex md:flex-row flex-col items-start md:items-center gap-4 max-w-full md:max-w-[810px] justify-between">
                                 <p>→ CA / ICWA / CFA</p>
                                 <p>→ Courses conducted by reputable institutions like IIMs, IITs, IISc, NITs, XLRI, ISB, etc. </p>
                             </div>
                         </div>,
                     ].map((text, index) => (
                         <div key={index} className="flex items-start justify-start gap-4 font-light">
-                            <CheckCircleIcon className="text-[#0066FF] mt-0.5 w-5 h-5" />
-                            <p className="md:text-sm text-xs">{text}</p>
+                            <CheckCircleIcon className="text-[#0066FF]  w-5 h-5" />
+                            <p className="md:text-sm text-xs w-full">{text}</p>
                         </div>
                     ))}
                 </div>
@@ -52,14 +52,14 @@ const CourseEligible = () => {
                     {[
                         <div className="flex flex-col gap-4">
                             <p><strong>Graduate and Postgraduate Degrees </strong></p>
-                            <div className="flex items-center gap-4">
+                            <div className="flex md:flex-row flex-col items-start md:items-center gap-4 md:max-w-full xl:pr-20 pr-0 justify-between">
                                 <p>→ STEM (Science, Technology, Engineering, Math)</p>
                                 <p>→ Medicine / Pharmacy / Nursing</p>
                                 <p>→ Management (MBA)</p>
                                 <p>→ Law / Economics / Finance</p>
                                 <p>→ Social Sciences</p>
                             </div>
-                            <div className="flex items-center gap-4">
+                            <div className="flex items-center flex-wrap justify-between w-full gap-4 pr-6">
                                 <p>→ Fine Arts</p>
                                 <p>→ Doctoral Courses (Ph.D.)</p>
                                 <p>→ Professional and Technical Diploma / Certificate Courses</p>
@@ -70,8 +70,8 @@ const CourseEligible = () => {
 
                     ].map((text, index) => (
                         <div key={index} className="flex items-start justify-start gap-4 font-light">
-                            <CheckCircleIcon className="text-[#0066FF] mt-0.5 w-5 h-5" />
-                            <p className="md:text-sm text-xs">{text}</p>
+                            <CheckCircleIcon className="text-[#0066FF]  w-5 h-5" />
+                            <p className="md:text-sm text-xs w-full">{text}</p>
                         </div>
                     ))}
                 </div>

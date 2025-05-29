@@ -48,7 +48,7 @@ const Choose: React.FC<ChooseProps> = ({ cardData, heading, paragraph, highlight
       <p className='md:text-sm text-xs  pt-8 px-4 md:px-10 lg:px-20 font-light py-6'>{paragraph}</p>
 
       {/* Adjust the grid layout based on screen size */}
-      <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12  cursor-default '>
+      <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12  cursor-default mt-6'>
         {cardData.map((card, index) => (
           <div
             key={index}

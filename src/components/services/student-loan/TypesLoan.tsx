@@ -52,16 +52,16 @@ const TypesLoan = () => {
 
   return (
     <div>
-      <div className='flex flex-col justify-center items-center pt-8 px-4'>
-        <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center'>
+      <div className='flex flex-col justify-center items-center pt-16 px-4'>
+        <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] font-bold text-center'>
           Types of <span className='text-gradient'> Student Loan</span>
         </h2>
-        <p className='md:px-10 md:text-sm text-xs px-4 py-3'>
+        <p className='lg:px-20 md:px-10 md:text-sm text-xs px-4 py-6 text-left w-full'>
           There are two types of loans that you can choose to finance your education. Let's understand these:
         </p>
 
         {/* Cards instead of table */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8 w-full px-4 lg:px-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6 w-full px-4 lg:px-20">
           {tableData.map((item, index) => (
             <div
               key={index}
@@ -88,13 +88,13 @@ const TypesLoan = () => {
       </div>
 
       <div className='mt-16 flex flex-col justify-center items-center px-4'>
-        <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center'>
+        <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] font-bold text-center'>
           Secured Vs Unsecured <span className='text-gradient'> Education Loan</span>
         </h2>
-        <p className='lg:px-20 md:px-10 md:text-sm text-xs px-4 py-3'>
+        <p className='lg:px-20 md:px-10 md:text-sm text-xs px-4 py-6 w-full text-left'>
           Now, let's understand the major differences between these.
         </p>
-        <div className="overflow-auto w-full px-4 lg:px-20 mt-10">
+        <div className="overflow-auto w-full px-4 lg:px-20 mt-6">
           <TableContainer component={Paper}>
             <Table sx={{ minWidth: 650, border: '1px solid black' }} aria-label="loan comparison table">
               <TableHead>

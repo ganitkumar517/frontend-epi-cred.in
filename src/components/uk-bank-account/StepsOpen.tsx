@@ -45,14 +45,14 @@ export default function StepsOpen() {
     return (
         // <div className='flex flex-col justify-center items-center mt-16'>
         <div className="mt-8">
-            <div className="px-4 xl:px-16 py-5 md:px-10 lg:px-20 text-justify">
-            
-            <StepGuide
-                heading="Steps To Open A"
-                highlight="UK Bank Account"
-                description1="Opening a personal bank account in the UK is complex. You will have to take care of everything from documentation to verification and post-arrival formalities. That is why we have joined hands with ICICI UK to make the entire process easy. The bank provides HomeVantage Current Account that is specially made for Indian students who are going to study abroad."
-                description2="This is how to open your UK student bank account with us:"
-                cardData={cardData} />
+            <div className="px-4  py-5 md:px-10 lg:px-20 text-justify">
+
+                <StepGuide
+                    heading="Steps To Open A"
+                    highlight="UK Bank Account"
+                    description1="Opening a personal bank account in the UK is complex. You will have to take care of everything from documentation to verification and post-arrival formalities. That is why we have joined hands with ICICI UK to make the entire process easy. The bank provides HomeVantage Current Account that is specially made for Indian students who are going to study abroad."
+                    description2="This is how to open your UK student bank account with us:"
+                    cardData={cardData} />
             </div>
         </div>
     )

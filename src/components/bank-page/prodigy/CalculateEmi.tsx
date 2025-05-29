@@ -60,7 +60,7 @@ const CalculateEmi = () => {
     );
 
     const mobileCarouselCard = (item: typeof cardData[0]) => (
-        <div key={item.id} className='overflow-hidden w-full flex justify-center items-center pt-20'>
+        <div key={item.id} className='overflow-hidden w-full flex justify-center items-center pt-12'>
             <div className='relative bg-white w-[275px] h-[300px] md:w-[350px] md:h-[300px] lg:w-[400px] lg:h-[350px]'>
                 <div className={`rounded-[32px] border ${item.id % 2 === 0 ? "border-[#4479CE]" : "border-[#DA00FF]"} w-full h-full flex justify-between items-center flex-col text-center pt-28 pb-6`}>
                     <div className='flex flex-col gap-4 sm:gap-6'>
@@ -85,12 +85,12 @@ const CalculateEmi = () => {
     );
 
     return (
-        <div className='flex flex-col justify-center items-center mt-8'>
-            <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center'>
+        <div className='flex flex-col justify-center items-center mt-12'>
+            <h2 className='md:text-xl lg:text-2xl text-base  font-bold text-center'>
                 How Do You Calculate EMI for Your
                 <span className='text-gradient'>Prodigy Education Loan? </span>
             </h2>
-            <p className='text-[#3A3A3A] text-justify  md:text-sm text-xs lg:px-20 md:px-10 px-4 font-light'>
+            <p className='text-justify  md:text-sm text-xs lg:px-20 md:px-10 px-4 font-light py-6'>
                 Do you want to know what you will have to pay every month for your Prodigy Finance education loan? Don't fret. We've got you covered! Just use our simple Loan EMI Calculator to get a good estimate of your monthly outgo. If you're sealing your budget or simply want to know the numbers, our calculator will provide you with the answer in seconds. Loan EMI Calculator
             </p>
 

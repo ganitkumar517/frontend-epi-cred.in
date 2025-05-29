@@ -11,8 +11,8 @@ const Documentation = () => {
         Documentation Checklist for   <span className='text-gradient'>InCred Student Loans  </span>
       </h2>
 
-      <div className="flex flex-col gap-10  lg:px-20 md:px-10 px-4 mt-10">
-        <p className='md:text-sm text-xs font-light'>You will need to submit a set of documents when applying for InCred Finance education loan. Here is the complete list:  </p>
+      <div className="flex flex-col gap-6  lg:px-20 md:px-10 px-4 ">
+        <p className='md:text-sm text-xs font-light py-6'>You will need to submit a set of documents when applying for InCred Finance education loan. Here is the complete list:  </p>
 
         <div className="grid grid-cols-1   gap-3 rounded-lg border-l-4 border-[#07007D] p-4" style={{ background: 'linear-gradient(90deg, #EDF4FF 0%, #F7FAFF 100%)' }}>
           <p className='md:text-sm text-xs font-normal'>Documents from the Applicant (Student) </p>

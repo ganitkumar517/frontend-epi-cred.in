@@ -26,7 +26,7 @@ const OurServices: React.FC<OurServicesProps> = ({ customCard }) => {
       title: 'Travel Insurance',
       imageSrc: Hidden,
       description: 'Insure your travel journey with Insurance with minimum charges',
-      
+
     },
     {
       title: 'Health Insurance',
@@ -51,14 +51,14 @@ const OurServices: React.FC<OurServicesProps> = ({ customCard }) => {
   };
 
   return (
-    <div className='flex flex-col justify-center items-center pt-16 px-4 md:px-8 py-10'>
+    <div className='flex flex-col justify-center items-center pt-12 px-4 md:px-8 pb-4 '>
       <div className='md:text-xl lg:text-2xl text-base py-4 font-bold text-center'>
         Our <span className='text-gradient'>Services</span>
       </div>
-      <p className='md:text-sm text-xs text-[#3A3A3A] text-center px-6 sm:px-12 md:px-32'>
-        
+      <p className='md:text-sm text-xs  text-center px-6 sm:px-12 md:px-32 py-6'>
+
       </p>
-      <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-10 md:gap-20 py-8 md:py-10'>
+      <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-10 md:gap-20 '>
         {cardData.map((card, index) => (
           <div
             key={index}
@@ -66,10 +66,10 @@ const OurServices: React.FC<OurServicesProps> = ({ customCard }) => {
             className='cursor-pointer flex flex-col justify-center w-full md:w-[232px] h-[271px] border border-[#E6E6E6] p-6 items-center rounded-xl border-grad-hover transition-shadow duration-300 ease-in-out shadow-[0_4px_32px_0px_#D5E3FA] hover:shadow-lg'
           >
             <Image src={card.imageSrc} alt={card.title} width={50} height={50} />
-            <p className='md:text-sm text-xs text-[#0d00a1] text-center py-3 font-semibold'>
+            <p className='md:text-sm text-xs  text-center py-3 font-semibold'>
               {card.title}
             </p>
-            <p className='md:text-sm text-xs text-justify text-gray-600 py-2'>
+            <p className='md:text-sm text-xs text-justify text-[#505050] py-2'>
               {card.description}
             </p>
           </div>

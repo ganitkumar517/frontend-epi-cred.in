@@ -36,18 +36,18 @@ interface FormValues {
 
 const page = () => {
   const [applyService, { isLoading }] = useApplyServicesMutation();
-   const router = useRouter();
-    const [isDialogOpen, setIsDialogOpen] = useState(false);
-  
-    const handleFormClose = () => {
-      setIsDialogOpen(false);
-    };
+  const router = useRouter();
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+  const handleFormClose = () => {
+    setIsDialogOpen(false);
+  };
 
   const handleSubmitToggle = (values: FormValues) => {
     applyService({ ...values, service: 'domestic-education-loan', number: values.countryCode + values.number })
       .unwrap()
       .then(res => {
-      
+
         toast.success('Domestic Education Loan service apply successfully!', {
           style: {
             marginTop: '80px'
@@ -67,47 +67,47 @@ const page = () => {
     <div>
       <Nav>
         <div className='home-page'>
-        <ServiceBanner
-       title=" EDUCATION LOAN IN INDIA"
-       listItems={[
-         "Low Interest Rates",
-         "Quick Approval Process",
-         "Flexible Repayment Options",
-         "Covers Different Options",
-       ]}
-       button1Text="Check Eligibility"
-       button2Text="Apply Now"
-       rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
-        absoluteImageClassName="xl:w-[650px] xl:h-[350px] lg:w-[400px] lg:h-[300px] w-[200px] h-[150px] "
-       rightImageSrc="/refer-earn/banner-pic.png"
-       absoluteImageSrc="/refer-earn/dpmestic.png"
-       absoluteImageWidth = {700}
-       absoluteImageHeight = {500}
-      onButton1Click={() => router.push('/education-loan-eligibility-checker')}
-        onButton2Click={() => setIsDialogOpen(true)}
-    />
+          <ServiceBanner
+            title=" Education Loan In India"
+            listItems={[
+              "Low Interest Rates",
+              "Quick Approval Process",
+              "Flexible Repayment Options",
+              "Covers Different Options",
+            ]}
+            button1Text="Check Eligibility"
+            button2Text="Apply Now"
+            rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
+            absoluteImageClassName="xl:w-[650px] xl:h-[350px] lg:w-[400px] lg:h-[300px] w-[200px] h-[150px] "
+            rightImageSrc="/refer-earn/banner-pic.png"
+            absoluteImageSrc="/refer-earn/dpmestic.png"
+            absoluteImageWidth={700}
+            absoluteImageHeight={500}
+            onButton1Click={() => router.push('/education-loan-eligibility-checker')}
+            onButton2Click={() => setIsDialogOpen(true)}
+          />
 
-<ClaimFormDialog
-        isShow={isDialogOpen}
-        onClose={handleFormClose}
-        prize="domestic-education-loan"
-        onClickName="domestic-education-loan"
-        leadBySource={
-          typeof window !== 'undefined' ? window.location.href : 'fallback-url'
-        }
-      />
+          <ClaimFormDialog
+            isShow={isDialogOpen}
+            onClose={handleFormClose}
+            prize="domestic-education-loan"
+            onClickName="domestic-education-loan"
+            leadBySource={
+              typeof window !== 'undefined' ? window.location.href : 'fallback-url'
+            }
+          />
           <History
             heading="  "
             highlight=""
             description1=""
             description2="The cost of education is increasing rapidly, and if you want to pursue higher education, you will have to spend a lot. This is why most of the students take education loans to ease the burden. Most aspiring students in India take out loans to fulfill their academic ambitions. If you are also an aspiring student looking to take a loan in India, there are many things that need to be considered. In this blog, I am going to talk about everything you need to know about taking an education loan in India.   "
           />
-          <NeedLoan/>
-          <ExpensesCover/>
-          <TypeLoan/>
-          <ComparisonLoan/>
-          <StudentLoanIndia/>
-          <DocumentStudent/>
+          <NeedLoan />
+          <ExpensesCover />
+          <TypeLoan />
+          <ComparisonLoan />
+          <StudentLoanIndia />
+          <DocumentStudent />
 
           <History
             heading=" Who Is A   "
@@ -115,15 +115,15 @@ const page = () => {
             description1=""
             description2="Let’s break this down in simple words. A co-applicant, in the context of an education loan, is an individual who signs the loan document along with the main borrower, most commonly the student. He or she is responsible jointly for loan repayment and is bound legally to repay the loan in case the main borrower defaults."
           />
-          <ImportantTerm/>
-          <BestEducationLoan/>
+          <ImportantTerm />
+          <BestEducationLoan />
           <WhyChooseDomestic />
-          <BankLenders/>
-          <OurServices/>
-          <CountryCard/>
+          <BankLenders />
+          <OurServices />
+          <CountryCard />
           <ReadyApply />
-          <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Domestic!" isLoading={isLoading} />
-          <FaqPage/>
+          {/* <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Domestic Education Loan!" isLoading={isLoading} /> */}
+          <FaqPage />
         </div>
         <Footer />
       </Nav>

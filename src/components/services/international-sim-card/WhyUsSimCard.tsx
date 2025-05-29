@@ -48,7 +48,7 @@ const WhyUsSimCard = () => {
         paragraph=""
         cardData={cardData}
       />
-      <p className='font-light md:text-sm text-xs lg:px-20 md:px-10 px-4'>You can get your International SIM Card today with EpiCred in just a few simple steps: </p>
+      <p className='font-light md:text-sm text-xs lg:px-20 md:px-10 px-4 py-6'>You can get your International SIM Card today with EpiCred in just a few simple steps: </p>
     </div>
   );
 };

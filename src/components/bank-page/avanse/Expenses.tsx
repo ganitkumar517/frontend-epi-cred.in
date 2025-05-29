@@ -24,13 +24,13 @@ const Expenses = () => {
         },
     ];
     return (
-        <div className='flex flex-col justify-center items-center pt-8 px-4' >
-            <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center'>
+        <div className='flex flex-col justify-center  pt-16 px-4' >
+            <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center'>
                 Expenses Covered Under
                 <span className='text-gradient'> Education Loans</span>
             </h2>
-            <p className='md:text-sm text-xs py-8 px-4 md:px-10 lg:px-20 font-light'>For international students education costs exceed more than just tuition fees. It depends on various other factors like accommodation costs, airfare costs, and many more. With Avanse education loan students can focus more on their education and less on finances. Listed are the expenses covered by the education loan by Avanse</p>
-            <div className=" overflow-auto max-w-[1070px]  px-4 lg:px-20 my-10  w-full">
+            <p className='md:text-sm text-xs py-6 px-4 md:px-10 lg:px-20 font-light'>For international students education costs exceed more than just tuition fees. It depends on various other factors like accommodation costs, airfare costs, and many more. With Avanse education loan students can focus more on their education and less on finances. Listed are the expenses covered by the education loan by Avanse</p>
+            <div className=" overflow-auto max-w-[1070px]  mx-auto my-6  w-full">
                 <TableContainer component={Paper}>
                     <Table sx={{ minWidth: 650 }} aria-label="loan comparison table">
                         <TableHead>
@@ -58,9 +58,9 @@ const Expenses = () => {
                     </Table>
                 </TableContainer>
             </div>
-            <p className='md:text-sm text-sm py-8 px-4 md:px-10 lg:px-20 font-light'>Worried about your future out-of-pocket expenses? First, figure out what those would be. Talk to our financial experts today to understand the finances involved in pursuing your higher education.  </p>
+            <p className='md:text-sm text-sm py-6 px-4 md:px-10 lg:px-20 font-light'>Worried about your future out-of-pocket expenses? First, figure out what those would be. Talk to our financial experts today to understand the finances involved in pursuing your higher education.  </p>
             <button
-                className="shin bg-custom-effect p-2 w-[160px] sm:w-[180px] rounded-lg text-white font-bold hover:scale-105 transition-custom mx-auto"
+                className="shin bg-custom-effect p-2 w-[160px] sm:w-[180px] rounded-lg text-white font-bold hover:scale-105 transition-custom mx-auto mt-6"
             >
                 Talk To Our Expert
             </button>

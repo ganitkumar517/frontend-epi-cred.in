@@ -4,7 +4,7 @@ import SendIcon from '@mui/icons-material/Send';
 
 const CalculateEmi = () => {
     return (
-        <div className="lg:px-20 md:px-10 px-4 mt-10 p text-gray-800">
+        <div className="lg:px-20 md:px-10 px-4 mt-12  text-gray-800">
             <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center'>
                 Calculate your EMI with <span className='text-gradient'>Auxilo Loan Calculator</span>
             </h2>
@@ -34,14 +34,14 @@ const CalculateEmi = () => {
             </p>
 
             <ToolService />
-            <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center mt-16'>
+            <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center mt-12'>
                 <span className='text-gradient'>Auxilo Education Loan </span>  Repayment Terms
             </h2>
-            <p className="md:text-base text-sm font-light my-12">
+            <p className="md:text-sm text-xs font-light my-6">
                 Read here to know about Auxilo Finserv’s Education Loan Repayment policy:
             </p>
             <div className="grid grid-cols-1  gap-3 rounded-lg border-l-4 border-[#07007D] p-4" style={{ background: 'linear-gradient(90deg, #EDF4FF 0%, #F7FAFF 100%)' }}>
-                <p className='text-xl font-normal'>Repayment Tenure</p>
+                <p className='md:text-base text-sm font-normal'>Repayment Tenure</p>
                 {[
                     "Auxilo offers a repayment tenure of up to 12 years. Students choosing a shorter repayment ternure can save thousands on interest throughout the years. Although their monthly EMI payments are typically higher. Students with a longer repayment tenure can benefit from a lower monthly EMI while also managing other bills. Though a longer repayment tenure means a higher interest rate.",
                     "Auxilo also offers students a grace period of 6-12 months after they graduate. During this period students can get settled into their careers.",

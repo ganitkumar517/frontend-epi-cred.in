@@ -8,27 +8,27 @@ import 'react-alice-carousel/lib/alice-carousel.css';
 
 const TypeProvider = () => {
 
-    const cardData = [
-        {
-            title: 'Public Sector Bank',
-            imageSrc: Consultation, 
-            description: 'Public Sector Bank are government- owned institution that provide education loans at relatively lower interest rates compared to private banks.',
-            backgroundColor: '#CBE8FF',
-        },
-        {
-            title: 'Private Sector Bank',
-            imageSrc: Documentation, 
-            description: 'Private Banks in India are commercial banks that operate for profit and offer a variety of financial services, including education loans.',
-            backgroundColor: '#DEFFD3',
-        },
-        {
-            title: 'NBFC',
-            imageSrc: Application, 
-            description: 'NBFCs are financial entities that offer lending services without being classified as banks. They provide more flexible terms than traditional banks, making education loans accessible to a broader range of students. ',
-            backgroundColor: '#F0F5CC',
-        },
-        ]
- 
+  const cardData = [
+    {
+      title: 'Public Sector Bank',
+      imageSrc: Consultation,
+      description: 'Public Sector Bank are government- owned institution that provide education loans at relatively lower interest rates compared to private banks.',
+      backgroundColor: '#CBE8FF',
+    },
+    {
+      title: 'Private Sector Bank',
+      imageSrc: Documentation,
+      description: 'Private Banks in India are commercial banks that operate for profit and offer a variety of financial services, including education loans.',
+      backgroundColor: '#DEFFD3',
+    },
+    {
+      title: 'NBFC',
+      imageSrc: Application,
+      description: 'NBFCs are financial entities that offer lending services without being classified as banks. They provide more flexible terms than traditional banks, making education loans accessible to a broader range of students. ',
+      backgroundColor: '#F0F5CC',
+    },
+  ]
+
 
 
   const renderCard = (card: any, index: number) => (
@@ -68,13 +68,13 @@ const TypeProvider = () => {
     </div>
   ));
   return (
-    <div className='flex flex-col justify-center items-center pt-8 '>
-      <h2 className='md:text-xl lg:text-2xl text-base  text-[#3A3A3A] py-4 font-bold text-center'>
-        Types of 
+    <div className='flex flex-col justify-center items-center pt-16 '>
+      <h2 className='md:text-xl lg:text-2xl text-base  text-[#3A3A3A] font-bold text-center'>
+        Types of
         <span className='text-gradient'> Education Loan Providers</span>
       </h2>
-      <p className='text-[#3A3A3A]  text-justify py-2 lg:px-20 md:px-10 md:text-sm text-xs px-4'>You will have three primary options to fund your education, whether abroad or in India. All three types of institutions provide education loans with different terms and conditions. Below is a visual introduction to the loan providers, which you may select from: </p>
-      <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-20 py-10 cursor-default'>
+      <p className='text-[#3A3A3A]  text-justify lg:px-20 md:px-10 md:text-sm text-xs px-4 py-6'>You will have three primary options to fund your education, whether abroad or in India. All three types of institutions provide education loans with different terms and conditions. Below is a visual introduction to the loan providers, which you may select from: </p>
+      <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-20 py-6 cursor-default'>
         {cardData.map((card, index) => (
           <div
             key={index}

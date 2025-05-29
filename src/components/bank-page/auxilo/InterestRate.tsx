@@ -32,12 +32,12 @@ const InterestRate = () => {
     ];
 
     return (
-        <div className='flex flex-col justify-center items-center gap-8 mt-10'>
-            <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center'>
+        <div className='flex flex-col justify-center items-center gap-6 mt-12'>
+            <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center'>
                 Interest Rate for
                 <span className='text-gradient'>  Auxilo Education Loan</span>
             </h2>
-            <div className="overflow-auto w-full px-4 lg:px-20 max-w-[950px]">
+            <div className="overflow-auto w-full mx-auto max-w-[950px]">
                 <TableContainer component={Paper}>
                     <Table sx={{ minWidth: 650 }} aria-label="loan comparison table">
                         <TableHead>
@@ -66,10 +66,10 @@ const InterestRate = () => {
                     </Table>
                 </TableContainer>
             </div>
-            <div className="flex flex-col gap-10 lg:px-20 md:px-10 px-4 mt-10 w-full">
+            <div className="flex flex-col gap-10 lg:px-20 md:px-10 px-4 mt-12 w-full">
                 <p className='md:text-sm text-xs font-light text-justify'>The Spread is dependent on the borrower’s profile. Let us look at the factors that can affect it:</p>
 
-                <div className="grid grid-cols-1  md:gap-5 gap-5">
+                <div className="grid grid-cols-1   gap-5">
                     {[
                         "Your academic profile",
                         "Ranking of the university where you want to study ",

@@ -4,7 +4,7 @@ import SendIcon from '@mui/icons-material/Send';
 
 const EducationLoanManualEMI = () => {
   return (
-    <div className="lg:px-20 md:px-10 px-4 mt-10 p text-gray-800">
+    <div className="lg:px-20 md:px-10 px-4 mt-12 p text-gray-800">
       <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center'>
         How to Calculate EMI for Your     <span className='text-gradient'>InCred Education Loan?</span>
       </h2>
@@ -15,12 +15,12 @@ const EducationLoanManualEMI = () => {
       <p className="mb-6 md:text-sm text-xs font-light">
         What the letters mean:
         <br />
-        <strong className="inline-block mr-2 py-2">P= Loan amount</strong>(how much you borrow)
+        <strong className="inline-block mr-2 py-1">P= Loan amount</strong>(how much you borrow)
         <br />
-        <strong className='inline-block py-3'>R= Monthly interest rate </strong>        (Yearly interest rate ÷ 12 ÷ 100)
+        <strong className='inline-block py-1'>R= Monthly interest rate </strong>        (Yearly interest rate ÷ 12 ÷ 100)
 
         <br />
-        <strong className='inline-block py-3'>N= Number of months </strong>  (Loan tenure in months)
+        <strong className='inline-block py-1'>N= Number of months </strong>  (Loan tenure in months)
       </p>
 
       <p className="mb-4 md:text-sm text-xs font-light">
@@ -54,7 +54,7 @@ const EducationLoanManualEMI = () => {
         <h3 className="text-base font-semibold mb-2">Step 2: Convert loan term to months</h3>
         <div className='flex gap-1'>
           <SendIcon className="text-[#660038] w-5 h-5" />
-          <p className='pl-5'>
+          <p className='pl-5 md:text-sm text-xs'>
             10 years × 12 = 120 months <br />
             So, N = 120
           </p>
@@ -87,11 +87,11 @@ const EducationLoanManualEMI = () => {
         <p>You can also use our EMI calculator to save time.</p>
       </div>
       <ToolService />
-      <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center mt-16'>
+      <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center mt-12'>
         Repayment Terms of
         <span className='text-gradient'> InCred Education Loans</span>
       </h2>
-      <p className="md:text-base text-sm font-light my-12">
+      <p className="md:text-sm text-xs font-light my-6">
         InCred Finance provides flexible terms for repayment of the education loan, depending upon the financial requirement of the students. The complete information of the repayment terms of InCred's education loan is as below:
       </p>
       <div className="grid grid-cols-1  gap-3 rounded-lg border-l-4 border-[#07007D] p-4" style={{ background: 'linear-gradient(90deg, #EDF4FF 0%, #F7FAFF 100%)' }}>

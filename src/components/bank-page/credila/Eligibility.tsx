@@ -51,12 +51,12 @@ const EligibilityCredila = () => {
     ];
 
     return (
-        <div className='flex flex-col gap-10 lg:text-xl mxs:text-base text-sm lg:px-20 md:px-10 px-4  font-light'>
+        <div className='flex flex-col  lg:text-xl mxs:text-base text-sm lg:px-20 md:px-10 px-4 mt-12  font-light'>
             <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center'>
                 Eligibility Requirements for Securing
                 <span className='text-gradient'> an Credila Education Loan</span>
             </h2>
-            <p className='text-[#3A3A3A] text-justify py-2 md:text-sm text-xs  font-light'>
+            <p className=' text-justify py-6 md:text-sm text-xs  font-light'>
                 Here are the basic general eligibility criteria you will need to fulfill to get an Education Loan from Credila:
             </p>
             <div className="grid grid-cols-1  md:gap-5 gap-5">
@@ -75,11 +75,11 @@ const EligibilityCredila = () => {
             </div>
 
 
-            <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center'>
+            <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center mt-12'>
                 Documentation Checklist for
                 <span className='text-gradient'> Credila Student Loans</span>
             </h2>
-            <p className='text-[#3A3A3A] text-justify py-2 md:text-sm text-xs lg:px-20 md:px-10 px-4 font-light'>
+            <p className=' text-justify py-6 md:text-sm text-xs  font-light'>
                 To apply for an education loan, you will need to provide a comprehensive set of documents. Below, we have created a complete list of documents that you will require to apply for Credila education loan:</p>
             <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center'>
                 Applicant's
@@ -118,7 +118,7 @@ const EligibilityCredila = () => {
             </div>
 
             {/* Co-Applicant's Documents Section */}
-            <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center'>
+            <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center mt-6'>
                 Co-Applicant's
                 <span className='text-gradient'> Documents</span>
             </h2>

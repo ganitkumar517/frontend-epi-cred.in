@@ -3,12 +3,12 @@ import React from 'react'
 const CalculateEmi = () => {
   return (
     <div className="flex flex-col justify-center items-center px-4">
-      <h2 className="md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center mt-10">
+      <h2 className="md:text-xl lg:text-2xl text-base font-bold text-center mt-16">
         Calculate your payments with <span className="text-gradient">EpiCred’s EMI calculator </span>
       </h2>
 
       <div className="space-y-4 lg:px-20 md:px-10 md:text-sm text-sm px-4  text-center w-[320px] mxs:w-full  ">
-        <p className='text-justify'>
+        <p className='text-justify py-6'>
           Before applying for an education loan, students should calculate an estimated amount of their monthly payments. They can simplify their financial planning and can be better prepared
         </p>
         <p className='text-justify'>

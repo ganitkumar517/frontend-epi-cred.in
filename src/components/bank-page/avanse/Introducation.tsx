@@ -80,6 +80,11 @@ const Introducation = () => {
                         </TableBody>
                     </Table>
                 </TableContainer>
+                <style>{`
+        .MuiTableCell-root {
+          font-family: Sarabun, sans-serif !important;
+        }
+      `}</style>
 
             </div>
 

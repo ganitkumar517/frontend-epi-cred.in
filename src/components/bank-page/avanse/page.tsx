@@ -32,7 +32,10 @@ const page = () => {
           serviceCharge="Free of cost"
           marginMoney="Nill"
         />
-        <Introducation />
+        <div className='px-4'>
+          <Introducation />
+        </div>
+
         <Types />
         <InterestCard />
         <Expenses />

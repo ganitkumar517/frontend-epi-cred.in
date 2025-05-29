@@ -73,7 +73,7 @@ const renderCard = (card: typeof simCards[number]) => (
       {card.features.map((feature, i) => (
         <li key={i} className="flex items-start gap-3">
           <SendIcon className="text-[#1F3F77] mt-1" fontSize="small" />
-          <p className="text-sm" dangerouslySetInnerHTML={{ __html: feature }} />
+          <p className="text-sm text-[#505050]" dangerouslySetInnerHTML={{ __html: feature }} />
         </li>
       ))}
     </ul>
@@ -88,7 +88,7 @@ const responsive = {
 
 const SimCardComparison = () => {
   return (
-    <div className="py-10 px-4 md:px-10 bg-white">
+    <div className="pt-12 px-4 md:px-10 lg:px-20 bg-white">
       <h2 className="text-center lg:text-2xl md:text-xl text-base font-semibold mb-10">
         Comparison Of{' '}
         <span className="text-gradient bg-gradient-to-r from-[#7B61FF] to-[#FF4EAE] text-transparent bg-clip-text">
@@ -97,7 +97,7 @@ const SimCardComparison = () => {
       </h2>
 
       {/* Grid view for desktop */}
-      <div className=" grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className=" grid grid-cols-1 md:grid-cols-3 gap-6 py-6">
         {simCards.map((card) => renderCard(card))}
       </div>
     </div>

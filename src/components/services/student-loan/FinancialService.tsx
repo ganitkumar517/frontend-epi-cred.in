@@ -86,7 +86,7 @@ const FinancialService = () => {
 
   return (
     <div className='flex flex-col justify-center items-center'>
-      <h2 className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center mt-10'>
+      <h2 className='md:text-3xl text-2xl text-[#3A3A3A]  font-bold text-center mt-16 mb-10'>
         Our Financial <span className='text-gradient'>Services</span>
       </h2>
 

@@ -21,13 +21,13 @@ const EligibilityCriteria = () => {
 
     ];
     return (
-        <div className='flex flex-col justify-center items-center pt-8 px-4' >
-            <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center'>
+        <div className='flex flex-col justify-center  pt-16 px-4' >
+            <h2 className='md:text-xl lg:text-2xl text-base  font-bold text-center'>
                 Eligibility criteria for
                 <span className='text-gradient'> Avanse Financial Services</span>
             </h2>
-            <p className=' md:text-sm text-xs py-8 px-4 md:px-10 lg:px-20 font-light'>Curious whether you qualify for an abroad education loan from Avanse? Read the listed eligibility criteria for both students and co-borrowers.</p>
-            <div className=" overflow-auto max-w-[1070px]  px-4 lg:px-20 mt-6  w-full">
+            <p className=' md:text-sm text-xs  px-4 md:px-10 lg:px-20 font-light py-6'>Curious whether you qualify for an abroad education loan from Avanse? Read the listed eligibility criteria for both students and co-borrowers.</p>
+            <div className=" overflow-auto max-w-[1070px]  mx-auto mt-6  w-full">
                 <TableContainer component={Paper}>
                     <Table sx={{ minWidth: 650 }} aria-label="loan comparison table">
                         <TableHead>

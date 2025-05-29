@@ -56,86 +56,86 @@ const StudyAbroadTabs = () => {
   }, []);
 
   return (
-    <div className='border-gradient'>
+    <div className='border-gradient !rounded-xl overflow-hidden'>
 
-<Box
-  ref={containerRef}
-  sx={{
-    height: '700px',
-    overflowY: 'auto',
-    display: 'flex',
-    flexDirection: 'column',
-    position: 'relative',
-    bgcolor: '#f5f5f5',
-  }}
->
-  <Paper
-    elevation={3}
-    sx={{
-      position: 'sticky',
-      overflowY: 'scroll',
-      top: 0,
-      zIndex: 1000,
-      bgcolor: '#ffffff',
-      width: '100%',
-    }}
-  >
-    <Tabs
-  value={value}
-  onChange={handleChange}
-  variant="scrollable"
-  scrollButtons="auto"
-  allowScrollButtonsMobile
-  sx={{
-    overflowX: 'auto',
-    '.MuiTabs-scroller': {
-      overflowY: 'hidden',
-    },
-    '.MuiTab-root': {
-      color: '#000000',
-      whiteSpace: 'nowrap',
-      fontWeight: 'bold',
-      mx: { xs: 1, md: 0 },
-      px: { xs: 1, md: 0 },
-      py: { xs: 0.5, md: 1 },
-      fontSize: { xs: '0.75rem', md: '1rem' },
-      textTransform: 'none',
-      minHeight: '48px',
-      flex: { xs: '0 0 auto', md: 1 }, // make tabs equal width on md+
-      textAlign: 'center',
-    },
-    '.Mui-selected': {
-      color: '#000000 !important',
-    },
-  }}
->
-  <Tab label="Why Choose EpiCred?" />
-  <Tab label="Eligibility and Requirements" />
-  <Tab label="Loan Schemes and Lenders" />
-</Tabs>
+      <Box
+        ref={containerRef}
+        sx={{
+          height: '700px',
+          overflowY: 'auto',
+          display: 'flex',
+          flexDirection: 'column',
+          position: 'relative',
+          bgcolor: '#f5f5f5',
+        }}
+      >
+        <Paper
+          elevation={3}
+          sx={{
+            position: 'sticky',
+            overflowY: 'scroll',
+            top: 0,
+            zIndex: 1000,
+            bgcolor: '#ffffff',
+            width: '100%',
+          }}
+        >
+          <Tabs
+            value={value}
+            onChange={handleChange}
+            variant="scrollable"
+            scrollButtons="auto"
+            allowScrollButtonsMobile
+            sx={{
+              overflowX: 'auto',
+              '.MuiTabs-scroller': {
+                overflowY: 'hidden',
+              },
+              '.MuiTab-root': {
+                color: '#000000',
+                whiteSpace: 'nowrap',
+                fontWeight: 'bold',
+                mx: { xs: 1, md: 0 },
+                px: { xs: 1, md: 0 },
+                py: { xs: 0.5, md: 1 },
+                fontSize: { xs: '0.75rem', md: '1rem' },
+                textTransform: 'none',
+                minHeight: '48px',
+                flex: { xs: '0 0 auto', md: 1 }, // make tabs equal width on md+
+                textAlign: 'center',
+              },
+              '.Mui-selected': {
+                color: '#000000 !important',
+              },
+            }}
+          >
+            <Tab label="Why Choose EpiCred?" />
+            <Tab label="Eligibility and Requirements" />
+            <Tab label="Loan Schemes and Lenders" />
+          </Tabs>
 
 
-  </Paper>
+        </Paper>
 
-  {/* Scrollable Content */}
-  <Box
-    sx={{
-      flex: 1,
-      overflowY: 'auto',
-      bgcolor: '#f5f5f5',
-    }}
-  >
-    <Box ref={chooseLoanRef} sx={{ minHeight: '100%', p: 3 }}>
-      <ChooseLoanAbroad />
-    </Box>
-    <Box ref={eligibilityRef} sx={{ minHeight: '100%', p: 3 }}>
-      <Eligibility />
-    </Box>
-    <Box ref={educationLoanRef} sx={{ minHeight: '100%', p: 3 }}>
-      <EducationLoanComponent />
-    </Box>
-  </Box>
-</Box>
+        {/* Scrollable Content */}
+        <Box
+          sx={{
+            flex: 1,
+            overflowY: 'auto',
+            bgcolor: '#f5f5f5',
+          }}
+        >
+          <Box ref={chooseLoanRef} sx={{ minHeight: '100%', p: 3 }}>
+            <ChooseLoanAbroad />
+          </Box>
+          <Box ref={eligibilityRef} sx={{ minHeight: '100%', p: 3 }}>
+            <Eligibility />
+          </Box>
+          <Box ref={educationLoanRef} sx={{ minHeight: '100%', p: 3 }}>
+            <EducationLoanComponent />
+          </Box>
+        </Box>
+      </Box>
 
     </div>
   );

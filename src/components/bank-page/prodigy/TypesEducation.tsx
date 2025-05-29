@@ -4,11 +4,11 @@ import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 const TypesEducation = () => {
     return (
         <div>
-            <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center mt-16'>
+            <h2 className='md:text-xl lg:text-2xl text-base  font-bold text-center mt-12'>
                 Types of Education Loans
                 <span className='text-gradient'> Offered by Prodigy Finance</span>
             </h2>
-            <p className='text-[#3A3A3A] text-justify  md:text-sm text-xs lg:px-20 md:px-10 px-4 font-light py-9'>
+            <p className=' text-justify  md:text-sm text-xs lg:px-20 md:px-10 px-4 font-light py-6'>
                 Prodigy Finance typically has two options for education loans. They are as follows:
             </p>
             <div className='lg:px-20 md:px-10 px-4'>
@@ -27,7 +27,7 @@ const TypesEducation = () => {
                         ))}
                     </div>
                 </div>
-                <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6 mt-9 '>
+                <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6 mt-6 '>
                     <p className='md:text-base text-xs font-bold py-4'>Co-signer Loans (For Indian Residents)</p>
                     <div className="grid grid-cols-1  gap-4">
                         {[

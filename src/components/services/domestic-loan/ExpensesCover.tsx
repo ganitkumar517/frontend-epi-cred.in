@@ -56,8 +56,8 @@ const ExpensesCover = () => {
             className='flex flex-col justify-center w-full max-w-xs h-[390px] border border-[#E6E6E6] p-6 items-center rounded-xl mx-auto'
         >
             <Image src={card.imageSrc} alt="" width={100} height={100} className='py-3' />
-            <h3 className='text-xl text-[#3A3A3A] text-center py-2 font-semibold'>{card.title}</h3>
-            <p className='text-base text-[#3A3A3A] pt-3 text-center h-[200px]'>{card.description}</p>
+            <h3 className='text-xl  text-center py-2 font-semibold'>{card.title}</h3>
+            <p className='text-base  pt-3 text-center h-[200px]'>{card.description}</p>
         </div>
     )
     const responsive = {
@@ -73,10 +73,10 @@ const ExpensesCover = () => {
     ));
 
     return (
-        <div className='flex flex-col justify-center items-center pt-8 px-4'>
-            <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center'>Expenses Covered In A  <span className='text-gradient'> Student Loan In India</span> </h2>
-            <p className='md:text-sm text-xs py-8 px-4 md:px-12 lg:px-20  font-light'>Below is a list of the major expenses that are generally financed by an education loan: </p>
-            <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-12 py-10'>
+        <div className='flex flex-col justify-center  pt-12 '>
+            <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center'>Expenses Covered In A  <span className='text-gradient'> Student Loan In India</span> </h2>
+            <p className='md:text-sm text-xs py-6 px-4 md:px-10 lg:px-20  font-light'>Below is a list of the major expenses that are generally financed by an education loan: </p>
+            <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-12 max-w-[950px] mx-auto py-6'>
                 {cardData.map((card, index) => (
                     <div
                         key={index}
@@ -84,8 +84,8 @@ const ExpensesCover = () => {
                         className='flex flex-col justify-center w-full md:w-[232px] h-[270px] border border-[#E6E6E6] p-6 items-center rounded-xl mx-auto'
                     >
                         <Image src={card.imageSrc} alt="" width={50} height={50} className='py-3' />
-                        <p className='md:text-sm text-xs text-[#3A3A3A] text-center py-2 font-semibold'>{card.title}</p>
-                        <p className='md:text-sm text-xs text-[#3A3A3A] pt-3 text-justify '>{card.description}</p>
+                        <p className='md:text-sm text-xs  text-center py-2 font-semibold'>{card.title}</p>
+                        <p className='md:text-sm text-xs text-[#505050]  pt-3 text-justify '>{card.description}</p>
                     </div>
                 ))}
             </div>

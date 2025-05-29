@@ -34,12 +34,12 @@ interface FormValues {
 
 const page = () => {
     const [applyService, { isLoading }] = useApplyServicesMutation();
-     const router = useRouter();
-      const [isDialogOpen, setIsDialogOpen] = useState(false);
-    
-      const handleFormClose = () => {
+    const router = useRouter();
+    const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+    const handleFormClose = () => {
         setIsDialogOpen(false);
-      };
+    };
 
     const handleSubmitToggle = (values: FormValues) => {
         applyService({ ...values, service: 'Gic', number: values.countryCode + values.number })
@@ -65,56 +65,56 @@ const page = () => {
         <div>
             <Nav>
                 <div className='home-page'>
-                     <ServiceBanner
-                                                                title="GIC ACCOUNT"
-                                                                listItems={[
-                                                                  "Fast & Hassle-Free Process",
-                                                                  "Competitive Interest Rates",
-                                                                  "Guaranteed Investment Certificate for Visa",
-                                                                  "Approved by IRCC Canada",
-                                                                ]}
-                                                                button1Text="Check Eligibility"
-                                                                rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
-                                                                 absoluteImageClassName="xl:w-[400px] xl:h-[350px] lg:w-[300px] lg:h-[200px] w-[200px] h-[150px] "
-                                                                button2Text="Apply Now"
-                                                                rightImageSrc="/refer-earn/gic-account.png"
-                                                                absoluteImageSrc="/refer-earn/gic.png"
-                                                                absoluteImageWidth = {400}
-                                                                absoluteImageHeight = {400}
-                                                                onButton1Click={() => router.push('/education-loan-eligibility-checker')}
-                                                                onButton2Click={() => setIsDialogOpen(true)}
-                                                            />
-                                                        
-                                                        <ClaimFormDialog
-                                                                isShow={isDialogOpen}
-                                                                onClose={handleFormClose}
-                                                                prize="GIC Account"
-                                                                onClickName="GIC Account"
-                                                                leadBySource={
-                                                                  typeof window !== 'undefined' ? window.location.href : 'fallback-url'
-                                                                }
-                                                              />
+                    <ServiceBanner
+                        title="GIC Account"
+                        listItems={[
+                            "Fast & Hassle-Free Process",
+                            "Competitive Interest Rates",
+                            "Guaranteed Investment Certificate for Visa",
+                            "Approved by IRCC Canada",
+                        ]}
+                        button1Text="Check Eligibility"
+                        rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
+                        absoluteImageClassName="xl:w-[400px] xl:h-[350px] lg:w-[300px] lg:h-[200px] w-[200px] h-[150px] "
+                        button2Text="Apply Now"
+                        rightImageSrc="/refer-earn/gic-account.png"
+                        absoluteImageSrc="/refer-earn/gic.png"
+                        absoluteImageWidth={400}
+                        absoluteImageHeight={400}
+                        onButton1Click={() => router.push('/education-loan-eligibility-checker')}
+                        onButton2Click={() => setIsDialogOpen(true)}
+                    />
+
+                    <ClaimFormDialog
+                        isShow={isDialogOpen}
+                        onClose={handleFormClose}
+                        prize="GIC Account"
+                        onClickName="GIC Account"
+                        leadBySource={
+                            typeof window !== 'undefined' ? window.location.href : 'fallback-url'
+                        }
+                    />
                     <History
                         heading="What is "
                         highlight="GIC?"
-                        description1="In simple words, a GIC account is a safe investment product from Canadian banks that guarantees you get your initial sum back along with some interest within a certain period. For Indian students, it proves to the Canadian government that they have enough cash to meet their living costs while studying in Canada. "  
+                        description1="In simple words, a GIC account is a safe investment product from Canadian banks that guarantees you get your initial sum back along with some interest within a certain period. For Indian students, it proves to the Canadian government that they have enough cash to meet their living costs while studying in Canada. "
                         description2="From 2025 onward, the students need to deposit CAD 20,635 (approximately INR 12.34 lakhs) into their GIC account. This reflects how the living expenses in Canada have increased."
                     />
-                    <AccountRequired/>
-                    <BenefitsGIC/>
-                    <TypesGic/>
+                    <AccountRequired />
+                    <BenefitsGIC />
+                    <TypesGic />
                     <StepGic />
                     <GicWorking />
-                    <DocumentsGic/>
-                    <TopBanks/>
-                    <ChooseGic/>
-                    <OurServices/>
-                    <BankLenders/>
-                    <CountryCard/>
-                    <ReadyApply/>
-                    <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="GIC (Canada)!" isLoading={isLoading} />
+                    <DocumentsGic />
+                    <TopBanks />
+                    <ChooseGic />
+                    <OurServices />
+                    <BankLenders />
+                    <CountryCard />
+                    <ReadyApply />
+                    {/* <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="GIC (Canada)!" isLoading={isLoading} /> */}
 
-                    <FaqPage/>
+                    <FaqPage />
                 </div>
                 <Footer />
             </Nav>

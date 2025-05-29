@@ -87,21 +87,21 @@ const Documents = () => {
     ];
 
     return (
-        <div className='flex flex-col justify-center items-center gap-8 mt-10'>
-            <div>
-                <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center'>
+        <div className='flex flex-col justify-center items-center mt-12'>
+            <div className='w-full'>
+                <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center'>
                     Essential Documents Required for Applying
                     <span className='text-gradient'>  for Education Loan with Auxilo</span>
                 </h2>
-                <p className='text-[#3A3A3A] text-justify py-2 md:text-sm text-xs lg:px-20 md:px-10 px-4 font-light'>
+                <p className='text-left w-full py-6 md:text-sm text-xs lg:px-20 md:px-10 px-4 font-light'>
                     Applicants and Co-Borrowers for an Auxilo Finserv education loan need to submit the following documents
                 </p>
             </div>
-            <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] pt-4 font-bold text-center'>
+            <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center'>
                 Applicant’s
                 <span className='text-gradient'>  Documents</span>
             </h2>
-            <div className="overflow-auto w-full px-4 lg:px-20 max-w-[780px]">
+            <div className="overflow-auto w-full mx-auto max-w-[780px] pt-6">
                 <TableContainer component={Paper}>
                     <Table aria-label="loan comparison table">
                         <TableHead>
@@ -129,11 +129,11 @@ const Documents = () => {
                     </Table>
                 </TableContainer>
             </div>
-            <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] pt-4 font-bold text-center'>
+            <h2 className='md:text-xl lg:text-2xl text-base pt-6 font-bold text-center'>
                 Co-Applicant’s
                 <span className='text-gradient'>  Documents</span>
             </h2>
-            <div className="overflow-auto w-full px-4 lg:px-20 max-w-[780px]">
+            <div className="overflow-auto w-full mx-auto max-w-[780px] pt-6">
                 <TableContainer component={Paper}>
                     <Table aria-label="loan comparison table">
                         <TableHead>
@@ -161,7 +161,7 @@ const Documents = () => {
                     </Table>
                 </TableContainer>
             </div>
-            <div className='w-full px-4 lg:px-20'>
+            <div className='w-full px-4 lg:px-20 mt-12'>
                 <div className='flex flex-col lg:flex-row justify-between items-center gap-6 lg:gap-0 px-4 md:px-16 bg-[#02347D] text-white rounded-3xl py-8 md:py-10'>
                     <p className='md:text-sm text-xs font-light  max-w-full md:max-w-[600px] text-center md:text-left'>
                         At EpiCred our financial experts will guide you through the entire financial process. Before applying for an education loan, figure out your future expenses for a hassle-free experience.

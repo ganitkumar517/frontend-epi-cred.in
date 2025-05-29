@@ -6,15 +6,15 @@ const MajorBenefits = () => {
 
 
   return (
-    <div className='mt-16'>
+    <div className='mt-12'>
       <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center'>
         Major Benefits of Taking and    <span className='text-gradient'>Education Loan from InCred Finance</span>
       </h2>
 
-      <div className="flex flex-col gap-10 lg:px-20 md:px-10 px-4 mt-10">
+      <div className="flex flex-col  lg:px-20 md:px-10 px-4 py-6">
         <p className='md:text-sm text-xs font-light'>InCred is a popular choice among students when it comes to education loan and there are multiple reasons for it. Here are some main benefits:</p>
 
-        <div className="grid grid-cols-1  gap-6">
+        <div className="grid grid-cols-1  gap-6 py-4">
           {[
             "With InCred finance, you can get up to 100% education loan",
             "An education loan covers your all expenses from tuition fees to travel expenses",

@@ -2,13 +2,13 @@ import React from 'react'
 
 const TipsForex = () => {
     return (
-        <div className='flex flex-col justify-center items-center  lg:px-20 md:px-10 px-4 mt-10'>
-            <h2 className='lg:text-2xl md:text-xl text-base text-[#3A3A3A] py-4 font-bold text-center'>
+        <div className='flex flex-col justify-center items-center  lg:px-20 md:px-10 px-4 mt-12'>
+            <h2 className='lg:text-2xl md:text-xl text-base font-bold text-center'>
                 Tips To Choose The Best
                 <span className='text-gradient'> Forex Card For Students</span>
             </h2>
-            <p className='text-[#3A3A3A]  text-justify py-2  md:text-sm text-xs font-light'>Money is your best buddy when you move to a new country, and a Forex card can be a lifesaver! It’s super important to pick the right Forex card that matches your needs. Here are some easy tips to help you choose the best one: </p>
-            <ul className="  space-y-5 md:text-sm text-xs mt-8 px-4 font-light">
+            <p className='  text-justify  md:text-sm text-xs font-light py-6'>Money is your best buddy when you move to a new country, and a Forex card can be a lifesaver! It’s super important to pick the right Forex card that matches your needs. Here are some easy tips to help you choose the best one: </p>
+            <ul className="  space-y-5 md:text-sm text-xs mt-6  font-light">
                 <li>
                     <strong>1. Know Your Needs –</strong> Are you staying in one country or traveling to different places for your studies? Also, think about how you spend money. Decide if you need a single-currency or a multi-currency card.
                 </li>

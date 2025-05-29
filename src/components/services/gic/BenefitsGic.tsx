@@ -63,8 +63,8 @@ const BenefitsGIC = () => {
       className='flex flex-col justify-center w-full h-[300px] border border-[#E6E6E6] p-4 items-center rounded-xl  border-gradient-hover hover:!rounded-xl'
     >
       <Image src={card.imageSrc} alt={card.title} width={50} height={50} />
-      <h3 className='md:text-sm text-xs text-[#3A3A3A] text-center py-4 font-semibold'>{card.title}</h3>
-      <p className='md:text-sm text-xs text-[#3A3A3A] py-3 text-justify'>{card.description}</p>
+      <h3 className='md:text-sm text-xs  text-center py-4 font-semibold'>{card.title}</h3>
+      <p className='md:text-sm text-xs  py-3 text-justify'>{card.description}</p>
     </div>
   )
   const responsive = {
@@ -79,20 +79,20 @@ const BenefitsGIC = () => {
     </div>
   ));
   return (
-    <div className='flex flex-col justify-center items-center pt-8 px-4 lg:px-10'>
-      <h2 className='md:text-xl lg:text-2xl text-base  text-[#3A3A3A] py-4 font-bold text-center'>
-Benefits of <span className='text-gradient'>GIC</span>
+    <div className='flex flex-col justify-center items-center pt-12 px-4 lg:px-10'>
+      <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center'>
+        Benefits of <span className='text-gradient'>GIC</span>
       </h2>
-      <p className='text-[#3A3A3A]  text-center py-2 md:text-sm text-xs'></p>
-      <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-10 lg:gap-14 py-10 cursor-default'>
+      <p className='  text-center py-2 md:text-sm text-xs'></p>
+      <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-10 lg:gap-14 py-6 cursor-default'>
         {processData.map((card, index) => (
           <div
             key={index}
             className='flex flex-col justify-center w-full max-w-[230px]   border p-4 items-center rounded-xl transition-shadow duration-300 ease-in-out hover:shadow-[0_4px_32px_0px_#D5E3FA] border-grad-hover hover:!rounded-xl'
           >
             <Image src={card.imageSrc} alt={card.title} width={50} height={50} />
-            <h3 className='md:text-sm text-xs text-[#3A3A3A] text-center py-4 font-semibold'>{card.title}</h3>
-            <p className='md:text-sm text-xs text-[#3A3A3A] py-3  text-justify h-[130px]'>{card.description}</p>
+            <h3 className='md:text-sm text-xs  text-center py-4 font-semibold'>{card.title}</h3>
+            <p className='md:text-sm text-xs  py-3  text-justify h-[130px]'>{card.description}</p>
           </div>
         ))}
       </div>

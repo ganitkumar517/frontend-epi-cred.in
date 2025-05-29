@@ -11,7 +11,7 @@ const ExploreLoan = () => {
 
   const handleFormClose = () => {
     setIsDialogOpen(false);
-    setSelectedLoanType(null);
+    // setSelectedLoanType(null);
   };
 
   const openDialog = (type: 'Domestic' | 'Abroad') => {
@@ -22,7 +22,7 @@ const ExploreLoan = () => {
   return (
     <div className='px-4'>
       <p></p>
-      <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center mt-16'>
+      <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] font-bold text-center mt-16'>
         Explore Our
         <span className='text-gradient'>  Education Loans</span>
       </h2>
@@ -32,11 +32,11 @@ const ExploreLoan = () => {
         <div className='flex flex-col justify-center items-center gap-4 md:p-3 border p-4 border-[#969696] w-full md:w-[450px] rounded-2xl '>
           <Image src={Loan} alt='domestic-loan' width={100} height={100} />
           <a href="/domestic-education-loan">
-  <h3 className='text-xl text-[#3A3A3A] font-semibold text-center mt-2 cursor-pointer hover:underline'>
-    Domestic
-    <span className='text-gradient'> Education Loans</span>
-  </h3>
-</a>
+            <h3 className='text-xl text-[#3A3A3A] font-semibold text-center mt-2 cursor-pointer hover:underline'>
+              Domestic
+              <span className='text-gradient'> Education Loans</span>
+            </h3>
+          </a>
 
           <ul className='text-[#8D8D8D] md:text-base text-sm list-disc px-4'>
             <li>For UG and PG programs across India</li>
@@ -55,10 +55,10 @@ const ExploreLoan = () => {
         <div className='flex flex-col justify-center items-center gap-4 md:p-3 p-4 border border-[#969696] w-full md:w-[450px] rounded-2xl '>
           <Image src={Globe} alt='abroad-loan' width={100} height={100} />
           <a href="/abroad-education-loan">
-          <h3 className='text-xl text-[#3A3A3A] font-semibold text-center mt-2 hover:underline cursor-pointer'>
-            Abroad
-            <span className='text-gradient'>  Education Loans</span>
-          </h3>
+            <h3 className='text-xl text-[#3A3A3A] font-semibold text-center mt-2 hover:underline cursor-pointer'>
+              Abroad
+              <span className='text-gradient'>  Education Loans</span>
+            </h3>
           </a>
 
           <ul className='text-[#8D8D8D] md:text-base text-sm list-disc px-4'>
@@ -79,7 +79,7 @@ const ExploreLoan = () => {
       <ClaimFormDialog
         isShow={isDialogOpen}
         onClose={handleFormClose}
-        prize="Education Loan"
+        prize={selectedLoanType === 'Domestic' ? 'Domestic Education Loan' : 'Abroad Education Loan'}
         onClickName={selectedLoanType === 'Domestic' ? 'Domestic Education Loan' : 'Abroad Education Loan'}
         leadBySource={typeof window !== 'undefined' ? window.location.href : 'fallback-url'}
       />

@@ -110,19 +110,19 @@ const Page = () => {
 "
             description2="These loans not only cover tuition fees but also living costs, health insurance, study materials, and travel. More so, it helps students build their financial independence and they focus more on their studies not stressing about working part-time to meet their living expenses. Many banks and NBFCs offer flexible repayment options that allow students to start repaying once they secure a job after graduation.  "
           />
-          <Advantage/>
+          <Advantage />
           <div className='xl:px-24 md:px-12 px-3 mt-20'>
 
-          <StudyAbroadTabs />
+            <StudyAbroadTabs />
           </div>
           <KeyFeatures />
           <SpecialBenefits />
           <OurServices customCard={customCard} />
-          <BankLenders/>
-          <CountryCard/>
+          <BankLenders />
+          <CountryCard />
           <ReadyApply />
-          <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Block Account (Germany)!" isLoading={isLoading} />
-          <FaqPage/>
+          {/* <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Abroad Education Loan!" isLoading={isLoading} /> */}
+          <FaqPage />
         </div>
         <Footer />
       </Nav>

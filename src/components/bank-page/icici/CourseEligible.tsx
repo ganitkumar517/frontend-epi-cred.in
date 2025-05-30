@@ -1,0 +1,51 @@
+import React from 'react'
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+
+const CourseEligible = () => {
+    return (
+        <div className='lg:px-20 md:px-10 px-4'>
+            <h2 className='md:text-xl lg:text-2xl text-base  font-bold text-center '>
+                Courses Eligible for
+                <span className='text-gradient'> ICICI Education Loan</span>
+            </h2>
+            <p className=' text-justify  md:text-sm text-xs  font-light py-6'>
+                Students pursuing the listed courses from recognized and accredited institutes in India and overseas can avail of an education loan from ICICI Bank.
+            </p>
+            <div className=''>
+                <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6  '>
+                    <div className="grid grid-cols-1  gap-4">
+                        {[
+                            "Graduate courses",
+                            "Postgraduate courses",
+                            "Diploma courses in professional education",
+                        ].map((text, index) => (
+                            <div key={index} className="flex items-start justify-start gap-4">
+                                <CheckCircleIcon className="text-[#0066FF] " />
+                                <p className="md:text-sm text-xs">{text}</p>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+                <div className=' mt-12'>
+                    <div className=' flex flex-col lg:flex-row justify-between items-center gap-6 lg:gap-0 px-4 md:px-16 bg-[#02347D] text-white rounded-3xl py-8 md:py-10'>
+                        <p className='md:text-sm text-xs font-light  max-w-full md:max-w-[600px] text-center md:text-left'>
+                            Verify whether you are eligible for an ICICI education loan today by talking to our experts.
+                        </p>
+
+                        <button className='bg-white text-black w-full text-xs md:text-sm md:w-auto py-2 px-10 rounded-lg'>
+                            <p
+                                className='font-bold text-center text-gradient '
+
+                            >
+                                Talk To Our Expert
+                            </p>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    )
+}
+
+export default CourseEligible

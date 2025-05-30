@@ -65,11 +65,11 @@ const EssentialTerms = () => {
   return (
     <div className='px-4'>
       <div>
-        <h2 className='md:text-xl lg:text-2xl text-base  py-4 font-bold text-center mt-10'> Essential Documents Required for   <span className='text-gradient'>Applying for Education Loan with Avanse</span> </h2>
-        <p className='md:text-sm text-xs  text-justify px-4 md:px-10 lg:px-20'>The following list of documents needs to be submitted for securing an Avanse education loan</p>
+        <h2 className='md:text-xl lg:text-2xl text-base  font-bold text-center mt-16'> Essential Documents Required for   <span className='text-gradient'>Applying for Education Loan with Avanse</span> </h2>
+        <p className='md:text-sm text-xs  text-justify px-4 md:px-10 lg:px-20 py-6'>The following list of documents needs to be submitted for securing an Avanse education loan</p>
       </div>
-      <h3 className='md:text-xl lg:text-2xl text-base  py-4 font-bold text-center mt-10'> Applicants   <span className='text-gradient'>Documents</span> </h3>
-      <div className="overflow-auto w-full max-w-[1074px] px-4 lg:px-20 mt-10 mx-auto">
+      <h3 className='md:text-xl lg:text-2xl text-base  py-4 font-bold text-center mt-6'> Applicants   <span className='text-gradient'>Documents</span> </h3>
+      <div className="overflow-auto w-full max-w-[1074px] px-4 lg:px-20 mt-6 mx-auto">
 
         <TableContainer component={Paper}>
           <Table sx={{ minWidth: 750 }}>

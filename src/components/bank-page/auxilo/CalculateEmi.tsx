@@ -4,7 +4,7 @@ import SendIcon from '@mui/icons-material/Send';
 
 const CalculateEmi = () => {
     return (
-        <div className="lg:px-20 md:px-10 px-4 mt-10 p text-gray-800">
+        <div className="lg:px-20 md:px-10 px-4 mt-12  text-gray-800">
             <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center'>
                 Calculate your EMI with <span className='text-gradient'>Auxilo Loan Calculator</span>
             </h2>

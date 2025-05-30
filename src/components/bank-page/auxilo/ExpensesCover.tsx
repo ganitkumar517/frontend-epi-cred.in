@@ -49,7 +49,7 @@ const ExpensesCover = () => {
             <div className="flex flex-col gap-6 lg:px-20 md:px-10 px-4 ">
                 <p className='md:text-sm text-xs font-light text-justify pt-6'>Education expenses for students go far beyond tuition fees. It also includes accommodation costs, utility fees, visa fees, airfare costs and many more. With an education loan with Auxilo students do not need to worry about these extra costs. Auxilo offers 100% coverage of education costs.</p>
                 <p className='md:text-sm text-xs font-light text-justify'>Here is the list of education expenses covered by Auxilo Finserv</p>
-                <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-8 sm:gap-10 md:gap-6 py-10 '>
+                <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-8 sm:gap-10 md:gap-6 py-6 '>
                     {cardData.map((card, index) => (
                         <div
                             key={index}

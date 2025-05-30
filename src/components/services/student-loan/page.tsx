@@ -78,7 +78,7 @@ const page = () => {
           <RepaymentProcess />
           <CalculateEmi />
           <CountryCard />
-          <Review />
+          {/* <Review /> */}
           <FaqPage />
           <Footer />
         </div>

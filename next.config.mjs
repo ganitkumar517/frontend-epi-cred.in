@@ -463,12 +463,12 @@ const nextConfig = {
         permanent: true
       }
 
-      
+
 
     ]
   },
   images: {
-    domains: ["res.cloudinary.com", "api.dicebear.com", "cdn.weatherapi.com", "img.youtube.com"],
+    domains: ["res.cloudinary.com", "api.dicebear.com", "cdn.weatherapi.com", "img.youtube.com", "lh3.googleusercontent.com"],
     dangerouslyAllowSVG: true,
   },
 };

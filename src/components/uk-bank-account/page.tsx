@@ -123,7 +123,7 @@ export default function Page() {
                             Different Types Of
                             <span className='text-gradient'> Student Bank Accounts In The US</span>
                         </h2>
-                        <p className='md:text-sm text-xs   py-6 font-light'>When choosing a bank account in the United Kingdom, Indian students are offered a range of options that are determined by the duration of stay, particular banking needs, and personal preference.</p>
+                        <p className='md:text-sm text-xs mb-6  py-6 font-light'>When choosing a bank account in the United Kingdom, Indian students are offered a range of options that are determined by the duration of stay, particular banking needs, and personal preference.</p>
                         <TypesTable />
                     </div>
 

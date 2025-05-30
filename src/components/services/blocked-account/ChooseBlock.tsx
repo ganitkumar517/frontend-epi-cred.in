@@ -4,12 +4,12 @@ const ChooseBlock = () => {
   return (
     <div>
       <div className=' mt-12'>
-        <h2 className='md:text-xl lg:text-2xl text-base  py-4 font-bold text-center'>
+        <h2 className='md:text-xl lg:text-2xl text-base  font-bold text-center'>
           How To Choose A
           <span className='text-gradient'> Blocked Account After Finishing My Studies?</span>
         </h2>
         <div className='md:text-sm  text-xs lg:px-20 md:px-10 px-4 font-light '>
-          <p className="my-6">Closing a Blocked Account is hassle-free. Some providers close your Blocked Account automatically after you graduate. The entire amount of the Blocked Account is usually paid out by the time.
+          <p className="py-6">Closing a Blocked Account is hassle-free. Some providers close your Blocked Account automatically after you graduate. The entire amount of the Blocked Account is usually paid out by the time.
           </p>
           <p className="my-6">To close the blocked account, the blocking notice must be lifted. This can only be done with the agreement of the account beneficiary (the mission abroad or the foreigners authority).
           </p>

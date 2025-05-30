@@ -12,13 +12,31 @@ import {
 const rows = [
   {
     type: 'Proof Of Identity',
-    applicant: ['Aadhar card', 'Voter card', 'PAN card', 'Passport', 'Driving License'],
-    coApplicant: ['Aadhar card', 'Voter card', 'PAN card', 'Passport', 'Driving License'],
+    applicant: [
+      <ul className='list-disc'> <li>Aadhar card</li> </ul>,
+      <ul className='list-disc'> <li>Voter card</li> </ul>,
+      <ul className='list-disc'> <li>PAN card</li> </ul>,
+      <ul className='list-disc'> <li>Passport</li> </ul>,
+      <ul className='list-disc'> <li>Driving License</li> </ul>,
+    ],
+    coApplicant: [
+      <ul className='list-disc'> <li>Aadhar card</li> </ul>,
+      <ul className='list-disc'> <li>Voter card</li> </ul>,
+      <ul className='list-disc'> <li>PAN card</li> </ul>,
+      <ul className='list-disc'> <li>Passport</li> </ul>,
+      <ul className='list-disc'> <li>Driving License</li> </ul>,
+    ],
   },
   {
     type: 'Proof Of Address',
-    applicant: ['Recent utility bill', 'Rental agreement (if applicable)'],
-    coApplicant: ['Recent utility bill', 'Rental agreement (if applicable)'],
+    applicant: [
+      <ul className='list-disc'> <li>Recent utility bill</li> </ul>,
+      <ul className='list-disc'> <li>Rental agreement (if applicable)</li> </ul>,
+    ],
+    coApplicant: [
+      <ul className='list-disc'> <li>Recent utility bill</li> </ul>,
+      <ul className='list-disc'> <li>Rental agreement (if applicable)</li> </ul>,
+    ],
   },
   {
     type: 'Photographs',
@@ -28,10 +46,10 @@ const rows = [
   {
     type: 'Academic Records',
     applicant: [
-      '10th and 12th mark sheets',
-      'Entrance exam results (if applicable)',
-      'Graduation mark sheets (if applicable)',
-      'College acceptance letter',
+      <ul className='list-disc'> <li>10th and 12th mark sheets</li> </ul>,
+      <ul className='list-disc'> <li>Entrance exam results (if applicable)</li> </ul>,
+      <ul className='list-disc'> <li>Graduation mark sheets (if applicable)</li> </ul>,
+      <ul className='list-disc'> <li>College acceptance letter</li> </ul>,
     ],
     coApplicant: ['Not required'],
   },
@@ -44,14 +62,14 @@ const rows = [
     type: 'Income Proof',
     applicant: ['Not required'],
     coApplicant: [
-      'For Salaried Co-applicants:',
-      'Last 3 months salary slips',
-      'Form 16 / income tax return for the last 2 years',
-      'Bank Statement for the last 6 months',
-      'For Self-employed Co-applicants:',
-      'Business address proof',
-      'ITR for last 2 years with income computation',
-      'Bank statement for the last 6 months',
+      <ul className='list-disc py-1'> <li><strong>For Salaried Co-applicants:</strong></li> </ul>,
+      <ul className='list-disc pl-3'> <li>Last 3 months salary slips</li> </ul>,
+      <ul className='list-disc pl-3'> <li>Form 16 / income tax return for the last 2 years</li> </ul>,
+      <ul className='list-disc pl-3'> <li>Bank Statement for the last 6 months</li> </ul>,
+      <ul className='list-disc py-1'> <li><strong>For Self-employed Co-applicants:</strong></li> </ul>,
+      <ul className='list-disc pl-3'> <li>Business address proof</li> </ul>,
+      <ul className='list-disc pl-3'> <li>ITR for last 2 years with income computation</li> </ul>,
+      <ul className='list-disc pl-3'> <li>Bank statement for the last 6 months</li> </ul>,
     ],
   },
   {
@@ -69,59 +87,59 @@ const rows = [
 const MuiDocumentTable = () => {
   return (
     <div>
-     <h2 className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center mt-10'> Documents Required For An  <span className='text-gradient'>Education Loan</span> </h2>
-     <div className="overflow-auto w-full px-4 lg:px-20 mt-10">
+      <h2 className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center mt-6'> Documents Required For An  <span className='text-gradient'>Education Loan</span> </h2>
+      <div className="overflow-auto w-full px-4 lg:px-20 mt-6">
 
-    <TableContainer component={Paper}>
-      <Table sx={{ minWidth: 750 }}>
-        <TableHead sx={{ backgroundColor: '#640075' }}>
-          <TableRow>
-            {['Document Type', 'Applicant (student)', 'Co-Applicant'].map((title, i) => (
-              <TableCell
-                key={i}
-                sx={{
-                  color: '#fff',
-                  fontWeight: 'bold',
-                  borderRight: i !== 2 ? '1px solid #ccc' : 'none',
-                }}
-              >
-                {title}
-              </TableCell>
-            ))}
-          </TableRow>
-        </TableHead>
-        <TableBody>
-          {rows.map((row, index) => (
-            <TableRow
-              key={row.type}
-              sx={{
-                backgroundColor: index % 2 === 0 ?'#FFFFFF' : '#EFE5FF',
-                height: 64, 
-              }}
-            >
-              <TableCell sx={{ borderRight: '1px solid #ccc', width: '20%' }}>
-                <strong>{row.type}</strong>
-              </TableCell>
-              <TableCell sx={{ borderRight: '1px solid #ccc', width: '40%' }}>
-                <ul style={{ paddingLeft: '1rem', margin: 0 }}>
-                  {row.applicant.map((item, i) => (
-                    <li key={i}>{item}</li>
-                  ))}
-                </ul>
-              </TableCell>
-              <TableCell sx={{ width: '40%' }}>
-                <ul style={{ paddingLeft: '1rem', margin: 0 }}>
-                  {row.coApplicant.map((item, i) => (
-                    <li key={i}>{item}</li>
-                  ))}
-                </ul>
-              </TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
-    </TableContainer>
-     </div>
+        <TableContainer component={Paper}>
+          <Table sx={{ minWidth: 750 }}>
+            <TableHead sx={{ backgroundColor: '#640075' }}>
+              <TableRow>
+                {['Document Type', 'Applicant (student)', 'Co-Applicant'].map((title, i) => (
+                  <TableCell
+                    key={i}
+                    sx={{
+                      color: '#fff',
+                      fontWeight: 'bold',
+                      borderRight: i !== 2 ? '1px solid #ccc' : 'none',
+                    }}
+                  >
+                    {title}
+                  </TableCell>
+                ))}
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              {rows.map((row, index) => (
+                <TableRow
+                  key={row.type}
+                  sx={{
+                    backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF',
+                    height: 64,
+                  }}
+                >
+                  <TableCell sx={{ borderRight: '1px solid #ccc', width: '20%' }}>
+                    <strong>{row.type}</strong>
+                  </TableCell>
+                  <TableCell sx={{ borderRight: '1px solid #ccc', width: '40%' }}>
+                    <ul style={{ paddingLeft: '1rem', margin: 0 }}>
+                      {row.applicant.map((item, i) => (
+                        <li key={i}>{item}</li>
+                      ))}
+                    </ul>
+                  </TableCell>
+                  <TableCell sx={{ width: '40%' }}>
+                    <ul style={{ paddingLeft: '1rem', margin: 0 }}>
+                      {row.coApplicant.map((item, i) => (
+                        <li key={i}>{item}</li>
+                      ))}
+                    </ul>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </TableContainer>
+      </div>
     </div>
   );
 };

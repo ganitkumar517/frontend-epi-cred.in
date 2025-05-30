@@ -11,7 +11,7 @@ const Documentation = () => {
             <div className='lg:px-20 md:px-10 px-4 mt-6'>
                 <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6  '>
                     <p className='md:text-base text-xs font-bold py-4'>For applicants</p>
-                    <div className="grid grid-cols-1  gap-4">
+                    <div className="grid grid-cols-1  gap-6">
                         {[
                             "A copy of your valid passport in a clearly readable format ",
                             "A selfie to confirm your identity to match your provided passport ",
@@ -28,9 +28,9 @@ const Documentation = () => {
                         ))}
                     </div>
                 </div>
-                <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6 mt-9 '>
+                <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6 mt-6 '>
                     <p className='md:text-base text-xs font-bold py-4'>For co-signer</p>
-                    <div className="grid grid-cols-1  gap-4">
+                    <div className="grid grid-cols-1  gap-6">
                         {[
                             "Valid passport",
                             "An official residential document dated within the last 3 months showing the co-signer’s full name and current address (passport is not supported as proof of address)",

@@ -60,13 +60,13 @@ const ListBlock = () => {
 
   return (
     <div>
-      <div className="mt-10 lg:px-20 md:px-10 px-4">
-        <h2 className='md:text-xl lg:text-2xl text-base  py-4 font-bold text-center'>
+      <div className="mt-12 lg:px-20 md:px-10 px-4">
+        <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center'>
           List Of German
           <span className='text-gradient'> Blocked Account Providers</span>
         </h2>
-        <p className='md:text-sm text-xs   mt-6 font-light'>Compare the list of German blocked account providers to figure out who suits your needs the best: </p>
-        <div className="overflow-auto  mt-10 max-w-[1140px] mx-auto">
+        <p className='md:text-sm text-xs py-6 font-light'>Compare the list of German blocked account providers to figure out who suits your needs the best: </p>
+        <div className="overflow-auto  mt-6 max-w-[1140px] mx-auto">
           <TableContainer component={Paper}>
             <Table sx={{ minWidth: 650, border: '1px solid black' }} aria-label="loan comparison table">
               <TableHead>

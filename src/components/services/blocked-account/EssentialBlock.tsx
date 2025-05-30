@@ -59,8 +59,8 @@ const EssentialBlock = () => {
 
     return (
         <div className='flex flex-col justify-center items-center pt-12 px-4'>
-            <h2 className='md:text-xl lg:text-2xl text-base  py-4 font-bold text-center'>Essential Things To Remember About Your <span className='text-gradient'> Blocked Account</span> </h2>
-            <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 md:gap-8 lg:gap-12 py-6 '>
+            <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center'>Essential Things To Remember About Your <span className='text-gradient'> Blocked Account</span> </h2>
+            <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 md:gap-8 lg:gap-12 py-6 mt-6 '>
                 {cardData.map((card, index) => (
                     <div
                         key={index}

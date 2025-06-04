@@ -12,11 +12,11 @@ const Explore = () => {
             </h2>
             <p className='md:text-sm text-xs font-light'>Students can opt between a secured education loan or an unsecured education loan.</p>
             <div className="flex flex-col gap-6 ">
-                <div className="grid grid-cols-1 gap-4 rounded-lg border-l-4 border-[#07007D] p-4" style={{ background: 'linear-gradient(90deg, #EDF4FF 0%, #F7FAFF 100%)' }}>
+                <div className="grid grid-cols-1 gap-4 rounded-lg  md:p-4 p-2" style={{ background: 'linear-gradient(90deg, #F1F7FF 0%, #F6F3FF 100%)' }}>
                     {[
                         <div className="flex flex-col gap-4">
                             <p><strong>Secured Loan: </strong> For a secured loan students need to put up some collateral or security. As a collateral students can put up tangible/immovable property or liquid/intangible property. The following are the collateral accepted by ICICI for a secured education loan:</p>
-                            <div className="flex items-center gap-4">
+                            <div className="flex xl:flex-row flex-col items-start  gap-4 max-w-full  justify-between">
                                 <p><strong>→ Fixed Deposits</strong ></p>
                                 <p><strong>→ Residential Property (owned by you or your immediate family)</strong></p>
                                 <p><strong>→ Commercial Property</strong></p>
@@ -24,19 +24,19 @@ const Explore = () => {
                             </div>
                         </div>,
                     ].map((text, index) => (
-                        <div key={index} className="flex items-start justify-start gap-4 font-light">
+                        <div key={index} className="flex items-start justify-start md:gap-4 gap-2 font-light">
                             <CheckCircleIcon className="text-[#0066FF] mt-0.5 w-5 h-5" />
                             <p className="md:text-sm text-xs">{text}</p>
                         </div>
                     ))}
                 </div>
-                <div className="grid grid-cols-1 gap-4 rounded-lg border-l-4 border-[#07007D] p-4" style={{ background: 'linear-gradient(90deg, #EDF4FF 0%, #F7FAFF 100%)' }}>
+                <div className="grid grid-cols-1 gap-4 rounded-lg  md:p-4 p-2" style={{ background: 'linear-gradient(90deg, #F1F7FF 0%, #F6F3FF 100%)' }}>
                     {[
                         <div className="flex flex-col gap-4">
                             <p><strong>Unsecured Loan: </strong>For an unsecured loan students do not need to put up any collateral or security. The education loan is provided against the borrower’s creditworthiness and their future employability.</p>
                         </div>,
                     ].map((text, index) => (
-                        <div key={index} className="flex items-start justify-start gap-4 font-light">
+                        <div key={index} className="flex items-start justify-start md:gap-4 gap-2 font-light">
                             <CheckCircleIcon className="text-[#0066FF] mt-0.5 w-5 h-5" />
                             <p className="md:text-sm text-xs">{text}</p>
                         </div>

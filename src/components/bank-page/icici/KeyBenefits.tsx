@@ -9,7 +9,7 @@ const KeyBenefits = () => {
                 <span className='text-gradient'> ICICI </span>
             </h2>
             <div className='lg:px-20 md:px-10 px-4 mt-6'>
-                <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6  '>
+                <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl md:p-6  p-3 '>
                     <div className="grid grid-cols-1  gap-4">
                         {[
                             <p><strong>Exclusive Benefits for Professionals:</strong> Special loan terms for government employees, CXOs (Chief Experience Officers ), and individuals with 2+ years of work experience allowing them higher amounts of collateral-free loans and no margin amount.</p>,
@@ -27,7 +27,7 @@ const KeyBenefits = () => {
                             <p><strong>UK:</strong> Open a digital bank account before arrival, with access to online and mobile banking.</p>,
                             <p><strong>Canada:</strong>  Set up a chequing account remotely to manage finances upon arrival.</p>,
                         ].map((text, index) => (
-                            <div key={index} className="flex items-start gap-4">
+                            <div key={index} className="flex items-start md:gap-4 gap-2">
                                 <CheckCircleIcon className="text-[#0066FF]" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>

@@ -73,12 +73,12 @@ const EligibilityCriteria = () => {
     ];
 
     return (
-        <div className='flex flex-col justify-center gap-6 '>
+        <div className='flex flex-col justify-center gap-6 lg:px-20 md:px-10 px-4 '>
             <h2 className='md:text-xl lg:text-2xl text-base  font-bold text-center'>
                 Eligibility criteria for
                 <span className='text-gradient'>  ICICI Bank Education Loan</span>
             </h2>
-            <p className=' text-justify  md:text-sm text-xs lg:px-20 md:px-10 px-4 font-light'>
+            <p className=' text-justify  md:text-sm text-xs font-light'>
                 Before applying for an education loan with ICICI Bank both students and co-applicants need to verify whether they meet the following listed criteria.
             </p>
             <div className="overflow-auto w-full  max-w-[780px] mx-auto">

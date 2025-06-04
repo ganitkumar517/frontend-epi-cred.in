@@ -12,14 +12,14 @@ const CourseEligible = () => {
                 Students pursuing the listed courses from recognized and accredited institutes in India and overseas can avail of an education loan from ICICI Bank.
             </p>
             <div className=''>
-                <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6  '>
+                <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl xl:p-6  md:p-4 p-2  '>
                     <div className="grid grid-cols-1  gap-4">
                         {[
                             "Graduate courses",
                             "Postgraduate courses",
                             "Diploma courses in professional education",
                         ].map((text, index) => (
-                            <div key={index} className="flex items-start justify-start gap-4">
+                            <div key={index} className="flex items-start justify-start md:gap-4 gap-2">
                                 <CheckCircleIcon className="text-[#0066FF] " />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>

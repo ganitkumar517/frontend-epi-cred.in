@@ -61,7 +61,7 @@ const CalculateEmi = () => {
     );
 
     const mobileCarouselCard = (item: typeof cardData[0]) => (
-        <div key={item.id} className='overflow-hidden w-full flex justify-center items-center pt-12'>
+        <div key={item.id} className='overflow-hidden w-full flex justify-center items-center pt-20'>
             <div className='relative bg-white w-[275px] h-[300px] md:w-[350px] md:h-[300px] lg:w-[400px] lg:h-[350px]'>
                 <div className={`rounded-[32px] border ${item.id % 2 === 0 ? "border-[#4479CE]" : "border-[#DA00FF]"} w-full h-full flex justify-between items-center flex-col text-center pt-28 pb-6`}>
                     <div className='flex flex-col gap-4 sm:gap-6'>
@@ -93,14 +93,14 @@ const CalculateEmi = () => {
             </h2>
             <p className='text-justify  md:text-sm text-xs  font-light '>Are you worried about future EMI payments for an education loan? You can calculate your monthly EMI payments today with EpiCred EMI calculator. This easy-to-use tool gives you an estimated amount that you would need to pay. All you need to do is fill in the following information:  Hi! Do you want to know what you will have to pay every month for your Bank of Baroda education loan? Don't fret. We've got you covered! Just use our simple Loan EMI Calculator to get a good estimate of your monthly outgo. If you're sealing your budget or simply want to know the numbers, our calculator will provide you with the answer in seconds. Click the link below and plan smart today!
             </p>
-            <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6 w-full '>
+            <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl md:p-4 p-2 w-full '>
                 <div className="grid grid-cols-1 md:grid-cols-3  gap-4">
                     {[
                         "Total loan amount",
                         "Expected Interest Rate",
                         "Number of months (Loan Tenure)"
                     ].map((text, index) => (
-                        <div key={index} className="flex items-center gap-4">
+                        <div key={index} className="flex items-center md:gap-4 gap-2">
                             <CheckCircleIcon className="text-[#0066FF] mt-1" />
                             <p className="md:text-sm text-xs">{text}</p>
                         </div>
@@ -109,7 +109,7 @@ const CalculateEmi = () => {
             </div>
             <p className='text-justify  md:text-sm text-xs  font-light'>You can also manually calculate your EMI payments using the following formula:</p>
             <div className="flex flex-col gap-6  w-full ">
-                <div className="grid grid-cols-1 gap-4 rounded-lg border-l-4 border-[#07007D] p-4" style={{ background: 'linear-gradient(90deg, #EDF4FF 0%, #F7FAFF 100%)' }}>
+                <div className="grid grid-cols-1 gap-4 rounded-lg  md:p-4 p-2" style={{ background: 'linear-gradient(90deg, #F1F7FF 0%, #F6F3FF 100%)' }}>
                     {[
                         <div className="flex flex-col gap-4 font-semibold">
                             <p>EMI = [P * R * (1 + R)^n] / [(1 + R)^n - 1] </p>
@@ -119,7 +119,7 @@ const CalculateEmi = () => {
                             <p>n = Loan tenure in months.</p>
                         </div>,
                     ].map((text, index) => (
-                        <div key={index} className="flex items-start justify-start gap-4 font-light">
+                        <div key={index} className="flex items-start justify-start md:gap-4 gap-2 font-light">
                             <CheckCircleIcon className="text-[#0066FF] mt-0.5 w-5 h-5" />
                             <p className="md:text-sm text-xs">{text}</p>
                         </div>
@@ -129,7 +129,7 @@ const CalculateEmi = () => {
             <p className='text-justify  md:text-sm text-xs  font-light'>Suppose you borrow ₹30,00,000 with an interest rate of 9% per annum and a loan tenure of 15 years. Over this period, the total interest payable amounts to approximately ₹24,77,040. This brings your total repayment to ₹54,77,040. Based on this, your monthly EMI would be around ₹30,428. </p>
 
             {/* Desktop Layout */}
-            <div className="hidden md:flex flex-wrap gap-16 xl:gap-12 justify-center mt-24 ">
+            <div className="hidden md:flex flex-wrap gap-20 xl:gap-12 justify-center mt-24 ">
                 {cardData.map(desktopCard)}
             </div>
 

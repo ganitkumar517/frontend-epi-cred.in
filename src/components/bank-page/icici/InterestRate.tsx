@@ -109,24 +109,24 @@ const InterestRate = () => {
                 </TableContainer>
             </div>
             <div className="flex flex-col gap-6 mt-6  ">
-                <div className="grid grid-cols-1 gap-4 rounded-lg border-l-4 border-[#07007D] p-4" style={{ background: 'linear-gradient(90deg, #EDF4FF 0%, #F7FAFF 100%)' }}>
+                <div className="grid grid-cols-1 gap-4 rounded-lg  md:p-4 p-2" style={{ background: 'linear-gradient(90deg, #F1F7FF 0%, #F6F3FF 100%)' }}>
                     {[
                         <div className="flex flex-col gap-4">
                             <p>The interest rate (Spread) of an ICICI Bank education loan depends on various factors</p>
-                            <div className="flex items-center gap-6">
+                            <div className="flex xl:flex-row flex-col items-start xl:gap-6 gap-4">
                                 <p>→ Current repo rate </p>
                                 <p>→ Moratorium period</p>
                                 <p>→ Your academic profile</p>
                                 <p>→ Ranking of the university where you want to study</p>
                             </div>
-                            <div className="flex items-center gap-6">
+                            <div className="flex xl:flex-row flex-col items-start xl:gap-6 gap-4">
                                 <p>→ Your choice of country and the course</p>
                                 <p>→ Repayment capacity of the co-borrower provided by you</p>
                             </div>
                             <p>→ Employment prospects post-course completion</p>
                         </div>,
                     ].map((text, index) => (
-                        <div key={index} className="flex items-start justify-start gap-4 font-light">
+                        <div key={index} className="flex items-start justify-start md:gap-4 gap-2 font-light">
                             <CheckCircleIcon className="text-[#0066FF] mt-0.5 w-5 h-5" />
                             <p className="md:text-sm text-xs">{text}</p>
                         </div>

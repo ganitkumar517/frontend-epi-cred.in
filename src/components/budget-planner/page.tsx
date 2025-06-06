@@ -22,7 +22,7 @@ export default function Page() {
   const { data, isLoading, error } = useBudgetCalculatorDataQuery(null);
   const [totalBalances, setTotalBalances] = useState({});
 
-   const internationalSectionRef = useRef<HTMLDivElement>(null);
+  const internationalSectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     // Check if token exists in localStorage to determine authentication status
@@ -52,7 +52,7 @@ export default function Page() {
     }
   };
 
-  
+
 
   const handleAddIncome = async (newIncome: Income) => {
     try {
@@ -86,25 +86,25 @@ export default function Page() {
     <div>
       <Nav>
         <div className="home-page">
-        <ToolBanner
-                               title="BUDGET CALCULATOR"
-                               listItems={[
-                                 "Plan monthly expenses",
-                                 "Track savings goals",
-                                 "Manage tuition and living costs",
-                                 "Stay financially secure abroad",
-                               ]}
-                               button1Text="Create Budget"
-                                rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
-                                 absoluteImageClassName="xl:w-[380px] xl:h-[350px] lg:w-[200px] lg:h-[200px] w-[100px] h-[100px] "
-                               rightImageSrc="/refer-earn/banner-pic.png"
-                               absoluteImageSrc="/refer-earn/budget.png"
-                               onButton1Click={() => {
-                                internationalSectionRef.current?.scrollIntoView({ behavior: 'smooth' });
-                                     }}
-                               absoluteImageWidth={380}
-                               absoluteImageHeight={380}
-                             />
+          <ToolBanner
+            title="Budget Calculator"
+            listItems={[
+              "Plan monthly expenses",
+              "Track savings goals",
+              "Manage tuition and living costs",
+              "Stay financially secure abroad",
+            ]}
+            button1Text="Create Budget"
+            rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
+            absoluteImageClassName="xl:w-[380px] xl:h-[350px] lg:w-[200px] lg:h-[200px] w-[100px] h-[100px] "
+            rightImageSrc="/refer-earn/banner-pic.png"
+            absoluteImageSrc="/refer-earn/budget.png"
+            onButton1Click={() => {
+              internationalSectionRef.current?.scrollIntoView({ behavior: 'smooth' });
+            }}
+            absoluteImageWidth={380}
+            absoluteImageHeight={380}
+          />
           <div ref={internationalSectionRef} className="flex flex-col lg:flex-row">
             <div className="xl:w-3/4 lg:w-2/3 w-full">
               <BudgetReport expenses={expenses} incomes={incomes} setDateFilter={setDateFilter} data={data} totalBalances={totalBalances} />
@@ -120,7 +120,7 @@ export default function Page() {
             </div>
           </div>
           <IncomeAdd incomes={incomes} onAddIncome={handleAddIncome} categories={categories} />
-          <Expenses expenses={expenses} setExpenses={setExpenses} categories={categories}  onAddExpense={handleAddExpense} />
+          <Expenses expenses={expenses} setExpenses={setExpenses} categories={categories} onAddExpense={handleAddExpense} />
         </div>
         <Footer />
       </Nav>

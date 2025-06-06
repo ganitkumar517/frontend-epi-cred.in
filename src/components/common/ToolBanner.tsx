@@ -20,6 +20,7 @@ interface ToolBannerProps {
   onButton1Click?: () => void;
   rightImageClassName?: string;
   absoluteImageClassName?: string;
+  showStudentLoan?: boolean;
 }
 
 const ToolBanner: React.FC<ToolBannerProps> = ({
@@ -36,7 +37,8 @@ const ToolBanner: React.FC<ToolBannerProps> = ({
   absoluteImageHeight = 500,
   onButton1Click,
   rightImageClassName,
-  absoluteImageClassName
+  absoluteImageClassName,
+  showStudentLoan = false
 }) => {
   const router = useRouter();
   return (
@@ -62,6 +64,12 @@ const ToolBanner: React.FC<ToolBannerProps> = ({
           <div className='flex items-center gap-1.5 ' >
             <HomeOutlinedIcon className="text-[#DA00FF] cursor-pointer" onClick={() => router.push('/')} />
             <span className="text-[#02347D]">{'>'}</span>
+            {showStudentLoan && (
+              <>
+                <span className="text-[#02347D] lg:text-base md:text-sm text-xs cursor-pointer hover:underline" onClick={() => router.push('/education-loan')}>Student Loan</span>
+                <span className="text-[#02347D]">{'>'}</span>
+              </>
+            )}
             <span className="text-[#02347D] lg:text-base md:text-sm text-xs">{title}</span>
           </div>
           <h1 className="xl:text-5xl lg:text-4xl md:text-2xl text-xl text-gradient font-bold">{title}</h1>

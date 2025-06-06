@@ -491,7 +491,7 @@ const CreateBlog: React.FC = () => {
                         name="blogCode"
                         placeholder="Start writing..."
                         className="w-full h-[150px] border rounded-lg p-2"
-                        maxLength={150}
+
                       />
                       {touched.blogCode && errors.blogCode && (
                         <span className="ml-2 text-sm text-red-500">

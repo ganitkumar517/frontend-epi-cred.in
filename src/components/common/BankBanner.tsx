@@ -48,6 +48,9 @@ const BankBanner = ({
       <div className='flex items-center gap-1.5 md:hidden py-3 px-2 ' >
         <HomeOutlinedIcon className="text-[#DA00FF] cursor-pointer" onClick={() => router.push('/')} />
         <span className="text-[#02347D]">{'>'}</span>
+        <span className="text-[#02347D] lg:text-base md:text-sm text-xs cursor-pointer" onClick={() => router.push('/education-loan')}>Student Loan</span>
+
+        <span className="text-[#02347D]">{'>'}</span>
         <span className="text-[#02347D] lg:text-base md:text-sm text-xs ">{title}</span>
       </div>
       <div className="flex flex-col md:flex-row items-center gap-3 md:gap-0">
@@ -71,6 +74,8 @@ const BankBanner = ({
           </div>
           <div className='md:flex items-center gap-1.5 hidden py-2 z-20' >
             <HomeOutlinedIcon className="text-[#DA00FF] cursor-pointer" onClick={() => router.push('/')} />
+            <span className="text-[#02347D]">{'>'}</span>
+            <span className="text-[#02347D] lg:text-base md:text-sm text-xs cursor-pointer hover:underline " onClick={() => router.push('/education-loan')}>Student Loan</span>
             <span className="text-[#02347D]">{'>'}</span>
             <span className="text-[#02347D]">{title}</span>
           </div>

@@ -6,6 +6,7 @@
     margin-left: 0;
     margin-right: 0;
     font-weight: bold;
+    color: #000 !important
   }
   
   
@@ -17,6 +18,7 @@
     margin-left: 0;
     margin-right: 0;
     font-weight: bold;
+    color: #000 !important
   }
   
   #blog-detail h3 {
@@ -27,6 +29,7 @@
     margin-left: 0;
     margin-right: 0;
     font-weight: bold;
+    color: #000 !important
   }
   
   #blog-detail h4 {
@@ -37,6 +40,7 @@
     margin-left: 0;
     margin-right: 0;
     font-weight: bold;
+    color: #000 !important
   }
   
   #blog-detail h5 {
@@ -47,6 +51,7 @@
     margin-left: 0;
     margin-right: 0;
     font-weight: bold;
+    color: #000 !important
   }
   
   #blog-detail h6 {
@@ -57,6 +62,7 @@
     margin-left: 0;
     margin-right: 0;
     font-weight: bold;
+    color: #000 !important
   }
 
   p[data-f-id="pbf"] {
@@ -67,6 +73,16 @@
   #blog-detail {
     border-collapse: collapse;
     width: 100%;
+  }
+  
+  /* Add responsive table container */
+  #blog-detail table {
+    display: block;
+    width: full;
+    max-width: 732px;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
   }
   
   #blog-detail th,
@@ -112,7 +128,28 @@
   
 
   #blog-detail a {
-    color: blue;
-    text-decoration: underline;
-   }
+    color: #4479CE;
+    text-decoration: none;
+  }
+
+  #blog-detail a:hover {
+    text-decoration: underline  !important; 
+  }
+
+  #blog-detail a:important {
+    color: #4479CE;
+    text-decoration: underline !important; 
+  }
   
+.toc .toc-list-item a {
+    color: black !important;
+}
+
+.toc .toc-list-item a:hover {
+    color: #666 !important;
+}
+
+.toc .is-active-link {
+  font-weight: bold !important;
+  color: #000 !important;
+}

@@ -5,6 +5,7 @@ import Image from 'next/image';
 import React from 'react';
 import Expertise from './Expertise';
 
+
 interface AuthorData {
   userProfilePic?: string;
   name?: string;
@@ -21,8 +22,8 @@ const Banner = ({ data }: BannerProps) => {
   // Access the first element of the data array
   const authorData = data?.[0];
 
-  console.log('Banner data:', data); // Debug: Log incoming data
-  console.log('Banner authorData:', authorData); // Debug: Log processed authorData
+
+
 
   return (
     <div

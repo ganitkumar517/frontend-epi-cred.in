@@ -17,34 +17,34 @@ interface FormValues {
 }
 
 const page = () => {
-     const internationalSectionRef = useRef<HTMLDivElement>(null);
+    const internationalSectionRef = useRef<HTMLDivElement>(null);
     return (
         <div>
             <Nav>
                 <div className='home-page'>
-                <ToolBanner
-            title="HEALTH INSURANCE COMPARE"
-            listItems={[
-              "Compare top insurance providers",
-              "Affordable premium options",
-              "Country-specific plans",
-              "Quick online purchase",
-            ]}
-            button1Text="Compare plans"
-             rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
-             absoluteImageClassName="xl:w-[400px] xl:h-[300px] lg:w-[220px] lg:h-[220px] w-[120px] h-[120px] "
-            rightImageSrc="/refer-earn/banner-pic.png"
-            absoluteImageSrc="/refer-earn/future.png"
-            absoluteImageWidth={400}
-            absoluteImageHeight={400}
-            onButton1Click={() => {
-                internationalSectionRef.current?.scrollIntoView({ behavior: 'smooth' });
-                     }}
-          />
-          <div ref={internationalSectionRef}>
+                    <ToolBanner
+                        title="Health Insurance Compare"
+                        listItems={[
+                            "Compare top insurance providers",
+                            "Affordable premium options",
+                            "Country-specific plans",
+                            "Quick online purchase",
+                        ]}
+                        button1Text="Compare plans"
+                        rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
+                        absoluteImageClassName="xl:w-[400px] xl:h-[300px] lg:w-[220px] lg:h-[220px] w-[120px] h-[120px] "
+                        rightImageSrc="/refer-earn/banner-pic.png"
+                        absoluteImageSrc="/refer-earn/future.png"
+                        absoluteImageWidth={400}
+                        absoluteImageHeight={400}
+                        onButton1Click={() => {
+                            internationalSectionRef.current?.scrollIntoView({ behavior: 'smooth' });
+                        }}
+                    />
+                    <div ref={internationalSectionRef}>
 
-                    <Compare />
-          </div>
+                        <Compare />
+                    </div>
                     <FAQ topic='services/health-insurance' />
                 </div>
                 <Footer />

@@ -1,6 +1,6 @@
 'use client'
-import { LinkedIn, Facebook, WhatsApp, YouTube, ContentCopy, Twitter } from '@mui/icons-material'
-import { Box, Grid, TextField, FormControl, Select, MenuItem } from '@mui/material'
+import { LinkedIn, Facebook, WhatsApp, ContentCopy, Twitter } from '@mui/icons-material'
+import { Box, Grid, TextField, FormControl, Select, MenuItem, SelectChangeEvent } from '@mui/material'
 import { useParams, useRouter } from 'next/navigation'
 import React, { useEffect, useRef, useState } from 'react'
 import { tableOfContents } from '../constant'
@@ -11,7 +11,6 @@ import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import RemoveCircleOutlineIcon from '@mui/icons-material/RemoveCircleOutline';
 import { generateUniqueIdsForHeadings } from '@/utils/blogContentHealper'
 import * as tocbot from 'tocbot';
-import { setTimeout } from 'timers'
 import Image from 'next/image'
 import { useGetBlogByIdMutation } from '@/store/api/blogApi'
 import Nav from '@/components/common/Nav'
@@ -22,9 +21,9 @@ import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import DescriptionIcon from '@mui/icons-material/Description';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import './style.css'
-import { parse } from "node-html-parser";
 import XIcon from '@mui/icons-material/X';
-import Head from 'next/head'; // Import next/head
+import Loading from '../loading'
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 
 declare module 'tocbot' {
     export function init(options: any): void;
@@ -57,6 +56,8 @@ const ViewBlog = () => {
     const [contentWithIds, setContentWithIds] = useState<string>("");
     const [loading, setLoading] = useState(true);
     const router = useRouter();
+    const [headings, setHeadings] = useState<{ id: string; text: string }[]>([]);
+    const [activeHeading, setActiveHeading] = useState<string>("");
 
     useEffect(() => {
         (async () => {
@@ -69,6 +70,16 @@ const ViewBlog = () => {
         if (blog?.content) {
             const updatedContent = generateUniqueIdsForHeadings(blog.content);
             setContentWithIds(updatedContent);
+
+            // Extract headings for the select dropdown and TOC
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(updatedContent, 'text/html');
+            const headingElements = doc.querySelectorAll('h1, h2, h3, h4, h5, h6');
+            const headingList = Array.from(headingElements).map((el) => ({
+                id: el.id,
+                text: el.textContent || '',
+            }));
+            setHeadings(headingList);
         }
     }, [blog?.content]);
 
@@ -82,18 +93,49 @@ const ViewBlog = () => {
                     tocbot.init({
                         tocSelector: '.toc',
                         contentSelector: '.blog-content',
-                        headingSelector: 'h1, h2, h3, h4 ,h5, h6',
+                        headingSelector: 'h1, h2, h3, h4, h5, h6',
                         headingsOffset: 20,
                         scrollSmoothOffset: -130,
                         activeLinkClass: 'is-active-link',
                         throttleTimeout: 100,
+                        // Update active heading on scroll
+                        onClick: (e: Event) => {
+                            const target = e.target as HTMLAnchorElement;
+                            if (target.hash) {
+                                setActiveHeading(target.hash.slice(1));
+                            }
+                        },
                     });
+
+                    // Monitor scroll to update active heading
+                    const handleScroll = () => {
+                        const scrollPosition = window.scrollY;
+                        let currentActive = '';
+                        headings.forEach((heading) => {
+                            const element = document.getElementById(heading.id);
+                            if (element) {
+                                const rect = element.getBoundingClientRect();
+                                if (rect.top <= 150 && rect.top >= -rect.height) {
+                                    currentActive = heading.id;
+                                }
+                            }
+                        });
+                        if (currentActive) {
+                            setActiveHeading(currentActive);
+                        }
+                    };
+
+                    window.addEventListener('scroll', handleScroll);
 
                     setTimeout(() => {
                         tocbot.refresh();
                     }, 500);
 
                     setLoading(false);
+
+                    return () => {
+                        window.removeEventListener('scroll', handleScroll);
+                    };
                 });
             };
 
@@ -101,7 +143,21 @@ const ViewBlog = () => {
         }
 
         return () => tocbot.destroy();
-    }, [contentWithIds]);
+    }, [contentWithIds, headings]);
+
+    const handleSelectChange = (event: SelectChangeEvent<string>) => {
+        const selectedId = event.target.value;
+        setActiveHeading(selectedId);
+        const element = document.getElementById(selectedId);
+        if (element) {
+            const offset = 130; // Adjust based on nav height
+            const elementPosition = element.getBoundingClientRect().top + window.scrollY;
+            window.scrollTo({
+                top: elementPosition - offset,
+                behavior: 'smooth',
+            });
+        }
+    };
 
     const [showMore, setShowMore] = useState(false)
     const toolsToShow = showMore ? tools : tools.slice(0, 4)
@@ -146,6 +202,12 @@ const ViewBlog = () => {
     const metaData = blog?.metaData ? extractJsonFromScript(blog.metaData) : "";
     const schemaData = metaData;
 
+    if (loading) {
+        return (
+            <Loading />
+        );
+    }
+
     return (
         <>
             {schemaData && (
@@ -169,12 +231,15 @@ const ViewBlog = () => {
                         </div>
                     </div>
 
-                    <div className={`mx-6 `}>
-                        <div className='py-5 px-3'>
+                    <div className={`mx-4 `}>
+                        <div className='py-5 '>
                             <NavBreadcrumbs blogName={blog?.title} />
                         </div>
 
-                        <div className="flex justify-between sticky ">
+                        {/* Mobile ToC Select Dropdown */}
+
+
+                        <div className="flex justify-between sticky">
                             <div className='flex xl:w-3/4 gap-6 w-full'>
                                 <div className="hidden md:block max-w-64 p-4 pb-14 sticky h-screen top-14">
                                     <div className='flex justify-start items-center gap-4 py-3 px-1 border-b w-[250px] '>
@@ -185,25 +250,25 @@ const ViewBlog = () => {
                                         <XIcon style={{ color: "#000000", cursor: "pointer" }} width={24} height={24} onClick={() => handleShareClick("twitter")} />
                                         <ContentCopy width={24} height={24} className='cursor-pointer' onClick={handleCopyClick} />
                                     </div>
-                                    <p className="text-[#3A3A3A] font-bold text-2xl mb-7">TABLE OF CONTENT</p>
-                                    <div className="toc"></div>
+                                    <p className=" !font-semibold text-xl mb-7">TABLE OF CONTENT</p>
+                                    <div className="toc text-black border-r pr-1"></div>
                                 </div>
                                 <div className="p-4 w-full">
-                                    <h1 className="text-3xl my-5 font-bold text-[#3A3A3A]">{blog?.title}</h1>
-                                    <div className='flex justify-between items-center lg:text-sm md:text-[10px] text-[8px]'>
-                                        <div className='text-neutral-600 flex items-center gap-1'>
+                                    <h1 className="text-3xl my-5 font-bold ">{blog?.title}</h1>
+                                    <div className='grid grid-cols-2 md:flex gap-5 md:gap-0  justify-between items-center lg:text-sm md:text-[10px] text-[8px]'>
+                                        <div className='text-[#6941C6] flex items-center gap-1'>
                                             <CalendarTodayIcon fontSize='small' className='text-secondary-50' />
                                             {dayjs(blog?.updatedAt).format('dddd, D MMMM, YYYY')}
                                         </div>
-                                        <div className='text-[#006400] flex items-center gap-1'>
+                                        <div className='text-[#41DD3E] flex items-center gap-1'>
                                             <AccessTimeIcon fontSize='small' className='text-secondary-50' />
                                             {blog?.readTime + " min"}
                                         </div>
-                                        <div className='text-neutral-600 flex items-center gap-1 cursor-pointer' >
+                                        <div className='text-[#6941C6] flex items-center gap-1 cursor-pointer' >
                                             <DescriptionIcon fontSize='small' className='text-secondary-50' />
                                             <span className='cursor-default'>Written by: </span ><span className='hover:underline text-[#6941C6]' onClick={() => router.push(`/writer-page/${blog?.overviewWriter?.slug}`)}>{blog?.userName.split(' ')[0]}</span>
                                         </div>
-                                        <div className='text-[#006400] flex items-center gap-1'>
+                                        <div className='text-[#41DD3E] flex items-center gap-1'>
                                             <VisibilityIcon fontSize='small' className='text-secondary-50' />
                                             {blog?.views + "+ reads"}
                                         </div>
@@ -211,15 +276,66 @@ const ViewBlog = () => {
                                     <div className='my-12'>
                                         <Image alt={blog?.thumbnailAlt || 'BLog Thumbnail'} src={blog?.thumbnail_url || "https://res.cloudinary.com/dydvnnl6r/image/upload/v1727241978/Blog/ohbndroceggjmofgmlzy.png"} width={800} height={500} className='object-cover w-full' priority layout="responsive" />
                                     </div>
+                                    <div className="md:hidden sticky top-14 z-10 bg-white  -mx-8 ">
+                                        <FormControl fullWidth>
+                                            <Select
+                                                value={activeHeading}
+                                                onChange={handleSelectChange}
+                                                displayEmpty
+                                                IconComponent={KeyboardArrowDownIcon}
+                                                className='px-4'
+                                                sx={{
+                                                    height: '64px',
+                                                    fontSize: '14px',
+                                                    fontWeight: 600,
+                                                    boxShadow: '0px 4px 24px 0px #4479CE40',
+                                                    '& .MuiOutlinedInput-notchedOutline': {
+                                                        border: 'none'
+                                                    },
+                                                    '&:hover .MuiOutlinedInput-notchedOutline': {
+                                                        border: 'none'
+                                                    },
+                                                    '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
+                                                        border: 'none'
+                                                    },
+                                                    '& .MuiSelect-select': {
+                                                        whiteSpace: 'normal',
+                                                        wordBreak: 'break-word'
+                                                    },
+                                                    '& .MuiSelect-icon': {
+                                                        right: '16px'
+                                                    }
+                                                }}
+                                                MenuProps={{
+                                                    PaperProps: {
+                                                        sx: {
+                                                            maxHeight: 300,
+                                                            '& .MuiMenuItem-root': {
+                                                                whiteSpace: 'normal',
+                                                                wordBreak: 'break-word'
+                                                            }
+                                                        }
+                                                    }
+                                                }}
+                                            >
+                                                <MenuItem value="" disabled>
+                                                    Table of Contents
+                                                </MenuItem>
+                                                {headings.map((heading) => (
+                                                    <MenuItem key={heading.id} value={heading.id}>
+                                                        {heading.text}
+                                                    </MenuItem>
+                                                ))}
+                                            </Select>
+                                        </FormControl>
+                                    </div>
                                     {contentWithIds &&
                                         <div
                                             className="blog-content"
                                             dangerouslySetInnerHTML={{ __html: contentWithIds }}
                                         />
                                     }
-
                                 </div>
-
                             </div>
                             <div className="hidden xl:block max-w-xs p-4 h-screen sticky overflow-y-scroll top-14 pb-14 w-1/4">
                                 <div className='py-3'>
@@ -305,7 +421,7 @@ const ViewBlog = () => {
                                                 </div>
                                                 <Box className="mt-4">
                                                     <div className="text-[11px] font-sarabun text-center">
-                                                        By continuing, I have read Epicred's <span className="text-[#3A71FF]">terms</span> and <span className="text-[#3A71FF]">privacy policy.</span>
+                                                        By continuing, I have read EpiCred's <span className="text-[#3A71FF]">terms</span> and <span className="text-[#3A71FF]">privacy policy.</span>
                                                     </div>
                                                     <Box className="flex gap-4 justify-center mt-2">
                                                         <button type="submit" className="bg-custom-effect hover:scale-105 transition-custom py-3 text-xs px-5 w-60 rounded-lg text-white my-2 font-bold">
@@ -343,16 +459,15 @@ const ViewBlog = () => {
                                 </div>
                             </div>
                         </div>
-                        <div className='mt-10 md:pl-64  '>
+                        <div className='mt-10 md:pl-64'>
                             <RelatedBlog blogTopic={blog?.topic} />
                         </div>
                     </div>
                 </div>
-
                 <Footer />
             </Nav>
         </>
     );
 }
 
-export default ViewBlog
+export default ViewBlog; 

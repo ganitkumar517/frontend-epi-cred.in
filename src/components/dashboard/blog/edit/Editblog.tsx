@@ -276,210 +276,26 @@ const EditBlog: React.FC = () => {
                         {({ setFieldValue, values, errors, touched, isSubmitting }) => (
                             <Form>
                                 <div className="flex flex-col gap-10">
-                                    {step === 1 && (
-                                        <>
-                                            <div className="flex flex-col md:flex-row gap-8">
-                                                <div className="w-full md:w-1/2 rounded-2xl p-8 flex flex-col"
-                                                    style={{ boxShadow: "0px 4px 32px 0px #4479CE29" }}
-                                                >
-                                                    <label htmlFor="title" className="text-[#02347D] font-bold mb-3">
-                                                        Blog Title
-                                                    </label>
-                                                    <Field
-                                                        as={TextField}
-                                                        required
-                                                        fullWidth
-                                                        id="title"
-                                                        name="blogTitle"
-                                                        placeholder="Blog Title Here"
-                                                        error={touched.blogTitle && Boolean(errors.blogTitle)}
-                                                        helperText={touched.blogTitle && errors.blogTitle}
-                                                        InputProps={{
-                                                            sx: {
-                                                                borderRadius: "16px",
-                                                            },
-                                                        }}
-                                                    />
-                                                </div>
-                                                <div className="w-full md:w-1/2 rounded-2xl p-8 flex flex-col"
-                                                    style={{ boxShadow: "0px 4px 32px 0px #4479CE29" }}
-                                                >
-                                                    <label htmlFor="summary" className="text-[#02347D] font-bold mb-3">
-                                                        Blog Subtitle
-                                                    </label>
-                                                    <Field
-                                                        as={TextField}
-                                                        required
-                                                        fullWidth
-                                                        id="summary"
-                                                        name="desc"
-                                                        placeholder="Blog Subtitle Here"
-                                                        error={touched.desc && Boolean(errors.desc)}
-                                                        helperText={touched.desc && errors.desc}
-                                                        InputProps={{
-                                                            sx: {
-                                                                borderRadius: "16px",
-                                                            },
-                                                        }}
-                                                    />
-                                                </div>
-                                            </div>
-                                            <div className="flex flex-col md:flex-row gap-8">
-                                                <div className="w-full md:w-1/2 rounded-2xl p-8"
-                                                    style={{ boxShadow: "0px 4px 32px 0px #4479CE29" }}
-                                                >
-                                                    <label htmlFor="thumbnail" className="text-[#02347D] font-bold mb-3">
-                                                        Blog Thumbnail
-                                                    </label>
-                                                    {!thumbnailFile ? (
-                                                        <div>
-                                                            <DragAndDropFileUpload
-                                                                onChange={(e: any) => {
-                                                                    if (e.target.files) {
-                                                                        setFieldValue("thumbnail", e.target.files[0]);
-                                                                        setThumbnailFile({
-                                                                            url: URL.createObjectURL(e.target.files[0]),
-                                                                            name: e.target.files[0].name
-                                                                        });
-                                                                    }
-                                                                }}
-                                                                type={"image/*"}
-                                                                name="thumbnail"
-                                                            />
-                                                            {touched.thumbnail && errors.thumbnail && (
-                                                                <span className="ml-2 text-sm text-red-500">
-                                                                    {errors.thumbnail as string}
-                                                                </span>
-                                                            )}
-                                                        </div>
-                                                    ) : (
-                                                        <div className="h-16 w-full rounded-xl border border-neutral-200 mb-6 flex items-center justify-between px-4 text-[#3A3A3A]">
-                                                            <a href={thumbnailFile.url} target="_blank" rel="noopener noreferrer">
-                                                                {thumbnailFile.name}
-                                                            </a>
-                                                            <button onClick={() => {
-                                                                setThumbnailFile(null);
-                                                                setFieldValue("thumbnail", null);
-                                                            }}>
-                                                                <CloseIcon className="cursor-pointer w-6 h-6" />
-                                                            </button>
-                                                        </div>
-                                                    )}
-                                                </div>
-                                                <div className="w-full md:w-1/2 rounded-2xl p-8 flex flex-col"
-                                                    style={{ boxShadow: "0px 4px 32px 0px #4479CE29" }}
-                                                >
-                                                    <label htmlFor="thumbnailAlt" className="text-[#02347D] font-bold mb-3">
-                                                        Blog Thumbnail Alt Text
-                                                    </label>
-                                                    <Field
-                                                        as={TextField}
-                                                        required
-                                                        fullWidth
-                                                        id="thumbnailAlt"
-                                                        name="thumbnailAlt"
-                                                        placeholder="Blog Thumbnail Alt Here"
-                                                        error={touched.thumbnailAlt && Boolean(errors.thumbnailAlt)}
-                                                        helperText={touched.thumbnailAlt && errors.thumbnailAlt}
-                                                        InputProps={{
-                                                            sx: {
-                                                                borderRadius: "16px",
-                                                            },
-                                                        }}
-                                                    />
-                                                </div>
-                                            </div>
-                                            <div className="flex justify-end my-10">
-                                                <button
-                                                    type="button"
-                                                    className="py-2 rounded-lg font-bold w-40 bg-custom-effect hover:scale-105 transition-custom  text-white text-base"
-                                                    onClick={handleNext}
-                                                >
-                                                    Next
-                                                </button>
-                                            </div>
-                                        </>
-                                    )}
-
-                                    {step === 2 && (
-                                        <>
-                                            <div className="rounded-2xl p-8 flex flex-col"
+                                    <div
+                                        className={`${step === 1 ? " flex flex-col gap-8" : "hidden"
+                                            }`}
+                                    >
+                                        <div className="flex flex-col md:flex-row gap-8">
+                                            <div className="w-full md:w-1/2 rounded-2xl p-8 flex flex-col"
                                                 style={{ boxShadow: "0px 4px 32px 0px #4479CE29" }}
                                             >
-                                                <label htmlFor="topics" className="text-[#02347D] font-bold mb-3">
-                                                    Blog Topics
-                                                </label>
-                                                <FormControl fullWidth>
-                                                    <Autocomplete
-                                                        multiple
-                                                        value={values.topics}
-                                                        id="checkboxes-tags-demo"
-                                                        options={topics?.data || []}
-                                                        defaultValue={[]}
-                                                        disableCloseOnSelect
-                                                        getOptionLabel={(option: any) => option?.topic}
-                                                        onChange={(event: any, value: any) =>
-                                                            setFieldValue(
-                                                                "topics",
-                                                                value.map((v: any) => ({ _id: v?._id, topic: v.topic }))
-                                                            )
-                                                        }
-                                                        sx={{
-                                                            borderRadius: "16px",
-                                                        }}
-                                                        renderOption={(props, option, { selected }) => {
-                                                            console.log(props, option, selected, 'sel.ectbar')
-                                                            return (
-                                                                <li {...props} key={option?._id || option?.topic}>
-                                                                    <Checkbox
-                                                                        icon={icon}
-                                                                        checkedIcon={checkedIcon}
-                                                                        style={{ marginRight: 8 }}
-                                                                        checked={selected}
-                                                                    />
-                                                                    {option?.topic}
-                                                                </li>
-                                                            );
-                                                        }}
-                                                        renderInput={(params) => (
-                                                            <TextField
-                                                                {...params}
-                                                                placeholder="Select topics"
-                                                                error={touched.topics && Boolean(errors.topics)}
-                                                                helperText={touched.topics && errors.topics as string}
-                                                            />
-                                                        )}
-                                                    />
-                                                </FormControl>
-                                                {touched.topics && errors.topics && (
-                                                    <span className="ml-2 text-sm text-red-500">
-                                                        {errors.topics as string}
-                                                    </span>
-                                                )}
-                                            </div>
-                                            <div
-                                                className="rounded-2xl p-8"
-                                                style={{ boxShadow: "0px 4px 32px 0px #4479CE29" }}
-                                            >
-                                                <div className="mt-1">
-                                                    <ContentEditor model={blogContent} onModelChange={setBlogContent} />
-                                                </div>
-                                            </div>
-                                            <div className="rounded-2xl p-8 flex flex-col"
-                                                style={{ boxShadow: "0px 4px 32px 0px #4479CE29" }}
-                                            >
-                                                <label htmlFor="slug" className="text-[#02347D] font-bold mb-3">
-                                                    Blog Slug
+                                                <label htmlFor="title" className="text-[#02347D] font-bold mb-3">
+                                                    Blog Title
                                                 </label>
                                                 <Field
                                                     as={TextField}
                                                     required
                                                     fullWidth
-                                                    id="slug"
-                                                    name="slug"
-                                                    placeholder="Blog Slug Here"
-                                                    error={touched.slug && Boolean(errors.slug)}
-                                                    helperText={touched.slug && errors.slug}
+                                                    id="title"
+                                                    name="blogTitle"
+                                                    placeholder="Blog Title Here"
+                                                    error={touched.blogTitle && Boolean(errors.blogTitle)}
+                                                    helperText={touched.blogTitle && errors.blogTitle}
                                                     InputProps={{
                                                         sx: {
                                                             borderRadius: "16px",
@@ -487,143 +303,330 @@ const EditBlog: React.FC = () => {
                                                     }}
                                                 />
                                             </div>
-                                            <div className="flex justify-between my-10">
-                                                <button
-                                                    type="button"
-                                                    className="border-gradient py-2 w-32 rounded-lg"
-                                                    onClick={handleBack}
-                                                >
-                                                    <div className="text-gradient font-bold">Back</div>
-                                                </button>
-                                                <button
-                                                    type="button"
-                                                    className="py-2 rounded-lg font-bold w-40 bg-custom-effect hover:scale-105 transition-custom  text-white text-base"
-                                                    onClick={handleNext}
-                                                >
-                                                    Next
-                                                </button>
+                                            <div className="w-full md:w-1/2 rounded-2xl p-8 flex flex-col"
+                                                style={{ boxShadow: "0px 4px 32px 0px #4479CE29" }}
+                                            >
+                                                <label htmlFor="summary" className="text-[#02347D] font-bold mb-3">
+                                                    Blog Subtitle
+                                                </label>
+                                                <Field
+                                                    as={TextField}
+                                                    required
+                                                    fullWidth
+                                                    id="summary"
+                                                    name="desc"
+                                                    placeholder="Blog Subtitle Here"
+                                                    error={touched.desc && Boolean(errors.desc)}
+                                                    helperText={touched.desc && errors.desc}
+                                                    InputProps={{
+                                                        sx: {
+                                                            borderRadius: "16px",
+                                                        },
+                                                    }}
+                                                />
                                             </div>
-                                        </>
-                                    )}
-
-                                    {step === 3 && (
-                                        <>
-                                            <div className="flex flex-col md:flex-row gap-8">
-                                                <div className="w-full md:w-1/2 rounded-2xl p-8"
-                                                    style={{ boxShadow: "0px 4px 32px 0px #4479CE29" }}
-                                                >
-                                                    <label htmlFor="blogCode" className="text-[#02347D] font-bold mb-3">
-                                                        Blog FAQ Schema
-                                                    </label>
-                                                    <div className="mt-1">
-                                                        <Field
-                                                            as="textarea"
-                                                            name="blogCode"
-                                                            placeholder="Start writing..."
-                                                            className="w-full h-[150px] border rounded-lg p-2"
-
+                                        </div>
+                                        <div className="flex flex-col md:flex-row gap-8">
+                                            <div className="w-full md:w-1/2 rounded-2xl p-8"
+                                                style={{ boxShadow: "0px 4px 32px 0px #4479CE29" }}
+                                            >
+                                                <label htmlFor="thumbnail" className="text-[#02347D] font-bold mb-3">
+                                                    Blog Thumbnail
+                                                </label>
+                                                {!thumbnailFile ? (
+                                                    <div>
+                                                        <DragAndDropFileUpload
+                                                            onChange={(e: any) => {
+                                                                if (e.target.files) {
+                                                                    setFieldValue("thumbnail", e.target.files[0]);
+                                                                    setThumbnailFile({
+                                                                        url: URL.createObjectURL(e.target.files[0]),
+                                                                        name: e.target.files[0].name
+                                                                    });
+                                                                }
+                                                            }}
+                                                            type={"image/*"}
+                                                            name="thumbnail"
                                                         />
-                                                        {touched.blogCode && errors.blogCode && (
+                                                        {touched.thumbnail && errors.thumbnail && (
                                                             <span className="ml-2 text-sm text-red-500">
-                                                                {errors.blogCode}
+                                                                {errors.thumbnail as string}
                                                             </span>
                                                         )}
                                                     </div>
-                                                </div>
-                                                <div className="w-full md:w-1/2 rounded-2xl p-8 flex flex-col"
-                                                    style={{ boxShadow: "0px 4px 32px 0px #4479CE29" }}
-                                                >
-                                                    <label htmlFor="readTime" className="text-[#02347D] font-bold mb-3">
-                                                        Blog Read Time (in min)
-                                                    </label>
+                                                ) : (
+                                                    <div className="h-16 w-full rounded-xl border border-neutral-200 mb-6 flex items-center justify-between px-4 text-[#3A3A3A]">
+                                                        <a href={thumbnailFile.url} target="_blank" rel="noopener noreferrer">
+                                                            {thumbnailFile.name}
+                                                        </a>
+                                                        <button onClick={() => {
+                                                            setThumbnailFile(null);
+                                                            setFieldValue("thumbnail", null);
+                                                        }}>
+                                                            <CloseIcon className="cursor-pointer w-6 h-6" />
+                                                        </button>
+                                                    </div>
+                                                )}
+                                            </div>
+                                            <div className="w-full md:w-1/2 rounded-2xl p-8 flex flex-col"
+                                                style={{ boxShadow: "0px 4px 32px 0px #4479CE29" }}
+                                            >
+                                                <label htmlFor="thumbnailAlt" className="text-[#02347D] font-bold mb-3">
+                                                    Blog Thumbnail Alt Text
+                                                </label>
+                                                <Field
+                                                    as={TextField}
+                                                    required
+                                                    fullWidth
+                                                    id="thumbnailAlt"
+                                                    name="thumbnailAlt"
+                                                    placeholder="Blog Thumbnail Alt Here"
+                                                    error={touched.thumbnailAlt && Boolean(errors.thumbnailAlt)}
+                                                    helperText={touched.thumbnailAlt && errors.thumbnailAlt}
+                                                    InputProps={{
+                                                        sx: {
+                                                            borderRadius: "16px",
+                                                        },
+                                                    }}
+                                                />
+                                            </div>
+                                        </div>
+                                        <div className="flex justify-end my-10">
+                                            <button
+                                                type="button"
+                                                className="py-2 rounded-lg font-bold w-40 bg-custom-effect hover:scale-105 transition-custom  text-white text-base"
+                                                onClick={handleNext}
+                                            >
+                                                Next
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div
+                                        className={`${step === 2 ? " flex flex-col gap-8" : "hidden"
+                                            }`}
+                                    >
+                                        <div className="rounded-2xl p-8 flex flex-col"
+                                            style={{ boxShadow: "0px 4px 32px 0px #4479CE29" }}
+                                        >
+                                            <label htmlFor="topics" className="text-[#02347D] font-bold mb-3">
+                                                Blog Topics
+                                            </label>
+                                            <FormControl fullWidth>
+                                                <Autocomplete
+                                                    multiple
+                                                    value={values.topics}
+                                                    id="checkboxes-tags-demo"
+                                                    options={topics?.data || []}
+                                                    defaultValue={[]}
+                                                    disableCloseOnSelect
+                                                    getOptionLabel={(option: any) => option?.topic}
+                                                    onChange={(event: any, value: any) =>
+                                                        setFieldValue(
+                                                            "topics",
+                                                            value.map((v: any) => ({ _id: v?._id, topic: v.topic }))
+                                                        )
+                                                    }
+                                                    sx={{
+                                                        borderRadius: "16px",
+                                                    }}
+                                                    renderOption={(props, option, { selected }) => {
+                                                        console.log(props, option, selected, 'sel.ectbar')
+                                                        return (
+                                                            <li {...props} key={option?._id || option?.topic}>
+                                                                <Checkbox
+                                                                    icon={icon}
+                                                                    checkedIcon={checkedIcon}
+                                                                    style={{ marginRight: 8 }}
+                                                                    checked={selected}
+                                                                />
+                                                                {option?.topic}
+                                                            </li>
+                                                        );
+                                                    }}
+                                                    renderInput={(params) => (
+                                                        <TextField
+                                                            {...params}
+                                                            placeholder="Select topics"
+                                                            error={touched.topics && Boolean(errors.topics)}
+                                                            helperText={touched.topics && errors.topics as string}
+                                                        />
+                                                    )}
+                                                />
+                                            </FormControl>
+                                            {touched.topics && errors.topics && (
+                                                <span className="ml-2 text-sm text-red-500">
+                                                    {errors.topics as string}
+                                                </span>
+                                            )}
+                                        </div>
+                                        <div
+                                            className="rounded-2xl p-8"
+                                            style={{ boxShadow: "0px 4px 32px 0px #4479CE29" }}
+                                        >
+                                            <div className="mt-1">
+                                                <ContentEditor model={blogContent} onModelChange={setBlogContent} />
+                                            </div>
+                                        </div>
+                                        <div className="rounded-2xl p-8 flex flex-col"
+                                            style={{ boxShadow: "0px 4px 32px 0px #4479CE29" }}
+                                        >
+                                            <label htmlFor="slug" className="text-[#02347D] font-bold mb-3">
+                                                Blog Slug
+                                            </label>
+                                            <Field
+                                                as={TextField}
+                                                required
+                                                fullWidth
+                                                id="slug"
+                                                name="slug"
+                                                placeholder="Blog Slug Here"
+                                                error={touched.slug && Boolean(errors.slug)}
+                                                helperText={touched.slug && errors.slug}
+                                                InputProps={{
+                                                    sx: {
+                                                        borderRadius: "16px",
+                                                    },
+                                                }}
+                                            />
+                                        </div>
+                                        <div className="flex justify-between my-10">
+                                            <button
+                                                type="button"
+                                                className="border-gradient py-2 w-32 rounded-lg"
+                                                onClick={handleBack}
+                                            >
+                                                <div className="text-gradient font-bold">Back</div>
+                                            </button>
+                                            <button
+                                                type="button"
+                                                className="py-2 rounded-lg font-bold w-40 bg-custom-effect hover:scale-105 transition-custom  text-white text-base"
+                                                onClick={handleNext}
+                                            >
+                                                Next
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div
+                                        className={`${step === 3 ? " flex flex-col gap-8" : "hidden"
+                                            }`}
+                                    >
+                                        <div className="flex flex-col md:flex-row gap-8">
+                                            <div className="w-full md:w-1/2 rounded-2xl p-8"
+                                                style={{ boxShadow: "0px 4px 32px 0px #4479CE29" }}
+                                            >
+                                                <label htmlFor="blogCode" className="text-[#02347D] font-bold mb-3">
+                                                    Blog FAQ Schema
+                                                </label>
+                                                <div className="mt-1">
                                                     <Field
-                                                        as={TextField}
-                                                        required
-                                                        fullWidth
-                                                        id="readTime"
-                                                        name="readTime"
-                                                        type="number" // Restrict to numbers
-                                                        placeholder="Enter Blog read time in min"
-                                                        error={touched.readTime && Boolean(errors.readTime)}
-                                                        helperText={touched.readTime && errors.readTime}
-                                                        inputProps={{
-                                                            min: 1, // Ensures only positive numbers greater than 0
-                                                            step: 1, // Optional: Allows only whole numbers
-                                                        }}
-                                                        InputProps={{
-                                                            sx: {
-                                                                borderRadius: "16px",
-                                                            },
-                                                        }}
+                                                        as="textarea"
+                                                        name="blogCode"
+                                                        placeholder="Start writing..."
+                                                        className="w-full h-[150px] border rounded-lg p-2"
+
                                                     />
+                                                    {touched.blogCode && errors.blogCode && (
+                                                        <span className="ml-2 text-sm text-red-500">
+                                                            {errors.blogCode}
+                                                        </span>
+                                                    )}
                                                 </div>
                                             </div>
-                                            <div className="flex flex-col md:flex-row gap-8">
-                                                <div className="w-full md:w-1/2 rounded-2xl p-8 flex flex-col"
-                                                    style={{ boxShadow: "0px 4px 32px 0px #4479CE29" }}
-                                                >
-                                                    <label htmlFor="metaTitle" className="text-[#02347D] font-bold mb-3">
-                                                        Meta Title
-                                                    </label>
-                                                    <Field
-                                                        as={TextField}
-                                                        required
-                                                        fullWidth
-                                                        id="metaTitle"
-                                                        name="metaTitle"
-                                                        placeholder="Enter meta title for SEO"
-                                                        error={touched.metaTitle && Boolean(errors.metaTitle)}
-                                                        helperText={touched.metaTitle && errors.metaTitle}
-                                                        InputProps={{
-                                                            sx: {
-                                                                borderRadius: "16px",
-                                                            },
-                                                        }}
-                                                    />
-                                                </div>
-                                                <div className="w-full md:w-1/2 rounded-2xl p-8 flex flex-col"
-                                                    style={{ boxShadow: "0px 4px 32px 0px #4479CE29" }}
-                                                >
-                                                    <label htmlFor="metaDescription" className="text-[#02347D] font-bold mb-3">
-                                                        Meta Description
-                                                    </label>
-                                                    <Field
-                                                        as={TextField}
-                                                        required
-                                                        fullWidth
-                                                        id="metaDescription"
-                                                        name="metaDescription"
-                                                        placeholder="Enter meta description for SEO"
-                                                        multiline
-                                                        rows={1}
-                                                        error={touched.metaDescription && Boolean(errors.metaDescription)}
-                                                        helperText={touched.metaDescription && errors.metaDescription}
-                                                        InputProps={{
-                                                            sx: {
-                                                                borderRadius: "16px",
-                                                            },
-                                                        }}
-                                                    />
-                                                </div>
+                                            <div className="w-full md:w-1/2 rounded-2xl p-8 flex flex-col"
+                                                style={{ boxShadow: "0px 4px 32px 0px #4479CE29" }}
+                                            >
+                                                <label htmlFor="readTime" className="text-[#02347D] font-bold mb-3">
+                                                    Blog Read Time (in min)
+                                                </label>
+                                                <Field
+                                                    as={TextField}
+                                                    required
+                                                    fullWidth
+                                                    id="readTime"
+                                                    name="readTime"
+                                                    type="number" // Restrict to numbers
+                                                    placeholder="Enter Blog read time in min"
+                                                    error={touched.readTime && Boolean(errors.readTime)}
+                                                    helperText={touched.readTime && errors.readTime}
+                                                    inputProps={{
+                                                        min: 1, // Ensures only positive numbers greater than 0
+                                                        step: 1, // Optional: Allows only whole numbers
+                                                    }}
+                                                    InputProps={{
+                                                        sx: {
+                                                            borderRadius: "16px",
+                                                        },
+                                                    }}
+                                                />
                                             </div>
-                                            <div className="flex justify-between my-10">
-                                                <button
-                                                    type="button"
-                                                    className="border-gradient py-2 w-32 rounded-lg"
-                                                    onClick={handleBack}
-                                                >
-                                                    <div className="text-gradient font-bold">Back</div>
-                                                </button>
-                                                <button
-                                                    type="submit"
-                                                    className="py-2 rounded-lg font-bold w-40 bg-custom-effect hover:scale-105 transition-custom  text-white text-base"
-                                                    disabled={isLoading || isSubmitting}
-                                                >
-                                                    Submit
-                                                </button>
+                                        </div>
+                                        <div className="flex flex-col md:flex-row gap-8">
+                                            <div className="w-full md:w-1/2 rounded-2xl p-8 flex flex-col"
+                                                style={{ boxShadow: "0px 4px 32px 0px #4479CE29" }}
+                                            >
+                                                <label htmlFor="metaTitle" className="text-[#02347D] font-bold mb-3">
+                                                    Meta Title
+                                                </label>
+                                                <Field
+                                                    as={TextField}
+                                                    required
+                                                    fullWidth
+                                                    id="metaTitle"
+                                                    name="metaTitle"
+                                                    placeholder="Enter meta title for SEO"
+                                                    error={touched.metaTitle && Boolean(errors.metaTitle)}
+                                                    helperText={touched.metaTitle && errors.metaTitle}
+                                                    InputProps={{
+                                                        sx: {
+                                                            borderRadius: "16px",
+                                                        },
+                                                    }}
+                                                />
                                             </div>
-                                        </>
-                                    )}
+                                            <div className="w-full md:w-1/2 rounded-2xl p-8 flex flex-col"
+                                                style={{ boxShadow: "0px 4px 32px 0px #4479CE29" }}
+                                            >
+                                                <label htmlFor="metaDescription" className="text-[#02347D] font-bold mb-3">
+                                                    Meta Description
+                                                </label>
+                                                <Field
+                                                    as={TextField}
+                                                    required
+                                                    fullWidth
+                                                    id="metaDescription"
+                                                    name="metaDescription"
+                                                    placeholder="Enter meta description for SEO"
+                                                    multiline
+                                                    rows={1}
+                                                    error={touched.metaDescription && Boolean(errors.metaDescription)}
+                                                    helperText={touched.metaDescription && errors.metaDescription}
+                                                    InputProps={{
+                                                        sx: {
+                                                            borderRadius: "16px",
+                                                        },
+                                                    }}
+                                                />
+                                            </div>
+                                        </div>
+                                        <div className="flex justify-between my-10">
+                                            <button
+                                                type="button"
+                                                className="border-gradient py-2 w-32 rounded-lg"
+                                                onClick={handleBack}
+                                            >
+                                                <div className="text-gradient font-bold">Back</div>
+                                            </button>
+                                            <button
+                                                type="submit"
+                                                className="py-2 rounded-lg font-bold w-40 bg-custom-effect hover:scale-105 transition-custom  text-white text-base"
+                                                disabled={isLoading || isSubmitting}
+                                            >
+                                                Submit
+                                            </button>
+                                        </div>
+                                    </div>
                                 </div>
                             </Form>
                         )}

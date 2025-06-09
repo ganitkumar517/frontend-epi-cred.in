@@ -527,6 +527,13 @@ export default function Page({ model, onModelChange }: { model: string, onModelC
                         charCounterCount: true,
                         wordCounterCount: true,
                         // spellcheck: true,
+                        fontFamily: {
+                            defaultSelection: 'Sarabun',
+                            options: ['Sarabun', 'Arial', 'Helvetica', 'Times New Roman'],
+                            custom: {
+                                'Sarabun': 'Sarabun, sans-serif'
+                            }
+                        },
                         pluginsEnabled: [
                             "image",
                             "table",

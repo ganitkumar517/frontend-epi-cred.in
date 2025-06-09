@@ -1,0 +1,59 @@
+.fr-box.fr-basic .fr-element {
+    padding-left: 40px !important;
+}
+.fr-box.fr-basic .fr-element h1:before {
+    content: "h1";
+    position: absolute;
+    left: 10px;
+    margin-top: 10px;
+    color: #a3a3a3;  
+    font-size: medium;
+}
+.fr-box.fr-basic .fr-element h2:before {
+    content: "h2";
+    position: absolute;
+    left: 10px;
+    margin-top: 2px;
+    color: #a3a3a3;
+    font-size: medium;
+}
+.fr-box.fr-basic .fr-element h3:before {
+    content: "h3";
+    position: absolute;
+    left: 10px;
+    margin-top: 0px;
+    color: #a3a3a3;
+    font-size: medium;
+}
+.fr-box.fr-basic .fr-element h4:before {
+    content: "h4";
+    position: absolute;
+    left: 10px;
+    margin-top: -2px;
+    color: #a3a3a3;
+    font-size: medium;
+}
+.fr-box.fr-basic .fr-element h5:before {
+    content: "h5";
+    position: absolute;
+    left: 10px;
+    margin-top: -4px;
+    color: #a3a3a3;
+    font-size: medium;
+}
+.fr-box.fr-basic .fr-element h6:before {
+    content: "h6";
+    position: absolute;
+    left: 10px;
+    margin-top: -6px;
+    color: #a3a3a3;
+    font-size: medium;
+}
+/* .fr-box.fr-basic .fr-element p:before {
+    content: "p";
+    position: absolute;
+    left: 10px;
+    margin-top: -5px;
+    color: #a3a3a3;
+    font-size: medium;
+} */

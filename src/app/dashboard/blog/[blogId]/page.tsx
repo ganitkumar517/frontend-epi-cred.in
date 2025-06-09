@@ -25,6 +25,7 @@ import '@/app/blog/[blogId]/style.css'
 import NavBreadcrumbs from '@/app/blog/NavBreadCrumbs'
 import RelatedBlog from '@/app/blog/RelatedBlog'
 import XIcon from '@mui/icons-material/X';
+import Loading from '@/app/loading'
 
 const tools = [
     'Cost of living abroad',
@@ -126,6 +127,12 @@ const ViewBlog = () => {
         alert("URL copied to clipboard!");
     };
 
+    if (loading) {
+        return (
+            <Loading />
+        );
+    }
+
     return (
         <Nav>
             <div id='blog-detail' className='home-page'>
@@ -175,7 +182,7 @@ const ViewBlog = () => {
                                     </div>
                                     <div className='text-neutral-600 flex items-center gap-1 cursor-pointer' >
                                         <DescriptionIcon fontSize='small' className='text-secondary-50' />
-                                        <span className='cursor-default'>Written by: </span ><span className='hover:underline text-[#6941C6]' onClick={() => router.push(`/writer-page/${overviewData.user}`)}>{blog?.userName.split(' ')[0]}</span>
+                                        <span className='cursor-default'>Written by: </span ><span className='hover:underline text-[#6941C6]' >{blog?.userName.split(' ')[0]}</span>
                                     </div>
                                     <div className='text-[#006400] flex items-center gap-1'>
                                         <VisibilityIcon fontSize='small' className='text-secondary-50' />

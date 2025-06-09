@@ -56,8 +56,6 @@ const ViewBlog = () => {
     const [contentWithIds, setContentWithIds] = useState<string>("");
     const [loading, setLoading] = useState(true);
     const router = useRouter();
-    const [headings, setHeadings] = useState<{ id: string; text: string }[]>([]);
-    const [activeHeading, setActiveHeading] = useState<string>("");
 
     useEffect(() => {
         (async () => {
@@ -71,15 +69,6 @@ const ViewBlog = () => {
             const updatedContent = generateUniqueIdsForHeadings(blog.content);
             setContentWithIds(updatedContent);
 
-            // Extract headings for the select dropdown and TOC
-            const parser = new DOMParser();
-            const doc = parser.parseFromString(updatedContent, 'text/html');
-            const headingElements = doc.querySelectorAll('h1, h2, h3, h4, h5, h6');
-            const headingList = Array.from(headingElements).map((el) => ({
-                id: el.id,
-                text: el.textContent || '',
-            }));
-            setHeadings(headingList);
         }
     }, [blog?.content]);
 
@@ -93,49 +82,18 @@ const ViewBlog = () => {
                     tocbot.init({
                         tocSelector: '.toc',
                         contentSelector: '.blog-content',
-                        headingSelector: 'h1, h2, h3, h4, h5, h6',
+                        headingSelector: 'h1, h2, h3, h4 ,h5, h6',
                         headingsOffset: 20,
                         scrollSmoothOffset: -130,
                         activeLinkClass: 'is-active-link',
                         throttleTimeout: 100,
-                        // Update active heading on scroll
-                        onClick: (e: Event) => {
-                            const target = e.target as HTMLAnchorElement;
-                            if (target.hash) {
-                                setActiveHeading(target.hash.slice(1));
-                            }
-                        },
                     });
-
-                    // Monitor scroll to update active heading
-                    const handleScroll = () => {
-                        const scrollPosition = window.scrollY;
-                        let currentActive = '';
-                        headings.forEach((heading) => {
-                            const element = document.getElementById(heading.id);
-                            if (element) {
-                                const rect = element.getBoundingClientRect();
-                                if (rect.top <= 150 && rect.top >= -rect.height) {
-                                    currentActive = heading.id;
-                                }
-                            }
-                        });
-                        if (currentActive) {
-                            setActiveHeading(currentActive);
-                        }
-                    };
-
-                    window.addEventListener('scroll', handleScroll);
 
                     setTimeout(() => {
                         tocbot.refresh();
                     }, 500);
 
                     setLoading(false);
-
-                    return () => {
-                        window.removeEventListener('scroll', handleScroll);
-                    };
                 });
             };
 
@@ -143,21 +101,21 @@ const ViewBlog = () => {
         }
 
         return () => tocbot.destroy();
-    }, [contentWithIds, headings]);
+    }, [contentWithIds]);
 
-    const handleSelectChange = (event: SelectChangeEvent<string>) => {
-        const selectedId = event.target.value;
-        setActiveHeading(selectedId);
-        const element = document.getElementById(selectedId);
-        if (element) {
-            const offset = 130; // Adjust based on nav height
-            const elementPosition = element.getBoundingClientRect().top + window.scrollY;
-            window.scrollTo({
-                top: elementPosition - offset,
-                behavior: 'smooth',
-            });
-        }
-    };
+    // const handleSelectChange = (event: SelectChangeEvent<string>) => {
+    //     const selectedId = event.target.value;
+    //     setActiveHeading(selectedId);
+    //     const element = document.getElementById(selectedId);
+    //     if (element) {
+    //         const offset = 130; // Adjust based on nav height
+    //         const elementPosition = element.getBoundingClientRect().top + window.scrollY;
+    //         window.scrollTo({
+    //             top: elementPosition - offset,
+    //             behavior: 'smooth',
+    //         });
+    //     }
+    // };
 
     const [showMore, setShowMore] = useState(false)
     const toolsToShow = showMore ? tools : tools.slice(0, 4)
@@ -275,59 +233,6 @@ const ViewBlog = () => {
                                     </div>
                                     <div className='my-12'>
                                         <Image alt={blog?.thumbnailAlt || 'BLog Thumbnail'} src={blog?.thumbnail_url || "https://res.cloudinary.com/dydvnnl6r/image/upload/v1727241978/Blog/ohbndroceggjmofgmlzy.png"} width={800} height={500} className='object-cover w-full' priority layout="responsive" />
-                                    </div>
-                                    <div className="md:hidden sticky top-14 z-10 bg-white  -mx-8 ">
-                                        <FormControl fullWidth>
-                                            <Select
-                                                value={activeHeading}
-                                                onChange={handleSelectChange}
-                                                displayEmpty
-                                                IconComponent={KeyboardArrowDownIcon}
-                                                className='px-4'
-                                                sx={{
-                                                    height: '64px',
-                                                    fontSize: '14px',
-                                                    fontWeight: 600,
-                                                    boxShadow: '0px 4px 24px 0px #4479CE40',
-                                                    '& .MuiOutlinedInput-notchedOutline': {
-                                                        border: 'none'
-                                                    },
-                                                    '&:hover .MuiOutlinedInput-notchedOutline': {
-                                                        border: 'none'
-                                                    },
-                                                    '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
-                                                        border: 'none'
-                                                    },
-                                                    '& .MuiSelect-select': {
-                                                        whiteSpace: 'normal',
-                                                        wordBreak: 'break-word'
-                                                    },
-                                                    '& .MuiSelect-icon': {
-                                                        right: '16px'
-                                                    }
-                                                }}
-                                                MenuProps={{
-                                                    PaperProps: {
-                                                        sx: {
-                                                            maxHeight: 300,
-                                                            '& .MuiMenuItem-root': {
-                                                                whiteSpace: 'normal',
-                                                                wordBreak: 'break-word'
-                                                            }
-                                                        }
-                                                    }
-                                                }}
-                                            >
-                                                <MenuItem value="" disabled>
-                                                    Table of Contents
-                                                </MenuItem>
-                                                {headings.map((heading) => (
-                                                    <MenuItem key={heading.id} value={heading.id}>
-                                                        {heading.text}
-                                                    </MenuItem>
-                                                ))}
-                                            </Select>
-                                        </FormControl>
                                     </div>
                                     {contentWithIds &&
                                         <div

@@ -192,12 +192,14 @@ const ViewBlog = () => {
                                 <div className='my-12'>
                                     <Image alt={blog?.thumbnailAlt || 'BLog Thumbnail'} src={blog?.thumbnail_url || "https://res.cloudinary.com/dydvnnl6r/image/upload/v1727241978/Blog/ohbndroceggjmofgmlzy.png"} width={800} height={500} className='object-cover w-full' priority layout="responsive" />
                                 </div>
-                                {contentWithIds &&
-                                    <div
-                                        className="blog-content"
-                                        dangerouslySetInnerHTML={{ __html: contentWithIds }}
-                                    />
-                                }
+                                <div className='max-w-[732px]'>
+                                    {contentWithIds &&
+                                        <div
+                                            className="blog-content"
+                                            dangerouslySetInnerHTML={{ __html: contentWithIds }}
+                                        />
+                                    }
+                                </div>
                             </div>
                         </div>
                         <div className="hidden xl:block max-w-xs p-4 h-screen sticky overflow-y-scroll top-14 pb-14  w-1/4">

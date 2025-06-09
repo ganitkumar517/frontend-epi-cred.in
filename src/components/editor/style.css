@@ -68,6 +68,10 @@
 #blog-detail th , td {
   border: 1px solid black;
 }
+ 
+#blog-detail td:first-child {
+  font-weight: bold;
+}
 
 #blog-detail td {
  padding: 8px;

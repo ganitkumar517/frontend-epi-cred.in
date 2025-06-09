@@ -49,7 +49,7 @@ interface ComponentConfig {
     htmlTemplate: (config: any) => string;
     configFields?: {
         label: string;
-        type: "text" | "textarea" | "select" | "variantButtons";
+        type: "text" | "textarea" | "select" | "variantButtons" | "code";
         name: string;
         options?: string[];
         variantStyles?: { [key: string]: string }; // For variantButtons
@@ -74,7 +74,7 @@ const componentsConfig: ComponentConfig[] = [
         name: "Button",
         value: "button",
         htmlTemplate: (config) => `
-        <div class="flex ${config.alignStyles[config.alignment]} my-2"><button class="${config.variationStyles[config.variation]} ${config.sizeStyles[config.size]} ${config.widthStyles[config.width]} ${config.customClass} text-center rounded-md transition-colors duration-300 m-2" onclick="window.location.href='${config.onClick}'">${config.text}</button></div><br/></br>`,
+        <div class="flex ${config.alignStyles[config.alignment]}  my-16"><button class="${config.variationStyles[config.variation]} ${config.sizeStyles[config.size]} ${config.widthStyles[config.width]} ${config.customClass} text-center rounded-md transition-colors duration-300 m-2" onclick="window.location.href='${config.onClick}'">${config.text}</button></div><br/></br>`,
         configFields: [
             {
                 label: "Variation",
@@ -135,7 +135,7 @@ const componentsConfig: ComponentConfig[] = [
     {
         name: "Container",
         value: "container",
-        htmlTemplate: (config) => `<div class="p-5 border border-dashed border-gray-300 m-2">${config.content}</div><br/>`,
+        htmlTemplate: (config) => `<div class="p-5 border border-dashed border-gray-300 m-2 my-16">${config.content}</div><br/>`,
         configFields: [
             { label: "Content", type: "textarea", name: "content" },
         ],
@@ -146,7 +146,7 @@ const componentsConfig: ComponentConfig[] = [
         name: "FAQ",
         value: "faq",
         htmlTemplate: (config) => `
-          <div class="mt-16"><h2 class="text-[#3A3A3A] text-center py-10 font-bold lg:text-2xl md:text-xl  text-base relative">Frequently Asked<span class="text-gradient ml-2 lg:inline xl:inline md:inline">Questions</span></h2><div class="space-y-8 md:px-10 px-4">${config.faqs.map((faq: { question: string; answer: string }, index: number) => `<div class="overflow-hidden rounded-md min-w-full ${index % 2 !== 0 ? 'bg-[#EDF4FF]' : 'bg-[#FDEFFF]'} transition-all duration-300"><p class="w-full text-left px-4 py-5 md:text-base text-sm font-semibold flex justify-between items-center rounded-md">${faq.question}</p><div class="transition-all duration-500 ease-in-out overflow-hidden max-h-96 opacity-100 py-5 bg-white md:text-sm text-xs whitespace-pre-line px-4 border border-[#FDEFFF] border-t-0 rounded-md rounded-t-none">${faq.answer}</div></div>`).join("")}</div></div><br/>`,
+          <div class="my-16"><h2 class="text-[#3A3A3A] text-center py-10 font-bold lg:text-2xl md:text-xl  text-base relative">Frequently Asked<span class="text-gradient ml-2 lg:inline xl:inline md:inline">Questions</span></h2><div class="space-y-8 md:px-10 px-4">${config.faqs.map((faq: { question: string; answer: string }, index: number) => `<div class="overflow-hidden rounded-md min-w-full ${index % 2 !== 0 ? 'bg-[#EDF4FF]' : 'bg-[#FDEFFF]'} transition-all duration-300"><p class="w-full text-left px-4 py-5 md:text-base text-sm font-semibold flex justify-between items-center rounded-md">${faq.question}</p><div class="transition-all duration-500 ease-in-out overflow-hidden max-h-96 opacity-100 py-5 bg-white md:text-sm text-xs whitespace-pre-line px-4 border border-[#FDEFFF] border-t-0 rounded-md rounded-t-none">${faq.answer}</div></div>`).join("")}</div></div><br/>`,
         configFields: [
             {
                 label: "FAQs",
@@ -169,8 +169,8 @@ const componentsConfig: ComponentConfig[] = [
     {
         name: "Paragraph",
         value: "paragraph",
-        htmlTemplate: (config) => `<p>${config.text}</p><br/>`,
-        styles: "p-2 bg-green-100 rounded-md cursor-grab",
+        htmlTemplate: (config) => `<p class="my-16">${config.text}</p><br/>`,
+        styles: "p-2 bg-green-100 rounded-md cursor-grab my-16",
         configFields: [
             { label: "Paragraph Text", type: "text", name: "text" },
         ],
@@ -201,6 +201,21 @@ const componentsConfig: ComponentConfig[] = [
         defaultConfig: { tag: "h1", text: "Heading Text" },
         draggable: true,
     },
+    {
+        name: "Code",
+        value: "code",
+        htmlTemplate: (config) => `<div class="flex justify-center w-full my-16">${config.code}</div><br/><br/>`,
+        configFields: [
+            { label: "Language", type: "select", name: "language", options: ["javascript", "html", "css", "typescript", "python"] },
+            { label: "Code", type: "code", name: "code" },
+        ],
+        defaultConfig: {
+            language: "javascript",
+            code: ``,
+        },
+        draggable: true,
+    }
+
 ];
 
 export default function Page({ model, onModelChange }: { model: string, onModelChange: (content: string) => void }) {
@@ -274,6 +289,27 @@ export default function Page({ model, onModelChange }: { model: string, onModelC
                 }
             });
         }
+    }, []);
+
+    useEffect(() => {
+        const handleDragOver = (e: DragEvent) => {
+            const scrollMargin = 50;
+            const scrollSpeed = 20;
+            const { clientY } = e;
+
+            const viewportHeight = window.innerHeight;
+
+            if (clientY < scrollMargin) {
+                // scroll up
+                window.scrollBy(0, -scrollSpeed);
+            } else if (clientY > viewportHeight - scrollMargin) {
+                // scroll down
+                window.scrollBy(0, scrollSpeed);
+            }
+        };
+
+        window.addEventListener("dragover", handleDragOver);
+        return () => window.removeEventListener("dragover", handleDragOver);
     }, []);
 
     const handleConfigChange = (componentValue: string, field: string, value: string, index?: number) => {
@@ -432,6 +468,53 @@ export default function Page({ model, onModelChange }: { model: string, onModelC
                                     </button>
                                 ))}
                             </div>
+                        ) : field.type === "code" ? (
+                            <div className="mt-1">
+                                <FroalaEditorComponent
+                                    model={config[field.name]}
+                                    onModelChange={(newValue: any) =>
+                                        handleConfigChange(component.value, field.name, newValue)
+                                    }
+                                    config={{
+                                        placeholderText: "Start writing...",
+                                        height: 260,
+                                        fontFamily: {
+                                            defaultSelection: 'Sarabun',
+                                            options: ['Sarabun', 'Arial', 'Helvetica', 'Times New Roman'],
+                                            custom: {
+                                                'Sarabun': 'Sarabun, sans-serif'
+                                            }
+                                        },
+                                        toolbarButtons: [
+                                            'html'
+                                        ],
+                                        codeBeautifierOptions: {
+                                            end_with_newline: true,
+                                            indent_inner_html: true,
+                                            extra_liners: "['p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'blockquote', 'pre', 'ul', 'ol', 'table', 'dl','div','a']",
+                                            brace_style: 'expand',
+                                            indent_char: ' ',
+                                            indent_size: 2,
+                                            wrap_line_length: 0
+                                        },
+                                        pastePlain: true,
+                                        pasteDeniedAttrs: ['style', 'id'],
+                                        pasteDeniedTags: [],
+                                    }}
+                                />
+                                <button
+                                    onClick={() => {
+                                        const cleaned = config[field.name]
+                                            .replace(/(<[^>]+)(id|class|style)="[^"]*"/gi, '$1') // remove id/class/style
+                                            .replace(/<[^>]+>\s*<\/[^>]+>/g, ''); // remove empty tags
+                                        handleConfigChange(component.value, field.name, cleaned);
+                                    }}
+                                    className="px-3 py-1 bg-yellow-500 text-white rounded-md"
+                                >
+                                    Clean Code
+                                </button>
+
+                            </div>
                         ) : null}
                     </div>
                 ))}
@@ -473,7 +556,7 @@ export default function Page({ model, onModelChange }: { model: string, onModelC
 
     const outLine = () => {
         return (
-            <div className="py-6">
+            <div className="py-6 max-w-[600px]">
                 <div className="tabs">
                     <div className="flex border-b border-gray-200">
                         {componentsConfig.map((component) => (
@@ -607,6 +690,8 @@ export default function Page({ model, onModelChange }: { model: string, onModelC
                         },
                         pastePlain: false,
                         pasteDeniedAttrs: ['style', 'id'],
+                        allowedTags: ['button'],
+                        htmlAllowedAttrs: ['.*'],
                         pasteDeniedTags: [],
                         // emoticonsStep: 8,
                         // emoticonsSet: [

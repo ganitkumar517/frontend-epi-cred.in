@@ -79,7 +79,7 @@
   #blog-detail table {
     display: block;
     width: full;
-    max-width: 732px;
+    max-width: 100%;
     overflow-x: auto;
     white-space: nowrap;
     -webkit-overflow-scrolling: touch;
@@ -123,7 +123,10 @@
     color: black;
   }
   
-
+ 
+  #blog-detail td:first-child {
+    font-weight: bold;
+  }
 
   
 

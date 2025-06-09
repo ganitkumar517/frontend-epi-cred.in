@@ -2,13 +2,9 @@
 import { useParams, useRouter } from 'next/navigation'
 import React, { useEffect, useRef, useState } from 'react'
 import { generateUniqueIdsForHeadings } from '@/utils/blogContentHealper'
-import tocbot from 'tocbot';
+import * as tocbot from 'tocbot';
 import { setTimeout } from 'timers'
-import Image from 'next/image'
-import { useGetAllTopicQuery, useGetBlogByIdForUserMutation, useGetBlogByIdMutation } from '@/store/api/blogApi'
-import dayjs from 'dayjs'
 import './style.css'
-import { parse } from "node-html-parser";
 import { Input, Button, Box, Grid, TextField, FormControl, Select, MenuItem, SelectChangeEvent } from "@mui/material";
 import { LinkedIn, Facebook, WhatsApp, ContentCopy, Twitter } from '@mui/icons-material'
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
@@ -67,49 +63,18 @@ const ViewChanges = ({ blog, setViewChanges }: { blog: any, setViewChanges: (val
                     tocbot.init({
                         tocSelector: '.toc',
                         contentSelector: '.blog-content',
-                        headingSelector: 'h1, h2, h3, h4, h5, h6',
+                        headingSelector: 'h1, h2, h3, h4 ,h5, h6',
                         headingsOffset: 20,
                         scrollSmoothOffset: -130,
                         activeLinkClass: 'is-active-link',
                         throttleTimeout: 100,
-                        // Update active heading on scroll
-                        onClick: (e: Event) => {
-                            const target = e.target as HTMLAnchorElement;
-                            if (target.hash) {
-                                setActiveHeading(target.hash.slice(1));
-                            }
-                        },
                     });
-
-                    // Monitor scroll to update active heading
-                    const handleScroll = () => {
-                        const scrollPosition = window.scrollY;
-                        let currentActive = '';
-                        headings.forEach((heading) => {
-                            const element = document.getElementById(heading.id);
-                            if (element) {
-                                const rect = element.getBoundingClientRect();
-                                if (rect.top <= 150 && rect.top >= -rect.height) {
-                                    currentActive = heading.id;
-                                }
-                            }
-                        });
-                        if (currentActive) {
-                            setActiveHeading(currentActive);
-                        }
-                    };
-
-                    window.addEventListener('scroll', handleScroll);
 
                     setTimeout(() => {
                         tocbot.refresh();
                     }, 500);
 
                     setLoading(false);
-
-                    return () => {
-                        window.removeEventListener('scroll', handleScroll);
-                    };
                 });
             };
 
@@ -117,21 +82,21 @@ const ViewChanges = ({ blog, setViewChanges }: { blog: any, setViewChanges: (val
         }
 
         return () => tocbot.destroy();
-    }, [contentWithIds, headings]);
+    }, [contentWithIds]);
 
-    const handleSelectChange = (event: SelectChangeEvent<string>) => {
-        const selectedId = event.target.value;
-        setActiveHeading(selectedId);
-        const element = document.getElementById(selectedId);
-        if (element) {
-            const offset = 130; // Adjust based on nav height
-            const elementPosition = element.getBoundingClientRect().top + window.scrollY;
-            window.scrollTo({
-                top: elementPosition - offset,
-                behavior: 'smooth',
-            });
-        }
-    };
+    // const handleSelectChange = (event: SelectChangeEvent<string>) => {
+    //     const selectedId = event.target.value;
+    //     setActiveHeading(selectedId);
+    //     const element = document.getElementById(selectedId);
+    //     if (element) {
+    //         const offset = 130; // Adjust based on nav height
+    //         const elementPosition = element.getBoundingClientRect().top + window.scrollY;
+    //         window.scrollTo({
+    //             top: elementPosition - offset,
+    //             behavior: 'smooth',
+    //         });
+    //     }
+    // };
     const [showMore, setShowMore] = useState(false)
     const toolsToShow = showMore ? tools : tools.slice(0, 4)
     const currentUrl = typeof window !== "undefined" ? window.location.href : "";
@@ -185,8 +150,8 @@ const ViewChanges = ({ blog, setViewChanges }: { blog: any, setViewChanges: (val
                                         <XIcon style={{ color: "#000000", cursor: "pointer" }} width={24} height={24} onClick={() => handleShareClick("twitter")} />
                                         <ContentCopy width={24} height={24} className='cursor-pointer' onClick={handleCopyClick} />
                                     </div>
-                                    <p className=" text-[#3A3A3A] text-xl mb-7">TABLE OF CONTENT</p>
-                                    <div className="toc"></div> {/* TOC will be generated here */}
+                                    <p className=" !font-semibold text-xl mb-7">TABLE OF CONTENT</p>
+                                    <div className="toc text-black border-r pr-1"></div>
 
                                 </div>
                                 <div className="p-4 w-full mt-4">
@@ -218,7 +183,7 @@ const ViewChanges = ({ blog, setViewChanges }: { blog: any, setViewChanges: (val
                                     {/* <div className='my-12'>
                                     <Image alt={blog?.thumbnailAlt || 'BLog Thumbnail'} src={blog?.thumbnail_url || "https://res.cloudinary.com/dydvnnl6r/image/upload/v1727241978/Blog/ohbndroceggjmofgmlzy.png"} width={800} height={500} className='object-cover w-full' priority layout="responsive" />
                                 </div> */}
-                                    <div className="md:hidden sticky top-14 z-10 bg-white  -mx-8 ">
+                                    {/* <div className="md:hidden sticky top-14 z-10 bg-white  -mx-8 ">
                                         <FormControl fullWidth>
                                             <Select
                                                 value={activeHeading}
@@ -270,7 +235,7 @@ const ViewChanges = ({ blog, setViewChanges }: { blog: any, setViewChanges: (val
                                                 ))}
                                             </Select>
                                         </FormControl>
-                                    </div>
+                                    </div> */}
                                     {contentWithIds &&
                                         <div
                                             className="blog-content"

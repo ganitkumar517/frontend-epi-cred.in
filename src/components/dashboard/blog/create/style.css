@@ -1,0 +1,141 @@
+#blog-detail h1 {
+    display: block;
+    font-size: 2em;
+    margin-top: 0.67em;
+    margin-bottom: 0.67em;
+    margin-left: 0;
+    margin-right: 0;
+    font-weight: bold;
+    color: #000 !important
+  }
+  
+  
+  #blog-detail h2 {
+    display: block;
+    font-size: 1.5em;
+    margin-top: 0.83em;
+    margin-bottom: 0.83em;
+    margin-left: 0;
+    margin-right: 0;
+    font-weight: bold;
+    color: #000 !important
+  }
+  
+  #blog-detail h3 {
+    display: block;
+    font-size: 1.17em;
+    margin-top: 1em;
+    margin-bottom: 1em;
+    margin-left: 0;
+    margin-right: 0;
+    font-weight: bold;
+    color: #000 !important
+  }
+  
+  #blog-detail h4 {
+    display: block;
+    font-size: 1em;
+    margin-top: 1.33em;
+    margin-bottom: 1.33em;
+    margin-left: 0;
+    margin-right: 0;
+    font-weight: bold;
+    color: #000 !important
+  }
+  
+  #blog-detail h5 {
+    display: block;
+    font-size: .83em;
+    margin-top: 1.67em;
+    margin-bottom: 1.67em;
+    margin-left: 0;
+    margin-right: 0;
+    font-weight: bold;
+    color: #000 !important
+  }
+  
+  #blog-detail h6 {
+    display: block;
+    font-size: .67em;
+    margin-top: 2.33em;
+    margin-bottom: 2.33em;
+    margin-left: 0;
+    margin-right: 0;
+    font-weight: bold;
+    color: #000 !important
+  }
+
+  p[data-f-id="pbf"] {
+    display: none !important;
+  }
+  
+  /* Table structure */
+  #blog-detail {
+    border-collapse: collapse;
+    width: 100%;
+  }
+  
+  #blog-detail th,
+  #blog-detail td {
+    border: 1px solid;
+    padding: 8px;
+  }
+  
+  p[data-f-id="pbf"] {
+    display: none !important;
+  }
+  
+  /* Table structure */
+  #blog-detail {
+    border-collapse: collapse;
+    width: 100%;
+  }
+  
+  /* Add responsive table container */
+  #blog-detail table {
+    display: block;
+    width: full;
+    max-width: 732px;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  #blog-detail th,
+  #blog-detail td {
+    border: 1px solid;
+    padding: 8px;
+  }
+  
+  /* Header row */
+  #blog-detail thead th {
+    background-color: #640075;
+    color: white;
+  }
+ 
+  #blog-detail ul {
+    padding-left: 15px;
+  }
+ 
+  #blog-detail ol {
+    padding-left: 15px;
+  }
+  
+  /* First tbody row: purple with white text */
+  #blog-detail tbody tr:first-child {
+    background-color: #640075;
+    color: white  !important;
+  }
+  
+  /* 2nd, 4th, 6th... rows after header: white */
+  #blog-detail tbody tr:nth-child(2n+1):not(:first-child) {
+    background-color: #FFFFFF;
+    color: black;
+  }
+  
+  /* 3rd, 5th, 7th... rows after header: light purple */
+  #blog-detail tbody tr:nth-child(2n):not(:first-child) {
+    background-color: #EFE5FF;
+    color: black;
+  }
+  

@@ -11,4 +11,6 @@ declare module 'froala-editor/js/plugins/fullscreen.min.js'
 declare module 'froala-editor/js/plugins/char_counter.min.js'
 declare module 'froala-editor/js/plugins/paragraph_format.min.js'
 declare module 'froala-editor/css/froala_style.min.css'
-declare module 'froala-editor/css/froala_editor.pkgd.min.css' 
+declare module 'froala-editor/css/froala_editor.pkgd.min.css'
+declare module 'froala-editor/js/plugins/word_counter.min.js';
+declare module 'froala-editor/js/plugins/code_beautifier.min.js';

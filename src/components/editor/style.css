@@ -1,0 +1,126 @@
+#blog-detail h1 {
+  display: block;
+  font-size: 2em;
+  margin-top: 0.67em;
+  margin-bottom: 0.67em;
+  margin-left: 0;
+  margin-right: 0;
+  font-weight: bold;
+  color: #000 !important
+}
+
+
+#blog-detail h2 {
+  display: block;
+  font-size: 1.5em;
+  margin-top: 0.83em;
+  margin-bottom: 0.83em;
+  margin-left: 0;
+  margin-right: 0;
+  font-weight: bold;
+  color: #000 !important
+}
+
+#blog-detail h3 {
+  display: block;
+  font-size: 1.17em;
+  margin-top: 1em;
+  margin-bottom: 1em;
+  margin-left: 0;
+  margin-right: 0;
+  font-weight: bold;
+  color: #000 !important
+}
+
+#blog-detail h4 {
+  display: block;
+  font-size: 1em;
+  margin-top: 1.33em;
+  margin-bottom: 1.33em;
+  margin-left: 0;
+  margin-right: 0;
+  font-weight: bold;
+  color: #000 !important
+}
+
+#blog-detail h5 {
+  display: block;
+  font-size: .83em;
+  margin-top: 1.67em;
+  margin-bottom: 1.67em;
+  margin-left: 0;
+  margin-right: 0;
+  font-weight: bold;
+  color: #000 !important
+}
+
+#blog-detail h6 {
+  display: block;
+  font-size: .67em;
+  margin-top: 2.33em;
+  margin-bottom: 2.33em;
+  margin-left: 0;
+  margin-right: 0;
+  font-weight: bold;
+  color: #000 !important
+  }
+
+#blog-detail th , td {
+  border: 1px solid black;
+}
+
+#blog-detail td {
+ padding: 8px;
+}
+
+#blog-detail a {
+  color: blue;
+  text-decoration: underline;
+ }
+
+  .timeline-container {
+    position: relative;
+  }
+  
+  .timeline {
+    list-style: none;
+    padding: 0;
+    position: relative;
+  }
+  
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 25px;
+    top: 0;
+    height: 100%;
+    width: 2px;
+    background: #4479ce;
+  }
+  
+  .timeline-item {
+    position: relative;
+    margin-bottom: 10px;
+  }
+  
+  .timeline-item::before {
+    content: "";
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    width: 50%;
+    height: 2px;
+    background: #4479ce;
+  }
+  
+  /* .timeline-item:first-child::before {
+    top: 0;
+    height: 50%;
+  } */
+  
+  .timeline-content {
+    position: relative;
+  }
+  #fr-logo{
+    display: none;
+  }

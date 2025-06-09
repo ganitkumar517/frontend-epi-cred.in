@@ -22,6 +22,7 @@ interface ServiceBannerProps {
   onButton2Click?: () => void;
   rightImageClassName?: string;
   absoluteImageClassName?: string;
+  showStudentLoan?: boolean;
 }
 
 const ServiceBanner: React.FC<ServiceBannerProps> = ({
@@ -40,13 +41,14 @@ const ServiceBanner: React.FC<ServiceBannerProps> = ({
   onButton1Click,
   onButton2Click,
   rightImageClassName,
-  absoluteImageClassName
+  absoluteImageClassName,
+  showStudentLoan = false
 }) => {
 
   const router = useRouter();
 
   return (
-    <div className="xl:h-[430px] h-[300px] relative ">
+    <div className="xl:h-[406px] h-[310px] relative ">
       {/* Grid Overlay */}
       <div className="w-full h-full absolute left-0 right-0 top-0 z-10 ">
         <Grid />
@@ -67,6 +69,12 @@ const ServiceBanner: React.FC<ServiceBannerProps> = ({
           <div className='flex items-center gap-1.5 ' >
             <HomeOutlinedIcon className="text-[#DA00FF] cursor-pointer" onClick={() => router.push('/')} />
             <span className="text-[#02347D]">{'>'}</span>
+            {showStudentLoan && (
+              <>
+                <span className="text-[#02347D] lg:text-base md:text-sm text-xs cursor-pointer hover:underline" onClick={() => router.push('/education-loan')}>Student Loan</span>
+                <span className="text-[#02347D]">{'>'}</span>
+              </>
+            )}
             <span className="text-[#02347D] lg:text-base md:text-sm text-xs">{title}</span>
           </div>
           <h1 className=" lg:text-4xl md:text-2xl text-gradient font-bold">{title}</h1>
@@ -83,7 +91,7 @@ const ServiceBanner: React.FC<ServiceBannerProps> = ({
               </li>
             ))}
           </ul>
-          <div className="flex mxs:gap-8 gap-4  mt-4 z-30">
+          <div className="flex mxs:gap-8 gap-4  mt-2 lg:mt-4 z-30">
             <button onClick={onButton1Click} className="shin bg-white border-gradient xs:text-base text-sm p-2 w-[130px] xs:w-[160px] lg:w-[200px] rounded-lg font-bold hover:scale-105 transition-custom text-nowrap cursor-pointer">
               <div className="text-gradient">{button1Text}</div>
             </button>

@@ -135,7 +135,7 @@ const ViewBlog = () => {
 
     return (
         <Nav>
-            <div id='blog-detail' className='home-page'>
+            <div className='home-page'>
                 <div className={`${loading ? "block" : "hidden"}`}>
                     <div className="absolute top-1/2 left-1/2">
                         <div
@@ -154,8 +154,8 @@ const ViewBlog = () => {
                         <NavBreadcrumbs blogName={blog?.title} />
                     </div>
 
-                    <div className="flex justify-between sticky ">
-                        <div className='flex xl:w-3/4 gap-6 w-full'>
+                    <div id='blog-detail' className="flex justify-between sticky ">
+                        <div className='flex xl:w-[80%] gap-6 w-full'>
                             <div className="hidden md:block max-w-64 p-4 pb-14  sticky h-screen top-14">
                                 <div className='flex justify-start items-center gap-4 py-3 px-1 border-b w-[250px] '>
                                     <p className='text-[20px]'>Share</p>
@@ -192,7 +192,7 @@ const ViewBlog = () => {
                                 <div className='my-12'>
                                     <Image alt={blog?.thumbnailAlt || 'BLog Thumbnail'} src={blog?.thumbnail_url || "https://res.cloudinary.com/dydvnnl6r/image/upload/v1727241978/Blog/ohbndroceggjmofgmlzy.png"} width={800} height={500} className='object-cover w-full' priority layout="responsive" />
                                 </div>
-                                <div className='max-w-[732px]'>
+                                <div className='max-w-full'>
                                     {contentWithIds &&
                                         <div
                                             className="blog-content"

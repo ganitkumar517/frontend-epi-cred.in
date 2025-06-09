@@ -201,7 +201,7 @@ const ViewBlogMobile = () => {
 
 
                         <div className="flex justify-between sticky">
-                            <div className='flex xl:w-3/4 gap-6 w-full'>
+                            <div className='flex xl:w-[80%] gap-6 w-full'>
                                 <div className="hidden md:block max-w-64 p-4 pb-14 sticky h-screen top-14">
                                     <div className='flex justify-start items-center gap-4 py-3 px-1 border-b w-[250px] '>
                                         <p className='text-[20px]'>Share</p>

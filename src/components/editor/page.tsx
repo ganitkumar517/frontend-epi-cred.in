@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import "./style.css";
+import "@/app/blog/[blogId]/style.css";
 import "./highlighterTags.css";
 import dynamic from "next/dynamic";
 // import { Button, Drawer, DrawerContent, Input, Select, SelectItem, Textarea } from "@heroui/react";
@@ -74,7 +74,7 @@ const componentsConfig: ComponentConfig[] = [
         name: "Button",
         value: "button",
         htmlTemplate: (config) => `
-        <div class="flex ${config.alignStyles[config.alignment]}  my-16"><button class="${config.variationStyles[config.variation]} ${config.sizeStyles[config.size]} ${config.widthStyles[config.width]} ${config.customClass} text-center rounded-md transition-colors duration-300 m-2" onclick="window.location.href='${config.onClick}'">${config.text}</button></div><br/></br>`,
+        <div class="flex ${config.alignStyles[config.alignment]}  my-6"><button class="${config.variationStyles[config.variation]} ${config.sizeStyles[config.size]} ${config.widthStyles[config.width]} ${config.customClass} text-center rounded-md transition-colors duration-300 m-2" onclick="window.location.href='${config.onClick}'">${config.text}</button></div><br/></br>`,
         configFields: [
             {
                 label: "Variation",
@@ -135,18 +135,39 @@ const componentsConfig: ComponentConfig[] = [
     {
         name: "Container",
         value: "container",
-        htmlTemplate: (config) => `<div class="p-5 border border-dashed border-gray-300 m-2 my-16">${config.content}</div><br/>`,
+        htmlTemplate: (config) => {
+            const styleClasses: { [key: string]: string } = {
+                section: "my-6",
+                dashed: " my-6border border-dashed border-gray-300",
+            };
+
+            const content =
+                config.style === "section"
+                    ? `<h2>Section Heading</h2><p>Section paragraph content goes here.</p>`
+                    : config.content;
+
+            return `<div class="${styleClasses[config.style] || styleClasses.dashed}">${content}</div><br/><br/>`;
+        },
         configFields: [
+            {
+                label: "Container Style",
+                type: "select",
+                name: "style",
+                options: ["section", "dashed"],
+            },
             { label: "Content", type: "textarea", name: "content" },
         ],
-        defaultConfig: { content: "Container Block" },
+        defaultConfig: {
+            style: "section",
+            content: "", // content will be ignored if style === "section"
+        },
         draggable: true,
     },
     {
         name: "FAQ",
         value: "faq",
         htmlTemplate: (config) => `
-          <div class="my-16"><h2 class="text-[#3A3A3A] text-center py-10 font-bold lg:text-2xl md:text-xl  text-base relative">Frequently Asked<span class="text-gradient ml-2 lg:inline xl:inline md:inline">Questions</span></h2><div class="space-y-8 md:px-10 px-4">${config.faqs.map((faq: { question: string; answer: string }, index: number) => `<div class="overflow-hidden rounded-md min-w-full ${index % 2 !== 0 ? 'bg-[#EDF4FF]' : 'bg-[#FDEFFF]'} transition-all duration-300"><p class="w-full text-left px-4 py-5 md:text-base text-sm font-semibold flex justify-between items-center rounded-md">${faq.question}</p><div class="transition-all duration-500 ease-in-out overflow-hidden max-h-96 opacity-100 py-5 bg-white md:text-sm text-xs whitespace-pre-line px-4 border border-[#FDEFFF] border-t-0 rounded-md rounded-t-none">${faq.answer}</div></div>`).join("")}</div></div><br/>`,
+          <div class="my-6"><h2 class="text-[#3A3A3A] text-center py-10 font-bold lg:text-2xl md:text-xl  text-base relative">Frequently Asked<span class="text-gradient ml-2 lg:inline xl:inline md:inline">Questions</span></h2><div class="space-y-8 px-4">${config.faqs.map((faq: { question: string; answer: string }, index: number) => `<div class="overflow-hidden rounded-md min-w-full ${index % 2 !== 0 ? 'bg-[#EDF4FF]' : 'bg-[#FDEFFF]'} transition-all duration-300"><p class="w-full text-left px-4 py-5 md:text-base text-sm font-semibold flex justify-between items-center rounded-md">${faq.question}</p><div class="transition-all duration-500 ease-in-out overflow-hidden max-h-96 opacity-100 py-5 bg-white md:text-sm text-xs whitespace-pre-line px-4 border border-[#FDEFFF] border-t-0 rounded-md rounded-t-none">${faq.answer}</div></div>`).join("")}</div></div><br/>`,
         configFields: [
             {
                 label: "FAQs",
@@ -169,7 +190,7 @@ const componentsConfig: ComponentConfig[] = [
     {
         name: "Paragraph",
         value: "paragraph",
-        htmlTemplate: (config) => `<p class="my-16">${config.text}</p><br/>`,
+        htmlTemplate: (config) => `<p class="my-6">${config.text}</p><br/>`,
         styles: "p-2 bg-green-100 rounded-md cursor-grab my-16",
         configFields: [
             { label: "Paragraph Text", type: "text", name: "text" },
@@ -204,7 +225,7 @@ const componentsConfig: ComponentConfig[] = [
     {
         name: "Code",
         value: "code",
-        htmlTemplate: (config) => `<div class="flex justify-center w-full my-16">${config.code}</div><br/><br/>`,
+        htmlTemplate: (config) => `<div class="flex justify-center w-full my-6">${config.code}</div><br/><br/>`,
         configFields: [
             { label: "Language", type: "select", name: "language", options: ["javascript", "html", "css", "typescript", "python"] },
             { label: "Code", type: "code", name: "code" },

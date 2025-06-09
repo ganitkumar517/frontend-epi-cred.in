@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { generateUniqueIdsForHeadings } from '@/utils/blogContentHealper'
 import * as tocbot from 'tocbot';
 import { setTimeout } from 'timers'
-import './style.css'
+import '@/app/blog/[blogId]/style.css'
 import { Input, Button, Box, Grid, TextField, FormControl, Select, MenuItem, SelectChangeEvent } from "@mui/material";
 import { LinkedIn, Facebook, WhatsApp, ContentCopy, Twitter } from '@mui/icons-material'
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
@@ -133,14 +133,13 @@ const ViewChanges = ({ blog, setViewChanges }: { blog: any, setViewChanges: (val
                 <button onClick={() => setViewChanges(false)} className="py-2 m-4 rounded-lg font-bold w-40 bg-primary-500 text-white">
                     Back
                 </button>
-                <div id='blog-detail' className='home-page'>
+                <div className='home-page'>
                     <div className={`mx-6 `}>
                         {/* <div className='py-5 px-3'>
                         <NavBreadcrumbs blogName={blog?.title} />
                     </div> */}
-
-                        <div className="flex justify-between sticky ">
-                            <div className='flex xl:w-3/4 gap-6 w-full'>
+                        <div id='blog-detail' className="flex justify-between sticky ">
+                            <div className='flex xl:w-[80%] gap-6 w-full'>
                                 <div className="hidden md:block max-w-64 p-4 pb-14  sticky h-screen top-14">
                                     <div className='flex justify-start items-center gap-4 pt-3 px-1 border-b w-[250px] mb-4 cursor-not-allowed'>
                                         <p className='text-[20px]'>Share</p>
@@ -236,7 +235,7 @@ const ViewChanges = ({ blog, setViewChanges }: { blog: any, setViewChanges: (val
                                             </Select>
                                         </FormControl>
                                     </div> */}
-                                    <div className='max-w-[732px]'>
+                                    <div className='max-w-full'>
                                         {contentWithIds &&
                                             <div
                                                 className="blog-content"

@@ -166,7 +166,7 @@ const ViewBlog = () => {
                                     <ContentCopy width={24} height={24} className='cursor-pointer' onClick={handleCopyClick} />
                                 </div>
                                 <p className=" text-[#3A3A3A] font-bold text-2xl mb-7">TABLE OF CONTENT</p>
-                                <div className="toc"></div> {/* TOC will be generated here */}
+                                <div className="toc text-black border-r pr-1"></div>
 
                             </div>
                             <div className="p-4 w-full">

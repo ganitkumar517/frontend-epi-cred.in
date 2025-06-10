@@ -167,7 +167,7 @@ const componentsConfig: ComponentConfig[] = [
         name: "FAQ",
         value: "faq",
         htmlTemplate: (config) => `
-          <div class="my-6"><h2 class="text-[#3A3A3A] text-center py-10 font-bold lg:text-2xl md:text-xl  text-base relative">Frequently Asked<span class="text-gradient ml-2 lg:inline xl:inline md:inline">Questions</span></h2><div class="space-y-8 px-4">${config.faqs.map((faq: { question: string; answer: string }, index: number) => `<div class="overflow-hidden rounded-md min-w-full ${index % 2 !== 0 ? 'bg-[#EDF4FF]' : 'bg-[#FDEFFF]'} transition-all duration-300"><p class="w-full text-left px-4 py-5 md:text-base text-sm font-semibold flex justify-between items-center rounded-md">${faq.question}</p><div class="transition-all duration-500 ease-in-out overflow-hidden max-h-96 opacity-100 py-5 bg-white md:text-sm text-xs whitespace-pre-line px-4 border border-[#FDEFFF] border-t-0 rounded-md rounded-t-none">${faq.answer}</div></div>`).join("")}</div></div><br/>`,
+          <div class="my-6"><h2 class="text-[#3A3A3A] text-center py-10 font-bold lg:text-2xl md:text-xl  text-base relative">Frequently Asked<span class="text-gradient ml-2 lg:inline xl:inline md:inline">Questions</span></h2><div class="space-y-8 px-4">${config.faqs.map((faq: { question: string; answer: string }, index: number) => `<div class="overflow-hidden rounded-md min-w-full ${index % 2 !== 0 ? 'bg-[#EDF4FF]' : 'bg-[#FDEFFF]'} transition-all duration-300"><p class="w-full text-left px-4 py-1 md:text-base text-sm font-semibold flex justify-between items-center rounded-md">${faq.question}</p><div class="transition-all duration-500 ease-in-out overflow-hidden max-h-96 opacity-100 py-5 bg-white md:text-sm text-xs whitespace-pre-line px-4 border border-[#FDEFFF] border-t-0 rounded-md rounded-t-none">${faq.answer}</div></div>`).join("")}</div></div><br/>`,
         configFields: [
             {
                 label: "FAQs",
@@ -395,6 +395,7 @@ export default function Page({ model, onModelChange }: { model: string, onModelC
                                 {config[field.name].map((item: any, index: number) => (
                                     <div key={index} className="mb-2 border border-gray-200 rounded-md">
                                         <button
+                                            type="button"
                                             className="w-full text-left px-4 py-2 bg-gray-100 hover:bg-gray-200 flex justify-between items-center"
                                             onClick={() => toggleFaqAccordion(index)}
                                         >
@@ -430,6 +431,7 @@ export default function Page({ model, onModelChange }: { model: string, onModelC
                                                     />
                                                 </div>
                                                 <button
+                                                    type="button"
                                                     className="px-3 py-1 bg-red-500 text-white rounded-md"
                                                     onClick={() => removeFaqItem(index)}
                                                 >
@@ -440,6 +442,7 @@ export default function Page({ model, onModelChange }: { model: string, onModelC
                                     </div>
                                 ))}
                                 <button
+                                    type="button"
                                     className="px-4 py-2 bg-green-500 text-white rounded-md mb-4"
                                     onClick={addFaqItem}
                                 >
@@ -480,6 +483,7 @@ export default function Page({ model, onModelChange }: { model: string, onModelC
                             <div className="flex gap-2 mt-2 flex-wrap">
                                 {field.options?.map((option) => (
                                     <button
+                                        type="button"
                                         key={option}
                                         className={`${field.variantStyles![option]} px-4 py-2 rounded-md ${config[field.name] === option ? "ring-2 ring-red-500" : ""
                                             }`}
@@ -524,6 +528,7 @@ export default function Page({ model, onModelChange }: { model: string, onModelC
                                     }}
                                 />
                                 <button
+                                    type="button"
                                     onClick={() => {
                                         const cleaned = config[field.name]
                                             .replace(/(<[^>]+)(id|class|style)="[^"]*"/gi, '$1') // remove id/class/style
@@ -540,6 +545,7 @@ export default function Page({ model, onModelChange }: { model: string, onModelC
                     </div>
                 ))}
                 <button
+                    type="button"
                     className="px-4 py-2 bg-[#02347D] text-white rounded-md"
                     onClick={() => generateHtml(component)}
                 >
@@ -548,6 +554,7 @@ export default function Page({ model, onModelChange }: { model: string, onModelC
                 {generatedHtml[component.value] && component.value === "faq" && (
                     <div className="mt-4">
                         <button
+                            type="button"
                             draggable
                             onDragStart={(e) => {
                                 setLayout(false);
@@ -582,6 +589,7 @@ export default function Page({ model, onModelChange }: { model: string, onModelC
                     <div className="flex border-b border-gray-200">
                         {componentsConfig.map((component) => (
                             <button
+                                type="button"
                                 key={component.value}
                                 className={`px-4 py-2 font-semibold ${activeTab === component.value ? "border-b-2 border-[#02347D] text-[#02347D]" : "text-gray-500"
                                     }`}

@@ -32,16 +32,16 @@ declare module 'tocbot' {
 }
 
 const tools = [
-    'Cost of living abroad',
-    'SOP Generator',
-    'EMI Calculator',
-    'Health Insurance Comparison',
-    'Compare Loan',
-    'GPA Calculator',
-    'ROI Calculator',
-    'Weather Abroad'
-]
+    { name: 'Cost of living abroad', url: '/living-calculator' },
+    { name: 'SOP Generator', url: '/sop-generator' },
+    { name: 'EMI Calculator', url: '/education-loan-emi-calculator' },
+    { name: 'Health Insurance Comparison', url: '/health-insurance-compare' },
+    { name: 'GPA Calculator', url: '/gpa-calculator' },
+    { name: 'Loan Repayment Calculator', url: '/loan-repayment-calculator' },
+    { name: 'Weather Abroad', url: '/weather-abroad' },
+    { name: 'Budget Calculator', url: '/budget-calculator' },
 
+];
 interface ShareUrls {
     linkedin: string;
     facebook: string;
@@ -56,7 +56,7 @@ const ViewBlogMobile = () => {
     const [contentWithIds, setContentWithIds] = useState<string>("");
     const [loading, setLoading] = useState(true);
     const router = useRouter();
-    const [headings, setHeadings] = useState<{ id: string; text: string }[]>([]);
+    const [headings, setHeadings] = useState<{ id: string; text: string; number: string; level: number }[]>([]);
     const [activeHeading, setActiveHeading] = useState<string>("");
 
     useEffect(() => {
@@ -71,14 +71,30 @@ const ViewBlogMobile = () => {
             const updatedContent = generateUniqueIdsForHeadings(blog.content);
             setContentWithIds(updatedContent);
 
-            // Extract headings for the select dropdown and TOC
+            // Extract headings with hierarchical numbering
             const parser = new DOMParser();
             const doc = parser.parseFromString(updatedContent, 'text/html');
             const headingElements = doc.querySelectorAll('h1, h2, h3, h4, h5, h6');
-            const headingList = Array.from(headingElements).map((el) => ({
-                id: el.id,
-                text: el.textContent || '',
-            }));
+            const headingList: { id: string; text: string; number: string; level: number }[] = [];
+            let h2Counter = 0;
+            let h3Counter = 0;
+
+            Array.from(headingElements).forEach((el) => {
+                const level = parseInt(el.tagName.charAt(1), 10); // e.g., 'H2' -> 2
+                const id = el.id;
+                const text = el.textContent || '';
+
+                if (level === 2) {
+                    h2Counter += 1;
+                    h3Counter = 0; // Reset H3 counter for new H2
+                    headingList.push({ id, text, number: `${h2Counter}.`, level });
+                } else if (level === 3) {
+                    h3Counter += 1;
+                    headingList.push({ id, text, number: `${h2Counter}.${h3Counter}.`, level });
+                }
+                // Add support for other levels (H4, H5, H6) if needed
+            });
+
             setHeadings(headingList);
         }
     }, [blog?.content]);
@@ -236,7 +252,7 @@ const ViewBlogMobile = () => {
                                     <div className='my-12'>
                                         <Image alt={blog?.thumbnailAlt || 'BLog Thumbnail'} src={blog?.thumbnail_url || "https://res.cloudinary.com/dydvnnl6r/image/upload/v1727241978/Blog/ohbndroceggjmofgmlzy.png"} width={800} height={500} className='object-cover w-full' priority layout="responsive" />
                                     </div>
-                                    <div className="md:hidden sticky top-14 z-10 bg-white  -mx-8 ">
+                                    <div className="md:hidden sticky top-14 z-10 bg-white -mx-8 mb-8">
                                         <FormControl fullWidth>
                                             <Select
                                                 value={activeHeading}
@@ -272,7 +288,7 @@ const ViewBlogMobile = () => {
                                                             maxHeight: 300,
                                                             '& .MuiMenuItem-root': {
                                                                 whiteSpace: 'normal',
-                                                                wordBreak: 'break-word'
+                                                                wordBreak: 'break-word',
                                                             }
                                                         }
                                                     }
@@ -282,8 +298,8 @@ const ViewBlogMobile = () => {
                                                     Table of Contents
                                                 </MenuItem>
                                                 {headings.map((heading) => (
-                                                    <MenuItem key={heading.id} value={heading.id}>
-                                                        {heading.text}
+                                                    <MenuItem key={heading.id} value={heading.id} >
+                                                        {heading.number} {heading.text}
                                                     </MenuItem>
                                                 ))}
                                             </Select>
@@ -404,8 +420,8 @@ const ViewBlogMobile = () => {
                                     </div>
                                     <div className="flex flex-col px-2">
                                         {toolsToShow.map((tool, index) => (
-                                            <div key={index} className='flex items-center justify-between py-4 border-b'>
-                                                <p className="text-sm">{tool}</p>
+                                            <div key={index} className='flex items-center justify-between py-4 border-b cursor-pointer' onClick={() => router.push(tool.url)}>
+                                                <p className="text-sm hover:underline cursor-pointer" >{tool.name}</p>
                                                 <ArrowForwardIosIcon fontSize='small' className='text-[#140503] w-3' />
                                             </div>
                                         ))}

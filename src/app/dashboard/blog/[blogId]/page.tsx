@@ -25,6 +25,7 @@ import '@/app/blog/[blogId]/style.css'
 import NavBreadcrumbs from '@/app/blog/NavBreadCrumbs'
 import RelatedBlog from '@/app/blog/RelatedBlog'
 import XIcon from '@mui/icons-material/X';
+import Loading from '@/app/loading'
 
 const tools = [
     'Cost of living abroad',
@@ -126,9 +127,15 @@ const ViewBlog = () => {
         alert("URL copied to clipboard!");
     };
 
+    if (loading) {
+        return (
+            <Loading />
+        );
+    }
+
     return (
         <Nav>
-            <div id='blog-detail' className='home-page'>
+            <div className='home-page'>
                 <div className={`${loading ? "block" : "hidden"}`}>
                     <div className="absolute top-1/2 left-1/2">
                         <div
@@ -147,8 +154,8 @@ const ViewBlog = () => {
                         <NavBreadcrumbs blogName={blog?.title} />
                     </div>
 
-                    <div className="flex justify-between sticky ">
-                        <div className='flex xl:w-3/4 gap-6 w-full'>
+                    <div id='blog-detail' className="flex justify-between sticky ">
+                        <div className='flex xl:w-[80%] gap-6 w-full'>
                             <div className="hidden md:block max-w-64 p-4 pb-14  sticky h-screen top-14">
                                 <div className='flex justify-start items-center gap-4 py-3 px-1 border-b w-[250px] '>
                                     <p className='text-[20px]'>Share</p>
@@ -159,7 +166,7 @@ const ViewBlog = () => {
                                     <ContentCopy width={24} height={24} className='cursor-pointer' onClick={handleCopyClick} />
                                 </div>
                                 <p className=" text-[#3A3A3A] font-bold text-2xl mb-7">TABLE OF CONTENT</p>
-                                <div className="toc"></div> {/* TOC will be generated here */}
+                                <div className="toc text-black border-r pr-1"></div>
 
                             </div>
                             <div className="p-4 w-full">
@@ -175,7 +182,7 @@ const ViewBlog = () => {
                                     </div>
                                     <div className='text-neutral-600 flex items-center gap-1 cursor-pointer' >
                                         <DescriptionIcon fontSize='small' className='text-secondary-50' />
-                                        <span className='cursor-default'>Written by: </span ><span className='hover:underline text-[#6941C6]' onClick={() => router.push(`/writer-page/${overviewData.user}`)}>{blog?.userName.split(' ')[0]}</span>
+                                        <span className='cursor-default'>Written by: </span ><span className='hover:underline text-[#6941C6]' >{blog?.userName.split(' ')[0]}</span>
                                     </div>
                                     <div className='text-[#006400] flex items-center gap-1'>
                                         <VisibilityIcon fontSize='small' className='text-secondary-50' />
@@ -185,12 +192,14 @@ const ViewBlog = () => {
                                 <div className='my-12'>
                                     <Image alt={blog?.thumbnailAlt || 'BLog Thumbnail'} src={blog?.thumbnail_url || "https://res.cloudinary.com/dydvnnl6r/image/upload/v1727241978/Blog/ohbndroceggjmofgmlzy.png"} width={800} height={500} className='object-cover w-full' priority layout="responsive" />
                                 </div>
-                                {contentWithIds &&
-                                    <div
-                                        className="blog-content"
-                                        dangerouslySetInnerHTML={{ __html: contentWithIds }}
-                                    />
-                                }
+                                <div className='max-w-[732px]'>
+                                    {contentWithIds &&
+                                        <div
+                                            className="blog-content"
+                                            dangerouslySetInnerHTML={{ __html: contentWithIds }}
+                                        />
+                                    }
+                                </div>
                             </div>
                         </div>
                         <div className="hidden xl:block max-w-xs p-4 h-screen sticky overflow-y-scroll top-14 pb-14  w-1/4">

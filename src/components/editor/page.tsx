@@ -133,6 +133,214 @@ const componentsConfig: ComponentConfig[] = [
         draggable: true,
     },
     {
+        name: "Template",
+        value: "template",
+        htmlTemplate: (config) => {
+            const styleClasses = {
+                cta: "flex flex-col lg:flex-row justify-between items-center gap-6 lg:gap-0 px-4 md:px-16 bg-primary-900 text-white rounded-3xl py-8 md:py-12",
+                split: "flex flex-col md:flex-row gap-6 my-6 bg-gray-50 p-6 rounded-lg",
+                card: "bg-white shadow-lg rounded-lg p-6 my-6",
+                centered: "flex flex-col items-center justify-center h-[400px] bg-gray-100 my-6 rounded-lg",
+                grid: "grid grid-cols-1 md:grid-cols-2 gap-6 my-6 p-6 bg-gray-50 rounded-lg",
+                banner: "relative h-[300px] bg-gradient-to-r from-blue-600 to-purple-600 text-white my-6 rounded-lg",
+                fullwidth: "w-full h-[350px] flex items-center justify-center bg-gray-200 my-6 rounded-lg",
+            };
+
+            const content = config.content?.map((item: any) => {
+                const nestedComponent = componentsConfig.find((c) => c.value === item.type);
+                return nestedComponent ? nestedComponent.htmlTemplate(item.config) : "";
+            }).join("") || "";
+
+            const templateContent = {
+                bookCall: ` <div class="bg-white rounded-lg border-l-[3px] border-[#008] my-10 p-6 py-8 flex flex-col-reverse lg:flex-row justify-between items-center  w-full" 
+                style="box-shadow: 0px 4px 32px 0px rgba(68, 121, 206, 0.25);"><div
+                 class="flex-1 text-left max-w-[28rem] py-6"><div
+                  class="flex flex-col gap-6"><p class="text-base lg:text-xl font-bold text-[#000088] !my-0">Kickstart Your Study Abroad Adventure Today! </p><p 
+                  class="text-xs lg:text-sm !my-0">Hop on a quick 15-minute call for free, personalized guidance to turn your dream university into reality. </p></div><button
+                   onclick="window.location.href='${config.buttonOnClick}'" class="text-sm lg:text-base rounded-lg bg-custom-effect hover:scale-105 transition-custom font-bold text-white block max-w-64 w-full mx-auto lg:mx-0 py-2 !mt-8"> Book Your Call Now </button></div><div 
+                   class="w-60 h-60"><img
+                 src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1749713000/image_1_dhaa23.webp" alt="${config.imageAlt}" class="max-w-full h-auto" /></div></div><br/><br/>`,
+
+                whatKindOfLoan: `
+                   <div class="bg-white rounded-lg border-l-[3px] border-[#008] p-6 py-8 my-10 flex flex-col gap-6 lg:flex-row justify-between items-center  w-full" 
+                   style="box-shadow: 0px 4px 32px 0px rgba(68, 121, 206, 0.25);"><div
+                    class="flex-1 text-left max-w-[28rem] py-2"><div
+                     class="flex flex-col gap-16"><div 
+                     class="flex flex-col gap-6"><p
+                      class="text-base lg:text-xl font-bold text-[#000088] !my-0">📑 Find the Right Education Loan Type in 30 Seconds</p><p
+                    class="text-xs lg:text-sm !my-0">Just choose your preference — we’ll match you with the best lenders. No confusion, only clarity.</p></div><div
+                     class="text-xs lg:text-sm flex items-center gap-3 flex-wrap"><div
+                      class="flex items-center gap-2"> <div class="flex items-center"><img
+                       src="https://randomuser.me/api/portraits/women/65.jpg" alt="Riya" class="w-10 h-10 rounded-full object-cover border border-gray-300" /><img
+                       src="https://randomuser.me/api/portraits/men/75.jpg" alt="Amit" class="w-10 h-10 rounded-full object-cover border border-gray-300 ml-[-20px]" /><img 
+                       src="https://randomuser.me/api/portraits/women/45.jpg" alt="Sneha" class="w-10 h-10 rounded-full object-cover border border-gray-300 ml-[-20px]" /></div><p
+                       class="text-sm font-bold !my-0">Trusted by 10K+ students</p></div></div></div></div><div
+                       class="max-w-[316px] w-full min-h-[182px] px-4 py-6 rounded-2xl flex flex-col gap-8 border border-[#008]"
+                       style="box-shadow: 0px 4px 32px 0px rgba(68, 121, 206, 0.25); background-image: linear-gradient(90deg, rgba(0,0,0,0.1) 1px, transparent 1px), linear-gradient(180deg, rgba(0,0,0,0.1) 1px, transparent 1px); background-size: 45px 45px;"><p
+                        class="!my-0 text-[#008]">What kind of loan do you prefer?</p><div
+                         class="flex gap-4 justify-between"><div
+                         class="text-xs flex flex-col gap-2 p-3 rounded-xl border border-[#000] cursor-pointer max-w-[150px] w-full bg-white"><p
+                          class="!my-0">I Want a</p><p class="!my-0 text-[#640075] text-sm">Collateral Loan</p></div><div
+                           class="text-xs flex flex-col gap-2 p-3 rounded-xl border border-[#000] max-w-[150px] w-full bg-white cursor-pointer"><p 
+                           class="!my-0">I Want a</p><p
+                            class="!my-0 text-[#640075] text-sm">Non-Collateral Loan</p> </div></div></div></div><br /><br />`,
+
+                checkEligibility: `
+                   <div class="bg-white rounded-lg border-l-[3px] border-[#008] p-6 py-8 flex flex-col-reverse lg:flex-row justify-between items-center my-10 w-full"  
+                   style="box-shadow: 0px 4px 32px 0px rgba(68, 121, 206, 0.25);"><div
+                    class="flex-1 text-left max-w-[28rem] py-6"><div 
+                    class="flex flex-col gap-6"><p class="text-base lg:text-xl font-bold text-[#000088] !my-0">Right Loan. Less Stress. Sorted in 48 hrs*</p><div
+                      class="text-xs lg:text-sm flex flex-col gap-2"><div
+                        class="flex items-start lg:items-center gap-2"><img
+                         src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1749718240/mdi_tick_circle_x5uchm.webp" alt="tick-icon" class="w-5 h-5 !m-0" />Get Personalized Expert Loan Guidance at Zero Cost</div><div
+                        class="flex items-start lg:items-center gap-2"><img
+                         src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1749718240/mdi_tick_circle_x5uchm.webp" alt="tick-icon" class="w-5 h-5 !m-0" />Instantly compare 15+ Lenders to Pick Your Best Match</div></div></div><button
+                       onclick="window.location.href='${config.buttonOnClick}'" class="text-sm lg:text-base rounded-lg bg-custom-effect hover:scale-105 transition-custom font-bold text-white block max-w-64 w-full mx-auto lg:mx-0 py-2 !mt-8"> Check Your Eligibility Now </button></div><div
+                         class="w-60 h-60"><img
+                          src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1749713000/image_1_dhaa23.webp" alt="${config.imageAlt}" class="max-w-full h-auto !m-0" /></div></div><br/><br/>`,
+
+                compareLenders: `
+                    <div class="bg-white rounded-lg border-l-[3px] border-[#008] p-6 py-8 flex flex-col-reverse lg:flex-row justify-between items-center my-10 w-full" 
+                    style="box-shadow: 0px 4px 32px 0px rgba(68, 121, 206, 0.25);"><div
+                     class="flex-1 text-left max-w-[28rem] py-2"><div
+                      class="flex flex-col gap-8"><div class="flex flex-col"><p
+                       class="text-base lg:text-xl font-bold text-[#000088] !my-0">💰 Get Your Ideal Education Loan Match in 5 Mins</p><p 
+                       class="text-xs lg:text-sm !my-0">No more confusion — find the right loan based on your profile & goals.</p></div><div
+                        class="text-xs lg:text-sm flex flex-col gap-2"><div
+                         class="flex items-start lg:items-center gap-2"><img
+                          src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1749718240/mdi_tick_circle_x5uchm.webp" alt="tick-icon"
+                            class="w-5 h-5 !m-0" />Collateral or Non-Collateral Options</div><div
+                           class="flex items-start lg:items-center gap-2"><img
+                            src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1749718240/mdi_tick_circle_x5uchm.webp" alt="tick-icon" 
+                            class="w-5 h-5 !m-0" />Bank vs NBFC Comparison</div><div class="flex items-start lg:items-center gap-2"><img 
+                            src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1749718240/mdi_tick_circle_x5uchm.webp" alt="tick-icon" 
+                            class="w-5 h-5 !m-0" />Eligibility Check & Interest Rates</div></div></div><button
+                             onclick="window.location.href='${config.buttonOnClick}'" class="text-sm lg:text-base rounded-lg bg-custom-effect hover:scale-105 transition-custom font-bold text-white block max-w-64 w-full mx-auto lg:mx-0 py-2 !mt-12">Compare 15+ Lenders</button></div><div class="w-[260px] h-auto"><img
+                              src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1749720897/frame_1597884845_vcmy8b.webp" alt="${config.imageAlt}" 
+                              class="max-w-full h-auto !m-0" /></div></div><br /><br />
+                `,
+                exploreLoansByCountry: `
+                    <div class="bg-white rounded-2xl px-6 py-8 max-w-4xl border-l-[3px] border-[#008] my-10 w-full text-center " 
+                    style="box-shadow: 0px 4px 32px 0px rgba(68, 121, 206, 0.25);"><div
+                     class="mb-4"><h2 class="text-base lg:text-2xl font-bold text-[#008] flex items-center justify-center gap-2">🌍 Explore Loans by Country</h2><p
+                      class="text-sm mt-4">Find the best education loan options based on where you’re headed. Country-specific guidance, lender options & faster approvals.</p></div><div
+                       class="overflow-x-auto mt-12"><div class="flex gap-6 lg:gap-8 justify-normal lg:justify-center"><div
+                        class="flex flex-col items-center gap-3 w-16 shrink-0"><img
+                         src="https://flagcdn.com/us.svg" alt="USA" class="w-16 h-16 rounded-full border bg-white" style="box-shadow: 0px 4px 32px 0px #D3E4FF" /><p
+                         class="text-xs font-bold">Study in USA</p></div><div class="flex flex-col items-center gap-3 w-16 shrink-0"><img
+                         src="https://flagcdn.com/gb.svg" alt="UK" class="w-16 h-16 rounded-full border bg-white" 
+                         style="box-shadow: 0px 4px 32px 0px #D3E4FF" /><p
+                         class="text-xs font-bold">Study in UK</p></div><div class="flex flex-col items-center gap-3 w-16 shrink-0"><img
+                          src="https://flagcdn.com/de.svg" alt="Germany" class="w-16 h-16 rounded-full border bg-white" style="box-shadow: 0px 4px 32px 0px #D3E4FF" /><p
+                        class="text-xs font-bold">Study in Germany</p></div><div class="flex flex-col items-center gap-3 w-16 shrink-0"><img
+                        src="https://flagcdn.com/au.svg" alt="Australia" class="w-16 h-16 rounded-full border bg-white" style="box-shadow: 0px 4px 32px 0px #D3E4FF" /><p 
+                        class="text-xs font-bold">Study in Australia</p> </div><div class="flex flex-col items-center gap-3 w-16 shrink-0"><img
+                        src="https://flagcdn.com/fr.svg" alt="France" class="w-16 h-16 rounded-full border bg-white" style="box-shadow: 0px 4px 32px 0px #D3E4FF" /><p
+                         class="text-xs font-bold">Study in France</p></div><div class="flex flex-col items-center gap-3 w-16 shrink-0"><img 
+                         src="https://flagcdn.com/ie.svg" alt="Ireland" class="w-16 h-16 rounded-full border bg-white" style="box-shadow: 0px 4px 32px 0px #D3E4FF" /><p 
+                         class="text-xs font-bold">Study in Ireland</p></div><div class="flex flex-col items-center gap-3 w-16 shrink-0"><img
+                          src="https://flagcdn.com/ca.svg" alt="Canada" class="w-16 h-16 rounded-full border bg-white" style="box-shadow: 0px 4px 32px 0px #D3E4FF" /><p 
+                          class="text-xs font-bold">Study in Canada</p> </div><div class="flex flex-col items-center gap-3 w-16 shrink-0"><img
+                           src="https://flagcdn.com/nz.svg" alt="New Zealand" class="w-16 h-16 rounded-full border bg-white" style="box-shadow: 0px 4px 32px 0px #D3E4FF" /><p
+                            class="text-xs font-bold">Study in NZ</p></div></div></div></div><br/><br/>`,
+                exploreLenders: `
+                   <div class="bg-white rounded-2xl px-6 py-8 border-l-[3px] border-[#008] my-10 w-full text-center " 
+                   style="box-shadow: 0px 4px 32px 0px rgba(68, 121, 206, 0.25)" > <div class="mb-4"><h2
+                    class="text-base lg:text-2xl font-bold text-[#008] flex items-center justify-center gap-2">🏦 Compare Top Lenders</h2><p
+                     class="text-sm mt-4">Explore loan options from leading lenders. Compare interest rates, processing time & eligibility in one place.</p></div><div
+                      class="overflow-x-auto mt-12"> <div class="flex gap-6 lg:gap-8 justify-normal lg:justify-center"><div class="flex flex-col items-center gap-3 w-16 shrink-0"><img
+                        src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1731489291/bank-logo/ls67t1qvkcgygtp03lpt.svg" alt="union-bank-of-india-logo" class="w-16 h-16 p-2 rounded-full border bg-white" style="box-shadow: 0px 4px 32px 0px #D3E4FF" /><p
+                         class="text-xs font-bold">Union Bank of India</p></div><div class="flex flex-col items-center gap-3 w-16 shrink-0"><img src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1731489291/bank-logo/yoi8mxxirehskpdt32y7.svg" alt="auxilo-finserv-logo" class="w-16 h-16 p-2 rounded-full border bg-white" style="box-shadow: 0px 4px 32px 0px #D3E4FF" /><p 
+                         class="text-xs font-bold">Auxilo Finserv</p></div><div class="flex flex-col items-center gap-3 w-16 shrink-0"><img 
+                         src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1731489293/bank-logo/xm4xnrsa8hwtmbz46q7d.svg" alt="avanse-logo" class="w-16 h-16 p-2 rounded-full border bg-white" style="box-shadow: 0px 4px 32px 0px #D3E4FF" /><p 
+                         class="text-xs font-bold">Avanse</p></div><div class="flex flex-col items-center gap-3 w-16 shrink-0"><img 
+                         src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1749731348/axis_s2xhra.svg" alt="axis-bank-logo" class="w-16 h-16 p-2 rounded-full border bg-white" style="box-shadow: 0px 4px 32px 0px #D3E4FF" /><p 
+                         class="text-xs font-bold">Axis Bank</p></div><div class="flex flex-col items-center gap-3 w-16 shrink-0"><img 
+                         src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1731489296/bank-logo/majnyirqxrtpush8yz2f.svg" alt="bank-of-baroda-logo" class="w-16 h-16 p-2 rounded-full border bg-white" style="box-shadow: 0px 4px 32px 0px #D3E4FF" /><p
+                        class="text-xs font-bold">Bank of Baroda</p></div><div class="flex flex-col items-center gap-3 w-16 shrink-0"><img
+                       src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1731489293/bank-logo/osjihiwool7ldji7q4oz.svg" alt="credila-logo" class="w-16 h-16 p-2 rounded-full border bg-white" style="box-shadow: 0px 4px 32px 0px #D3E4FF" /><p
+                        class="text-xs font-bold">Credila</p></div><div class="flex flex-col items-center gap-3 w-16 shrink-0"><img
+                        src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1731489293/bank-logo/tjismsq2vlzgshhstzbx.svg" alt="icici-bank-logo" class="w-16 h-16 p-2 rounded-full border bg-white" style="box-shadow: 0px 4px 32px 0px #D3E4FF" /><p
+                         class="text-xs font-bold">ICICI Bank</p></div><div class="flex flex-col items-center gap-3 w-16 shrink-0"><img
+                          src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1731489294/bank-logo/epqu5pelmvivkuyz495h.svg" alt="prodigy-finance-logo" class="w-16 h-16 p-2 rounded-full border bg-white" style="box-shadow: 0px 4px 32px 0px #D3E4FF" /><p 
+                          class="text-xs font-bold">Prodigy Finance</p></div></div></div></div><br/><br/>`,
+                form: `<div class="w-full rounded-xl shadow-xl my-10"><p class="bg-blue-900 text-white text-lg font-semibold px-6 py-4 rounded-t-xl text-start">Looking for an Abroad Education Loan?</p><div class="bg-white p-6 rounded-b-xl space-y-6"><div class="flex flex-col md:flex-row gap-4"><div class="flex flex-col flex-1"><label htmlFor="nameInput" class="font-medium mb-1">Name</label><input
+                    type="text"
+                    id="nameInput"
+                  
+                    onchange="window.formValues = window.formValues || {}; window.formValues.name = this.value.trim();"                   
+                    placeholder="Enter your name"
+                    required
+                    class="border border-gray-300 rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-blue-400"
+                /></div><div class="flex flex-col flex-1"><label htmlFor="mobileInput" class="font-medium mb-1">Mobile Number</label><input
+                    type="tel"
+                    id="mobileInput"
+                   
+                    onchange="window.formValues = window.formValues || {}; window.formValues.mobile = this.value.trim();"
+                    placeholder="Mobile Number"
+                    pattern="[0-9]{10}"
+                    title="Enter a 10-digit mobile number"
+                    required
+                    class="border border-gray-300 rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-blue-400"
+                /></div><div class="flex flex-col flex-1"><label htmlFor="emailInput" class="font-medium mb-1">Email</label><input
+                    type="email"
+                    id="emailInput"
+                   
+                    onchange="window.formValues = window.formValues || {}; window.formValues.email = this.value.trim();"
+                    placeholder="Email"
+                    oninput="this.value = this.value.replace(/[^a-zA-Z0-9@._-]/g, '')"
+                    required
+                    class="border border-gray-300 rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-blue-400"
+                /></div></div><p class="text-xs text-center text-gray-700 !mt-6">By continuing, I have read EpiCred’s <a href="/privacy-policy" class="text-blue-600 underline cursor-pointer">Privacy policy</a>.</p><button
+                    type="submit"
+                    onclick="event.preventDefault(); const { name, mobile, email } = window.formValues || {}; console.log(name, mobile, email, 'this is form values'); if (!name || !mobile || !email) { alert('Please fill out all fields'); return; } const price = window.location.pathname.split('/').pop(); const leadBySource = window.location.href; fetch('https://api.epicred.in/api/v1/form/contact-form', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, number: mobile, email, targetCountry: '', price, leadBySource, onClickName: 'Submit Loan Form' }) }).then(res => { if (!res.ok) throw new Error('Network response was not ok'); return res.json(); }).then(data => { alert('Form submitted successfully'); }).catch(err => { console.error('Submission error:', err); alert('Something went wrong!'); });"
+                    class="mx-auto block max-w-72 w-full py-2 !mt-12 text-white rounded-lg bg-custom-effect hover:scale-105 transition-custom font-bold"
+                >Submit</button></div></div><br/><br/>`,
+            };
+
+            return templateContent[config.variation as keyof typeof templateContent] || templateContent.bookCall;
+        },
+        configFields: [
+            {
+                label: "Template Variation",
+                type: "select",
+                name: "variation",
+                options: ["bookCall", "form", "checkEligibility", "compareLenders", "whatKindOfLoan", "exploreLoansByCountry", "exploreLenders"],
+            },
+            // { label: "Heading", type: "text", name: "heading" },
+            // { label: "Text", type: "textarea", name: "text" },
+            { label: "Button on click", type: "text", name: "buttonOnClick" },
+            { label: "imageAlt", type: "text", name: "imageAlt" },
+            // { label: "Image URL", type: "text", name: "image" },
+            // {
+            //     label: "Grid Items",
+            //     type: "textarea",
+            //     name: "items",
+            //     isArray: true,
+            // },
+            // {
+            //     label: "Nested Components",
+            //     type: "textarea",
+            //     name: "content",
+            //     isArray: true,
+            // },
+        ],
+        defaultConfig: {
+            variation: "bookCall",
+            heading: "",
+            text: "Are you preparing for IELTS? Why not get help from experts who have helped many students. Click here to prepare for your IELTS.",
+            buttonText: "Start Your IELTS Prep Now",
+            buttonOnClick: "https://www.google.com",
+            imageAlt: "Study Abroad Illustration",
+            items: [
+                { title: "Item 1", text: "Description for item 1" },
+                { title: "Item 2", text: "Description for item 2" },
+            ],
+            content: [],
+        },
+        draggable: true,
+    },
+    {
         name: "Container",
         value: "container",
         htmlTemplate: (config) => {
@@ -167,7 +375,7 @@ const componentsConfig: ComponentConfig[] = [
         name: "FAQ",
         value: "faq",
         htmlTemplate: (config) => `
-          <div class="my-6"><h2 class="text-[#3A3A3A] text-center py-10 font-bold lg:text-2xl md:text-xl  text-base relative">Frequently Asked<span class="text-gradient ml-2 lg:inline xl:inline md:inline">Questions</span></h2><div class="space-y-8 px-4">${config.faqs.map((faq: { question: string; answer: string }, index: number) => `<div class="overflow-hidden rounded-md min-w-full ${index % 2 !== 0 ? 'bg-[#EDF4FF]' : 'bg-[#FDEFFF]'} transition-all duration-300"><p class="w-full text-left px-4 py-1 md:text-base text-sm font-semibold flex justify-between items-center rounded-md">${faq.question}</p><div class="transition-all duration-500 ease-in-out overflow-hidden max-h-96 opacity-100 py-5 bg-white md:text-sm text-xs whitespace-pre-line px-4 border border-[#FDEFFF] border-t-0 rounded-md rounded-t-none">${faq.answer}</div></div>`).join("")}</div></div><br/>`,
+          <div class="my-6"><h2 class="text-[#3A3A3A] text-center py-10 font-bold lg:text-2xl md:text-xl  text-base relative">Frequently Asked<span class="text-gradient ml-2 lg:inline xl:inline md:inline">Questions</span></h2><div class="space-y-8 px-4">${config.faqs.map((faq: { question: string; answer: string }, index: number) => `<div class="overflow-hidden rounded-md min-w-full ${index % 2 !== 0 ? 'bg-[#EDF4FF]' : 'bg-[#FDEFFF]'} transition-all duration-300"><h3 class="w-full text-left px-4 py-1 md:text-base text-sm font-semibold flex justify-between items-center rounded-md">${faq.question}</h3><div class="transition-all duration-500 ease-in-out overflow-hidden max-h-96 opacity-100 py-5 bg-white md:text-sm text-xs whitespace-pre-line px-4 border border-[#FDEFFF] border-t-0 rounded-md rounded-t-none">${faq.answer}</div></div>`).join("")}</div></div><br/>`,
         configFields: [
             {
                 label: "FAQs",
@@ -235,7 +443,7 @@ const componentsConfig: ComponentConfig[] = [
             code: ``,
         },
         draggable: true,
-    }
+    },
 
 ];
 
@@ -385,12 +593,23 @@ export default function Page({ model, onModelChange }: { model: string, onModelC
     const renderConfigFields = (component: ComponentConfig) => {
         if (!component.configFields) return null;
         const config = componentConfigs[component.value];
+        console.log(component, 'this is component')
+        const variationsWithButtonAndImage = ['bookCall', 'checkEligibility', 'compareLenders'];
         return (
             <div>
-                {component.configFields.map((field) => (
+                {component.configFields.filter((field) => {
+                    // Always show the variation field
+                    if (field.name === 'variation') return true;
+                    // Show buttonOnClick and imageAlt only for specific variations
+                    if (field.name === 'buttonOnClick' || field.name === 'imageAlt') {
+                        return variationsWithButtonAndImage.includes(config.variation);
+                    }
+                    // Include other fields (if any) for all variations
+                    return true;
+                }).map((field) => (
                     <div key={field.name} className="mb-4">
                         <label className="block text-sm font-medium text-gray-700">{field.label}</label>
-                        {field.isArray ? (
+                        {field.isArray && field.name === "faqs" ? (
                             <div>
                                 {config[field.name].map((item: any, index: number) => (
                                     <div key={index} className="mb-2 border border-gray-200 rounded-md">
@@ -586,7 +805,7 @@ export default function Page({ model, onModelChange }: { model: string, onModelC
         return (
             <div className="py-6 max-w-[600px]">
                 <div className="tabs">
-                    <div className="flex border-b border-gray-200">
+                    <div className="flex border-b border-gray-200 max-w-[500px] overflow-x-auto">
                         {componentsConfig.map((component) => (
                             <button
                                 type="button"
@@ -718,10 +937,35 @@ export default function Page({ model, onModelChange }: { model: string, onModelC
                             wrap_line_length: 0
                         },
                         pastePlain: false,
-                        pasteDeniedAttrs: ['style', 'id'],
-                        allowedTags: ['button'],
+                        pasteDeniedAttrs: ['style'],
                         htmlAllowedAttrs: ['.*'],
+                        allowedTags: ['form', 'input', 'label', 'button', 'script', 'svg', 'path', 'g', 'circle', 'rect', 'polyline', 'polygon', 'img'],
                         pasteDeniedTags: [],
+                        htmlAllowComments: true,
+                        events: {
+                            'image.beforePasteUpload': function (img: any) {
+                                const src = img.getAttribute('src');
+                                const noUpload = img.getAttribute('data-froala-no-upload');
+                                if (noUpload === 'true' || (src && src.includes('res.cloudinary.com'))) {
+                                    return false;
+                                }
+                                return true;
+                            },
+                            'paste.beforeCleanup': function (html: any) {
+                                if (html.includes('<svg') || html.includes('<img')) {
+                                    console.log('Preserving SVG or img content:', html);
+                                    return html;
+                                }
+                                return html;
+                            },
+                            'paste.after': function (this: any) {
+                                const content = this.html.get();
+                                if (content.includes('<svg') || content.includes('<img')) {
+                                    console.log('SVG or img preserved after paste:', content);
+                                    this.html.set(content);
+                                }
+                            }
+                        },
                         // emoticonsStep: 8,
                         // emoticonsSet: [
                         //     {

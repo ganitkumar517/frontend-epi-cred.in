@@ -32,15 +32,16 @@ declare module 'tocbot' {
 }
 
 const tools = [
-    'Cost of living abroad',
-    'SOP Generator',
-    'EMI Calculator',
-    'Health Insurance Comparison',
-    'Compare Loan',
-    'GPA Calculator',
-    'ROI Calculator',
-    'Weather Abroad'
-]
+    { name: 'Cost of living abroad', url: '/living-calculator' },
+    { name: 'SOP Generator', url: '/sop-generator' },
+    { name: 'EMI Calculator', url: '/education-loan-emi-calculator' },
+    { name: 'Health Insurance Comparison', url: '/health-insurance-compare' },
+    { name: 'GPA Calculator', url: '/gpa-calculator' },
+    { name: 'Loan Repayment Calculator', url: '/loan-repayment-calculator' },
+    { name: 'Weather Abroad', url: '/weather-abroad' },
+    { name: 'Budget Calculator', url: '/budget-calculator' },
+
+];
 
 interface ShareUrls {
     linkedin: string;
@@ -67,6 +68,7 @@ const ViewBlog = () => {
     useEffect(() => {
         if (blog?.content) {
             const updatedContent = generateUniqueIdsForHeadings(blog.content);
+            console.log(updatedContent, 'this is the updated content')
             setContentWithIds(updatedContent);
 
         }
@@ -203,12 +205,12 @@ const ViewBlog = () => {
                                     <div className='flex justify-start items-center gap-4 py-3 px-1 border-b w-[250px] '>
                                         <p className='text-[20px]'>Share</p>
                                         <LinkedIn style={{ color: "#1da1f2", cursor: "pointer" }} width={24} height={24} onClick={() => handleShareClick("linkedin")} />
+                                        <XIcon style={{ color: "#000000", cursor: "pointer" }} width={24} height={24} onClick={() => handleShareClick("twitter")} />
                                         <Facebook style={{ color: "#1877F2", cursor: "pointer" }} width={24} height={24} onClick={() => handleShareClick("facebook")} />
                                         <WhatsApp style={{ color: "#1FAF38", cursor: "pointer" }} width={24} height={24} onClick={() => handleShareClick("whatsapp")} />
-                                        <XIcon style={{ color: "#000000", cursor: "pointer" }} width={24} height={24} onClick={() => handleShareClick("twitter")} />
                                         <ContentCopy width={24} height={24} className='cursor-pointer' onClick={handleCopyClick} />
                                     </div>
-                                    <p className=" !font-semibold text-xl mb-7">TABLE OF CONTENT</p>
+                                    <p className=" text-xl mb-6">TABLE OF CONTENT</p>
                                     <div className="toc text-black border-r pr-1"></div>
                                 </div>
                                 <div className="p-4 w-full">
@@ -234,7 +236,7 @@ const ViewBlog = () => {
                                     <div className='my-12'>
                                         <Image alt={blog?.thumbnailAlt || 'BLog Thumbnail'} src={blog?.thumbnail_url || "https://res.cloudinary.com/dydvnnl6r/image/upload/v1727241978/Blog/ohbndroceggjmofgmlzy.png"} width={800} height={500} className='object-cover w-full' priority layout="responsive" />
                                     </div>
-                                    <div className='max-w-[732px]'>
+                                    <div className='max-w-[776px]'>
                                         {contentWithIds &&
                                             <div
                                                 className="blog-content"
@@ -351,8 +353,8 @@ const ViewBlog = () => {
                                     </div>
                                     <div className="flex flex-col px-2">
                                         {toolsToShow.map((tool, index) => (
-                                            <div key={index} className='flex items-center justify-between py-4 border-b'>
-                                                <p className="text-sm">{tool}</p>
+                                            <div key={index} className='flex items-center justify-between py-4 border-b cursor-pointer' onClick={() => router.push(tool.url)}>
+                                                <p className="text-sm hover:underline cursor-pointer" >{tool.name}</p>
                                                 <ArrowForwardIosIcon fontSize='small' className='text-[#140503] w-3' />
                                             </div>
                                         ))}

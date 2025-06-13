@@ -298,6 +298,7 @@ select {
 /* =========Table of contant blog========== */
 .toc {
   overflow-y: auto;
+  height: 70vh;
 }
 .toc > .toc-list {
   overflow: hidden;
@@ -334,7 +335,7 @@ a.toc-link {
   font-size: 1.2rem;
 }
 .toc-link::before {
-  background-color: #eee;
+  background-color: #C7C7C7;
   content: " ";
   display: inline-block;
   height: inherit;

@@ -1,0 +1,63 @@
+'use client'
+
+import LoanTermBanner from '@/components/common/LoanTermsBanner'
+import Nav from '@/components/common/Nav'
+import React, { useState } from 'react'
+import Footer from '@/components/common/Footer'
+import { useRouter } from 'next/navigation';
+import EducationLoanWithout from './EducationLoanWithout'
+import EligibilityCriteria from './EligibilityCriteria'
+import KeyFactors from './KeyFactors'
+import HowToApply from './HowToApply'
+import ContactForm from './ContactForm'
+import TopOffers from './TopOffers'
+import PropellFin from './PropellFin'
+import ProsCons from './ProsCons'
+import FaqPage from './Faq'
+
+
+const page = () => {
+    const router = useRouter();
+    const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+    return (
+        <div>
+            <Nav>
+
+                <LoanTermBanner
+                    title=" Education Loan Without Co-applicant"
+                    listItems={[
+                        "No income proof needed",
+                        "Collateral-based approval",
+                        "High loan amounts",
+                        "Covers full expenses",
+                    ]}
+                    button1Text="Check Eligibility"
+                    button2Text="Apply Now"
+                    rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
+                    rightImageSrc="/refer-earn/banner-pic.png"
+                    onButton1Click={() => router.push('/education-loan-eligibility-checker')}
+                    onButton2Click={() => setIsDialogOpen(true)}
+                />
+                <div className='flex flex-col gap-12 mt-12'>
+                    <p className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4 '>Education is one of the most powerful tools for personal and professional   growth. However, pursuing higher education is can be quite expensive. Many students turn to education loans to fund their dreams of studying in India or abroad. Most lenders traditionally require a co-applicant—typically a parent or guardian—to co-sign the loan. But what if you don’t have one? That’s where education loans without a co-applicant come into play.</p>
+                    <EducationLoanWithout />
+                    <EligibilityCriteria />
+                    <KeyFactors />
+                    <HowToApply />
+                    <ContactForm isShow={false} onClose={function (formSubmitted: boolean): void {
+                        throw new Error('Function not implemented.')
+                    }} prize={undefined} leadBySource={''} country={''} onClickName={''} />
+                    <TopOffers />
+                    <PropellFin />
+                    <ProsCons />
+                    <FaqPage />
+                </div>
+
+                <Footer />
+            </Nav>
+        </div>
+    )
+}
+
+export default page

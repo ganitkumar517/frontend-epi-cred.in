@@ -170,7 +170,7 @@ const ViewBlog = () => {
 
                             </div>
                             <div className="p-4 w-full">
-                                <p className="text-3xl my-5 font-bold text-[#3A3A3A]">{blog?.title}</p>
+                                <h1 className="text-3xl my-5 font-bold text-[#3A3A3A]">{blog?.title}</h1>
                                 <div className='flex justify-between items-center lg:text-sm md:text-[10px] text-[8px]'>
                                     <div className='text-neutral-600 flex items-center gap-1'>
                                         <CalendarTodayIcon fontSize='small' className='text-secondary-50' />
@@ -192,7 +192,7 @@ const ViewBlog = () => {
                                 <div className='my-12'>
                                     <Image alt={blog?.thumbnailAlt || 'BLog Thumbnail'} src={blog?.thumbnail_url || "https://res.cloudinary.com/dydvnnl6r/image/upload/v1727241978/Blog/ohbndroceggjmofgmlzy.png"} width={800} height={500} className='object-cover w-full' priority layout="responsive" />
                                 </div>
-                                <div className='max-w-[732px]'>
+                                <div className='max-w-[776px]'>
                                     {contentWithIds &&
                                         <div
                                             className="blog-content"

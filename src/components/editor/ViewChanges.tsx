@@ -235,7 +235,7 @@ const ViewChanges = ({ blog, setViewChanges }: { blog: any, setViewChanges: (val
                                             </Select>
                                         </FormControl>
                                     </div> */}
-                                    <div className='max-w-[732px]'>
+                                    <div className='max-w-[776px]'>
                                         {contentWithIds &&
                                             <div
                                                 className="blog-content"

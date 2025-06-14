@@ -1,0 +1,58 @@
+import Image from 'next/image'
+import React from 'react'
+import SendIcon from '@mui/icons-material/Send';
+import Domestic from '../../../../public/country-image/domestic.png'
+import International from '../../../../public/country-image/internatonal.png'
+
+const TypesEducationLoan = () => {
+    return (
+        <div className='flex flex-col gap-6 lg:px-20 md:px-10 px-4'>
+            <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center'>
+                Types of education loans   <span className='text-gradient'>without collateral</span>
+            </h2>
+
+            <div className="flex flex-col md:flex-row justify-center gap-16">
+                <div className='flex gap-6 items-center w-[480px] border border-[#4479CE] p-5'>
+                    <Image src={Domestic} alt='' width={150} height={180} />
+                    <div className='flex flex-col gap-8'>
+                        <p className='text-sm font-semibold'>Domestic Education Loan (India)</p>
+                        <div className='flex flex-col gap-4'>
+                            {[
+                                "For students pursuing studies within India.",
+                                "Offered by public and private banks, NBFCs.",
+                            ].map((text, index) => (
+                                <div key={index} className="flex items-start justify-start gap-4">
+                                    <SendIcon className="text-[#1F3F77] mt-0.5 w-5 h-5" />
+                                    <p className="md:text-sm text-xs">{text}</p>
+                                </div>
+                            ))}
+                        </div>
+
+                    </div>
+                </div>
+                <div className='flex  gap-6 items-center w-[480px] border border-[#4479CE] p-5 '>
+                    <Image src={International} alt='' width={150} height={180} />
+                    <div className='flex flex-col gap-8'>
+                        <p className='text-sm font-semibold'>International Education Loan (Abroad) </p>
+                        <div className='flex flex-col gap-4'>
+                            {[
+                                "Study abroad in countries like the USA, Canada, Australia, Germany, etc. ",
+                                "Offered by banks, NBFCs, and international lending platforms. ",
+                            ].map((text, index) => (
+                                <div key={index} className="flex items-start justify-start gap-4">
+                                    <SendIcon className="text-[#1F3F77] mt-0.5 w-5 h-5" />
+                                    <p className="md:text-sm text-xs">{text}</p>
+                                </div>
+                            ))}
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    )
+}
+
+export default TypesEducationLoan

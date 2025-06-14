@@ -1,171 +1,168 @@
 #blog-detail h1 {
-    display: block;
-    font-size: 2em;
-    margin-top: 0.67em;
-    margin-bottom: 0.67em;
-    margin-left: 0;
-    margin-right: 0;
-    font-weight: bold;
-    color: #000 !important
-  }
-  
-  
-  #blog-detail h2 {
-    display: block;
-    font-size: 1.5em;
-    margin-top: 0.83em;
-    margin-bottom: 0.83em;
-    margin-left: 0;
-    margin-right: 0;
-    font-weight: bold;
-    color: #000 !important
-  }
-  
-  #blog-detail h3 {
-    display: block;
-    font-size: 1.17em;
-    margin-top: 1em;
-    margin-bottom: 1em;
-    margin-left: 0;
-    margin-right: 0;
-    font-weight: bold;
-    color: #000 !important
-  }
-  
-  #blog-detail h4 {
-    display: block;
-    font-size: 1em;
-    margin-top: 1.33em;
-    margin-bottom: 1.33em;
-    margin-left: 0;
-    margin-right: 0;
-    font-weight: bold;
-    color: #000 !important
-  }
-  
-  #blog-detail h5 {
-    display: block;
-    font-size: .83em;
-    margin-top: 1.67em;
-    margin-bottom: 1.67em;
-    margin-left: 0;
-    margin-right: 0;
-    font-weight: bold;
-    color: #000 !important
-  }
-  
-  #blog-detail h6 {
-    display: block;
-    font-size: .67em;
-    margin-top: 2.33em;
-    margin-bottom: 2.33em;
-    margin-left: 0;
-    margin-right: 0;
-    font-weight: bold;
-    color: #000 !important
-  }
+  display: block;
+  font-size: 36px;
+  margin-top: 0.67em;
+  margin-bottom: 0.67em;
+  margin-left: 0;
+  margin-right: 0;
+  font-weight: bold;
+  color: #000 !important;
+}
 
-  #blog-detail p {
-    display: block;
-    margin-top: 1em;
-    margin-bottom: 1em;
-    margin-left: 0;
-    margin-right: 0;
-  }
-    
-    
-  p[data-f-id="pbf"] {
-    display: none !important;
-  }
-  
-  /* Table structure */
-  #blog-detail {
-    border-collapse: collapse;
-    width: 100%;
-  }
-  
-  /* Add responsive table container */
-  #blog-detail table {
-    display: block;
-    width: full;
-    max-width: 100%;
-    overflow-x: auto;
-    white-space: nowrap;
-    -webkit-overflow-scrolling: touch;
-    margin-bottom: 24px;
-    margin-top: 24px;
-  }
-  
-  #blog-detail th,
-  #blog-detail td {
-    border: 1px solid black;
-    padding: 8px;
-  }
-  
-  /* Header row */
-  #blog-detail thead th {
-    background-color: #640075;
-    color: white;
-  }
+#blog-detail h2 {
+  display: block;
+  font-size: 24px;
+  margin-top: 0.83em;
+  margin-bottom: 0.83em;
+  margin-left: 0;
+  margin-right: 0;
+  font-weight: bold;
+  color: #000 !important;
+}
 
+#blog-detail h3 {
+  display: block;
+  font-size: 20px;
+  margin-top: 1em;
+  margin-bottom: 1em;
+  margin-left: 0;
+  margin-right: 0;
+  font-weight: bold;
+  color: #02347d !important;
+}
 
-  #blog-detail ul, #blog-detail ol {
-    display: block;
-    list-style-type: disc;
-    margin-top: 1em;
-    margin-bottom: 1 em;
-    margin-left: 0;
-    margin-right: 0;
-    padding-left: 15px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-   }
-  /* First tbody row: purple with white text */
-  #blog-detail tbody tr:first-child {
-    background-color: #640075;
-    color: white  !important;
-  }
-  
-  /* 2nd, 4th, 6th... rows after header: white */
-  #blog-detail tbody tr:nth-child(2n+1):not(:first-child) {
-    background-color: #FFFFFF;
-    color: black;
-  }
-  
-  /* 3rd, 5th, 7th... rows after header: light purple */
-  #blog-detail tbody tr:nth-child(2n):not(:first-child) {
-    background-color: #EFE5FF;
-    color: black;
-  }
-  
- 
-  #blog-detail td:first-child {
-    font-weight: bold;
-  }
+#blog-detail h4 {
+  display: block;
+  font-size: 16px;
+  margin-top: 1.33em;
+  margin-bottom: 1.33em;
+  margin-left: 0;
+  margin-right: 0;
+  font-weight: bold;
+  color: #da00ff !important;
+}
 
-  
+#blog-detail h5 {
+  display: block;
+  font-size: .83em;
+  margin-top: 1.67em;
+  margin-bottom: 1.67em;
+  margin-left: 0;
+  margin-right: 0;
+  font-weight: bold;
+  color: #000 !important;
+}
 
-  #blog-detail a {
-    color: #4479CE;
-    text-decoration: none;
-  }
+#blog-detail h6 {
+  display: block;
+  font-size: .67em;
+  margin-top: 2.33em;
+  margin-bottom: 2.33em;
+  margin-left: 0;
+  margin-right: 0;
+  font-weight: bold;
+  color: #000 !important;
+}
 
-  #blog-detail a:hover {
-    text-decoration: underline  !important; 
-  }
+#blog-detail p {
+  display: block;
+  margin-top: 1em;
+  margin-bottom: 1em;
+  margin-left: 0;
+  margin-right: 0;
+  font-size: 14px;
+  /* color: #000 !important; */
 
-  #blog-detail a:important {
-    color: #4479CE;
-    text-decoration: underline !important; 
-  }
-  
+}
+
+p[data-f-id="pbf"] {
+  display: none !important;
+}
+
+/* Table structure */
+#blog-detail {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+#blog-detail table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 24px;
+  margin-top: 24px;
+  display: flex;
+  justify-content: center;
+}
+
+#blog-detail th,
+#blog-detail td {
+  border: 1px solid black;
+  padding: 8px;
+}
+
+#blog-detail thead th {
+  background-color: #640075;
+  color: white;
+}
+
+#blog-detail ul,
+#blog-detail ol {
+  display: block;
+  list-style-type: disc;
+  margin-top: 1em;
+  margin-bottom: 1em;
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#blog-detail tbody tr:first-child {
+  background-color: #640075;
+  color: white !important;
+}
+
+#blog-detail tbody tr:nth-child(2n+1):not(:first-child) {
+  background-color: #FFFFFF;
+  color: black;
+}
+
+#blog-detail tbody tr:nth-child(2n):not(:first-child) {
+  background-color: #EFE5FF;
+  color: black;
+}
+
+#blog-detail td:first-child {
+  font-weight: bold;
+}
+
+#blog-detail a {
+  color: #4479CE;
+  text-decoration: none;
+}
+
+#blog-detail a:hover {
+  text-decoration: underline !important;
+}
+
+#blog-detail a:important {
+  color: #4479CE;
+  text-decoration: underline !important;
+}
+
 .toc .toc-list-item a {
-    color: black !important;
+  font-size: 14px;
+  color: black !important;
 }
 
 .toc .toc-list-item a:hover {
-    color: #666 !important;
+  color: #666 !important;
 }
 
 .toc .is-active-link {
@@ -208,14 +205,57 @@
   background: #4479ce;
 }
 
-/* .timeline-item:first-child::before {
-  top: 0;
-  height: 50%;
-} */
-
 .timeline-content {
   position: relative;
 }
-#fr-logo{
+
+#fr-logo {
   display: none;
+}
+
+/* ─────────────────────────────────────────────────────────────── */
+/* Responsive Typography for Tablet and Mobile Devices            */
+/* ─────────────────────────────────────────────────────────────── */
+
+/* Tablet: width <= 1024px */
+@media (max-width: 1024px) {
+  #blog-detail h1 { font-size: 24px; }
+  #blog-detail h2 { font-size: 20px; }
+  #blog-detail h3 { font-size: 16px; }
+  #blog-detail h4 { font-size: 14px; }
+  #blog-detail p { font-size: 14px; }
+}
+
+/* Mobile: width <= 767px */
+@media (max-width: 767px) {
+  #blog-detail h1 { font-size: 20px; }
+  #blog-detail h2 { font-size: 16px; }
+  #blog-detail h3 { font-size: 14px; }
+  #blog-detail h4 { font-size: 12px; }
+  #blog-detail p { font-size: 12px; }
+}
+.is-collapsible{
+  list-style: none;
+  padding: 0;
+  position: relative;
+  gap: 0px !important;
+}
+
+.is-collapsed {
+  max-height: 100%;
+  padding-left: 0px !important;
+}
+.is-collapsible .toc-list-item::before {
+  content: "";
+  position: absolute;
+  left: 0px;
+  top: 50%;
+  width: 6%;
+  height: 2px;
+  background: #C7C7C7;
+}
+
+.is-collapsible .toc-list-item {
+  position: relative;
+  padding-left: 15px;
 }

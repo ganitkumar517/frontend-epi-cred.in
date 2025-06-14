@@ -15,7 +15,7 @@ type blog = {
     createdAt: any,
     topic: any,
     slug_url: string,
-    updatedAt:any
+    updatedAt: any
 };
 
 
@@ -96,7 +96,7 @@ export default function RecentBlog() {
                                 />
                                 <div className='flex-1 space-y-3'>
                                     <p className="text-sm font-semibold text-[#6941C6]">
-                                        {blog.userName} • {formatDate(blog.createdAt)}
+                                        {blog.userName} • {formatDate(blog.updatedAt)}
                                     </p>
                                     <h3 className="text-lg font-semibold">{blog.title}</h3>
                                     <p className="text-[#667085] h-[72px] text-ellipsis overflow-hidden">

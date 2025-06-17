@@ -27,7 +27,7 @@ const TipsGet = () => {
                 </div>
             </div>
             <p className=' text-justify  md:text-sm text-xs  font-light '>
-                While it is possible to cancel your education loan after disbursement, the process is quite complex. The bank won’t accept the cancellation request easily. There are some specific circumstances in which a bank or NBFC may accept your cancellation request. These conditions are:
+                At EpiCred, our loan advisors will simplify the process and help you find the best loan options at the lowest possible interest rates, tailored to your course, destination, and financial profile.
             </p>
             <p className=' text-justify  md:text-sm text-xs  font-semibold '>We are official partners with leading banks and NBFCs, which allows us to: </p>
             <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6 mt-6 '>

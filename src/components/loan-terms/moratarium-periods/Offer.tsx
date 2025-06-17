@@ -5,7 +5,7 @@ const Offer = () => {
     return (
         <div className='flex flex-col gap-6 lg:px-20 md:px-10 px-4'>
             <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center'>
-                What is the Central Sector Interest Subsidy Scheme (CSIS) & how is it beneficial    <span className='text-gradient'>during the Moratorium period?</span>
+                What is the Central Sector Interest Subsidy Scheme (CSIS) & how is it beneficial <span className='text-gradient'>during the Moratorium period?</span>
             </h2>
             <p className='md:text-sm text-xs font-light '>This is quite interesting, if you know this, under the CSIS, students from economically weaker sections are eligible for interest subsidy during the moratorium period for loans taken under the Indian Banks Association (IBA) Model Education Loan Scheme. Students from the EWS category can benefit from this scheme. </p>
             <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center'>

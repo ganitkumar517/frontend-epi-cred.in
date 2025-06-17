@@ -10,8 +10,8 @@ const ProsConsLoan = () => {
                     Pros and Cons of Loans
                     <span className='text-gradient'> Without a Collateral</span>
                 </h2>
-                <div className='flex md:flex-row flex-col justify-center items-start gap-16'>
-                    <div className='rounded-2xl p-6 bg-[#EEFFF7] w-full h-full'>
+                <div className='flex md:flex-row flex-col justify-center items-center gap-16'>
+                    <div className='rounded-2xl p-6 bg-[#EEFFF7] w-full h-60'>
                         <p className='font-semibold'>Pros</p>
                         <div className="grid grid-cols-1   gap-4">
                             {[
@@ -27,7 +27,7 @@ const ProsConsLoan = () => {
                             ))}
                         </div>
                     </div>
-                    <div className='rounded-2xl p-6 bg-[#FFF6F8] w-full h-full'>
+                    <div className='rounded-2xl p-6 bg-[#FFF6F8] w-full h-60'>
                         <p className='font-semibold'>Cons</p>
                         <div className="grid grid-cols-1   gap-4">
                             {[

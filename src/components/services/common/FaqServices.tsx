@@ -45,7 +45,7 @@ const FaqServices: React.FC<FaqAccordionProps> = ({ data }) => {
               <span>{isOpen ? '−' : '+'}</span>
             </h3>
             <div
-              className={`transition-all duration-500 ease-in-out overflow-hidden ${isOpen ? 'max-h-96 opacity-100 py-5' : 'max-h-0 opacity-0 py-0'
+              className={`transition-all duration-500 ease-in-out overflow-hidden ${isOpen ? 'max-h-[500px] opacity-100 py-5' : 'max-h-0 opacity-0 py-0'
                 } bg-white md:text-sm text-xs whitespace-pre-line px-4 border ${borderColor} border-t-0 rounded-md rounded-t-none`}
             >
               {faq.answer}

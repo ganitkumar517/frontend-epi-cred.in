@@ -6,7 +6,7 @@ const DocumentsRequired = () => {
         <div className='flex flex-col gap-6 lg:px-20 md:px-10 px-4 '>
             <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center '>
                 Documents Required for
-                <span className='text-gradient'>Collateral Loans   </span>
+                <span className='text-gradient'> Collateral Loans   </span>
             </h2>
             <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl md:p-6  p-3 '>
                 <p className='font-semibold pb-2'>General Documents: </p>

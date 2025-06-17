@@ -26,7 +26,7 @@ const Misconception = () => {
                                 <p><strong>→ Vidya Lakshmi Portal:</strong> Apply to multiple banks for loans with reduced margin money. </p>
                                 <p><strong>→ Padho Pardesh:</strong> For minorities; offers interest subsidy and reduced upfront costs. </p>
                                 <p><strong>→ Dr. Ambedkar Scheme:</strong> Supports SC/ST students; may reduce margin requirements.</p>
-                            </div>,
+                            </div>
                         </div>,
                         <div className="flex flex-col  w-full">
                             <p><strong>Margin Money Isn’t Flexible:</strong> Many lenders offer flexibility, especially for students with strong academic backgrounds or applying to top-tier institutions.</p>

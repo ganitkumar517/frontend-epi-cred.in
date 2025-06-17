@@ -148,7 +148,7 @@ const Provides = () => {
     return (
         <div className='flex flex-col gap-6 justify-center'>
             <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center'>
-                Who Provides Education Loans   <span className='text-gradient'>with Collateral?</span>
+                Who Provides Education Loans <span className='text-gradient'>with Collateral?</span>
             </h2>
 
             <div className="flex flex-col lg:px-20 md:px-10 px-4">

@@ -1,3 +1,13 @@
+import React from 'react';
+import {
+    Paper,
+    Table,
+    TableBody,
+    TableCell,
+    TableContainer,
+    TableHead,
+    TableRow,
+} from '@mui/material';
 import FaqAccordion from '../../services/common/FaqServices';
 
 const faqProdigy = [
@@ -14,7 +24,7 @@ const faqProdigy = [
     {
         question: "What should I do if there's a delay in disbursement?",
         answer:
-            "In case of a delay, you should contact your bank immediately to find out the cause of the delay and provide any additional information or documents they may require. If you are taking your education loan with the help of EpiCred, we will take care of everything. ",
+            "In case of a delay, you should contact your bank immediately to find out the cause of the delay and provide any additional information or documents they may require. If you are taking your education loan with the help of EpiCred, we will take care of everything.",
     },
     {
         question: "Can the loan amount be disbursed directly to my account?",
@@ -24,29 +34,90 @@ const faqProdigy = [
     {
         question: "What documents will I need in the process of an education loan disbursement?",
         answer:
-            "The main documents that you will require in the process of education loan disbursement are your admission letter, passport and visa, and a formal disbursement letter. ",
+            "The main documents that you will require in the process of education loan disbursement are your admission letter, passport and visa, and a formal disbursement letter.",
     },
     {
         question: "Is there any fee charged during the disbursement process?",
-        answer:
-            "Some banks or NBFCs may charge processing fees or administrative charges during disbursement. This varies by lender. Here are some:",
+        answer: (
+            <div>
+                <p className="mb-4">
+                    Some banks or NBFCs may charge processing fees or administrative charges during disbursement. This varies by lender. Here are some:
+                </p>
+                <div className="overflow-auto max-w-[1070px] mx-auto w-full">
+                    <TableContainer component={Paper}>
+                        <Table sx={{ minWidth: 650 }} aria-label="loan comparison table">
+                            <TableHead>
+                                <TableRow sx={{ backgroundColor: "#640075", border: "1px solid black" }}>
+                                    {["Lenders and Banks", "Details"].map((header, index) => (
+                                        <TableCell
+                                            key={index}
+                                            sx={{
+                                                color: "#fff",
+                                                fontWeight: "bold",
+                                                border: "1px solid black",
+                                            }}
+                                            className='w-1/2'
+                                        >
+                                            {header}
+                                        </TableCell>
+                                    ))}
+                                </TableRow>
+                            </TableHead>
+                            <TableBody>
+                                {[
+                                    {
+                                        step: "Avanse",
+                                        detail: "Up to 2%",
+                                    },
+                                    {
+                                        step: "InCred",
+                                        detail: "1% - 1.5% of your loan amount ",
+                                    },
+                                    {
+                                        step: "Credila",
+                                        detail: "1% to 1.25% of the loan amount ",
+                                    },
+                                    {
+                                        step: "Auxilo",
+                                        detail: "2% of the sanction loan amount or as per Sanction Letter ",
+                                    },
+                                    {
+                                        step: "ICICI ",
+                                        detail: "0.5% to 2% ",
+                                    },
+                                    {
+                                        step: "Prodigy",
+                                        detail: "USD 500 ",
+                                    },
+                                ].map((row, index) => (
+                                    <TableRow
+                                        key={index}
+                                        sx={{ backgroundColor: index % 2 === 0 ? "#FFFFFF" : "#EFE5FF" }}
+                                    >
+                                        <TableCell sx={{ fontWeight: "bold", border: "1px solid black" }}>
+                                            {row.step}
+                                        </TableCell>
+                                        <TableCell sx={{ border: "1px solid black" }}>{row.detail}</TableCell>
+                                    </TableRow>
+                                ))}
+                            </TableBody>
+                        </Table>
+                    </TableContainer>
+                </div>
+            </div>
+        ),
     },
     {
         question: "Can the disbursed amount be used for visa application as proof of funds?",
         answer:
-            "Indeed, you can use your education loan sanction letter as proof of funds during the visa application process..",
+            "Indeed, you can use your education loan sanction letter as proof of funds during the visa application process.",
     },
     {
         question: "Can I change the disbursement schedule later?",
         answer:
             "It depends on the lender. You may be allowed to modify the disbursement plan by submitting a formal request with valid reasons and supporting documents.",
     },
-
 ];
-
-
-
-
 
 const FaqPage = () => {
     return (

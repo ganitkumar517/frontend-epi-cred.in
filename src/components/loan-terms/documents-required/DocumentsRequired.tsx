@@ -62,6 +62,29 @@ const DocumentsRequired = () => {
                     {[
                         <p><strong>Nationality: </strong> Must be the citizen of India.</p>,
                         <p><strong>Age Criteria:  </strong>   Most banks require the applicant to be between 18 and 35 years of age. </p>,
+                        <p>
+                            <strong>Academic Requirements: </strong>
+                            <a
+                                href="#"
+                                className="text-blue-600 underline hover:text-blue-800"
+                                onClick={(e) => {
+                                    e.preventDefault();
+                                    const headings = document.querySelectorAll("h2");
+                                    const target = Array.from(headings).find((el) =>
+                                        el.textContent?.includes("General Documents for all")
+                                    );
+                                    if (target) {
+                                        target.scrollIntoView({ behavior: "smooth", block: "start" });
+                                        target.classList.add("ring-2", "ring-blue-500");
+                                        setTimeout(() => {
+                                            target.classList.remove("ring-2", "ring-blue-500");
+                                        }, 2000);
+                                    }
+                                }}
+                            >
+                                Check Here
+                            </a>
+                        </p>,
                         <p><strong>Co-applicant requirement:  </strong> Stable income source to ensure repayment capability.</p>,
                         <p><strong>Academic performance:   </strong> Minimum 50% in the qualifying examination is mostly required.</p>,
                     ].map((text, index) => (

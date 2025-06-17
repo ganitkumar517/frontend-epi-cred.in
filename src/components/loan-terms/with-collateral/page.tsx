@@ -18,6 +18,7 @@ import ProsConsLoan from './ProsCons'
 import HowToApply from './HowToApply'
 import FaqPage from './Faq'
 import Provides from './Provides'
+import DomesticEducation from './DomesticEducation'
 
 
 const page = () => {
@@ -72,6 +73,7 @@ const page = () => {
                     <TopBanks />
                     <GovernmentSchemes />
                     <Benefits />
+                    <DomesticEducation />
                     <ProsConsLoan />
                     <HowToApply />
                     <FaqPage />

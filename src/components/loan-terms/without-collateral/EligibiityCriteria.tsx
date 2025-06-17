@@ -5,7 +5,7 @@ const EligibiityCriteria = () => {
     return (
         <div className='flex flex-col gap-6 lg:px-20 md:px-10 px-4'>
             <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center'>
-                What are the eligibility criteria for an education loan without  <span className='text-gradient'>without collateral?</span>
+                What are the eligibility criteria for an education <span className='text-gradient'>loan without collateral?</span>
             </h2>
             <p className='md:text-sm text-xs font-light '>To apply for an education loan without collateral</p>
             <div className="grid grid-cols-1  gap-6">

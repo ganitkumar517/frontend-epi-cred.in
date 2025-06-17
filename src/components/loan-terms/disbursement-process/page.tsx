@@ -35,8 +35,8 @@ const page = () => {
                     ]}
                     button1Text="Check Eligibility"
                     button2Text="Apply Now"
-                    rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
-                    rightImageSrc="/refer-earn/banner-pic.png"
+                    rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px]  h-[300px] hidden md:block"
+                    rightImageSrc="/refer-earn/disbursement-process.png"
                     onButton1Click={() => router.push('/education-loan-eligibility-checker')}
                     onButton2Click={() => setIsDialogOpen(true)}
                 />

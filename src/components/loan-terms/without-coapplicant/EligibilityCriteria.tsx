@@ -12,7 +12,7 @@ const EligibilityCriteria = () => {
                 Not all applicants get a loan without a co-signer. In most cases, you need to meet the following criteria:
             </p>
             <div className=''>
-                <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6 mt-6 '>
+                <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6  '>
                     <div className="grid grid-cols-1  gap-4">
                         {[
                             <p><strong>Academic Performance and Admission to Recognized Institutions: </strong>Your previous academic performance should be excellent, and it should be consistent. The institution you are going to for your studies will also make a difference. If the university is top-ranked, the chances will be much higher. </p>,

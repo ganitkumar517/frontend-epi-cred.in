@@ -79,7 +79,7 @@ const EducationLoanWithout = () => {
                             <TableRow
                                 sx={{ backgroundColor: "#640075", border: "1px solid black" }}
                             >
-                                {["CFeature/Criteria", "With Co-Applicant (Typical Indian Banks/NBFCs)", "Without Co-Applicant (Select NBFCs/International Lenders) "].map((header, index) => (
+                                {["Feature/Criteria", "With Co-Applicant (Typical Indian Banks/NBFCs)", "Without Co-Applicant (Select NBFCs/International Lenders) "].map((header, index) => (
                                     <TableCell
                                         key={index}
                                         sx={{

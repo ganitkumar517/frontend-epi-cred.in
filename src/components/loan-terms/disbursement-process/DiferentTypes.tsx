@@ -10,7 +10,7 @@ const DifferentTypes = () => {
                 <span className='text-gradient'> Education Loan Disbursement </span>
             </h2>
             <div className=''>
-                <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6  '>
+                <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl md:p-6 p-3  '>
                     <p className='md:text-base text-xs font-bold py-4'>Partial Disbursement</p>
                     <div className="grid grid-cols-1  gap-4">
                         {[
@@ -23,7 +23,7 @@ const DifferentTypes = () => {
                         ))}
                     </div>
                 </div>
-                <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6 mt-6 '>
+                <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl md:p-6 p-3 mt-6 '>
                     <p className='md:text-base text-xs font-bold py-4'>Full Disbursement</p>
                     <div className="grid grid-cols-1  gap-4">
                         {[
@@ -36,7 +36,7 @@ const DifferentTypes = () => {
                         ))}
                     </div>
                 </div>
-                <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6 mt-6 '>
+                <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl md:p-6 p-3 mt-6 '>
                     <p className='md:text-base text-xs font-bold py-4'>Direct-to-Institution Disbursement</p>
                     <div className="grid grid-cols-1  gap-4">
                         {[

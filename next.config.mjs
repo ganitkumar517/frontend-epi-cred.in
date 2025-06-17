@@ -472,6 +472,41 @@ const nextConfig = {
         source: "/emi-calculator",
         destination: "/education-loan-emi-calculator",
         permanent: true
+      },
+      {
+        source: "/bank/avanse-education-loan",
+        destination: "/education-loan/avanse-education-loan",
+        permanent: true
+      },
+      {
+        source: "/bank/incred-education-loan",
+        destination: "/education-loan/incred-education-loan",
+        permanent: true
+      },
+      {
+        source: "/bank/hdfc-credila-education-loan",
+        destination: "/education-loan/hdfc-credila-education-loan",
+        permanent: true
+      },
+      {
+        source: "/bank/auxilo-education-loan",
+        destination: "/education-loan/auxilo-education-loan",
+        permanent: true
+      },
+      {
+        source: "/bank/icici-bank-study-abroad-loan",
+        destination: "/education-loan/icici-bank-study-abroad-loan",
+        permanent: true
+      },
+      {
+        source: "/bank/prodigy-finance-education-loan",
+        destination: "/education-loan/prodigy-finance-education-loan",
+        permanent: true
+      },
+      {
+        source: "/bank/idfc-education-loan",
+        destination: "/education-loan/idfc-bank-education-loan",
+        permanent: true
       }
 
 

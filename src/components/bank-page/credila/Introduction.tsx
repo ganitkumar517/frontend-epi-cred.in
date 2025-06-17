@@ -132,7 +132,7 @@ const Introduction = () => {
                     { title: 'Specialized Courses', description: 'Courses in fields like Aviation, Hospitality, Fashion Design, Mass Communication, etc.' },
                     { title: 'Skill Development Programs', description: 'Courses certified by Skill Development and Entrepreneurship organizations.' },
                 ].map((course, index) => (
-                    <div key={index} className="flex flex-col gap-2 p-4 rounded-md" style={{ backgroundColor: '#EDF4FF', borderLeft: '3px solid blue' }}>
+                    <div key={index} className="flex flex-col gap-2 p-4 rounded-md" style={{ background: 'linear-gradient(90deg, #EDF4FF 0%, #F7FAFF 100%)', borderLeft: '1.5px solid #07007D' }}>
                         <p className='md:text-base text-sm font-normal'>{course.title}</p>
                         <div className="flex items-center gap-4 font-light">
                             <SendIcon className="text-[#1F3F77] mt-0.5 w-5 h-5" />

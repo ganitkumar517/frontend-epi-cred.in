@@ -23,20 +23,23 @@ const faqProdigy = [
     },
     {
         question: "What are the financial documents required for the educational loan?",
-        answer:
-            "Financial documents for the education loan are given below:\n\n" +
-            "**For Salaried Individuals:**\n" +
-            "• Latest salary slips (typically last 2-3 months)\n" +
-            "• Form 16 for the past 2 years\n" +
-            "• Bank statements for the last 6 months\n\n" +
-            "**For Self-Employed Individuals:**\n" +
-            "• Income Tax Returns (ITR) for the past 2-3 years\n" +
-            "• Audited balance sheets and profit & loss accounts\n" +
-            "• Business proof (e.g., registration certificates)\n\n" +
-            "**Co-Applicant/Guarantor Documents:**\n" +
-            "• KYC documents are similar to the applicant\n" +
-            "• Financial documents as per their employment status\n" +
-            "• Consent letter to act as co-applicant or guarantor",
+        answer: (
+            <>
+                Financial documents for the education loan are given below:{"\n\n"}
+                <strong>For Salaried Individuals:</strong>{"\n"}
+                • Latest salary slips (typically last 2-3 months){"\n"}
+                • Form 16 for the past 2 years{"\n"}
+                • Bank statements for the last 6 months{"\n\n"}
+                <strong>For Self-Employed Individuals:</strong>{"\n"}
+                • Income Tax Returns (ITR) for the past 2-3 years{"\n"}
+                • Audited balance sheets and profit & loss accounts{"\n"}
+                • Business proof (e.g., registration certificates){"\n\n"}
+                <strong>Co-Applicant/Guarantor Documents:</strong>{"\n"}
+                • KYC documents are similar to the applicant{"\n"}
+                • Financial documents as per their employment status{"\n"}
+                • Consent letter to act as co-applicant or guarantor
+            </>
+        ),
     },
 ];
 

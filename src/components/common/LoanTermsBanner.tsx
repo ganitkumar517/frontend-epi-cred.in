@@ -38,15 +38,15 @@ const LoanTermBanner: React.FC<LoanTermBannerProps> = ({
 
     return (
         <div className="xl:h-[406px] h-[310px] relative ">
-            <div className="flex justify-between  items-center z-20">
+            <div className="flex justify-between lg:px-20 md:px-10 px-4  items-center z-20">
                 {/* Left Section: Text and Buttons */}
-                <div className="xl:pl-24 md:pl-12 pl-4 flex flex-col xl:gap-10 gap-4 mt-7 z-30">
-                    <div className='flex items-center gap-1.5 ' >
+                <div className=" flex flex-col xl:gap-10 gap-4 mt-3 z-30">
+                    <div className='flex items-center xs:gap-1.5 gap-1 ' >
                         <HomeOutlinedIcon className="text-[#DA00FF] cursor-pointer" onClick={() => router.push('/')} />
                         <span className="text-[#02347D]">{'>'}</span>
-                        <span className="text-[#02347D] lg:text-base md:text-sm text-xs cursor-pointer hover:underline" onClick={() => router.push('/education-loan')}>Loan Terms</span>
+                        <span className="text-[#02347D] lg:text-base md:text-sm text-xs cursor-pointer hover:underline" onClick={() => router.push('/education-loan')}>Student Loan</span>
                         <span className="text-[#02347D]">{'>'}</span>
-                        <span className="text-[#02347D] lg:text-base md:text-sm text-xs">{title}</span>
+                        <span className="text-[#02347D] lg:text-base md:text-sm text-xs max-w-[200px] truncate">{title}</span>
                     </div>
                     <h1 className=" lg:text-4xl md:text-2xl text-gradient font-bold">{title}</h1>
                     <ul className="grid lg:grid-cols-2 xl:gap-6  gap-4 xl:text-base text-sm">

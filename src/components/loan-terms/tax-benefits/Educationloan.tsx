@@ -24,7 +24,7 @@ const EducationLoan = () => {
                         </div>,
                         <div className="flex flex-col gap-4">
                             <p><strong>Eligible Borrowers: </strong>Only individuals can claim this deduction. It is available if the loan is taken for:</p>
-                            <div className="flex md:flex-row flex-col items-start md:items-center gap-4 max-w-full md:max-w-[810px] justify-between">
+                            <div className="flex md:flex-row flex-col items-start md:items-center gap-4 max-w-full font-semibold md:max-w-[810px] justify-between">
                                 <p>→ Self </p>
                                 <p>→ Spouse  </p>
                                 <p>→ Children</p>

@@ -13,7 +13,7 @@ const CancelEducation = () => {
                 While it is possible to cancel your education loan after disbursement, the process is quite complex. The bank won’t accept the cancellation request easily. There are some specific circumstances in which a bank or NBFC may accept your cancellation request. These conditions are:
             </p>
             <div className=''>
-                <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6  '>
+                <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl md:p-6 p-3  '>
                     <div className="grid grid-cols-1  gap-4">
                         {[
                             <p>If you make up your mind to drop your course</p>,
@@ -26,7 +26,7 @@ const CancelEducation = () => {
                         ))}
                     </div>
                 </div>
-                <p className=' text-justify  md:text-sm text-xs  font-light '>Please keep the following things in mind:</p>
+                <p className=' text-justify  md:text-sm text-xs  font-light pt-6 '>Please keep the following things in mind:</p>
                 <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6 mt-6 '>
                     <div className="grid grid-cols-1  gap-4">
                         {[

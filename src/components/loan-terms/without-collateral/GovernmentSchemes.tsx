@@ -25,7 +25,7 @@ const GovernmentSchemes = () => {
             </h2>
             <div className=''>
                 <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6 '>
-                    <div className="grid grid-cols-1 md:grid-cols-3  gap-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2  gap-4">
                         {[
                             "University tuition fees  ",
                             "Study material, books, laptop  ",

@@ -39,6 +39,36 @@ const page = () => {
   const router = useRouter();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org/",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+      "@type": "ListItem",
+      "position": 1,
+      "name": "EpiCred",
+      "item": "https://epicred.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Education Loan",
+      "item": "https://epicred.in/education-loan"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": " Domestic Education Loan"
+    }]
+  }
+
+
+
+
+
+
+
+
   const handleFormClose = () => {
     setIsDialogOpen(false);
   };
@@ -67,6 +97,10 @@ const page = () => {
     <div>
       <Nav>
         <div className='home-page'>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+          />
           <ServiceBanner
             title=" Education Loan In India"
             listItems={[
@@ -85,6 +119,7 @@ const page = () => {
             absoluteImageHeight={500}
             onButton1Click={() => router.push('/education-loan-eligibility-checker')}
             onButton2Click={() => setIsDialogOpen(true)}
+            showStudentLoan={true}
           />
 
           <ClaimFormDialog

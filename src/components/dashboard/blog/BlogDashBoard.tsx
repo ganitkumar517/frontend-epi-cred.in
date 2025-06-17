@@ -214,7 +214,7 @@ export default function BlogDashboard({ overviewData }: { overviewData: any }) {
             multiline
             rows={4}
             name="overview"
-            inputProps={{ maxLength: 180 }}
+
             value={formik.values.overview}
             onChange={formik.handleChange}
             onBlur={formik.handleBlur}

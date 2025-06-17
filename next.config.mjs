@@ -3,6 +3,17 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: '/:path*',
+        has: [
+          {
+            type: 'host',
+            value: 'www.epicred.in',
+          },
+        ],
+        destination: 'https://epicred.in/:path*',
+        permanent: true,
+      },
+      {
         source: '/services/scholarships',
         destination: '/scholarships',
         permanent: true,

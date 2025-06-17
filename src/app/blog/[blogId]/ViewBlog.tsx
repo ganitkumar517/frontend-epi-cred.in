@@ -1,6 +1,6 @@
 'use client'
-import { LinkedIn, Facebook, WhatsApp, YouTube, ContentCopy, Twitter } from '@mui/icons-material'
-import { Box, Grid, TextField, FormControl, Select, MenuItem } from '@mui/material'
+import { LinkedIn, Facebook, WhatsApp, ContentCopy, Twitter } from '@mui/icons-material'
+import { Box, Grid, TextField, FormControl, Select, MenuItem, SelectChangeEvent } from '@mui/material'
 import { useParams, useRouter } from 'next/navigation'
 import React, { useEffect, useRef, useState } from 'react'
 import { tableOfContents } from '../constant'
@@ -11,7 +11,6 @@ import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import RemoveCircleOutlineIcon from '@mui/icons-material/RemoveCircleOutline';
 import { generateUniqueIdsForHeadings } from '@/utils/blogContentHealper'
 import * as tocbot from 'tocbot';
-import { setTimeout } from 'timers'
 import Image from 'next/image'
 import { useGetBlogByIdMutation } from '@/store/api/blogApi'
 import Nav from '@/components/common/Nav'
@@ -22,9 +21,9 @@ import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import DescriptionIcon from '@mui/icons-material/Description';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import './style.css'
-import { parse } from "node-html-parser";
 import XIcon from '@mui/icons-material/X';
-import Head from 'next/head'; // Import next/head
+import Loading from '../loading'
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 
 declare module 'tocbot' {
     export function init(options: any): void;
@@ -33,15 +32,16 @@ declare module 'tocbot' {
 }
 
 const tools = [
-    'Cost of living abroad',
-    'SOP Generator',
-    'EMI Calculator',
-    'Health Insurance Comparison',
-    'Compare Loan',
-    'GPA Calculator',
-    'ROI Calculator',
-    'Weather Abroad'
-]
+    { name: 'Cost of living abroad', url: '/living-calculator' },
+    { name: 'SOP Generator', url: '/sop-generator' },
+    { name: 'EMI Calculator', url: '/education-loan-emi-calculator' },
+    { name: 'Health Insurance Comparison', url: '/health-insurance-compare' },
+    { name: 'GPA Calculator', url: '/gpa-calculator' },
+    { name: 'Loan Repayment Calculator', url: '/loan-repayment-calculator' },
+    { name: 'Weather Abroad', url: '/weather-abroad' },
+    { name: 'Budget Calculator', url: '/budget-calculator' },
+
+];
 
 interface ShareUrls {
     linkedin: string;
@@ -68,7 +68,9 @@ const ViewBlog = () => {
     useEffect(() => {
         if (blog?.content) {
             const updatedContent = generateUniqueIdsForHeadings(blog.content);
+            console.log(updatedContent, 'this is the updated content')
             setContentWithIds(updatedContent);
+
         }
     }, [blog?.content]);
 
@@ -102,6 +104,20 @@ const ViewBlog = () => {
 
         return () => tocbot.destroy();
     }, [contentWithIds]);
+
+    // const handleSelectChange = (event: SelectChangeEvent<string>) => {
+    //     const selectedId = event.target.value;
+    //     setActiveHeading(selectedId);
+    //     const element = document.getElementById(selectedId);
+    //     if (element) {
+    //         const offset = 130; // Adjust based on nav height
+    //         const elementPosition = element.getBoundingClientRect().top + window.scrollY;
+    //         window.scrollTo({
+    //             top: elementPosition - offset,
+    //             behavior: 'smooth',
+    //         });
+    //     }
+    // };
 
     const [showMore, setShowMore] = useState(false)
     const toolsToShow = showMore ? tools : tools.slice(0, 4)
@@ -146,6 +162,12 @@ const ViewBlog = () => {
     const metaData = blog?.metaData ? extractJsonFromScript(blog.metaData) : "";
     const schemaData = metaData;
 
+    if (loading) {
+        return (
+            <Loading />
+        );
+    }
+
     return (
         <>
             {schemaData && (
@@ -155,7 +177,7 @@ const ViewBlog = () => {
                 />
             )}
             <Nav>
-                <div id='blog-detail' className='home-page'>
+                <div className='home-page'>
                     <div className={`${loading ? "block" : "hidden"}`}>
                         <div className="absolute top-1/2 left-1/2">
                             <div
@@ -169,41 +191,44 @@ const ViewBlog = () => {
                         </div>
                     </div>
 
-                    <div className={`mx-6 `}>
-                        <div className='py-5 px-3'>
+                    <div className={`mx-4 `}>
+                        <div className='py-5 '>
                             <NavBreadcrumbs blogName={blog?.title} />
                         </div>
 
-                        <div className="flex justify-between sticky ">
-                            <div className='flex xl:w-3/4 gap-6 w-full'>
+                        {/* Mobile ToC Select Dropdown */}
+
+
+                        <div id='blog-detail' className="flex justify-between sticky">
+                            <div className='flex xl:w-[80%] gap-6 w-full'>
                                 <div className="hidden md:block max-w-64 p-4 pb-14 sticky h-screen top-14">
                                     <div className='flex justify-start items-center gap-4 py-3 px-1 border-b w-[250px] '>
                                         <p className='text-[20px]'>Share</p>
                                         <LinkedIn style={{ color: "#1da1f2", cursor: "pointer" }} width={24} height={24} onClick={() => handleShareClick("linkedin")} />
+                                        <XIcon style={{ color: "#000000", cursor: "pointer" }} width={24} height={24} onClick={() => handleShareClick("twitter")} />
                                         <Facebook style={{ color: "#1877F2", cursor: "pointer" }} width={24} height={24} onClick={() => handleShareClick("facebook")} />
                                         <WhatsApp style={{ color: "#1FAF38", cursor: "pointer" }} width={24} height={24} onClick={() => handleShareClick("whatsapp")} />
-                                        <XIcon style={{ color: "#000000", cursor: "pointer" }} width={24} height={24} onClick={() => handleShareClick("twitter")} />
                                         <ContentCopy width={24} height={24} className='cursor-pointer' onClick={handleCopyClick} />
                                     </div>
-                                    <p className="text-[#3A3A3A] font-bold text-2xl mb-7">TABLE OF CONTENT</p>
-                                    <div className="toc"></div>
+                                    <p className=" text-xl mb-6">TABLE OF CONTENT</p>
+                                    <div className="toc text-black border-r pr-1"></div>
                                 </div>
                                 <div className="p-4 w-full">
-                                    <h1 className="text-3xl my-5 font-bold text-[#3A3A3A]">{blog?.title}</h1>
-                                    <div className='flex justify-between items-center lg:text-sm md:text-[10px] text-[8px]'>
-                                        <div className='text-neutral-600 flex items-center gap-1'>
+                                    <h1 className="text-3xl my-5 font-bold ">{blog?.title}</h1>
+                                    <div className='grid grid-cols-2 md:flex gap-5 md:gap-0  justify-between items-center lg:text-sm md:text-[10px] text-[8px]'>
+                                        <div className='text-[#6941C6] flex items-center gap-1'>
                                             <CalendarTodayIcon fontSize='small' className='text-secondary-50' />
                                             {dayjs(blog?.updatedAt).format('dddd, D MMMM, YYYY')}
                                         </div>
-                                        <div className='text-[#006400] flex items-center gap-1'>
+                                        <div className='text-[#41DD3E] flex items-center gap-1'>
                                             <AccessTimeIcon fontSize='small' className='text-secondary-50' />
                                             {blog?.readTime + " min"}
                                         </div>
-                                        <div className='text-neutral-600 flex items-center gap-1 cursor-pointer' >
+                                        <div className='text-[#6941C6] flex items-center gap-1 cursor-pointer' >
                                             <DescriptionIcon fontSize='small' className='text-secondary-50' />
                                             <span className='cursor-default'>Written by: </span ><span className='hover:underline text-[#6941C6]' onClick={() => router.push(`/writer-page/${blog?.overviewWriter?.slug}`)}>{blog?.userName.split(' ')[0]}</span>
                                         </div>
-                                        <div className='text-[#006400] flex items-center gap-1'>
+                                        <div className='text-[#41DD3E] flex items-center gap-1'>
                                             <VisibilityIcon fontSize='small' className='text-secondary-50' />
                                             {blog?.views + "+ reads"}
                                         </div>
@@ -211,15 +236,15 @@ const ViewBlog = () => {
                                     <div className='my-12'>
                                         <Image alt={blog?.thumbnailAlt || 'BLog Thumbnail'} src={blog?.thumbnail_url || "https://res.cloudinary.com/dydvnnl6r/image/upload/v1727241978/Blog/ohbndroceggjmofgmlzy.png"} width={800} height={500} className='object-cover w-full' priority layout="responsive" />
                                     </div>
-                                    {contentWithIds &&
-                                        <div
-                                            className="blog-content"
-                                            dangerouslySetInnerHTML={{ __html: contentWithIds }}
-                                        />
-                                    }
-
+                                    <div className='max-w-[776px]'>
+                                        {contentWithIds &&
+                                            <div
+                                                className="blog-content"
+                                                dangerouslySetInnerHTML={{ __html: contentWithIds }}
+                                            />
+                                        }
+                                    </div>
                                 </div>
-
                             </div>
                             <div className="hidden xl:block max-w-xs p-4 h-screen sticky overflow-y-scroll top-14 pb-14 w-1/4">
                                 <div className='py-3'>
@@ -305,7 +330,7 @@ const ViewBlog = () => {
                                                 </div>
                                                 <Box className="mt-4">
                                                     <div className="text-[11px] font-sarabun text-center">
-                                                        By continuing, I have read Epicred's <span className="text-[#3A71FF]">terms</span> and <span className="text-[#3A71FF]">privacy policy.</span>
+                                                        By continuing, I have read EpiCred's <span className="text-[#3A71FF]">terms</span> and <span className="text-[#3A71FF]">privacy policy.</span>
                                                     </div>
                                                     <Box className="flex gap-4 justify-center mt-2">
                                                         <button type="submit" className="bg-custom-effect hover:scale-105 transition-custom py-3 text-xs px-5 w-60 rounded-lg text-white my-2 font-bold">
@@ -328,8 +353,8 @@ const ViewBlog = () => {
                                     </div>
                                     <div className="flex flex-col px-2">
                                         {toolsToShow.map((tool, index) => (
-                                            <div key={index} className='flex items-center justify-between py-4 border-b'>
-                                                <p className="text-sm">{tool}</p>
+                                            <div key={index} className='flex items-center justify-between py-4 border-b cursor-pointer' onClick={() => router.push(tool.url)}>
+                                                <p className="text-sm hover:underline cursor-pointer" >{tool.name}</p>
                                                 <ArrowForwardIosIcon fontSize='small' className='text-[#140503] w-3' />
                                             </div>
                                         ))}
@@ -343,16 +368,15 @@ const ViewBlog = () => {
                                 </div>
                             </div>
                         </div>
-                        <div className='mt-10 md:pl-64  '>
+                        <div className='mt-10 md:pl-64'>
                             <RelatedBlog blogTopic={blog?.topic} />
                         </div>
                     </div>
                 </div>
-
                 <Footer />
             </Nav>
         </>
     );
 }
 
-export default ViewBlog
+export default ViewBlog; 

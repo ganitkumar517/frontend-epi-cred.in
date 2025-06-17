@@ -34,6 +34,30 @@ const Page = () => {
   const router = useRouter();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
+  const breadcrumbSchema = {
+    "@context": "https://schema.org/",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "EpiCred",
+        "item": "https://epicred.in/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Education Loan",
+        "item": "https://epicred.in/education-loan"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Abroad Education Loan"
+      }
+    ]
+  };
+
   const handleFormClose = () => {
     setIsDialogOpen(false);
   };
@@ -68,6 +92,10 @@ const Page = () => {
     <div>
       <Nav>
         <div className="home-page">
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+          />
           <ServiceBanner
             title="Abroad Education Loan"
             listItems={[
@@ -79,11 +107,12 @@ const Page = () => {
             button1Text="Check Eligibility"
             button2Text="Apply Now"
             rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
-            absoluteImageClassName="xl:w-[650px] xl:h-[350px] lg:w-[400px] lg:h-[300px] w-[200px] h-[150px]"
+            absoluteImageClassName="xl:w-[650px] xl:h-[350px] lg:w-[420px] lg:h-[270px] w-[200px] h-[150px]"
             rightImageSrc="/refer-earn/banner-pic.png"
             absoluteImageSrc="/refer-earn/airplane.png"
             onButton1Click={() => router.push('/education-loan-eligibility-checker')}
             onButton2Click={() => setIsDialogOpen(true)}
+            showStudentLoan={true}
           />
 
           <ClaimFormDialog

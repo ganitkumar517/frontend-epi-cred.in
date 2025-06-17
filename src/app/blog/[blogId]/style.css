@@ -94,6 +94,8 @@ p[data-f-id="pbf"] {
   -webkit-overflow-scrolling: touch;
   margin-bottom: 24px;
   margin-top: 24px;
+  display: flex;
+  justify-content: center;
 }
 
 #blog-detail th,

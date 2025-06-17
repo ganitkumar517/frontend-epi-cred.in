@@ -69,6 +69,13 @@ export const blogApi = createApi({
                 url: "/blog/get-blogs-by-user",
             }),
         }),
+        getBlogsByWriterName: builder.query({
+            query: (params) => ({
+                method: "get",
+                url: `/blog//get-blogs-by-writer-name`,
+                params,
+            }),
+        }),
         createOverview: builder.mutation({
             query: (body) => ({
                 method: "post",
@@ -99,7 +106,7 @@ export const blogApi = createApi({
                 url: "/blog/get-overview-ById",
                 params,
             }),
-            
+
             transformResponse: (response: any) => response.data,
             providesTags: ['userOverView'],
         }),
@@ -119,5 +126,6 @@ export const {
     useEditOverviewMutation,
     useGetOverviewDataQuery,
     useGetOverviewDataByIdQuery,
-    useGetBlogByIdForUserMutation
+    useGetBlogByIdForUserMutation,
+    useGetBlogsByWriterNameQuery
 } = blogApi;

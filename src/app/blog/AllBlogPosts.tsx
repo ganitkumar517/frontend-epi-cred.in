@@ -27,6 +27,7 @@ type blog = {
     createdAt: any,
     topic: any
     slug_url: string,
+    updatedAt: any
 
 }
 
@@ -105,7 +106,7 @@ export default function AllBlogPosts({ selectedChips, setSelectedChips }: { sele
                     {paginatedBlogs?.map((blog: blog, index: number) => (
                         <div key={index} className="p-5 space-y-3 border rounded-lg lg:h-auto sm:h-[400px] md:h-[480px] lg:w-[384px] w-full cursor-pointer" onClick={() => router.push(`/blog/${blog.slug_url}`)}>
                             <Image src={blog.thumbnail_url} width={384} height={240} alt={blog.title} className='object-cover w-full lg:w-[384px]  h-[180px] md:h-[240px]' />
-                            <p className="text-sm font-semibold text-[#6941C6]">{blog.userName} • {formatDate(blog.createdAt)}</p>
+                            <p className="text-sm font-semibold text-[#6941C6]">{blog.userName} • {formatDate(blog.updatedAt)}</p>
                             <div className='flex justify-between items-center'>
                                 <h3 className="text-lg sm:text-xl md:text-2xl font-semibold text-[#3A3A3A]">{blog.title.split(' ').slice(0, 8).join(' ')}{blog.title.split(' ').length > 8 ? '...' : ''}</h3>
                                 <CallMadeIcon />

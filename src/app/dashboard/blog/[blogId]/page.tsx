@@ -170,7 +170,7 @@ const ViewBlog = () => {
 
                             </div>
                             <div className="p-4 w-full">
-                                <p className="text-3xl my-5 font-bold text-[#3A3A3A]">{blog?.title}</p>
+                                <h1 className="text-3xl my-5 font-bold text-[#3A3A3A]">{blog?.title}</h1>
                                 <div className='flex justify-between items-center lg:text-sm md:text-[10px] text-[8px]'>
                                     <div className='text-neutral-600 flex items-center gap-1'>
                                         <CalendarTodayIcon fontSize='small' className='text-secondary-50' />

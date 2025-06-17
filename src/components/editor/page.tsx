@@ -192,9 +192,9 @@ const componentsConfig: ComponentConfig[] = [
                     class="flex flex-col gap-6"><p class="text-base lg:text-xl font-bold text-[#000088] !my-0">Right Loan. Less Stress. Sorted in 48 hrs*</p><div
                       class="text-xs lg:text-sm flex flex-col gap-2"><div
                         class="flex items-start lg:items-center gap-2"><img
-                         src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1749718240/mdi_tick_circle_x5uchm.webp" alt="tick-icon" class="w-5 h-5 !m-0" />Get Personalized Expert Loan Guidance at Zero Cost</div><div
+                         src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1749909678/blog-text-editor-images/d56exnjjvdvuo3k2fchr.webp" alt="tick-icon" class="w-5 h-5 !m-0" />Get Personalized Expert Loan Guidance at Zero Cost</div><div
                         class="flex items-start lg:items-center gap-2"><img
-                         src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1749718240/mdi_tick_circle_x5uchm.webp" alt="tick-icon" class="w-5 h-5 !m-0" />Instantly compare 15+ Lenders to Pick Your Best Match</div></div></div><button
+                         src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1749909678/blog-text-editor-images/d56exnjjvdvuo3k2fchr.webp" alt="tick-icon" class="w-5 h-5 !m-0" />Instantly compare 15+ Lenders to Pick Your Best Match</div></div></div><button
                        onclick="window.location.href='${config.buttonOnClick}'" class="text-sm lg:text-base rounded-lg bg-custom-effect hover:scale-105 transition-custom font-bold text-white block max-w-64 w-full mx-auto lg:mx-0 py-2 !mt-8"> Check Your Eligibility Now </button></div><div
                          class="w-60 h-60"><img
                           src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1749713000/image_1_dhaa23.webp" alt="${config.imageAlt}" class="max-w-full h-auto !m-0" /></div></div><br/><br/>`,
@@ -208,19 +208,19 @@ const componentsConfig: ComponentConfig[] = [
                        class="text-xs lg:text-sm !my-0">No more confusion — find the right loan based on your profile & goals.</p></div><div
                         class="text-xs lg:text-sm flex flex-col gap-2"><div
                          class="flex items-start lg:items-center gap-2"><img
-                          src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1749718240/mdi_tick_circle_x5uchm.webp" alt="tick-icon"
+                          src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1749909678/blog-text-editor-images/d56exnjjvdvuo3k2fchr.webp" alt="tick-icon"
                             class="w-5 h-5 !m-0" />Collateral or Non-Collateral Options</div><div
                            class="flex items-start lg:items-center gap-2"><img
-                            src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1749718240/mdi_tick_circle_x5uchm.webp" alt="tick-icon" 
+                            src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1749909678/blog-text-editor-images/d56exnjjvdvuo3k2fchr.webp" alt="tick-icon" 
                             class="w-5 h-5 !m-0" />Bank vs NBFC Comparison</div><div class="flex items-start lg:items-center gap-2"><img 
-                            src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1749718240/mdi_tick_circle_x5uchm.webp" alt="tick-icon" 
+                            src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1749909678/blog-text-editor-images/d56exnjjvdvuo3k2fchr.webp" alt="tick-icon" 
                             class="w-5 h-5 !m-0" />Eligibility Check & Interest Rates</div></div></div><button
                              onclick="window.location.href='${config.buttonOnClick}'" class="text-sm lg:text-base rounded-lg bg-custom-effect hover:scale-105 transition-custom font-bold text-white block max-w-64 w-full mx-auto lg:mx-0 py-2 !mt-12">Compare 15+ Lenders</button></div><div class="w-[260px] h-auto"><img
                               src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1749720897/frame_1597884845_vcmy8b.webp" alt="${config.imageAlt}" 
                               class="max-w-full h-auto !m-0" /></div></div><br /><br />
                 `,
                 exploreLoansByCountry: `
-                    <div class="bg-white rounded-2xl px-6 py-8 max-w-4xl border-l-[3px] border-[#008] my-10 w-full text-center " 
+                    <div class="bg-white rounded-2xl px-6 py-8 border-l-[3px] border-[#008] my-10 w-full text-center " 
                     style="box-shadow: 0px 4px 32px 0px rgba(68, 121, 206, 0.25);"><div
                      class="mb-4"><h2 class="text-base lg:text-2xl font-bold text-[#008] flex items-center justify-center gap-2">🌍 Explore Loans by Country</h2><p
                       class="text-sm mt-4">Find the best education loan options based on where you’re headed. Country-specific guidance, lender options & faster approvals.</p></div><div
@@ -267,33 +267,31 @@ const componentsConfig: ComponentConfig[] = [
                 form: `<div class="w-full rounded-xl shadow-xl my-10"><p class="bg-blue-900 text-white text-lg font-semibold px-6 py-4 rounded-t-xl text-start">Looking for an Abroad Education Loan?</p><div class="bg-white p-6 rounded-b-xl space-y-6"><div class="flex flex-col md:flex-row gap-4"><div class="flex flex-col flex-1"><label htmlFor="nameInput" class="font-medium mb-1">Name</label><input
                     type="text"
                     id="nameInput"
-                  
+                    name="name"
                     onchange="window.formValues = window.formValues || {}; window.formValues.name = this.value.trim();"                   
                     placeholder="Enter your name"
-                    required
                     class="border border-gray-300 rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-blue-400"
                 /></div><div class="flex flex-col flex-1"><label htmlFor="mobileInput" class="font-medium mb-1">Mobile Number</label><input
                     type="tel"
                     id="mobileInput"
-                   
+                    name="mobile"
                     onchange="window.formValues = window.formValues || {}; window.formValues.mobile = this.value.trim();"
                     placeholder="Mobile Number"
                     pattern="[0-9]{10}"
                     title="Enter a 10-digit mobile number"
-                    required
                     class="border border-gray-300 rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-blue-400"
                 /></div><div class="flex flex-col flex-1"><label htmlFor="emailInput" class="font-medium mb-1">Email</label><input
                     type="email"
                     id="emailInput"
-                   
+                    name="email"
                     onchange="window.formValues = window.formValues || {}; window.formValues.email = this.value.trim();"
                     placeholder="Email"
                     oninput="this.value = this.value.replace(/[^a-zA-Z0-9@._-]/g, '')"
-                    required
                     class="border border-gray-300 rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-blue-400"
                 /></div></div><p class="text-xs text-center text-gray-700 !mt-6">By continuing, I have read EpiCred’s <a href="/privacy-policy" class="text-blue-600 underline cursor-pointer">Privacy policy</a>.</p><button
-                    type="submit"
-                    onclick="event.preventDefault(); const { name, mobile, email } = window.formValues || {}; console.log(name, mobile, email, 'this is form values'); if (!name || !mobile || !email) { alert('Please fill out all fields'); return; } const price = window.location.pathname.split('/').pop(); const leadBySource = window.location.href; fetch('https://api.epicred.in/api/v1/form/contact-form', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, number: mobile, email, targetCountry: '', price, leadBySource, onClickName: 'Submit Loan Form' }) }).then(res => { if (!res.ok) throw new Error('Network response was not ok'); return res.json(); }).then(data => { alert('Form submitted successfully'); }).catch(err => { console.error('Submission error:', err); alert('Something went wrong!'); });"
+                    type="button"
+                    name="submit"
+                    onclick="event.preventDefault(); const { name, mobile, email } = window.formValues || {}; console.log(name, mobile, email, 'this is form values'); if (!name || !mobile || !email) { alert('Please fill out all fields'); return; } const price = window.location.pathname.split('/').pop(); const leadBySource = window.location.href; fetch('https://api.epicred.in/api/v1/form/contact-form', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, number: mobile, email, targetCountry: '', price, leadBySource, onClickName: 'Submit Loan Form' }) }).then(res => { if (!res.ok) throw new Error('Network response was not ok'); return res.json(); }).then(data => { alert('Form submitted successfully'); }).catch(err => { console.error('Submission error:', err); alert('Application already Submitted'); });"
                     class="mx-auto block max-w-72 w-full py-2 !mt-12 text-white rounded-lg bg-custom-effect hover:scale-105 transition-custom font-bold"
                 >Submit</button></div></div><br/><br/>`,
             };

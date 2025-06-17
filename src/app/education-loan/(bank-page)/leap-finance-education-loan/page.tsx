@@ -5,11 +5,11 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Leap Finance Education Loan - International Student Loans",
   description:
-    "Learn about Leap Finance education loans tailored for international students. Understand the benefits, eligibility, and how to apply for funding without collateral.",
+    "Learn how to apply for a Leap Finance Education Loan with ease. Explore step-by-step guidance on eligibility, required documents, interest rates, and more ",
   openGraph: {
     title: "Leap Finance Education Loan - International Student Loans",
     description:
-      "Learn about Leap Finance education loans tailored for international students. Understand the benefits, eligibility, and how to apply for funding without collateral.",
+      "Learn how to apply for a Leap Finance Education Loan with ease. Explore step-by-step guidance on eligibility, required documents, interest rates, and more .",
     type: "website",
     images: [
       {

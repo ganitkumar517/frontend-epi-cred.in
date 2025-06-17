@@ -6,27 +6,125 @@ import PreAdmission from '../../../../public/icons/pre-admission-costs.webp'
 import LivingCost from '../../../../public/icons/living-expenses.webp'
 import Image from 'next/image'
 
-const FinancialInstitute = () => {
+const TopLenders = () => {
     const cardData = [
         {
-            imageSrc: Tuition,
-            title: "Banks",
-            description: "Both government and private banks in India, like SBI, HDFC Bank, and ICICI Bank, offer education loans. These loans are also eligible for tax benefits under Section 80E, which means you can save money on the interest you pay.",
-            color: '#FFF0F1'
-        },
-        {
             imageSrc: ExaminationFee,
-            title: "NBFCs",
-            description: "Only those NBFCs that are notified by the central government as 'Financial Institutions' in the official Gazette are eligible. Not all NBFCs qualify; examples of eligible NBFCs include Credila and Leap Finance. ",
+            title: "Private Banks:",
+            description: (
+                <ul className="list-none space-y-4">
+                    <li className="flex items-center gap-2">
+                        <span className="text-2xl"> <Image
+                            src="/banks/icici.png"
+                            alt=''
+                            height={25}
+                            width={25}
+                            className="object-contain"
+                        /></span> ICICI Bank
+                    </li>
+                    <li className="flex items-center gap-2">
+                        <span className="text-2xl"> <Image
+                            src="/banks/axis.png"
+                            alt=''
+                            height={25}
+                            width={25}
+                            className="object-contain"
+                        /></span> Axis Bank
+                    </li>
+                    <li className="flex items-center gap-2">
+                        <span className="text-2xl"> <Image
+                            src="/banks/hdfc.png"
+                            alt=''
+                            height={25}
+                            width={25}
+                            className="object-contain"
+                        /></span> HDFC Bank
+                    </li>
+                    <li className="flex items-center gap-2">
+                        <span className="text-2xl">  <Image
+                            src="/banks/sbi.png"
+                            alt=''
+                            height={25}
+                            width={25}
+                            className="object-contain"
+                        /></span> SBI Global Ed-Vantage
+                    </li>
+                </ul>
+            ),
             color: '#FAEBFF'
         },
         {
             imageSrc: Travel,
-            title: "Charitable Organizations",
-            description: "If you take an education loan from an approved charitable or recognized trust, you can also get tax benefits under Section 80E. This helps you save money on the interest you repay.",
+            title: "NBFCs:",
+            description: (
+                <ul className="list-none space-y-4">
+                    <li className="flex items-center gap-2">
+                        <span className="text-2xl"> <Image
+                            src="/banks/credila.png"
+                            alt=''
+                            height={25}
+                            width={25}
+                            className="object-contain"
+                        /></span> HDFC Credila
+                    </li>
+                    <li className="flex items-center gap-2">
+                        <span className="text-2xl"> <Image
+                            src="/banks/incred.png"
+                            alt=''
+                            height={25}
+                            width={25}
+                            className="object-contain"
+                        /></span> InCred
+                    </li>
+                    <li className="flex items-center gap-2">
+                        <span className="text-2xl"> <Image
+                            src="/banks/auxilo.png"
+                            alt=''
+                            height={25}
+                            width={25}
+                            className="object-contain"
+                        /></span> Auxilo
+                    </li>
+                    <li className="flex items-center gap-2">
+                        <span className="text-2xl"> <Image
+                            src="/banks/avanse.png"
+                            alt=''
+                            height={25}
+                            width={25}
+                            className="object-contain"
+                        /></span> Avanse
+                    </li>
+                </ul>
+            ),
             color: '#FFF4EB'
         },
-
+        {
+            imageSrc: PreAdmission,
+            title: "International Lenders:",
+            description: (
+                <ul className="list-none space-y-2">
+                    <li className="flex items-center gap-2">
+                        <span className="text-2xl"> <Image
+                            src="/banks/prodify.png"
+                            alt=''
+                            height={25}
+                            width={25}
+                            className="object-contain"
+                        /></span> Prodigy Finance (ideal for students with strong future income potential)
+                    </li>
+                    <li className="flex items-center gap-2">
+                        <span className="text-2xl"> <Image
+                            src="/banks/mpower.png"
+                            alt=''
+                            height={25}
+                            width={25}
+                            className="object-contain"
+                        /></span> MPOWER Financing (for U.S. and Canadian universities)
+                    </li>
+                </ul>
+            ),
+            color: '#FFF4EB'
+        },
     ]
 
     return (
@@ -59,5 +157,5 @@ const FinancialInstitute = () => {
     );
 };
 
-export default FinancialInstitute;
+export default TopLenders;
 

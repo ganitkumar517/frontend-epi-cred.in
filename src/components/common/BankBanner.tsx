@@ -53,6 +53,7 @@ const BankBanner = ({
         <span className="text-[#02347D]">{'>'}</span>
         <span className="text-[#02347D] lg:text-base md:text-sm text-xs ">{title}</span>
       </div>
+
       <div className="flex flex-col md:flex-row items-center gap-3 md:gap-0">
         <div
           className="md:w-2/5 w-full flex justify-center items-center md:p-8 lg:p-14 p-4 md:h-[280px] xl:h-[400px]"
@@ -79,6 +80,7 @@ const BankBanner = ({
             <span className="text-[#02347D]">{'>'}</span>
             <span className="text-[#02347D]">{title}</span>
           </div>
+
           <p
             className="xl:text-5xl lg:text-3xl mxs:text-2xl text-xl font-bold text-nowrap z-20 "
             style={{ color: textColor }}

@@ -5,13 +5,13 @@ import CancelIcon from '@mui/icons-material/Cancel';
 const ProsConsLoan = () => {
     return (
         <div>
-            <div className='flex flex-col gap-6 justify-center '>
+            <div className='flex flex-col gap-6 justify-center lg:px-20 md:px-10 px-4 '>
                 <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center'>
                     Pros and Cons of Loans
                     <span className='text-gradient'> Without a Collateral</span>
                 </h2>
-                <div className='flex justify-center items-center gap-16'>
-                    <div className='rounded-2xl p-6 bg-[#EEFFF7]'>
+                <div className='flex md:flex-row flex-col justify-center items-center gap-16'>
+                    <div className='rounded-2xl p-6 bg-[#EEFFF7] w-full h-60'>
                         <p className='font-semibold'>Pros</p>
                         <div className="grid grid-cols-1   gap-4">
                             {[
@@ -27,7 +27,7 @@ const ProsConsLoan = () => {
                             ))}
                         </div>
                     </div>
-                    <div className='rounded-2xl p-6 bg-[#FFF6F8]'>
+                    <div className='rounded-2xl p-6 bg-[#FFF6F8] w-full h-60'>
                         <p className='font-semibold'>Cons</p>
                         <div className="grid grid-cols-1   gap-4">
                             {[

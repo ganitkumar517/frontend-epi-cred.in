@@ -17,6 +17,7 @@ import ProsCons from './ProsConsLoan'
 import TipsImprove from './TipsImprove'
 import HowToApply from './HowtoApply'
 import FaqPage from './Faq'
+import TopLenders from './TopLenders'
 
 
 
@@ -38,8 +39,8 @@ const page = () => {
                     ]}
                     button1Text="Check Eligibility"
                     button2Text="Apply Now"
-                    rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
-                    rightImageSrc="/refer-earn/banner-pic.png"
+                    rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px]  h-[300px] hidden md:block"
+                    rightImageSrc="/refer-earn/without-collateral.png"
                     onButton1Click={() => router.push('/education-loan-eligibility-checker')}
                     onButton2Click={() => setIsDialogOpen(true)}
                 />
@@ -67,6 +68,7 @@ const page = () => {
                     <DocumentsRequired />
                     <TopCountries />
                     <Benefitsloan />
+                    <TopLenders />
                     <ChooseEpicred />
                     <GovernmentSchemes />
                     <ProsCons />

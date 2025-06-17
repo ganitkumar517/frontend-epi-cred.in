@@ -6,7 +6,7 @@ const DocumentsRequired = () => {
         <div className='flex flex-col gap-6 lg:px-20 md:px-10 px-4 '>
             <h2 className='md:text-xl lg:text-2xl text-base  py-4 font-bold text-center '>
                 Documents
-                <span className='text-gradient'>Required  </span>
+                <span className='text-gradient'> required</span>
             </h2>
 
             <p>For an education loan without collateral requires a checklist of documents is required; here is the list of documents below:  </p>

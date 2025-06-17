@@ -11,8 +11,8 @@ const TypesEducationLoan = () => {
                 Types of education loans   <span className='text-gradient'>without collateral</span>
             </h2>
 
-            <div className="flex flex-col md:flex-row justify-center gap-16">
-                <div className='flex gap-6 items-center w-[480px] border border-[#4479CE] p-5'>
+            <div className="flex flex-col lg:flex-row justify-center items-center gap-16">
+                <div className='flex gap-6 items-center md:w-[480px] border border-[#4479CE] p-5'>
                     <Image src={Domestic} alt='' width={150} height={180} />
                     <div className='flex flex-col gap-8'>
                         <p className='text-sm font-semibold'>Domestic Education Loan (India)</p>
@@ -30,7 +30,7 @@ const TypesEducationLoan = () => {
 
                     </div>
                 </div>
-                <div className='flex  gap-6 items-center w-[480px] border border-[#4479CE] p-5 '>
+                <div className='flex  gap-6 items-center md:w-[480px] border border-[#4479CE] p-5 '>
                     <Image src={International} alt='' width={150} height={180} />
                     <div className='flex flex-col gap-8'>
                         <p className='text-sm font-semibold'>International Education Loan (Abroad) </p>

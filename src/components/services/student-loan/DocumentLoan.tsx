@@ -87,7 +87,7 @@ const rows = [
 const MuiDocumentTable = () => {
   return (
     <div>
-      <h2 className='md:text-3xl text-2xl text-[#3A3A3A] py-4 font-bold text-center mt-6'> Documents Required For An  <span className='text-gradient'>Education Loan</span> </h2>
+      <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center mt-6'> Documents Required For An  <span className='text-gradient'>Education Loan</span> </h2>
       <div className="overflow-auto w-full px-4 lg:px-20 mt-6">
 
         <TableContainer component={Paper}>

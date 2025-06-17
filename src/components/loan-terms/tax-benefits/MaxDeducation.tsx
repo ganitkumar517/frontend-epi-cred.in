@@ -32,16 +32,16 @@ const MaxDeduction = () => {
                         </div>,
                         <div className="flex flex-col gap-4">
                             <p>The loan must be used to fund higher education for:</p>
-                            <div className="flex md:flex-row flex-col items-start md:items-center gap-4 max-w-full md:max-w-[810px] justify-between font-semibold">
+                            <div className="flex md:flex-row flex-col items-start md:items-center  gap-4 max-w-full md:max-w-[810px] justify-between font-semibold">
                                 <p>→ Self </p>
                                 <p>→ Spouse  </p>
                                 <p>→ Children</p>
                                 <p>→ A student for whom you are a legal guardian</p>
-                            </div>,
-                            <div className="flex flex-col gap-4 w-full">
-                                <p>The deduction applies only to interest payments, not the principal</p>
                             </div>
                         </div>,
+                        <div className="flex flex-col gap-4 w-full">
+                            <p>The deduction applies only to interest payments, not the principal</p>
+                        </div>
                     ].map((text, index) => (
                         <div key={index} className="flex items-start justify-start gap-4 font-light">
                             <CheckCircleIcon className="text-[#0066FF]  w-5 h-5" />

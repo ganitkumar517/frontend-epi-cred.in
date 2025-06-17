@@ -5,6 +5,10 @@ import Nav from '@/components/common/Nav'
 import React, { useState } from 'react'
 import Footer from '@/components/common/Footer'
 import { useRouter } from 'next/navigation';
+import FactorsAffect from './FactorsAffect'
+import EducationLoanRates from './EducationLoanRates'
+import TipsGet from './TipsGet'
+import FaqPage from './Faq'
 
 
 const page = () => {
@@ -16,7 +20,7 @@ const page = () => {
             <Nav>
 
                 <LoanTermBanner
-                    title=" Education Loan Tax Benefits"
+                    title=" Education Loan Interest Rates"
                     listItems={[
                         "Claim Interest Deduction Under Section 80E",
                         "No Upper Limit on Interest Deduction",
@@ -25,14 +29,17 @@ const page = () => {
                     ]}
                     button1Text="Check Eligibility"
                     button2Text="Apply Now"
-                    rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
-                    rightImageSrc="/refer-earn/banner-pic.png"
+                    rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px]  h-[300px] hidden md:block"
+                    rightImageSrc="/refer-earn/interest-rates.png"
                     onButton1Click={() => router.push('/education-loan-eligibility-checker')}
                     onButton2Click={() => setIsDialogOpen(true)}
                 />
                 <div className='flex flex-col gap-12 mt-12'>
-                    <p className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4 '>Higher studies involve considerable monetary expenses, and hence the majority of students and their parents decide to take education loans to fund these expenses. The good news? The Indian government offers significant education loan tax benefits to ease this financial burden. Under Section 80E of the Income Tax Act, the interest paid on education loans is eligible for tax deduction by the borrower.</p>
-
+                    <p className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4 '>Planning to pursue higher education but worried about expenses? An education loan can be your financial backbone, but choosing the right lender with the best interest rate is very crucial.If you are planning to study in India or heading abroad, this guide will help you understand how education loan interest rates work, what factors affect them, and how different banks and NBFCs compare..</p>
+                    <FactorsAffect />
+                    <EducationLoanRates />
+                    <TipsGet />
+                    <FaqPage />
                 </div>
 
 

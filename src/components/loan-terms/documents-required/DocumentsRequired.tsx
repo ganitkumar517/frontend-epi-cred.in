@@ -62,6 +62,29 @@ const DocumentsRequired = () => {
                     {[
                         <p><strong>Nationality: </strong> Must be the citizen of India.</p>,
                         <p><strong>Age Criteria:  </strong>   Most banks require the applicant to be between 18 and 35 years of age. </p>,
+                        <p>
+                            <strong>Academic Requirements: </strong>
+                            <a
+                                href="#"
+                                className="text-blue-600 underline hover:text-blue-800"
+                                onClick={(e) => {
+                                    e.preventDefault();
+                                    const headings = document.querySelectorAll("h2");
+                                    const target = Array.from(headings).find((el) =>
+                                        el.textContent?.includes("General Documents for all")
+                                    );
+                                    if (target) {
+                                        target.scrollIntoView({ behavior: "smooth", block: "start" });
+                                        target.classList.add("ring-2", "ring-blue-500");
+                                        setTimeout(() => {
+                                            target.classList.remove("ring-2", "ring-blue-500");
+                                        }, 2000);
+                                    }
+                                }}
+                            >
+                                Check Here
+                            </a>
+                        </p>,
                         <p><strong>Co-applicant requirement:  </strong> Stable income source to ensure repayment capability.</p>,
                         <p><strong>Academic performance:   </strong> Minimum 50% in the qualifying examination is mostly required.</p>,
                     ].map((text, index) => (
@@ -99,7 +122,7 @@ const DocumentsRequired = () => {
                 </div>
             </div>
 
-            <p className='py-6'>Let’s be honest, getting into college is no small task. There’s just so much happening—so many forms, confusing deadlines, and then the biggest stress of all: figuring out how to afford everything. It’s honestly a lot. And when do you throw in education loans? It gets even more overwhelming. There’s paperwork, bank visits, and a lot of things no one explains properly. One thing that helps? Getting your documents sorted early. It might seem like a bit of a headache in the beginning, but trust me, getting all your documents ready early makes life so much easier. You will save yourself from all that education loan stress and those annoying back-and-forth calls with the bank.</p>
+            <p className='py-6 md:text-sm text-xs font-light'>Let’s be honest, getting into college is no small task. There’s just so much happening—so many forms, confusing deadlines, and then the biggest stress of all: figuring out how to afford everything. It’s honestly a lot. And when do you throw in education loans? It gets even more overwhelming. There’s paperwork, bank visits, and a lot of things no one explains properly. One thing that helps? Getting your documents sorted early. It might seem like a bit of a headache in the beginning, but trust me, getting all your documents ready early makes life so much easier. You will save yourself from all that education loan stress and those annoying back-and-forth calls with the bank.</p>
             <div className=' mt-6'>
                 <div className=' flex flex-col lg:flex-row justify-between items-center gap-6 lg:gap-0 px-4 md:px-16 bg-[#02347D] text-white rounded-3xl py-8 md:py-10'>
                     <p className='md:text-sm text-xs font-light  max-w-full md:max-w-[600px] text-center md:text-left'>

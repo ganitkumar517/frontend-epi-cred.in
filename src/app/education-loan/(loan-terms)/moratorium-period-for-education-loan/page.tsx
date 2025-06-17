@@ -1,10 +1,10 @@
 import React from 'react'
-import Baroda from '@/components/bank-page/baroda/page'
+import Moratorium from '@/components/loan-terms/moratarium-periods/page'
 
 const page = () => {
     return (
         <div>
-            <Baroda />
+            <Moratorium />
         </div>
     )
 }

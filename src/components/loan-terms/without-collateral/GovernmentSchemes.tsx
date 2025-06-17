@@ -23,9 +23,10 @@ const GovernmentSchemes = () => {
                 Loan Coverage –
                 <span className='text-gradient'> What’s Included?  </span>
             </h2>
+            <p className='text-justify  md:text-sm text-xs  font-light'>An education loan without collateral typically covers:  </p>
             <div className=''>
                 <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6 '>
-                    <div className="grid grid-cols-1 md:grid-cols-3  gap-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2  gap-4">
                         {[
                             "University tuition fees  ",
                             "Study material, books, laptop  ",

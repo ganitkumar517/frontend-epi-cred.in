@@ -12,7 +12,7 @@ const HowToMake = () => {
 
             <div className=''>
                 <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6  '>
-                    <p className='md:text-base text-xs font-bold py-4'>Identity and Address Proof (KYC Documents)</p>
+                    {/* <p className='md:text-base text-xs font-bold py-4'>Identity and Address Proof (KYC Documents)</p> */}
                     <div className="grid grid-cols-1  gap-4">
                         {[
                             <p><strong>Early Planning:  </strong>You should initiate the disbursement process well before the fee payment deadlines</p>,
@@ -21,7 +21,7 @@ const HowToMake = () => {
                             <p><strong>Understand Terms:  </strong> It is very important to familiarize yourself with the bank's disbursement policies and procedures because this helps ensure a smoother process and avoid delays.</p>,
                         ].map((text, index) => (
                             <div key={index} className="flex items-center gap-4">
-                                <CheckCircleIcon className="text-[#0066FF] mt-1" />
+                                <CheckCircleIcon className="text-[#0066FF]" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>
                         ))}

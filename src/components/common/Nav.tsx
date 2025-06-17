@@ -114,8 +114,8 @@ const Nav: React.FC<NavProps> = ({ children }) => {
             menuItem.name === "Contact"
               ? handleContactToggle(subIndex)
               : menuItem.name === "Dashboard"
-              ? handleDashboardToggle(subItem.name)
-              : handleOnClickToggle(subItem.name)
+                ? handleDashboardToggle(subItem.name)
+                : handleOnClickToggle(subItem.name)
           }
         >
           <Image src={subItem.icon} alt="icon" width={16} height={16} />
@@ -200,9 +200,8 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                             popperContent(menuItem)
                           ) : (
                             <ul
-                              className={`grid gap-x-6 overflow-auto justify-center list-none p-6 max-h-[500px] overflow-y-auto ${
-                                menuItem.name === 'Loans' ? 'grid-cols-2' : 'grid-cols-3'
-                              }`}
+                              className={`grid gap-x-6 overflow-auto justify-center list-none p-6 max-h-[500px] overflow-y-auto ${menuItem.name === 'Loans' ? 'grid-cols-2' : 'grid-cols-3'
+                                }`}
                             >
                               {menuItem.categories ? (
                                 menuItem.categories.map((category, catIndex) => (
@@ -222,10 +221,10 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                                           onClick={() =>
                                             menuItem.name === 'Loans'
                                               ? handleOnClickToggle(
-                                                  category.name === 'OUR LENDING PARTNERS'
-                                                    ? `Bank/${subItem.name}`
-                                                    : `abroad-education-loan/${subItem.name}`
-                                                )
+                                                category.name === 'OUR LENDING PARTNERS'
+                                                  ? `education-loan/${subItem.name}`
+                                                  : `abroad-education-loan/${subItem.name}`
+                                              )
                                               : handleOnClickToggle(subItem.name)
                                           }
                                         >
@@ -272,21 +271,21 @@ const Nav: React.FC<NavProps> = ({ children }) => {
               ))}
             </ul>
             <div className="flex items-center gap-4 md:gap-16 lg:gap-16">
-            {isLoggedIn ? (
-        <button
-          className="shin bg-white border-gradient sm:text-base xs:text-sm text-xs p-2  sm:w-[180px] rounded-lg font-bold hover:scale-105 transition-custom"
-          onClick={handleClick}
-        >
-          <div className="text-gradient">Dashboard</div>
-        </button>
-      ) : (
-        <button
-          className="shin bg-custom-effect hover:scale-105 transition-custom rounded-lg text-white text-base h-10 nav-apply-now-button w-28 lg:w-36 font-bold"
-          onClick={handleClick}
-        >
-          Apply Now
-        </button>
-      )}
+              {isLoggedIn ? (
+                <button
+                  className="shin bg-white border-gradient sm:text-base xs:text-sm text-xs p-2  sm:w-[180px] rounded-lg font-bold hover:scale-105 transition-custom"
+                  onClick={handleClick}
+                >
+                  <div className="text-gradient">Dashboard</div>
+                </button>
+              ) : (
+                <button
+                  className="shin bg-custom-effect hover:scale-105 transition-custom rounded-lg text-white text-base h-10 nav-apply-now-button w-28 lg:w-36 font-bold"
+                  onClick={handleClick}
+                >
+                  Apply Now
+                </button>
+              )}
 
 
               <div className="relative lg:hidden xl:hidden">

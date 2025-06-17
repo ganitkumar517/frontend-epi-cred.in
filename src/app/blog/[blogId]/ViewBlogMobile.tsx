@@ -262,8 +262,8 @@ const ViewBlogMobile = () => {
                                                 className='px-4'
                                                 sx={{
                                                     height: '64px',
-                                                    fontSize: '14px',
-                                                    fontWeight: 600,
+                                                    fontSize: '12px',
+                                                    fontWeight: 700,
                                                     boxShadow: '0px 4px 24px 0px #4479CE40',
                                                     '& .MuiOutlinedInput-notchedOutline': {
                                                         border: 'none'
@@ -276,7 +276,7 @@ const ViewBlogMobile = () => {
                                                     },
                                                     '& .MuiSelect-select': {
                                                         whiteSpace: 'normal',
-                                                        wordBreak: 'break-word'
+                                                        wordBreak: 'break-word',
                                                     },
                                                     '& .MuiSelect-icon': {
                                                         right: '16px'
@@ -294,11 +294,11 @@ const ViewBlogMobile = () => {
                                                     }
                                                 }}
                                             >
-                                                <MenuItem value="" disabled>
+                                                <MenuItem value="" className='text-xs' disabled>
                                                     Table of Contents
                                                 </MenuItem>
                                                 {headings.map((heading) => (
-                                                    <MenuItem key={heading.id} value={heading.id} >
+                                                    <MenuItem key={heading.id} className={`text-xs ${activeHeading === heading.id ? 'font-bold' : 'font-normal'}`} value={heading.id} >
                                                         {heading.number} {heading.text}
                                                     </MenuItem>
                                                 ))}

@@ -139,7 +139,7 @@ const ViewChanges = ({ blog, setViewChanges }: { blog: any, setViewChanges: (val
                         <NavBreadcrumbs blogName={blog?.title} />
                     </div> */}
                         <div id='blog-detail' className="flex justify-between sticky ">
-                            <div className='flex xl:w-[80%] gap-6 w-full'>
+                            <div className='flex gap-6 w-full'>
                                 <div className="hidden md:block max-w-64 p-4 pb-14  sticky h-screen top-14">
                                     <div className='flex justify-start items-center gap-4 pt-3 px-1 border-b w-[250px] mb-4 cursor-not-allowed'>
                                         <p className='text-[20px]'>Share</p>
@@ -153,7 +153,7 @@ const ViewChanges = ({ blog, setViewChanges }: { blog: any, setViewChanges: (val
                                     <div className="toc text-black border-r pr-1"></div>
 
                                 </div>
-                                <div className="p-4 w-full mt-4">
+                                <div className="p-4 md:p-0 xl:p-4 w-full mt-4 min-w-0">
                                     {/* <h1 className="text-3xl my-5 font-bold text-[#3A3A3A]">{blog?.title}</h1> */}
                                     <div className='flex justify-between items-center lg:text-sm md:text-[10px] text-[8px]'>
                                         {/* <div className='text-neutral-600 flex items-center gap-1'>
@@ -235,7 +235,7 @@ const ViewChanges = ({ blog, setViewChanges }: { blog: any, setViewChanges: (val
                                             </Select>
                                         </FormControl>
                                     </div> */}
-                                    <div className='max-w-[776px]'>
+                                    <div className=''>
                                         {contentWithIds &&
                                             <div
                                                 className="blog-content"

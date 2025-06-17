@@ -224,7 +224,7 @@ const componentsConfig: ComponentConfig[] = [
                     style="box-shadow: 0px 4px 32px 0px rgba(68, 121, 206, 0.25);"><div
                      class="mb-4"><h2 class="text-base lg:text-2xl font-bold text-[#008] flex items-center justify-center gap-2">🌍 Explore Loans by Country</h2><p
                       class="text-sm mt-4">Find the best education loan options based on where you’re headed. Country-specific guidance, lender options & faster approvals.</p></div><div
-                       class="overflow-x-auto mt-12"><div class="flex gap-6 lg:gap-8 justify-normal lg:justify-center"><div
+                       class="overflow-x-auto mt-12"><div class="flex gap-6 lg:gap-8 justify-normal lg:justify-center md:max-w-[380px] lg:max-w-full"><div
                         class="flex flex-col items-center gap-3 w-16 shrink-0"><img
                          src="https://flagcdn.com/us.svg" alt="USA" class="w-16 h-16 rounded-full border bg-white" style="box-shadow: 0px 4px 32px 0px #D3E4FF" /><p
                          class="text-xs font-bold">Study in USA</p></div><div class="flex flex-col items-center gap-3 w-16 shrink-0"><img
@@ -248,7 +248,7 @@ const componentsConfig: ComponentConfig[] = [
                    style="box-shadow: 0px 4px 32px 0px rgba(68, 121, 206, 0.25)" > <div class="mb-4"><h2
                     class="text-base lg:text-2xl font-bold text-[#008] flex items-center justify-center gap-2">🏦 Compare Top Lenders</h2><p
                      class="text-sm mt-4">Explore loan options from leading lenders. Compare interest rates, processing time & eligibility in one place.</p></div><div
-                      class="overflow-x-auto mt-12"> <div class="flex gap-6 lg:gap-8 justify-normal lg:justify-center"><div class="flex flex-col items-center gap-3 w-16 shrink-0"><img
+                      class="overflow-x-auto mt-12"> <div class="flex gap-6 lg:gap-8 justify-normal lg:justify-center md:max-w-[380px] lg:max-w-full"><div class="flex flex-col items-center gap-3 w-16 shrink-0"><img
                         src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1731489291/bank-logo/ls67t1qvkcgygtp03lpt.svg" alt="union-bank-of-india-logo" class="w-16 h-16 p-2 rounded-full border bg-white" style="box-shadow: 0px 4px 32px 0px #D3E4FF" /><p
                          class="text-xs font-bold">Union Bank of India</p></div><div class="flex flex-col items-center gap-3 w-16 shrink-0"><img src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1731489291/bank-logo/yoi8mxxirehskpdt32y7.svg" alt="auxilo-finserv-logo" class="w-16 h-16 p-2 rounded-full border bg-white" style="box-shadow: 0px 4px 32px 0px #D3E4FF" /><p 
                          class="text-xs font-bold">Auxilo Finserv</p></div><div class="flex flex-col items-center gap-3 w-16 shrink-0"><img 
@@ -264,7 +264,7 @@ const componentsConfig: ComponentConfig[] = [
                          class="text-xs font-bold">ICICI Bank</p></div><div class="flex flex-col items-center gap-3 w-16 shrink-0"><img
                           src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1731489294/bank-logo/epqu5pelmvivkuyz495h.svg" alt="prodigy-finance-logo" class="w-16 h-16 p-2 rounded-full border bg-white" style="box-shadow: 0px 4px 32px 0px #D3E4FF" /><p 
                           class="text-xs font-bold">Prodigy Finance</p></div></div></div></div><br/><br/>`,
-                form: `<div class="w-full rounded-xl shadow-xl my-10"><p class="bg-blue-900 text-white text-lg font-semibold px-6 py-4 rounded-t-xl text-start">Looking for an Abroad Education Loan?</p><div class="bg-white p-6 rounded-b-xl space-y-6"><div class="flex flex-col md:flex-row gap-4"><div class="flex flex-col flex-1"><label htmlFor="nameInput" class="font-medium mb-1">Name</label><input
+                form: `<div class="w-full rounded-xl shadow-xl my-10"><p class="bg-blue-900 text-white text-lg font-semibold px-6 py-4 rounded-t-xl text-start">Looking for an Abroad Education Loan?</p><div class="bg-white p-6 rounded-b-xl space-y-6"><div class="flex flex-col lg:flex-row gap-4"><div class="flex flex-col flex-1"><label htmlFor="nameInput" class="font-medium mb-1">Name</label><input
                     type="text"
                     id="nameInput"
                     name="name"

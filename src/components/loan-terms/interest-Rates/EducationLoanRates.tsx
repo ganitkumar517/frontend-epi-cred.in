@@ -227,7 +227,7 @@ const EducationLoanRates = () => {
             <h2 className='md:text-xl lg:text-2xl text-base  font-bold text-center '>
                 <span className='text-gradient'> Private Banks</span>
             </h2>
-            <div className="flex flex-row gap-6 overflow-x-auto pb-2 justify-center mx-auto">
+            <div className="flex  md:flex-row flex-col flex-wrap gap-6 md:gap-16 xl:gap-6  overflow-x-auto pb-2 justify-center mx-auto">
                 {bankData.privateBanks.map((bank, index) => (
                     <BankCard key={index} bank={bank} type="private" index={index} />
                 ))}
@@ -235,7 +235,7 @@ const EducationLoanRates = () => {
 
             {/* Public Banks */}
             <h2 className='md:text-xl lg:text-2xl text-base  font-bold text-center '><span className='text-gradient'> Public Banks</span></h2>
-            <div className="flex flex-row gap-6 overflow-x-auto pb-2 justify-center mx-auto">
+            <div className="flex  md:flex-row flex-col flex-wrap gap-6 md:gap-16 xl:gap-6  overflow-x-auto pb-2 justify-center mx-auto">
                 {bankData.publicBanks.map((bank, index) => (
                     <BankCard key={index} bank={bank} type="public" index={index} showMore={showMore} />
                 ))}
@@ -251,7 +251,7 @@ const EducationLoanRates = () => {
 
             {/* NBFCs */}
             <h2 className='md:text-xl lg:text-2xl text-base  font-bold text-center '><span className='text-gradient'> NBFCs Banks</span></h2>
-            <div className="flex flex-row gap-6 overflow-x-auto pb-2 justify-center mx-auto">
+            <div className="flex md:flex-row flex-col flex-wrap gap-6 md:gap-16 xl:gap-6 overflow-x-auto pb-2 justify-center mx-auto">
                 {bankData.nbfcs.map((bank, index) => (
                     <BankCard key={index} bank={bank} type="nbfc" index={index} />
                 ))}

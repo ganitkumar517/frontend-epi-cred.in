@@ -75,9 +75,16 @@
 
 }
 
-#blog-detail li{
+#blog-detail li {
   font-size: 14px;
 }
+
+@media (max-width: 768px) {
+  #blog-detail li {
+    font-size: 12px;
+  }
+}
+
 
 p[data-f-id="pbf"] {
   display: none !important;

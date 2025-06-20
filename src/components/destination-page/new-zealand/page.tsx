@@ -1,0 +1,85 @@
+'use client'
+
+import CountryBanner from '@/components/common/CountryBanner'
+import Nav from '@/components/common/Nav'
+import React from 'react'
+import Footer from '@/components/common/Footer'
+import WhyStudy from './WhyStudy'
+import Types from './Types'
+import Cost from './Cost'
+import ExpenseCovered from './ExpenseCovered'
+import ContactForm from '@/components/loan-terms/without-coapplicant/ContactForm'
+import TopBanks from './TopBanks'
+import LoanAmount from './LoanAmount'
+import InterestRates from './InterestRates'
+import RepaymentTerms from './RepaymentTerms'
+import TaxDeduction from './TaxDeduction'
+import LoanProcessingTime from './LoanProcessingTime'
+import PreVisa from './PreVisa'
+import CommonChallenges from './CommonChallenges'
+import Step from './Step'
+import HowToCalculate from './HowToCalculate'
+import OurPartners from '../us-page/OurPartner'
+import HowToApply from './HowToApply'
+import FaqPage from './Faq'
+
+
+
+
+
+
+const page = () => {
+
+
+    return (
+        <div>
+            <Nav>
+                <CountryBanner
+                    textColor="#C71010"
+                    title="New Zealand Education Loan"
+                    description='Get the best education loan to study in the New-Zealand with EpiCred'
+                    descriptionColor="#000"
+                    logoSrc="/country-image/new-zealand.png"
+                    logoAlt="auxilo"
+                    interestRate="Starting from 9.03%"
+                    serviceCharge="Free of cost"
+                    marginMoney="7%"
+                />
+                <div className='flex flex-col gap-12 mt-12'>
+                    <div className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4 flex flex-col gap-6'>
+                        <p >As an Indian student planning to study abroad, the cost of education is a significant factor to consider. Not all students get a scholarship. Here, an education loan becomes essential to help you cover most expenses, from fees to accommodation and more.</p>
+                        <p>The amount you spend on your studies will vary from country to country. So, it is wise that you are well aware of how much it is going to cost you in your target country.  </p>
+                        <p>You will find this helpful if you are someone who is thinking of studying in New Zealand and needs help to get a loan for that. We will discuss everything around it to help you make a better decision according to your needs.</p>
+                    </div>
+                    <WhyStudy />
+                    <Types />
+                    <Cost />
+                    <ExpenseCovered />
+                    <ContactForm isShow={false} onClose={function (formSubmitted: boolean): void {
+                        throw new Error('Function not implemented.')
+                    }} prize={undefined} leadBySource={''} country={''} onClickName={''} />
+                    <TopBanks />
+                    <LoanAmount />
+                    <InterestRates />
+                    <RepaymentTerms />
+                    <TaxDeduction />
+                    <LoanProcessingTime />
+                    <PreVisa />
+                    <CommonChallenges />
+                    <Step />
+                    <HowToCalculate />
+                    <OurPartners />
+                    <HowToApply />
+                    <FaqPage />
+
+
+
+                </div>
+
+                <Footer />
+            </Nav>
+        </div>
+    )
+}
+
+export default page

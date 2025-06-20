@@ -12,6 +12,8 @@ import GovernmentScholarship from './GovernmentScholarship';
 import NonGovtScholarship from './NonGovtScholarship';
 import UniversitySpecificScholarship from './UniversitySpecificScholarship';
 import Tips from './Tips';
+import Nav from '@/components/common/Nav';
+import Footer from '@/components/common/Footer';
 
 const tabItems = [
     { label: 'Introduction', content: <Introduction /> },
@@ -31,42 +33,47 @@ export default function page() {
     };
 
     return (
-        <div>
-            <ServiceBanner
-                title="USA SCHOLARSHIPS"
-                listItems={[
-                    'Find Scholarships for Your Course & Country',
-                    'Apply with Expert Guidance',
-                    'Get Funding for Tuition & Living Costs',
-                    'Scholarships with No Repayment Option',
-                ]}
-                button1Text="Explore Scholarships"
-                button2Text="Apply Now"
-                rightImageSrc="/refer-earn/scholarship-banner.png"
-                rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
-                absoluteImageClassName="xl:w-[500px] xl:h-[400px] lg:w-[400px] lg:h-[300px] w-[200px] h-[150px] "
-                absoluteImageSrc="/refer-earn/scholarship.png"
-                absoluteImageWidth={500}
-                absoluteImageHeight={500}
-                onButton1Click={() => {
-                    scholarshipSectionRef.current?.scrollIntoView({ behavior: 'smooth' });
-                }}
-                onButton2Click={() => setIsDialogOpen(true)}
-            />
+        <Nav>
+            <div>
+                <ServiceBanner
+                    title="USA SCHOLARSHIPS"
+                    listItems={[
+                        'Find Scholarships for Your Course & Country',
+                        'Apply with Expert Guidance',
+                        'Get Funding for Tuition & Living Costs',
+                        'Scholarships with No Repayment Option',
+                    ]}
+                    button1Text="Explore Scholarships"
+                    button2Text="Apply Now"
+                    rightImageSrc="/refer-earn/scholarship-banner.png"
+                    rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
+                    absoluteImageClassName="xl:w-[500px] xl:h-[400px] lg:w-[400px] lg:h-[300px] w-[200px] h-[150px] "
+                    absoluteImageSrc="/refer-earn/scholarship.png"
+                    absoluteImageWidth={500}
+                    absoluteImageHeight={500}
+                    onButton1Click={() => {
+                        scholarshipSectionRef.current?.scrollIntoView({ behavior: 'smooth' });
+                    }}
+                    onButton2Click={() => setIsDialogOpen(true)}
+                />
 
-            <ClaimFormDialog
-                isShow={isDialogOpen}
-                onClose={handleFormClose}
-                prize="Scholarship"
-                onClickName="Scholarship"
-                leadBySource={
-                    typeof window !== 'undefined' ? window.location.href : 'fallback-url'
-                }
-            />
-            <ContainerTabs tabs={tabItems} />
-            <ListingData />
-            <FaqPage />
-            <CTAButton description='Secure the Remaining Funds for Your USA Education' buttonText='Apply Now' onClick={() => { }} />
-        </div>
+                <ClaimFormDialog
+                    isShow={isDialogOpen}
+                    onClose={handleFormClose}
+                    prize="Scholarship"
+                    onClickName="Scholarship"
+                    leadBySource={
+                        typeof window !== 'undefined' ? window.location.href : 'fallback-url'
+                    }
+                />
+                <ContainerTabs tabs={tabItems} />
+                <ListingData />
+                <FaqPage />
+                <div className="px-4 md:px-8 ">
+                    <CTAButton description='Secure the Remaining Funds for Your USA Education' buttonText='Apply Now' onClick={() => { }} />
+                </div>
+            </div>
+            <Footer />
+        </Nav>
     )
 }

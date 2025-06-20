@@ -129,17 +129,18 @@ const ContainerTabs: React.FC<ContainerTabsProps> = ({ tabs, defaultIndex = 0 })
                         </Box>
                     ))}
                 </Box>
-
-                <div
-                    className='absolute bottom-0 left-0 right-0 h-16 cursor-pointer hover:underline text-sm font-bold text-center pt-6 pb-3'
-                    style={{
-                        background:
-                            'linear-gradient(180deg, rgba(255, 255, 255, 0.00) 0%, rgba(68, 121, 206, 0.50) 100%)',
-                    }}
-                    onClick={() => setReadMore(!readMore)}
-                >
-                    {readMore ? 'Read Less' : 'Read More'}
-                </div>
+                {!readMore &&
+                    <div
+                        className='absolute bottom-0 left-0 right-0 h-16 cursor-pointer hover:underline text-sm font-bold text-center pt-6 pb-3'
+                        style={{
+                            background:
+                                'linear-gradient(180deg, rgba(255, 255, 255, 0.00) 0%, rgba(68, 121, 206, 0.50) 100%)',
+                        }}
+                        onClick={() => setReadMore(!readMore)}
+                    >
+                        Read More
+                    </div>
+                }
             </Box>
         </div>
     );

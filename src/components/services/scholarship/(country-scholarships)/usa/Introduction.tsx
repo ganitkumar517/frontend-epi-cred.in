@@ -1,14 +1,7 @@
 import React from 'react'
 import Description from '../common/Description'
 import CTAButton from '../common/CTAButton'
-import TitleToDescription from '../common/TitleToDescription'
-import ColorCard from '../common/ColorCard'
-import { Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material'
-import BlueAccordion from '../common/BlueAccordion'
-import PurpleAccordion from '../common/PurpleAccordion'
-import HowToApply from './HowToApply'
-import PointWithCheck from '../common/PointWithCheck'
-import ContactForm from '../common/ContactForm'
+
 
 export default function Introduction() {
 

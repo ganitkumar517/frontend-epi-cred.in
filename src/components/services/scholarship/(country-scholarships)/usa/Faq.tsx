@@ -49,7 +49,7 @@ const faqLeap = [
 
 const FaqPage = () => {
   return (
-    <div className="mt-16">
+    <div className="my-16">
       <h2 className="text-[#3A3A3A] text-center py-10 font-bold lg:text-4xl xl:text-4xl md:text-4xl text-2xl relative">
         Frequently Asked
         <h2 className="text-gradient ml-2 lg:inline xl:inline md:inline">Questions</h2>

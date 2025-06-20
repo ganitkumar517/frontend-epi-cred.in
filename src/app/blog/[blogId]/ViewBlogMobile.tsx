@@ -10,7 +10,6 @@ import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import RemoveCircleOutlineIcon from '@mui/icons-material/RemoveCircleOutline';
 import { generateUniqueIdsForHeadings } from '@/utils/blogContentHealper'
-import * as tocbot from 'tocbot';
 import Image from 'next/image'
 import { useGetBlogByIdMutation } from '@/store/api/blogApi'
 import Nav from '@/components/common/Nav'
@@ -25,11 +24,6 @@ import XIcon from '@mui/icons-material/X';
 import Loading from '../loading'
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 
-declare module 'tocbot' {
-    export function init(options: any): void;
-    export function destroy(): void;
-    export function refresh(): void;
-}
 
 const tools = [
     { name: 'Cost of living abroad', url: '/living-calculator' },
@@ -56,7 +50,7 @@ const ViewBlogMobile = () => {
     const [contentWithIds, setContentWithIds] = useState<string>("");
     const [loading, setLoading] = useState(true);
     const router = useRouter();
-    const [headings, setHeadings] = useState<{ id: string; text: string; number: string; level: number }[]>([]);
+    const [headings, setHeadings] = useState<{ id: string; text: string; number: string; level: number, tag: string }[]>([]);
     const [activeHeading, setActiveHeading] = useState<string>("");
 
     useEffect(() => {
@@ -75,9 +69,10 @@ const ViewBlogMobile = () => {
             const parser = new DOMParser();
             const doc = parser.parseFromString(updatedContent, 'text/html');
             const headingElements = doc.querySelectorAll('h1, h2, h3, h4, h5, h6');
-            const headingList: { id: string; text: string; number: string; level: number }[] = [];
+            const headingList: { id: string; text: string; number: string; level: number; tag: string }[] = [];
             let h2Counter = 0;
             let h3Counter = 0;
+            let h4Counter = 0;
 
             Array.from(headingElements).forEach((el) => {
                 const level = parseInt(el.tagName.charAt(1), 10); // e.g., 'H2' -> 2
@@ -87,10 +82,13 @@ const ViewBlogMobile = () => {
                 if (level === 2) {
                     h2Counter += 1;
                     h3Counter = 0; // Reset H3 counter for new H2
-                    headingList.push({ id, text, number: `${h2Counter}.`, level });
+                    headingList.push({ id, text, number: `${h2Counter}.`, level, tag: el.tagName });
                 } else if (level === 3) {
                     h3Counter += 1;
-                    headingList.push({ id, text, number: `${h2Counter}.${h3Counter}.`, level });
+                    headingList.push({ id, text, number: `${h2Counter}.${h3Counter}.`, level, tag: el.tagName });
+                } else if (level === 4) {
+                    h4Counter += 1;
+                    headingList.push({ id, text, number: `${h2Counter}.${h4Counter}.`, level, tag: el.tagName });
                 }
                 // Add support for other levels (H4, H5, H6) if needed
             });
@@ -101,6 +99,7 @@ const ViewBlogMobile = () => {
 
     useEffect(() => {
         if (contentWithIds) {
+
             const handleScroll = () => {
                 let currentActive = '';
                 headings.forEach((heading) => {
@@ -231,20 +230,20 @@ const ViewBlogMobile = () => {
                                 </div>
                                 <div className="p-4 w-full">
                                     <h1 className="text-3xl my-5 font-bold ">{blog?.title}</h1>
-                                    <div className='grid grid-cols-2 md:flex gap-5 md:gap-0  justify-between items-center lg:text-sm md:text-[10px] text-[8px]'>
-                                        <div className='text-[#6941C6] flex items-center gap-1'>
+                                    <div className='grid grid-cols-2 md:flex gap-5 md:gap-0  justify-between items-center md:text-sm text-[12px]'>
+                                        <div className='text-[#6941C6] flex items-center gap-1 '>
                                             <CalendarTodayIcon fontSize='small' className='text-secondary-50' />
                                             {dayjs(blog?.updatedAt).format('dddd, D MMMM, YYYY')}
                                         </div>
-                                        <div className='text-[#41DD3E] flex items-center gap-1'>
+                                        <div className='text-[#41DD3E] flex items-center gap-1 mx-auto'>
                                             <AccessTimeIcon fontSize='small' className='text-secondary-50' />
                                             {blog?.readTime + " min"}
                                         </div>
-                                        <div className='text-[#6941C6] flex items-center gap-1 cursor-pointer' >
+                                        <div className='text-[#6941C6] flex items-center gap-1 cursor-pointer ' >
                                             <DescriptionIcon fontSize='small' className='text-secondary-50' />
                                             <span className='cursor-default'>Written by: </span ><span className='hover:underline text-[#6941C6]' onClick={() => router.push(`/writer-page/${blog?.overviewWriter?.slug}`)}>{blog?.userName.split(' ')[0]}</span>
                                         </div>
-                                        <div className='text-[#41DD3E] flex items-center gap-1'>
+                                        <div className='text-[#41DD3E] flex items-center gap-1 mx-auto'>
                                             <VisibilityIcon fontSize='small' className='text-secondary-50' />
                                             {blog?.views + "+ reads"}
                                         </div>
@@ -259,52 +258,75 @@ const ViewBlogMobile = () => {
                                                 onChange={handleSelectChange}
                                                 displayEmpty
                                                 IconComponent={KeyboardArrowDownIcon}
-                                                className='px-4'
+                                                className="px-4"
                                                 sx={{
                                                     height: '64px',
                                                     fontSize: '12px',
                                                     fontWeight: 700,
                                                     boxShadow: '0px 4px 24px 0px #4479CE40',
-                                                    '& .MuiOutlinedInput-notchedOutline': {
-                                                        border: 'none'
-                                                    },
-                                                    '&:hover .MuiOutlinedInput-notchedOutline': {
-                                                        border: 'none'
-                                                    },
-                                                    '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
-                                                        border: 'none'
-                                                    },
+                                                    '& .MuiOutlinedInput-notchedOutline': { border: 'none' },
+                                                    '&:hover .MuiOutlinedInput-notchedOutline': { border: 'none' },
+                                                    '&.Mui-focused .MuiOutlinedInput-notchedOutline': { border: 'none' },
                                                     '& .MuiSelect-select': {
                                                         whiteSpace: 'normal',
                                                         wordBreak: 'break-word',
                                                     },
-                                                    '& .MuiSelect-icon': {
-                                                        right: '16px'
-                                                    }
+                                                    '& .MuiSelect-icon': { right: '16px' },
+
                                                 }}
                                                 MenuProps={{
                                                     PaperProps: {
                                                         sx: {
                                                             maxHeight: 300,
+                                                            minWidth: '0px !important',
                                                             '& .MuiMenuItem-root': {
                                                                 whiteSpace: 'normal',
                                                                 wordBreak: 'break-word',
-                                                            }
-                                                        }
-                                                    }
+                                                                fontSize: '12px',
+                                                            },
+                                                        },
+                                                    },
                                                 }}
                                             >
-                                                <MenuItem value="" className='text-xs' disabled>
+                                                <MenuItem value="" className="text-xs" disabled>
                                                     Table of Contents
                                                 </MenuItem>
-                                                {headings.map((heading) => (
-                                                    <MenuItem key={heading.id} className={`text-xs ${activeHeading === heading.id ? 'font-bold' : 'font-normal'}`} value={heading.id} >
-                                                        {heading.number} {heading.text}
-                                                    </MenuItem>
-                                                ))}
+
+                                                {headings
+                                                    .filter((heading) => heading.tag !== 'H5' && heading.tag !== 'H6')
+                                                    .map((heading) => (
+                                                        <MenuItem
+                                                            key={heading.id}
+                                                            value={heading.id}
+                                                            disableGutters
+                                                            className={`relative !pl-3 !pr-2 !py-2 text-xs`}
+                                                        >
+                                                            {activeHeading === heading.id && (
+                                                                <span
+                                                                    className="absolute left-0 top-0 bottom-0 w-1 ml-2.5 my-2"
+                                                                    style={{
+                                                                        background: 'linear-gradient(180deg, #da00ff, #4479ce)',
+                                                                    }}
+                                                                />
+                                                            )}
+                                                            <span
+                                                                className={`
+          ml-2
+          ${heading.tag === 'H2' ? 'text-black' : ''}
+          ${heading.tag === 'H3' ? 'text-[#02345D]' : ''}
+          ${heading.tag === 'H4' ? 'text-[#9100AA]' : ''}
+          ${activeHeading === heading.id ? 'font-bold' : 'font-normal'}
+        `}
+                                                            >
+                                                                {heading.text}
+                                                            </span>
+                                                        </MenuItem>
+                                                    ))}
+
                                             </Select>
                                         </FormControl>
                                     </div>
+
                                     {contentWithIds &&
                                         <div
                                             className="blog-content"

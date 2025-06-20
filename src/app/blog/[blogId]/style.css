@@ -168,37 +168,6 @@ p[data-f-id="pbf"] {
   text-decoration: underline !important;
 }
 
-.toc .toc-list-item a {
-  font-size: 14px;
-  color: black !important;
-}
-
-.toc .toc-list-item a:hover {
-  color: #666 !important;
-}
-
-.toc .is-active-link {
-  font-weight: bold !important;
-  color: #000 !important;
-}
-
-/* Style for H2 level links */
-.toc .toc-list-item .toc-link.node-name--H2 {
-  font-size: 14px;
-  color: black !important;
-}
-
-/* Style for H3 level links */
-.toc .toc-list-item .toc-link.node-name--H3 {
-  font-size: 14px;
-  color: #3d3d3d !important;
-}
-
-/* Style for H4 level links */
-.toc .toc-list-item .toc-link.node-name--H4 {
-  font-size: 14px;
-  color: #9a9a9a !important;
-}
 
 
 .timeline-container {

@@ -10,7 +10,6 @@ import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import RemoveCircleOutlineIcon from '@mui/icons-material/RemoveCircleOutline';
 import { generateUniqueIdsForHeadings } from '@/utils/blogContentHealper'
-import * as tocbot from 'tocbot';
 import Image from 'next/image'
 import { useGetBlogByIdMutation } from '@/store/api/blogApi'
 import Nav from '@/components/common/Nav'
@@ -23,13 +22,7 @@ import VisibilityIcon from '@mui/icons-material/Visibility';
 import './style.css'
 import XIcon from '@mui/icons-material/X';
 import Loading from '../loading'
-import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
-
-declare module 'tocbot' {
-    export function init(options: any): void;
-    export function destroy(): void;
-    export function refresh(): void;
-}
+import { Link } from 'react-alice-carousel'
 
 const tools = [
     { name: 'Cost of living abroad', url: '/living-calculator' },
@@ -57,6 +50,8 @@ const ViewBlog = () => {
     const [contentWithIds, setContentWithIds] = useState<string>("");
     const [loading, setLoading] = useState(true);
     const router = useRouter();
+    const [headings, setHeadings] = useState<{ id: string; text: string; number: string; level: number, tag: string }[]>([]);
+    const [activeHeading, setActiveHeading] = useState<string>("");
 
     useEffect(() => {
         (async () => {
@@ -68,42 +63,86 @@ const ViewBlog = () => {
     useEffect(() => {
         if (blog?.content) {
             const updatedContent = generateUniqueIdsForHeadings(blog.content);
-            console.log(updatedContent, 'this is the updated content')
             setContentWithIds(updatedContent);
 
+            // Extract headings with hierarchical numbering
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(updatedContent, 'text/html');
+            const headingElements = doc.querySelectorAll('h1, h2, h3, h4, h5, h6');
+            const headingList: { id: string; text: string; number: string; level: number; tag: string }[] = [];
+            let h2Counter = 0;
+            let h3Counter = 0;
+            let h4Counter = 0;
+
+            Array.from(headingElements).forEach((el) => {
+                const level = parseInt(el.tagName.charAt(1), 10); // e.g., 'H2' -> 2
+                const id = el.id;
+                const text = el.textContent || '';
+
+                if (level === 2) {
+                    h2Counter += 1;
+                    h3Counter = 0; // Reset H3 counter for new H2
+                    headingList.push({ id, text, number: `${h2Counter}.`, level, tag: el.tagName });
+                } else if (level === 3) {
+                    h3Counter += 1;
+                    headingList.push({ id, text, number: `${h2Counter}.${h3Counter}.`, level, tag: el.tagName });
+                } else if (level === 4) {
+                    h4Counter += 1;
+                    headingList.push({ id, text, number: `${h2Counter}.${h4Counter}.`, level, tag: el.tagName });
+                }
+                // Add support for other levels (H4, H5, H6) if needed
+            });
+
+            setHeadings(headingList);
         }
     }, [blog?.content]);
 
     useEffect(() => {
         if (contentWithIds) {
-            const initializeTocbot = () => {
-                tocbot.destroy(); // Clear any previous instance
-
-                // Wait for the DOM to be fully rendered
-                requestAnimationFrame(() => {
-                    tocbot.init({
-                        tocSelector: '.toc',
-                        contentSelector: '.blog-content',
-                        headingSelector: 'h1, h2, h3, h4 ,h5, h6',
-                        headingsOffset: 20,
-                        scrollSmoothOffset: -130,
-                        activeLinkClass: 'is-active-link',
-                        throttleTimeout: 100,
-                    });
-
-                    setTimeout(() => {
-                        tocbot.refresh();
-                    }, 500);
-
-                    setLoading(false);
+            setActiveHeading(headings[0].id)
+            const handleScroll = () => {
+                let currentActive = '';
+                headings.forEach((heading) => {
+                    const element = document.getElementById(heading.id);
+                    if (element) {
+                        const rect = element.getBoundingClientRect();
+                        if (rect.top <= 150 && rect.top >= -rect.height) {
+                            currentActive = heading.id;
+                        }
+                    }
                 });
+                if (currentActive) {
+                    setActiveHeading(currentActive);
+                }
             };
-
-            initializeTocbot();
+            window.addEventListener('scroll', handleScroll);
+            handleScroll();
         }
+        setLoading(false);
+    }, [contentWithIds, headings]);
 
-        return () => tocbot.destroy();
-    }, [contentWithIds]);
+    useEffect(() => {
+        if (!activeHeading) return;
+
+        const tocItem = document.querySelector(`.toc-item-${activeHeading}`) as HTMLElement;
+        const tocContainer = document.querySelector('.toc-scroll-container') as HTMLElement;
+
+        if (tocItem && tocContainer) {
+            const offset = 40; // ⬅️ Extra scroll space (in px)
+
+            const containerTop = tocContainer.getBoundingClientRect().top;
+            const itemTop = tocItem.getBoundingClientRect().top;
+            const currentScroll = tocContainer.scrollTop;
+
+            const scrollDistance = itemTop - containerTop;
+
+            tocContainer.scrollTo({
+                top: currentScroll + scrollDistance - offset,
+                behavior: 'smooth',
+            });
+        }
+    }, [activeHeading]);
+
 
     // const handleSelectChange = (event: SelectChangeEvent<string>) => {
     //     const selectedId = event.target.value;
@@ -211,11 +250,41 @@ const ViewBlog = () => {
                                         <ContentCopy width={24} height={24} className='cursor-pointer' onClick={handleCopyClick} />
                                     </div>
                                     <p className=" text-xl mb-6">TABLE OF CONTENT</p>
-                                    <div className="toc text-black border-r pr-1"></div>
+                                    <div className='h-[70vh] pr-2 overflow-auto toc-scroll-container'>
+                                        {headings
+                                            .filter((heading) => heading.tag !== 'H5' && heading.tag !== 'H6')
+                                            .map((heading) => (
+                                                <div
+                                                    key={heading.id}
+                                                    className={`relative pl-3 toc-item-${heading.id} ${activeHeading === heading.id ? 'before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-[linear-gradient(180deg,_#da00ff,_#4479ce)]' : ''
+                                                        }`}
+                                                >
+                                                    <p
+                                                        onClick={() => {
+                                                            const el = document.getElementById(heading.id);
+                                                            if (el) {
+                                                                const yOffset = -90;
+                                                                const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
+                                                                window.scrollTo({ top: y, behavior: 'smooth' });
+                                                                history.pushState(null, '', `#${heading.id}`);
+                                                            }
+                                                        }}
+                                                        className={`text-xs block cursor-pointer hover:underline
+            ${heading.tag === 'H2' ? 'text-black' : ''} 
+            ${heading.tag === 'H3' ? 'text-[#02345D]' : ''} 
+            ${heading.tag === 'H4' ? 'text-[#9100AA]' : ''} 
+            ${activeHeading === heading.id ? 'font-bold' : 'font-normal'}`}
+                                                    >
+                                                        {heading.text}
+                                                    </p>
+                                                </div>
+                                            ))}
+                                    </div>
+
                                 </div>
                                 <div className="p-4 md:p-0 xl:p-4 w-full min-w-0">
                                     <h1 className="text-3xl my-5 font-bold ">{blog?.title}</h1>
-                                    <div className='grid grid-cols-2 md:flex gap-5 md:gap-0  justify-between items-center lg:text-sm md:text-[10px] text-[8px]'>
+                                    <div className='grid grid-cols-2 md:flex gap-5 md:gap-0  justify-between items-center md:text-xs text-[12px]'>
                                         <div className='text-[#6941C6] flex items-center gap-1'>
                                             <CalendarTodayIcon fontSize='small' className='text-secondary-50' />
                                             {dayjs(blog?.updatedAt).format('dddd, D MMMM, YYYY')}

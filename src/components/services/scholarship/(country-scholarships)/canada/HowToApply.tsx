@@ -1,20 +1,19 @@
 import CheckIcon from '@mui/icons-material/Check';
 import ImpactImage from '../../../../../../public/images/impact_number_image.webp'
 import Image from 'next/image';
+import Description from '../common/Description';
 
 export default function HowToApply() {
     const steps = [{
-        description: "Understand the academic interest and eligibility criteria of the Scholarships. "
+        description: "You should begin your search early. At least 4 months in advance and proper research can help you reduce that high amount."
     },
     {
-        description: "Explore portals for scholarships like EpiCred, Government websites and university pages. "
+        description: "For many scholarships, you will need to submit a CV, LORs and SOP. Make sure you connect the dots to strengthen your chances. "
     },
     {
-        description: "Each scholarship has its own process window, so stay organized with a reminder system to ensure you don’t miss out on important notifications. "
+        description: "Always set reminders because these scholarships have certain deadlines and you don’t want to miss the opportunity. "
     },
-    {
-        description: "Prepare essential documents and apply early. "
-    }
+
     ];
 
     return (
@@ -24,11 +23,9 @@ export default function HowToApply() {
                     How to Find and <span className="text-gradient">Apply for Scholarships</span>
                 </h2>
                 <p className="text-xs md:text-sm font-light">
-                    Finding the perfect scholarship for your higher studies becomes hassle-free when you follow these simple steps:
+                    Finding the right scholarship requires research and planning. Here are some tips to ease the process:
                 </p>
-                <p className="text-xs md:text-sm font-light">
-                    You can start your application in these three easy steps today :
-                </p>
+
 
                 <div className="mt-6 space-y-6 ">
                     {steps.map((step, index) => (
@@ -41,6 +38,7 @@ export default function HowToApply() {
                             </p>
                         </div>
                     ))}
+                    <Description description='You can also use EpiCred’s scholarship section to get information about various scholarships. You will find all the details from eligibility to deadline. ' />
                 </div>
             </div>
             <div className='flex items-end justify-end md:-mb-44 -mb-40'>

@@ -16,6 +16,7 @@ interface Blog {
     summary: string;
     topic: string[];
     slug_url: string;
+    updatedAt: any;
 }
 
 interface Topic {
@@ -60,8 +61,9 @@ const RelatedBlog = ({ blogTopic }: { blogTopic: Array<Topic> }) => {
         }
     }, [blogTopic]);
 
-    const paginatedBlogs = relatedBlogs.slice((currentPage - 1) * blogsPerPage, currentPage * blogsPerPage);
-
+    const paginatedBlogs = [...(relatedBlogs || [])]
+        .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime())
+        .slice((currentPage - 1) * blogsPerPage, currentPage * blogsPerPage);
     return (
         <div className='flex justify-center items-center '>
             <div className='w-full max-w-[1216px] flex flex-col gap-6 px-4'>
@@ -84,7 +86,7 @@ const RelatedBlog = ({ blogTopic }: { blogTopic: Array<Topic> }) => {
                                 className='object-cover w-full h-[240px]'
                             />
                             <p className="text-sm font-semibold text-[#6941C6]">
-                                {blog.userName} • {formatDate(blog.createdAt)}
+                                {blog.userName} • {formatDate(blog.updatedAt)}
                             </p>
                             <div className='flex justify-between items-center'>
                                 <div className="text-lg md:text-xl font-semibold text-[#3A3A3A]">{blog.title.split(' ').slice(0, 10).join(' ')}{blog.title.split(' ').length > 10 ? '...' : ''}</div>

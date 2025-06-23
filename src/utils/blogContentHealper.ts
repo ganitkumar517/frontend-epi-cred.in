@@ -23,6 +23,13 @@ export function generateUniqueIdsForHeadings(content: string): string {
     heading.id = id;
   });
 
+  const paragraphs = doc.querySelectorAll("p, li");
+  paragraphs.forEach((p) => {
+    const existingStyle = p.getAttribute("style") || "";
+    if (!existingStyle.includes("text-align")) {
+      p.setAttribute("style", `${existingStyle}; text-align: justify;`.trim());
+    }
+  });
   // Return the modified HTML as a string
   return doc.body.innerHTML;
 }

@@ -18,7 +18,35 @@ export const navContent = [
     {
         "name": "Tools",
         "categories": [
-           
+            {
+                "name": "LOAN TOOLS",
+                "subItems": [
+                    { "name": "Compare Loan Offers", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/m339p7wzirrmavp4cfgs" },
+                    { "name": "Interest Calculator", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/xovtj5romhv6jev7eyxj" },
+                    { "name": "Loan Repayment Calculator", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/sznfdyvy4vmqu0ltk9gx" },
+                    { "name": "Education Loan Eligibility Checker", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/t5aunrdekoq53vipz5c0" },
+                    { "name": "Education Loan EMI Calculator", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/tso2pknei9zxxiuttifo" },
+                    { "name": "Bank Comparison Tool", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/cx2v61mecnuzerx9lehz" }
+                ]
+            },
+            {
+                "name": "FINANCIAL PLANNING TOOLS",
+                "subItems": [
+                    { "name": "Cost of Studying Abroad", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/krkf8ybqmj1qdmorwwym" },
+                    { "name": "Living Calculator", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/ywegvjazayysvxy9cbou" },
+                    { "name": "ROI Calculator", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/k23wbi6x6x9wnlobaj1y" },
+                    { "name": "Estimate Future Earnings", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/ru56jofa300126fxdp0i" }
+                ]
+            },
+            {
+                "name": "UTILITIES TOOLS",
+                "subItems": [
+                    { "name": "Time Zone Converter", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/j5m03ugjxty6drobnonb" },
+                    { "name": "Weather Abroad", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/cu1tspdmyjw6sxyz7qpn" },
+                    { "name": "Budget Calculator", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/vojs4fcz4lxhgpj9ztst" },
+                    { "name": "Currency Converter", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/cxa99ldjfvvvnulwaahr" }
+                ]
+            },
             {
                 "name": "ACADEMIC TOOLS",
                 "subItems": [
@@ -39,35 +67,6 @@ export const navContent = [
                     { "name": "Health Insurance Compare", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/lwv7k20sr3szx018haip" }
                 ]
             },
-            {
-                "name": "UTILITIES TOOLS",
-                "subItems": [
-                    { "name": "Time Zone Converter", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/j5m03ugjxty6drobnonb" },
-                    { "name": "Weather Abroad", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/cu1tspdmyjw6sxyz7qpn" },
-                    { "name": "Budget Calculator", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/vojs4fcz4lxhgpj9ztst" },
-                    { "name": "Currency Converter", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/cxa99ldjfvvvnulwaahr" }
-                ]
-            },
-            {
-                "name": "FINANCIAL PLANNING TOOLS",
-                "subItems": [
-                    { "name": "Cost of Studying Abroad", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/krkf8ybqmj1qdmorwwym" },
-                    { "name": "Living Calculator", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/ywegvjazayysvxy9cbou" },
-                    { "name": "ROI Calculator", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/k23wbi6x6x9wnlobaj1y" },
-                    { "name": "Estimate Future Earnings", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/ru56jofa300126fxdp0i" }
-                ]
-            },
-            {
-                "name": "LOAN TOOLS",
-                "subItems": [
-                    { "name": "Compare Loan Offers", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/m339p7wzirrmavp4cfgs" },
-                    { "name": "Interest Calculator", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/xovtj5romhv6jev7eyxj" },
-                    { "name": "Loan Repayment Calculator", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/sznfdyvy4vmqu0ltk9gx" },
-                    { "name": "Education Loan Eligibility Checker", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/t5aunrdekoq53vipz5c0" },
-                    { "name": "Education Loan EMI Calculator", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/tso2pknei9zxxiuttifo" },
-                    { "name": "Bank Comparison Tool", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/cx2v61mecnuzerx9lehz" }
-                ]
-            },
         ]
     },
     {
@@ -79,7 +78,7 @@ export const navContent = [
             { "name": "Offline Events", "icon": "/vectors/offline-event-icon.svg" },
             // { "name": "Forums", "icon": "/vectors/forums-icon.svg" },
             // { "name": "FAQs", "icon": "/vectors/faq-icon.svg" },
-          
+
         ]
     },
     {
@@ -143,5 +142,5 @@ export const navContent = [
             { "name": "info@epicred.in", "icon": "/vectors/mail-icon.svg" }
         ]
     },
-    
+
 ]

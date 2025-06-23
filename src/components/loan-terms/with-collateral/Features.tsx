@@ -16,8 +16,8 @@ const Features = () => {
                             <p>Lower interest rates than unsecured loans  </p>,
                             <p>Longer repayment period </p>,
                         ].map((text, index) => (
-                            <div key={index} className="flex items-center gap-4">
-                                <SendIcon className="text-[#0066FF] mt-1" />
+                            <div key={index} className="flex items-start gap-4">
+                                <SendIcon className="text-[#0066FF] w-5 h-5" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>
                         ))}
@@ -30,8 +30,8 @@ const Features = () => {
                             "Interest-only EMIs during the course duration (moratorium)  ",
                             "Tax benefits under Section 80E  ",
                         ].map((text, index) => (
-                            <div key={index} className="flex items-center gap-4">
-                                <SendIcon className="text-[#0066FF] mt-1" />
+                            <div key={index} className="flex items-start gap-4">
+                                <SendIcon className="text-[#0066FF] w-5 h-5" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>
                         ))}
@@ -49,8 +49,8 @@ const Features = () => {
                             <p>Confirmed admission in a recognized foreign institute </p>,
                             <p>Good academic record and test scores (GRE, IELTS, etc.) </p>,
                         ].map((text, index) => (
-                            <div key={index} className="flex items-center gap-4">
-                                <SendIcon className="text-[#0066FF] mt-1" />
+                            <div key={index} className="flex items-start gap-4">
+                                <SendIcon className="text-[#0066FF] w-5 h-5" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>
                         ))}
@@ -62,8 +62,8 @@ const Features = () => {
                             "Clear property documents for pledged collateral ",
                             "Decent CIBIL score (for student or co-applicant) ",
                         ].map((text, index) => (
-                            <div key={index} className="flex items-center gap-4">
-                                <SendIcon className="text-[#0066FF] mt-1" />
+                            <div key={index} className="flex items-start gap-4">
+                                <SendIcon className="text-[#0066FF] w-5 h-5" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>
                         ))}

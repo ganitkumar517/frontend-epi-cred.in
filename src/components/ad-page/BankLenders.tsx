@@ -2,6 +2,7 @@
 import Image from 'next/image';
 import React, { useState, useEffect } from 'react';
 import ClaimFormAdsDialog from './ClaimFormAdsDialog';
+import { useRouter } from 'next/navigation';
 
 // Custom hook to detect screen size
 const useWindowSize = () => {
@@ -28,7 +29,8 @@ const useWindowSize = () => {
 export default function BankLenders() {
     const [seeMore, setSeeMore] = useState(false);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
-    const [selectedBank, setSelectedBank] = useState<{ name: string; image: string } | null>(null);
+    const [selectedBank, setSelectedBank] = useState<{ name: string; image: string; routeSlug?: string } | null>(null);
+    const router = useRouter();
 
     // Use the custom hook to detect if the screen is below XL
     const isBelowXL = useWindowSize();
@@ -39,30 +41,34 @@ export default function BankLenders() {
     };
 
     const banks = [
-        { name: 'idfc', image: '/banks/idfc.svg' },
+        { name: 'idfc', image: '/banks/idfc.svg', routeSlug: 'idfc-bank-education-loan' },
         { name: 'Sbi', image: '/banks/sbi.svg' },
-        { name: 'Auxilo', image: '/banks/auxilo.svg' },
+        { name: 'Auxilo', image: '/banks/auxilo.svg', routeSlug: 'auxilo-education-loan' },
         { name: 'Union', image: '/banks/union-bank.svg' },
-        { name: 'Avanse', image: '/banks/avanse.svg' },
-        { name: 'Icici', image: '/banks/icici.svg' },
+        { name: 'Avanse', image: '/banks/avanse.svg', routeSlug: 'avanse-education-loan' },
+        { name: 'Icici', image: '/banks/icici.svg', routeSlug: 'icici-bank-study-abroad-loan' },
         { name: 'Axis', image: '/banks/axis.svg' },
-        { name: 'Bank of Baroda', image: '/banks/baroda.svg' },
-        { name: 'Credila', image: '/banks/credila.svg' },
+        { name: 'Bank of Baroda', image: '/banks/baroda.svg', routeSlug: 'bank-of-baroda-education-loan' },
+        { name: 'Credila', image: '/banks/credila.svg', routeSlug: 'hdfc-credila-education-loan' },
         { name: 'Tata', image: '/banks/tata.svg' },
     ];
 
     const moreBanks = [
-        { name: 'Incred', image: '/banks/incred.svg' },
+        { name: 'Incred', image: '/banks/incred.svg', routeSlug: 'incred-education-loan' },
         { name: 'Punjab', image: '/banks/punjab.svg' },
         { name: 'Propelld', image: '/banks/propelld.svg' },
-        { name: 'Leap finance', image: '/banks/leap-finance.svg' },
-        { name: 'Prodigy', image: '/banks/prodigy.svg' },
+        { name: 'Leap finance', image: '/banks/leap-finance.svg', routeSlug: 'leap-finance-education-loan' },
+        { name: 'Prodigy', image: '/banks/prodigy.svg', routeSlug: 'prodigy-finance-education-loan' },
         { name: 'Tata', image: '/banks/tata.svg' },
     ];
 
-    const handleBankClick = (bank: { name: string; image: string }) => {
-        setSelectedBank(bank);
-        setIsDialogOpen(true);
+    const handleBankClick = (bank: { name: string; image: string; routeSlug?: string }) => {
+        if (bank.routeSlug) {
+            router.push(`/education-loan/${bank.routeSlug}`);
+        } else {
+            setSelectedBank(bank);
+            setIsDialogOpen(true);
+        }
     };
 
     // Determine how many banks to show based on screen size

@@ -136,14 +136,14 @@ const Connection = () => {
             <p className='md:text-sm text-xs    font-light'>The concept of margin money in education loan is directly linked to the overall study costs. The margin is essentially the borrower’s financial commitment towards their education, and the rest is provided by the lender. The higher the margin percentage, the more funds you'll have to put down initially. This may influence the amount you'll need to save or borrow from other sources. Planning for this margin money in education loan can impact your overall education cost, and this includes your tuition fees, living costs, and miscellaneous expenses.</p>
             <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center mt-6'>Margin Money in Education   <span className='text-gradient'>  Loan by Different Lenders</span> </h2>
             <p className='md:text-sm text-xs    font-light'>Public sector banks require higher margin money compared to private banks or NBFCs. Therefore, students need to bear a large part of the total cost themselves. On the other hand, most private banks and NBFCs provide education loans with negligible or even zero margin money. This is the reason that private sector banks and NBFCs are highly popular among students who require full funding.</p>
-            <h3 className='md:text-xl lg:text-2xl text-base   font-bold text-center mt-3'>Margin Money of  <span className='text-gradient'> Public Sector Banks</span> </h3>
+            <h3 className='md:text-base lg:text-xl text-sm   font-bold text-center mt-3'>Margin Money of  <span className='text-gradient'> Public Sector Banks</span> </h3>
             <div className="overflow-auto w-full ">
-                <TableContainer component={Paper}>
+                <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ minWidth: 650, border: '1px solid black' }}>
                         <TableHead>
                             <TableRow sx={{ backgroundColor: '#640075' }}>
-                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black' }} className='w-1/2'>Name of the Bank</TableCell>
-                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black' }} >Margin Money Required </TableCell>
+                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/2 text-xs md:text-sm'>Name of the Bank</TableCell>
+                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/2 text-xs md:text-sm'>Margin Money Required </TableCell>
                             </TableRow>
                         </TableHead>
                         <TableBody>
@@ -152,22 +152,22 @@ const Connection = () => {
                                     key={row.bank}
                                     sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                                 >
-                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }}>{row.bank}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }} className='pl-7'>{row.processingFees}</TableCell>
+                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className=' text-xs md:text-sm'>{row.bank}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className='pl-7  text-xs md:text-sm'>{row.processingFees}</TableCell>
                                 </TableRow>
                             ))}
                         </TableBody>
                     </Table>
                 </TableContainer>
             </div>
-            <h3 className='md:text-xl lg:text-2xl text-base   font-bold text-center '>Margin Money of  <span className='text-gradient'>Private Sector Banks </span> </h3>
+            <h3 className='md:text-base lg:text-xl text-sm   font-bold text-center '>Margin Money of  <span className='text-gradient'>Private Sector Banks </span> </h3>
             <div className="overflow-auto w-full ">
-                <TableContainer component={Paper}>
+                <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ minWidth: 650, border: '1px solid black' }}>
                         <TableHead>
                             <TableRow sx={{ backgroundColor: '#640075' }}>
-                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black' }} className='w-1/2'>Bank Name</TableCell>
-                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black' }} className='w-1/2'>Margin Money Required </TableCell>
+                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/2 text-xs md:text-sm'>Bank Name</TableCell>
+                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/2 text-xs md:text-sm'>Margin Money Required </TableCell>
                             </TableRow>
                         </TableHead>
                         <TableBody>
@@ -176,22 +176,22 @@ const Connection = () => {
                                     key={row.bank}
                                     sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                                 >
-                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }}>{row.bank}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }} className='pl-7'>{row.processingFees}</TableCell>
+                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className=' text-xs md:text-sm'>{row.bank}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className='pl-7  text-xs md:text-sm'>{row.processingFees}</TableCell>
                                 </TableRow>
                             ))}
                         </TableBody>
                     </Table>
                 </TableContainer>
             </div>
-            <h3 className='md:text-xl lg:text-2xl text-base   font-bold text-center '> Margin Money for <span className='text-gradient'>NBFCs</span> </h3>
+            <h3 className='md:text-base lg:text-xl text-sm   font-bold text-center '> Margin Money for <span className='text-gradient'>NBFCs</span> </h3>
             <div className="overflow-auto w-full">
-                <TableContainer component={Paper}>
+                <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ minWidth: 650, border: '1px solid black' }}>
                         <TableHead>
                             <TableRow sx={{ backgroundColor: '#640075' }}>
-                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black' }} className='w-1/2'>Name of the Bank</TableCell>
-                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black' }} className='w-1/2'>Margin Money Required </TableCell>
+                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/2 text-xs md:text-sm'>Name of the Bank</TableCell>
+                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/2 text-xs md:text-sm'>Margin Money Required </TableCell>
                             </TableRow>
                         </TableHead>
                         <TableBody>
@@ -200,8 +200,8 @@ const Connection = () => {
                                     key={row.bank}
                                     sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                                 >
-                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }}>{row.bank}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }} >{row.processingFees}</TableCell>
+                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className=' text-xs md:text-sm'>{row.bank}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className=' text-xs md:text-sm' >{row.processingFees}</TableCell>
                                 </TableRow>
                             ))}
                         </TableBody>
@@ -210,8 +210,8 @@ const Connection = () => {
             </div>
             <p className='md:text-sm text-xs    font-light'>If you are someone who wants his/her studies to be 100% financed through an education loan, then NBFCS are perfect option. Interest rates may be slightly higher, but you get everything covered. </p>
             <div className=' mt-6'>
-                <div className=' flex flex-col lg:flex-row justify-between items-center gap-6 lg:gap-0 px-4 md:px-16 bg-[#02347D] text-white rounded-3xl py-8 md:py-10'>
-                    <p className='md:text-sm text-xs font-light  max-w-full md:max-w-[600px] text-center md:text-left'>
+                <div className=' flex flex-col lg:flex-row justify-between items-center gap-6 lg:gap-0 px-4 xl:px-16 bg-[#02347D] text-white rounded-3xl py-8 md:py-10'>
+                    <p className='md:text-sm text-xs font-light  max-w-full md:max-w-[600px] text-justify md:text-left'>
                         If you’re ever confused or not sure what to do, just ask someone for help. You can always call or text an <span className='font-semibold'>EpiCred</span> advisor or counselor—they’re there to guide you. EpiCred has helped thousands of students get advice on education loans and studying abroad. Whether you talk to someone directly or just get the information you need, it’s a great place to start your journey.
                     </p>
 

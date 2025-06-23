@@ -58,22 +58,24 @@ const OurServices: React.FC<OurServicesProps> = ({ customCard }) => {
       <p className='md:text-sm text-xs  text-center px-6 sm:px-12 md:px-32 py-6'>
 
       </p>
-      <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-10 md:gap-20 '>
-        {cardData.map((card, index) => (
-          <div
-            key={index}
-            onClick={() => handleCardClick(card.title)}
-            className='cursor-pointer flex flex-col justify-center w-full md:w-[232px] h-[271px] border border-[#E6E6E6] p-6 items-center rounded-xl border-grad-hover transition-shadow duration-300 ease-in-out shadow-[0_4px_32px_0px_#D5E3FA] hover:shadow-lg'
-          >
-            <Image src={card.imageSrc} alt={card.title} width={50} height={50} />
-            <p className='md:text-sm text-xs  text-center py-3 font-semibold'>
-              {card.title}
-            </p>
-            <p className='md:text-sm text-xs text-justify text-[#505050] py-2'>
-              {card.description}
-            </p>
-          </div>
-        ))}
+      <div className="overflow-x-auto w-full py-2">
+        <div className="flex flex-nowrap lg:justify-center gap-10 md:gap-20">
+          {cardData.map((card, index) => (
+            <div
+              key={index}
+              onClick={() => handleCardClick(card.title)}
+              className='cursor-pointer flex flex-col justify-center min-w-[232px] max-w-[232px] h-[271px] border border-[#E6E6E6] p-6 items-center rounded-xl border-grad-hover transition-shadow duration-300 ease-in-out shadow-[0_4px_32px_0px_#D5E3FA] hover:shadow-lg'
+            >
+              <Image src={card.imageSrc} alt={card.title} width={50} height={50} />
+              <p className='md:text-sm text-xs  text-center py-3 font-semibold'>
+                {card.title}
+              </p>
+              <p className='md:text-sm text-xs text-justify text-[#505050] py-2'>
+                {card.description}
+              </p>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );

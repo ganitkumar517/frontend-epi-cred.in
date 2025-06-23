@@ -54,9 +54,9 @@ const Emi = () => {
             description: 'We have partenered with Credila and we help you access loans with lower interest rates and student-friendly repayment terms.',
         },
         {
-            title: '100% Free Support ',
+            title: '100% Free Support ',
             imageSrc: papers,
-            description: 'Our entire service, from consultation to loan approval, is absolutely free. You focus on your future, we’ll handle the rest. ',
+            description: 'Our entire service, from consultation to loan approval, is absolutely free. You focus on your future, we\'ll handle the rest. ',
         },
     ];
 
@@ -104,7 +104,7 @@ const Emi = () => {
                     },
                 ].map((course, index) => (
                     <div key={index} className="flex flex-col gap-2 p-4 rounded-md w-full" style={{ backgroundColor: '#EDF4FF', borderLeft: '3px solid blue' }}>
-                        <p className='md:text-base text-sm font-normal'>{course.title}</p>
+                        <p className='md:text-base text-sm font-bold'>{course.title}</p>
                         {course.description.map((desc, index) => (
                             <div className="flex items-start gap-4 w-full">
                                 <SendIcon className="text-[#1F3F77] w-5 h-5" />
@@ -124,11 +124,11 @@ const Emi = () => {
                 <p className=' text-justify py-6 md:text-sm text-xs  font-light'>
                     Now we know that it is a quite complicated process to obtain an education loan. In order to make it smooth and hassle-free, you can contact EpiCred. Our education loan experts will assist you in this regard and will deal with everything right from documentation to disbursal of the loan.  </p>
             </div>
-            <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 xl:grid-cols-4 gap-6 sm:gap-10 md:gap-20 py-6'>
+            <div className='flex xl:justify-center overflow-x-auto gap-6 sm:gap-10 md:gap-12 py-6 scrollbar-hide px-2 '>
                 {defaultCards2.map((card, index) => (
                     <div
                         key={index}
-                        className='cursor-pointer flex flex-col justify-center w-full sm:w-[260px] md:w-[300px] h-auto border border-[#E6E6E6] p-6 items-center rounded-xl transition-shadow duration-300 ease-in-out shadow-[0_4px_32px_0px_#D5E3FA] hover:shadow-lg'
+                        className='cursor-pointer flex flex-col justify-center w-[260px]  flex-shrink-0 h-auto border border-[#E6E6E6] p-6 items-center rounded-xl transition-shadow duration-300 ease-in-out shadow-[0_4px_32px_0px_#D5E3FA] hover:shadow-lg'
                     >
                         <Image src={card.imageSrc} alt={card.title} width={50} height={50} />
                         <p className='sm:text-sm text-[#000] text-center py-3 font-semibold'>
@@ -142,7 +142,7 @@ const Emi = () => {
             </div>
             <p className=' text-justify py-2 md:text-sm text-xs font-light'>Looking for the best education loan options? Let us help you secure the right loan tailored to your study plans</p>
             <button
-                className=" md:text-base my-4 text-xs shin bg-custom-effect p-2 w-[160px] sm:w-[200px] rounded-lg text-white font-bold hover:scale-105 transition-custom mx-auto mt-5"
+                className=" md:text-base my-4 text-xs shin bg-custom-effect p-2 w-full lg:w-[200px] rounded-lg text-white font-bold hover:scale-105 transition-custom mx-auto mt-5"
             >
                 Talk To our Expert
             </button>

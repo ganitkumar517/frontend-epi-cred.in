@@ -14,7 +14,7 @@ const faqProdigy = [
     {
         question: "Can I claim deduction on the principal amount of the education loan?",
         answer:
-            "No, under Section 80E, only the interest portion of the education loan EMI is eligible for tax deduction. The principal amount is not covered under this section.",
+            <><span className='font-bold'>No</span>, under Section 80E, only the interest portion of the education loan EMI is eligible for tax deduction. The principal amount is not covered under this section."</>,
     },
     {
         question: "Can 80E be claimed in the new tax regime?",
@@ -34,17 +34,17 @@ const faqProdigy = [
     {
         question: "Can NRIs claim education loan income tax benefit?",
         answer:
-            "Yes, indeed, NRIs who are paying taxes in India and have taken an education loan from an approved Indian financial institution can claim benefits under Section 80E.",
+            <><span className='font-bold'>Yes</span>, indeed, NRIs who are paying taxes in India and have taken an education loan from an approved Indian financial institution can claim benefits under Section 80E.</>,
     },
     {
         question: "Is the education loan tax benefit available for studies in India only?",
         answer:
-            "No, this benefit is not limited only to India. You can claim benefits for an education loan for studies abroad as well.",
+            <><span className='font-bold'>No</span>, this benefit is not limited only to India. You can claim benefits for an education loan for studies abroad as well.</>,
     },
     {
         question: "Can I claim 80E for an education loan taken from a friend or family member?",
         answer:
-            "No, the loan must be from a recognized bank, NBFC, or approved charitable institution to qualify for tax benefits under Section 80E.",
+            <><span className='font-bold'>No</span>, the loan must be from a recognized bank, NBFC, or approved charitable institution to qualify for tax benefits under Section 80E.</>,
     },
 ];
 

@@ -17,7 +17,7 @@ const Benefitsloan = () => {
                     <p><strong className='text-blue-400'>Affordable Interest Rates:</strong> Education loans without collateral in India tend to have lower interest rates compared to other loans, so they're a great deal cheaper for students and their families.   </p>
                 ].map((text, index) => (
                     <div key={index} className="flex items-start justify-start gap-4 ">
-                        <SendIcon className="text-[#1F3F77] mt-0.5 w-5 h-5" />
+                        <SendIcon className="text-[#1F3F77]  w-5 h-5" />
                         <p className="md:text-sm text-xs">{text}</p>
                     </div>
                 ))}

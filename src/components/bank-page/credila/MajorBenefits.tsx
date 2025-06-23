@@ -1,8 +1,6 @@
 'use client'
 import React from 'react';
 import Image from 'next/image';
-import AliceCarousel from 'react-alice-carousel';
-import 'react-alice-carousel/lib/alice-carousel.css';
 
 import Step1 from '../../../../public/services/step-1.svg'
 import Step2 from '../../../../public/services/step-2.svg'
@@ -22,7 +20,7 @@ const MajorBenefits = () => {
         {
             title: 'Pre-Admission Loan Approval',
             imageSrc: Step2,
-            description: 'With Credila’s pre-admission feature, you can get your loan approved even before admission. This will help in securing a visa as it will show that you are financially ready to pursue your education abroad.',
+            description: 'With Credilas pre- admission feature, you can get your loan approved even before admission.This will help in securing a visa as it will show that you are financially ready to pursue your education abroad.',
             backgroundColor: '#FFD6CE',
         },
         {
@@ -40,57 +38,22 @@ const MajorBenefits = () => {
         {
             title: 'Customized Loan Solutions',
             imageSrc: Step5,
-            description: 'Credila also offers tailored loan options based on an applicant’s financial history, country of study, course and the university.',
+            description: 'Credila also offers tailored loan options based on an applicants financial history, country of study, course and the university.',
             backgroundColor: '#EBFDFF',
         },
+    ];
 
-    ]
-
-    const renderCard = (card: any, index: number) => (
-        <div
-            key={index}
-            style={{
-                backgroundColor: card.backgroundColor,
-            }}
-            className='flex flex-col justify-center text-justify w-full h-[300px] border border-[#E6E6E6] p-4 items-center rounded-3xl'
-        >
-            <Image
-                src={card.imageSrc}
-                alt={card.title}
-                width={100}
-                height={100}
-                className='py-3'
-            />
-            <div className='text-center'>
-                <p className='text-base text-center md:text-lg  py-2 font-bold'>
-                    {card.title}
-                </p>
-                <p className='text-sm text-justify md:text-base text-[#505050] pt-3'>
-                    {card.description}
-                </p>
-            </div>
-        </div>
-    )
-    const responsive = {
-        0: { items: 1 },
-        600: { items: 2 },
-        1024: { items: 2 },
-    };
-
-    const items = cardData.map((ele, index) => (
-        <div key={index} className='p-4'>
-            {renderCard(ele, index)}
-        </div>
-    ));
     return (
-        <div className='flex flex-col justify-center  pt-12 '>
+        <div className='flex flex-col justify-center pt-12'>
             <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center'>
                 Major Benefits of Taking and   <span className='text-gradient'>  Education Loan from Credila</span>
             </h2>
             <p className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4 py-6'>
                 Credila offers several benefits to students seeking education loans for higher studies in India or abroad. Below are the major advantages of taking an education loan from Credila:
             </p>
-            <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-10 py-6 cursor-default lg:px-20 md:px-10 px-4 mx-auto'>
+
+            {/* Desktop Grid Layout */}
+            <div className='hidden lg:grid grid-cols-3 gap-10 py-6 cursor-default lg:px-20 md:px-10 px-4 mx-auto'>
                 {cardData.map((card, index) => (
                     <div
                         key={index}
@@ -98,7 +61,7 @@ const MajorBenefits = () => {
                             backgroundColor: card.backgroundColor,
                             boxShadow: '0px 12px 32px 10px #F0F0F0',
                         }}
-                        className='flex flex-col justify-center w-full max-w-[300px]   border border-[#E6E6E6] p-6 items-center rounded-xl'
+                        className='flex flex-col justify-center w-full max-w-[300px] border border-[#E6E6E6] p-6 items-center rounded-xl'
                     >
                         <Image
                             src={card.imageSrc}
@@ -108,7 +71,7 @@ const MajorBenefits = () => {
                             className='py-3'
                         />
                         <div className='text-center flex flex-col gap-4'>
-                            <p className='md:text-sm text-xs  py-2 font-bold'>
+                            <p className='md:text-sm text-xs py-2 font-bold'>
                                 {card.title}
                             </p>
                             <p className='md:text-sm text-xs text-[#505050] pt-3 text-justify h-[150px]'>
@@ -118,17 +81,37 @@ const MajorBenefits = () => {
                     </div>
                 ))}
             </div>
-            <div className='block md:hidden w-screen mt-10'>
-                <AliceCarousel
-                    items={items}
-                    responsive={responsive}
-                    autoPlay={true}
-                    autoPlayInterval={3000}
-                    infinite={true}
-                    disableDotsControls={false}
-                    disableButtonsControls={true}
-                    mouseTracking={true}
-                />
+
+            {/* Mobile/Tablet Horizontal Scroll Layout */}
+            <div className='lg:hidden overflow-x-auto py-6 px-4'>
+                <div className='flex gap-6 min-w-max'>
+                    {cardData.map((card, index) => (
+                        <div
+                            key={index}
+                            style={{
+                                backgroundColor: card.backgroundColor,
+                                boxShadow: '0px 12px 32px 10px #F0F0F0',
+                            }}
+                            className='flex flex-col justify-center w-[280px] flex-shrink-0 border border-[#E6E6E6] p-6 items-center rounded-xl'
+                        >
+                            <Image
+                                src={card.imageSrc}
+                                alt={card.title}
+                                width={100}
+                                height={100}
+                                className='py-3'
+                            />
+                            <div className='text-center flex flex-col gap-4'>
+                                <p className='md:text-sm text-xs py-2 font-bold'>
+                                    {card.title}
+                                </p>
+                                <p className='md:text-sm text-xs text-[#505050] pt-3 text-justify h-[150px]'>
+                                    {card.description}
+                                </p>
+                            </div>
+                        </div>
+                    ))}
+                </div>
             </div>
         </div>
     );

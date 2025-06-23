@@ -30,19 +30,23 @@ const InterestCard = () => {
   ];
 
   return (
-    <div className='flex flex-col justify-center items-center gap-6 mt-16'>
+    <div className='flex flex-col justify-center items-center gap-6 mt-16 px-4 lg:px-20'>
       <h2 className='md:text-xl lg:text-2xl text-base  font-bold text-center'>
         Interest Rate of
         <span className='text-gradient'> Education Loan by Avanse</span>
       </h2>
-      <div className="overflow-auto w-full px-4 lg:px-20 max-w-[950px]">
-        <TableContainer component={Paper}>
+      <div className="overflow-auto w-full  max-w-[1280px]">
+        <TableContainer component={Paper} className='!rounded-none'>
           <Table sx={{ minWidth: 650 }} aria-label="loan comparison table">
             <TableHead>
               <TableRow sx={{ backgroundColor: '#640075', border: '1px solid black' }}>
                 {['Parameter ', 'Domestic Education ', 'International Education'].map(
                   (header, index) => (
-                    <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='w-1/3'>
+                    <TableCell
+                      key={index}
+                      sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }}
+                      className='w-1/3 text-[12px] sm:text-[14px]'
+                    >
                       {header}
                     </TableCell>
                   )
@@ -54,10 +58,16 @@ const InterestCard = () => {
                 <TableRow
                   key={index}
                   sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
+
                 >
-                  <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }}>{row.bank}</TableCell>
-                  <TableCell sx={{ border: '1px solid black' }}>{row.amount}</TableCell>
-                  <TableCell sx={{ border: '1px solid black' }}>{row.rate}</TableCell>
+                  <TableCell
+                    sx={{ fontWeight: 'bold', border: '1px solid black' }}
+                    className=' !text-[12px] !sm:text-[14px]'
+                  >
+                    {row.bank}
+                  </TableCell>
+                  <TableCell sx={{ border: '1px solid black' }} className=' text-[12px] sm:text-[14px]'>{row.amount}</TableCell>
+                  <TableCell sx={{ border: '1px solid black' }} className=' text-[12px] sm:text-[14px]'>{row.rate}</TableCell>
                 </TableRow>
               ))}
             </TableBody>

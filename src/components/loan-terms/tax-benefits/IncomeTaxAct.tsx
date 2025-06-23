@@ -16,7 +16,7 @@ const IncomeTaxAct = () => {
             </p>
             <div className="flex flex-col justfiy-center items-center">
                 <button
-                    className="shin bg-custom-effect p-2 w-[160px] sm:w-[600px] rounded-lg text-white font-bold hover:scale-105 transition-custom"
+                    className="shin bg-custom-effect p-2 w-full lg:w-[600px] rounded-lg text-white font-bold hover:scale-105 transition-custom"
                 >
                     Talk To Our Expert
                 </button>

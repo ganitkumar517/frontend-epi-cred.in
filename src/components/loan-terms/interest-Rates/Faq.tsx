@@ -4,7 +4,7 @@ const faqProdigy = [
     {
         question: "Are interest rates higher for loans to study abroad?",
         answer:
-            "Yes, education loans for studying abroad often come with slightly higher interest rates than domestic loans, especially if unsecured. However, rates also depend on your academic profile and co-applicant's financials.",
+            <><span className='font-bold'>Yes</span>, education loans for studying abroad often come with slightly higher interest rates than domestic loans, especially if unsecured. However, rates also depend on your academic profile and co-applicant's financials.</>,
     },
     {
         question: "Which bank is best for a student loan?",

@@ -3,12 +3,12 @@ import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 
 const DocumentsRequired = () => {
     return (
-        <div>
+        <div className='lg:px-20 md:px-10 px-4'>
             <h2 className='md:text-xl lg:text-2xl text-base  py-4 font-bold text-center '>
                 Documents Required for
                 <span className='text-gradient'> Study Abroad Loan Disbursement</span>
             </h2>
-            <div className='lg:px-20 md:px-10 px-4 mt-6'>
+            <div className=' mt-6'>
                 <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl md:p-6  p-3 '>
                     <div className="grid grid-cols-1  gap-4">
                         {[
@@ -62,7 +62,7 @@ const DocumentsRequired = () => {
                             </p>,
                         ].map((text, index) => (
                             <div key={index} className="flex items-start md:gap-4 gap-2">
-                                <CheckCircleIcon className="text-[#0066FF]" />
+                                <CheckCircleIcon className="text-[#0066FF] w-5 h-5" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>
                         ))}

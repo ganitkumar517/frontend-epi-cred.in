@@ -44,7 +44,7 @@ const page = () => {
                     onButton1Click={() => router.push('/education-loan-eligibility-checker')}
                     onButton2Click={() => setIsDialogOpen(true)}
                 />
-                <div className='flex flex-col gap-12 mt-12'>
+                <div className='flex flex-col lg:gap-12 md:gap-6 gap-4 mt-12'>
                     <p className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4 '>Millions of students pursue higher courses each year, most of whom face financial problems like high budgets, loan disbursement, and education loans. Sometimes, an education loan is a bigger challenge than an admission. The loans for education do not require any assets or security are ideal for students seeking a hassle-free way to finance their studies.  For many students, collateralizing property or any asset for a loan isn't possible; that's where education loans without collateral come into the picture.</p>
                     <div className='lg:px-20 md:px-10 px-4'>
                         <div className=' flex flex-col lg:flex-row justify-between items-center gap-6 lg:gap-0 px-4 md:px-16 bg-[#02347D] text-white rounded-3xl py-8 md:py-10'>

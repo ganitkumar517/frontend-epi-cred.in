@@ -1,5 +1,5 @@
 // PersonalInfoTab.tsx
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import TextField from "@mui/material/TextField";
 import Select from "@mui/material/Select";
 import MenuItem from "@mui/material/MenuItem";
@@ -27,6 +27,40 @@ export default function PersonalInfoTab({
   const [mobileNumber, setMobileNumber] = useState<string>(location?.mobileNumber || "");
   const [countryCode, setCountryCode] = useState<string>(location?.countryCode || "+91");
   const [mobileError, setMobileError] = useState<string>("");
+
+
+  const userData = useMemo(() => {
+    if (typeof window !== 'undefined') {
+      const storedUser = localStorage.getItem('user');
+      if (storedUser) {
+        try {
+          const parsedUser = JSON.parse(storedUser);
+          // Access nested user object
+          if (parsedUser?.user && parsedUser?.accessToken) {
+            console.log('Parsed user data:', parsedUser.user); // Debug log
+            return {
+              name: parsedUser.user.name || '',
+              email: parsedUser.user.email || '',
+              mobileNumber: parsedUser.user.phoneNumber || '',
+            };
+          }
+        } catch (error) {
+          console.error('Error parsing user data from localStorage:', error);
+        }
+      }
+      console.log('No user data found in localStorage'); // Debug log
+    }
+    return null;
+  }, []);
+
+  useEffect(() => {
+    if (userData) {
+      setName(userData?.name)
+      setEmail(userData?.email)
+      setMobileNumber(userData?.mobileNumber)
+    }
+  }, [userData])
+
 
   useEffect(() => {
     setLocation((prev: any) => ({

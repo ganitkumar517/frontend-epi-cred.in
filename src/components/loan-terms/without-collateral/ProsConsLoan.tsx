@@ -11,8 +11,8 @@ const ProsConsLoan = () => {
                     <span className='text-gradient'> Without a Collateral</span>
                 </h2>
                 <div className='flex md:flex-row flex-col justify-center items-center gap-16'>
-                    <div className='rounded-2xl p-6 bg-[#EEFFF7] w-full h-60'>
-                        <p className='font-semibold'>Pros</p>
+                    <div className='rounded-2xl p-6 bg-[#EEFFF7] lg:w-[500px] w-full h-60'>
+                        <p className='font-semibold py-3'>Pros</p>
                         <div className="grid grid-cols-1   gap-4">
                             {[
                                 "No asset security required  ",
@@ -20,23 +20,23 @@ const ProsConsLoan = () => {
                                 "Helps students without family-owned property  ",
                                 "Ideal for high-ranked universities and high-return courses  "
                             ].map((text, index) => (
-                                <div key={index} className="flex items-center gap-4">
-                                    <CheckCircleIcon className="text-[#288726] mt-1" />
+                                <div key={index} className="flex items-start gap-4">
+                                    <CheckCircleIcon className="text-[#288726] w-5 h-5" />
                                     <p className="md:text-sm text-xs">{text}</p>
                                 </div>
                             ))}
                         </div>
                     </div>
-                    <div className='rounded-2xl p-6 bg-[#FFF6F8] w-full h-60'>
-                        <p className='font-semibold'>Cons</p>
+                    <div className='rounded-2xl p-6 bg-[#FFF6F8] lg:w-[500px] w-full h-60'>
+                        <p className='font-semibold py-3'>Cons</p>
                         <div className="grid grid-cols-1   gap-4">
                             {[
                                 "Higher interest rates compared to secured loans  ",
                                 "Strict eligibility criteria  ",
                                 "Limited funding, depending on your profile and course  ",
                             ].map((text, index) => (
-                                <div key={index} className="flex items-center gap-4">
-                                    <CancelIcon className="text-[#950D0D] mt-1" />
+                                <div key={index} className="flex items-start gap-4">
+                                    <CancelIcon className="text-[#950D0D] w-5 h-5" />
                                     <p className="md:text-sm text-xs">{text}</p>
                                 </div>
                             ))}

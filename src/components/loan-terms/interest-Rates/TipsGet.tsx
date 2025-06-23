@@ -19,8 +19,8 @@ const TipsGet = () => {
                         <p>You should go with a reputed institution to qualify for lower-risk pricing</p>,
                         <p>Check if floating or fixed interest rates are better for your situation</p>
                     ].map((text, index) => (
-                        <div key={index} className="flex items-center gap-4">
-                            <CheckCircleIcon className="text-[#0066FF] mt-1" />
+                        <div key={index} className="flex items-start gap-4">
+                            <CheckCircleIcon className="text-[#0066FF] w-5 h-5" />
                             <p className="md:text-sm text-xs">{text}</p>
                         </div>
                     ))}
@@ -39,8 +39,8 @@ const TipsGet = () => {
                         "Offer personalized, unbiased advice so you make the right choice for your future",
                         "All of this is 100% free of cost"
                     ].map((text, index) => (
-                        <div key={index} className="flex items-center gap-4">
-                            <CheckCircleIcon className="text-[#0066FF] mt-1" />
+                        <div key={index} className="flex items-start gap-4">
+                            <CheckCircleIcon className="text-[#0066FF] w-5 h-5" />
                             <p className="md:text-sm text-xs">{text}</p>
                         </div>
                     ))}

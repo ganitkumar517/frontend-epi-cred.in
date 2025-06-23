@@ -82,9 +82,9 @@ const EssentialDocuments = () => {
                 <p className='md:text-sm text-xs  text-justify '>Students need to gather and submit the following list of documents, both for the  primary applicant and the co-applicant, for an education loan by IDFC First Bank </p>
             </div>
             <h3 className='md:text-xl lg:text-2xl text-base   font-bold text-center'> Applicant   <span className='text-gradient'>Criteria </span> </h3>
-            <div className="overflow-auto w-full max-w-[1074px]  mx-auto">
+            <div className="overflow-auto w-full max-w-[1280px]  mx-auto">
 
-                <TableContainer component={Paper}>
+                <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ minWidth: 750 }}>
                         <TableHead sx={{ backgroundColor: '#640075' }}>
                             <TableRow>
@@ -96,6 +96,7 @@ const EssentialDocuments = () => {
                                             fontWeight: 'bold',
                                             border: '1px solid #000000',
                                         }}
+                                        className='text-xs md:text-sm'
                                     >
                                         {title}
                                     </TableCell>
@@ -111,10 +112,10 @@ const EssentialDocuments = () => {
                                         height: 64,
                                     }}
                                 >
-                                    <TableCell sx={{ border: '1px solid #000000', width: '20%' }}>
+                                    <TableCell sx={{ border: '1px solid #000000', width: '20%' }} className='text-xs md:text-sm'>
                                         <strong>{row.type}</strong>
                                     </TableCell>
-                                    <TableCell sx={{ border: '1px solid #000000', width: '40%' }}>
+                                    <TableCell sx={{ border: '1px solid #000000', width: '40%' }} className='text-xs md:text-sm'>
                                         <ul style={{ paddingLeft: '1rem', margin: 0 }}>
                                             {row.applicant.map((item, i) => (
                                                 <li key={i}>{item}</li>
@@ -128,9 +129,9 @@ const EssentialDocuments = () => {
                 </TableContainer>
             </div>
             <h3 className='md:text-xl lg:text-2xl text-base   font-bold text-center mt-6'> Co-Applicant   <span className='text-gradient'>Criteria </span> </h3>
-            <div className="overflow-auto w-full max-w-[1074px]  mx-auto">
+            <div className="overflow-auto w-full max-w-[1280px]  mx-auto">
 
-                <TableContainer component={Paper}>
+                <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ minWidth: 750 }}>
                         <TableHead sx={{ backgroundColor: '#640075' }}>
                             <TableRow>
@@ -142,6 +143,7 @@ const EssentialDocuments = () => {
                                             fontWeight: 'bold',
                                             border: '1px solid #000000',
                                         }}
+                                        className='text-xs md:text-sm'
                                     >
                                         {title}
                                     </TableCell>
@@ -157,10 +159,10 @@ const EssentialDocuments = () => {
                                         height: 64,
                                     }}
                                 >
-                                    <TableCell sx={{ border: '1px solid #000000', width: '20%' }}>
+                                    <TableCell sx={{ border: '1px solid #000000', width: '20%' }} className='text-xs md:text-sm'>
                                         <strong>{row.type}</strong>
                                     </TableCell>
-                                    <TableCell sx={{ border: '1px solid #000000', width: '40%' }}>
+                                    <TableCell sx={{ border: '1px solid #000000', width: '40%' }} className='text-xs md:text-sm'>
                                         <ul style={{ paddingLeft: '1rem', margin: 0 }}>
                                             {row.applicant.map((item, i) => (
                                                 <li key={i}>{item}</li>

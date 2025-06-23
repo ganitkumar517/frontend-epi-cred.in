@@ -71,7 +71,7 @@ const EssentialTerms = () => {
       <h3 className='md:text-xl lg:text-2xl text-base  py-4 font-bold text-center mt-6'> Applicants   <span className='text-gradient'>Documents</span> </h3>
       <div className="overflow-auto w-full max-w-[1280px]   mt-6 mx-auto">
 
-        <TableContainer component={Paper}>
+        <TableContainer component={Paper} className='!rounded-none'>
           <Table sx={{ minWidth: 750 }}>
             <TableHead sx={{ backgroundColor: '#640075' }}>
               <TableRow>
@@ -84,7 +84,7 @@ const EssentialTerms = () => {
                       border: '1px solid #000000',
                       textAlign: 'center'
                     }}
-                    className=' !text-[12px] !sm:text-[14px]'
+                    className=' text-[12px] sm:text-[14px]'
                   >
                     {title}
                   </TableCell>
@@ -100,10 +100,10 @@ const EssentialTerms = () => {
                     height: 64,
                   }}
                 >
-                  <TableCell sx={{ border: '1px solid #000000', width: '20%' }} className=' !text-[12px] !sm:text-[14px]'>
+                  <TableCell sx={{ border: '1px solid #000000', width: '20%' }} className=' text-[12px] sm:text-[14px]'>
                     <strong>{row.type}</strong>
                   </TableCell>
-                  <TableCell sx={{ border: '1px solid #000000', width: '40%' }} className=' !text-[12px] !sm:text-[14px]'>
+                  <TableCell sx={{ border: '1px solid #000000', width: '40%' }} className=' text-[12px] sm:text-[14px]'>
                     <ul style={{ paddingLeft: '1rem', margin: 0 }}>
                       {row.applicant.map((item, i) => (
                         <li key={i}>{item}</li>

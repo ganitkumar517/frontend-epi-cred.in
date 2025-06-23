@@ -67,13 +67,13 @@ const ChooseEpicred = () => {
                 EpiCred serves thousands of students to pursue their dream of studying abroad or domestic institution. Now it's time for you to step up, and here are the reasons why only EpiCred is best for the education loan without collateral:
             </p>
             <div className="w-full overflow-x-auto  max-w-[1260px]   mx-auto">
-                <TableContainer component={Paper}>
+                <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ minWidth: 650, border: '1px solid black' }} aria-label="loan comparison table">
                         <TableHead>
                             <TableRow sx={{ backgroundColor: '#640075' }}>
                                 {['Lender', 'Maximum Loan Amount', 'Interest Rate (Approx.)', 'Repayment Tenure', 'Special Features'].map(
                                     (header, index) => (
-                                        <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='!text-xs !md:text-sm'>
+                                        <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='text-xs md:text-sm'>
                                             {header}
                                         </TableCell>
                                     )
@@ -86,11 +86,11 @@ const ChooseEpicred = () => {
                                     key={index}
                                     sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                                 >
-                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='!text-xs !md:text-sm'>{row.bank}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }} className='!text-xs !md:text-sm'>{row.amount}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }} className='!text-xs !md:text-sm'>{row.rate}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }} className='!text-xs !md:text-sm'>{row.tenure}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }} className='!text-xs !md:text-sm'>{row.collateral}</TableCell>
+                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='text-xs md:text-sm'>{row.bank}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className='text-xs md:text-sm'>{row.amount}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className='text-xs md:text-sm'>{row.rate}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className='text-xs md:text-sm'>{row.tenure}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className='text-xs md:text-sm'>{row.collateral}</TableCell>
                                 </TableRow>
                             ))}
                         </TableBody>

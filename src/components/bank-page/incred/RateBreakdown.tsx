@@ -32,13 +32,13 @@ const RateBreakdown = () => {
         InCred’s education loan interest rates start from 10.75%. This will change depending on various factors and thus can go upwards. Factors like whether you are taking a secured or unsecured loan, and your academic profile matter a lot. Plus, your target university and the chosen destination are also major factors.
       </p>
       <div className="overflow-auto w-full  max-w-[1280px]">
-        <TableContainer component={Paper}>
+        <TableContainer component={Paper} className='!rounded-none'>
           <Table sx={{ minWidth: 650 }} aria-label="loan comparison table">
             <TableHead>
               <TableRow sx={{ backgroundColor: '#640075' }}>
                 {['Loan Type', 'Interest Rates for India', 'Notes '].map(
                   (header, index) => (
-                    <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='w-1/3  !text-[12px] !sm:text-[14px]'>
+                    <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='w-1/3  text-[12px] sm:text-[14px]'>
                       {header}
                     </TableCell>
                   )
@@ -51,9 +51,9 @@ const RateBreakdown = () => {
                   key={index}
                   sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                 >
-                  <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='!text-[12px] !sm:text-[14px]'>{row.bank}</TableCell>
-                  <TableCell sx={{ border: '1px solid black' }} className='!text-[12px] !sm:text-[14px]'>{row.amount}</TableCell>
-                  <TableCell sx={{ border: '1px solid black' }} className='!text-[12px] !sm:text-[14px]'>{row.rate}</TableCell>
+                  <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='text-[12px] sm:text-[14px]'>{row.bank}</TableCell>
+                  <TableCell sx={{ border: '1px solid black' }} className='text-[12px] sm:text-[14px]'>{row.amount}</TableCell>
+                  <TableCell sx={{ border: '1px solid black' }} className='text-[12px] sm:text-[14px]'>{row.rate}</TableCell>
                 </TableRow>
               ))}
             </TableBody>

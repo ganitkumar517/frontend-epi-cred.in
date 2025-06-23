@@ -36,7 +36,7 @@ const InterestCard = () => {
         <span className='text-gradient'> Education Loan by Avanse</span>
       </h2>
       <div className="overflow-auto w-full  max-w-[1280px]">
-        <TableContainer component={Paper}>
+        <TableContainer component={Paper} className='!rounded-none'>
           <Table sx={{ minWidth: 650 }} aria-label="loan comparison table">
             <TableHead>
               <TableRow sx={{ backgroundColor: '#640075', border: '1px solid black' }}>
@@ -45,7 +45,7 @@ const InterestCard = () => {
                     <TableCell
                       key={index}
                       sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }}
-                      className='w-1/3 !text-[12px] !sm:text-[14px]'
+                      className='w-1/3 text-[12px] sm:text-[14px]'
                     >
                       {header}
                     </TableCell>
@@ -66,8 +66,8 @@ const InterestCard = () => {
                   >
                     {row.bank}
                   </TableCell>
-                  <TableCell sx={{ border: '1px solid black' }} className=' !text-[12px] !sm:text-[14px]'>{row.amount}</TableCell>
-                  <TableCell sx={{ border: '1px solid black' }} className=' !text-[12px] !sm:text-[14px]'>{row.rate}</TableCell>
+                  <TableCell sx={{ border: '1px solid black' }} className=' text-[12px] sm:text-[14px]'>{row.amount}</TableCell>
+                  <TableCell sx={{ border: '1px solid black' }} className=' text-[12px] sm:text-[14px]'>{row.rate}</TableCell>
                 </TableRow>
               ))}
             </TableBody>

@@ -21,20 +21,20 @@ const EligibilityCriteria = () => {
 
     ];
     return (
-        <div className='flex flex-col justify-center  pt-16 px-4' >
+        <div className='flex flex-col justify-center  pt-16 px-4 md:px-10 lg:px-20' >
             <h2 className='md:text-xl lg:text-2xl text-base  font-bold text-center'>
                 Eligibility criteria for
                 <span className='text-gradient'> Avanse Financial Services</span>
             </h2>
-            <p className=' md:text-sm text-xs  px-4 md:px-10 lg:px-20 font-light py-6'>Curious whether you qualify for an abroad education loan from Avanse? Read the listed eligibility criteria for both students and co-borrowers.</p>
+            <p className=' md:text-sm text-xs   font-light py-6'>Curious whether you qualify for an abroad education loan from Avanse? Read the listed eligibility criteria for both students and co-borrowers.</p>
             <div className=" overflow-auto max-w-[1280px]  mx-auto mt-6  w-full">
-                <TableContainer component={Paper}>
+                <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ minWidth: 650 }} aria-label="loan comparison table">
                         <TableHead>
                             <TableRow sx={{ backgroundColor: '#640075' }}>
                                 {['Applicant Type', 'Eligibility Criteria'].map(
                                     (header, index) => (
-                                        <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/2 !text-[12px] !sm:text-[14px]'>
+                                        <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/2 text-[12px] sm:text-[14px]'>
                                             {header}
                                         </TableCell>
                                     )
@@ -47,7 +47,7 @@ const EligibilityCriteria = () => {
                                     key={index}
                                     sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                                 >
-                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className=' !text-[12px] !sm:text-[14px]'>{row.bank}</TableCell>
+                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className=' text-[12px] sm:text-[14px]'>{row.bank}</TableCell>
                                     <TableCell sx={{ border: '1px solid black' }} >
                                         <ul className=" pl-4">
                                             {row.amount.map((item, idx) => (

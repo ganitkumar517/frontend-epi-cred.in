@@ -37,14 +37,14 @@ const InterestRate = () => {
                 Interest Rate for
                 <span className='text-gradient'>  Auxilo Education Loan</span>
             </h2>
-            <div className="overflow-auto w-full mx-auto max-w-[950px]">
-                <TableContainer component={Paper}>
+            <div className="overflow-auto w-full mx-auto max-w-[1280px]">
+                <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ minWidth: 650 }} aria-label="loan comparison table">
                         <TableHead>
                             <TableRow sx={{ backgroundColor: '#640075' }}>
                                 {['Parameter', 'Domestic Education', 'International Education'].map(
                                     (header, index) => (
-                                        <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='w-1/3'>
+                                        <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='w-1/3 text-xs md:text-sm'>
                                             {header}
                                         </TableCell>
                                     )
@@ -57,9 +57,9 @@ const InterestRate = () => {
                                     key={index}
                                     sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                                 >
-                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }}>{row.parameter}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }}>{row.domestic}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }}>{row.international}</TableCell>
+                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='text-xs md:text-sm'>{row.parameter}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className='text-xs md:text-sm'>{row.domestic}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className='text-xs md:text-sm'>{row.international}</TableCell>
                                 </TableRow>
                             ))}
                         </TableBody>

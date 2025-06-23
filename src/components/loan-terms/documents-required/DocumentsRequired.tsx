@@ -10,7 +10,7 @@ const DocumentsRequired = () => {
             </h2>
 
             <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6  '>
-                <p className='md:text-base text-xs font-bold py-4'>When you apply for education loans within India, consider the following:</p>
+                <h3 className='md:text-base lg:text-xl text-xs font-bold py-4 text-[#02347d]'>When you apply for education loans within India, consider the following:</h3>
                 <div className="grid grid-cols-1  gap-4">
                     {[
                         "Proof of admission into a recognized Indian institution.",
@@ -19,7 +19,7 @@ const DocumentsRequired = () => {
                         "Income proof of the co-applicant, especially for higher loan amounts.",
                         "A duly filled in and signed loan application form.",
                     ].map((text, index) => (
-                        <div key={index} className="flex items-center gap-4">
+                        <div key={index} className="flex items-start gap-4">
                             <CheckCircleIcon className="text-[#0066FF]   w-5 h-5" />
                             <p className="md:text-sm text-xs">{text}</p>
                         </div>
@@ -33,7 +33,7 @@ const DocumentsRequired = () => {
             </h2>
 
             <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6  '>
-                <p className='md:text-base text-xs font-bold py-4'>Studying abroad entails additional documentation:</p>
+                <h3 className='md:text-base lg:text-xl text-xs font-bold py-4 text-[#02347d]'>Studying abroad entails additional documentation:</h3>
                 <div className="grid grid-cols-1  gap-4">
                     {[
                         "Valid passport",
@@ -43,7 +43,7 @@ const DocumentsRequired = () => {
                         "Travel itinerary and insurance details.",
                         "Form A2 (for remittance of funds in foreign exchange)."
                     ].map((text, index) => (
-                        <div key={index} className="flex items-center gap-4">
+                        <div key={index} className="flex items-start gap-4">
                             <CheckCircleIcon className="text-[#0066FF]   w-5 h-5" />
                             <p className="md:text-sm text-xs">{text}</p>
                         </div>
@@ -57,7 +57,7 @@ const DocumentsRequired = () => {
             </h2>
 
             <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6  '>
-                <p className='md:text-base text-xs font-bold py-4'>Basic requirement for the education loan is:</p>
+                <h3 className='md:text-base lg:text-xl text-xs font-bold py-4 text-[#02347d]'>Basic requirement for the education loan is:</h3>
                 <div className="grid grid-cols-1  gap-4">
                     {[
                         <p><strong>Nationality: </strong> Must be the citizen of India.</p>,
@@ -88,7 +88,7 @@ const DocumentsRequired = () => {
                         <p><strong>Co-applicant requirement:  </strong> Stable income source to ensure repayment capability.</p>,
                         <p><strong>Academic performance:   </strong> Minimum 50% in the qualifying examination is mostly required.</p>,
                     ].map((text, index) => (
-                        <div key={index} className="flex items-center gap-4">
+                        <div key={index} className="flex items-start gap-4">
                             <CheckCircleIcon className="text-[#0066FF]   w-5 h-5" />
                             <p className="md:text-sm text-xs">{text}</p>
                         </div>
@@ -104,7 +104,7 @@ const DocumentsRequired = () => {
             </h2>
             <div >
                 <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6  '>
-                    <p className='md:text-base text-xs font-bold py-4'>Post loan approval, banks may request:</p>
+                    <h3 className='md:text-base lg:text-xl text-xs font-bold py-4 text-[#02347d]'>Post loan approval, banks may request:</h3>
                     <div className="grid grid-cols-1  gap-4">
                         {[
                             "Signed a loan agreement between the bank and the borrower.",
@@ -113,7 +113,7 @@ const DocumentsRequired = () => {
                             "Academic progress reports or semester results.",
                             "Updated fee structures if there are changes. ",
                         ].map((text, index) => (
-                            <div key={index} className="flex items-center gap-4">
+                            <div key={index} className="flex items-start gap-4">
                                 <CheckCircleIcon className="text-[#0066FF]  w-5 h-5" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>
@@ -129,7 +129,7 @@ const DocumentsRequired = () => {
                         If you’re ever confused or not sure what to do, just ask someone for help. You can always call or text an EpiCred advisor or counselor—they’re there to guide you. EpiCred has helped thousands of students get advice on education loans and studying abroad. Whether you talk to someone directly or just get the information you need, it’s a great place to start your journey.
                     </p>
 
-                    <button className='bg-white text-black w-full text-xs md:text-sm md:w-auto py-2 px-10  rounded-lg'>
+                    <button className='bg-white text-black w-full text-xs md:text-sm  md:w-auto py-2 px-10  rounded-lg'>
                         <p
                             className='font-bold text-center text-gradient '
 

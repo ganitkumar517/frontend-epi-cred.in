@@ -8,7 +8,7 @@ const GracePeriod = () => {
     const column = [
         {
             bank: 'Definition ',
-            interestRate: 'A full “payment holiday” during your course and typically 6–12 months after, when EMIs are not due.  ',
+            interestRate: 'A full "payment holiday" during your course and typically 6–12 months after, when EMIs are not due.  ',
             processingFees: (
                 <ul style={{ listStyleType: '', paddingLeft: '', margin: 0 }}>
                     <li>A short window (usually 15–30 days) after an EMI due date during which you can still pay without penalty.  </li>
@@ -58,14 +58,16 @@ const GracePeriod = () => {
                 Difference between <span className='text-gradient'>Moratorium Period & Grace Period  </span>
             </h2>
             <p className='md:text-sm text-xs font-light '>Comparision between Moratorium Period and Grace Period in Education Loan understand via table: </p>
-            <div className="overflow-auto w-full ">
-                <TableContainer component={Paper}>
-                    <Table sx={{ minWidth: 650, border: '1px solid black' }}>
+            <div className="overflow-auto w-full !rounded-none">
+                <TableContainer
+                    component={Paper} className='!rounded-none'
+                >
+                    <Table style={{ minWidth: 650, border: '1px solid black', borderRadius: 0 }} className='!rounded-none'>
                         <TableHead>
                             <TableRow sx={{ backgroundColor: '#640075' }}>
-                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/3 !text-xs !md:text-sm'>Feature </TableCell>
-                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/3  !text-xs !md:text-sm'>Moratorium Duration </TableCell>
-                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/3  !text-xs !md:text-sm'>Grace Period </TableCell>
+                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/3 text-xs md:text-sm'>Feature </TableCell>
+                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/3  text-xs md:text-sm'>Moratorium Duration </TableCell>
+                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/3  text-xs md:text-sm'>Grace Period </TableCell>
                             </TableRow>
                         </TableHead>
                         <TableBody>
@@ -74,9 +76,9 @@ const GracePeriod = () => {
                                     key={row.bank}
                                     sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                                 >
-                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='!text-xs !md:text-sm'>{row.bank}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }} className='!text-xs !md:text-sm'>{row.interestRate}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }} className='!text-xs !md:text-sm'>{row.processingFees}</TableCell>
+                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='text-xs md:text-sm'>{row.bank}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className='text-xs md:text-sm'>{row.interestRate}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className='text-xs md:text-sm '>{row.processingFees}</TableCell>
                                 </TableRow>
                             ))}
                         </TableBody>
@@ -88,3 +90,4 @@ const GracePeriod = () => {
 };
 
 export default GracePeriod;
+

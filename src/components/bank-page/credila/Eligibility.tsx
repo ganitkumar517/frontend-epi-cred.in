@@ -88,13 +88,13 @@ const EligibilityCredila = () => {
 
             <div className='flex flex-col justify-center items-center pt-8 px-4'>
                 <div className="overflow-auto w-full  max-w-[1280px]">
-                    <TableContainer component={Paper}>
+                    <TableContainer component={Paper} className='!rounded-none'>
                         <Table sx={{ minWidth: 650 }} aria-label="applicant document checklist table">
                             <TableHead>
                                 <TableRow sx={{ backgroundColor: '#640075' }}>
                                     {['Document Type', 'Documents Applicable'].map(
                                         (header, index) => (
-                                            <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/2  !text-[12px] !sm:text-[14px]'>
+                                            <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/2text-xs md:text-sm'>
                                                 {header}
                                             </TableCell>
                                         )
@@ -107,8 +107,8 @@ const EligibilityCredila = () => {
                                         key={index}
                                         sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#F3E5F5' }}
                                     >
-                                        <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='  !text-[12px] !sm:text-[14px]'>{row.type}</TableCell>
-                                        <TableCell sx={{ border: '1px solid black' }} className='  !text-[12px] !sm:text-[14px]'>{row.applicable}</TableCell>
+                                        <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='text-xs md:text-sm'>{row.type}</TableCell>
+                                        <TableCell sx={{ border: '1px solid black' }} className='text-xs md:text-sm'>{row.applicable}</TableCell>
                                     </TableRow>
                                 ))}
                             </TableBody>
@@ -125,13 +125,13 @@ const EligibilityCredila = () => {
 
             <div className='flex flex-col justify-center items-center pt-8 '>
                 <div className="overflow-auto w-full  max-w-[1280px]">
-                    <TableContainer component={Paper}>
+                    <TableContainer component={Paper} className='!rounded-none'>
                         <Table sx={{ minWidth: 650 }} aria-label="co-applicant document checklist table">
                             <TableHead>
                                 <TableRow sx={{ backgroundColor: '#640075' }}>
                                     {['Document Type', 'Documents Applicable'].map(
                                         (header, index) => (
-                                            <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/2   !text-[12px] !sm:text-[14px]'>
+                                            <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/2 text-xs md:text-sm'>
                                                 {header}
                                             </TableCell>
                                         )
@@ -144,8 +144,8 @@ const EligibilityCredila = () => {
                                         key={index}
                                         sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#F3E5F5' }}
                                     >
-                                        <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='  !text-[12px] !sm:text-[14px]'>{row.type}</TableCell>
-                                        <TableCell sx={{ border: '1px solid black' }} className='  !text-[12px] !sm:text-[14px]'>{row.applicable}</TableCell>
+                                        <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='text-xs md:text-sm'>{row.type}</TableCell>
+                                        <TableCell sx={{ border: '1px solid black' }} className='text-xs md:text-sm'>{row.applicable}</TableCell>
                                     </TableRow>
                                 ))}
                             </TableBody>

@@ -58,13 +58,13 @@ const TopBanks = () => {
                 <span className='text-gradient'> Collateral Loans  </span>
             </h2>
             <div className="w-full overflow-x-auto     mx-auto">
-                <TableContainer component={Paper}>
+                <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ minWidth: 650, border: '1px solid black' }} aria-label="loan comparison table">
                         <TableHead>
                             <TableRow sx={{ backgroundColor: '#640075' }}>
                                 {['Lender', ' Loan Amount', 'Interest Rate', 'Moratorium Period '].map(
                                     (header, index) => (
-                                        <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className=' !text-xs !md:text-sm'>
+                                        <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className=' text-xs md:text-sm'>
                                             {header}
                                         </TableCell>
                                     )
@@ -77,10 +77,10 @@ const TopBanks = () => {
                                     key={index}
                                     sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                                 >
-                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className=' !text-xs !md:text-sm'>{row.bank}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }} className=' !text-xs !md:text-sm'>{row.amount}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }} className=' !text-xs !md:text-sm'>{row.rate}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }} className=' !text-xs !md:text-sm'>{row.tenure}</TableCell>
+                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className=' text-xs md:text-sm'>{row.bank}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className=' text-xs md:text-sm'>{row.amount}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className=' text-xs md:text-sm'>{row.rate}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className=' text-xs md:text-sm'>{row.tenure}</TableCell>
 
                                 </TableRow>
                             ))}

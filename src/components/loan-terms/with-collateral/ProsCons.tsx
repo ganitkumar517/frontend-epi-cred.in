@@ -19,7 +19,7 @@ const ProsConsLoan = () => {
                                 "Lower interest ",
                                 "Better chances of approval ",
                             ].map((text, index) => (
-                                <div key={index} className="flex items-center gap-4">
+                                <div key={index} className="flex items-start gap-4">
                                     <CheckCircleIcon className="text-[#288726] w-5 h-5" />
                                     <p className="md:text-sm text-xs">{text}</p>
                                 </div>
@@ -34,7 +34,7 @@ const ProsConsLoan = () => {
                                 "Longer processing time ",
                                 "Heavy documentation ",
                             ].map((text, index) => (
-                                <div key={index} className="flex items-center gap-4">
+                                <div key={index} className="flex items-start gap-4">
                                     <CancelIcon className="text-[#950D0D] w-5 h-5" />
                                     <p className="md:text-sm text-xs">{text}</p>
                                 </div>

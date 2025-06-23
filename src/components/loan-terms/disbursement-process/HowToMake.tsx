@@ -20,7 +20,7 @@ const HowToMake = () => {
                             <p><strong>Regular Follow-ups: </strong> Maintain regular communication with your bank to track the status of your disbursement</p>,
                             <p><strong>Understand Terms:  </strong> It is very important to familiarize yourself with the bank's disbursement policies and procedures because this helps ensure a smoother process and avoid delays.</p>,
                         ].map((text, index) => (
-                            <div key={index} className="flex items-center gap-4">
+                            <div key={index} className="flex items-start gap-4">
                                 <CheckCircleIcon className="text-[#0066FF] w-5 h-5" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>

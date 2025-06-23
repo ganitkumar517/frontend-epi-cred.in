@@ -138,12 +138,12 @@ const Connection = () => {
             <p className='md:text-sm text-xs    font-light'>Public sector banks require higher margin money compared to private banks or NBFCs. Therefore, students need to bear a large part of the total cost themselves. On the other hand, most private banks and NBFCs provide education loans with negligible or even zero margin money. This is the reason that private sector banks and NBFCs are highly popular among students who require full funding.</p>
             <h3 className='md:text-base lg:text-xl text-sm   font-bold text-center mt-3'>Margin Money of  <span className='text-gradient'> Public Sector Banks</span> </h3>
             <div className="overflow-auto w-full ">
-                <TableContainer component={Paper}>
+                <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ minWidth: 650, border: '1px solid black' }}>
                         <TableHead>
                             <TableRow sx={{ backgroundColor: '#640075' }}>
-                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/2 !text-xs !md:text-sm'>Name of the Bank</TableCell>
-                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/2 !text-xs !md:text-sm'>Margin Money Required </TableCell>
+                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/2 text-xs md:text-sm'>Name of the Bank</TableCell>
+                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/2 text-xs md:text-sm'>Margin Money Required </TableCell>
                             </TableRow>
                         </TableHead>
                         <TableBody>
@@ -152,8 +152,8 @@ const Connection = () => {
                                     key={row.bank}
                                     sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                                 >
-                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className=' !text-xs !md:text-sm'>{row.bank}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }} className='pl-7  !text-xs !md:text-sm'>{row.processingFees}</TableCell>
+                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className=' text-xs md:text-sm'>{row.bank}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className='pl-7  text-xs md:text-sm'>{row.processingFees}</TableCell>
                                 </TableRow>
                             ))}
                         </TableBody>
@@ -162,12 +162,12 @@ const Connection = () => {
             </div>
             <h3 className='md:text-base lg:text-xl text-sm   font-bold text-center '>Margin Money of  <span className='text-gradient'>Private Sector Banks </span> </h3>
             <div className="overflow-auto w-full ">
-                <TableContainer component={Paper}>
+                <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ minWidth: 650, border: '1px solid black' }}>
                         <TableHead>
                             <TableRow sx={{ backgroundColor: '#640075' }}>
-                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/2 !text-xs !md:text-sm'>Bank Name</TableCell>
-                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/2 !text-xs !md:text-sm'>Margin Money Required </TableCell>
+                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/2 text-xs md:text-sm'>Bank Name</TableCell>
+                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/2 text-xs md:text-sm'>Margin Money Required </TableCell>
                             </TableRow>
                         </TableHead>
                         <TableBody>
@@ -176,8 +176,8 @@ const Connection = () => {
                                     key={row.bank}
                                     sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                                 >
-                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className=' !text-xs !md:text-sm'>{row.bank}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }} className='pl-7  !text-xs !md:text-sm'>{row.processingFees}</TableCell>
+                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className=' text-xs md:text-sm'>{row.bank}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className='pl-7  text-xs md:text-sm'>{row.processingFees}</TableCell>
                                 </TableRow>
                             ))}
                         </TableBody>
@@ -186,12 +186,12 @@ const Connection = () => {
             </div>
             <h3 className='md:text-base lg:text-xl text-sm   font-bold text-center '> Margin Money for <span className='text-gradient'>NBFCs</span> </h3>
             <div className="overflow-auto w-full">
-                <TableContainer component={Paper}>
+                <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ minWidth: 650, border: '1px solid black' }}>
                         <TableHead>
                             <TableRow sx={{ backgroundColor: '#640075' }}>
-                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/2 !text-xs !md:text-sm'>Name of the Bank</TableCell>
-                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/2 !text-xs !md:text-sm'>Margin Money Required </TableCell>
+                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/2 text-xs md:text-sm'>Name of the Bank</TableCell>
+                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/2 text-xs md:text-sm'>Margin Money Required </TableCell>
                             </TableRow>
                         </TableHead>
                         <TableBody>
@@ -200,8 +200,8 @@ const Connection = () => {
                                     key={row.bank}
                                     sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                                 >
-                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className=' !text-xs !md:text-sm'>{row.bank}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }} className=' !text-xs !md:text-sm' >{row.processingFees}</TableCell>
+                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className=' text-xs md:text-sm'>{row.bank}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className=' text-xs md:text-sm' >{row.processingFees}</TableCell>
                                 </TableRow>
                             ))}
                         </TableBody>

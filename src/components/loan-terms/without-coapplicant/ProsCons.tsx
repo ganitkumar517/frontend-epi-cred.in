@@ -19,7 +19,7 @@ const ProsCons = () => {
                                 "Ideal for students with no financial backing",
                                 "No burden on parents or guardians",
                             ].map((text, index) => (
-                                <div key={index} className="flex items-center gap-4">
+                                <div key={index} className="flex items-start gap-4">
                                     <CheckCircleIcon className="text-[#288726] w-5 h-5" />
                                     <p className="md:text-sm text-xs">{text}</p>
                                 </div>
@@ -34,7 +34,7 @@ const ProsCons = () => {
                                 "Limited lender options",
                                 "Requires strong academic and career profile",
                             ].map((text, index) => (
-                                <div key={index} className="flex items-center gap-4">
+                                <div key={index} className="flex items-start gap-4">
                                     <CancelIcon className="text-[#950D0D] w-5 h-5" />
                                     <p className="md:text-sm text-xs">{text}</p>
                                 </div>

@@ -41,13 +41,13 @@ const Introduction = () => {
             {/* Interest Rate Breakdown Table */}
             <div className='flex flex-col justify-center items-center '>
                 <div className="overflow-auto w-full  max-w-[1280px]">
-                    <TableContainer component={Paper}>
+                    <TableContainer component={Paper} className='!rounded-none'>
                         <Table sx={{ minWidth: 650 }} aria-label="interest rate breakdown table">
                             <TableHead>
                                 <TableRow sx={{ backgroundColor: '#640075' }}>
                                     {['Study Abroad', 'Study in India', 'Remarks'].map(
                                         (header, index) => (
-                                            <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='w-1/3  !text-[12px] !sm:text-[14px]'>
+                                            <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='w-1/3text-xs md:text-sm'>
                                                 {header}
                                             </TableCell>
                                         )
@@ -60,9 +60,9 @@ const Introduction = () => {
                                         key={index}
                                         sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#F3E5F5' }} // Alternating row colors, light purple
                                     >
-                                        <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='  !text-[12px] !sm:text-[14px]'>{row.studyAbroad}</TableCell>
-                                        <TableCell sx={{ border: '1px solid black' }} className='  !text-[12px] !sm:text-[14px]'>{row.studyInIndia} </TableCell>
-                                        <TableCell sx={{ border: '1px solid black' }} className='  !text-[12px] !sm:text-[14px]'>{row.remarks} '</TableCell>
+                                        <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='text-xs md:text-sm'>{row.studyAbroad}</TableCell>
+                                        <TableCell sx={{ border: '1px solid black' }} className='text-xs md:text-sm'>{row.studyInIndia} </TableCell>
+                                        <TableCell sx={{ border: '1px solid black' }} className='text-xs md:text-sm'>{row.remarks} '</TableCell>
                                     </TableRow>
                                 ))}
                             </TableBody>

@@ -15,7 +15,7 @@ const TypesEducationLoan = () => {
                 <div className='flex mxs:flex-row flex-col gap-6 items-center md:w-[480px] border border-[#4479CE] h-full p-5 shadow-[0px_4px_32px_0px_#DEEAFF]'>
                     <Image src={Domestic} alt='' width={150} height={180} className='mxs:w-[150px] w-full h-[180px]' />
                     <div className='flex flex-col gap-8'>
-                        <p className='text-sm font-semibold'>Domestic Education Loan (India)</p>
+                        <h3 className=' md:text-base lg:text-xl text-sm font-semibold text-[#02347d]'>Domestic Education Loan (India)</h3>
                         <div className='flex flex-col gap-4'>
                             {[
                                 "For students pursuing studies within India.",
@@ -33,7 +33,7 @@ const TypesEducationLoan = () => {
                 <div className='flex mxs:flex-row flex-col gap-6 items-center md:w-[480px] border border-[#4479CE] h-full p-5 shadow-[0px_4px_32px_0px_#DEEAFF]'>
                     <Image src={International} alt='' width={150} height={180} className='mxs:w-[150px] w-full h-[180px]' />
                     <div className='flex flex-col gap-8'>
-                        <p className='text-sm font-semibold'>International Education Loan (Abroad) </p>
+                        <p className='md:text-base lg:text-xl text-sm font-semibold text-[#02347d]'>International Education Loan (Abroad) </p>
                         <div className='flex flex-col gap-4'>
                             {[
                                 "Study abroad in countries like the USA, Canada, Australia, Germany, etc. ",

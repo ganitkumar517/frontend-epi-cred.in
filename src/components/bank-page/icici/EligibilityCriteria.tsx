@@ -81,14 +81,14 @@ const EligibilityCriteria = () => {
             <p className=' text-justify  md:text-sm text-xs font-light'>
                 Before applying for an education loan with ICICI Bank both students and co-applicants need to verify whether they meet the following listed criteria.
             </p>
-            <div className="overflow-auto w-full  max-w-[780px] mx-auto">
-                <TableContainer component={Paper}>
+            <div className="overflow-auto w-full  max-w-[1280px] mx-auto">
+                <TableContainer component={Paper} className='!rounded-none'>
                     <Table aria-label="loan comparison table">
                         <TableHead>
                             <TableRow sx={{ backgroundColor: '#640075' }}>
                                 {['Student', 'Co-applicant'].map(
                                     (header, index) => (
-                                        <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='w-1/2'>
+                                        <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='w-1/2 text-xs md:text-sm'>
                                             {header}
                                         </TableCell>
                                     )
@@ -101,12 +101,12 @@ const EligibilityCriteria = () => {
                                     key={index}
                                     sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                                 >
-                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }}>{row.student}</TableCell>
+                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='text-xs md:text-sm'>{row.student}</TableCell>
                                     <TableCell sx={{ border: '1px solid black' }}>
                                         <ul className="pl-4">
                                             {Array.isArray(row.coApplicant) ? row.coApplicant.map((item: string, idx: number) => (
-                                                <li key={idx} className="text-sm">{item}</li>
-                                            )) : <li className="text-sm">{row.coApplicant}</li>}
+                                                <li key={idx} className="md:text-sm text-xs">{item}</li>
+                                            )) : <li className="md:text-sm text-xs">{row.coApplicant}</li>}
                                         </ul>
                                     </TableCell>
                                 </TableRow>
@@ -120,13 +120,13 @@ const EligibilityCriteria = () => {
                 <span className='text-gradient'> Criteria</span>
             </h2>
             <div className=" overflow-auto max-w-[1070px]  mx-auto   w-full">
-                <TableContainer component={Paper}>
+                <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ minWidth: 650 }} aria-label="loan comparison table">
                         <TableHead>
                             <TableRow sx={{ backgroundColor: '#640075' }}>
                                 {['Applicant Type', 'Eligibility Criteria'].map(
                                     (header, index) => (
-                                        <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='w-1/2'>
+                                        <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='w-1/2 text-xs md:text-sm'>
                                             {header}
                                         </TableCell>
                                     )
@@ -139,12 +139,12 @@ const EligibilityCriteria = () => {
                                     key={index}
                                     sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                                 >
-                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }}>{row.bank}</TableCell>
+                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='text-xs md:text-sm'>{row.bank}</TableCell>
                                     <TableCell sx={{ border: '1px solid black' }}>
                                         <ul className="pl-4">
                                             {Array.isArray(row.amount) ? row.amount.map((item: string, idx: number) => (
-                                                <li key={idx} className="text-sm">{item}</li>
-                                            )) : <li className="text-sm">{row.amount}</li>}
+                                                <li key={idx} className="text-xs md:text-sm">{item}</li>
+                                            )) : <li className="text-xs md:text-sm">{row.amount}</li>}
                                         </ul>
                                     </TableCell>
                                 </TableRow>

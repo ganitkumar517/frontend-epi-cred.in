@@ -36,7 +36,7 @@ const GovernmentSchemes = () => {
                             "Exam fees (like GRE, TOEFL)  ",
                             "Health and travel insurance  "
                         ].map((text, index) => (
-                            <div key={index} className="flex items-center gap-4">
+                            <div key={index} className="flex items-start gap-4">
                                 <CheckCircleIcon className="text-[#0066FF] w-5 h-5" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>

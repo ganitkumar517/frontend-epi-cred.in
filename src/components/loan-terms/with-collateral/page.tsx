@@ -44,7 +44,7 @@ const page = () => {
                     onButton1Click={() => router.push('/education-loan-eligibility-checker')}
                     onButton2Click={() => setIsDialogOpen(true)}
                 />
-                <div className='flex flex-col gap-12 mt-12'>
+                <div className='flex flex-col lg:gap-12 md:gap-6 gap-4 mt-12'>
                     <p className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4 '>Planning for higher education but worried about the high costs? You're not alone. Many students face this challenge—some abandon their dreams, while others use education loans to fund them. If you want to attend a prestigious institution or a prestigious college overseas, taking out an education loan might be your best bet. Having a thorough understanding of your alternatives is crucial, though. Collateralized education loans, sometimes referred to as secured education loans, are among the most dependable choices for students.</p>
                     <p className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4 '>An education loan with collateral—also called a secured education loan—is ideal for students needing high loan amounts at lower interest rates. If you require a higher amount of money at comparatively low interest rates, these loans are perfect. Easier for Indian students to pursue quality education without compromising their financial stability because the loans typically require the pledge of an asset, such as a property, a fixed deposit, or an insurance policy, as collateral. </p>
                     <div className='lg:px-20 md:px-10 px-4'>

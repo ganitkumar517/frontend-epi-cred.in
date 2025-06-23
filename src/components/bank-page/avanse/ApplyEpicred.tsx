@@ -33,11 +33,11 @@ const ApplyEpicred = () => {
     ];
 
     return (
-        <div className='flex flex-col justify-center items-center pt-16 px-4  py-10'>
+        <div className='flex flex-col justify-center items-center pt-16 px-4 md:px-10 lg:px-20  py-10'>
             <div className='md:text-xl lg:text-2xl text-base font-bold text-center'>
                 How to apply for an  <span className='text-gradient'> Avanse education loan via EpiCred</span></div>
             <div className='w-full'>
-                <div className='px-4 md:px-10 lg:px-20 text-start w-full'>
+                <div className=' text-start w-full'>
                     <p className='md:text-sm text-xs  text-justify  py-6'>
                         If you are looking for an education loan via Avanse you can apply online through EpiCred for a hassle-free experience.              </p>
 
@@ -62,7 +62,7 @@ const ApplyEpicred = () => {
                     </div>
                 ))}
             </div>
-            <div className='px-4 md:px-10 lg:px-20 text-start w-full'>
+            <div className='text-start w-full'>
                 <p className='md:text-sm text-xs  text-justify  py-6'>
                     With our partnered NBFC, Avanse you can make your academic dream a reality today and take the first step towards a financially secure future!
                 </p>

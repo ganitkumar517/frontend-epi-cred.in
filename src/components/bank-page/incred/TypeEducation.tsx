@@ -46,13 +46,13 @@ const TypeEducation = () => {
       </p>
       <p className=' py-2 md:text-sm text-xs text-start  font-light '>Let’s break down some basic features: </p>
       <div className="overflow-auto w-full   max-w-[1280px] py-3  mx-auto">
-        <TableContainer component={Paper}>
+        <TableContainer component={Paper} className='!rounded-none'>
           <Table sx={{ border: '1px solid black' }} >
             <TableHead>
               <TableRow sx={{ backgroundColor: '#640075' }}>
                 {['Type of Loan', 'Purpose', 'Moratorium Period', 'Loan Amount (INR)', 'Repayment Tenure'].map(
                   (header, index) => (
-                    <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className=' !text-[12px] !sm:text-[14px]'>
+                    <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className=' text-[12px] sm:text-[14px]'>
                       {header}
                     </TableCell>
                   )
@@ -65,11 +65,11 @@ const TypeEducation = () => {
                   key={index}
                   sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                 >
-                  <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className=' !text-[12px] !sm:text-[14px]'>{row.bank}</TableCell>
-                  <TableCell sx={{ border: '1px solid black' }} className=' !text-[12px] !sm:text-[14px]'>{row.amount}</TableCell>
-                  <TableCell sx={{ border: '1px solid black' }} className=' !text-[12px] !sm:text-[14px]'>{row.rate}</TableCell>
-                  <TableCell sx={{ border: '1px solid black' }} className=' !text-[12px] !sm:text-[14px]'>{row.tenure}</TableCell>
-                  <TableCell sx={{ border: '1px solid black' }} className=' !text-[12px] !sm:text-[14px]'>{row.collateral}</TableCell>
+                  <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='text-[12px] sm:text-[14px]'>{row.bank}</TableCell>
+                  <TableCell sx={{ border: '1px solid black' }} className='text-[12px] sm:text-[14px]'>{row.amount}</TableCell>
+                  <TableCell sx={{ border: '1px solid black' }} className='text-[12px] sm:text-[14px]'>{row.rate}</TableCell>
+                  <TableCell sx={{ border: '1px solid black' }} className='text-[12px] sm:text-[14px]'>{row.tenure}</TableCell>
+                  <TableCell sx={{ border: '1px solid black' }} className='text-[12px] sm:text-[14px]'>{row.collateral}</TableCell>
                 </TableRow>
               ))}
             </TableBody>

@@ -27,20 +27,20 @@ const RepaymentTerms = () => {
   ];
 
   return (
-    <div className='mt-16 px-4'>
+    <div className='mt-16 lg:px-20 md:px-10 px-4'>
       <h2 className='lg:text-2xl md:text-xl text-base font-bold text-center'>
         <span className='text-gradient'>Avanse Education Loan</span> Repayment Terms
       </h2>
 
-      <div className="flex flex-col gap-6  lg:px-20 md:px-10 px-4">
+      <div className="flex flex-col gap-6  ">
         <p className='md:text-sm  text-xs font-light py-6'>Avanse’s student-centric loans offer two repayment tenures. Students can choose from either one depending on their financial needs.</p>
         <div className='flex flex-col md:flex-row md:gap-10 gap-5'>
-          <div className='flex gap-2 md:text-base text-sm'>
-            <SendIcon className='w-5 h-5 text-[#1F3F77]' />
+          <div className='flex gap-4 md:text-base text-sm'>
+            <SendIcon className='md:w-5 md:h-5 w-4 h-4 text-[#1F3F77]' />
             <p className='md:text-sm text-xs'><strong className='font-bold'>Minimum Tenure: </strong>12 Months</p>
           </div>
-          <div className='flex gap-2 md:text-sm text-xs'>
-            <SendIcon className='w-5 h-5 text-[#1F3F77]' />
+          <div className='flex gap-4 md:text-sm text-xs'>
+            <SendIcon className='md:w-5 md:h-5 w-4 h-4 text-[#1F3F77]' />
             <p ><strong className='font-bold'>Maximum Tenure: </strong>15 Years</p>
           </div>
         </div>
@@ -48,9 +48,9 @@ const RepaymentTerms = () => {
         <p className='md:text-sm text-xs font-light my-2'>Now that you know about the repayment tenure let’s look at the various repayment options offered by Avanse:</p>
         {loanTypes.map((item, index) => (
           <div key={index} className="flex items-start gap-4">
-            <SendIcon className="text-[#1F3F77] mt-1 w-5 h-5" />
+            <SendIcon className="text-[#1F3F77] mt-1 md:w-5 md:h-5 w-4 h-4" />
             <div>
-              <p className="md:text-base  text-sm font-bold">{item.title}</p>
+              <h3 className="md:text-base  text-sm font-bold text-[#02347d]">{item.title}</h3>
               <p className="md:text-sm text-xs text-[#555] mt-1">{item.description}</p>
             </div>
           </div>

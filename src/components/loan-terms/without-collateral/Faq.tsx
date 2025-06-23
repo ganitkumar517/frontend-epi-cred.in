@@ -32,17 +32,17 @@ const faqWithoutCollateral = [
     {
         question: "Are there any hidden charges by EpiCred?",
         answer:
-            "No. EpiCred services are free of charge. You don’t pay any processing or consulting fees.",
+            <><span className='font-bold'>No</span>. EpiCred services are free of charge. You don’t pay any processing or consulting fees.</>,
     },
     {
         question: "Is it difficult to get a non-collateral loan?",
         answer:
-            "No, if you meet the lender’s academic, financial, and institutional criteria. Using a platform like EpiCred improves your chances significantly.  ",
+            <><span className='font-bold'>No</span>, if you meet the lender’s academic, financial, and institutional criteria. Using a platform like EpiCred improves your chances significantly.  </>,
     },
     {
         question: "Can I repay my education loan early after getting a job?  ",
         answer:
-            "Yes. Most banks/lenders provide you with this option to prepay or part-payment without any penalty. But always read the terms and conditions before acknowledging. ",
+            <><span className='font-bold'>Yes</span>. Most banks/lenders provide you with this option to prepay or part-payment without any penalty. But always read the terms and conditions before acknowledging. </>,
     },
 
 ];

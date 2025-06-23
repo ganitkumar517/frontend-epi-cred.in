@@ -58,13 +58,13 @@ const MoratoriumPeriod = () => {
             </div>
             <p className='md:text-sm text-xs font-semibold '>Duration of Moratorium Period by Lender Type  </p>
             <div className="overflow-auto w-full ">
-                <TableContainer component={Paper}>
+                <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ minWidth: 650, border: '1px solid black' }}>
                         <TableHead>
                             <TableRow sx={{ backgroundColor: '#640075' }}>
-                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/3 !text-xs !md:text-sm'>Lender Type </TableCell>
-                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/3  !text-xs !md:text-sm'>Moratorium Duration </TableCell>
-                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/3  !text-xs !md:text-sm'>Repayment During Moratorium </TableCell>
+                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/3 text-xs md:text-sm'>Lender Type </TableCell>
+                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/3  text-xs md:text-sm'>Moratorium Duration </TableCell>
+                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/3  text-xs md:text-sm'>Repayment During Moratorium </TableCell>
                             </TableRow>
                         </TableHead>
                         <TableBody>
@@ -73,9 +73,9 @@ const MoratoriumPeriod = () => {
                                     key={row.bank}
                                     sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                                 >
-                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className=' !text-xs !md:text-sm'>{row.bank}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }} className=' !text-xs !md:text-sm'>{row.interestRate}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }} className=' !text-xs !md:text-sm'>{row.processingFees}</TableCell>
+                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className=' text-xs md:text-sm'>{row.bank}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className=' text-xs md:text-sm'>{row.interestRate}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className=' text-xs md:text-sm'>{row.processingFees}</TableCell>
                                 </TableRow>
                             ))}
                         </TableBody>

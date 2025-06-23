@@ -9,14 +9,14 @@ const AdditionalDocuments = () => {
             </h2>
             <div className='grid md:grid-cols-3 gap-5  '>
                 <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl md:p-6 p-3 '>
-                    <p className='font-semibold pb-2'>Mumbai/Pune: </p>
+                    <h3 className='lg:text-xl md:text-base text-sm font-semibold pb-2 text-[#02347d]'>Mumbai/Pune: </h3>
                     <div className="grid grid-cols-1  gap-4">
                         {[
                             <p>NA order </p>,
                             <p>Share certificate  </p>,
                             <p>CIDCO/MHADA transfer letter  </p>,
                         ].map((text, index) => (
-                            <div key={index} className="flex items-center gap-4">
+                            <div key={index} className="flex items-start gap-4">
                                 <CheckCircleIcon className="text-[#0066FF] w-5 h-5" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>
@@ -24,13 +24,13 @@ const AdditionalDocuments = () => {
                     </div>
                 </div>
                 <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl md:p-6 p-3  '>
-                    <p className='font-semibold pb-2'>Hyderabad: </p>
+                    <h3 className='lg:text-xl md:text-base text-sm font-semibold pb-2 text-[#02347d]'>Hyderabad: </h3>
                     <div className="grid grid-cols-1  gap-4">
                         {[
                             "7/12 extract ",
                             "Encumbrance certificate ",
                         ].map((text, index) => (
-                            <div key={index} className="flex items-center gap-4">
+                            <div key={index} className="flex items-start gap-4">
                                 <CheckCircleIcon className="text-[#0066FF] w-5 h-5" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>
@@ -38,14 +38,14 @@ const AdditionalDocuments = () => {
                     </div>
                 </div>
                 <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl md:p-6 p-3  '>
-                    <p className='font-semibold pb-2'>Bengaluru: </p>
+                    <h3 className='lg:text-xl md:text-base text-sm font-semibold pb-2 text-[#02347d]'>Bengaluru: </h3>
                     <div className="grid grid-cols-1  gap-4">
                         {[
                             "RTC  ",
                             "Conversion order ",
                             "Khata certificate "
                         ].map((text, index) => (
-                            <div key={index} className="flex items-center gap-4">
+                            <div key={index} className="flex items-start gap-4">
                                 <CheckCircleIcon className="text-[#0066FF] w-5 h-5" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>

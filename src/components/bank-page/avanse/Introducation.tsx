@@ -53,14 +53,14 @@ const Introducation = () => {
             <p>Overseas Education loan offered by Avanse typically covers over 2000+ universities and colleges, as well as more than 27,000 pre-approved courses across 50+ countries. Students do not need to wait for months for approval and disbursement of funds anymore. With Avanse’s easy and efficient loan application process students can focus on their academic journey leaving behind any financial stress.</p>
             <p>Whether you are looking to pursue professional courses, vocational training, or higher education, Avanse ensures that students can secure the financial support necessary to make their dreams a reality. Read this article to get a comprehensive understanding of education loans by Avanse.</p>
 
-            <div className=" overflow-auto  w-full max-w-[758px] mx-auto  mt-10">
+            <div className=" overflow-auto  w-full max-w-[1280px] mx-auto  mt-10">
                 <TableContainer component={Paper}>
                     <Table aria-label="loan comparison table">
                         <TableHead>
                             <TableRow sx={{ backgroundColor: '#640075' }}>
                                 {['Features', 'Detail'].map(
                                     (header, index) => (
-                                        <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='w-1/2'>
+                                        <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/2  !text-[12px] !sm:text-[14px]'>
                                             {header}
                                         </TableCell>
                                     )
@@ -73,8 +73,8 @@ const Introducation = () => {
                                     key={index}
                                     sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                                 >
-                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }}>{row.bank}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }}>{row.amount}</TableCell>
+                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='!text-[12px] !sm:text-[14px]'>{row.bank}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className='!text-[12px] !sm:text-[14px]'>{row.amount}</TableCell>
                                 </TableRow>
                             ))}
                         </TableBody>

@@ -15,7 +15,7 @@ const Documentation = () => {
         <p className='md:text-sm text-xs font-light py-6'>You will need to submit a set of documents when applying for InCred Finance education loan. Here is the complete list:  </p>
 
         <div className="grid grid-cols-1   gap-3 rounded-lg border-l-4 border-[#07007D] p-4" style={{ background: 'linear-gradient(90deg, #EDF4FF 0%, #F7FAFF 100%)' }}>
-          <p className='md:text-sm text-xs font-normal'>Documents from the Applicant (Student) </p>
+          <p className='md:text-sm text-xs font-semibold'>Documents from the Applicant (Student) </p>
           {[
             "Address proof",
             "Admission letter or offer letter from the institution ",
@@ -31,7 +31,7 @@ const Documentation = () => {
           ))}
         </div>
         <div className="grid grid-cols-1   gap-3 rounded-lg border-l-4 border-[#07007D] p-4" style={{ background: 'linear-gradient(90deg, #EDF4FF 0%, #F7FAFF 100%)' }}>
-          <p className='md:text-sm text-xs font-normal'>Documents from the Co-applicant (Parent/Guardian)</p>
+          <p className='md:text-sm text-xs font-semibold'>Documents from the Co-applicant (Parent/Guardian)</p>
           {[
             "Income proof (latest salary slips or IT returns)",
             "Identity and address proof",
@@ -45,7 +45,7 @@ const Documentation = () => {
           ))}
         </div>
         <div className="grid grid-cols-1   gap-3 rounded-lg border-l-4 border-[#07007D] p-4" style={{ background: 'linear-gradient(90deg, #EDF4FF 0%, #F7FAFF 100%)' }}>
-          <p className='md:text-sm text-xs font-normal'>Collateral Documents (only if it’s a secured loan) </p>
+          <p className='md:text-sm text-xs font-semibold'>Collateral Documents (only if it’s a secured loan) </p>
           {[
             "Property valuation report (by approved valuer)",
             "Title deed",

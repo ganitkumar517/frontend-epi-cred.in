@@ -73,7 +73,7 @@ const ChooseEpicred = () => {
                             <TableRow sx={{ backgroundColor: '#640075' }}>
                                 {['Lender', 'Maximum Loan Amount', 'Interest Rate (Approx.)', 'Repayment Tenure', 'Special Features'].map(
                                     (header, index) => (
-                                        <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }}>
+                                        <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='!text-xs !md:text-sm'>
                                             {header}
                                         </TableCell>
                                     )
@@ -86,11 +86,11 @@ const ChooseEpicred = () => {
                                     key={index}
                                     sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                                 >
-                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }}>{row.bank}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }}>{row.amount}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }}>{row.rate}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }}>{row.tenure}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }}>{row.collateral}</TableCell>
+                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='!text-xs !md:text-sm'>{row.bank}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className='!text-xs !md:text-sm'>{row.amount}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className='!text-xs !md:text-sm'>{row.rate}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className='!text-xs !md:text-sm'>{row.tenure}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className='!text-xs !md:text-sm'>{row.collateral}</TableCell>
                                 </TableRow>
                             ))}
                         </TableBody>

@@ -37,11 +37,11 @@ const RepaymentTerms = () => {
         <div className='flex flex-col md:flex-row md:gap-10 gap-5'>
           <div className='flex gap-2 md:text-base text-sm'>
             <SendIcon className='w-5 h-5 text-[#1F3F77]' />
-            <p className='md:text-sm text-xs'><strong>Minimum Tenure: </strong>12 Months</p>
+            <p className='md:text-sm text-xs'><strong className='font-bold'>Minimum Tenure: </strong>12 Months</p>
           </div>
           <div className='flex gap-2 md:text-sm text-xs'>
             <SendIcon className='w-5 h-5 text-[#1F3F77]' />
-            <p><strong>Maximum Tenure: </strong>15 Years</p>
+            <p ><strong className='font-bold'>Maximum Tenure: </strong>15 Years</p>
           </div>
         </div>
         <p className='md:text-sm text-xs font-light'>Students can also benefit from a grace period of 6 months from the day they finish their studies or 3 months from the first day of their employment.</p>
@@ -50,7 +50,7 @@ const RepaymentTerms = () => {
           <div key={index} className="flex items-start gap-4">
             <SendIcon className="text-[#1F3F77] mt-1 w-5 h-5" />
             <div>
-              <p className="md:text-base  text-sm font-medium">{item.title}</p>
+              <p className="md:text-base  text-sm font-bold">{item.title}</p>
               <p className="md:text-sm text-xs text-[#555] mt-1">{item.description}</p>
             </div>
           </div>

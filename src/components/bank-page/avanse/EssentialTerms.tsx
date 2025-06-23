@@ -63,13 +63,13 @@ const rows = [
 
 const EssentialTerms = () => {
   return (
-    <div className='px-4'>
+    <div className='px-4 lg:px-20 md:px-10'>
       <div>
         <h2 className='md:text-xl lg:text-2xl text-base  font-bold text-center mt-16'> Essential Documents Required for   <span className='text-gradient'>Applying for Education Loan with Avanse</span> </h2>
-        <p className='md:text-sm text-xs  text-justify px-4 md:px-10 lg:px-20 py-6'>The following list of documents needs to be submitted for securing an Avanse education loan</p>
+        <p className='md:text-sm text-xs  text-justify  py-6'>The following list of documents needs to be submitted for securing an Avanse education loan</p>
       </div>
       <h3 className='md:text-xl lg:text-2xl text-base  py-4 font-bold text-center mt-6'> Applicants   <span className='text-gradient'>Documents</span> </h3>
-      <div className="overflow-auto w-full max-w-[1074px] px-4 lg:px-20 mt-6 mx-auto">
+      <div className="overflow-auto w-full max-w-[1280px]   mt-6 mx-auto">
 
         <TableContainer component={Paper}>
           <Table sx={{ minWidth: 750 }}>
@@ -82,7 +82,9 @@ const EssentialTerms = () => {
                       color: '#fff',
                       fontWeight: 'bold',
                       border: '1px solid #000000',
+                      textAlign: 'center'
                     }}
+                    className=' !text-[12px] !sm:text-[14px]'
                   >
                     {title}
                   </TableCell>
@@ -98,10 +100,10 @@ const EssentialTerms = () => {
                     height: 64,
                   }}
                 >
-                  <TableCell sx={{ border: '1px solid #000000', width: '20%' }}>
+                  <TableCell sx={{ border: '1px solid #000000', width: '20%' }} className=' !text-[12px] !sm:text-[14px]'>
                     <strong>{row.type}</strong>
                   </TableCell>
-                  <TableCell sx={{ border: '1px solid #000000', width: '40%' }}>
+                  <TableCell sx={{ border: '1px solid #000000', width: '40%' }} className=' !text-[12px] !sm:text-[14px]'>
                     <ul style={{ paddingLeft: '1rem', margin: 0 }}>
                       {row.applicant.map((item, i) => (
                         <li key={i}>{item}</li>

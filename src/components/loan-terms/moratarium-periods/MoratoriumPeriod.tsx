@@ -51,7 +51,7 @@ const MoratoriumPeriod = () => {
                     <p><strong className='text-blue-400'>Partial Moratorium Period:</strong> In this period, students are not required to repay the principal amount but have to pay the partial simple interest or simple interest. It depends on the lender. </p>
                 ].map((text, index) => (
                     <div key={index} className="flex items-start justify-start gap-4">
-                        <SendIcon className="text-[#1F3F77] mt-0.5 w-5 h-5" />
+                        <SendIcon className="text-[#1F3F77] w-5 h-5" />
                         <p className="md:text-sm text-xs">{text}</p>
                     </div>
                 ))}
@@ -62,9 +62,9 @@ const MoratoriumPeriod = () => {
                     <Table sx={{ minWidth: 650, border: '1px solid black' }}>
                         <TableHead>
                             <TableRow sx={{ backgroundColor: '#640075' }}>
-                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black' }} className='w-1/3'>Lender Type </TableCell>
-                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black' }} className='w-1/3'>Moratorium Duration </TableCell>
-                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black' }} className='w-1/3'>Repayment During Moratorium </TableCell>
+                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/3 !text-xs !md:text-sm'>Lender Type </TableCell>
+                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/3  !text-xs !md:text-sm'>Moratorium Duration </TableCell>
+                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/3  !text-xs !md:text-sm'>Repayment During Moratorium </TableCell>
                             </TableRow>
                         </TableHead>
                         <TableBody>
@@ -73,9 +73,9 @@ const MoratoriumPeriod = () => {
                                     key={row.bank}
                                     sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                                 >
-                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }}>{row.bank}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }}>{row.interestRate}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }} >{row.processingFees}</TableCell>
+                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className=' !text-xs !md:text-sm'>{row.bank}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className=' !text-xs !md:text-sm'>{row.interestRate}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className=' !text-xs !md:text-sm'>{row.processingFees}</TableCell>
                                 </TableRow>
                             ))}
                         </TableBody>

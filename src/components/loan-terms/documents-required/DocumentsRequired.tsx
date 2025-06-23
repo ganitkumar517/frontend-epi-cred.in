@@ -20,7 +20,7 @@ const DocumentsRequired = () => {
                         "A duly filled in and signed loan application form.",
                     ].map((text, index) => (
                         <div key={index} className="flex items-center gap-4">
-                            <CheckCircleIcon className="text-[#0066FF] mt-1" />
+                            <CheckCircleIcon className="text-[#0066FF]   w-5 h-5" />
                             <p className="md:text-sm text-xs">{text}</p>
                         </div>
                     ))}
@@ -44,7 +44,7 @@ const DocumentsRequired = () => {
                         "Form A2 (for remittance of funds in foreign exchange)."
                     ].map((text, index) => (
                         <div key={index} className="flex items-center gap-4">
-                            <CheckCircleIcon className="text-[#0066FF] mt-1" />
+                            <CheckCircleIcon className="text-[#0066FF]   w-5 h-5" />
                             <p className="md:text-sm text-xs">{text}</p>
                         </div>
                     ))}
@@ -89,7 +89,7 @@ const DocumentsRequired = () => {
                         <p><strong>Academic performance:   </strong> Minimum 50% in the qualifying examination is mostly required.</p>,
                     ].map((text, index) => (
                         <div key={index} className="flex items-center gap-4">
-                            <CheckCircleIcon className="text-[#0066FF] mt-1" />
+                            <CheckCircleIcon className="text-[#0066FF]   w-5 h-5" />
                             <p className="md:text-sm text-xs">{text}</p>
                         </div>
                     ))}
@@ -114,7 +114,7 @@ const DocumentsRequired = () => {
                             "Updated fee structures if there are changes. ",
                         ].map((text, index) => (
                             <div key={index} className="flex items-center gap-4">
-                                <CheckCircleIcon className="text-[#0066FF] mt-1" />
+                                <CheckCircleIcon className="text-[#0066FF]  w-5 h-5" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>
                         ))}
@@ -124,12 +124,12 @@ const DocumentsRequired = () => {
 
             <p className='py-6 md:text-sm text-xs font-light'>Let’s be honest, getting into college is no small task. There’s just so much happening—so many forms, confusing deadlines, and then the biggest stress of all: figuring out how to afford everything. It’s honestly a lot. And when do you throw in education loans? It gets even more overwhelming. There’s paperwork, bank visits, and a lot of things no one explains properly. One thing that helps? Getting your documents sorted early. It might seem like a bit of a headache in the beginning, but trust me, getting all your documents ready early makes life so much easier. You will save yourself from all that education loan stress and those annoying back-and-forth calls with the bank.</p>
             <div className=' mt-6'>
-                <div className=' flex flex-col lg:flex-row justify-between items-center gap-6 lg:gap-0 px-4 md:px-16 bg-[#02347D] text-white rounded-3xl py-8 md:py-10'>
-                    <p className='md:text-sm text-xs font-light  max-w-full md:max-w-[600px] text-center md:text-left'>
+                <div className=' flex flex-col lg:flex-row justify-between items-center gap-6 lg:gap-0 px-4 xl:px-16 bg-[#02347D] text-white rounded-3xl py-8 md:py-10'>
+                    <p className='md:text-sm text-xs font-light  max-w-full md:max-w-[600px] text-justify md:text-left'>
                         If you’re ever confused or not sure what to do, just ask someone for help. You can always call or text an EpiCred advisor or counselor—they’re there to guide you. EpiCred has helped thousands of students get advice on education loans and studying abroad. Whether you talk to someone directly or just get the information you need, it’s a great place to start your journey.
                     </p>
 
-                    <button className='bg-white text-black w-full text-xs md:text-sm md:w-auto py-2 px-10 rounded-lg'>
+                    <button className='bg-white text-black w-full text-xs md:text-sm md:w-auto py-2 px-10  rounded-lg'>
                         <p
                             className='font-bold text-center text-gradient '
 

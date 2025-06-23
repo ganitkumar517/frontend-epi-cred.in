@@ -44,7 +44,7 @@ const LoanTermBanner: React.FC<LoanTermBannerProps> = ({
                     <div className='flex items-center xs:gap-1.5 gap-1 ' >
                         <HomeOutlinedIcon className="text-[#DA00FF] cursor-pointer" onClick={() => router.push('/')} />
                         <span className="text-[#02347D]">{'>'}</span>
-                        <span className="text-[#02347D] lg:text-base md:text-sm text-xs cursor-pointer hover:underline" onClick={() => router.push('/education-loan')}>Student Loan</span>
+                        <span className="text-[#02347D] lg:text-base md:text-sm text-xs cursor-pointer hover:underline whitespace-nowrap" onClick={() => router.push('/education-loan')}>Student Loan</span>
                         <span className="text-[#02347D]">{'>'}</span>
                         <span className="text-[#02347D] lg:text-base md:text-sm text-xs max-w-[200px] truncate">{title}</span>
                     </div>

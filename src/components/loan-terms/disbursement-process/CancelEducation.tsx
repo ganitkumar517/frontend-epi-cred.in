@@ -20,7 +20,7 @@ const CancelEducation = () => {
                             <p>If the institute you were going to study at closes its operations due to any unforeseen circumstances </p>,
                         ].map((text, index) => (
                             <div key={index} className="flex items-center gap-4">
-                                <CheckCircleIcon className="text-[#0066FF] mt-1" />
+                                <CheckCircleIcon className="text-[#0066FF] w-5 h-5" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>
                         ))}
@@ -36,7 +36,7 @@ const CancelEducation = () => {
                             "Since most lenders send the funds directly to the university, cancellation may require coordination between the lender and the institution.",
                         ].map((text, index) => (
                             <div key={index} className="flex items-center gap-4">
-                                <CheckCircleIcon className="text-[#0066FF] mt-1" />
+                                <CheckCircleIcon className="text-[#0066FF] w-5 h-5" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>
                         ))}

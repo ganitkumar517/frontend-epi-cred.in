@@ -55,7 +55,7 @@ const TopOffers = () => {
             <p className="md:text-sm text-xs  font-light">
                 Here are the main features of Prodigy Finance’s education loan:
             </p>
-            <div className=" overflow-auto max-w-[1070px] mx-auto  w-full">
+            <div className=" overflow-auto max-w-[1280px] mx-auto  w-full">
                 <TableContainer component={Paper}>
                     <Table sx={{ minWidth: 650 }} aria-label="loan comparison table">
                         <TableHead>
@@ -69,8 +69,9 @@ const TopOffers = () => {
                                             color: "#fff",
                                             fontWeight: "bold",
                                             border: "1px solid black",
+                                            textAlign: 'center'
                                         }}
-                                        className="w-1/3"
+                                        className="w-1/3  !text-xs !md:text-sm"
                                     >
                                         {header}
                                     </TableCell>
@@ -87,10 +88,11 @@ const TopOffers = () => {
                                 >
                                     <TableCell
                                         sx={{ fontWeight: "bold", border: "1px solid black" }}
+                                        className=" !text-xs !md:text-sm"
                                     >
                                         {row.bank}
                                     </TableCell>
-                                    <TableCell sx={{ border: "1px solid black" }}>
+                                    <TableCell sx={{ border: "1px solid black" }} className=" !text-xs !md:text-sm">
                                         {row.amount}
                                     </TableCell>
                                 </TableRow>
@@ -100,8 +102,8 @@ const TopOffers = () => {
                 </TableContainer>
             </div>
             <div className=' mt-6'>
-                <div className=' flex flex-col lg:flex-row justify-between items-center gap-6 lg:gap-0 px-4 md:px-16 bg-[#02347D] text-white rounded-3xl py-8 md:py-10'>
-                    <p className='md:text-sm text-xs font-light  max-w-full md:max-w-[600px] text-center md:text-left'>
+                <div className=' flex flex-col lg:flex-row justify-between items-center gap-6 lg:gap-0 px-4 xl:px-16 bg-[#02347D] text-white rounded-3xl py-8 md:py-10'>
+                    <p className='md:text-sm text-xs font-light  max-w-full md:max-w-[600px] text-justify md:text-left'>
                         If you’re ever confused or not sure what to do, just ask someone for help. You can always call or text an EpiCred advisor or counselor—they’re there to guide you. EpiCred has helped thousands of students get advice on education loans and studying abroad. Whether you talk to someone directly or just get the information you need, it’s a great place to start your journey.
                     </p>
 

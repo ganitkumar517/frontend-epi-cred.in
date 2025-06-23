@@ -17,7 +17,7 @@ const Types = () => {
                             <p>Evaluated by a bank-approved property assessor. </p>,
                         ].map((text, index) => (
                             <div key={index} className="flex items-center gap-4">
-                                <CheckCircleIcon className="text-[#0066FF] mt-1" />
+                                <CheckCircleIcon className="text-[#0066FF] w-5 h-5" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>
                         ))}
@@ -32,7 +32,7 @@ const Types = () => {
                             "Government bonds or NSC certificates ",
                         ].map((text, index) => (
                             <div key={index} className="flex items-center gap-4">
-                                <CheckCircleIcon className="text-[#0066FF] mt-1" />
+                                <CheckCircleIcon className="text-[#0066FF] w-5 h-5" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>
                         ))}
@@ -45,7 +45,7 @@ const Types = () => {
                             "Assets pledged by a relative or friend on your behalf (with original documents) ",
                         ].map((text, index) => (
                             <div key={index} className="flex items-center gap-4">
-                                <CheckCircleIcon className="text-[#0066FF] mt-1" />
+                                <CheckCircleIcon className="text-[#0066FF] w-5 h-5" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>
                         ))}

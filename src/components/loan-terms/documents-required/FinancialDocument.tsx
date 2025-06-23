@@ -18,7 +18,7 @@ const FinancialDocuments = () => {
                             "Bank statements for the last 6 months.",
                         ].map((text, index) => (
                             <div key={index} className="flex items-center gap-4">
-                                <CheckCircleIcon className="text-[#0066FF] mt-1" />
+                                <CheckCircleIcon className="text-[#0066FF]   w-5 h-5" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>
                         ))}
@@ -33,7 +33,7 @@ const FinancialDocuments = () => {
                             "Business proof (e.g., registration certificates).",
                         ].map((text, index) => (
                             <div key={index} className="flex items-center gap-4">
-                                <CheckCircleIcon className="text-[#0066FF] mt-1" />
+                                <CheckCircleIcon className="text-[#0066FF]   w-5 h-5" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>
                         ))}
@@ -48,7 +48,7 @@ const FinancialDocuments = () => {
                             "Consent letter to act as co-applicant or guarantor."
                         ].map((text, index) => (
                             <div key={index} className="flex items-center gap-4">
-                                <CheckCircleIcon className="text-[#0066FF] mt-1" />
+                                <CheckCircleIcon className="text-[#0066FF]   w-5 h-5" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>
                         ))}

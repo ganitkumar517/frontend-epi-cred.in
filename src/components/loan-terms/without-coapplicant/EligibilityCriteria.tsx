@@ -20,7 +20,7 @@ const EligibilityCriteria = () => {
                             <p><strong>Creditworthiness of the Student (If Applicable:</strong>  In some cases, students with a credit history (part-time work, credit cards, etc.) may be evaluated based on their own credit score.  </p>,
                         ].map((text, index) => (
                             <div key={index} className="flex items-center gap-4">
-                                <CheckCircleIcon className="text-[#0066FF] mt-1" />
+                                <CheckCircleIcon className="text-[#0066FF] w-5 h-5" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>
                         ))}

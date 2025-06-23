@@ -17,7 +17,7 @@ const Features = () => {
                             <p>Longer repayment period </p>,
                         ].map((text, index) => (
                             <div key={index} className="flex items-center gap-4">
-                                <SendIcon className="text-[#0066FF] mt-1" />
+                                <SendIcon className="text-[#0066FF] w-5 h-5" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>
                         ))}
@@ -31,7 +31,7 @@ const Features = () => {
                             "Tax benefits under Section 80E  ",
                         ].map((text, index) => (
                             <div key={index} className="flex items-center gap-4">
-                                <SendIcon className="text-[#0066FF] mt-1" />
+                                <SendIcon className="text-[#0066FF] w-5 h-5" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>
                         ))}
@@ -50,7 +50,7 @@ const Features = () => {
                             <p>Good academic record and test scores (GRE, IELTS, etc.) </p>,
                         ].map((text, index) => (
                             <div key={index} className="flex items-center gap-4">
-                                <SendIcon className="text-[#0066FF] mt-1" />
+                                <SendIcon className="text-[#0066FF] w-5 h-5" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>
                         ))}
@@ -63,7 +63,7 @@ const Features = () => {
                             "Decent CIBIL score (for student or co-applicant) ",
                         ].map((text, index) => (
                             <div key={index} className="flex items-center gap-4">
-                                <SendIcon className="text-[#0066FF] mt-1" />
+                                <SendIcon className="text-[#0066FF] w-5 h-5" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>
                         ))}

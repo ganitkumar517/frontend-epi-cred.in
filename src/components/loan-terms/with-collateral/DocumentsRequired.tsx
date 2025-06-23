@@ -29,7 +29,7 @@ const DocumentsRequired = () => {
                         </p>,
                     ].map((text, index) => (
                         <div key={index} className="flex items-start md:gap-4 gap-2">
-                            <CheckCircleIcon className="text-[#0066FF]" />
+                            <CheckCircleIcon className="text-[#0066FF] w-5 h-5" />
                             <p className="md:text-sm text-xs">{text}</p>
                         </div>
                     ))}

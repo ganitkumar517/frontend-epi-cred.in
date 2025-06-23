@@ -21,7 +21,7 @@ const KeyFactors = () => {
                                 "Partner Lenders or Collateral (if applicable)"
                             ].map((text, index) => (
                                 <div key={index} className="flex items-center gap-4">
-                                    <CheckCircleIcon className="text-[#0066FF] mt-1" />
+                                    <CheckCircleIcon className="text-[#0066FF] w-5 h-5" />
                                     <p className="md:text-sm text-xs">{text}</p>
                                 </div>
                             ))}
@@ -29,8 +29,8 @@ const KeyFactors = () => {
                     </div>
                 </div>
                 <div className=' mt-6'>
-                    <div className=' flex flex-col lg:flex-row justify-between items-center gap-6 lg:gap-0 px-4 md:px-16 bg-[#02347D] text-white rounded-3xl py-8 md:py-10'>
-                        <p className='md:text-sm text-xs font-light  max-w-full md:max-w-[600px] text-center md:text-left'>
+                    <div className=' flex flex-col lg:flex-row justify-between items-center gap-6 lg:gap-0 px-4 xl:px-16 bg-[#02347D] text-white rounded-3xl py-8 md:py-10'>
+                        <p className='md:text-sm text-xs font-light  max-w-full md:max-w-[600px] text-justify md:text-left'>
                             If you’re ever confused or not sure what to do, just ask someone for help. You can always call or text an EpiCred advisor or counselor—they’re there to guide you. EpiCred has helped thousands of students get advice on education loans and studying abroad. Whether you talk to someone directly or just get the information you need, it’s a great place to start your journey.
                         </p>
 

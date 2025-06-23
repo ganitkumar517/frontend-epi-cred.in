@@ -46,7 +46,10 @@ const page = () => {
         <EssentialTerms />
         <CoapplicantDoc />
         <CalculateEmi />
-        <ToolService />
+        <div className='md:px-10'>
+          <ToolService />
+        </div>
+
 
         <RepaymentTerms />
         <ApplyEpicred />

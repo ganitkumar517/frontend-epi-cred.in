@@ -22,7 +22,7 @@ const GeneralDocuments = () => {
                             <p><strong>Passport-Sized Photographs: </strong> Recent colored photographs of both applicant and co-applicant.</p>,
                         ].map((text, index) => (
                             <div key={index} className="flex items-center gap-4">
-                                <CheckCircleIcon className="text-[#0066FF] mt-1" />
+                                <CheckCircleIcon className="text-[#0066FF]   w-5 h-5" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>
                         ))}
@@ -39,7 +39,7 @@ const GeneralDocuments = () => {
                             "Detailed fee structure provided by the institution, generally these are the documents required for education loan in SBI or any other bank."
                         ].map((text, index) => (
                             <div key={index} className="flex items-center gap-4">
-                                <CheckCircleIcon className="text-[#0066FF] mt-1" />
+                                <CheckCircleIcon className="text-[#0066FF]  w-5 h-5" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>
                         ))}
@@ -54,7 +54,7 @@ const GeneralDocuments = () => {
                             <p><strong>Income Proof: </strong> Latest 6 months bank statement, salary slip of salaried individual, Income tax returns last 2 years, and additional documents may be required, depending on the bank’s policies.</p>,
                         ].map((text, index) => (
                             <div key={index} className="flex items-center gap-4">
-                                <CheckCircleIcon className="text-[#0066FF] mt-1" />
+                                <CheckCircleIcon className="text-[#0066FF]   w-5 h-5" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>
                         ))}

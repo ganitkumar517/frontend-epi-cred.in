@@ -17,7 +17,7 @@ const DifferentTypes = () => {
                             <p> In this case, the education loan is split into little bits. You receive the money in bits as you fulfill specific requirements. In education loans, these requirements may be passing each semester, reaching a specific grade point average, or passing a specific number of courses.</p>,
                         ].map((text, index) => (
                             <div key={index} className="flex items-start gap-4">
-                                <CheckCircleIcon className="text-[#0066FF] " />
+                                <CheckCircleIcon className="text-[#0066FF] w-5 h-5 " />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>
                         ))}
@@ -30,7 +30,7 @@ const DifferentTypes = () => {
                             "In full disbursement, you get the whole amount of the loan to your bank account at once. This means that you will get all the money that you would need while studying from tuition fees to your living expenses.",
                         ].map((text, index) => (
                             <div key={index} className="flex items-start gap-4">
-                                <CheckCircleIcon className="text-[#0066FF] " />
+                                <CheckCircleIcon className="text-[#0066FF] w-5 h-5" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>
                         ))}
@@ -43,7 +43,7 @@ const DifferentTypes = () => {
                             <p>Common in education loans, this method ensures that tuition and fees are paid directly to the university, reducing misuse of funds. This is done to make sure that the loan taken is being used for the right purpose and is not being used for anything else.</p>,
                         ].map((text, index) => (
                             <div key={index} className="flex items-start gap-4">
-                                <CheckCircleIcon className="text-[#0066FF] " />
+                                <CheckCircleIcon className="text-[#0066FF] w-5 h-5" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>
                         ))}

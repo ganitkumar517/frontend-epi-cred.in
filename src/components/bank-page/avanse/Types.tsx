@@ -12,8 +12,8 @@ const Types = () => {
         Explore Different Types of
         <span className='text-gradient'>  Education Loans by Avanse Financial Services</span>
       </h2>
-      <p className='md:text-sm text-xs py-8 px-4 md:px-10 lg:px-20 font-light'>With Avanse students can choose from different loan options after determining various factors. They are: </p>
-      <div className='flex flex-col lg:flex-row justify-center items-stretch xl:gap-28 gap-12 my-6'>
+      <p className='md:text-sm text-xs py-8  md:px-10 lg:px-20 font-light'>With Avanse students can choose from different loan options after determining various factors. They are: </p>
+      <div className='flex flex-col lg:flex-row justify-center lg:items-stretch items-center xl:gap-28 gap-12 my-6'>
         {/* Domestic Loan Card */}
         <div className='flex flex-col justify-between items-center gap-4 p-6 border border-[#969696] w-full md:w-[450px] h-full rounded-2xl'>
           <div className='flex flex-col items-center gap-4'>
@@ -47,7 +47,7 @@ const Types = () => {
           </div>
         </div>
       </div>
-      <p className='md:text-sm text-xs py-8 px-4 md:px-10 lg:px-20 font-light '><strong>Note:-</strong> Depending on their financial needs and resources students can choose either a secured or an unsecured loan with Avanse. </p>
+      <p className='md:text-sm text-xs py-8 px-4 md:px-10 lg:px-20 font-light '><strong className='font-bold'>Note:-</strong> Depending on their financial needs and resources students can choose either a secured or an unsecured loan with Avanse. </p>
     </div>
   );
 };

@@ -24,6 +24,8 @@ import ApplyForexCard from "./ApplyForexCard";
 import BestForexCard from "./BestForexCard";
 import Review from "../common/Review";
 import FaqPage from "./Faq";
+import { WithContext, FAQPage } from 'schema-dts';
+
 interface FormValues {
   name: string;
   email: string;
@@ -37,7 +39,7 @@ const page = () => {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
 
-  const faqSchemaData = {
+  const faqSchema: WithContext<FAQPage> = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
@@ -174,7 +176,7 @@ const page = () => {
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{
-              __html: JSON.stringify(faqSchemaData),
+              __html: JSON.stringify(faqSchema),
             }}
           />
           <ServiceBanner

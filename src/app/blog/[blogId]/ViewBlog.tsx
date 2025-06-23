@@ -22,7 +22,7 @@ import VisibilityIcon from '@mui/icons-material/Visibility';
 import './style.css'
 import XIcon from '@mui/icons-material/X';
 import Loading from '../loading'
-import { Link } from 'react-alice-carousel'
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 
 const tools = [
     { name: 'Cost of living abroad', url: '/living-calculator' },
@@ -121,6 +121,21 @@ const ViewBlog = () => {
         setLoading(false);
     }, [contentWithIds, headings]);
 
+    const handleSelectChange = (event: SelectChangeEvent<string>) => {
+        const selectedId = event.target.value;
+        setActiveHeading(selectedId);
+        const element = document.getElementById(selectedId);
+        if (element) {
+            const offset = 130; // Adjust based on nav height
+            const elementPosition = element.getBoundingClientRect().top + window.scrollY;
+            window.scrollTo({
+                top: elementPosition - offset,
+                behavior: 'smooth',
+            });
+        }
+    };
+
+
     useEffect(() => {
         if (!activeHeading) return;
 
@@ -143,20 +158,6 @@ const ViewBlog = () => {
         }
     }, [activeHeading]);
 
-
-    // const handleSelectChange = (event: SelectChangeEvent<string>) => {
-    //     const selectedId = event.target.value;
-    //     setActiveHeading(selectedId);
-    //     const element = document.getElementById(selectedId);
-    //     if (element) {
-    //         const offset = 130; // Adjust based on nav height
-    //         const elementPosition = element.getBoundingClientRect().top + window.scrollY;
-    //         window.scrollTo({
-    //             top: elementPosition - offset,
-    //             behavior: 'smooth',
-    //         });
-    //     }
-    // };
 
     const [showMore, setShowMore] = useState(false)
     const toolsToShow = showMore ? tools : tools.slice(0, 4)
@@ -198,6 +199,59 @@ const ViewBlog = () => {
         }
     };
 
+    const articleSchema = blog ? {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": `https://epicred.in/blog/${blog.slug_url || ""}`
+        },
+        "headline": blog.metaTitle || blog.title || "",
+        "description": blog.metaDescription || blog.summary || "",
+        "dateModified": blog.updatedAt || new Date().toISOString(),
+        "image": blog.thumbnail_url ? [blog.thumbnail_url] : ["https://epicred.in/default-image.jpg"], // fallback image
+        "author": {
+            "@type": "Person",
+            "name": blog.overviewWriter?.name || blog.userName || "EpiCred Author",
+            "url": blog.overviewWriter?.linkedInUrl || "https://epicred.in/about-us"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "EpiCred",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731586240/HomePage/qsnxylb2tv9oe3fs0e0c.svg"
+            }
+        }
+    } : null;
+
+
+    const breadcrumbSchema = blog ? {
+        "@context": "https://schema.org/",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "EpiCred - Home page",
+                "item": "https://epicred.in/"
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "EpiCred Blogs",
+                "item": "https://epicred.in/blog"
+            },
+            {
+                "@type": "ListItem",
+                "position": 3,
+                "name": blog.title || "Blog",
+                "item": `https://epicred.in/blog/${blog.slug_url || ""}`
+            }
+        ]
+    } : null;
+
+
     const metaData = blog?.metaData ? extractJsonFromScript(blog.metaData) : "";
     const schemaData = metaData;
 
@@ -206,13 +260,28 @@ const ViewBlog = () => {
             <Loading />
         );
     }
-
     return (
         <>
             {schemaData && (
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{ __html: schemaData }}
+                />
+            )}
+            {articleSchema && (
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{
+                        __html: JSON.stringify(articleSchema),
+                    }}
+                />
+            )}
+            {breadcrumbSchema && (
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{
+                        __html: JSON.stringify(breadcrumbSchema),
+                    }}
                 />
             )}
             <Nav>
@@ -284,12 +353,12 @@ const ViewBlog = () => {
                                 </div>
                                 <div className="p-4 md:p-0 xl:p-4 w-full min-w-0">
                                     <h1 className="text-3xl my-5 font-bold ">{blog?.title}</h1>
-                                    <div className='grid grid-cols-2 md:flex gap-5 md:gap-0  justify-between items-center md:text-xs text-[12px]'>
+                                    <div className='grid grid-cols-2 md:flex gap-5 md:gap-0  justify-between items-center md:text-XS text-[12px]'>
                                         <div className='text-[#6941C6] flex items-center gap-1'>
                                             <CalendarTodayIcon fontSize='small' className='text-secondary-50' />
                                             {dayjs(blog?.updatedAt).format('dddd, D MMMM, YYYY')}
                                         </div>
-                                        <div className='text-[#41DD3E] flex items-center gap-1'>
+                                        <div className='text-[#41DD3E] flex items-center gap-1 mx-auto'>
                                             <AccessTimeIcon fontSize='small' className='text-secondary-50' />
                                             {blog?.readTime + " min"}
                                         </div>
@@ -297,7 +366,7 @@ const ViewBlog = () => {
                                             <DescriptionIcon fontSize='small' className='text-secondary-50' />
                                             <span className='cursor-default'>Written by: </span ><span className='hover:underline text-[#6941C6]' onClick={() => router.push(`/writer-page/${blog?.overviewWriter?.slug}`)}>{blog?.userName.split(' ')[0]}</span>
                                         </div>
-                                        <div className='text-[#41DD3E] flex items-center gap-1'>
+                                        <div className='text-[#41DD3E] flex items-center gap-1 mx-auto'>
                                             <VisibilityIcon fontSize='small' className='text-secondary-50' />
                                             {blog?.views + "+ reads"}
                                         </div>
@@ -305,14 +374,88 @@ const ViewBlog = () => {
                                     <div className='my-12'>
                                         <Image alt={blog?.thumbnailAlt || 'BLog Thumbnail'} src={blog?.thumbnail_url || "https://res.cloudinary.com/dydvnnl6r/image/upload/v1727241978/Blog/ohbndroceggjmofgmlzy.png"} width={800} height={500} className='object-cover w-full' priority layout="responsive" />
                                     </div>
-                                    <div className=''>
-                                        {contentWithIds &&
-                                            <div
-                                                className="blog-content"
-                                                dangerouslySetInnerHTML={{ __html: contentWithIds }}
-                                            />
-                                        }
+                                    <div className="md:hidden sticky top-14 z-10 bg-white -mx-8 mb-8">
+                                        <FormControl fullWidth>
+                                            <Select
+                                                value={activeHeading}
+                                                onChange={handleSelectChange}
+                                                displayEmpty
+                                                IconComponent={KeyboardArrowDownIcon}
+                                                className="px-4"
+                                                sx={{
+                                                    height: '64px',
+                                                    fontSize: '12px',
+                                                    fontWeight: 700,
+                                                    boxShadow: '0px 4px 24px 0px #4479CE40',
+                                                    '& .MuiOutlinedInput-notchedOutline': { border: 'none' },
+                                                    '&:hover .MuiOutlinedInput-notchedOutline': { border: 'none' },
+                                                    '&.Mui-focused .MuiOutlinedInput-notchedOutline': { border: 'none' },
+                                                    '& .MuiSelect-select': {
+                                                        whiteSpace: 'normal',
+                                                        wordBreak: 'break-word',
+                                                    },
+                                                    '& .MuiSelect-icon': { right: '16px' },
+
+                                                }}
+                                                MenuProps={{
+                                                    PaperProps: {
+                                                        sx: {
+                                                            maxHeight: 300,
+                                                            minWidth: '0px !important',
+                                                            '& .MuiMenuItem-root': {
+                                                                whiteSpace: 'normal',
+                                                                wordBreak: 'break-word',
+                                                                fontSize: '12px',
+                                                            },
+                                                        },
+                                                    },
+                                                }}
+                                            >
+                                                <MenuItem value="" className="text-xs" disabled>
+                                                    Table of Contents
+                                                </MenuItem>
+
+                                                {headings
+                                                    .filter((heading) => heading.tag !== 'H5' && heading.tag !== 'H6')
+                                                    .map((heading) => (
+                                                        <MenuItem
+                                                            key={heading.id}
+                                                            value={heading.id}
+                                                            disableGutters
+                                                            className={`relative !pl-3 !pr-2 !py-2 text-xs`}
+                                                        >
+                                                            {activeHeading === heading.id && (
+                                                                <span
+                                                                    className="absolute left-0 top-0 bottom-0 w-1 ml-2.5 my-2"
+                                                                    style={{
+                                                                        background: 'linear-gradient(180deg, #da00ff, #4479ce)',
+                                                                    }}
+                                                                />
+                                                            )}
+                                                            <span
+                                                                className={`
+          ml-2
+          ${heading.tag === 'H2' ? 'text-black' : ''}
+          ${heading.tag === 'H3' ? 'text-[#02345D]' : ''}
+          ${heading.tag === 'H4' ? 'text-[#9100AA]' : ''}
+          ${activeHeading === heading.id ? 'font-bold' : 'font-normal'}
+        `}
+                                                            >
+                                                                {heading.text}
+                                                            </span>
+                                                        </MenuItem>
+                                                    ))}
+
+                                            </Select>
+                                        </FormControl>
                                     </div>
+
+                                    {contentWithIds &&
+                                        <div
+                                            className="blog-content"
+                                            dangerouslySetInnerHTML={{ __html: contentWithIds }}
+                                        />
+                                    }
                                 </div>
                             </div>
                             <div className="hidden xl:block max-w-xs p-4 h-screen sticky overflow-y-scroll top-14 pb-14 w-1/4">

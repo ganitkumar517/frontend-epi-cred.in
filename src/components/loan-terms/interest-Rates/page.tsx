@@ -34,7 +34,7 @@ const page = () => {
                     onButton1Click={() => router.push('/education-loan-eligibility-checker')}
                     onButton2Click={() => setIsDialogOpen(true)}
                 />
-                <div className='flex flex-col gap-12 mt-12'>
+                <div className='flex flex-col lg:gap-12 md:gap-6 gap-4 mt-12'>
                     <p className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4 '>Planning to pursue higher education but worried about expenses? An education loan can be your financial backbone, but choosing the right lender with the best interest rate is very crucial.If you are planning to study in India or heading abroad, this guide will help you understand how education loan interest rates work, what factors affect them, and how different banks and NBFCs compare..</p>
                     <FactorsAffect />
                     <EducationLoanRates />

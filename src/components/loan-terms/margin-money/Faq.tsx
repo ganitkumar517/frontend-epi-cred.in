@@ -9,7 +9,7 @@ const faqProdigy = [
     {
         question: "Is margin money required for all education loans?",
         answer:
-            "No, margin money is not required for all the education loans. Public banks and private banks often require margin money. But, if you do not want to pay margin money, NBFCs should be your option. NBFCs do not require margin money.",
+            <><span className='font-bold'>No,</span> margin money is not required for all the education loans. Public banks and private banks often require margin money. But, if you do not want to pay margin money, NBFCs should be your option. NBFCs do not require margin money.</>,
     },
     {
         question: "How much margin money do public banks usually require?",
@@ -29,12 +29,12 @@ const faqProdigy = [
     {
         question: "Are there government schemes that reduce margin money?",
         answer:
-            "Yes, schemes like the Padho Pardesh and Dr. Ambedkar Subsidy Scheme may reduce or cover margin money for eligible students from economically weaker or minority backgrounds.",
+            <><span className='font-bold'>Yes,</span> schemes like the Padho Pardesh and Dr. Ambedkar Subsidy Scheme may reduce or cover margin money for eligible students from economically weaker or minority backgrounds.</>,
     },
     {
         question: "How can I calculate the margin money required?",
         answer:
-            "InMargin money is calculated by subtracting the sanctioned loan amount from the total cost of education. The remainder is the amount you need to fund on your own.",
+            "In Margin money is calculated by subtracting the sanctioned loan amount from the total cost of education. The remainder is the amount you need to fund on your own.",
     },
 
 ];

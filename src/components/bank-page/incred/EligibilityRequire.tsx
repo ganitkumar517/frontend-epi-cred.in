@@ -15,7 +15,7 @@ const EligibleRequire = () => {
         <p className='md:text-sm text-xs font-light py-6'>To apply for InCred’s Education Loan, you will need to fulfill some basic requirements. Now, if you are taking an unsecured loan, there will be specific requirements for co-applicant as well. Let’s list them down: </p>
 
         <div className="grid grid-cols-1   gap-3 rounded-lg border-l-4 border-[#07007D] p-4" style={{ background: 'linear-gradient(90deg, #EDF4FF 0%, #F7FAFF 100%)' }}>
-          <p className='md:text-sm text-xsfont-normal'>Eligibility For Applicant</p>
+          <p className='md:text-sm text-xs font-semibold'>Eligibility For Applicant</p>
           {[
             "You must be a citizen of India",
             "Your age should be in the range of 18 to 35 ",
@@ -28,7 +28,7 @@ const EligibleRequire = () => {
           ))}
         </div>
         <div className="grid grid-cols-1  gap-3 rounded-lg border-l-4 border-[#07007D] p-4" style={{ background: 'linear-gradient(90deg, #EDF4FF 0%, #F7FAFF 100%)' }}>
-          <p className='md:text-sm text-xs font-normal'>Eligibility for Co-applicant </p>
+          <p className='md:text-sm text-xs font-semibold'>Eligibility for Co-applicant </p>
           {[
             "Your co-applicant should have a stable source of income and a good credit history.  ",
             "Your co-applicant must have an operational Indian bank account with cheque writing facilities. ",
@@ -40,7 +40,7 @@ const EligibleRequire = () => {
           ))}
         </div>
         <div className="grid grid-cols-1   gap-3 rounded-lg border-l-4 border-[#07007D] p-4" style={{ background: 'linear-gradient(90deg, #EDF4FF 0%, #F7FAFF 100%)' }}>
-          <p className='md:text-sm text-xs font-normal'>Collateral </p>
+          <p className='md:text-sm text-xs font-semibold'>Collateral </p>
           {[
             "Depending on the loan amount and applicant profile, collateral may be required. InCred offers both secured (with collateral) and unsecured (without collateral) education loans. ",
           ].map((text, index) => (

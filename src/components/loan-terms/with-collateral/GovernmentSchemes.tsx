@@ -10,11 +10,11 @@ const GovernmentSchemes = () => {
             </h2>
             <div className="grid grid-cols-1  gap-6">
                 {[
-                    <p><strong className='text-blue-400'>Vidya Lakshmi Portal:</strong> Apply to multiple banks via a single window.  </p>,
-                    <p><strong className='text-blue-400'>  CSIS (Central Scheme for Interest Subsidy):</strong> Interest subsidy for EWS students during the moratorium period. </p>,
+                    <p><strong className='text-[#4479CE]'>Vidya Lakshmi Portal:</strong> Apply to multiple banks via a single window.  </p>,
+                    <p><strong className='text-[#4479CE]'>  CSIS (Central Scheme for Interest Subsidy):</strong> Interest subsidy for EWS students during the moratorium period. </p>,
                 ].map((text, index) => (
                     <div key={index} className="flex items-start justify-start gap-4 ">
-                        <SendIcon className="text-[#1F3F77] mt-0.5 w-5 h-5" />
+                        <SendIcon className="text-[#1F3F77]  w-5 h-5" />
                         <p className="md:text-sm text-xs">{text}</p>
                     </div>
                 ))}
@@ -35,8 +35,8 @@ const GovernmentSchemes = () => {
                             "Visa and admission fees   ",
                             "Health and travel insurance  "
                         ].map((text, index) => (
-                            <div key={index} className="flex items-center gap-4">
-                                <CheckCircleIcon className="text-[#0066FF] mt-1" />
+                            <div key={index} className="flex items-start gap-4">
+                                <CheckCircleIcon className="text-[#0066FF] w-5 h-5" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>
                         ))}

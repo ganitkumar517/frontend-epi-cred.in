@@ -32,7 +32,7 @@ const page = () => {
           serviceCharge="Free of cost"
           marginMoney="Nill"
         />
-        <div className='px-4'>
+        <div className=''>
           <Introducation />
         </div>
 
@@ -46,7 +46,10 @@ const page = () => {
         <EssentialTerms />
         <CoapplicantDoc />
         <CalculateEmi />
-        <ToolService />
+        <div className='md:px-10'>
+          <ToolService />
+        </div>
+
 
         <RepaymentTerms />
         <ApplyEpicred />

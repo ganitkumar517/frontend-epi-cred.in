@@ -18,8 +18,8 @@ const DomesticEducation = () => {
                             <p>Lower interest rates and higher approval chances with valid collateral. </p>,
                             <p>Covers tuition, accommodation, books, and other academic expenses. </p>
                         ].map((text, index) => (
-                            <div key={index} className="flex items-center gap-4">
-                                <CheckCircleIcon className="text-[#0066FF] mt-1" />
+                            <div key={index} className="flex items-start gap-4">
+                                <CheckCircleIcon className="text-[#0066FF] w-5 h-5" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>
                         ))}
@@ -41,8 +41,8 @@ const DomesticEducation = () => {
                             <p>Requires university admission and visa proof before disbursement. </p>,
                             <p>Popular among students going for expensive programs like MBA, MS, or medicine. </p>
                         ].map((text, index) => (
-                            <div key={index} className="flex items-center gap-4">
-                                <CheckCircleIcon className="text-[#0066FF] mt-1" />
+                            <div key={index} className="flex items-start gap-4">
+                                <CheckCircleIcon className="text-[#0066FF] w-5 h-5" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>
                         ))}
@@ -63,7 +63,7 @@ const DomesticEducation = () => {
                             <p>Early approval reduces admission-related stress and funding uncertainty. </p>,
                         ].map((text, index) => (
                             <div key={index} className="flex items-center gap-4">
-                                <CheckCircleIcon className="text-[#0066FF] mt-1" />
+                                <CheckCircleIcon className="text-[#0066FF] w-5 h-5" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>
                         ))}

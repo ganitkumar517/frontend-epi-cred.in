@@ -36,23 +36,23 @@ const TypeEducation = () => {
     },
   ]
   return (
-    <div className='flex flex-col justify-center   mt-12 '>
+    <div className='flex flex-col justify-center lg:px-20 md:px-10 px-4  mt-12 '>
       <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center'>
         Types of Education Loans
         <span className='text-gradient'> Offered by InCred Finance</span>
       </h2>
-      <p className=' text-justify py-6 md:text-sm text-xs lg:px-20 md:px-10 px-4 font-light'>
+      <p className=' text-justify py-6 md:text-sm text-xs  font-light'>
         InCred Finance provides education loans specifically designed to finance individuals seeking higher education in India and abroad. You get both options whether you want to take secured or an unsecured education loan.
       </p>
-      <p className=' py-2 md:text-sm text-xs text-start  font-light lg:px-20 md:px-10 px-4'>Let’s break down some basic features: </p>
-      <div className="w-full overflow-x-auto  max-w-[1260px] py-3  mx-auto">
-        <TableContainer component={Paper}>
-          <Table sx={{ minWidth: 650, border: '1px solid black' }} aria-label="loan comparison table">
+      <p className=' py-2 md:text-sm text-xs text-start  font-light '>Let’s break down some basic features: </p>
+      <div className="overflow-auto w-full   max-w-[1280px] py-3  mx-auto">
+        <TableContainer component={Paper} className='!rounded-none'>
+          <Table sx={{ border: '1px solid black' }} >
             <TableHead>
               <TableRow sx={{ backgroundColor: '#640075' }}>
                 {['Type of Loan', 'Purpose', 'Moratorium Period', 'Loan Amount (INR)', 'Repayment Tenure'].map(
                   (header, index) => (
-                    <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }}>
+                    <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className=' text-[12px] sm:text-[14px]'>
                       {header}
                     </TableCell>
                   )
@@ -65,11 +65,11 @@ const TypeEducation = () => {
                   key={index}
                   sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                 >
-                  <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }}>{row.bank}</TableCell>
-                  <TableCell sx={{ border: '1px solid black' }}>{row.amount}</TableCell>
-                  <TableCell sx={{ border: '1px solid black' }}>{row.rate}</TableCell>
-                  <TableCell sx={{ border: '1px solid black' }}>{row.tenure}</TableCell>
-                  <TableCell sx={{ border: '1px solid black' }}>{row.collateral}</TableCell>
+                  <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='text-[12px] sm:text-[14px]'>{row.bank}</TableCell>
+                  <TableCell sx={{ border: '1px solid black' }} className='text-[12px] sm:text-[14px]'>{row.amount}</TableCell>
+                  <TableCell sx={{ border: '1px solid black' }} className='text-[12px] sm:text-[14px]'>{row.rate}</TableCell>
+                  <TableCell sx={{ border: '1px solid black' }} className='text-[12px] sm:text-[14px]'>{row.tenure}</TableCell>
+                  <TableCell sx={{ border: '1px solid black' }} className='text-[12px] sm:text-[14px]'>{row.collateral}</TableCell>
                 </TableRow>
               ))}
             </TableBody>

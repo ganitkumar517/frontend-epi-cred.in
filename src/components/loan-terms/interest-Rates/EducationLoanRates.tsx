@@ -159,8 +159,8 @@ const getCardBackground = (type: string, index: number) => {
 const BankCard = ({ bank, type, index, showMore }: any) => {
     const isPublic = type === "public";
     return (
-        <div className={`p-6 rounded-lg w-[232px] flex-shrink-0 ${getCardBackground(type, index)} hover:shadow-lg transition-shadow duration-300`}>
-            <div className="flex gap-4 items-center ">
+        <div className={`p-6 rounded-lg w-[230px] flex-shrink-0 ${getCardBackground(type, index)} hover:shadow-lg transition-shadow duration-300`}>
+            <div className="flex gap-4 items-center">
                 <Image
                     src={bank.image}
                     alt={`${bank.name} logo`}
@@ -168,7 +168,7 @@ const BankCard = ({ bank, type, index, showMore }: any) => {
                     width={25}
                     className="object-contain"
                 />
-                <h3 className="text-sm font-semibold ">{bank.name}</h3>
+                <h3 className="text-sm font-semibold">{bank.name}</h3>
             </div>
 
             {/* Private and NBFC Banks */}
@@ -216,33 +216,35 @@ const EducationLoanRates = () => {
     const [showMore, setShowMore] = React.useState(false);
     return (
         <div className="flex flex-col gap-6 lg:px-20 md:px-10 px-4">
-            <h2 className='md:text-xl lg:text-2xl text-base  font-bold text-center '>
+            <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center'>
                 Education Loan
                 <span className='text-gradient'> Interest Rates by Banks in 2025 </span>
             </h2>
-            <p className=' text-justify  md:text-sm text-xs  font-light '>
+            <p className='text-justify md:text-sm text-xs font-light'>
                 Below are some major features and benefits of margin money in education loans:
             </p>
 
-            <h2 className='md:text-xl lg:text-2xl text-base  font-bold text-center '>
+            <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center'>
                 <span className='text-gradient'> Private Banks</span>
             </h2>
-            <div className="flex  md:flex-row flex-col flex-wrap gap-6 md:gap-16 xl:gap-6  overflow-x-auto pb-2 justify-center mx-auto">
+            <div className="flex flex-row xl:justify-center gap-6 overflow-x-auto pb-2 scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-100">
                 {bankData.privateBanks.map((bank, index) => (
                     <BankCard key={index} bank={bank} type="private" index={index} />
                 ))}
             </div>
 
             {/* Public Banks */}
-            <h2 className='md:text-xl lg:text-2xl text-base  font-bold text-center '><span className='text-gradient'> Public Banks</span></h2>
-            <div className="flex  md:flex-row flex-col flex-wrap gap-6 md:gap-16 xl:gap-6  overflow-x-auto pb-2 justify-center mx-auto">
+            <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center'>
+                <span className='text-gradient'> Public Banks</span>
+            </h2>
+            <div className="flex flex-row xl:justify-center  gap-6 overflow-x-auto pb-2 scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-100">
                 {bankData.publicBanks.map((bank, index) => (
                     <BankCard key={index} bank={bank} type="public" index={index} showMore={showMore} />
                 ))}
             </div>
             <div className="text-center mt-4">
                 <button
-                    className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
+                    className=" text-[#0066FF] border border-[#0066FF] px-4 py-2 rounded "
                     onClick={() => setShowMore((prev) => !prev)}
                 >
                     {showMore ? "Show Less" : "Show More"}
@@ -250,8 +252,10 @@ const EducationLoanRates = () => {
             </div>
 
             {/* NBFCs */}
-            <h2 className='md:text-xl lg:text-2xl text-base  font-bold text-center '><span className='text-gradient'> NBFCs Banks</span></h2>
-            <div className="flex md:flex-row flex-col flex-wrap gap-6 md:gap-16 xl:gap-6 overflow-x-auto pb-2 justify-center mx-auto">
+            <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center'>
+                <span className='text-gradient'> NBFCs Banks</span>
+            </h2>
+            <div className="flex flex-row gap-6 overflow-x-auto pb-2 scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-100">
                 {bankData.nbfcs.map((bank, index) => (
                     <BankCard key={index} bank={bank} type="nbfc" index={index} />
                 ))}

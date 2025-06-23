@@ -41,8 +41,8 @@ const StepsClaim = () => {
             <p className="md:text-sm text-xs  font-light">
                 Here’s how you can claim education loan tax benefits:
             </p>
-            <div className=" overflow-auto max-w-[1070px] mx-auto  w-full">
-                <TableContainer component={Paper}>
+            <div className=" overflow-auto max-w-[1280px] mx-auto  w-full">
+                <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ minWidth: 650 }} aria-label="loan comparison table">
                         <TableHead>
                             <TableRow
@@ -55,8 +55,9 @@ const StepsClaim = () => {
                                             color: "#fff",
                                             fontWeight: "bold",
                                             border: "1px solid black",
+                                            textAlign: 'center'
                                         }}
-                                        className="w-1/3"
+                                        className="w-1/3 text-xs md:text-sm"
                                     >
                                         {header}
                                     </TableCell>
@@ -73,10 +74,11 @@ const StepsClaim = () => {
                                 >
                                     <TableCell
                                         sx={{ fontWeight: "bold", border: "1px solid black" }}
+                                        className=" text-xs md:text-sm"
                                     >
                                         {row.bank}
                                     </TableCell>
-                                    <TableCell sx={{ border: "1px solid black" }}>
+                                    <TableCell sx={{ border: "1px solid black" }} className=" text-xs md:text-sm">
                                         {row.amount}
                                     </TableCell>
                                 </TableRow>

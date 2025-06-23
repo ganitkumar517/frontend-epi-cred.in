@@ -15,17 +15,17 @@ const faqWithoutCollateral = [
     {
         question: "Can NRIs apply for education loans with collateral? ",
         answer:
-            "Yes, if they hold an Indian passport. OCIs cannot apply for foreign study loans. ",
+            <><span className='font-bold'>Yes</span>, if they hold an Indian passport. OCIs cannot apply for foreign study loans.</>,
     },
     {
         question: "Can I use my relative’s property as collateral? ",
         answer:
-            "Yes, third-party collateral is accepted by many lenders. ",
+            <><span className='font-bold'>Yes</span>, third-party collateral is accepted by many lenders. </>,
     },
     {
         question: "Are tax benefits available on secured loans? ",
         answer:
-            "Yes, under Section 80E for the interest paid on education loans.  ",
+            <><span className='font-bold'>Yes</span>, under Section 80E for the interest paid on education loans.  </>,
     },
     {
         question: "What are the pros and cons of education loans with collateral? ",

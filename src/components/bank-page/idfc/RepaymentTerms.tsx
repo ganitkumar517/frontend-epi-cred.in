@@ -78,21 +78,21 @@ const RepaymentTerms = () => {
                 </div>
             </div>
             <p className='md:text-sm text-xs font-semibold'>Students can pay back their education loan to IDFC First Bank in the following ways:</p>
-            <div className=" overflow-auto max-w-[920px]  mx-auto  w-full">
-                <TableContainer component={Paper}>
+            <div className=" overflow-auto max-w-[1280px]  mx-auto  w-full">
+                <TableContainer component={Paper} className='!rounded-none'>
                     <Table>
                         <TableHead sx={{ backgroundColor: "#640075" }}>
                             <TableRow>
-                                <TableCell sx={{ color: "white", fontWeight: "bold", border: '1px solid black' }}>
+                                <TableCell sx={{ color: "white", fontWeight: "bold", border: '1px solid black' }} className='text-xs md:text-sm'>
                                     Repayment Method
                                 </TableCell>
-                                <TableCell sx={{ color: "white", fontWeight: "bold", border: '1px solid black' }}>
+                                <TableCell sx={{ color: "white", fontWeight: "bold", border: '1px solid black' }} className='text-xs md:text-sm'>
                                     Steps to Follow
                                 </TableCell>
-                                <TableCell sx={{ color: "white", fontWeight: "bold", border: '1px solid black' }}>
+                                <TableCell sx={{ color: "white", fontWeight: "bold", border: '1px solid black' }} className='text-xs md:text-sm'>
                                     Payment Modes
                                 </TableCell>
-                                <TableCell sx={{ color: "white", fontWeight: "bold", border: '1px solid black' }}>
+                                <TableCell sx={{ color: "white", fontWeight: "bold", border: '1px solid black' }} className='text-xs md:text-sm'>
                                     Receipt Type
                                 </TableCell>
                             </TableRow>
@@ -100,16 +100,16 @@ const RepaymentTerms = () => {
                         <TableBody>
                             {paymentData.map((item, index) => (
                                 <TableRow key={index} sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}>
-                                    <TableCell sx={{ border: '1px solid black' }}>{item.method}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }}>
+                                    <TableCell sx={{ border: '1px solid black' }} className='text-xs md:text-sm'>{item.method}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className='text-xs md:text-sm'>
                                         <ol className="list-decimal pl-4">
                                             {item.steps.map((step, i) => (
                                                 <li key={i}>{step}</li>
                                             ))}
                                         </ol>
                                     </TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }}>{item.paymentModes}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }}>{item.receiptType}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className='text-xs md:text-sm'>{item.paymentModes}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className='text-xs md:text-sm'>{item.receiptType}</TableCell>
                                 </TableRow>
                             ))}
                         </TableBody>

@@ -43,13 +43,14 @@ const useDebounce = <T,>(value: T, delay: number): T => {
     return debouncedValue;
 };
 
-const ListingData = () => {
+const ListingData = ({ selectedCountry }: { selectedCountry: string }) => {
     const [applyService, { isLoading }] = useApplyServicesMutation();
     const searchParams = useSearchParams(); // Use useSearchParams to get query parameters
     const [selectedFiltersQuery, setSelectedFiltersQuery] = useState<{ [key: string]: string[] | number[] }>(() => {
         // Parse query parameters on initial load using useSearchParams
         const initialFilters: { [key: string]: string[] } = {};
         if (searchParams.get('country')) initialFilters['Country'] = [searchParams.get('country')!];
+        if (selectedCountry) initialFilters['Country'] = [selectedCountry];
         if (searchParams.get('scholarshipType')) initialFilters['Scholarship Type'] = [searchParams.get('scholarshipType')!];
         if (searchParams.get('courseLevel')) initialFilters['Course Level'] = [searchParams.get('courseLevel')!];
         return initialFilters;
@@ -238,7 +239,6 @@ const ListingData = () => {
                 });
             });
     };
-
     return (
 
         <div className="home-page">

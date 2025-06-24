@@ -17,9 +17,9 @@ import Footer from '@/components/common/Footer';
 
 const tabItems = [
     { label: 'Introduction', content: <Introduction /> },
-    { label: 'Types of Scholarships Available in the US', content: <Types /> },
+    { label: 'Types of Scholarships Available in Canada', content: <Types /> },
     { label: 'Government Scholarships', content: <GovernmentScholarship /> },
-    { label: 'University Specific Scholarships in the US', content: <UniversitySpecificScholarship /> },
+    { label: 'University Specific Scholarships', content: <UniversitySpecificScholarship /> },
     { label: 'Private and NGO-Funded Scholarships', content: <NonGovtScholarship /> },
     { label: 'Tips to Increase Your Chances to Get a Scholarship in Canada ', content: <Tips /> },
 ];
@@ -67,7 +67,7 @@ export default function page() {
                     }
                 />
                 <ContainerTabs tabs={tabItems} />
-                <ListingData />
+                <ListingData selectedCountry='Canada' />
                 <FaqPage />
                 <div className="px-4 md:px-8">
                     <CTAButton description='Secure the Remaining Funds for Your Canada Education' buttonText='Apply Now' onClick={() => { }} />

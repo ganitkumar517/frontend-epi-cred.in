@@ -18,12 +18,12 @@ import TopFullyFunded from './TopFullyFunded';
 
 const tabItems = [
     { label: 'Introduction', content: <Introduction /> },
-    { label: 'Types of Scholarships Available in the US', content: <Types /> },
+    { label: 'Types of Scholarships Available in Ireland', content: <Types /> },
     { label: 'Government Scholarships', content: <GovernmentScholarship /> },
-    { label: 'Private and NGO-Funded Scholarships', content: <NonGovtScholarship /> },
-    { label: 'University Specific Scholarships in the US', content: <UniversitySpecificScholarship /> },
+    { label: 'Non-Government Scholarships', content: <NonGovtScholarship /> },
+    { label: 'University Specific Scholarships in Ireland', content: <UniversitySpecificScholarship /> },
     { label: 'Top Fully Funded Scholarships for Studying in 2025 ', content: <TopFullyFunded /> },
-    { label: 'Tips to Increase Your Chances to Get a Scholarship in Canada ', content: <Tips /> },
+    { label: 'Tips to Maximize Your Chances of Getting a Scholarship in Ireland ', content: <Tips /> },
 ];
 
 export default function page() {
@@ -69,7 +69,7 @@ export default function page() {
                     }
                 />
                 <ContainerTabs tabs={tabItems} />
-                <ListingData />
+                <ListingData selectedCountry='ireland' />
                 <FaqPage />
                 <div className="px-4 md:px-8">
                     <CTAButton description='Secure the Remaining Funds for Your Ireland Education' buttonText='Apply Now' onClick={() => { }} />

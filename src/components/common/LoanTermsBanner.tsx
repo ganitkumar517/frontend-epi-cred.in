@@ -46,7 +46,7 @@ const LoanTermBanner: React.FC<LoanTermBannerProps> = ({
                         <span className="text-[#02347D]">{'>'}</span>
                         <span className="text-[#02347D] lg:text-base md:text-sm text-xs cursor-pointer hover:underline whitespace-nowrap" onClick={() => router.push('/education-loan')}>Student Loan</span>
                         <span className="text-[#02347D]">{'>'}</span>
-                        <span className="text-[#02347D] lg:text-base md:text-sm text-xs max-w-[200px] truncate">{title}</span>
+                        <span className="text-black lg:text-base md:text-sm text-xs max-w-[200px] truncate">{title}</span>
                     </div>
                     <h1 className=" lg:text-4xl md:text-2xl text-gradient font-bold">{title}</h1>
                     <ul className="grid lg:grid-cols-2 xl:gap-6  gap-4 xl:text-base text-sm">

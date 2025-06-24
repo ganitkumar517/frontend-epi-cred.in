@@ -66,7 +66,7 @@ const RelatedBlog = ({ blogTopic }: { blogTopic: Array<Topic> }) => {
         .slice((currentPage - 1) * blogsPerPage, currentPage * blogsPerPage);
     return (
         <div className='flex justify-center items-center '>
-            <div className='w-full max-w-[1216px] flex flex-col gap-6 px-4'>
+            <div className='w-full max-w-[1216px] flex flex-col gap-6 px-4 md:px-6'>
                 <p className='text-2xl font-semibold text-[#1A1A1A]'>Related to this</p>
 
                 <div className='grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6 pb-8'>
@@ -74,7 +74,7 @@ const RelatedBlog = ({ blogTopic }: { blogTopic: Array<Topic> }) => {
                     {relatedBlogs && paginatedBlogs.map((blog) => (
                         <div
                             key={blog._id}
-                            className="p-4 space-y-3  rounded-lg h-[480px] w-full cursor-pointer "
+                            className=" space-y-3  rounded-lg h-[480px] w-full cursor-pointer "
                             onClick={() => (window.location.href = `/blog/${blog.slug_url}`)}
                         >
                             {/* Make image responsive */}

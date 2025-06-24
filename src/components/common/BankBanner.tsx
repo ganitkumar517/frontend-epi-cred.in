@@ -22,7 +22,7 @@ const BankBanner = ({
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
   const handleCheckEligibility = () => {
-    router.push('/loan-eligibility-checker');
+    router.push('/education-loan-eligibility-checker');
   };
 
   const handleApplyNow = () => {

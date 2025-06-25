@@ -1,6 +1,16 @@
-import React from "react";
+import React, { useState } from "react";
+import ClaimFormDialog from "@/components/trending-page/ClaimFormDialog";
 
 const ChooseEpicred = () => {
+    const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+    const handleTalkToExpert = () => {
+        setIsDialogOpen(true);
+    };
+
+    const handleFormClose = () => {
+        setIsDialogOpen(false);
+    };
 
     return (
         <div className="flex flex-col gap-6 justify-center px-4 md:px-10 lg:px-20  ">
@@ -24,7 +34,7 @@ const ChooseEpicred = () => {
                         Looking for the best education loan options? Let us help you secure the right loan tailored to your study plans
                     </p>
 
-                    <button className='bg-white text-black w-full text-xs md:text-sm md:w-auto py-2 px-10 rounded-lg'>
+                    <button onClick={handleTalkToExpert} className='bg-white text-black w-full text-xs md:text-sm md:w-auto py-2 px-10 rounded-lg'>
                         <p
                             className='font-bold text-center text-gradient '
 
@@ -34,6 +44,13 @@ const ChooseEpicred = () => {
                     </button>
                 </div>
             </div>
+            <ClaimFormDialog
+                isShow={isDialogOpen}
+                onClose={handleFormClose}
+                prize='Education Loan'
+                onClickName="lenders Education Loan"
+                leadBySource={typeof window !== 'undefined' ? window.location.href : 'fallback-url'}
+            />
         </div>
     );
 };

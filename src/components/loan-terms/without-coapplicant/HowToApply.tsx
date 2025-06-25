@@ -1,8 +1,20 @@
 import CheckIcon from '@mui/icons-material/Check';
 import ImpactImage from '../../../../public/images/impact_number_image.webp'
 import Image from 'next/image';
+import { useState } from 'react';
+import ClaimFormDialog from "@/components/trending-page/ClaimFormDialog";
+
 
 export default function HowToApply() {
+    const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+    const handleTalkToExpert = () => {
+        setIsDialogOpen(true);
+    };
+
+    const handleFormClose = () => {
+        setIsDialogOpen(false);
+    };
     const steps = [{
         title: "Step 1: Fill Out the Pre-Assessment Form",
         description: "Visit our website and fill out a short form."
@@ -52,7 +64,7 @@ export default function HowToApply() {
                         Looking for the best education loan options? Let us help you secure the right loan tailored to your study plans
                     </p>
 
-                    <button className='bg-white text-black w-full text-xs md:text-sm md:w-auto py-2 px-10 rounded-lg'>
+                    <button onClick={handleTalkToExpert} className='bg-white text-black w-full text-xs md:text-sm md:w-auto py-2 px-10 rounded-lg'>
                         <p
                             className='font-bold text-center text-gradient text-xs md:text-sm'
 
@@ -65,6 +77,13 @@ export default function HowToApply() {
             <div className='flex items-end justify-end md:-mb-44 -mb-40'>
                 <Image src={ImpactImage} alt="Impact Number Image" />
             </div>
+            <ClaimFormDialog
+                isShow={isDialogOpen}
+                onClose={handleFormClose}
+                prize='Education Loan'
+                onClickName="lenders Education Loan"
+                leadBySource={typeof window !== 'undefined' ? window.location.href : 'fallback-url'}
+            />
         </div>
     );
 }

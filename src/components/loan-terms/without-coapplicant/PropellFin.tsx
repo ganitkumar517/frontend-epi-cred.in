@@ -76,8 +76,8 @@ const PropellFin = () => {
             <p className="md:text-sm text-xs  font-light">
                 Here are the main features of Propelld Finance’s education loan:
             </p>
-            <div className=" overflow-auto max-w-[1070px] mx-auto  w-full">
-                <TableContainer component={Paper}>
+            <div className=" overflow-auto max-w-[1280px] mx-auto  w-full">
+                <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ minWidth: 650 }} aria-label="loan comparison table">
                         <TableHead>
                             <TableRow
@@ -90,8 +90,9 @@ const PropellFin = () => {
                                             color: "#fff",
                                             fontWeight: "bold",
                                             border: "1px solid black",
+                                            textAlign: 'center'
                                         }}
-                                        className="w-1/3"
+                                        className="w-1/3  text-xs md:text-sm"
                                     >
                                         {header}
                                     </TableCell>
@@ -107,11 +108,11 @@ const PropellFin = () => {
                                     }}
                                 >
                                     <TableCell
-                                        sx={{ fontWeight: "bold", border: "1px solid black" }}
+                                        sx={{ fontWeight: "bold", border: "1px solid black" }} className=" text-xs md:text-sm"
                                     >
                                         {row.bank}
                                     </TableCell>
-                                    <TableCell sx={{ border: "1px solid black" }}>
+                                    <TableCell sx={{ border: "1px solid black" }} className=" text-xs md:text-sm">
                                         {row.amount}
                                     </TableCell>
                                 </TableRow>
@@ -128,8 +129,8 @@ const PropellFin = () => {
             <p className="md:text-sm text-xs  font-light">
                 Here are the main features of MPOWER Finance’s education loan:
             </p>
-            <div className=" overflow-auto max-w-[1070px] mx-auto  w-full">
-                <TableContainer component={Paper}>
+            <div className=" overflow-auto max-w-[1280px] mx-auto  w-full">
+                <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ minWidth: 650 }} aria-label="loan comparison table">
                         <TableHead>
                             <TableRow
@@ -142,8 +143,9 @@ const PropellFin = () => {
                                             color: "#fff",
                                             fontWeight: "bold",
                                             border: "1px solid black",
+                                            textAlign: 'center'
                                         }}
-                                        className="w-1/3"
+                                        className="w-1/3  text-xs md:text-sm"
                                     >
                                         {header}
                                     </TableCell>
@@ -159,11 +161,11 @@ const PropellFin = () => {
                                     }}
                                 >
                                     <TableCell
-                                        sx={{ fontWeight: "bold", border: "1px solid black" }}
+                                        sx={{ fontWeight: "bold", border: "1px solid black" }} className=" text-xs md:text-sm"
                                     >
                                         {row.bank}
                                     </TableCell>
-                                    <TableCell sx={{ border: "1px solid black" }}>
+                                    <TableCell sx={{ border: "1px solid black" }} className=" text-xs md:text-sm">
                                         {row.amount}
                                     </TableCell>
                                 </TableRow>

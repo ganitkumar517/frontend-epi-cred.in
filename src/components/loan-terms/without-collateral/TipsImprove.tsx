@@ -18,8 +18,8 @@ const TipsImprove = () => {
                             <p>Choose a high-ROI course (STEM, MBA, etc.)  </p>,
                             <p>Ensure your co-applicant has a good credit score (700+)  </p>
                         ].map((text, index) => (
-                            <div key={index} className="flex items-center gap-4">
-                                <CheckCircleIcon className="text-[#0066FF] mt-1" />
+                            <div key={index} className="flex items-start gap-4">
+                                <CheckCircleIcon className="text-[#0066FF] w-5 h-5" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>
                         ))}
@@ -41,8 +41,8 @@ const TipsImprove = () => {
                             <p>Choose a high-ROI course (STEM, MBA, etc.)  </p>,
                             <p>Ensure your co-applicant has a good credit score (700+)</p>
                         ].map((text, index) => (
-                            <div key={index} className="flex items-center gap-4">
-                                <CheckCircleIcon className="text-[#0066FF] mt-1" />
+                            <div key={index} className="flex items-start gap-4">
+                                <CheckCircleIcon className="text-[#0066FF] w-5 h-5" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>
                         ))}

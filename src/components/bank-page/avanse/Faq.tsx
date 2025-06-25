@@ -45,7 +45,6 @@ const faqAvanse = [
 
 
 
-
 const FaqPage = () => {
   return (
     <div className="mt-16">

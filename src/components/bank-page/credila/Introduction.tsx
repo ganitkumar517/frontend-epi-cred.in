@@ -40,14 +40,14 @@ const Introduction = () => {
 
             {/* Interest Rate Breakdown Table */}
             <div className='flex flex-col justify-center items-center '>
-                <div className="overflow-auto w-full px-4 lg:px-20 max-w-[950px]">
-                    <TableContainer component={Paper}>
+                <div className="overflow-auto w-full  max-w-[1280px]">
+                    <TableContainer component={Paper} className='!rounded-none'>
                         <Table sx={{ minWidth: 650 }} aria-label="interest rate breakdown table">
                             <TableHead>
                                 <TableRow sx={{ backgroundColor: '#640075' }}>
                                     {['Study Abroad', 'Study in India', 'Remarks'].map(
                                         (header, index) => (
-                                            <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='w-1/3'>
+                                            <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='w-1/3text-xs md:text-sm'>
                                                 {header}
                                             </TableCell>
                                         )
@@ -60,9 +60,9 @@ const Introduction = () => {
                                         key={index}
                                         sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#F3E5F5' }} // Alternating row colors, light purple
                                     >
-                                        <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }}>{row.studyAbroad}</TableCell>
-                                        <TableCell sx={{ border: '1px solid black' }}>{row.studyInIndia}</TableCell>
-                                        <TableCell sx={{ border: '1px solid black' }}>{row.remarks}</TableCell>
+                                        <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='text-xs md:text-sm'>{row.studyAbroad}</TableCell>
+                                        <TableCell sx={{ border: '1px solid black' }} className='text-xs md:text-sm'>{row.studyInIndia} </TableCell>
+                                        <TableCell sx={{ border: '1px solid black' }} className='text-xs md:text-sm'>{row.remarks} '</TableCell>
                                     </TableRow>
                                 ))}
                             </TableBody>
@@ -83,7 +83,7 @@ const Introduction = () => {
                 ].map((text, index) => (
                     <div key={index} className="flex items-start justify-start gap-4">
                         <SendIcon className="text-[#1F3F77] mt-0.5  w-5 h-5" />
-                        <p className="md:text-sm text-xs"><strong>{text}</strong></p>
+                        <p className="md:text-sm text-xs font-bold"><strong>{text}</strong></p>
                     </div>
                 ))}
             </div>
@@ -113,7 +113,7 @@ const Introduction = () => {
                 Need help getting a Credila Education Loan? Contact us today for expert guidance and a hassle-free loan process
             </p>
             <button
-                className=" md:text-base my-4 text-xs shin bg-custom-effect p-2 w-[160px] sm:w-[200px] rounded-lg text-white font-bold hover:scale-105 transition-custom mx-auto"
+                className=" md:text-base my-4 text-xs shin bg-custom-effect p-2 w-full lg:w-[200px] rounded-lg text-white font-bold hover:scale-105 transition-custom mx-auto"
             >
                 Talk To our Expert
             </button>
@@ -133,7 +133,7 @@ const Introduction = () => {
                     { title: 'Skill Development Programs', description: 'Courses certified by Skill Development and Entrepreneurship organizations.' },
                 ].map((course, index) => (
                     <div key={index} className="flex flex-col gap-2 p-4 rounded-md" style={{ background: 'linear-gradient(90deg, #EDF4FF 0%, #F7FAFF 100%)', borderLeft: '1.5px solid #07007D' }}>
-                        <p className='md:text-base text-sm font-normal'>{course.title}</p>
+                        <p className='md:text-base text-sm font-bold'>{course.title}</p>
                         <div className="flex items-center gap-4 font-light">
                             <SendIcon className="text-[#1F3F77] mt-0.5 w-5 h-5" />
                             <p className="md:text-sm text-xs">{course.description}</p>

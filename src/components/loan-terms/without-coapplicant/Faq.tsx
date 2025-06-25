@@ -4,7 +4,7 @@ const faqProdigy = [
     {
         question: "Can I get an education loan without a co-applicant for studying in the USA or Canada?",
         answer:
-            "Yes, many international lenders like MPower Financing and Prodigy Finance offer education loans without a co-applicant specifically for students studying in the USA, Canada, or other major study destinations.",
+            <><span className='font-bold'>Yes</span>, many international lenders like MPower Financing and Prodigy Finance offer education loans without a co-applicant specifically for students studying in the USA, Canada, or other major study destinations.</>,
     },
     {
         question: "Do I need collateral if I don’t have a co-applicant?",
@@ -24,12 +24,12 @@ const faqProdigy = [
     {
         question: "Can students with gap years still get loans without a co-applicant?",
         answer:
-            "Yes, if the gap is justified with valid reasons (like work experience, medical, or preparation), and the overall profile remains strong.",
+            <><span className='font-bold'>Yes</span>, if the gap is justified with valid reasons (like work experience, medical, or preparation), and the overall profile remains strong.</>,
     },
     {
         question: "Will I need to show my I-20 or admission letter before applying?",
         answer:
-            "Yes, for most international lenders, an unconditional offer letter or I-20 is mandatory before they process your loan application.",
+            <><span className='font-bold'>Yes</span>, for most international lenders, an unconditional offer letter or I-20 is mandatory before they process your loan application.</>,
     },
     {
         question: "How do lenders evaluate my future earning potential without a co-applicant?",
@@ -39,7 +39,7 @@ const faqProdigy = [
     {
         question: "Can I apply for a loan before my visa is approved?",
         answer:
-            "Yes, and in most cases, the loan sanction letter is needed to apply for a visa, especially for the USA, UK, and Canada.",
+            <><span className='font-bold'>Yes</span>, and in most cases, the loan sanction letter is needed to apply for a visa, especially for the USA, UK, and Canada.</>,
     },
 ];
 

@@ -26,11 +26,11 @@ const EducationLoanManualEMI = () => {
       <p className="mb-4 md:text-sm text-xs font-light">
         Now, follow these steps: <br />
         Let's say: <br />
-        You borrow <strong>₹10,00,000</strong>
+        You borrow ₹10,00,000
         <br />
-        Interest rate is <strong>12%</strong> per year
+        Interest rate is 12% per year
         <br />
-        You want to repay in <strong>10 years</strong> (120 months)
+        You want to repay in 10 years (120 months)
       </p>
 
       {/* Step 1 */}
@@ -97,8 +97,8 @@ const EducationLoanManualEMI = () => {
       <div className="grid grid-cols-1  gap-3 rounded-lg border-l-4 border-[#07007D] p-4" style={{ background: 'linear-gradient(90deg, #EDF4FF 0%, #F7FAFF 100%)' }}>
         <p className='text-base font-normal'>Repayment Tenure</p>
         {[
-          <p><strong>Maximum Tenure:</strong> Up to 15 years. So, you will get ample time to repay the loan after completing your studies </p>,
-          <p><strong>Minimum Tenure:</strong> Minimum tenure is typically 10 years </p>,
+          <p><strong className='font-semibold'>Maximum Tenure:</strong> Up to 15 years. So, you will get ample time to repay the loan after completing your studies </p>,
+          <p><strong className='font-semibold'>Minimum Tenure:</strong> Minimum tenure is typically 10 years </p>,
         ].map((text, index) => (
           <div key={index} className="flex items-center gap-4 font-light">
             <SendIcon className="text-[#660038] w-5 h-5" />

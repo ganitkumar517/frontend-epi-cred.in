@@ -57,8 +57,8 @@ const InterestRate = () => {
                 Interest Rate of
                 <span className="text-gradient"> ICICI Education Loan</span>
             </h2>
-            <div className=" overflow-auto max-w-[1070px]  mx-auto  w-full">
-                <TableContainer component={Paper}>
+            <div className=" overflow-auto max-w-[1280px]  mx-auto  w-full">
+                <TableContainer component={Paper} className="!rounded-none">
                     <Table sx={{ minWidth: 650 }} aria-label="loan comparison table">
                         <TableHead>
                             <TableRow
@@ -72,7 +72,7 @@ const InterestRate = () => {
                                             fontWeight: "bold",
                                             border: "1px solid black",
                                         }}
-                                        className="w-1/3"
+                                        className="w-1/3 md:text-sm text-xs"
                                     >
                                         {header}
                                     </TableCell>
@@ -88,18 +88,18 @@ const InterestRate = () => {
                                     }}
                                 >
                                     <TableCell
-                                        sx={{ fontWeight: "bold", border: "1px solid black" }}
+                                        sx={{ fontWeight: "bold", border: "1px solid black" }} className="md:text-sm text-xs"
                                     >
                                         {row.bank}
                                     </TableCell>
-                                    <TableCell sx={{ border: "1px solid black" }}>
+                                    <TableCell sx={{ border: "1px solid black" }} className="md:text-sm text-xs">
                                         {row.amount}
                                     </TableCell>
                                     <TableCell sx={{ border: '1px solid black' }}>
                                         <ul className="pl-4">
                                             {Array.isArray(row.desc) ? row.desc.map((item: string, idx: number) => (
-                                                <li key={idx} className="text-sm">{item}</li>
-                                            )) : <li className="text-sm">{row.desc}</li>}
+                                                <li key={idx} className="md:text-sm text-xs">{item}</li>
+                                            )) : <li className="text-xs md:text-sm">{row.desc}</li>}
                                         </ul>
                                     </TableCell>
                                 </TableRow>

@@ -72,14 +72,14 @@ const Types = () => {
                     ))}
                 </div>
                 <p className='md:text-sm text-xs font-light text-justify'>Here let us take a look at the features of both</p>
-                <div className="w-full overflow-x-auto px-4  max-w-[950px] mx-auto lg:px-20 mt-6">
-                    <TableContainer component={Paper}>
+                <div className="w-full overflow-x-auto px-4  max-w-[1280px] mx-auto lg:px-20 mt-6">
+                    <TableContainer component={Paper} className='!rounded-none'>
                         <Table sx={{ border: '1px solid black' }} aria-label="loan comparison table">
                             <TableHead>
                                 <TableRow sx={{ backgroundColor: '#640075' }}>
                                     {['Loan Type', 'Secured Education Loan', 'Unsecured Education Loan'].map(
                                         (header, index) => (
-                                            <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='w-1/3'>
+                                            <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='w-1/3 text-xs md:text-sm'>
                                                 {header}
                                             </TableCell>
                                         )
@@ -92,9 +92,9 @@ const Types = () => {
                                         key={index}
                                         sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                                     >
-                                        <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }}>{row.type}</TableCell>
-                                        <TableCell sx={{ border: '1px solid black' }}>{row.secured}</TableCell>
-                                        <TableCell sx={{ border: '1px solid black' }}>{row.unsecured}</TableCell>
+                                        <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='text-xs md:text-sm'>{row.type}</TableCell>
+                                        <TableCell sx={{ border: '1px solid black' }} className='text-xs md:text-sm'>{row.secured}</TableCell>
+                                        <TableCell sx={{ border: '1px solid black' }} className='text-xs md:text-sm'>{row.unsecured}</TableCell>
                                     </TableRow>
                                 ))}
                             </TableBody>

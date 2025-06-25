@@ -4,12 +4,12 @@ const faqProdigy = [
     {
         question: "Can I apply for an education loan before getting my admission confirmed?",
         answer:
-            "Yes, some banks offer pre-admission approval if you've cleared your entrance exams or have a provisional offer. But the money won't be disbursed until your admission is officially confirmed.",
+            <><span className='font-bold'>Yes</span>, some banks offer pre-admission approval if you've cleared your entrance exams or have a provisional offer. But the money won't be disbursed until your admission is officially confirmed.</>,
     },
     {
         question: "Is collateral always needed?",
         answer:
-            "No, not always. For loans under ₹7.5 lakhs, many banks won't ask for any collateral. But once you go beyond that amount, they usually expect some kind of security, like property documents or a third-party guarantor.",
+            <><span className='font-bold'>No</span>, not always. For loans under ₹7.5 lakhs, many banks won't ask for any collateral. But once you go beyond that amount, they usually expect some kind of security, like property documents or a third-party guarantor.</>,
     },
     {
         question: "I don't have a PAN card. Can I still apply?",

@@ -41,8 +41,8 @@ const Significance = () => {
             <p className="md:text-sm text-xs  font-light">
                 Margin money is an important factor in education loan repayment because it determines the amount to be contributed by students or their parents for the first time and the amount to be repaid in total.
             </p>
-            <div className=" overflow-auto max-w-[1070px] mx-auto  w-full">
-                <TableContainer component={Paper}>
+            <div className=" overflow-auto max-w-[1280px] mx-auto  w-full">
+                <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ minWidth: 650 }} aria-label="loan comparison table">
                         <TableHead>
                             <TableRow
@@ -56,7 +56,7 @@ const Significance = () => {
                                             fontWeight: "bold",
                                             border: "1px solid black",
                                         }}
-                                        className="w-1/3"
+                                        className="w-1/3 text-xs md:text-sm"
                                     >
                                         {header}
                                     </TableCell>
@@ -72,11 +72,11 @@ const Significance = () => {
                                     }}
                                 >
                                     <TableCell
-                                        sx={{ fontWeight: "bold", border: "1px solid black" }}
+                                        sx={{ fontWeight: "bold", border: "1px solid black" }} className="text-xs md:text-sm"
                                     >
                                         {row.bank}
                                     </TableCell>
-                                    <TableCell sx={{ border: "1px solid black" }}>
+                                    <TableCell sx={{ border: "1px solid black" }} className="text-xs md:text-sm">
                                         {row.amount}
                                     </TableCell>
                                 </TableRow>

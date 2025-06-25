@@ -1,8 +1,19 @@
 import CheckIcon from '@mui/icons-material/Check';
 import ImpactImage from '../../../../public/images/impact_number_image.webp'
 import Image from 'next/image';
+import ClaimFormDialog from "@/components/trending-page/ClaimFormDialog";
+import { useState } from 'react';
 
 export default function HowToApply() {
+    const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+    const handleTalkToExpert = () => {
+        setIsDialogOpen(true);
+    };
+
+    const handleFormClose = () => {
+        setIsDialogOpen(false);
+    };
     const steps = [{
         title: "No Property or security required. ",
     },
@@ -35,7 +46,7 @@ export default function HowToApply() {
                 </div>
                 <p className="text-xs md:text-sm font-light">
                     Apply now with EpiCred to make your higher studies hassle-free and risk-free.                 </p>
-                <button
+                <button onClick={handleTalkToExpert}
                     className="shin bg-custom-effect p-2 w-[160px] sm:w-[180px] rounded-lg text-white font-bold hover:scale-105 transition-custom"
                 >
                     Apply For Loan
@@ -44,6 +55,13 @@ export default function HowToApply() {
             <div className='flex items-end justify-end md:-mb-44 -mb-40'>
                 <Image src={ImpactImage} alt="Impact Number Image" />
             </div>
+            <ClaimFormDialog
+                isShow={isDialogOpen}
+                onClose={handleFormClose}
+                prize='Education Loan'
+                onClickName="lenders Education Loan"
+                leadBySource={typeof window !== 'undefined' ? window.location.href : 'fallback-url'}
+            />
         </div>
     );
 }

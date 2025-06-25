@@ -30,9 +30,9 @@ const EducationLoanWithout = () => {
         {
             bank: "Eligibility",
             amount:
-                "Based on co-applicant’s income, credit, and student profile",
+                "Based on co-applicant's income, credit, and student profile",
             desc: [
-                "Based on student’s academics, university ranking, work experience (for some), or selection at lender’s partner universities",
+                "Based on student's academics, university ranking, work experience (for some), or selection at lender's partner universities",
             ],
         },
         {
@@ -40,7 +40,7 @@ const EducationLoanWithout = () => {
             amount:
                 "Shared by applicant and co-applicant",
             desc: [
-                "Solely on applicant (or as per lender’s terms)",
+                "Solely on applicant (or as per lender's terms)",
             ],
         },
         {
@@ -67,13 +67,13 @@ const EducationLoanWithout = () => {
                 <span className="text-gradient"> Without a Co-Applicant?</span>
             </h2>
             <p className="md:text-sm text-xs  font-light">
-                An education loan without a co-applicant means the student is solely responsible for the loan and does not need a guarantor or co-signer. These loans are generally offered based on the student’s academic profile, course, university, and future earning potential.
+                An education loan without a co-applicant means the student is solely responsible for the loan and does not need a guarantor or co-signer. These loans are generally offered based on the student's academic profile, course, university, and future earning potential.
             </p>
             <p className="md:text-sm text-xs  font-light">
                 Here are the main differences between Co-Applicant and Without Co-Applicant education loans:
             </p>
-            <div className=" overflow-auto max-w-[1070px] mx-auto  w-full">
-                <TableContainer component={Paper}>
+            <div className=" overflow-auto max-w-[1280px] mx-auto  w-full">
+                <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ minWidth: 650 }} aria-label="loan comparison table">
                         <TableHead>
                             <TableRow
@@ -86,8 +86,9 @@ const EducationLoanWithout = () => {
                                             color: "#fff",
                                             fontWeight: "bold",
                                             border: "1px solid black",
+                                            textAlign: 'center'
                                         }}
-                                        className="w-1/3"
+                                        className="w-1/3 text-xs md:text-sm"
                                     >
                                         {header}
                                     </TableCell>
@@ -104,17 +105,18 @@ const EducationLoanWithout = () => {
                                 >
                                     <TableCell
                                         sx={{ fontWeight: "bold", border: "1px solid black" }}
+                                        className=" text-xs md:text-sm"
                                     >
                                         {row.bank}
                                     </TableCell>
-                                    <TableCell sx={{ border: "1px solid black" }}>
+                                    <TableCell sx={{ border: "1px solid black" }} className=" text-xs md:text-sm">
                                         {row.amount}
                                     </TableCell>
                                     <TableCell sx={{ border: '1px solid black' }}>
                                         <ul className="pl-4">
                                             {Array.isArray(row.desc) ? row.desc.map((item: string, idx: number) => (
-                                                <li key={idx} className="text-sm">{item}</li>
-                                            )) : <li className="text-sm">{row.desc}</li>}
+                                                <li key={idx} className=" text-xs md:text-sm">{item}</li>
+                                            )) : <li className=" text-xs md:text-sm">{row.desc}</li>}
                                         </ul>
                                     </TableCell>
                                 </TableRow>

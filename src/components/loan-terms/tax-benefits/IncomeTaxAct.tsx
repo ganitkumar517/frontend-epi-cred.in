@@ -1,6 +1,17 @@
-import React from "react";
+import React, { useState } from "react";
+import ClaimFormDialog from "@/components/trending-page/ClaimFormDialog";
+
 
 const IncomeTaxAct = () => {
+    const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+    const handleTalkToExpert = () => {
+        setIsDialogOpen(true);
+    };
+
+    const handleFormClose = () => {
+        setIsDialogOpen(false);
+    };
 
     return (
         <div className="flex flex-col gap-6 justify-center px-4 md:px-10 lg:px-20  ">
@@ -15,12 +26,19 @@ const IncomeTaxAct = () => {
                 Whether you are a student or a parent who has borrowed a loan for your child's education, Section 80E provides a worthwhile education loan income tax relief that will decrease your taxable income.
             </p>
             <div className="flex flex-col justfiy-center items-center">
-                <button
-                    className="shin bg-custom-effect p-2 w-[160px] sm:w-[600px] rounded-lg text-white font-bold hover:scale-105 transition-custom"
+                <button onClick={handleTalkToExpert}
+                    className="shin bg-custom-effect p-2 w-full lg:w-[600px] rounded-lg text-white font-bold hover:scale-105 transition-custom"
                 >
                     Talk To Our Expert
                 </button>
             </div>
+            <ClaimFormDialog
+                isShow={isDialogOpen}
+                onClose={handleFormClose}
+                prize='Education Loan'
+                onClickName="lenders Education Loan"
+                leadBySource={typeof window !== 'undefined' ? window.location.href : 'fallback-url'}
+            />
         </div>
     );
 };

@@ -9,9 +9,9 @@ const Considerations = () => {
             </h2>
             <div className="grid grid-cols-1  gap-4">
                 {[
-                    <p><strong className='text-blue-400'>Interest Accumulation:</strong>   Interest continues to accrue during the moratorium period, increasing the total loan amount. </p>,
+                    <p><strong className='text-[#4479CE]'>Interest Accumulation:</strong>   Interest continues to accrue during the moratorium period, increasing the total loan amount. </p>,
                     <div>
-                        <p className='pb-3'><strong className='text-blue-400 '> Repayment Options:  </strong> .</p>
+                        <p className='pb-3'><strong className='text-[#4479CE] '> Repayment Options:  </strong> .</p>
                         <div className='flex flex-col gap-3'>
                             <p><strong>→ Simple Interest:</strong> Paying only the interest during the moratorium to prevent compounding.</p>
                             <p> <strong>→ Partial Interest:</strong>  Paying a portion of the interest, with the remainder added to the principal.</p>
@@ -20,7 +20,7 @@ const Considerations = () => {
                     </div>
                 ].map((text, index) => (
                     <div key={index} className="flex items-start justify-start gap-4 ">
-                        <SendIcon className="text-[#1F3F77] mt-0.5 w-5 h-5" />
+                        <SendIcon className="text-[#1F3F77]  w-5 h-5" />
                         <p className="md:text-sm text-xs">{text}</p>
                     </div>
                 ))}

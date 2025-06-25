@@ -136,7 +136,7 @@ const BankBanner = ({
         isShow={isDialogOpen}
         onClose={handleFormClose}
         prize={getPrizeFromUrl()}
-        onClickName="forex-card"
+        onClickName="lenders Education Loan"
         leadBySource={typeof window !== 'undefined' ? window.location.href : 'fallback-url'}
       />
     </div>

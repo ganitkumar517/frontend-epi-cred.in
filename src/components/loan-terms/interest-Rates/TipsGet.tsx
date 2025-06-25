@@ -1,8 +1,18 @@
-import React from 'react'
+import React, { useState } from 'react'
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
-import ClaimFormCountry from '@/components/common/ClaimFormCountry';
+import ClaimFormDialog from "@/components/trending-page/ClaimFormDialog";
+
 
 const TipsGet = () => {
+    const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+    const handleTalkToExpert = () => {
+        setIsDialogOpen(true);
+    };
+
+    const handleFormClose = () => {
+        setIsDialogOpen(false);
+    };
     return (
         <div className='flex flex-col gap-6 lg:px-20 md:px-10 px-4'>
             <h2 className='md:text-xl lg:text-2xl text-base  font-bold text-center '>
@@ -52,7 +62,7 @@ const TipsGet = () => {
                         Looking for the best education loan options? Let us help you secure the right loan tailored to your study plans
                     </p>
 
-                    <button className='bg-white text-black w-full text-xs md:text-sm md:w-auto py-2 px-10 rounded-lg'>
+                    <button onClick={handleTalkToExpert} className='bg-white text-black w-full text-xs md:text-sm md:w-auto py-2 px-10 rounded-lg'>
                         <p
                             className='font-bold text-center text-gradient '
 
@@ -62,6 +72,13 @@ const TipsGet = () => {
                     </button>
                 </div>
             </div>
+            <ClaimFormDialog
+                isShow={isDialogOpen}
+                onClose={handleFormClose}
+                prize='Education Loan'
+                onClickName="lenders Education Loan"
+                leadBySource={typeof window !== 'undefined' ? window.location.href : 'fallback-url'}
+            />
         </div>
 
 

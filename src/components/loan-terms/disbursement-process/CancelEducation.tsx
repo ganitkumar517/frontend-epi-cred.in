@@ -1,16 +1,27 @@
-import React from 'react'
+import React, { useState } from 'react'
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import ClaimFormCountry from '@/components/common/ClaimFormCountry';
+import ClaimFormDialog from "@/components/trending-page/ClaimFormDialog";
 
 const CancelEducation = () => {
+    const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+    const handleTalkToExpert = () => {
+        setIsDialogOpen(true);
+    };
+
+    const handleFormClose = () => {
+        setIsDialogOpen(false);
+    };
+
     return (
         <div className='flex flex-col gap-6 lg:px-20 md:px-10 px-4'>
             <h2 className='md:text-xl lg:text-2xl text-base  font-bold text-center '>
                 Can You Cancel Your
-                <span className='text-gradient'> Education Loan After Disbursement? </span>
+                <span className='text-gradient'> Education Loan After Disbursement? </span>
             </h2>
             <p className=' text-justify  md:text-sm text-xs  font-light '>
-                While it is possible to cancel your education loan after disbursement, the process is quite complex. The bank won’t accept the cancellation request easily. There are some specific circumstances in which a bank or NBFC may accept your cancellation request. These conditions are:
+                While it is possible to cancel your education loan after disbursement, the process is quite complex. The bank won't accept the cancellation request easily. There are some specific circumstances in which a bank or NBFC may accept your cancellation request. These conditions are:
             </p>
             <div className=''>
                 <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl md:p-6 p-3  '>
@@ -31,8 +42,8 @@ const CancelEducation = () => {
                     <div className="grid grid-cols-1  gap-4">
                         {[
                             "If you decide to cancel your education loan after disbursement, you must repay the full interest amount with any additional charges and interest accrued (if any)",
-                            "Some fees, such as processing fees, are generally non-refundable. This means that you won’t get a refund for these types of expenses even if you cancel your education loan post-disbursement",
-                            "Many lenders offer a short lock-in period during which you can cancel your education loan, and you won’t be charged any interest or cancellation fees. This period is usually between 3 and 14 days.",
+                            "Some fees, such as processing fees, are generally non-refundable. This means that you won't get a refund for these types of expenses even if you cancel your education loan post-disbursement",
+                            "Many lenders offer a short lock-in period during which you can cancel your education loan, and you won't be charged any interest or cancellation fees. This period is usually between 3 and 14 days.",
                             "Since most lenders send the funds directly to the university, cancellation may require coordination between the lender and the institution.",
                         ].map((text, index) => (
                             <div key={index} className="flex items-start gap-4">
@@ -48,7 +59,10 @@ const CancelEducation = () => {
                             Looking for the best education loan options? Let us help you secure the right loan tailored to your study plans
                         </p>
 
-                        <button className='bg-white text-black w-full text-xs md:text-sm md:w-auto py-2 px-10 rounded-lg'>
+                        <button
+                            onClick={handleTalkToExpert}
+                            className='bg-white text-black w-full text-xs md:text-sm md:w-auto py-2 px-10 rounded-lg cursor-pointer hover:scale-105 transition-custom'
+                        >
                             <p
                                 className='font-bold text-center text-gradient '
 
@@ -59,6 +73,14 @@ const CancelEducation = () => {
                     </div>
                 </div>
             </div>
+
+            <ClaimFormDialog
+                isShow={isDialogOpen}
+                onClose={handleFormClose}
+                prize='Education Loan'
+                onClickName="lenders Education Loan"
+                leadBySource={typeof window !== 'undefined' ? window.location.href : 'fallback-url'}
+            />
 
         </div>
     )

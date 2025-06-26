@@ -80,21 +80,23 @@ const ContainerTabs: React.FC<ContainerTabsProps> = ({ tabs, defaultIndex = 0 })
                         allowScrollButtonsMobile
                         sx={{
                             overflowX: 'auto',
+                            position: 'sticky',
+                            top: '80px',
                             '.MuiTabs-scroller': {
                                 overflowY: 'hidden',
                             },
                             '.MuiTab-root': {
                                 color: '#000',
                                 whiteSpace: 'nowrap',
-                                width: '100%',
+                                width: 'auto',
                                 fontWeight: 'normal',
                                 mx: { xs: 1, md: 0 },
-                                px: { xs: 1, md: 0 },
+                                px: { xs: 1, md: 4 },
                                 py: { xs: 0.5, md: 1 },
                                 fontSize: { xs: '0.75rem', md: '0.75rem' },
                                 textTransform: 'none',
                                 minHeight: '48px',
-                                minWidth: '100px',
+                                minWidth: '0px',
                                 backgroundColor: 'white',
                                 flex: { xs: '0 0 auto', md: 1 },
                                 textAlign: 'center',
@@ -105,11 +107,13 @@ const ContainerTabs: React.FC<ContainerTabsProps> = ({ tabs, defaultIndex = 0 })
                             },
                             '.MuiTabs-flexContainer': {
                                 overflowX: 'auto',
-                                width: '2000px',
+                                display: 'block',
+                                // width: '2150px',
                             },
                             'MuiPaper-root': {
                                 display: 'none',
-                            }
+                            },
+
                         }}
                     >
                         {tabs.map((tab, idx) => (

@@ -16,7 +16,7 @@ const faqLeap = [
       "Yes, you can apply for multiple scholarships at once. Some scholarships do have specific terms, like you can’t hold more than one scholarship at once. So, read the regulations before applying. ",
   },
   {
-    question: "WWhat documents are required for scholarship applications? ",
+    question: "What documents are required for scholarship applications? ",
     answer:
       "In general, a candidate is required to provide academic transcripts, letters of recommendation, a statement of purpose, and, in some cases, evidence of extracurricular activities or volunteer service. Each scholarship may have its own documentation requirements. ",
   },

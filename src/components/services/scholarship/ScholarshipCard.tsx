@@ -106,8 +106,8 @@ const ScholarshipCard: React.FC<ScholarshipCardProps> = ({
   };
 
   return (
-    <div className="px-4 md:px-8 lg:px-0">
-      <div className="pt-2 px-7">
+    <div className="px-4 md:px-8 lg:px-20">
+      <div className="pt-2">
         <div className="flex justify-between py-2 ">
           <p className="text-[#3A3A3A] font-bold text-lg md:text-xl">
             {scholarships.length} Scholarships Found
@@ -134,7 +134,7 @@ const ScholarshipCard: React.FC<ScholarshipCardProps> = ({
           )}
         </div>
 
-        <div className='grid grid-cols-1  md:grid-cols-2 lg:grid-cols-3 gap-5 px-5'>
+        <div className='grid grid-cols-1  md:grid-cols-2 lg:grid-cols-3 gap-5'>
           {displayedScholarships.length > 0 && !isLoading ? (
             displayedScholarships.map((scholarship, index) => (
 

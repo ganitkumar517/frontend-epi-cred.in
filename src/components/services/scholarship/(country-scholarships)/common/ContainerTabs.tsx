@@ -18,8 +18,17 @@ const ContainerTabs: React.FC<ContainerTabsProps> = ({ tabs, defaultIndex = 0 })
     const sectionRefs = useRef<(HTMLDivElement | null)[]>([]);
 
     const handleChange = (event: React.SyntheticEvent, newValue: number) => {
+        setReadMore(true)
         setValue(newValue);
-        sectionRefs.current[newValue]?.scrollIntoView({ behavior: 'smooth' });
+
+        const section = sectionRefs.current[newValue];
+        if (section) {
+            const offsetTop = section.getBoundingClientRect().top + window.scrollY - 80; // 40px offset
+            window.scrollTo({
+                top: offsetTop,
+                behavior: 'smooth',
+            });
+        }
     };
 
     useEffect(() => {
@@ -51,10 +60,10 @@ const ContainerTabs: React.FC<ContainerTabsProps> = ({ tabs, defaultIndex = 0 })
     }, []);
 
     return (
-        <div className='!rounded-xl px-7 my-16 overflow-hidden'>
+        <div className='!rounded-xl px-4 md:px-4 lg:px-20 my-16 overflow-hidden'>
             <Box
                 sx={{
-                    height: readMore ? 'auto' : '400px',
+                    height: readMore ? 'auto' : '250px',
                     overflowY: 'auto',
                     display: 'flex',
                     flexDirection: 'column',
@@ -108,6 +117,7 @@ const ContainerTabs: React.FC<ContainerTabsProps> = ({ tabs, defaultIndex = 0 })
                             '.MuiTabs-flexContainer': {
                                 overflowX: 'auto',
                                 display: 'block',
+                                minWidth: 'min-content'
                                 // width: '2150px',
                             },
                             'MuiPaper-root': {
@@ -122,12 +132,12 @@ const ContainerTabs: React.FC<ContainerTabsProps> = ({ tabs, defaultIndex = 0 })
                     </Tabs>
                 </Paper>
 
-                <Box sx={{ flex: 1, overflowY: 'auto', bgcolor: 'white' }}>
+                <Box sx={{ flex: 1, overflowY: 'hidden', bgcolor: 'white' }}>
                     {tabs.map((tab, idx) => (
                         <Box
                             key={idx}
                             ref={(el: any) => (sectionRefs.current[idx] = el)}
-                            sx={{ minHeight: '100%', p: 3 }}
+                            sx={{ minHeight: '100%' }}
                         >
                             {tab.content}
                         </Box>

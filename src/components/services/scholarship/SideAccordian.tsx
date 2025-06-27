@@ -44,7 +44,7 @@ const SideAccordion: React.FC<SideAccordionProps> = ({
   };
 
   return (
-    <div className="px-7">
+    <div className="lg:px-20 px-4 ">
       <div className="flex flex-wrap gap-6 justify-center items-center bg-[#E4D4FF99] p-5 rounded-xl px-5">
         <div className="flex gap-6 py-2">
           <button className="text-[#3A3A3A] text-xl font-bold">Add Filter</button>
@@ -53,7 +53,7 @@ const SideAccordion: React.FC<SideAccordionProps> = ({
           </button>
         </div>
         {accordionData.map((accordion) => (
-          <FormControl key={accordion.id} style={{ minWidth: 200, backgroundColor: '#FFFFFF', borderRadius: '12px', border: 'none' }}>
+          <FormControl key={accordion.id} style={{ minWidth: 180, backgroundColor: '#FFFFFF', borderRadius: '12px', border: 'none' }}>
             <InputLabel>{accordion.title}</InputLabel>
             {accordion.title === 'Scholarship Amount' && (
               <div>
@@ -63,7 +63,7 @@ const SideAccordion: React.FC<SideAccordionProps> = ({
                   onChange={(e) => setActiveRange(e.target.value[0] as 'Amount' | 'Percentage')}
                   renderValue={(selected) => selected.join(', ')}
                   displayEmpty
-                  sx={{ '& .MuiOutlinedInput-notchedOutline': { border: 'none', width: '150px' }, '&:hover .MuiOutlinedInput-notchedOutline': { border: 'none', width: '150px' }, '& .MuiOutlinedInput-root': { width: '150px' } }}
+                  sx={{ '& .MuiOutlinedInput-notchedOutline': { border: 'none', width: '150px' }, '&:hover .MuiOutlinedInput-notchedOutline': { border: 'none', width: '150px' }, width: '100%' }}
                 >
                   <MenuItem value="Amount">
                     <Checkbox checked={activeRange === 'Amount'} />

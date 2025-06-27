@@ -90,60 +90,33 @@ export default function Types() {
                 },
             ]} />
             <div>
-                <TableContainer component={Paper}>
+                <TableContainer className='!rounded-none' component={Paper}>
                     <Table sx={{ minWidth: 650, border: '1px solid black' }}>
-                        <TableHead>
+                        <TableHead className='border-b-[10px] border-white'>
                             <TableRow sx={{ backgroundColor: '#640075' }}>
                                 <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black' }} className='w-1/2 text-center'>Scholarship</TableCell>
                                 <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black' }} className='w-1/2 text-center'>Main Feature</TableCell>
                             </TableRow>
                         </TableHead>
-                    </Table>
-                </TableContainer>
-                <div className='w-full bg-[#640075] text-center py-4 text-white mt-2.5 rounded-t-md'>{tableData[0].category}</div>
-                <TableContainer component={Paper}>
-                    <Table sx={{ minWidth: 650, border: '1px solid black', borderRadius: '0px' }}>
+
                         <TableBody>
-                            {tableData[0].rows.map((row, index) => (
-                                <TableRow
-                                    key={row.name}
-                                    sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
-                                >
-                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='w-1/2'>{row.name}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }} className='w-1/2' >{row.feature}</TableCell>
-                                </TableRow>
-                            ))}
-                        </TableBody>
-                    </Table>
-                </TableContainer>
-                <div className='w-full bg-[#640075] text-center py-4 text-white border border-black'>{tableData[1].category}</div>
-                <TableContainer component={Paper}>
-                    <Table sx={{ minWidth: 650, border: '1px solid black' }}>
-                        <TableBody>
-                            {tableData[1].rows.map((row, index) => (
-                                <TableRow
-                                    key={row.name}
-                                    sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
-                                >
-                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='w-1/2'>{row.name}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }} className='w-1/2' >{row.feature}</TableCell>
-                                </TableRow>
-                            ))}
-                        </TableBody>
-                    </Table>
-                </TableContainer>
-                <div className='w-full bg-[#640075] text-center py-4 text-white border border-black'>{tableData[2].category}</div>
-                <TableContainer component={Paper}>
-                    <Table sx={{ minWidth: 650, border: '1px solid black' }}>
-                        <TableBody>
-                            {tableData[2].rows.map((row, index) => (
-                                <TableRow
-                                    key={row.name}
-                                    sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
-                                >
-                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='w-1/2'>{row.name}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }} className='w-1/2' >{row.feature}</TableCell>
-                                </TableRow>
+                            {tableData.map((section) => (
+                                <React.Fragment key={section.category}>
+                                    <TableRow>
+                                        <TableCell colSpan={3} sx={{ backgroundColor: '#640075', color: 'white', fontWeight: 'bold', textAlign: 'center', border: '1px solid black' }}>
+                                            {section.category}
+                                        </TableCell>
+                                    </TableRow>
+                                    {section.rows.map((row, index) => (
+                                        <TableRow
+                                            key={row.name}
+                                            sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
+                                        >
+                                            <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='w-1/2'>{row.name}</TableCell>
+                                            <TableCell sx={{ border: '1px solid black' }} className='w-1/2'>{row.feature}</TableCell>
+                                        </TableRow>
+                                    ))}
+                                </React.Fragment>
                             ))}
                         </TableBody>
                     </Table>

@@ -45,9 +45,10 @@ const PreVisa = () => {
                                 <p><strong>→ Master of Arts (MA)</strong></p>
                                 <p><strong>→ Master of Business Administration (MBA)</strong></p>
                                 <p><strong>→ Master of Laws (LLM)</strong></p>
-                                <p><strong>→ Master's in Finance / Accounting / Economics / Management</strong></p>
+                                <p><strong>→ Postgraduate Diplomas and Certificates</strong> </p>
                             </div>
-                            <p><strong>→ Postgraduate Diplomas and Certificates</strong> </p>
+                            <p><strong>→ Master's in Finance / Accounting / Economics / Management</strong></p>
+
                         </div>,
                     ].map((text, index) => (
                         <div key={index} className="flex items-start justify-start md:gap-4 gap-2 font-light">
@@ -60,19 +61,19 @@ const PreVisa = () => {
                     {[
                         <div className="flex flex-col gap-4 font-semibold">
                             <p>Doctoral and Professional Courses</p>
-                            <div className="flex xl:flex-row flex-col items-start xl:gap-6 gap-4">
+                            <div className="flex xl:flex-row flex-col items-start max-w-full  justify-between gap-4">
                                 <p>→ PhD in Engineering, Science, Management, Social Sciences etc.</p>
                                 <p>→ Doctor of Medicine (MD)</p>
                                 <p>→ Juris Doctor (JD) </p>
                                 <p>→ Chartered Financial Analyst (CFA)</p>
                             </div>
-                            <div className="flex xl:flex-row flex-col items-start xl:gap-6 gap-4">
+                            <div className="flex xl:flex-row flex-col items-start max-w-full  justify-between gap-4">
                                 <p>→ Certified Public Accountant (CPA)</p>
                                 <p>→ Architecture </p>
                                 <p>→ Fashion Design, Fine Arts</p>
                                 <p>→ Media and Communication</p>
                             </div>
-                            <div className="flex xl:flex-row flex-col items-start xl:gap-6 gap-4">
+                            <div className="flex xl:flex-row flex-col items-start max-w-full  justify-between gap-4">
                                 <p>→ Data Science, Artificial Intelligence, Machine Learning, Cyber Security </p>
                                 <p>→ Public Policy and Administration</p>
                                 <p>→ Nursing and Healthcare Programs</p>

@@ -12,7 +12,7 @@ const ExpenseCovered = () => {
             <p className='text-justify  md:text-sm text-xs  font-light'>Once your student loan is approved, you have two options for accessing the disbursed funds. You can either withdraw the entire amount at once or choose instalment-based disbursements based on your needs.</p>
             <div className=''>
                 <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6 '>
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3  gap-4">
+                    <div className="grid grid-cols-1   gap-4">
                         {[
                             <p><span className="font-semibold">Tuition Fees:</span> The cost of your course or program.</p>,
                             <p><span className="font-semibold">Books and Supplies:</span> Essential materials for your studies.</p>,

@@ -179,7 +179,7 @@ const TopBanks = () => {
                 Top Banks & NBFCs
                 <span className='text-gradient'> Providing Loans for the Canada</span>
             </h2>
-            <p className='md:text-sm text-xs lg:text-xl font-light'>So, there are two kinds of lenders who can offer you an education loan to study in Canada. They're Banks and NBFCs. Both of them have separate schemes for education loans where the amount, interest rates, and other conditions may vary. In the sections that follow, you'll find out about the best lenders and what their education loan policies are.</p>
+            <p className='md:text-sm text-xs  font-light'>So, there are two kinds of lenders who can offer you an education loan to study in Canada. They're Banks and NBFCs. Both of them have separate schemes for education loans where the amount, interest rates, and other conditions may vary. In the sections that follow, you'll find out about the best lenders and what their education loan policies are.</p>
             <div className=''>
                 <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6  '>
                     <h3 className='md:text-base text-xs font-bold py-4 text-[#02347d]'>Private or Public banks</h3>

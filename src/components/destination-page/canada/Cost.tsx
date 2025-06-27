@@ -121,13 +121,17 @@ const Cost = () => {
                     <Table sx={{ minWidth: 650, border: '1px solid black' }} aria-label="loan comparison table">
                         <TableHead>
                             <TableRow sx={{ backgroundColor: '#640075' }}>
-                                {['Living Costs'].map(
-                                    (header, index) => (
-                                        <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }}>
-                                            {header}
-                                        </TableCell>
-                                    )
-                                )}
+                                <TableCell
+                                    colSpan={3}
+                                    sx={{
+                                        color: '#fff',
+                                        fontWeight: 'bold',
+                                        border: '1px solid black',
+                                        textAlign: 'center'
+                                    }}
+                                >
+                                    Living Costs
+                                </TableCell>
                             </TableRow>
                         </TableHead>
                         <TableBody>

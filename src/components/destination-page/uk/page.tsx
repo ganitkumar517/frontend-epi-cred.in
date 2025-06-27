@@ -4,24 +4,24 @@ import CountryBanner from '@/components/common/CountryBanner'
 import Nav from '@/components/common/Nav'
 import React from 'react'
 import Footer from '@/components/common/Footer'
-// import WhyStudy from './WhyStudy'
-// import Types from './Types'
-// import Cost from './Cost'
-// import ExpenseCovered from './ExpenseCovered'
-// import ContactForm from '@/components/loan-terms/without-coapplicant/ContactForm'
-// import TopBanks from './TopBanks'
-// import LoanAmount from './LoanAmount'
-// import InterestRates from './InterestRates'
-// import RepaymentTerms from './RepaymentTerms'
-// import TaxDeduction from './TaxDeduction'
-// import LoanProcessingTime from './LoanProcessingTime'
-// import PreVisa from './PreVisa'
-// import CommonChallenges from './CommonChallenges'
-// import Step from './Step'
-// import HowToCalculate from './HowToCalculate'
-// import OurPartners from '../us-page/OurPartner'
-// import HowToApply from './HowToApply'
-// import FaqPage from './Faq'
+import WhyStudy from './WhyStudy'
+import Types from './Types'
+import Cost from './Cost'
+import ExpensesCovered from './ExpensesCovered'
+import ContactForm from '@/components/loan-terms/without-coapplicant/ContactForm'
+import TopBanks from './TopBanks'
+import LoanAmount from './LoanAmount'
+import InterestRates from './InterestRates'
+import RepaymentTerms from './RepaymentTerms'
+import TaxDeduction from './TaxDeduction'
+import LoanProcessingTime from './LoanProcessingTime'
+import PreVisa from './PreVisa'
+import CommonChallenges from '../new-zealand/CommonChallenges'
+import Step from './Step'
+import HowToCalculate from './HowToCalculate'
+import OurPartners from '../us-page/OurPartner'
+import HowToApply from './HowToApply'
+import FaqPage from './Faq'
 
 
 
@@ -36,10 +36,10 @@ const page = () => {
             <Nav>
                 <CountryBanner
                     textColor="#C71010"
-                    title="New Zealand Education Loan"
-                    description='Get the best education loan to study in the New-Zealand with EpiCred'
+                    title="UK Education Loan"
+                    description='Get the best education loan to study in the UK with EpiCred'
                     descriptionColor="#000"
-                    logoSrc="/country-image/new-zealand.png"
+                    logoSrc="/country-image/united.png"
                     logoAlt="auxilo"
                     interestRate="Starting from 9.03%"
                     serviceCharge="Free of cost"
@@ -51,10 +51,10 @@ const page = () => {
                         <p>The education loans cover tuition fees, living expenses, study materials, and more ensuring that you focus on your studies without financial stress. Banks and financial institutions typically offer them at flexible terms and competitive interest rates. </p>
                         <p>EpiCred presents to you a comprehensive guide to unlock your academic success. Read this article to make an informed decision and figure out how to navigate the financial stress of moving abroad.</p>
                     </div>
-                    {/* <WhyStudy />
+                    <WhyStudy />
                     <Types />
                     <Cost />
-                    <ExpenseCovered />
+                    <ExpensesCovered />
                     <ContactForm isShow={false} onClose={function (formSubmitted: boolean): void {
                         throw new Error('Function not implemented.')
                     }} prize={undefined} leadBySource={''} country={''} onClickName={''} />
@@ -70,7 +70,7 @@ const page = () => {
                     <HowToCalculate />
                     <OurPartners />
                     <HowToApply />
-                    <FaqPage /> */}
+                    <FaqPage />
 
 
 

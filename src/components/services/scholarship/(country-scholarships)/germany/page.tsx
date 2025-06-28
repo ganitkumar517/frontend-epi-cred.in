@@ -17,11 +17,11 @@ import CTAButton from '../common/CTAButton';
 
 const tabItems = [
     { label: 'Introduction', content: <Introduction /> },
-    { label: 'Types of Scholarships Available in the Australia', content: <Types /> },
+    { label: 'Types of Scholarships Available in the Germany', content: <Types /> },
     { label: 'Government Scholarships', content: <GovernmentScholarship /> },
     { label: 'Private Scholarships', content: <NonGovtScholarship /> },
     { label: 'University Specific Scholarships', content: <UniversitySpecificScholarship /> },
-    { label: 'Tips to Increase Your Chances to Get a Scholarship in Australia', content: <Tips /> },
+    { label: 'Tips to Increase Your Chances to Get a Scholarship', content: <Tips /> },
 ];
 
 export default function page() {
@@ -67,9 +67,9 @@ export default function page() {
                     }
                 />
                 <ContainerTabs tabs={tabItems} />
-                <ListingData selectedCountry={"france"} />
+                <ListingData selectedCountry={"Germany"} />
                 <FaqPage />
-                <div className="px-4 md:px-8">
+                <div className="px-4 md:px-8 lg:px-20">
                     <CTAButton description='Secure the Remaining Funds for Your Germany Education' buttonText='Apply Now' onClick={() => { }} />
                 </div>
             </div>

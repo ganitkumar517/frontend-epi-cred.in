@@ -21,7 +21,7 @@ const tabItems = [
     { label: 'Government Scholarships', content: <GovernmentScholarship /> },
     { label: 'Non-Government Scholarships', content: <NonGovtScholarship /> },
     { label: 'University Specific Scholarships in the US', content: <UniversitySpecificScholarship /> },
-    { label: 'Tips to Maximize Your Chances', content: <Tips /> },
+    { label: 'Tips to Maximize Your Chances to Get a Scholarship in the USA', content: <Tips /> },
 ];
 
 export default function page() {
@@ -67,9 +67,9 @@ export default function page() {
                     }
                 />
                 <ContainerTabs tabs={tabItems} />
-                <ListingData selectedCountry='US' />
+                <ListingData selectedCountry='USA' />
                 <FaqPage />
-                <div className="px-4 md:px-8 ">
+                <div className="px-4 md:px-8 lg:px-20 ">
                     <CTAButton description='Secure the Remaining Funds for Your USA Education' buttonText='Apply Now' onClick={() => { }} />
                 </div>
             </div>

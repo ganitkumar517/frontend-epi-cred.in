@@ -40,8 +40,8 @@ export default function SomeOthers() {
         },
     ];
     return (
-        <div className='flex flex-col gap-8'>
-            <DescriptionToTitle title='Some Other ' description=' UK Scholarships For Indian Students' />
+        <div className='flex flex-col gap-6 py-12'>
+            <DescriptionToTitle title=' UK Scholarships For Indian Students' description='Some Other ' />
             <Description description='Here is a table showing the scholarship availability by degree level: ' />
             <div>
                 <TableContainer className='!rounded-none' component={Paper}>

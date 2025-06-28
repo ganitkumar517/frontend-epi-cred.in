@@ -60,7 +60,7 @@ const ContainerTabs: React.FC<ContainerTabsProps> = ({ tabs, defaultIndex = 0 })
     }, []);
 
     return (
-        <div className='!rounded-xl px-4 md:px-4 lg:px-20 my-16 overflow-hidden'>
+        <div className='!rounded-xl px-0 md:px-4 lg:px-20 my-16 overflow-hidden'>
             <Box
                 sx={{
                     height: readMore ? 'auto' : '250px',
@@ -132,7 +132,7 @@ const ContainerTabs: React.FC<ContainerTabsProps> = ({ tabs, defaultIndex = 0 })
                     </Tabs>
                 </Paper>
 
-                <Box sx={{ flex: 1, overflowY: 'hidden', bgcolor: 'white' }}>
+                <Box sx={{ flex: 1, overflowY: 'hidden', bgcolor: 'white' }} className="px-4 md:px-0">
                     {tabs.map((tab, idx) => (
                         <Box
                             key={idx}

@@ -62,14 +62,14 @@ export default function Types() {
                 },
                 {
                     name: 'UNSW International Scholarships',
-                    feature: 'UNSW International Scholarships',
+                    feature: 'Full/partial tuition fee scholarships, living allowances ',
                     eligibility: 'Bachelor’s, Master’s'
                 },
             ],
         },
     ];
     return (
-        <div className='flex flex-col gap-8'>
+        <div className='flex flex-col gap-6 py-12'>
             <TitleToDescription title='Types of Scholarships ' description=' Available in Australia' />
             <Description description='There are three main categories of scholarships, and they are further divided into merit-based and need-based. All the scholarships have different eligibility criteria, and you must check this so there is no state of perplexity. These three main categories are:' />
             <ColorCard data={[
@@ -91,9 +91,9 @@ export default function Types() {
                     <Table sx={{ minWidth: 650, border: '1px solid black' }}>
                         <TableHead className='border-b-[10px] border-white'>
                             <TableRow sx={{ backgroundColor: '#640075' }}>
-                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black' }} className='w-1/3 text-center'>Scholarship</TableCell>
-                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black' }} className='w-1/3 text-center'>Key Feature</TableCell>
-                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black' }} className='w-1/3 text-center'>Eligibility Criteria</TableCell>
+                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black' }} className='w-1/3 text-center md:text-sm text-xs'>Scholarship</TableCell>
+                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black' }} className='w-1/3 text-center md:text-sm text-xs'>Key Feature</TableCell>
+                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black' }} className='w-1/3 text-center md:text-sm text-xs'>Eligibility Criteria</TableCell>
                             </TableRow>
                         </TableHead>
 
@@ -101,7 +101,7 @@ export default function Types() {
                             {tableData.map((section) => (
                                 <React.Fragment key={section.category}>
                                     <TableRow>
-                                        <TableCell colSpan={3} sx={{ backgroundColor: '#640075', color: 'white', fontWeight: 'bold', textAlign: 'center', border: '1px solid black' }}>
+                                        <TableCell colSpan={3} sx={{ backgroundColor: '#640075', color: 'white', fontWeight: 'bold', textAlign: 'center', border: '1px solid black' }} className='md:text-sm text-xs'>
                                             {section.category}
                                         </TableCell>
                                     </TableRow>
@@ -110,9 +110,9 @@ export default function Types() {
                                             key={row.name}
                                             sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                                         >
-                                            <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='w-1/3'>{row.name}</TableCell>
-                                            <TableCell sx={{ border: '1px solid black' }} className='w-1/3'>{row.feature}</TableCell>
-                                            <TableCell sx={{ border: '1px solid black' }} className='w-1/3'>{row.eligibility}</TableCell>
+                                            <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='w-1/3 md:text-sm text-xs'>{row.name}</TableCell>
+                                            <TableCell sx={{ border: '1px solid black' }} className='w-1/3 md:text-sm text-xs'>{row.feature}</TableCell>
+                                            <TableCell sx={{ border: '1px solid black' }} className='w-1/3 md:text-sm text-xs'>{row.eligibility}</TableCell>
                                         </TableRow>
                                     ))}
                                 </React.Fragment>

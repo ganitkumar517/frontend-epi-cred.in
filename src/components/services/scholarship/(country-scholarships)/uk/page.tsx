@@ -69,9 +69,9 @@ export default function page() {
                     }
                 />
                 <ContainerTabs tabs={tabItems} />
-                <ListingData selectedCountry={"france"} />
+                <ListingData selectedCountry={"UK"} />
                 <FaqPage />
-                <div className="px-4 md:px-8">
+                <div className="px-4 md:px-8 lg:px-20">
                     <CTAButton description='Secure the Remaining Funds for Your Ireland Education' buttonText='Apply Now' onClick={() => { }} />
                 </div>
             </div>

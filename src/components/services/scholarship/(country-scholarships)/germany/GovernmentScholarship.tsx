@@ -8,11 +8,11 @@ import { Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow
 export default function GovernmentScholarship() {
 
   return (
-    <div className='flex flex-col gap-8'>
+    <div className='flex flex-col gap-6 py-12'>
       <TitleToDescription title='Government ' description='Scholarships' />
       <Description description='The Government scholarships are funded by the German government, vision for international education and research collaboration between the global countries. ' />
       <BlueAccordion title='1. DAAD Scholarship' description={
-        <div className='flex flex-col gap-4'>
+        <div className='flex flex-col gap-6'>
           <div>
             <p className='md:text-sm text-xs font-bold'>Overview:</p>
             <Description description={`German Academic Exchange Service, this scholarship provides financial support to international students pursuing a master’s, PhD, and postdoctoral studies.`} />
@@ -20,7 +20,7 @@ export default function GovernmentScholarship() {
           <div className='flex flex-col gap-6'>
             <div>
               <p className='md:text-sm text-xs font-bold'>Eligibility:</p>
-              <div>
+              <div className='font-light'>
                 → Must be a citizen of India or a citizen of a country eligible for DAAD funding. <br />
                 → Good Academic Performance. <br />
                 → Relevant 2 years of professional experience in a relevant course or degree. <br />
@@ -29,7 +29,7 @@ export default function GovernmentScholarship() {
             </div>
             <div>
               <p className='md:text-sm text-xs font-bold'>What it offers: </p>
-              <div>
+              <div className='font-light'>
                 → Monthly stipend- The scholarship provides €992 per month for Master's students and €1,300 for PhD students. <br />
                 → Travel Allowance: Scholarship offers travel allowances, which include airfares. <br />
                 → Health Insurance: The scholarship also provides health insurance for international students. <br />
@@ -53,7 +53,7 @@ export default function GovernmentScholarship() {
         </div>
       } />
       <PurpleAccordion title='2. Erasmus+' description={
-        <div className='flex flex-col gap-4'>
+        <div className='flex flex-col gap-6'>
           <div>
             <p className='md:text-sm text-xs font-bold'>Overview:</p>
             <Description description={`It's funded by the European Union, and the scholarship provides financial aid to students who have enrolled in the joint program between German and other European universities.`} />
@@ -61,14 +61,14 @@ export default function GovernmentScholarship() {
           <div className='flex flex-col gap-6'>
             <div>
               <p className='md:text-sm text-xs font-bold'>Eligibility:</p>
-              <div>
+              <div className='font-light'>
                 → Must be enrolled in a participating university <br />
                 → Good academic standing
               </div>
             </div>
             <div>
               <p className='md:text-sm text-xs font-bold'>What it offers: </p>
-              <div>
+              <div className='font-light'>
                 → Monthly stipend €1400 per month <br />
                 → Travel and visa grants <br />
                 → Tuition fee waivers
@@ -91,7 +91,7 @@ export default function GovernmentScholarship() {
         </div>
       } />
       <BlueAccordion title='3. Deutschland stipendium' description={
-        <div className='flex flex-col gap-4'>
+        <div className='flex flex-col gap-6'>
           <div>
             <p className='md:text-sm text-xs font-bold'>Overview:</p>
             <Description description={`This scholarship is awarded by the government based on the merit of students. The scholarship provides students with financial support of €300 per month.`} />
@@ -99,14 +99,14 @@ export default function GovernmentScholarship() {
           <div className='flex flex-col gap-6'>
             <div>
               <p className='md:text-sm text-xs font-bold'>Eligibility:</p>
-              <div>
+              <div className='font-light'>
                 → Enrolled or accepted in a public or state-recognized German university <br />
                 → Demonstrated academic excellence and social commitment
               </div>
             </div>
             <div>
               <p className='md:text-sm text-xs font-bold'>What it offers: </p>
-              <div>
+              <div className='font-light'>
                 → €300/month (split between private sponsors and the government)
               </div>
             </div>

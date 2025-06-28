@@ -9,6 +9,7 @@ export default function Tips() {
         <div className='flex flex-col gap-8'>
             <TitleToDescription title='Tips to Maximize Your Chances ' description=' to Get a Scholarship in New Zealand' />
             <Description description='These scholarships are much sought after, which is one of the reasons why it is so difficult to get one. Although there are established requirements, merely passing these will not be enough. You will have to work even harder to make yourself eligible to be awarded a scholarship to study in New Zealand.' />
+            <p className='md:text-sm text-xs font-bold'>Follow these tips: </p>
             <div className='flex flex-col gap-4'>
                 <PointWithCheck description={"It would be better if you highlight your leadership, achievements, and community service work through your documents like SOP, CV, and even LOR. The committee does value these things."} />
                 <PointWithCheck description={"In the case of a need-based scholarship, try to show your financial hardships and emphasize how this scholarship will reduce the burden. "} />

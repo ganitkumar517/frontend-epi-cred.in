@@ -21,7 +21,7 @@ const tabItems = [
     { label: 'Government Scholarships', content: <GovernmentScholarship /> },
     { label: 'Private Scholarships', content: <NonGovtScholarship /> },
     { label: 'University Specific Scholarships', content: <UniversitySpecificScholarship /> },
-    { label: 'Tips to Increase Your Chances to Get a Scholarship in Australia', content: <Tips /> },
+    { label: 'Tips to Increase Your Chances to Get a Scholarship', content: <Tips /> },
 ];
 
 export default function page() {
@@ -67,9 +67,9 @@ export default function page() {
                     }
                 />
                 <ContainerTabs tabs={tabItems} />
-                <ListingData selectedCountry={"france"} />
+                <ListingData selectedCountry={"Australia"} />
                 <FaqPage />
-                <div className="px-4 md:px-8">
+                <div className="px-4 md:px-8 lg:px-20">
                     <CTAButton description='Secure the Remaining Funds for Your Australia Education' buttonText='Apply Now' onClick={() => { }} />
                 </div>
             </div>

@@ -6,7 +6,7 @@ import ContactForm from '../common/ContactForm'
 
 export default function Tips() {
     return (
-        <div className='flex flex-col gap-8'>
+        <div className='flex flex-col gap-6 py-12'>
             <TitleToDescription title='Tips to Increase Your Chances ' description=' to Get a Scholarship in Canada ' />
             <div className='flex flex-col gap-4'>
                 <PointWithCheck description={"It would be better if you highlight your leadership, achievements and community service work through your documents like SOP, CV and even LOR. The committee does value these things"} />

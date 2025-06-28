@@ -6,13 +6,15 @@ import ContactForm from '../common/ContactForm'
 
 export default function Tips() {
     return (
-        <div className='flex flex-col gap-8'>
+        <div className='flex flex-col gap-6 py-12'>
             <TitleToDescription title='Tips to Increase Your Chances ' description=' to Get a Scholarship in France ' />
             <Description description='All these are much sought-after scholarships, and due to that very reason, it is quite challenging to get one. There are some criteria for eligibility, but clearing them alone is not enough. You will need to work harder to make the most of your opportunity and increase your chances of getting a scholarship. and get a scholarship to study in France.' />
             <p className='md:text-sm text-xs font-bold'>Follow these tips: </p>
-            <PointWithCheck description={"Most scholarships, such as Eiffel Excellence and Charpak programs, require strong academic records. A minimum 7.5 CGPA out of 10 is needed. Maintain a good academic record. "} />
-            <PointWithCheck description={"Write an honest and well-structured SOP that highlights your academic achievements, extracurricular activities, leadership qualities, and future goals. Show how the scholarship will help you achieve them. "} />
-            <PointWithCheck description={"Double-check that all required documents are included, properly formatted, and free from errors before submitting. "} />
+            <div className='flex flex-col gap-4'>
+                <PointWithCheck description={"Most scholarships, such as Eiffel Excellence and Charpak programs, require strong academic records. A minimum 7.5 CGPA out of 10 is needed. Maintain a good academic record. "} />
+                <PointWithCheck description={"Write an honest and well-structured SOP that highlights your academic achievements, extracurricular activities, leadership qualities, and future goals. Show how the scholarship will help you achieve them. "} />
+                <PointWithCheck description={"Double-check that all required documents are included, properly formatted, and free from errors before submitting. "} />
+            </div>
             <ContactForm isShow={false} onClose={function (formSubmitted: boolean): void {
                 throw new Error('Function not implemented.')
             }} prize={undefined} leadBySource={''} country={''} onClickName={''} />

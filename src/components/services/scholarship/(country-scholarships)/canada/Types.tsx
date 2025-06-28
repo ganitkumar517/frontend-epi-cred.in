@@ -71,7 +71,7 @@ export default function Types() {
         },
     ];
     return (
-        <div className='flex flex-col gap-8'>
+        <div className='flex flex-col gap-6 py-12'>
             <TitleToDescription title='Types of Scholarships ' description=' Available in Canada ' />
             <Description description='Indian students can apply for various types of scholarships in Canada: ' />
             <ColorCard data={[
@@ -94,8 +94,8 @@ export default function Types() {
                     <Table sx={{ minWidth: 650, border: '1px solid black' }}>
                         <TableHead className='border-b-[10px] border-white'>
                             <TableRow sx={{ backgroundColor: '#640075' }}>
-                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black' }} className='w-1/2 text-center'>Scholarship</TableCell>
-                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black' }} className='w-1/2 text-center'>Main Feature</TableCell>
+                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black' }} className='w-1/2 text-center md:text-sm text-xs'>Scholarship</TableCell>
+                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black' }} className='w-1/2 text-center md:text-sm text-xs'>Main Feature</TableCell>
                             </TableRow>
                         </TableHead>
 
@@ -103,7 +103,7 @@ export default function Types() {
                             {tableData.map((section) => (
                                 <React.Fragment key={section.category}>
                                     <TableRow>
-                                        <TableCell colSpan={3} sx={{ backgroundColor: '#640075', color: 'white', fontWeight: 'bold', textAlign: 'center', border: '1px solid black' }}>
+                                        <TableCell colSpan={3} sx={{ backgroundColor: '#640075', color: 'white', fontWeight: 'bold', textAlign: 'center', border: '1px solid black' }} className='md:text-sm text-xs'>
                                             {section.category}
                                         </TableCell>
                                     </TableRow>
@@ -112,8 +112,8 @@ export default function Types() {
                                             key={row.name}
                                             sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                                         >
-                                            <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='w-1/2'>{row.name}</TableCell>
-                                            <TableCell sx={{ border: '1px solid black' }} className='w-1/2'>{row.feature}</TableCell>
+                                            <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='w-1/2 md:text-sm text-xs'>{row.name}</TableCell>
+                                            <TableCell sx={{ border: '1px solid black' }} className='w-1/2 md:text-sm text-xs'>{row.feature}</TableCell>
                                         </TableRow>
                                     ))}
                                 </React.Fragment>

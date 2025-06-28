@@ -8,10 +8,12 @@ export default function Tips() {
     return (
         <div className='flex flex-col gap-8'>
             <TitleToDescription title='TIPS ' description=' for the Indian Students' />
-            <PointWithCheck description={"Before applying, first take time to research the Scholarship and the type of financial aid it offers, etc."} />
-            <PointWithCheck description={"While applying, customize your statement and essays which reflect the scholarship objective and match the criteria. "} />
-            <PointWithCheck description={"Include professionals and attach academic achievement letters of recommendation, which positively impact your application."} />
-            <PointWithCheck description={"Some scholarships may require interviews, practice common questions and scenarios, and try to give two or three mock interviews. "} />
+            <div className='flex flex-col gap-4'>
+                <PointWithCheck description={"Before applying, first take time to research the Scholarship and the type of financial aid it offers, etc."} />
+                <PointWithCheck description={"While applying, customize your statement and essays which reflect the scholarship objective and match the criteria. "} />
+                <PointWithCheck description={"Include professionals and attach academic achievement letters of recommendation, which positively impact your application."} />
+                <PointWithCheck description={"Some scholarships may require interviews, practice common questions and scenarios, and try to give two or three mock interviews. "} />
+            </div>
             <ContactForm isShow={false} onClose={function (formSubmitted: boolean): void {
                 throw new Error('Function not implemented.')
             }} prize={undefined} leadBySource={''} country={''} onClickName={''} />

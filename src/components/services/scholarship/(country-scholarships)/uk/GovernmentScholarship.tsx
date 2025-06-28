@@ -67,10 +67,10 @@ export default function GovernmentScholarship() {
     },
   ];
   return (
-    <div className='flex flex-col gap-8'>
+    <div className='flex flex-col gap-6 py-12'>
       <TitleToDescription title='Government ' description='Scholarships' />
       <BlueAccordion title='1. Chevening Scholarships' description={
-        <div className='flex flex-col gap-4'>
+        <div className='flex flex-col gap-6'>
           <div>
             <p className='md:text-sm text-xs font-bold'>Overview:</p>
             <Description description={`This scholarship is open to students who are applying for master's and Ph.D. programs in specific fields like engineering, economics, and law.`} />
@@ -78,7 +78,7 @@ export default function GovernmentScholarship() {
           <div className='flex flex-col gap-6'>
             <div>
               <p className='md:text-sm text-xs font-bold'>What it offers:</p>
-              <div>
+              <div className='font-light'>
                 The Chevening UK scholarships for Indian students offer various fees and allowances. Here is the list: <br />
                 → University tuition fees and monthly stipend <br />
                 → Travel allowance from India to the UK & the UK to India <br />
@@ -88,7 +88,7 @@ export default function GovernmentScholarship() {
             </div>
             <div>
               <p className='md:text-sm text-xs font-bold'>Eligibility: </p>
-              <div>
+              <div className='font-light'>
                 → Indian citizenship or holding citizenship of a Chevening-eligible territory or country. <br />
                 → Undergraduate degree. <br />
                 → Proof of English proficiency tests like IELTS, TOEFL, or equivalent. <br />
@@ -97,13 +97,13 @@ export default function GovernmentScholarship() {
             </div>
             <div>
               <p className='md:text-sm text-xs font-bold'>Course Requirement:</p>
-              <div>
+              <div className='font-light'>
                 Students must be enrolled in a full-time course, which generally starts in September/October. The UK scholarships for Indian students offer a master's program, not a research-funded MRes program. Other than this course it can't be part-time or long-term.
               </div>
             </div>
             <div>
               <p className='md:text-sm text-xs font-bold'>Application Period:</p>
-              <div>
+              <div className='font-light'>
                 The application process starts from August and closes in November annually.
               </div>
             </div>
@@ -114,7 +114,7 @@ export default function GovernmentScholarship() {
                     <TableRow sx={{ backgroundColor: '#640075' }}>
                       {['Degree', 'Scholarship Availability'].map(
                         (header, index) => (
-                          <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='!font-sarabun'>
+                          <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='!font-sarabun md:text-sm text-xs'>
                             {header}
                           </TableCell>
                         )
@@ -127,8 +127,8 @@ export default function GovernmentScholarship() {
                         key={index}
                         sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                       >
-                        <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='!font-sarabun'>{row.degree}</TableCell>
-                        <TableCell sx={{ border: '1px solid black' }} className='!font-sarabun'>{row.scholarship}</TableCell>
+                        <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='!font-sarabun md:text-sm text-xs'>{row.degree}</TableCell>
+                        <TableCell sx={{ border: '1px solid black' }} className='!font-sarabun md:text-sm text-xs'>{row.scholarship}</TableCell>
                       </TableRow>
                     ))}
                   </TableBody>
@@ -147,7 +147,7 @@ export default function GovernmentScholarship() {
           <div className='flex flex-col gap-6'>
             <div>
               <p className='md:text-sm text-xs font-bold'>What it offers:</p>
-              <div>
+              <div className='font-light'>
                 The Commonwealth UK scholarships for Indian students offer various fees and allowances. Here is the list: <br />
                 → Tuition fees  <br />
                 → Travel allowance to and from the UK.  <br />
@@ -156,7 +156,7 @@ export default function GovernmentScholarship() {
             </div>
             <div>
               <p className='md:text-sm text-xs font-bold'>Eligibility: </p>
-              <div>
+              <div className='font-light'>
                 → Indian citizenship or holding citizenship of a Commonwealth country. <br />
                 → Meet English language proficiency requirements (e.g., IELTS, TOEFL, or equivalent).  <br />
                 → Undergraduate degree with at least 60% marks. <br />
@@ -165,7 +165,7 @@ export default function GovernmentScholarship() {
             </div>
             <div>
               <p className='md:text-sm text-xs font-bold'>Application Period:</p>
-              <div>
+              <div className='font-light'>
                 The application form start may vary depending upon the course but generally starts in September and ends in December. The distance learning course application form may vary from the regular course application form.
               </div>
             </div>
@@ -176,7 +176,7 @@ export default function GovernmentScholarship() {
                     <TableRow sx={{ backgroundColor: '#640075' }}>
                       {['Type of Scholarship ', 'Target Students', 'Level of Study'].map(
                         (header, index) => (
-                          <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='!font-sarabun'>
+                          <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='!font-sarabun md:text-sm text-xs'>
                             {header}
                           </TableCell>
                         )
@@ -189,9 +189,9 @@ export default function GovernmentScholarship() {
                         key={index}
                         sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                       >
-                        <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='!font-sarabun'>{row.type}</TableCell>
-                        <TableCell sx={{ border: '1px solid black' }} className='!font-sarabun'>{row.student}</TableCell>
-                        <TableCell sx={{ border: '1px solid black' }} className='!font-sarabun'>{row.level}</TableCell>
+                        <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='!font-sarabun md:text-sm text-xs'>{row.type}</TableCell>
+                        <TableCell sx={{ border: '1px solid black' }} className='!font-sarabun md:text-sm text-xs'>{row.student}</TableCell>
+                        <TableCell sx={{ border: '1px solid black' }} className='!font-sarabun md:text-sm text-xs'>{row.level}</TableCell>
                       </TableRow>
                     ))}
                   </TableBody>
@@ -210,14 +210,14 @@ export default function GovernmentScholarship() {
           <div className='flex flex-col gap-6'>
             <div>
               <p className='md:text-sm text-xs font-bold'>What it offers:</p>
-              <div>
+              <div className='font-light'>
                 → Scholarship provides £10,000 towards tuition fees for a 1-year master's program. <br />
                 → Universities partnership - the University of Edinburgh, the University of Manchester, the University of Bath, and more.
               </div>
             </div>
             <div>
               <p className='md:text-sm text-xs font-bold'>Eligibility: </p>
-              <div>
+              <div className='font-light'>
                 → Indian citizenship. <br />
                 → Must hold an Undergraduate degree.<br />
                 → Meet English language proficiency tests like IELTS, TOEFL, or equivalent.
@@ -225,7 +225,7 @@ export default function GovernmentScholarship() {
             </div>
             <div>
               <p className='md:text-sm text-xs font-bold'>Application Period:</p>
-              <div>
+              <div className='font-light'>
                 Application forms are generally available from April to July; it may vary from college to college.
               </div>
             </div>
@@ -236,7 +236,7 @@ export default function GovernmentScholarship() {
                     <TableRow sx={{ backgroundColor: '#640075' }}>
                       {['Degree', 'Scholarship Availability'].map(
                         (header, index) => (
-                          <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='!font-sarabun'>
+                          <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='!font-sarabun md:text-sm text-xs'>
                             {header}
                           </TableCell>
                         )
@@ -249,8 +249,8 @@ export default function GovernmentScholarship() {
                         key={index}
                         sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                       >
-                        <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='!font-sarabun'>{row.degree}</TableCell>
-                        <TableCell sx={{ border: '1px solid black' }} className='!font-sarabun'>{row.scholarship}</TableCell>
+                        <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='!font-sarabun md:text-sm text-xs'>{row.degree}</TableCell>
+                        <TableCell sx={{ border: '1px solid black' }} className='!font-sarabun md:text-sm text-xs'>{row.scholarship}</TableCell>
                       </TableRow>
                     ))}
                   </TableBody>

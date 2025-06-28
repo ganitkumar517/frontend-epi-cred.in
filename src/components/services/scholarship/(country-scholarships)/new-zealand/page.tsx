@@ -5,7 +5,7 @@ import ClaimFormDialog from '@/components/trending-page/ClaimFormDialog';
 import ServiceBanner from '@/components/common/ServiceBanner';
 import ContainerTabs from '../common/ContainerTabs';
 import Introduction from './Introduction';
-// import FaqPage from './Faq';
+import FaqPage from './Faq';
 import Types from './Types';
 import GovernmentScholarship from './GovernmentScholarship';
 import NonGovtScholarship from './NonGovtScholarship';
@@ -21,7 +21,7 @@ const tabItems = [
     { label: 'Government Scholarships', content: <GovernmentScholarship /> },
     { label: 'Non-Government Scholarships', content: <NonGovtScholarship /> },
     { label: 'University Specific Scholarships', content: <UniversitySpecificScholarship /> },
-    { label: 'Tips to Maximize Your Chances to Get a Scholarship in the USA ', content: <Tips /> },
+    { label: 'Tips to Maximize Your Chances to Get a Scholarship', content: <Tips /> },
 ];
 
 export default function page() {
@@ -67,9 +67,9 @@ export default function page() {
                     }
                 />
                 <ContainerTabs tabs={tabItems} />
-                <ListingData selectedCountry={"new-zealand"} />
-                {/* <FaqPage /> */}
-                <div className="px-4 md:px-8">
+                <ListingData selectedCountry={"New Zealand"} />
+                <FaqPage />
+                <div className="px-4 md:px-8 lg:px-20">
                     <CTAButton description='Secure the Remaining Funds for Your Ireland Education' buttonText='Apply Now' onClick={() => { }} />
                 </div>
             </div>

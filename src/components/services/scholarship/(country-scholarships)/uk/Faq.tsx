@@ -77,11 +77,6 @@ const faqLeap = [
     answer: "Yes, students can apply for multiple scholarships. However, if the scholarships cover similar expenses, you will typically need to accept only one.",
   },
   {
-    question: "Is IELTS required for France? ",
-    answer:
-      "If you're applying to an English-taught program, many French universities require proof of English proficiency. IELTS, TOEFL, or other tests like PTE may be accepted. ",
-  },
-  {
     question: "What are the eligibility criteria for the Great UK scholarship?",
     answer:
       <div>

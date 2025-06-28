@@ -50,9 +50,9 @@ export default function NonGovtScholarship() {
     ];
     return (
         <div className='flex flex-col gap-8'>
-            <TitleToDescription title='Government ' description='Scholarships' />
+            <TitleToDescription title='Non-Government ' description='Scholarships' />
             <BlueAccordion title={`1. Women's Scholarships from the British Council`} description={
-                <div className='flex flex-col gap-4'>
+                <div className='flex flex-col gap-6'>
                     <div>
                         <p className='md:text-sm text-xs font-bold'>Overview:</p>
                         <Description description={`The primary goal of the British council UK scholarships for Indian students is to encourage women with backgrounds in science, technology, engineering, and mathematics (STEM) to pursue postgraduate studies in the United Kingdom. The primary goals of the scholarship are to close the gender gap and boost female participation.`} />
@@ -60,7 +60,7 @@ export default function NonGovtScholarship() {
                     <div className='flex flex-col gap-6'>
                         <div>
                             <p className='md:text-sm text-xs font-bold'>What it offers:</p>
-                            <div>
+                            <div className='font-light'>
                                 → Cover academic fees, <br />
                                 → Visa and health coverage fees.  <br />
                                 → Living allowances and other economic support.
@@ -68,7 +68,7 @@ export default function NonGovtScholarship() {
                         </div>
                         <div>
                             <p className='md:text-sm text-xs font-bold'>Eligibility: </p>
-                            <div>
+                            <div className='font-light'>
                                 → Indian women with a STEM background. <br />
                                 → Belong to the middle class and lower middle class. <br />
                                 → It requires an English proficiency certificate like IELTS, TOEFL, or equivalent.
@@ -76,7 +76,7 @@ export default function NonGovtScholarship() {
                         </div>
                         <div>
                             <p className='md:text-sm text-xs font-bold'>Application Period:</p>
-                            <div>
+                            <div className='font-light'>
                                 The application form opens from either December or January, and deadlines vary from university to university.
                             </div>
                         </div>
@@ -87,7 +87,7 @@ export default function NonGovtScholarship() {
                                         <TableRow sx={{ backgroundColor: '#640075' }}>
                                             {['Degree', 'Scholarship Availability'].map(
                                                 (header, index) => (
-                                                    <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='!font-sarabun'>
+                                                    <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='!font-sarabun md:text-sm text-xs'>
                                                         {header}
                                                     </TableCell>
                                                 )
@@ -100,8 +100,8 @@ export default function NonGovtScholarship() {
                                                 key={index}
                                                 sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                                             >
-                                                <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='!font-sarabun'>{row.degree}</TableCell>
-                                                <TableCell sx={{ border: '1px solid black' }} className='!font-sarabun'>{row.scholarship}</TableCell>
+                                                <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='!font-sarabun md:text-sm text-xs'>{row.degree}</TableCell>
+                                                <TableCell sx={{ border: '1px solid black' }} className='!font-sarabun md:text-sm text-xs'>{row.scholarship}</TableCell>
                                             </TableRow>
                                         ))}
                                     </TableBody>
@@ -112,10 +112,10 @@ export default function NonGovtScholarship() {
                 </div>
             } />
             <PurpleAccordion title='2. Charles Wallace India Trust Scholarships ' description={
-                <div className='flex flex-col gap-4'>
+                <div className='flex flex-col gap-6'>
                     <div>
                         <p className='md:text-sm text-xs font-bold'>Overview:</p>
-                        <div className='md:text-sm text-xs'>
+                        <div className='md:text-sm text-xs font-light'>
                             Charles Wallace India Trust (CWIT) UK scholarships for Indian Students aim to support Indian professionals in the arts, heritage conservation, and humanities. The scholarship covers 10 months of financial aid to the Indian students. The CWIT partnership with the University of Oxford, Ruskin School of Art, provides scholarships to students. For more details, you can check out the CWIT official website and contact them from the given email  <a
                                 href="mailto:graduate@rsa.ox.ac.uk"
                                 className="hover:underline text-[#4479CE]"
@@ -127,7 +127,7 @@ export default function NonGovtScholarship() {
                     <div className='flex flex-col gap-6'>
                         <div>
                             <p className='md:text-sm text-xs font-bold'>What it offers:</p>
-                            <div>
+                            <div className='font-light'>
                                 → Covers living expenses <br />
                                 → Accommodation in the UK and other allowances. <br />
                                 → International Travel cost of £700.
@@ -135,7 +135,7 @@ export default function NonGovtScholarship() {
                         </div>
                         <div>
                             <p className='md:text-sm text-xs font-bold'>Eligibility: </p>
-                            <div>
+                            <div className='font-light'>
                                 → Indian citizenship and reside in India. <br />
                                 → Age between 25 and 38. <br />
                                 → Must be an undergraduate, diploma, or any professional qualification with a specialization subject. <br />
@@ -146,8 +146,9 @@ export default function NonGovtScholarship() {
                         </div>
                         <div>
                             <p className='md:text-sm text-xs font-bold'>Application Period:</p>
-                            <div>
-                                The application form starts from December/January for each university, and the deadline is usually in January.                            </div>
+                            <div className='font-light'>
+                                The application form starts from December/January for each university, and the deadline is usually in January.
+                            </div>
                         </div>
                         <div>
                             <TableContainer className='!rounded-none' component={Paper}>
@@ -156,7 +157,7 @@ export default function NonGovtScholarship() {
                                         <TableRow sx={{ backgroundColor: '#640075' }}>
                                             {['Degree', 'Scholarship Availability'].map(
                                                 (header, index) => (
-                                                    <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='!font-sarabun'>
+                                                    <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='!font-sarabun md:text-sm text-xs'>
                                                         {header}
                                                     </TableCell>
                                                 )
@@ -169,8 +170,8 @@ export default function NonGovtScholarship() {
                                                 key={index}
                                                 sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                                             >
-                                                <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='!font-sarabun'>{row.degree}</TableCell>
-                                                <TableCell sx={{ border: '1px solid black' }} className='!font-sarabun'>{row.scholarship}</TableCell>
+                                                <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='!font-sarabun md:text-sm text-xs'>{row.degree}</TableCell>
+                                                <TableCell sx={{ border: '1px solid black' }} className='!font-sarabun md:text-sm text-xs'>{row.scholarship}</TableCell>
                                             </TableRow>
                                         ))}
                                     </TableBody>
@@ -181,7 +182,7 @@ export default function NonGovtScholarship() {
                 </div>
             } />
             <BlueAccordion title='3. Felix Scholarships' description={
-                <div className='flex flex-col gap-4'>
+                <div className='flex flex-col gap-6'>
                     <div>
                         <p className='md:text-sm text-xs font-bold'>Overview:</p>
                         <Description description={`The Felix UK scholarship for Indian students offers financial aid to underprivileged students from India. Students get scholarships at three universities- the University of Oxford, the University of Reading, and SOAS, University of London, to pursue postgraduate studies.`} />
@@ -189,7 +190,7 @@ export default function NonGovtScholarship() {
                     <div className='flex flex-col gap-6'>
                         <div>
                             <p className='md:text-sm text-xs font-bold'>What it offers:</p>
-                            <div>
+                            <div className='font-light'>
                                 → Full tuition fees, <br />
                                 → Living expenses and other allowances.  <br />
                                 → UK to India return airfare.
@@ -197,7 +198,7 @@ export default function NonGovtScholarship() {
                         </div>
                         <div>
                             <p className='md:text-sm text-xs font-bold'>Eligibility: </p>
-                            <div>
+                            <div className='font-light'>
                                 → Indian citizenship. <br />
                                 → Meet English language proficiency tests like IELTS, TOEFL, or equivalent.  <br />
                                 → Good marks in an undergraduate degree. <br />
@@ -206,8 +207,9 @@ export default function NonGovtScholarship() {
                         </div>
                         <div>
                             <p className='md:text-sm text-xs font-bold'>Application Period:</p>
-                            <div>
-                                The application form starts from December/January for each university, and the deadline is usually in January.                            </div>
+                            <div className='font-light'>
+                                The application form starts from December/January for each university, and the deadline is usually in January.
+                            </div>
                         </div>
                         <div>
                             <TableContainer className='!rounded-none' component={Paper}>
@@ -216,7 +218,7 @@ export default function NonGovtScholarship() {
                                         <TableRow sx={{ backgroundColor: '#640075' }}>
                                             {['Degree', 'Scholarship Availability'].map(
                                                 (header, index) => (
-                                                    <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='!font-sarabun'>
+                                                    <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='!font-sarabun md:text-sm text-xs'>
                                                         {header}
                                                     </TableCell>
                                                 )
@@ -229,8 +231,8 @@ export default function NonGovtScholarship() {
                                                 key={index}
                                                 sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                                             >
-                                                <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='!font-sarabun'>{row.degree}</TableCell>
-                                                <TableCell sx={{ border: '1px solid black' }} className='!font-sarabun'>{row.scholarship}</TableCell>
+                                                <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='!font-sarabun md:text-sm text-xs'>{row.degree}</TableCell>
+                                                <TableCell sx={{ border: '1px solid black' }} className='!font-sarabun md:text-sm text-xs'>{row.scholarship}</TableCell>
                                             </TableRow>
                                         ))}
                                     </TableBody>

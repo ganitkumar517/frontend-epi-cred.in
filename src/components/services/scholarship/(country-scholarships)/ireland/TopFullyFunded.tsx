@@ -27,7 +27,7 @@ export default function TopFullyFunded() {
     ];
 
     return (
-        <div className='flex flex-col gap-8'>
+        <div className='flex flex-col gap-6 py-12'>
             <DescriptionToTitle title=' Scholarships for Studying in 2025 ' description='Top Fully Funded' />
             <Description description='Below is the table that consists of fully funded scholarships like Government of Ireland International education Scholarship ' />
             <TableContainer component={Paper}>
@@ -36,7 +36,7 @@ export default function TopFullyFunded() {
                         <TableRow sx={{ backgroundColor: '#640075' }}>
                             {['Scholarship', 'Benefits'].map(
                                 (header, index) => (
-                                    <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='!font-sarabun w-1/2'>
+                                    <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='!font-sarabun w-1/2 md:text-sm text-xs'>
                                         {header}
                                     </TableCell>
                                 )
@@ -49,8 +49,8 @@ export default function TopFullyFunded() {
                                 key={index}
                                 sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                             >
-                                <TableCell sx={{ border: '1px solid black' }} className='!font-sarabun'>{row.scholarship}</TableCell>
-                                <TableCell sx={{ border: '1px solid black' }} className='!font-sarabun'>{row.scholarship}</TableCell>
+                                <TableCell sx={{ border: '1px solid black' }} className='!font-sarabun font-bold md:text-sm text-xs'>{row.scholarship}</TableCell>
+                                <TableCell sx={{ border: '1px solid black' }} className='!font-sarabun md:text-sm text-xs'>{row.benefits}</TableCell>
                             </TableRow>
                         ))}
                     </TableBody>

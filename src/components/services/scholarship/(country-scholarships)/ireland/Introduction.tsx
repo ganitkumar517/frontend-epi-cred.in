@@ -6,9 +6,9 @@ import CTAButton from '../common/CTAButton'
 export default function Introduction() {
 
     return (
-        <div className='flex flex-col gap-8'>
-            <div className='flex flex-col gap-4'>
-                <div className='md:text-sm text-xs'>
+        <div className='flex flex-col gap-6 py-12'>
+            <div className='flex flex-col gap-6'>
+                <div className='md:text-sm text-xs font-light'>
                     Ireland, without any doubt, is an excellent destination for an international student who wants to study abroad. You will find some of the oldest and prestigious universities here: <br />
                     → Trinity College Dublin ranked <br />
                     → University College Dublin ranked<br />

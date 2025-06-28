@@ -8,119 +8,114 @@ import { Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow
 export default function NonGovtScholarship() {
 
     return (
-        <div className='flex flex-col gap-8'>
+        <div className='flex flex-col gap-6 py-12'>
             <TitleToDescription title='Private ' description=' Scholarships' />
-            <BlueAccordion title={`1. Rotary Peace Fellowships`} description={
-                <div className='flex flex-col gap-4'>
+            <BlueAccordion title={`1. Heinrich Boll Foundation Scholarships`} description={
+                <div className='flex flex-col gap-6'>
                     <div>
                         <p className='md:text-sm text-xs font-bold'>Overview:</p>
-                        <Description description={`Rotary Peace Fellowship is one of the best scholarships for students who want to pursue a master’s degree in peace and development studies. The program is offered typically between 15 to 24 months and also includes 2-3 months of field studies to get hands-on experience.`} />
+                        <Description description={`Targeting students with a strong interest in environmental and social issues, this foundation offers scholarships to master's and Ph.D. students.`} />
                     </div>
                     <div className='flex flex-col gap-6'>
                         <div>
                             <p className='md:text-sm text-xs font-bold'>Eligibility:</p>
-                            <div>
-                                → Applicants must have strong English language skills. <br />
-                                → Relevant work experience in peace-related fields <br />
-                                → Strong academic background <br />
-                                → Have at least 3 years of full-time relevant experience in similar skills.
+                            <div className='font-light'>
+                                → Outstanding academic performance <br />
+                                → Demonstrated commitment to environmental/social issues
                             </div>
                         </div>
                         <div>
                             <p className='md:text-sm text-xs font-bold'>What it offers: </p>
-                            <div>
-                                → Stipend of AUD 33,500 to 45,000 per annum in 2025 rate. <br />
-                                → Tuition fee supported for a minimum of 3 years and up to a maximum of 4 years. <br />
-                                → Relocation allowance includes accommodation and cost of living.
-                                → Overseas Student Health Cover (OSHC)
+                            <div className='font-light'>
+                                → Tuition fees waiver. <br />
+                                → Additional € 861/month allowance
                             </div>
                         </div>
                         <div>
                             <p className="md:text-sm text-xs font-bold">
-                                For More information - {" "}
+                                Heinrich Böll Foundation Website - {" "}
                                 <a
-                                    href="https://www.rotary.org/en/our-programs/peace-fellowships#:~:text=The%20fellowships%20cover%20tuition%20and%20fees%2C%20room%20and,fellows%20who%20now%20work%20in%20over%20140%20countries."
+                                    href="https://www.boell.de/en/scholarships"
                                     className="text-[#4479CE] hover:underline"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                 >
-                                    Rotary Peace Fellowship
+                                    HB Foundation Scholarships
                                 </a>.
                             </p>
                         </div>
                     </div>
                 </div>
             } />
-            <PurpleAccordion title='2. Westpac Future Leaders Scholarships' description={
-                <div className='flex flex-col gap-4'>
+            <PurpleAccordion title='2. Konrad-Adenauer-Stiftung Scholarships' description={
+                <div className='flex flex-col gap-6'>
                     <div>
                         <p className='md:text-sm text-xs font-bold'>Overview:</p>
-                        <Description description={`The Westpac Future Leaders Scholarship is highly competitive due to the selection of up to 17 leaders who are awarded every year. It focuses on targeting outstanding individuals with leadership potential.`} />
+                        <Description description={`Aimed at students who have demonstrated political or social commitment, these scholarships support master's and doctoral studies, providing monthly stipends and additional allowances.`} />
                     </div>
                     <div className='flex flex-col gap-6'>
                         <div>
                             <p className='md:text-sm text-xs font-bold'>Eligibility:</p>
-                            <div>
-                                → Australian citizen or permanent resident in Asia, or a thriving tech sector. <br />
-                                → Applying for a master's or PhD in a priority area
+                            <div className='font-light'>
+                                → Proven leadership and political awareness <br />
+                                → Above-average academic results
                             </div>
                         </div>
                         <div>
                             <p className='md:text-sm text-xs font-bold'>What it offers: </p>
-                            <div>
-                                → Up to AUD 120,000 over a 2–3-year period o cover accommodation and cost of living. <br />
-                                → Students get the opportunity to enroll in the leadership development program <br />
-                                → Mentorship and networking
+                            <div className='font-light'>
+                                → €992 to €1400 /month stipend <br />
+                                → Health insurance, travel expenses, language courses
                             </div>
                         </div>
                         <div>
                             <p className="md:text-sm text-xs font-bold">
-                                For More Information - {" "}
+                                KAS Scholarship Page, {" "}
                                 <a
-                                    href="https://scholarships.unimelb.edu.au/awards/westpac-future-leaders-scholarship#:~:text=The%20Future%20Leaders%20Scholarship%20is%20provided%20by%20the,Australia%20in%20Asia%20or%20a%20thriving%20tech%20sector."
+                                    href="https://www.kas.de/en/web/begabtenfoerderung-und-kultur/auslaenderfoerderung"
                                     className="text-[#4479CE] hover:underline"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                 >
-                                    Westpac Future Leaders Scholarship
+                                    Click here
                                 </a>.
                             </p>
                         </div>
                     </div>
                 </div>
             } />
-            <BlueAccordion title='3. Macquarie University early acceptance scholarship' description={
-                <div className='flex flex-col gap-4'>
+            <BlueAccordion title='3. Friedrich Ebert Stiftung Scholarships' description={
+                <div className='flex flex-col gap-6'>
                     <div>
                         <p className='md:text-sm text-xs font-bold'>Overview:</p>
-                        <Description description={`The scholarship is aimed at Indian students, and this scholarship encourages early acceptance into undergraduate or postgraduate coursework degrees`} />
+                        <Description description={`This foundation supports students who exhibit social and political engagement, offering financial assistance for various degree programs. `} />
                     </div>
                     <div className='flex flex-col gap-6'>
                         <div>
                             <p className='md:text-sm text-xs font-bold'>Eligibility:</p>
-                            <div>
-                                → Applicants should either be Indian citizens or from a country within the ASEAN region. <br />
-                                → You must not already be receiving any full-tuition scholarship or government sponsorship, unless the university has specifically approved it. <br />
-                                → For complete details and eligibility, visit the official university website.
+                            <div className='font-light'>
+                                → Social and political commitment <br />
+                                → Consideration of socioeconomic background
                             </div>
                         </div>
                         <div>
                             <p className='md:text-sm text-xs font-bold'>What it offers: </p>
-                            <div>
-                                → 25% of the tuition fee covers <br />
-                                → Living cost stipend up to AUD 10,000/yearly.
+                            <div className='font-light'>
+                                → Up to €1,000/month for UG – will be awarded €650 per month and for PG – €1000 per month respectively. <br />
+                                → Health insurance <br />
+                                → Family and child allowances
                             </div>
                         </div>
                         <div>
                             <p className="md:text-sm text-xs font-bold">
-                                For More information - {" "}
+                                FES Scholarships, {" "}
                                 <a
-                                    href="https://www.mq.edu.au/study/admissions-and-entry/scholarships/international/asean-10-000-early-acceptance-scholarship"
+                                    href="https://india.fes.de/about/fes-scholarship-programme.html"
                                     className="text-[#4479CE] hover:underline"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                 >
-                                    Macquarie University Early Acceptance Scholarship
+                                    click here
                                 </a>.
                             </p>
                         </div>

@@ -23,7 +23,7 @@ const tabItems = [
     { label: 'Non-Government Scholarships', content: <NonGovtScholarship /> },
     { label: 'University Specific Scholarships in Ireland', content: <UniversitySpecificScholarship /> },
     { label: 'Top Fully Funded Scholarships for Studying in 2025 ', content: <TopFullyFunded /> },
-    { label: 'Tips to Maximize Your Chances of Getting a Scholarship in Ireland ', content: <Tips /> },
+    { label: 'Tips to Maximize Your Chances of Getting a Scholarship', content: <Tips /> },
 ];
 
 export default function page() {
@@ -69,9 +69,9 @@ export default function page() {
                     }
                 />
                 <ContainerTabs tabs={tabItems} />
-                <ListingData selectedCountry='ireland' />
+                <ListingData selectedCountry='Ireland' />
                 <FaqPage />
-                <div className="px-4 md:px-8">
+                <div className="px-4 md:px-8 lg:px-20">
                     <CTAButton description='Secure the Remaining Funds for Your Ireland Education' buttonText='Apply Now' onClick={() => { }} />
                 </div>
             </div>

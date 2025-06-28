@@ -32,11 +32,11 @@ const ColorCard = ({ data }: { data: any }) => {
         <div
             key={index}
             style={{ backgroundColor: card.backgroundColor }}
-            className='flex flex-col justify-center w-full max-w-xs h-[390px] border border-[#E6E6E6] p-6 items-center rounded-xl mx-auto'
+            className='flex flex-col justify-center items-start w-full max-w-xs h-[270px] border border-[#E6E6E6] p-6  rounded-xl mx-auto'
         >
-            <Image src={card.imageSrc} alt="" width={100} height={100} className='py-3' />
-            <h3 className='text-xl text-[#3A3A3A] text-center py-2 font-semibold'>{card.title}</h3>
-            <div className='text-base text-[#3A3A3A] pt-3 text-justify h-[200px]'>
+            <Image src={card.imageSrc} alt="" width={50} height={50} className='py-3' />
+            <p className='md:text-sm text-xs text-[#3A3A3A] text-start py-2 font-semibold'>{card.title}</p>
+            <div className='md:text-sm text-xs text-[#505050] pt-3 text-justify h-[150px]'>
                 {Array.isArray(card.description) ? (
                     card.description.map((item: any, i: number) => (
                         <p key={i} className="mb-2">{item}</p>

@@ -6,7 +6,7 @@ import ContactForm from '../common/ContactForm'
 
 export default function Tips() {
     return (
-        <div className='flex flex-col gap-8'>
+        <div className='flex flex-col gap-6 py-12'>
             <TitleToDescription title='Tips to Increase Your Chances ' description='to Get a Scholarship in the Ireland' />
             <Description description='These are much sought-after scholarships, and due to that very reason, it is quite challenging to get one. There are some criteria for eligibility but clearing them alone is not enough. You will have to work a bit harder here so that you are able to extract the best out of your opportunity and get a scholarship to study in Ireland.' />
             <div className='flex flex-col gap-4'>

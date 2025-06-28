@@ -133,11 +133,9 @@ const ScholarshipCard: React.FC<ScholarshipCardProps> = ({
             ))
           )}
         </div>
-
-        <div className='grid grid-cols-1  md:grid-cols-2 lg:grid-cols-3 gap-5'>
-          {displayedScholarships.length > 0 && !isLoading ? (
-            displayedScholarships.map((scholarship, index) => (
-
+        {displayedScholarships.length > 0 && !isLoading && (
+          <div className='grid grid-cols-1  md:grid-cols-2 lg:grid-cols-3 gap-5'>
+            {displayedScholarships.map((scholarship, index) => (
               <div
                 key={index}
                 className="rounded-2xl border border-[#E6E6E6] bg-[#F7FAFF] shadow-[0px_8px_32px_8px_rgba(0,0,0,0.08)] hover:shadow-[0px_8px_32px_8px_rgba(0,0,0,0.14)] transition duration-300 ease-in-out lg:mt-16 mt-8 p-4"
@@ -192,36 +190,37 @@ const ScholarshipCard: React.FC<ScholarshipCardProps> = ({
                   </button>
                 </div>
               </div>
-            ))
-          ) : isLoading ? (
-            <div className="relative h-[500px] w-full flex justify-center items-center">
-              ...Loading
-            </div>
-          ) : (
-            <div className="text-center flex flex-col gap-2 justify-center items-center w-full p-10 border rounded-lg shadow-md hover:shadow-[0px_8px_32px_8px_#00000014] transition duration-300 ease-in-out">
-              <Image
-                src={NotFoundImage}
-                alt="not-found-image"
-                width={300}
-                height={400}
-              />
-              <p className="h-12 font-bold text-4xl mt-6 text-gradient">
-                Scholarships Not Found
-              </p>
-              <p className="w-full text-center text-xl">
-                Please select valid filters
-              </p>
-            </div>
-          )}
-        </div>
-        <div className="flex justify-center mt-8">
-          <Pagination
-            count={pageCount}
-            page={currentPage}
-            onChange={handlePageChange}
-            color="primary"
-          />
-        </div>
+            ))}
+          </div>
+        )}
+        {isLoading ? (
+          <div className="relative h-[500px] w-full flex justify-center items-center">
+            ...Loading
+          </div>
+        ) : displayedScholarships.length === 0 && !isLoading ? (
+          <div className="text-center flex flex-col gap-2 justify-center items-center w-full p-10 border rounded-lg shadow-md hover:shadow-[0px_8px_32px_8px_#00000014] transition duration-300 ease-in-out">
+            <Image
+              src={NotFoundImage}
+              alt="not-found-image"
+              width={300}
+              height={400}
+            />
+            <p className="h-12 font-bold text-4xl mt-6 text-gradient">
+              Scholarships Not Found
+            </p>
+            <p className="w-full text-center text-xl">
+              Please select valid filters
+            </p>
+          </div>
+        ) : null}
+      </div>
+      <div className="flex justify-center mt-8">
+        <Pagination
+          count={pageCount}
+          page={currentPage}
+          onChange={handlePageChange}
+          color="primary"
+        />
       </div>
     </div>
   );

@@ -239,6 +239,7 @@ const ListingData = ({ selectedCountry }: { selectedCountry: string }) => {
                 });
             });
     };
+    console.log(selectedFiltersQuery, 'this is selected filters query')
     return (
 
         <div className="home-page">

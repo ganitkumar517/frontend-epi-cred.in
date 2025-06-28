@@ -63,7 +63,7 @@ const ContainerTabs: React.FC<ContainerTabsProps> = ({ tabs, defaultIndex = 0 })
         <div className='!rounded-xl px-0 md:px-4 lg:px-20 my-16 overflow-hidden'>
             <Box
                 sx={{
-                    height: readMore ? 'auto' : '250px',
+                    height: readMore ? 'auto' : '400px',
                     overflowY: 'auto',
                     display: 'flex',
                     flexDirection: 'column',

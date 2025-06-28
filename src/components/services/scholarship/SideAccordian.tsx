@@ -68,7 +68,7 @@ const SideAccordion: React.FC<SideAccordionProps> = ({
             </button>
           </div>
           {accordionData.map((accordion) => (
-            <FormControl key={accordion.id} style={{ minWidth: 180, backgroundColor: '#FFFFFF', borderRadius: '12px', border: 'none', width: '100%' }}>
+            <FormControl key={accordion.id} style={{ minWidth: 180, backgroundColor: '#FFFFFF', borderRadius: '12px', border: 'none' }} className="w-full md:w-auto">
               <InputLabel>{accordion.title}</InputLabel>
               {accordion.title === 'Scholarship Amount' && (
                 <div>

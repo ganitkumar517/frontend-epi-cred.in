@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
     Table,
     TableBody,
@@ -8,8 +8,18 @@ import {
     TableRow,
     Paper,
 } from "@mui/material";
+import ClaimFormDialog from "@/components/trending-page/ClaimFormDialog";
 
 const TopOffers = () => {
+    const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+    const handleTalkToExpert = () => {
+        setIsDialogOpen(true);
+    };
+
+    const handleFormClose = () => {
+        setIsDialogOpen(false);
+    };
     const table3Data = [
         {
             bank: "Maximum loan amount",
@@ -107,7 +117,7 @@ const TopOffers = () => {
                         If you’re ever confused or not sure what to do, just ask someone for help. You can always call or text an EpiCred advisor or counselor—they’re there to guide you. EpiCred has helped thousands of students get advice on education loans and studying abroad. Whether you talk to someone directly or just get the information you need, it’s a great place to start your journey.
                     </p>
 
-                    <button className='bg-white text-black w-full text-xs md:text-sm md:w-auto py-2 px-10 rounded-lg'>
+                    <button onClick={handleTalkToExpert} className='bg-white text-black w-full text-xs md:text-sm md:w-auto py-2 px-10 rounded-lg'>
                         <p
                             className='font-bold text-center text-gradient '
 
@@ -117,6 +127,13 @@ const TopOffers = () => {
                     </button>
                 </div>
             </div>
+            <ClaimFormDialog
+                isShow={isDialogOpen}
+                onClose={handleFormClose}
+                prize='Education Loan'
+                onClickName="lenders Education Loan"
+                leadBySource={typeof window !== 'undefined' ? window.location.href : 'fallback-url'}
+            />
         </div>
     );
 };

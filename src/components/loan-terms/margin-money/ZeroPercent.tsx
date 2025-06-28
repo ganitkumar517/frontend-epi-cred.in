@@ -1,6 +1,18 @@
-import React from "react";
+import React, { useState } from "react";
+import ClaimFormDialog from "@/components/trending-page/ClaimFormDialog";
+
 
 const ZeroPercent = () => {
+    const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+    const handleTalkToExpert = () => {
+        setIsDialogOpen(true);
+    };
+
+    const handleFormClose = () => {
+        setIsDialogOpen(false);
+    };
+
 
     return (
         <div className="flex flex-col gap-6 justify-center px-4 md:px-10 lg:px-20  ">
@@ -20,7 +32,7 @@ const ZeroPercent = () => {
                         EpiCred has helped thousands of students get advice on education loans and studying abroad. Whether you talk to someone directly or just get the information you need, it’s a great place to start your journey.
                     </p>
 
-                    <button className='bg-white text-black w-full text-xs md:text-sm md:w-auto py-2 px-10 rounded-lg'>
+                    <button onClick={handleTalkToExpert} className='bg-white text-black w-full text-xs md:text-sm md:w-auto py-2 px-10 rounded-lg'>
                         <p
                             className='font-bold text-center text-gradient '
 
@@ -30,6 +42,13 @@ const ZeroPercent = () => {
                     </button>
                 </div>
             </div>
+            <ClaimFormDialog
+                isShow={isDialogOpen}
+                onClose={handleFormClose}
+                prize='Education Loan'
+                onClickName="lenders Education Loan"
+                leadBySource={typeof window !== 'undefined' ? window.location.href : 'fallback-url'}
+            />
         </div>
     );
 };

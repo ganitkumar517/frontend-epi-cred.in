@@ -3,11 +3,13 @@ import Image from "next/image";
 import CloseIcon from "@mui/icons-material/Close";
 import Pagination from "@mui/material/Pagination";
 import NotFoundImage from "../../../../public/icons/no-item-found.svg";
-import { Tooltip } from "@mui/material";
-import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import { useLazyConvertCurrencyQuery } from "@/store/api/toolsApi";
-import Link from "next/link";
-
+import PaymentsIcon from '@mui/icons-material/Payments';
+import AccessTimeIcon from '@mui/icons-material/AccessTime';
+import PublicIcon from '@mui/icons-material/Public';
+import SchoolIcon from '@mui/icons-material/School';
+import MilitaryTechIcon from '@mui/icons-material/MilitaryTech';
+import AccountBalanceIcon from '@mui/icons-material/AccountBalance';
 interface ScholarshipCardProps {
   selectedFilters: any;
   onFilterRemove: (title: string, filter: string) => void;
@@ -90,7 +92,7 @@ const ScholarshipCard: React.FC<ScholarshipCardProps> = ({
     }
   };
 
- 
+
 
   const handlePageChange = (
     event: React.ChangeEvent<unknown>,
@@ -104,9 +106,9 @@ const ScholarshipCard: React.FC<ScholarshipCardProps> = ({
   };
 
   return (
-    <div className="px-4 md:px-8 lg:px-0">
+    <div className="px-4 md:px-8 lg:px-20">
       <div className="pt-2">
-        <div className="flex justify-between py-2">
+        <div className="flex justify-between py-2 ">
           <p className="text-[#3A3A3A] font-bold text-lg md:text-xl">
             {scholarships.length} Scholarships Found
           </p>
@@ -131,140 +133,71 @@ const ScholarshipCard: React.FC<ScholarshipCardProps> = ({
             ))
           )}
         </div>
-
-        {displayedScholarships.length > 0 && !isLoading ? (
-          displayedScholarships.map((scholarship, index) => (
-            <div
-              key={index}
-              className="rounded-2xl border border-[#E6E6E6] hover:bg-[#F7FAFF] lg:mt-16 mt-8 hover:shadow-[0px_8px_32px_8px_#00000014] transition duration-300 ease-in-out"
-            >
+        {displayedScholarships.length > 0 && !isLoading && (
+          <div className='grid grid-cols-1  md:grid-cols-2 lg:grid-cols-3 gap-5'>
+            {displayedScholarships.map((scholarship, index) => (
               <div
-                className="md:w-[430px]  h-[36px] p-2 lg:p-[6px_196px_6px_20px] gap-0 rounded-[8px_0px_45px_0px] shadow-[0px_8px_32px_0px_rgba(0,0,0,0.08)]"
-                style={{
-                  background:
-                    "linear-gradient(89.66deg, #AE8625 0.27%, #F7EF8A 28.8%, #D2AC47 82.48%, #EDC967 112.98%)",
-                }}
+                key={index}
+                className="rounded-2xl border border-[#E6E6E6] bg-[#F7FAFF] shadow-[0px_8px_32px_8px_rgba(0,0,0,0.08)] hover:shadow-[0px_8px_32px_8px_rgba(0,0,0,0.14)] transition duration-300 ease-in-out lg:mt-16 mt-8 p-4"
               >
-                <p className="text-[#3A3A3A] sm:text-base text-sm font-semibold whitespace-nowrap">
-                  Provided by {scholarship.sourceCategory}
-                </p>
-              </div>
-
-              <div className="sm:p-6 p-4 flex flex-col justify-between ">
-                <div className="flex justify-between items-start">
-                <Link
-  href={`/scholarships/${scholarship.title.toLowerCase().replace(/ /g, "-")}`}
-  className="text-xl md:text-2xl text-[#02347D] font-bold"
->
-  {scholarship.title}
-</Link>
+                <div className="flex justify-center items-center text-center mb-2">
+                  <p className="text-xl font-bold text-[#02347D] truncate overflow-hidden whitespace-nowrap w-[330px]">
+                    {scholarship.title}
+                  </p>
                 </div>
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-28 items-start pt-4 ">
-                  <div className="w-full md:w-52 text-start">
-                    <p className="text-sm md:text-base text-[#757575]">
-                      Benefits Worth
-                    </p>
-                    <p className="text-base text-[#3A3A3A] font-bold">
-                      {scholarship.convertedAmount ? `₹ ${formatAmount(scholarship.convertedAmount)}` : scholarship.TuitionFeesCoverage}{" "}
-                      <Tooltip
-                        title={
-                          scholarship.TuitionFeesCoverage &&
-                            /^[0-9]+%$/.test(scholarship.TuitionFeesCoverage) // Check if it's a valid percentage
-                            ? `Covers ${scholarship.TuitionFeesCoverage} of Tuition Fees (${scholarship.Frequency})`
-                            : `₹ ${formatAmount(scholarship.convertedAmount)} (${scholarship.Frequency})`
-                        }
-                        arrow
-                      >
-                        <InfoOutlinedIcon
-                          fontSize="small"
-                          sx={{
-                            color: "#757575",
-                            marginLeft: "0.rem",
-                            cursor: "pointer",
-                          }}
-                        />
-                      </Tooltip>
-                    </p>
-
-                  </div>
-                  <div className="w-full md:w-52 text-start">
-                    <p className="text-sm md:text-base text-[#757575]">
-                      Deadline
-                    </p>
-                    <p className="text-base text-[#3A3A3A] font-bold">
-                      {scholarship.deadline}
-                    </p>
-                  </div>
-                  <div className="w-full md:w-52 text-start">
-                    <p className="text-sm md:text-base text-[#757575]">
-                      Special Restriction
-                    </p>
-                    <p className="text-base  text-[#3A3A3A] font-bold">
-                      {scholarship.specialRestrictions}
-                    </p>
-                  </div>
+                <div className="flex justify-center items-center text-lg text-gray-500 my-2">
+                  <span className="text-xs text-[#3A3A3AB2]">Provided by {scholarship.sourceCategory}</span>
+                  <span className="ml-2 text-[#4479CE]">
+                    <AccountBalanceIcon className='w-4 h-4' />
+                  </span>
                 </div>
-
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-28 items-start pt-4 ">
-                  <div className="w-full md:w-52 text-start">
-                    <p className="text-sm md:text-base text-[#757575]">
-                      Scholarship Type
-                    </p>
-                    <p className="text-base text-[#3A3A3A] font-bold">
-                      {scholarship.scholarshipType}
-                    </p>
-                  </div>
-                  <div className="w-full md:w-52 text-start">
-                    <p className="text-sm md:text-base text-[#757575]">
-                      Course Level
-                    </p>
-                    <p className="text-base  text-[#3A3A3A] font-bold">
-                      {scholarship.courseLevel}
-                    </p>
-                  </div>
-                  <div className="flex flex-col justify-between  ">
-                    <p className="text-sm md:text-base text-[#757575]">
-                      Country
-                    </p>
-                    <div className="text-base text-[#3A3A3A] font-semibold flex items-center">
-                      {scholarship.country}
-                      {/* Add Tooltip Icon */}
-                      {scholarship.NotApplicableinCountries &&
-                        scholarship.NotApplicableinCountries !== "None" && (
-                          <Tooltip
-                            title={`Not applicable in: ${scholarship.NotApplicableinCountries}`}
-                            arrow
-                          >
-                            <InfoOutlinedIcon
-                              fontSize="small"
-                              sx={{
-                                color: "#757575",
-                                marginLeft: "0.5rem",
-                                cursor: "pointer",
-                              }}
-                            />
-                          </Tooltip>
-                        )}
+                <div className='flex flex-col justify-center items-center text-center py-4'>
+                  <div className="grid grid-cols-2 gap-5 text-sm ">
+                    <div className="flex items-center text-[#4479CE]">
+                      <PaymentsIcon className='w-4 h-4' />
+                      <span className="text-[#3A3A3AB2] text-xs px-2">Partial Funding </span>
+                    </div>
+                    <div className="flex items-center gap-2 text-[#4479CE]">
+                      <MilitaryTechIcon className='w-4 h-4' />
+                      <span className="text-[#3A3A3AB2] text-xs">Merit-Based</span>
+                    </div>
+                    <div className="flex items-center text-[#4479CE]">
+                      <AccessTimeIcon className='w-4 h-4' />
+                      <span className="text-[#3A3A3AB2] text-xs px-2 ">{scholarship.deadline}</span>
+                    </div>
+                    <div className="flex items-center text-[#4479CE]">
+                      <SchoolIcon className='w-4 h-4' />
+                      <span className="text-[#3A3A3AB2] text-xs px-2">{scholarship.courseLevel}</span>
+                    </div>
+                    <div className="flex items-center text-[#4479CE]">
+                      <PublicIcon className='w-4 h-4' />
+                      <span className="text-[#3A3A3AB2] text-xs px-2">{scholarship.country}</span>
+                      <img src="https://flagcdn.com/w20/us.png" alt="USA Flag" className="ml-1 w-4 h-3" />
+                    </div>
+                    <div className="flex items-center text-[#4479CE]">
+                      <SchoolIcon className='w-4 h-4' />
+                      <span className="text-[#3A3A3AB2] text-xs px-2">{scholarship.courseLevel}</span>
                     </div>
                   </div>
-                </div>
 
-                <div className="pt-8 w-full">
+                </div>
+                <div className="pt-7 w-full">
                   <button
-                    className="bg-white hover:bg-custom-effect text-purple-600 hover:text-white border-gradient p-2 w-full rounded-lg font-bold"
+                    className=" bg-custom-effect text-white text-xs font-bold py-2 px-4 rounded-lg w-full"
                     onClick={() => handleViewDetails(scholarship.title)}
                   >
-                    {scholarship.title}
+                    Apply Now For {scholarship.title}
                   </button>
                 </div>
               </div>
-            </div>
-          ))
-        ) : isLoading ? (
+            ))}
+          </div>
+        )}
+        {isLoading ? (
           <div className="relative h-[500px] w-full flex justify-center items-center">
             ...Loading
           </div>
-        ) : (
+        ) : displayedScholarships.length === 0 && !isLoading ? (
           <div className="text-center flex flex-col gap-2 justify-center items-center w-full p-10 border rounded-lg shadow-md hover:shadow-[0px_8px_32px_8px_#00000014] transition duration-300 ease-in-out">
             <Image
               src={NotFoundImage}
@@ -279,17 +212,15 @@ const ScholarshipCard: React.FC<ScholarshipCardProps> = ({
               Please select valid filters
             </p>
           </div>
-        )}
-
-        {/* Pagination Component */}
-        <div className="flex justify-center mt-8">
-          <Pagination
-            count={pageCount}
-            page={currentPage}
-            onChange={handlePageChange}
-            color="primary"
-          />
-        </div>
+        ) : null}
+      </div>
+      <div className="flex justify-center mt-8">
+        <Pagination
+          count={pageCount}
+          page={currentPage}
+          onChange={handlePageChange}
+          color="primary"
+        />
       </div>
     </div>
   );

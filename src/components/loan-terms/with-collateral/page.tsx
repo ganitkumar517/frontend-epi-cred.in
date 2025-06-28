@@ -19,11 +19,20 @@ import HowToApply from './HowToApply'
 import FaqPage from './Faq'
 import Provides from './Provides'
 import DomesticEducation from './DomesticEducation'
+import ClaimFormDialog from "@/components/trending-page/ClaimFormDialog";
 
 
 const page = () => {
     const router = useRouter();
     const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+    const handleTalkToExpert = () => {
+        setIsDialogOpen(true);
+    };
+
+    const handleFormClose = () => {
+        setIsDialogOpen(false);
+    };
 
     return (
         <div>
@@ -42,7 +51,6 @@ const page = () => {
                     rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px]  h-[300px] hidden md:block"
                     rightImageSrc="/refer-earn/with-collateral.png"
                     onButton1Click={() => router.push('/education-loan-eligibility-checker')}
-                    onButton2Click={() => setIsDialogOpen(true)}
                 />
                 <div className='flex flex-col lg:gap-12 md:gap-6 gap-4 mt-12'>
                     <p className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4 '>Planning for higher education but worried about the high costs? You're not alone. Many students face this challenge—some abandon their dreams, while others use education loans to fund them. If you want to attend a prestigious institution or a prestigious college overseas, taking out an education loan might be your best bet. Having a thorough understanding of your alternatives is crucial, though. Collateralized education loans, sometimes referred to as secured education loans, are among the most dependable choices for students.</p>
@@ -53,7 +61,7 @@ const page = () => {
                                 Need Help in Getting an Education Loan?
                             </p>
 
-                            <button className='bg-white text-black w-full text-xs md:text-sm md:w-auto py-2 px-10 rounded-lg'>
+                            <button onClick={handleTalkToExpert} className='bg-white text-black w-full text-xs md:text-sm md:w-auto py-2 px-10 rounded-lg'>
                                 <p
                                     className='font-bold text-center text-gradient '
 
@@ -62,6 +70,13 @@ const page = () => {
                                 </p>
                             </button>
                         </div>
+                        <ClaimFormDialog
+                            isShow={isDialogOpen}
+                            onClose={handleFormClose}
+                            prize='Education Loan'
+                            onClickName="lenders Education Loan"
+                            leadBySource={typeof window !== 'undefined' ? window.location.href : 'fallback-url'}
+                        />
                     </div>
                     <Collateral />
                     <Types />

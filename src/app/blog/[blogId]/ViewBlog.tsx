@@ -389,45 +389,45 @@ const ViewBlog = () => {
                                 </div>
                                 <div className="p-4 md:p-0 xl:p-0 w-full min-w-0 pt-0 xl:pt-4">
                                     <h1 className="text-3xl my-5 font-bold leading-8 md:leading-normal">{blog?.title}</h1>
-                                    <div className='flex md:hidden gap-5 md:gap-0 justify-between items-center md:text-sm text-[12px]'>
+                                    <div className='flex md:hidden gap-0 md:gap-0 justify-between items-center md:text-sm text-[12px]'>
                                         <div className='flex flex-col gap-4 md:flex-row justify-between items-start w-full'>
-                                            <div className='text-[#6941C6] flex items-center gap-1'>
-                                                <CalendarTodayIcon fontSize='small' className='text-secondary-50' />
+                                            <div className='text-[#4479CE] flex items-center gap-1'>
+                                                <CalendarTodayIcon fontSize='small' className='text-[#4479CE]' />
                                                 {dayjs(blog?.updatedAt).format('ddd, D MMM, YYYY')}
                                             </div>
-                                            <div className='text-[#41DD3E] flex items-center gap-1 '>
+                                            {/* <div className='text-[#41DD3E] flex items-center gap-1 '>
                                                 <AccessTimeIcon fontSize='small' className='text-secondary-50' />
+                                                {blog?.readTime + " min"}
+                                            </div> */}
+                                        </div>
+                                        <div className='flex flex-col gap-4 md:flex-row justify-between w-full items-end'>
+                                            {/* <div className='text-[#6941C6] flex items-center gap-1 cursor-pointer' >
+                                                <DescriptionIcon fontSize='small' className='text-secondary-50' />
+                                                <span className='cursor-default'>Written by: </span ><span className='hover:underline text-[#6941C6]' onClick={() => router.push(`/writer-page/${blog?.overviewWriter?.slug}`)}>{blog?.userName.split(' ')[0]}</span>
+                                            </div> */}
+                                            <div className='text-[#4479CE] flex items-center gap-1 '>
+                                                <AccessTimeIcon fontSize='small' className='text-[#4479CE]' />
                                                 {blog?.readTime + " min"}
                                             </div>
                                         </div>
-                                        <div className='flex flex-col gap-4 md:flex-row justify-between w-full items-end'>
-                                            <div className='text-[#6941C6] flex items-center gap-1 cursor-pointer' >
-                                                <DescriptionIcon fontSize='small' className='text-secondary-50' />
-                                                <span className='cursor-default'>Written by: </span ><span className='hover:underline text-[#6941C6]' onClick={() => router.push(`/writer-page/${blog?.overviewWriter?.slug}`)}>{blog?.userName.split(' ')[0]}</span>
-                                            </div>
-                                            <div className='text-[#41DD3E] flex items-center gap-1'>
-                                                <VisibilityIcon fontSize='small' className='text-secondary-50' />
-                                                {blog?.views + "+ reads"}
-                                            </div>
-                                        </div>
                                     </div>
-                                    <div className='md:flex hidden gap-5 md:gap-0 justify-between items-center md:text-sm text-[12px]'>
-                                        <div className='text-[#6941C6] flex items-center gap-1'>
-                                            <CalendarTodayIcon fontSize='small' className='text-secondary-50' />
+                                    <div className='md:flex hidden gap-5 md:gap-16 justify-start items-center md:text-sm text-[12px]'>
+                                        <div className='text-[#4479CE] flex items-center gap-1'>
+                                            <CalendarTodayIcon fontSize='small' className='text-[#4479CE]' />
                                             {dayjs(blog?.updatedAt).format('ddd, D MMM, YYYY')}
                                         </div>
-                                        <div className='text-[#41DD3E] flex items-center gap-1 '>
-                                            <AccessTimeIcon fontSize='small' className='text-secondary-50' />
-                                            {blog?.readTime + " min"}
+                                        <div className='text-[#4479CE] flex items-center gap-1 '>
+                                            <AccessTimeIcon fontSize='small' className='text-[#4479CE]' />
+                                            {blog?.readTime + " min read"}
                                         </div>
-                                        <div className='text-[#6941C6] flex items-center gap-1 cursor-pointer' >
+                                        {/* <div className='text-[#6941C6] flex items-center gap-1 cursor-pointer' >
                                             <DescriptionIcon fontSize='small' className='text-secondary-50' />
                                             <span className='cursor-default'>Written by: </span ><span className='hover:underline text-[#6941C6]' onClick={() => router.push(`/writer-page/${blog?.overviewWriter?.slug}`)}>{blog?.userName.split(' ')[0]}</span>
-                                        </div>
-                                        <div className='text-[#41DD3E] flex items-center gap-1'>
+                                        </div> */}
+                                        {/* <div className='text-[#41DD3E] flex items-center gap-1'>
                                             <VisibilityIcon fontSize='small' className='text-secondary-50' />
                                             {blog?.views + "+ reads"}
-                                        </div>
+                                        </div> */}
                                     </div>
                                     <div className='my-12'>
                                         <Image alt={blog?.thumbnailAlt || 'BLog Thumbnail'} src={blog?.thumbnail_url || "https://res.cloudinary.com/dydvnnl6r/image/upload/v1727241978/Blog/ohbndroceggjmofgmlzy.png"} width={800} height={500} className='object-cover w-full' priority layout="responsive" />
@@ -525,6 +525,19 @@ const ViewBlog = () => {
                                             dangerouslySetInnerHTML={{ __html: contentWithIds }}
                                         />
                                     }
+                                    <div className='border-l-4 border-[#4479CE] p-6 mt-12 w-full flex flex-col md:flex-row gap-4 justify-between rounded-xl' style={{ boxShadow: '0px 4px 32px 0px rgba(68, 115, 206, 0.12)' }}>
+                                        <div className='flex items-start flex-col md:flex-row gap-4'>
+                                            <Image src={blog?.overviewWriter.userProfilePic} alt={blog?.overviewWriter.name} width={40} height={40} className='rounded-full border w-16 h-16 md:w-10 md:h-10 object-contain p-1 mx-auto md:mx-0' />
+                                            <div className='flex items-start flex-col gap-1'>
+                                                <div className='md:text-sm text-xs'>Written by:</div>
+                                                <div className='hover:underline text-[#4479CE] md:text-sm text-xs cursor-pointer' onClick={() => router.push(`/writer-page/${blog?.overviewWriter?.slug}`)}>{blog?.userName.split(' ')[0]}</div>
+                                            </div>
+                                        </div>
+                                        <div className='flex items-start flex-col gap-1'>
+                                            <div className='md:text-sm text-xs'>Date:</div>
+                                            <div className='md:text-sm text-xs text-[#4479CE]'>{dayjs(blog?.updatedAt).format('ddd, D MMM, YYYY')}</div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                             <div className="hidden xl:block max-w-xs p-4 h-screen sticky overflow-y-scroll top-14 pb-14 w-1/4">
@@ -655,7 +668,7 @@ const ViewBlog = () => {
                     </div>
                 </div>
                 <Footer />
-            </Nav>
+            </Nav >
         </>
     );
 }

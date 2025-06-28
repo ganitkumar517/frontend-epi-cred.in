@@ -36,14 +36,14 @@ const InterestRate = () => {
         <p className='text-[#3A3A3A]  py-2 md:text-sm text-xs text-start   font-light'>So, there are no fixed interest rates for your education loan, and this will change depending on your academic history and the university you are going to. Leap Finance primarily focuses on providing education loans to students who are willing to study abroad, especially in the USA or Canada. </p>
 
       </div>
-      <div className="w-full overflow-x-auto px-4 max-w-[680px]  lg:px-20">
-        <TableContainer component={Paper}>
+      <div className="w-full overflow-x-auto px-4 max-w-[1280px]  lg:px-20">
+        <TableContainer component={Paper} className='!rounded-none'>
           <Table sx={{ border: '1px solid black' }} aria-label="loan comparison table">
             <TableHead>
               <TableRow sx={{ backgroundColor: '#640075' }}>
                 {['Key', 'Value'].map(
                   (header, index) => (
-                    <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }}>
+                    <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='text-xs md:text-sm'>
                       {header}
                     </TableCell>
                   )
@@ -56,8 +56,8 @@ const InterestRate = () => {
                   key={index}
                   sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                 >
-                  <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }}>{row.bank}</TableCell>
-                  <TableCell sx={{ border: '1px solid black' }}>{row.amount}</TableCell>
+                  <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='text-xs md:text-sm'>{row.bank}</TableCell>
+                  <TableCell sx={{ border: '1px solid black' }} className='text-xs md:text-sm'>{row.amount}</TableCell>
                 </TableRow>
               ))}
             </TableBody>

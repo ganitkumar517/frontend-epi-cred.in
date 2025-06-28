@@ -42,14 +42,14 @@ const ExpenseCover = () => {
                 Expenses Covered
                 <span className='text-gradient'> Under Education Loans</span>
             </h2>
-            <div className="w-full overflow-x-auto  max-w-[640px] mx-auto ">
-                <TableContainer component={Paper}>
+            <div className="w-full overflow-x-auto  max-w-[1280px] mx-auto ">
+                <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ border: '1px solid black' }} aria-label="loan comparison table">
                         <TableHead>
                             <TableRow sx={{ backgroundColor: '#640075' }}>
                                 {['Expense Type', 'Details'].map(
                                     (header, index) => (
-                                        <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }}>
+                                        <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='text-xs md:text-sm'>
                                             {header}
                                         </TableCell>
                                     )
@@ -62,8 +62,8 @@ const ExpenseCover = () => {
                                     key={index}
                                     sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                                 >
-                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }}>{row.feature}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }}>{row.details}</TableCell>
+                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='text-xs md:text-sm'>{row.feature}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className='text-xs md:text-sm'>{row.details}</TableCell>
 
                                 </TableRow>
                             ))}

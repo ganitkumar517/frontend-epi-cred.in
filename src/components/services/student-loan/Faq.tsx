@@ -44,43 +44,16 @@ const educationLoanFaqs = [
   },
 ];
 
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "How To Calculate Education Loan EMI?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text":
-          "You can calculate your education loan EMI (Equated Monthly Instalment) using the following formula: EMI = [P × R × (1 + R)^n] / [(1 + R)^n - 1]. P = The principal amount, R = The rate of interest, n = The tenure. Example: Mr. Amit borrows an educational loan of Rs. 10 lakhs with an average interest rate of 12% for a period of two years. EMI = Rs. 46,073",
-      },
-    },
-    ...educationLoanFaqs.map((faq) => ({
-      "@type": "Question",
-      "name": faq.question,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": faq.answer,
-      },
-    })),
-  ],
-};
 
 const FaqPage = () => {
   return (
     <div className="mt-16">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-        />
 
       <h2 className="text-[#3A3A3A] text-center py-10 font-bold lg:text-4xl xl:text-4xl md:text-4xl text-2xl relative">
         Frequently Asked
         <span className="text-gradient ml-2 lg:inline xl:inline md:inline">Questions</span>
       </h2>
-      
+
       <FaqAccordion data={educationLoanFaqs} />
     </div>
   );

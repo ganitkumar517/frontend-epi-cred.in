@@ -55,14 +55,14 @@ const RateBreakdown = () => {
                 </div>
             </div>
 
-            <div className="w-full overflow-x-auto px-4 max-w-[680px]  lg:px-20 pt-6">
-                <TableContainer component={Paper}>
+            <div className="w-full overflow-x-auto px-4 max-w-[1280px]  lg:px-20 pt-6">
+                <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ border: '1px solid black' }} aria-label="loan comparison table">
                         <TableHead>
                             <TableRow sx={{ backgroundColor: '#640075' }}>
                                 {['Key', 'Value'].map(
                                     (header, index) => (
-                                        <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='w-1/2'>
+                                        <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='w-1/2 text-xs md:text-sm'>
                                             {header}
                                         </TableCell>
                                     )
@@ -75,8 +75,8 @@ const RateBreakdown = () => {
                                     key={index}
                                     sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                                 >
-                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }}>{row.bank}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }}>
+                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='text-xs md:text-sm'>{row.bank}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className='text-xs md:text-sm'>
                                         {Array.isArray(row.amount) ? (
                                             <ul className="list-disc pl-4">
                                                 {row.amount.map((item, i) => (

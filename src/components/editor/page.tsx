@@ -227,21 +227,21 @@ const componentsConfig: ComponentConfig[] = [
                        class="overflow-x-auto mt-12"><div class="flex gap-6 lg:gap-8 justify-normal lg:justify-center md:max-w-[380px] lg:max-w-full"><div
                         class="flex flex-col items-center gap-3 w-14 shrink-0"><div class="w-16 h-16 p-2.5 rounded-full border bg-white flex items-center justify-center" style="box-shadow: 0px 4px 32px 0px #D3E4FF"><img
                          src="https://flagcdn.com/us.svg" alt="USA" class="w-12 h-12 !m-0"/></div><p
-                         class="!text-[10px] font-bold">Study in USA</p></div><div class="flex flex-col items-center gap-3 w-14 shrink-0"><div class="w-16 h-16 p-2.5 rounded-full border bg-white flex items-center justify-center" style="box-shadow: 0px 4px 32px 0px #D3E4FF"><img
+                         class="!text-[10px] font-bold " style="text-align: center !important;">Study in USA</p></div><div class="flex flex-col items-center gap-3 w-14 shrink-0"><div class="w-16 h-16 p-2.5 rounded-full border bg-white flex items-center justify-center" style="box-shadow: 0px 4px 32px 0px #D3E4FF"><img
                          src="https://flagcdn.com/gb.svg" alt="UK" class="w-12 h-12 !m-0"/></div><p
-                         class="!text-[10px] font-bold">Study in UK</p></div><div class="flex flex-col items-center gap-3 w-14 shrink-0"><div class="w-16 h-16 p-2.5 rounded-full border bg-white flex items-center justify-center" style="box-shadow: 0px 4px 32px 0px #D3E4FF"><img
+                         class="!text-[10px] font-bold " style="text-align: center !important;">Study in UK</p></div><div class="flex flex-col items-center gap-3 w-14 shrink-0"><div class="w-16 h-16 p-2.5 rounded-full border bg-white flex items-center justify-center" style="box-shadow: 0px 4px 32px 0px #D3E4FF"><img
                           src="https://flagcdn.com/de.svg" alt="Germany" class="w-12 h-5 !m-0"/></div><p
-                        class="!text-[10px] font-bold">Study in Germany</p></div><div class="flex flex-col items-center gap-3 w-14 shrink-0"><div class="w-16 h-16 p-2.5 rounded-full border bg-white flex items-center justify-center" style="box-shadow: 0px 4px 32px 0px #D3E4FF"><img
+                        class="!text-[10px] font-bold " style="text-align: center !important;">Study in Germany</p></div><div class="flex flex-col items-center gap-3 w-14 shrink-0"><div class="w-16 h-16 p-2.5 rounded-full border bg-white flex items-center justify-center" style="box-shadow: 0px 4px 32px 0px #D3E4FF"><img
                         src="https://flagcdn.com/au.svg" alt="Australia" class="w-12 h-12 !m-0"/></div><p 
-                        class="!text-[10px] font-bold">Study in Australia</p> </div><div class="flex flex-col items-center gap-3 w-14 shrink-0"><div class="w-16 h-16 p-2.5 rounded-full border bg-white flex items-center justify-center" style="box-shadow: 0px 4px 32px 0px #D3E4FF"><img
+                        class="!text-[10px] font-bold " style="text-align: center !important;">Study in Australia</p> </div><div class="flex flex-col items-center gap-3 w-14 shrink-0"><div class="w-16 h-16 p-2.5 rounded-full border bg-white flex items-center justify-center" style="box-shadow: 0px 4px 32px 0px #D3E4FF"><img
                         src="https://flagcdn.com/fr.svg" alt="France" class="w-11 h-5 !m-0 "/></div><p
-                         class="!text-[10px] font-bold">Study in France</p></div><div class="flex flex-col items-center gap-3 w-14 shrink-0"><div class="w-16 h-16 p-2.5 rounded-full border bg-white flex items-center justify-center" style="box-shadow: 0px 4px 32px 0px #D3E4FF"><img
+                         class="!text-[10px] font-bold " style="text-align: center !important;">Study in France</p></div><div class="flex flex-col items-center gap-3 w-14 shrink-0"><div class="w-16 h-16 p-2.5 rounded-full border bg-white flex items-center justify-center" style="box-shadow: 0px 4px 32px 0px #D3E4FF"><img
                          src="https://flagcdn.com/ie.svg" alt="Ireland" class="w-11 h-5 !m-0 "/></div><p 
-                         class="!text-[10px] font-bold">Study in Ireland</p></div><div class="flex flex-col items-center gap-3 w-14 shrink-0"><div class="w-16 h-16 p-2.5 rounded-full border bg-white flex items-center justify-center" style="box-shadow: 0px 4px 32px 0px #D3E4FF"><img
+                         class="!text-[10px] font-bold " style="text-align: center !important;">Study in Ireland</p></div><div class="flex flex-col items-center gap-3 w-14 shrink-0"><div class="w-16 h-16 p-2.5 rounded-full border bg-white flex items-center justify-center" style="box-shadow: 0px 4px 32px 0px #D3E4FF"><img
                           src="https://flagcdn.com/ca.svg" alt="Canada" class="w-12 h-12 !m-0"/></div><p 
-                          class="!text-[10px] font-bold">Study in Canada</p> </div><div class="flex flex-col items-center gap-3 w-12 shrink-0"><div class="w-16 h-16 p-2.5 rounded-full border bg-white flex items-center justify-center" style="box-shadow: 0px 4px 32px 0px #D3E4FF"><img
+                          class="!text-[10px] font-bold " style="text-align: center !important;">Study in Canada</p> </div><div class="flex flex-col items-center gap-3 w-12 shrink-0"><div class="w-16 h-16 p-2.5 rounded-full border bg-white flex items-center justify-center" style="box-shadow: 0px 4px 32px 0px #D3E4FF"><img
                            src="https://flagcdn.com/nz.svg" alt="New Zealand" class="w-11 h-5 !m-0 "/></div><p
-                            class="!text-[10px] font-bold">Study in NZ</p></div></div></div></div><br/><br/>`,
+                            class="!text-[10px] font-bold " style="text-align: center !important;">Study in NZ</p></div></div></div></div><br/><br/>`,
                 exploreLenders: `
                    <div class="bg-white rounded-2xl px-6 py-8 border-l-[3px] border-[#008] my-10 w-full text-center " 
                    style="box-shadow: 0px 4px 32px 0px rgba(68, 121, 206, 0.25)" > <div class="mb-4"><div
@@ -249,20 +249,20 @@ const componentsConfig: ComponentConfig[] = [
                      class="text-sm mt-4">Explore loan options from leading lenders. Compare interest rates, processing time & eligibility in one place.</p></div><div
                       class="overflow-x-auto mt-12"> <div class="flex gap-6 lg:gap-8 justify-normal lg:justify-center md:max-w-[380px] lg:max-w-full"><div class="flex flex-col items-center gap-3 w-16 shrink-0"><img
                         src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1731489291/bank-logo/ls67t1qvkcgygtp03lpt.svg" alt="union-bank-of-india-logo" class="w-16 h-16 p-2 rounded-full border bg-white" style="box-shadow: 0px 4px 32px 0px #D3E4FF" /><p
-                         class="!text-[10px] font-bold">Union Bank of India</p></div><div class="flex flex-col items-center gap-3 w-16 shrink-0"><img src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1731489291/bank-logo/yoi8mxxirehskpdt32y7.svg" alt="auxilo-finserv-logo" class="w-16 h-16 p-2 rounded-full border bg-white" style="box-shadow: 0px 4px 32px 0px #D3E4FF" /><p 
-                         class="!text-[10px] font-bold">Auxilo Finserv</p></div><div class="flex flex-col items-center gap-3 w-16 shrink-0"><img 
+                         class="!text-[10px] font-bold " style="text-align: center !important;">Union Bank of India</p></div><div class="flex flex-col items-center gap-3 w-16 shrink-0"><img src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1731489291/bank-logo/yoi8mxxirehskpdt32y7.svg" alt="auxilo-finserv-logo" class="w-16 h-16 p-2 rounded-full border bg-white" style="box-shadow: 0px 4px 32px 0px #D3E4FF" /><p 
+                         class="!text-[10px] font-bold " style="text-align: center !important;">Auxilo Finserv</p></div><div class="flex flex-col items-center gap-3 w-16 shrink-0"><img 
                          src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1731489293/bank-logo/xm4xnrsa8hwtmbz46q7d.svg" alt="avanse-logo" class="w-16 h-16 p-2 rounded-full border bg-white" style="box-shadow: 0px 4px 32px 0px #D3E4FF" /><p 
-                         class="!text-[10px] font-bold">Avanse</p></div><div class="flex flex-col items-center gap-3 w-16 shrink-0"><img 
+                         class="!text-[10px] font-bold " style="text-align: center !important;">Avanse</p></div><div class="flex flex-col items-center gap-3 w-16 shrink-0"><img 
                          src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1749731348/axis_s2xhra.svg" alt="axis-bank-logo" class="w-16 h-16 p-2 rounded-full border bg-white" style="box-shadow: 0px 4px 32px 0px #D3E4FF" /><p 
-                         class="!text-[10px] font-bold">Axis Bank</p></div><div class="flex flex-col items-center gap-3 w-16 shrink-0"><img 
+                         class="!text-[10px] font-bold " style="text-align: center !important;">Axis Bank</p></div><div class="flex flex-col items-center gap-3 w-16 shrink-0"><img 
                          src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1731489296/bank-logo/majnyirqxrtpush8yz2f.svg" alt="bank-of-baroda-logo" class="w-16 h-16 p-2 rounded-full border bg-white" style="box-shadow: 0px 4px 32px 0px #D3E4FF" /><p
-                        class="!text-[10px] font-bold">Bank of Baroda</p></div><div class="flex flex-col items-center gap-3 w-16 shrink-0"><img
+                        class="!text-[10px] font-bold " style="text-align: center !important;">Bank of Baroda</p></div><div class="flex flex-col items-center gap-3 w-16 shrink-0"><img
                        src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1731489293/bank-logo/osjihiwool7ldji7q4oz.svg" alt="credila-logo" class="w-16 h-16 p-2 rounded-full border bg-white" style="box-shadow: 0px 4px 32px 0px #D3E4FF" /><p
-                        class="!text-[10px] font-bold">Credila</p></div><div class="flex flex-col items-center gap-3 w-16 shrink-0"><img
+                        class="!text-[10px] font-bold " style="text-align: center !important;">Credila</p></div><div class="flex flex-col items-center gap-3 w-16 shrink-0"><img
                         src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1731489293/bank-logo/tjismsq2vlzgshhstzbx.svg" alt="icici-bank-logo" class="w-16 h-16 p-2 rounded-full border bg-white" style="box-shadow: 0px 4px 32px 0px #D3E4FF" /><p
-                         class="!text-[10px] font-bold">ICICI Bank</p></div><div class="flex flex-col items-center gap-3 w-16 shrink-0"><img
+                         class="!text-[10px] font-bold " style="text-align: center !important;">ICICI Bank</p></div><div class="flex flex-col items-center gap-3 w-16 shrink-0"><img
                           src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1731489294/bank-logo/epqu5pelmvivkuyz495h.svg" alt="prodigy-finance-logo" class="w-16 h-16 p-2 rounded-full border bg-white" style="box-shadow: 0px 4px 32px 0px #D3E4FF" /><p 
-                          class="!text-[10px] font-bold">Prodigy Finance</p></div></div></div></div><br/><br/>`,
+                          class="!text-[10px] font-bold " style="text-align: center !important;">Prodigy Finance</p></div></div></div></div><br/><br/>`,
                 form: `<div class="w-full rounded-xl shadow-xl my-10"><p class="bg-blue-900 text-white !text-base lg:!text-xl font-semibold px-6 py-4 rounded-t-xl text-start">Looking for an Abroad Education Loan?</p><div class="bg-white p-6 rounded-b-xl space-y-6"><div class="flex flex-col lg:flex-row gap-4"><div class="flex flex-col flex-1"><label htmlFor="nameInput" class="font-medium mb-1">Name</label><input
                     type="text"
                     id="nameInput"
@@ -430,7 +430,7 @@ const componentsConfig: ComponentConfig[] = [
     {
         name: "Code",
         value: "code",
-        htmlTemplate: (config) => `<div class="flex justify-center w-full my-6">${config.code}</div><br/><br/>`,
+        htmlTemplate: (config) => `<div class="flex justify-center w-full">${config.code}</div><br/><br/>`,
         configFields: [
             { label: "Language", type: "select", name: "language", options: ["javascript", "html", "css", "typescript", "python"] },
             { label: "Code", type: "code", name: "code" },

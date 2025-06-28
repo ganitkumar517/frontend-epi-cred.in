@@ -10,13 +10,13 @@ const Tips = () => {
 
             <div className="grid grid-cols-1  gap-6">
                 {[
-                    <p><strong className='text-blue-400'>Start Early Repayments:</strong>   If possible, begin paying interest during the moratorium to reduce the total loan burden. </p>,
-                    <p><strong className='text-blue-400'>Understand Loan Terms:</strong>  Clarify the moratorium period and repayment obligations with your lender. </p>,
-                    <p><strong className='text-blue-400'>Plan Finances:</strong>  Use this period to budget and prepare for future EMIs.  </p>,
-                    <p><strong className='text-blue-400'>Seek Subsidies:</strong> Explore eligibility for schemes like CSIS to reduce interest costs. </p>
+                    <p><strong className='text-[#4479CE]'>Start Early Repayments:</strong>   If possible, begin paying interest during the moratorium to reduce the total loan burden. </p>,
+                    <p><strong className='text-[#4479CE]'>Understand Loan Terms:</strong>  Clarify the moratorium period and repayment obligations with your lender. </p>,
+                    <p><strong className='text-[#4479CE]'>Plan Finances:</strong>  Use this period to budget and prepare for future EMIs.  </p>,
+                    <p><strong className='text-[#4479CE]'>Seek Subsidies:</strong> Explore eligibility for schemes like CSIS to reduce interest costs. </p>
                 ].map((text, index) => (
                     <div key={index} className="flex items-start justify-start gap-4 ">
-                        <SendIcon className="text-[#1F3F77] mt-0.5 w-5 h-5" />
+                        <SendIcon className="text-[#1F3F77]  w-5 h-5" />
                         <p className="md:text-sm text-xs">{text}</p>
                     </div>
                 ))}

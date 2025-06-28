@@ -18,7 +18,6 @@ import FaqPage from './Faq'
 
 const page = () => {
     const router = useRouter();
-    const [isDialogOpen, setIsDialogOpen] = useState(false);
 
     return (
         <div>
@@ -37,9 +36,8 @@ const page = () => {
                     rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px]  h-[300px] hidden md:block"
                     rightImageSrc="/refer-earn/without-coapplicant.png"
                     onButton1Click={() => router.push('/education-loan-eligibility-checker')}
-                    onButton2Click={() => setIsDialogOpen(true)}
                 />
-                <div className='flex flex-col gap-12 mt-12'>
+                <div className='flex flex-col lg:gap-12 md:gap-6 gap-4 mt-12'>
                     <p className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4 '>Education is one of the most powerful tools for personal and professional   growth. However, pursuing higher education is can be quite expensive. Many students turn to education loans to fund their dreams of studying in India or abroad. Most lenders traditionally require a co-applicant—typically a parent or guardian—to co-sign the loan. But what if you don’t have one? That’s where education loans without a co-applicant come into play.</p>
                     <EducationLoanWithout />
                     <EligibilityCriteria />

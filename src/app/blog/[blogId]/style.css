@@ -39,7 +39,7 @@
   margin-left: 0;
   margin-right: 0;
   font-weight: bold;
-  color: #da00ff !important;
+  color: #9100AA !important;
 }
 
 #blog-detail h5 {
@@ -75,9 +75,16 @@
 
 }
 
-#blog-detail li{
+#blog-detail li {
   font-size: 14px;
 }
+
+@media (max-width: 768px) {
+  #blog-detail li {
+    font-size: 12px;
+  }
+}
+
 
 p[data-f-id="pbf"] {
   display: none !important;
@@ -97,8 +104,8 @@ p[data-f-id="pbf"] {
   overflow-x: auto;
   /* white-space: nowrap; */
   -webkit-overflow-scrolling: touch;
-  margin-bottom: 24px;
-  margin-top: 24px;
+  /* margin-bottom: 24px; */
+  /* margin-top: 24px; */
   display: flex;
   justify-content: center;
 }
@@ -168,37 +175,6 @@ p[data-f-id="pbf"] {
   text-decoration: underline !important;
 }
 
-.toc .toc-list-item a {
-  font-size: 14px;
-  color: black !important;
-}
-
-.toc .toc-list-item a:hover {
-  color: #666 !important;
-}
-
-.toc .is-active-link {
-  font-weight: bold !important;
-  color: #000 !important;
-}
-
-/* Style for H2 level links */
-.toc .toc-list-item .toc-link.node-name--H2 {
-  font-size: 14px;
-  color: black !important;
-}
-
-/* Style for H3 level links */
-.toc .toc-list-item .toc-link.node-name--H3 {
-  font-size: 14px;
-  color: #3d3d3d !important;
-}
-
-/* Style for H4 level links */
-.toc .toc-list-item .toc-link.node-name--H4 {
-  font-size: 14px;
-  color: #9a9a9a !important;
-}
 
 
 .timeline-container {

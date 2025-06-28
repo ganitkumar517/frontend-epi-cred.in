@@ -75,14 +75,14 @@ export default function Introduction() {
             <p className='md:text-sm text-xs font-light   '>Worried about how to fund your higher education with rising education costs? Like lakhs of students, you too can opt for an IDFC First Bank education loan hassle-free with flexible loan terms and competitive interest rates.</p>
             <p className='md:text-sm text-xs font-light   '>IDFC First Bank is a leading private-sector bank offering a wide range of financial and banking services, formed in 2018 through the merger of IDFC Bank and Capital First. Education loans are offered for over 35,000 eligible courses across 4,500+ universities worldwide, helping students fund their global academic journey.`</p>
             <p className='md:text-sm text-xs font-light  '>Here we have provided an overview of the education loan by IDFC First Bank</p>
-            <div className="w-full overflow-x-auto  max-w-[780px] mx-auto ">
-                <TableContainer component={Paper}>
+            <div className="w-full overflow-x-auto  max-w-[1280px] mx-auto ">
+                <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ border: '1px solid black' }} aria-label="loan comparison table">
                         <TableHead>
                             <TableRow sx={{ backgroundColor: '#640075' }}>
                                 {['Feature', 'Details'].map(
                                     (header, index) => (
-                                        <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }}>
+                                        <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='text-xs md:text-sm'>
                                             {header}
                                         </TableCell>
                                     )
@@ -95,8 +95,8 @@ export default function Introduction() {
                                     key={index}
                                     sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                                 >
-                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }}>{row.feature}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }}>{row.details}</TableCell>
+                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='text-xs md:text-sm'>{row.feature}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className='text-xs md:text-sm'>{row.details}</TableCell>
 
                                 </TableRow>
                             ))}

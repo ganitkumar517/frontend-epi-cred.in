@@ -1,8 +1,6 @@
 import React from "react";
 import { Metadata } from "next";
 import ViewBlog from "./ViewBlog";
-import ViewBlogMobile from "./ViewBlogMobile";
-import Middleware from "./Middleware";
 
 interface BlogPostPageProps {
     params: { blogId: string }; // Align with route [blogId]
@@ -91,7 +89,7 @@ export async function generateMetadata({
 export default function Page({ params: { blogId } }: BlogPostPageProps) {
     return (
         <div>
-            <Middleware />
+            <ViewBlog />
         </div>
     );
 }

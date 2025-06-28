@@ -19,7 +19,6 @@ import FaqPage from './Faq'
 
 const page = () => {
     const router = useRouter();
-    const [isDialogOpen, setIsDialogOpen] = useState(false);
 
     return (
         <div>
@@ -38,10 +37,9 @@ const page = () => {
                     rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px]  h-[300px] hidden md:block"
                     rightImageSrc="/refer-earn/disbursement-process.png"
                     onButton1Click={() => router.push('/education-loan-eligibility-checker')}
-                    onButton2Click={() => setIsDialogOpen(true)}
                 />
-                <div className='flex flex-col gap-12 mt-12'>
-                    <div className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4 flex flex-col gap-6'>
+                <div className='flex flex-col lg:gap-12 md:gap-6 gap-4 mt-12'>
+                    <div className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4 flex flex-col gap-6 text-justify'>
                         <p >Education loan disbursement refers to the process by which a lender releases the sanctioned loan amount, either to the borrower or directly to the educational institution. This ensures that tuition fees, living expenses, and other academic costs are paid on time. </p>
                         <p >The disbursement can be made in full or in installments, depending on the terms agreed upon between the borrower and the lender.</p>
                     </div>

@@ -1,5 +1,5 @@
 'use client'
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import Lenis from '@studio-freight/lenis';
 
@@ -29,10 +29,23 @@ import CardMobile2 from '../../../public/svgs/second-large-right.png'
 import CardMobile3 from '../../../public/svgs/third-large-right.png'
 import CardMobile4 from '../../../public/svgs/four-large-right.png'
 import CardMobile5 from '../../../public/svgs/five-large-right.png'
+import ClaimFormDialog from '../explore-more/ClaimFormDialog';
 
 export default function HowItWorks() {
     // const containerRef = useRef(null);
     // const { scrollYProgress } = useScroll({ target: containerRef, offset: ["start end", "end start"] });
+    const [isDialogOpen, setDialogOpen] = useState(false);
+    const [selectedPrize, setSelectedPrize] = useState('');
+
+
+    const handleButtonClick = (prize: string) => {
+        setSelectedPrize(prize);
+        setDialogOpen(true);
+    };
+
+    const handleFormClose = () => {
+        setDialogOpen(false);
+    };
     const ref1 = useRef(null);
     const ref2 = useRef(null);
     const ref3 = useRef(null);
@@ -58,7 +71,7 @@ export default function HowItWorks() {
             ref: ref1,
             scale: scale1,
             side: 'right',
-            onClick: () => console.log('Card 1 clicked'),
+            onClick: () => window.location.href = "/education-loan-eligibility-checker",
             rightTopImage: RightTopCard1,
             rightBottomImage: RightBottomCard1,
             bannerImage: Card1,
@@ -71,7 +84,7 @@ export default function HowItWorks() {
             ref: ref2,
             scale: scale2,
             side: 'left',
-            onClick: () => console.log('Card 2 clicked'),
+            onClick: () => handleButtonClick("Schedule a Call"),
             rightTopImage: RightTopCard2,
             rightBottomImage: RightBottomCard2,
             bannerImage: Card2,
@@ -84,7 +97,7 @@ export default function HowItWorks() {
             ref: ref3,
             scale: scale3,
             side: 'right',
-            onClick: () => console.log('Card 3 clicked'),
+            onClick: () => handleButtonClick("Upload Documents"),
             rightTopImage: RightTopCard3,
             rightBottomImage: RightBottomCard3,
             bannerImage: Card3,
@@ -97,7 +110,7 @@ export default function HowItWorks() {
             ref: ref4,
             scale: scale4,
             side: 'left',
-            onClick: () => console.log('Card 4 clicked'),
+            onClick: () => handleButtonClick("View Offers"),
             rightTopImage: RightTopCard4,
             rightBottomImage: RightBottomCard4,
             bannerImage: Card4,
@@ -110,7 +123,7 @@ export default function HowItWorks() {
             ref: ref5,
             scale: scale5,
             side: 'right',
-            onClick: () => console.log('Card 5 clicked'),
+            onClick: () => handleButtonClick("Apply Now"),
             rightTopImage: RightTopCard5,
             rightBottomImage: RightBottomCard5,
             bannerImage: Card5,
@@ -159,7 +172,7 @@ export default function HowItWorks() {
                                 <div className='lg:max-w-[480px] max-w-[340px] w-full flex flex-col gap-6 mt-16 md:mt-7'>
                                     <p className='xl:text-3xl lg:text-xl text-xl font-bold text-[#5D0033]'>{project.title}</p>
                                     <p className='text-[#393397] font-bold xl:text-base lg:text-sm text-[10px]'>{project.description}</p>
-                                    <button className={`${index % 2 === 0 ? 'border-[#02347D] text-[#02347D]' : 'border-[#660038] text-[#660038]'} font-bold lg:text-xl text-[10px] border py-2.5 rounded-lg md:mt-7`}>Explore Now</button>
+                                    <button onClick={project.onClick} className={`${index % 2 === 0 ? 'border-[#02347D] text-[#02347D]' : 'border-[#660038] text-[#660038]'} font-bold lg:text-xl text-[10px] border py-2.5 rounded-lg md:mt-7`}>{project.buttonText}</button>
                                 </div>
                                 <div>
                                     <Image src={project.bannerImage} alt='banner-image' className='md:w-[700px] lg:w-full z-10 relative hidden md:block' />
@@ -172,6 +185,7 @@ export default function HowItWorks() {
                                 </div>
                             </div>
                         </motion.div>
+
                     </div>
                 ))}
                 <style>{`
@@ -186,6 +200,13 @@ export default function HowItWorks() {
         }
       `}</style>
             </div>
+            <ClaimFormDialog
+                isShow={isDialogOpen}
+                onClose={handleFormClose}
+                prize={selectedPrize}
+                leadBySource={typeof window !== "undefined" ? window.location.href : "fallback-url"}
+                onClickName={`HowItWorks - ${selectedPrize}`}
+            />
         </div>
     );
 }

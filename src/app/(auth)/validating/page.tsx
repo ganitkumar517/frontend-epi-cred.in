@@ -1,5 +1,6 @@
 "use client";
 import { setToken } from "@/slices/authSlice";
+import { getDataByToken } from "@/utils";
 import { useRouter } from "next/navigation";
 import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
@@ -11,8 +12,11 @@ const Validating = () => {
     if (typeof window !== "undefined") {
       const urlParams = new URLSearchParams(window.location.search);
       const token = urlParams.get("token");
+      const userData = getDataByToken(token)
       if (token) {
         localStorage.setItem("token", token);
+
+        localStorage.setItem('user', JSON.stringify({ user: userData.decoded, accessToken: token }));
         dispatch(setToken(token));
         router.push("/dashboard");
       } else {

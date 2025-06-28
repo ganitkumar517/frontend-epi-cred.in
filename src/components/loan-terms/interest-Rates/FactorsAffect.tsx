@@ -1,7 +1,17 @@
-import React from 'react'
+import React, { useState } from 'react'
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import ClaimFormDialog from "@/components/trending-page/ClaimFormDialog";
 
 const FactorsAffect = () => {
+    const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+    const handleTalkToExpert = () => {
+        setIsDialogOpen(true);
+    };
+
+    const handleFormClose = () => {
+        setIsDialogOpen(false);
+    };
     return (
         <div className='flex flex-col gap-6 lg:px-20 md:px-10 px-4 '>
             <h2 className='md:text-xl lg:text-2xl text-base  font-bold text-center '>
@@ -48,20 +58,26 @@ const FactorsAffect = () => {
                         </p>,
                     ].map((text, index) => (
                         <div key={index} className="flex items-start md:gap-4 gap-2">
-                            <CheckCircleIcon className="text-[#0066FF]" />
+                            <CheckCircleIcon className="text-[#0066FF]  w-5 h-5" />
                             <p className="md:text-sm text-xs">{text}</p>
                         </div>
                     ))}
                 </div>
             </div>
             <div className='flex justify-center items-center'>
-                <button
+                <button onClick={handleTalkToExpert}
                     className="shin bg-custom-effect p-2 w-full sm:text-base text-sm sm:w-[600px] rounded-lg text-white font-bold hover:scale-105 transition-custom"
                 >
                     Get Free Education Loan Consultation
                 </button>
             </div>
-
+            <ClaimFormDialog
+                isShow={isDialogOpen}
+                onClose={handleFormClose}
+                prize='Education Loan'
+                onClickName="lenders Education Loan"
+                leadBySource={typeof window !== 'undefined' ? window.location.href : 'fallback-url'}
+            />
         </div>
     )
 }

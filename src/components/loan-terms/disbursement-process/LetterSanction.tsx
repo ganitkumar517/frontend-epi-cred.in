@@ -28,7 +28,7 @@ const LetterSanction = () => {
                 A "Loan Sanction Letter" and a "Loan Disbursement Letter" are two distinct documents used in the loan process:
             </p>
             <div className=" overflow-auto max-w-[1070px] mx-auto  w-full">
-                <TableContainer component={Paper}>
+                <TableContainer component={Paper} className="!rounded-none">
                     <Table sx={{ minWidth: 650 }} aria-label="loan comparison table">
                         <TableHead>
                             <TableRow
@@ -42,7 +42,7 @@ const LetterSanction = () => {
                                             fontWeight: "bold",
                                             border: "1px solid black",
                                         }}
-                                        className="w-1/3"
+                                        className="w-1/3 text-xs md:text-sm"
                                     >
                                         {header}
                                     </TableCell>
@@ -58,11 +58,11 @@ const LetterSanction = () => {
                                     }}
                                 >
                                     <TableCell
-                                        sx={{ border: "1px solid black" }}
+                                        sx={{ border: "1px solid black" }} className="text-xs md:text-sm"
                                     >
                                         {row.bank}
                                     </TableCell>
-                                    <TableCell sx={{ border: "1px solid black" }}>
+                                    <TableCell sx={{ border: "1px solid black" }} className="text-xs md:text-sm">
                                         {row.amount}
                                     </TableCell>
                                 </TableRow>

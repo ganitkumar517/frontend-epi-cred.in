@@ -89,7 +89,7 @@ const LoanDisbursement = () => {
                     </div>
                 </div>
             </div>
-            <p className="md:text-sm text-xs  font-light">→  Note: Always check with your bank for any specific requirements or formats they may have.</p>
+            <p className="md:text-sm text-xs  font-light"><span className="font-bold">→  Note:</span> Always check with your bank for any specific requirements or formats they may have.</p>
 
         </div>
     );

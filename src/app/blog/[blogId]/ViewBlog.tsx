@@ -10,7 +10,6 @@ import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import RemoveCircleOutlineIcon from '@mui/icons-material/RemoveCircleOutline';
 import { generateUniqueIdsForHeadings } from '@/utils/blogContentHealper'
-import * as tocbot from 'tocbot';
 import Image from 'next/image'
 import { useGetBlogByIdMutation } from '@/store/api/blogApi'
 import Nav from '@/components/common/Nav'
@@ -24,12 +23,6 @@ import './style.css'
 import XIcon from '@mui/icons-material/X';
 import Loading from '../loading'
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
-
-declare module 'tocbot' {
-    export function init(options: any): void;
-    export function destroy(): void;
-    export function refresh(): void;
-}
 
 const tools = [
     { name: 'Cost of living abroad', url: '/living-calculator' },
@@ -57,6 +50,8 @@ const ViewBlog = () => {
     const [contentWithIds, setContentWithIds] = useState<string>("");
     const [loading, setLoading] = useState(true);
     const router = useRouter();
+    const [headings, setHeadings] = useState<{ id: string; text: string; number: string; level: number, tag: string, isFirstInGroup: boolean, isLastInGroup: boolean }[]>([]);
+    const [activeHeading, setActiveHeading] = useState<string>("");
 
     useEffect(() => {
         (async () => {
@@ -68,56 +63,125 @@ const ViewBlog = () => {
     useEffect(() => {
         if (blog?.content) {
             const updatedContent = generateUniqueIdsForHeadings(blog.content);
-            console.log(updatedContent, 'this is the updated content')
             setContentWithIds(updatedContent);
 
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(updatedContent, 'text/html');
+            const headingElements = doc.querySelectorAll('h1, h2, h3, h4, h5, h6');
+
+            let h2Counter = 0;
+            let h3Counter = 0;
+            let h4Counter = 0;
+
+            const headingList: {
+                id: string;
+                text: string;
+                number: string;
+                level: number;
+                tag: string;
+                isFirstInGroup?: boolean;
+                isLastInGroup?: boolean;
+            }[] = [];
+
+            Array.from(headingElements).forEach((el) => {
+                const level = parseInt(el.tagName.charAt(1), 10);
+                const id = el.id;
+                const text = el.textContent?.trim() || '';
+                const tag = el.tagName;
+
+                if (level === 2) {
+                    h2Counter += 1;
+                    h3Counter = 0;
+                    h4Counter = 0;
+                    headingList.push({ id, text, number: `${h2Counter}.`, level, tag });
+                } else if (level === 3) {
+                    h3Counter += 1;
+                    h4Counter = 0;
+                    headingList.push({ id, text, number: `${h2Counter}.${h3Counter}.`, level, tag });
+                } else if (level === 4) {
+                    h4Counter += 1;
+                    headingList.push({ id, text, number: `${h2Counter}.${h3Counter}.${h4Counter}.`, level, tag });
+                }
+            });
+
+            // Mark first and last elements in each same-tag group
+            for (let i = 0; i < headingList.length; i++) {
+                const current = headingList[i];
+                const prev = headingList[i - 1];
+                const next = headingList[i + 1];
+
+                const isSameAsPrev = prev?.tag === current.tag;
+                const isSameAsNext = next?.tag === current.tag;
+
+                headingList[i].isFirstInGroup = !isSameAsPrev && (current.tag === 'H3' || current.tag === 'H4');
+                headingList[i].isLastInGroup = !isSameAsNext && (current.tag === 'H3' || current.tag === 'H4');
+            }
+
+            setHeadings(headingList as typeof headings);
         }
     }, [blog?.content]);
 
     useEffect(() => {
         if (contentWithIds) {
-            const initializeTocbot = () => {
-                tocbot.destroy(); // Clear any previous instance
-
-                // Wait for the DOM to be fully rendered
-                requestAnimationFrame(() => {
-                    tocbot.init({
-                        tocSelector: '.toc',
-                        contentSelector: '.blog-content',
-                        headingSelector: 'h1, h2, h3, h4 ,h5, h6',
-                        headingsOffset: 20,
-                        scrollSmoothOffset: -130,
-                        activeLinkClass: 'is-active-link',
-                        throttleTimeout: 100,
-                    });
-
-                    setTimeout(() => {
-                        tocbot.refresh();
-                    }, 500);
-
-                    setLoading(false);
+            setActiveHeading(headings[0].id)
+            const handleScroll = () => {
+                let currentActive = '';
+                headings.forEach((heading) => {
+                    const element = document.getElementById(heading.id);
+                    if (element) {
+                        const rect = element.getBoundingClientRect();
+                        if (rect.top <= 150 && rect.top >= -rect.height) {
+                            currentActive = heading.id;
+                        }
+                    }
                 });
+                if (currentActive) {
+                    setActiveHeading(currentActive);
+                }
             };
-
-            initializeTocbot();
+            window.addEventListener('scroll', handleScroll);
+            handleScroll();
         }
+        setLoading(false);
+    }, [contentWithIds, headings]);
 
-        return () => tocbot.destroy();
-    }, [contentWithIds]);
+    const handleSelectChange = (event: SelectChangeEvent<string>) => {
+        const selectedId = event.target.value;
+        setActiveHeading(selectedId);
+        const element = document.getElementById(selectedId);
+        if (element) {
+            const offset = 130; // Adjust based on nav height
+            const elementPosition = element.getBoundingClientRect().top + window.scrollY;
+            window.scrollTo({
+                top: elementPosition - offset,
+                behavior: 'smooth',
+            });
+        }
+    };
 
-    // const handleSelectChange = (event: SelectChangeEvent<string>) => {
-    //     const selectedId = event.target.value;
-    //     setActiveHeading(selectedId);
-    //     const element = document.getElementById(selectedId);
-    //     if (element) {
-    //         const offset = 130; // Adjust based on nav height
-    //         const elementPosition = element.getBoundingClientRect().top + window.scrollY;
-    //         window.scrollTo({
-    //             top: elementPosition - offset,
-    //             behavior: 'smooth',
-    //         });
-    //     }
-    // };
+
+    useEffect(() => {
+        if (!activeHeading) return;
+
+        const tocItem = document.querySelector(`.toc-item-${activeHeading}`) as HTMLElement;
+        const tocContainer = document.querySelector('.toc-scroll-container') as HTMLElement;
+
+        if (tocItem && tocContainer) {
+            const offset = 40; // ⬅️ Extra scroll space (in px)
+
+            const containerTop = tocContainer.getBoundingClientRect().top;
+            const itemTop = tocItem.getBoundingClientRect().top;
+            const currentScroll = tocContainer.scrollTop;
+
+            const scrollDistance = itemTop - containerTop;
+
+            tocContainer.scrollTo({
+                top: currentScroll + scrollDistance - offset,
+                behavior: 'smooth',
+            });
+        }
+    }, [activeHeading]);
+
 
     const [showMore, setShowMore] = useState(false)
     const toolsToShow = showMore ? tools : tools.slice(0, 4)
@@ -159,6 +223,59 @@ const ViewBlog = () => {
         }
     };
 
+    const articleSchema = blog ? {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": `https://epicred.in/blog/${blog.slug_url || ""}`
+        },
+        "headline": blog.metaTitle || blog.title || "",
+        "description": blog.metaDescription || blog.summary || "",
+        "dateModified": blog.updatedAt || new Date().toISOString(),
+        "image": blog.thumbnail_url ? [blog.thumbnail_url] : ["https://epicred.in/default-image.jpg"], // fallback image
+        "author": {
+            "@type": "Person",
+            "name": blog.overviewWriter?.name || blog.userName || "EpiCred Author",
+            "url": blog.overviewWriter?.linkedInUrl || "https://epicred.in/about-us"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "EpiCred",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731586240/HomePage/qsnxylb2tv9oe3fs0e0c.svg"
+            }
+        }
+    } : null;
+
+
+    const breadcrumbSchema = blog ? {
+        "@context": "https://schema.org/",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "EpiCred - Home page",
+                "item": "https://epicred.in/"
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "EpiCred Blogs",
+                "item": "https://epicred.in/blog"
+            },
+            {
+                "@type": "ListItem",
+                "position": 3,
+                "name": blog.title || "Blog",
+                "item": `https://epicred.in/blog/${blog.slug_url || ""}`
+            }
+        ]
+    } : null;
+
+
     const metaData = blog?.metaData ? extractJsonFromScript(blog.metaData) : "";
     const schemaData = metaData;
 
@@ -167,13 +284,29 @@ const ViewBlog = () => {
             <Loading />
         );
     }
-
+    console.log(headings, 'thsi si headi bg')
     return (
         <>
             {schemaData && (
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{ __html: schemaData }}
+                />
+            )}
+            {articleSchema && (
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{
+                        __html: JSON.stringify(articleSchema),
+                    }}
+                />
+            )}
+            {breadcrumbSchema && (
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{
+                        __html: JSON.stringify(breadcrumbSchema),
+                    }}
                 />
             )}
             <Nav>
@@ -192,7 +325,7 @@ const ViewBlog = () => {
                     </div>
 
                     <div className={`mx-4 `}>
-                        <div className='py-5 '>
+                        <div className='py-5 pb-0 md:pb-5'>
                             <NavBreadcrumbs blogName={blog?.title} />
                         </div>
 
@@ -211,16 +344,79 @@ const ViewBlog = () => {
                                         <ContentCopy width={24} height={24} className='cursor-pointer' onClick={handleCopyClick} />
                                     </div>
                                     <p className=" text-xl mb-6">TABLE OF CONTENT</p>
-                                    <div className="toc text-black border-r pr-1"></div>
+                                    <div className='h-[70vh] pr-2 overflow-auto toc-scroll-container'>
+                                        {headings
+                                            .filter((heading) => heading.tag !== 'H5' && heading.tag !== 'H6')
+                                            .map((heading, index, arr) => {
+                                                const h3h4Headings = arr.filter((h) => h.tag === 'H3' || h.tag === 'H4');
+                                                const firstH3H4Id = h3h4Headings[0]?.id;
+                                                const lastH3H4Id = h3h4Headings[h3h4Headings.length - 1]?.id;
+
+                                                const isFirst = heading.id === firstH3H4Id;
+                                                const isLast = heading.id === lastH3H4Id;
+                                                console.log(isFirst, isLast, firstH3H4Id, lastH3H4Id, 'this is ids')
+                                                return (
+                                                    <div
+                                                        key={heading.id}
+                                                        className={`relative pl-3 toc-item-${heading.id} ${activeHeading === heading.id ? 'before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-[linear-gradient(180deg,_#da00ff,_#4479ce)]' : ''
+                                                            } ${heading.tag === 'H3' ? '!-my-2' : heading.tag === 'H4' ? '!-my-2' : '!my-6'
+                                                            }  ${heading.isFirstInGroup ? '!mt-[8px]' : ''
+                                                            } ${heading.isLastInGroup ? '!mb-[8px]' : ''}`}
+                                                    >
+                                                        <p
+                                                            onClick={() => {
+                                                                const el = document.getElementById(heading.id);
+                                                                if (el) {
+                                                                    const yOffset = -90;
+                                                                    const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
+                                                                    window.scrollTo({ top: y, behavior: 'smooth' });
+                                                                    history.pushState(null, '', `#${heading.id}`);
+                                                                }
+                                                            }}
+                                                            className={`text-xs block cursor-pointer hover:underline
+            ${heading.tag === 'H2' ? 'text-black' : ''} 
+            ${heading.tag === 'H3' ? 'text-[#02345D]' : ''} 
+            ${heading.tag === 'H4' ? 'text-[#9100AA]' : ''} 
+            ${activeHeading === heading.id ? 'font-bold' : 'font-normal'}`}
+                                                        >
+                                                            {heading.text}
+                                                        </p>
+                                                    </div>
+                                                )
+                                            })}
+                                    </div>
+
                                 </div>
-                                <div className="p-4 md:p-0 xl:p-4 w-full min-w-0">
-                                    <h1 className="text-3xl my-5 font-bold ">{blog?.title}</h1>
-                                    <div className='grid grid-cols-2 md:flex gap-5 md:gap-0  justify-between items-center lg:text-sm md:text-[10px] text-[8px]'>
+                                <div className="p-4 md:p-0 xl:p-0 w-full min-w-0 pt-0 xl:pt-4">
+                                    <h1 className="text-3xl my-5 font-bold leading-8 md:leading-normal">{blog?.title}</h1>
+                                    <div className='flex md:hidden gap-5 md:gap-0 justify-between items-center md:text-sm text-[12px]'>
+                                        <div className='flex flex-col gap-4 md:flex-row justify-between items-start w-full'>
+                                            <div className='text-[#6941C6] flex items-center gap-1'>
+                                                <CalendarTodayIcon fontSize='small' className='text-secondary-50' />
+                                                {dayjs(blog?.updatedAt).format('ddd, D MMM, YYYY')}
+                                            </div>
+                                            <div className='text-[#41DD3E] flex items-center gap-1 '>
+                                                <AccessTimeIcon fontSize='small' className='text-secondary-50' />
+                                                {blog?.readTime + " min"}
+                                            </div>
+                                        </div>
+                                        <div className='flex flex-col gap-4 md:flex-row justify-between w-full items-end'>
+                                            <div className='text-[#6941C6] flex items-center gap-1 cursor-pointer' >
+                                                <DescriptionIcon fontSize='small' className='text-secondary-50' />
+                                                <span className='cursor-default'>Written by: </span ><span className='hover:underline text-[#6941C6]' onClick={() => router.push(`/writer-page/${blog?.overviewWriter?.slug}`)}>{blog?.userName.split(' ')[0]}</span>
+                                            </div>
+                                            <div className='text-[#41DD3E] flex items-center gap-1'>
+                                                <VisibilityIcon fontSize='small' className='text-secondary-50' />
+                                                {blog?.views + "+ reads"}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className='md:flex hidden gap-5 md:gap-0 justify-between items-center md:text-sm text-[12px]'>
                                         <div className='text-[#6941C6] flex items-center gap-1'>
                                             <CalendarTodayIcon fontSize='small' className='text-secondary-50' />
-                                            {dayjs(blog?.updatedAt).format('dddd, D MMMM, YYYY')}
+                                            {dayjs(blog?.updatedAt).format('ddd, D MMM, YYYY')}
                                         </div>
-                                        <div className='text-[#41DD3E] flex items-center gap-1'>
+                                        <div className='text-[#41DD3E] flex items-center gap-1 '>
                                             <AccessTimeIcon fontSize='small' className='text-secondary-50' />
                                             {blog?.readTime + " min"}
                                         </div>
@@ -236,14 +432,99 @@ const ViewBlog = () => {
                                     <div className='my-12'>
                                         <Image alt={blog?.thumbnailAlt || 'BLog Thumbnail'} src={blog?.thumbnail_url || "https://res.cloudinary.com/dydvnnl6r/image/upload/v1727241978/Blog/ohbndroceggjmofgmlzy.png"} width={800} height={500} className='object-cover w-full' priority layout="responsive" />
                                     </div>
-                                    <div className=''>
-                                        {contentWithIds &&
-                                            <div
-                                                className="blog-content"
-                                                dangerouslySetInnerHTML={{ __html: contentWithIds }}
-                                            />
-                                        }
+                                    <div className="md:hidden sticky top-14 z-10 bg-white -mx-8 mb-8">
+                                        <FormControl fullWidth>
+                                            <Select
+                                                value={activeHeading}
+                                                onChange={handleSelectChange}
+                                                displayEmpty
+                                                IconComponent={KeyboardArrowDownIcon}
+                                                className="px-4"
+                                                sx={{
+                                                    height: '64px',
+                                                    fontSize: '12px',
+                                                    fontWeight: 700,
+                                                    boxShadow: '0px 4px 24px 0px #4479CE40',
+                                                    '& .MuiOutlinedInput-notchedOutline': { border: 'none' },
+                                                    '&:hover .MuiOutlinedInput-notchedOutline': { border: 'none' },
+                                                    '&.Mui-focused .MuiOutlinedInput-notchedOutline': { border: 'none' },
+                                                    '& .MuiSelect-select': {
+                                                        whiteSpace: 'normal',
+                                                        wordBreak: 'break-word',
+                                                    },
+                                                    '& .MuiSelect-icon': { right: '16px' },
+
+                                                }}
+                                                MenuProps={{
+                                                    PaperProps: {
+                                                        sx: {
+                                                            maxHeight: 300,
+                                                            minWidth: '0px !important',
+                                                            '& .MuiMenuItem-root': {
+                                                                whiteSpace: 'normal',
+                                                                wordBreak: 'break-word',
+                                                                fontSize: '12px',
+                                                            },
+                                                        },
+                                                    },
+                                                }}
+                                            >
+                                                <MenuItem value="" className="text-xs" disabled>
+                                                    Table of Contents
+                                                </MenuItem>
+
+                                                {headings
+                                                    .filter((heading) => heading.tag !== 'H5' && heading.tag !== 'H6')
+                                                    .map((heading, index, arr) => {
+                                                        const h3h4Headings = arr.filter((h) => h.tag === 'H3' || h.tag === 'H4');
+                                                        const firstH3H4Id = h3h4Headings[0]?.id;
+                                                        const lastH3H4Id = h3h4Headings[h3h4Headings.length - 1]?.id;
+
+                                                        const isFirst = heading.id === firstH3H4Id;
+                                                        const isLast = heading.id === lastH3H4Id;
+                                                        console.log(isFirst, isLast, firstH3H4Id, lastH3H4Id, 'this is ids')
+                                                        return (
+                                                            <MenuItem
+                                                                key={heading.id}
+                                                                value={heading.id}
+                                                                disableGutters
+                                                                className={`relative !pl-3 !pr-2 ${heading.tag === 'H3' ? '!min-h-0' : heading.tag === 'H4' ? '!min-h-0' : ''
+                                                                    } text-xs ${heading.isFirstInGroup ? '!mt-[4px]' : ''
+                                                                    } ${heading.isLastInGroup ? '!mb-[4px]' : ''}`}
+                                                            >
+                                                                {activeHeading === heading.id && (
+                                                                    <span
+                                                                        className="absolute left-0 top-0 bottom-0 w-1 ml-2.5 my-2"
+                                                                        style={{
+                                                                            background: 'linear-gradient(180deg, #da00ff, #4479ce)',
+                                                                        }}
+                                                                    />
+                                                                )}
+                                                                <span
+                                                                    className={` truncate block w-full
+            ml-2
+            ${heading.tag === 'H2' ? 'text-black' : ''}
+            ${heading.tag === 'H3' ? 'text-[#02345D]' : ''}
+            ${heading.tag === 'H4' ? 'text-[#9100AA]' : ''}
+            ${activeHeading === heading.id ? 'font-bold' : 'font-normal'}
+          `}
+                                                                >
+                                                                    {heading.text}
+                                                                </span>
+                                                            </MenuItem>
+                                                        );
+                                                    })}
+
+                                            </Select>
+                                        </FormControl>
                                     </div>
+
+                                    {contentWithIds &&
+                                        <div
+                                            className="blog-content"
+                                            dangerouslySetInnerHTML={{ __html: contentWithIds }}
+                                        />
+                                    }
                                 </div>
                             </div>
                             <div className="hidden xl:block max-w-xs p-4 h-screen sticky overflow-y-scroll top-14 pb-14 w-1/4">

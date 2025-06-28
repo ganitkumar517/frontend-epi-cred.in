@@ -76,7 +76,9 @@ export default function AllBlogPosts({ selectedChips, setSelectedChips }: { sele
         setCurrentPage(value);
     };
 
-    const paginatedBlogs = allBlogs?.slice((currentPage - 1) * blogsPerPage, currentPage * blogsPerPage);
+    const paginatedBlogs = [...(allBlogs || [])]
+        .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime())
+        .slice((currentPage - 1) * blogsPerPage, currentPage * blogsPerPage);
 
     return (
         <div className='flex justify-center items-center px-4 md:px-6 lg:px-8'>

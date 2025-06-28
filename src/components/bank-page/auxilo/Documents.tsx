@@ -101,14 +101,14 @@ const Documents = () => {
                 Applicant’s
                 <span className='text-gradient'>  Documents</span>
             </h2>
-            <div className="overflow-auto w-full mx-auto max-w-[780px] pt-6">
-                <TableContainer component={Paper}>
+            <div className="overflow-auto w-full mx-auto max-w-[1280px] pt-6">
+                <TableContainer component={Paper} className='!rounded-none'>
                     <Table aria-label="loan comparison table">
                         <TableHead>
                             <TableRow sx={{ backgroundColor: '#640075' }}>
                                 {['Document Type', 'Documents Applicable'].map(
                                     (header, index) => (
-                                        <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='w-1/2'>
+                                        <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='w-1/2 text-xs md:text-sm'>
                                             {header}
                                         </TableCell>
                                     )
@@ -121,8 +121,8 @@ const Documents = () => {
                                     key={index}
                                     sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                                 >
-                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }}>{row.type}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }}>{row.document}</TableCell>
+                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='text-xs md:text-sm'>{row.type}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className='text-xs md:text-sm'>{row.document}</TableCell>
                                 </TableRow>
                             ))}
                         </TableBody>
@@ -133,14 +133,14 @@ const Documents = () => {
                 Co-Applicant’s
                 <span className='text-gradient'>  Documents</span>
             </h2>
-            <div className="overflow-auto w-full mx-auto max-w-[780px] pt-6">
-                <TableContainer component={Paper}>
+            <div className="overflow-auto w-full mx-auto max-w-[1280px] pt-6">
+                <TableContainer component={Paper} className='!rounded-none'>
                     <Table aria-label="loan comparison table">
                         <TableHead>
                             <TableRow sx={{ backgroundColor: '#640075' }}>
                                 {['Document Type', 'Documents Applicable'].map(
                                     (header, index) => (
-                                        <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='w-1/2'>
+                                        <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='w-1/2 text-xs md:text-sm'>
                                             {header}
                                         </TableCell>
                                     )
@@ -153,8 +153,8 @@ const Documents = () => {
                                     key={index}
                                     sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                                 >
-                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }}>{row.type}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }}>{row.document}</TableCell>
+                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='text-xs md:text-sm'>{row.type}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className='text-xs md:text-sm'>{row.document}</TableCell>
                                 </TableRow>
                             ))}
                         </TableBody>

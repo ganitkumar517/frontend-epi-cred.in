@@ -33,14 +33,14 @@ const EligibilityCriteria = () => {
             <p className=' w-full text-left md:text-sm text-xs lg:px-20 md:px-10 px-4 font-light py-6'>
                 Listed are the eligibility criteria for both students and co-applicants for an Auxilo Finserv education loan:
             </p>
-            <div className="overflow-auto w-full  max-w-[780px] mx-auto">
-                <TableContainer component={Paper}>
+            <div className="overflow-auto w-full  max-w-[1280px] mx-auto">
+                <TableContainer component={Paper} className='!rounded-none'>
                     <Table aria-label="loan comparison table">
                         <TableHead>
                             <TableRow sx={{ backgroundColor: '#640075' }}>
                                 {['Student', 'Co-applicant'].map(
                                     (header, index) => (
-                                        <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='w-1/2'>
+                                        <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='w-1/2 text-xs md:text-sm'>
                                             {header}
                                         </TableCell>
                                     )
@@ -53,8 +53,8 @@ const EligibilityCriteria = () => {
                                     key={index}
                                     sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                                 >
-                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }}>{row.student}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }}>{row.coApplicant}</TableCell>
+                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='text-xs md:text-sm'>{row.student}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className='text-xs md:text-sm'>{row.coApplicant}</TableCell>
                                 </TableRow>
                             ))}
                         </TableBody>

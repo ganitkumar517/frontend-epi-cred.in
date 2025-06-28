@@ -1,34 +1,33 @@
 'use client'
-import { useParams, useRouter } from 'next/navigation'
-import React, { useEffect, useRef, useState } from 'react'
-import { generateUniqueIdsForHeadings } from '@/utils/blogContentHealper'
-import * as tocbot from 'tocbot';
-import { setTimeout } from 'timers'
-import '@/app/blog/[blogId]/style.css'
 import { Input, Button, Box, Grid, TextField, FormControl, Select, MenuItem, SelectChangeEvent } from "@mui/material";
 import { LinkedIn, Facebook, WhatsApp, ContentCopy, Twitter } from '@mui/icons-material'
+import { useParams, useRouter } from 'next/navigation'
+import React, { useEffect, useRef, useState } from 'react'
+
+import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import RemoveCircleOutlineIcon from '@mui/icons-material/RemoveCircleOutline';
-import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
+import { generateUniqueIdsForHeadings } from '@/utils/blogContentHealper'
+import Nav from '@/components/common/Nav'
+import Footer from '@/components/common/Footer'
+import '@/app/blog/[blogId]/style.css'
+import NavBreadcrumbs from '@/app/blog/NavBreadCrumbs'
+import RelatedBlog from '@/app/blog/RelatedBlog'
+import XIcon from '@mui/icons-material/X';
+import Loading from '@/app/loading'
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 
-import Nav from '../common/Nav';
-import Footer from '../common/Footer';
-import XIcon from '@mui/icons-material/X';
-
-// import NavBreadcrumbs from '@/app/blog/NavBreadCrumbs';
-
-
 const tools = [
-    'Admit Predictor',
-    'AI Course Finder',
-    'EMI Calculator',
-    'University Compare Tool',
-    'GRE Score Predictor',
-    'GPA Calculator',
-    'ROI Calculator',
-    'Weather Abroad'
-]
+    { name: 'Cost of living abroad', url: '/living-calculator' },
+    { name: 'SOP Generator', url: '/sop-generator' },
+    { name: 'EMI Calculator', url: '/education-loan-emi-calculator' },
+    { name: 'Health Insurance Comparison', url: '/health-insurance-compare' },
+    { name: 'GPA Calculator', url: '/gpa-calculator' },
+    { name: 'Loan Repayment Calculator', url: '/loan-repayment-calculator' },
+    { name: 'Weather Abroad', url: '/weather-abroad' },
+    { name: 'Budget Calculator', url: '/budget-calculator' },
+
+];
 
 interface ShareUrls {
     linkedin: string;
@@ -41,65 +40,112 @@ interface ShareUrls {
 const ViewChanges = ({ blog, setViewChanges }: { blog: any, setViewChanges: (value: boolean) => void }) => {
     const [contentWithIds, setContentWithIds] = useState<string>("");
     const [loading, setLoading] = useState(true);
-    const [headings, setHeadings] = useState<{ id: string; text: string }[]>([]);
+    const [headings, setHeadings] = useState<{ id: string; text: string; number: string; level: number, tag: string }[]>([]);
     const [activeHeading, setActiveHeading] = useState<string>("");
-
+    const router = useRouter();
 
     useEffect(() => {
         if (blog) {
             const updatedContent = generateUniqueIdsForHeadings(blog);
             setContentWithIds(updatedContent);
+
+            // Extract headings with hierarchical numbering
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(updatedContent, 'text/html');
+            const headingElements = doc.querySelectorAll('h1, h2, h3, h4, h5, h6');
+            const headingList: { id: string; text: string; number: string; level: number; tag: string }[] = [];
+            let h2Counter = 0;
+            let h3Counter = 0;
+            let h4Counter = 0;
+
+            Array.from(headingElements).forEach((el) => {
+                console.log(el.tagName, 'this is element')
+                const level = parseInt(el.tagName.charAt(1), 10); // e.g., 'H2' -> 2
+                const id = el.id;
+                const text = el.textContent || '';
+
+                if (level === 2) {
+                    h2Counter += 1;
+                    h3Counter = 0; // Reset H3 counter for new H2
+                    headingList.push({ id, text, number: `${h2Counter}.`, level, tag: el.tagName });
+                } else if (level === 3) {
+                    h3Counter += 1;
+                    headingList.push({ id, text, number: `${h2Counter}.${h3Counter}.`, level, tag: el.tagName });
+                } else if (level === 4) {
+                    h4Counter += 1;
+                    headingList.push({ id, text, number: `${h2Counter}.${h4Counter}.`, level, tag: el.tagName });
+                }
+                // Add support for other levels (H4, H5, H6) if needed
+            });
+
+            setHeadings(headingList);
         }
     }, [blog]);
 
-
     useEffect(() => {
         if (contentWithIds) {
-            const initializeTocbot = () => {
-                tocbot.destroy(); // Clear any previous instance
-
-                // Wait for the DOM to be fully rendered
-                requestAnimationFrame(() => {
-                    tocbot.init({
-                        tocSelector: '.toc',
-                        contentSelector: '.blog-content',
-                        headingSelector: 'h1, h2, h3, h4 ,h5, h6',
-                        headingsOffset: 20,
-                        scrollSmoothOffset: -130,
-                        activeLinkClass: 'is-active-link',
-                        throttleTimeout: 100,
-                    });
-
-                    setTimeout(() => {
-                        tocbot.refresh();
-                    }, 500);
-
-                    setLoading(false);
+            const handleScroll = () => {
+                let currentActive = '';
+                headings.forEach((heading) => {
+                    const element = document.getElementById(heading.id);
+                    if (element) {
+                        const rect = element.getBoundingClientRect();
+                        if (rect.top <= 150 && rect.top >= -rect.height) {
+                            currentActive = heading.id;
+                        }
+                    }
                 });
+                if (currentActive) {
+                    setActiveHeading(currentActive);
+                }
             };
-
-            initializeTocbot();
+            window.addEventListener('scroll', handleScroll);
+            handleScroll();
         }
+        setLoading(false);
+    }, [contentWithIds, headings]);
 
-        return () => tocbot.destroy();
-    }, [contentWithIds]);
+    useEffect(() => {
+        if (!activeHeading) return;
 
-    // const handleSelectChange = (event: SelectChangeEvent<string>) => {
-    //     const selectedId = event.target.value;
-    //     setActiveHeading(selectedId);
-    //     const element = document.getElementById(selectedId);
-    //     if (element) {
-    //         const offset = 130; // Adjust based on nav height
-    //         const elementPosition = element.getBoundingClientRect().top + window.scrollY;
-    //         window.scrollTo({
-    //             top: elementPosition - offset,
-    //             behavior: 'smooth',
-    //         });
-    //     }
-    // };
+        const tocItem = document.querySelector(`.toc-item-${activeHeading}`) as HTMLElement;
+        const tocContainer = document.querySelector('.toc-scroll-container') as HTMLElement;
+
+        if (tocItem && tocContainer) {
+            const offset = 40; // ⬅️ Extra scroll space (in px)
+
+            const containerTop = tocContainer.getBoundingClientRect().top;
+            const itemTop = tocItem.getBoundingClientRect().top;
+            const currentScroll = tocContainer.scrollTop;
+
+            const scrollDistance = itemTop - containerTop;
+
+            tocContainer.scrollTo({
+                top: currentScroll + scrollDistance - offset,
+                behavior: 'smooth',
+            });
+        }
+    }, [activeHeading]);
+
+
+    const handleSelectChange = (event: SelectChangeEvent<string>) => {
+        const selectedId = event.target.value;
+        setActiveHeading(selectedId);
+        const element = document.getElementById(selectedId);
+        if (element) {
+            const offset = 130; // Adjust based on nav height
+            const elementPosition = element.getBoundingClientRect().top + window.scrollY;
+            window.scrollTo({
+                top: elementPosition - offset,
+                behavior: 'smooth',
+            });
+        }
+    };
+
     const [showMore, setShowMore] = useState(false)
     const toolsToShow = showMore ? tools : tools.slice(0, 4)
-    const currentUrl = typeof window !== "undefined" ? window.location.href : "";
+    const currentUrl =
+        typeof window !== "undefined" ? window.location.href : "";
 
     const shareUrls: ShareUrls = {
         'linkedin': `https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(currentUrl)}`,
@@ -111,7 +157,6 @@ const ViewChanges = ({ blog, setViewChanges }: { blog: any, setViewChanges: (val
     const handleShareClick = (platform: keyof ShareUrls) => {
         const shareUrl = shareUrls[platform];
         if (shareUrl) {
-            // Open the appropriate share URL in a new tab
             window.open(shareUrl, "_blank");
         } else {
             console.warn(`Share URL not found for platform: ${platform}`);
@@ -125,8 +170,6 @@ const ViewChanges = ({ blog, setViewChanges }: { blog: any, setViewChanges: (val
     };
 
 
-
-
     return (
         <>
             <Nav>
@@ -136,105 +179,150 @@ const ViewChanges = ({ blog, setViewChanges }: { blog: any, setViewChanges: (val
                 <div className='home-page'>
                     <div className={`mx-6 `}>
                         {/* <div className='py-5 px-3'>
-                        <NavBreadcrumbs blogName={blog?.title} />
-                    </div> */}
-                        <div id='blog-detail' className="flex justify-between sticky ">
+                            <NavBreadcrumbs blogName={blog?.title} />
+                        </div> */}
+                        <div id='blog-detail' className="flex justify-between sticky">
                             <div className='flex gap-6 w-full'>
                                 <div className="hidden md:block max-w-64 p-4 pb-14  sticky h-screen top-14">
                                     <div className='flex justify-start items-center gap-4 pt-3 px-1 border-b w-[250px] mb-4 cursor-not-allowed'>
                                         <p className='text-[20px]'>Share</p>
                                         <LinkedIn style={{ color: "#1da1f2", cursor: "pointer" }} width={24} height={24} onClick={() => handleShareClick("linkedin")} />
+                                        <XIcon style={{ color: "#000000", cursor: "pointer" }} width={24} height={24} onClick={() => handleShareClick("twitter")} />
                                         <Facebook style={{ color: "#1877F2", cursor: "pointer" }} width={24} height={24} onClick={() => handleShareClick("facebook")} />
                                         <WhatsApp style={{ color: "#1FAF38", cursor: "pointer" }} width={24} height={24} onClick={() => handleShareClick("whatsapp")} />
-                                        <XIcon style={{ color: "#000000", cursor: "pointer" }} width={24} height={24} onClick={() => handleShareClick("twitter")} />
                                         <ContentCopy width={24} height={24} className='cursor-pointer' onClick={handleCopyClick} />
                                     </div>
-                                    <p className=" !font-semibold text-xl mb-7">TABLE OF CONTENT</p>
-                                    <div className="toc text-black border-r pr-1"></div>
+                                    <p className=" text-xl mb-6">TABLE OF CONTENT</p>
+                                    <div className='hidden md:block h-[70vh] pr-2 overflow-auto toc-scroll-container'>
+                                        {headings
+                                            .filter((heading) => heading.tag !== 'H5' && heading.tag !== 'H6')
+                                            .map((heading) => (
+                                                <div
+                                                    key={heading.id}
+                                                    className={`relative pl-3 toc-item-${heading.id} ${activeHeading === heading.id ? 'before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-[linear-gradient(180deg,_#da00ff,_#4479ce)]' : ''
+                                                        }`}
+                                                >
+                                                    <p
+                                                        onClick={() => {
+                                                            const el = document.getElementById(heading.id);
+                                                            if (el) {
+                                                                const yOffset = -90;
+                                                                const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
+                                                                window.scrollTo({ top: y, behavior: 'smooth' });
+                                                                history.pushState(null, '', `#${heading.id}`);
+                                                            }
+                                                        }}
+                                                        className={`text-xs block cursor-pointer hover:underline
+            ${heading.tag === 'H2' ? 'text-black' : ''} 
+            ${heading.tag === 'H3' ? 'text-[#02345D]' : ''} 
+            ${heading.tag === 'H4' ? 'text-[#9100AA]' : ''} 
+            ${activeHeading === heading.id ? 'font-bold' : 'font-normal'}`}
+                                                    >
+                                                        {heading.text}
+                                                    </p>
+                                                </div>
+                                            ))}
+                                    </div>
 
                                 </div>
-                                <div className="p-4 md:p-0 xl:p-4 w-full mt-4 min-w-0">
-                                    {/* <h1 className="text-3xl my-5 font-bold text-[#3A3A3A]">{blog?.title}</h1> */}
-                                    <div className='flex justify-between items-center lg:text-sm md:text-[10px] text-[8px]'>
-                                        {/* <div className='text-neutral-600 flex items-center gap-1'>
-                                        <FaCalendar className='text-[#07007D]' size={16} />
-                                        {dayjs(blog?.updatedAt).format('dddd, D MMMM, YYYY')}
-                                    </div>
-                                    <div className='text-[#006400] flex items-center gap-1'>
-                                        <FaClock className='text-[#07007D]' size={16} />
-                                        {blog?.readTime + " min"}
-                                    </div>
-                                    <div className='text-neutral-600 flex items-center gap-1 cursor-pointer' >
-                                        <FaUser className='text-[#07007D]' size={16} />
-                                        <span className='cursor-default'>Written by: </span >
-                                        <a
-                                            href={`/writer-page/${blog?.overviewWriter?.slug}`}
-                                            className="hover:underline text-[#6941C6]"
-                                        >
-                                            {blog?.userName.split(' ')[0]}
-                                        </a>
-                                    </div> */}
-                                        {/* <div className='text-[#006400] flex items-center gap-1'>
-                                        <FaEye className='text-[#07007D]' size={16} />
-                                        {blog?.views + "+ reads"}
-                                    </div> */}
-                                    </div>
+                                <div className="p-4 md:p-0 xl:p-4 w-full min-w-0">
+                                    {/* <h1 className="text-3xl my-5 font-bold ">{blog?.title}</h1> */}
+                                    {/* <div className='grid grid-cols-2 md:flex gap-5 md:gap-0  justify-between items-center md:text-xs text-[12px]'> */}
+                                    {/* <div className='text-[#6941C6] flex items-center gap-1'>
+                                            <CalendarTodayIcon fontSize='small' className='text-secondary-50' />
+                                            {dayjs(blog?.updatedAt).format('dddd, D MMMM, YYYY')}
+                                        </div>
+                                        <div className='text-[#41DD3E] flex items-center gap-1'>
+                                            <AccessTimeIcon fontSize='small' className='text-secondary-50' />
+                                            {blog?.readTime + " min"}
+                                        </div>
+                                        <div className='text-[#6941C6] flex items-center gap-1 cursor-pointer' >
+                                            <DescriptionIcon fontSize='small' className='text-secondary-50' />
+                                            <span className='cursor-default'>Written by: </span ><span className='hover:underline text-[#6941C6]' onClick={() => router.push(`/writer-page/${blog?.overviewWriter?.slug}`)}>{blog?.userName.split(' ')[0]}</span>
+                                        </div>
+                                        <div className='text-[#41DD3E] flex items-center gap-1'>
+                                            <VisibilityIcon fontSize='small' className='text-secondary-50' />
+                                            {blog?.views + "+ reads"}
+                                        </div> */}
+                                    {/* </div> */}
                                     {/* <div className='my-12'>
-                                    <Image alt={blog?.thumbnailAlt || 'BLog Thumbnail'} src={blog?.thumbnail_url || "https://res.cloudinary.com/dydvnnl6r/image/upload/v1727241978/Blog/ohbndroceggjmofgmlzy.png"} width={800} height={500} className='object-cover w-full' priority layout="responsive" />
-                                </div> */}
-                                    {/* <div className="md:hidden sticky top-14 z-10 bg-white  -mx-8 ">
+                                        <Image alt={blog?.thumbnailAlt || 'BLog Thumbnail'} src={blog?.thumbnail_url || "https://res.cloudinary.com/dydvnnl6r/image/upload/v1727241978/Blog/ohbndroceggjmofgmlzy.png"} width={800} height={500} className='object-cover w-full' priority layout="responsive" />
+                                    </div> */}
+                                    <div className="md:hidden sticky top-14 z-10 bg-white -mx-8 mb-8">
                                         <FormControl fullWidth>
                                             <Select
                                                 value={activeHeading}
                                                 onChange={handleSelectChange}
                                                 displayEmpty
                                                 IconComponent={KeyboardArrowDownIcon}
-                                                className='px-4'
+                                                className="px-4"
                                                 sx={{
                                                     height: '64px',
-                                                    fontSize: '14px',
-                                                    fontWeight: 600,
+                                                    fontSize: '12px',
+                                                    fontWeight: 700,
                                                     boxShadow: '0px 4px 24px 0px #4479CE40',
-                                                    '& .MuiOutlinedInput-notchedOutline': {
-                                                        border: 'none'
-                                                    },
-                                                    '&:hover .MuiOutlinedInput-notchedOutline': {
-                                                        border: 'none'
-                                                    },
-                                                    '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
-                                                        border: 'none'
-                                                    },
+                                                    '& .MuiOutlinedInput-notchedOutline': { border: 'none' },
+                                                    '&:hover .MuiOutlinedInput-notchedOutline': { border: 'none' },
+                                                    '&.Mui-focused .MuiOutlinedInput-notchedOutline': { border: 'none' },
                                                     '& .MuiSelect-select': {
                                                         whiteSpace: 'normal',
-                                                        wordBreak: 'break-word'
+                                                        wordBreak: 'break-word',
                                                     },
-                                                    '& .MuiSelect-icon': {
-                                                        right: '16px'
-                                                    }
+                                                    '& .MuiSelect-icon': { right: '16px' },
+
                                                 }}
                                                 MenuProps={{
                                                     PaperProps: {
                                                         sx: {
                                                             maxHeight: 300,
+                                                            minWidth: '0px !important',
                                                             '& .MuiMenuItem-root': {
                                                                 whiteSpace: 'normal',
-                                                                wordBreak: 'break-word'
-                                                            }
-                                                        }
-                                                    }
+                                                                wordBreak: 'break-word',
+                                                                fontSize: '12px',
+                                                            },
+                                                        },
+                                                    },
                                                 }}
                                             >
-                                                <MenuItem value="" disabled>
+                                                <MenuItem value="" className="text-xs" disabled>
                                                     Table of Contents
                                                 </MenuItem>
-                                                {headings.map((heading) => (
-                                                    <MenuItem key={heading.id} value={heading.id}>
-                                                        {heading.text}
-                                                    </MenuItem>
-                                                ))}
+
+                                                {headings
+                                                    .filter((heading) => heading.tag !== 'H5' && heading.tag !== 'H6')
+                                                    .map((heading) => (
+                                                        <MenuItem
+                                                            key={heading.id}
+                                                            value={heading.id}
+                                                            disableGutters
+                                                            className={`relative !pl-3 !pr-2 !py-2 text-xs`}
+                                                        >
+                                                            {activeHeading === heading.id && (
+                                                                <span
+                                                                    className="absolute left-0 top-0 bottom-0 w-1 ml-2.5 my-2"
+                                                                    style={{
+                                                                        background: 'linear-gradient(180deg, #da00ff, #4479ce)',
+                                                                    }}
+                                                                />
+                                                            )}
+                                                            <span
+                                                                className={`
+          ml-2
+          ${heading.tag === 'H2' ? 'text-black' : ''}
+          ${heading.tag === 'H3' ? 'text-[#02345D]' : ''}
+          ${heading.tag === 'H4' ? 'text-[#9100AA]' : ''}
+          ${activeHeading === heading.id ? 'font-bold' : 'font-normal'}
+        `}
+                                                            >
+                                                                {heading.text}
+                                                            </span>
+                                                        </MenuItem>
+                                                    ))}
+
                                             </Select>
                                         </FormControl>
-                                    </div> */}
+                                    </div>
                                     <div className=''>
                                         {contentWithIds &&
                                             <div
@@ -352,8 +440,8 @@ const ViewChanges = ({ blog, setViewChanges }: { blog: any, setViewChanges: (val
                                     </div>
                                     <div className="flex flex-col px-2">
                                         {toolsToShow.map((tool, index) => (
-                                            <div key={index} className='flex items-center justify-between py-4 border-b'>
-                                                <p className="text-sm">{tool}</p>
+                                            <div key={index} className='flex items-center justify-between py-4 border-b cursor-pointer' onClick={() => router.push(tool.url)}>
+                                                <p className="text-sm hover:underline cursor-pointer" >{tool.name}</p>
                                                 <ArrowForwardIosIcon fontSize='small' className='text-[#140503] w-3' />
                                             </div>
                                         ))}

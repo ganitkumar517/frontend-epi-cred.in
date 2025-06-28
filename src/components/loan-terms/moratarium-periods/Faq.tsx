@@ -32,7 +32,7 @@ const faqProdigy = [
     {
         question: "Will skipping EMIs hurt my credit score?",
         answer:
-            "No, because EMIs aren't due during the moratorium, it doesn't count as a missed payment and won't affect your credit history.",
+            <><span className='font-bold'>No</span>, because EMIs aren't due during the moratorium, it doesn't count as a missed payment and won't affect your credit history.</>,
     },
     {
         question: "What happens to all that interest I didn't pay? ",
@@ -47,7 +47,7 @@ const faqProdigy = [
     {
         question: "Are there any subsidies available?",
         answer:
-            "Yes—under the Government's Central Sector Interest Subsidy (CSIS), eligible students pay zero interest during the moratorium. ",
+            <>Yes—under the Government's Central Sector Interest Subsidy (CSIS), eligible students pay zero interest during the moratorium.</>,
     },
 ];
 

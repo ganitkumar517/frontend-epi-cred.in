@@ -16,6 +16,7 @@ interface Blog {
     summary: string;
     topic: string[];
     slug_url: string;
+    updatedAt: any;
 }
 
 interface Topic {
@@ -60,11 +61,12 @@ const RelatedBlog = ({ blogTopic }: { blogTopic: Array<Topic> }) => {
         }
     }, [blogTopic]);
 
-    const paginatedBlogs = relatedBlogs.slice((currentPage - 1) * blogsPerPage, currentPage * blogsPerPage);
-
+    const paginatedBlogs = [...(relatedBlogs || [])]
+        .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime())
+        .slice((currentPage - 1) * blogsPerPage, currentPage * blogsPerPage);
     return (
         <div className='flex justify-center items-center '>
-            <div className='w-full max-w-[1216px] flex flex-col gap-6 px-4'>
+            <div className='w-full max-w-[1216px] flex flex-col gap-6 px-4 md:px-6'>
                 <p className='text-2xl font-semibold text-[#1A1A1A]'>Related to this</p>
 
                 <div className='grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6 pb-8'>
@@ -72,7 +74,7 @@ const RelatedBlog = ({ blogTopic }: { blogTopic: Array<Topic> }) => {
                     {relatedBlogs && paginatedBlogs.map((blog) => (
                         <div
                             key={blog._id}
-                            className="p-4 space-y-3  rounded-lg h-[480px] w-full cursor-pointer "
+                            className=" space-y-3  rounded-lg h-[480px] w-full cursor-pointer "
                             onClick={() => (window.location.href = `/blog/${blog.slug_url}`)}
                         >
                             {/* Make image responsive */}
@@ -84,7 +86,7 @@ const RelatedBlog = ({ blogTopic }: { blogTopic: Array<Topic> }) => {
                                 className='object-cover w-full h-[240px]'
                             />
                             <p className="text-sm font-semibold text-[#6941C6]">
-                                {blog.userName} • {formatDate(blog.createdAt)}
+                                {blog.userName} • {formatDate(blog.updatedAt)}
                             </p>
                             <div className='flex justify-between items-center'>
                                 <div className="text-lg md:text-xl font-semibold text-[#3A3A3A]">{blog.title.split(' ').slice(0, 10).join(' ')}{blog.title.split(' ').length > 10 ? '...' : ''}</div>

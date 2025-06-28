@@ -39,7 +39,7 @@ const FaqServices: React.FC<FaqAccordionProps> = ({ data }) => {
           >
             <h3
               onClick={() => toggleAccordion(index)}
-              className="w-full text-left px-4 py-5 md:text-base text-sm font-semibold flex justify-between items-center rounded-md "
+              className="w-full text-left px-4 py-5 md:text-sm text-xs font-semibold flex justify-between items-center rounded-md "
             >
               {faq.question}
               <span>{isOpen ? '−' : '+'}</span>

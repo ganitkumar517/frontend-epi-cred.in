@@ -33,13 +33,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
     }
   }, []);
 
-  const handleClick = () => {
-    if (typeof window !== 'undefined') {
-      window.location.href = isLoggedIn ? '/dashboard' : '/auth';
-    }
-  };
-
-
+  // Remove handleClick and use anchor tags instead
 
   useEffect(() => {
     const handleScroll = () => {
@@ -61,32 +55,26 @@ const Nav: React.FC<NavProps> = ({ children }) => {
     setAnchorEl(null);
   };
 
+  // For navigation, return href instead of using window.location
+  const getRouteHref = (name: string) => {
+    const route = name.split(" ").join("-").toLowerCase();
+    return `/${route}`;
+  };
+
   const handleOnClickToggle = (name: string) => {
     setDrawerOpen(false);
-    const route = name.split(" ").join("-").toLowerCase();
-    if (typeof window !== "undefined") {
-      window.location.href = `/${route}`;
-    }
     handleClose();
   };
 
   const handleContactToggle = (index: number) => {
-    if (typeof window !== "undefined") {
-      if (index === 0) {
-        const whatsappMessage = `https://wa.me/918968839609?text=Hello%20Epicred%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services.`;
-        window.location.href = whatsappMessage;
-      } else if (index === 1) {
-        window.location.href = "tel:918968839609";
-      } else if (index === 2) {
-        window.location.href = "mailto:info@epicred.in";
-      }
-    }
     handleClose();
   };
 
   const handleDashboardToggle = (name: string) => {
     if (name === 'Login as Agent') {
-      router.push('https://agent.epicred.in/');
+      if (typeof window !== "undefined") {
+        window.open('https://agent.epicred.in/', '_blank');
+      }
     }
     handleClose();
   };
@@ -106,24 +94,82 @@ const Nav: React.FC<NavProps> = ({ children }) => {
   const id = open !== null ? `spring-popper-${open}` : undefined;
   const popperContent = (menuItem: any) => (
     <ul className="list-none p-0 m-0 flex gap-x-2 py-2 flex-col">
-      {menuItem.subItems.map((subItem: any, subIndex: number) => (
-        <li
-          key={subIndex}
-          className="hover:bg-[#EDF3FD] rounded-[4px] py-2 px-4 cursor-pointer flex items-center gap-4"
-          onClick={() =>
-            menuItem.name === "Contact"
-              ? handleContactToggle(subIndex)
-              : menuItem.name === "Dashboard"
-                ? handleDashboardToggle(subItem.name)
-                : handleOnClickToggle(subItem.name)
+      {menuItem.subItems.map((subItem: any, subIndex: number) => {
+        // For Contact and Dashboard, use <a> with appropriate href
+        if (menuItem.name === "Contact") {
+          let href = "#";
+          if (subIndex === 0) {
+            href = "https://wa.me/918968839609?text=Hello%20Epicred%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services.";
+          } else if (subIndex === 1) {
+            href = "tel:918968839609";
+          } else if (subIndex === 2) {
+            href = "mailto:info@epicred.in";
           }
-        >
-          <Image src={subItem.icon} alt="icon" width={16} height={16} />
-          <Typography sx={{ fontWeight: 'bold', color: "#111B29" }} className="!font-sarabun">
-            {subItem.name}
-          </Typography>
-        </li>
-      ))}
+          return (
+            <li
+              key={subIndex}
+              className="hover:bg-[#EDF3FD] rounded-[4px]  cursor-pointer flex items-center gap-4"
+              onClick={() => handleContactToggle(subIndex)}
+            >
+              <a href={href} target={subIndex === 0 ? "_blank" : undefined} rel={subIndex === 0 ? "noopener noreferrer" : undefined} className="flex items-center py-2 px-4 gap-4 w-full h-full">
+                <Image src={subItem.icon} alt="icon" width={16} height={16} />
+                <Typography sx={{ fontWeight: 'bold', color: "#111B29" }} className="!font-sarabun">
+                  {subItem.name}
+                </Typography>
+              </a>
+            </li>
+          );
+        } else if (menuItem.name === "Dashboard") {
+          if (subItem.name === "Login as Agent") {
+            return (
+              <li
+                key={subIndex}
+                className="hover:bg-[#EDF3FD] rounded-[4px]  cursor-pointer flex items-center gap-4"
+                onClick={() => handleDashboardToggle(subItem.name)}
+              >
+                <a href="https://agent.epicred.in/" target="_blank" rel="noopener noreferrer" className="flex items-center py-2 px-4 gap-4 w-full h-full">
+                  <Image src={subItem.icon} alt="icon" width={16} height={16} />
+                  <Typography sx={{ fontWeight: 'bold', color: "#111B29" }} className="!font-sarabun">
+                    {subItem.name}
+                  </Typography>
+                </a>
+              </li>
+            );
+          } else {
+            // fallback, just in case
+            return (
+              <li
+                key={subIndex}
+                className="hover:bg-[#EDF3FD] rounded-[4px] py-2 px-4 cursor-pointer flex items-center gap-4"
+                onClick={() => handleDashboardToggle(subItem.name)}
+              >
+                <span className="flex items-center gap-4 w-full h-full">
+                  <Image src={subItem.icon} alt="icon" width={16} height={16} />
+                  <Typography sx={{ fontWeight: 'bold', color: "#111B29" }} className="!font-sarabun">
+                    {subItem.name}
+                  </Typography>
+                </span>
+              </li>
+            );
+          }
+        } else {
+          // Default: use anchor tag for navigation
+          return (
+            <li
+              key={subIndex}
+              className="hover:bg-[#EDF3FD] rounded-[4px] cursor-pointer flex items-center gap-4"
+              onClick={() => handleOnClickToggle(subItem.name)}
+            >
+              <a href={getRouteHref(subItem.name)} className="flex items-center py-2 px-4 gap-4 w-full h-full">
+                <Image src={subItem.icon} alt="icon" width={16} height={16} />
+                <Typography sx={{ fontWeight: 'bold', color: "#111B29" }} className="!font-sarabun">
+                  {subItem.name}
+                </Typography>
+              </a>
+            </li>
+          );
+        }
+      })}
     </ul>
   );
 
@@ -217,24 +263,27 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                                       {category.subItems.map((subItem, subIndex) => (
                                         <li
                                           key={subIndex}
-                                          className="cursor-pointer flex items-center gap-4 hover:bg-[#EDF3FD] rounded-[4px] py-2 px-4"
-                                          onClick={() =>
-                                            menuItem.name === 'Loans'
-                                              ? handleOnClickToggle(
-                                                category.name === 'OUR LENDING PARTNERS'
-                                                  ? `education-loan/${subItem.name}`
-                                                  : `abroad-education-loan/${subItem.name}`
-                                              )
-                                              : handleOnClickToggle(subItem.name)
-                                          }
+                                          className="cursor-pointer flex items-center gap-4 hover:bg-[#EDF3FD] rounded-[4px]"
+                                          onClick={() => handleOnClickToggle(subItem.name)}
                                         >
-                                          <Image src={subItem.icon} alt="icon" width={16} height={16} />
-                                          <Typography
-                                            sx={{ fontWeight: 'bold', color: '#111B29' }}
-                                            className="!font-sarabun"
+                                          <a
+                                            href={
+                                              menuItem.name === 'Loans'
+                                                ? category.name === 'OUR LENDING PARTNERS'
+                                                  ? `/education-loan/${subItem.name.split(" ").join("-").toLowerCase()}`
+                                                  : `/abroad-education-loan/${subItem.name.split(" ").join("-").toLowerCase()}`
+                                                : getRouteHref(subItem.name)
+                                            }
+                                            className="flex items-center py-2 px-4 gap-4 w-full h-full"
                                           >
-                                            {subItem.name}
-                                          </Typography>
+                                            <Image src={subItem.icon} alt="icon" width={16} height={16} />
+                                            <Typography
+                                              sx={{ fontWeight: 'bold', color: '#111B29' }}
+                                              className="!font-sarabun"
+                                            >
+                                              {subItem.name}
+                                            </Typography>
+                                          </a>
                                         </li>
                                       ))}
                                     </ul>
@@ -244,20 +293,25 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                                 menuItem.subItems.map((subItem, subIndex) => (
                                   <li
                                     key={subIndex}
-                                    className="hover:bg-[#EDF3FD] rounded-[4px] py-2 px-2 cursor-pointer font-bold flex items-center gap-3 justify-center pl-10 max-w-72"
-                                    onClick={() =>
-                                      handleOnClickToggle(
-                                        menuItem.name === 'Our Services' ? `${subItem.name}` : subItem.name
-                                      )
-                                    }
+                                    className="hover:bg-[#EDF3FD] rounded-[4px]  cursor-pointer font-bold flex items-center gap-3 justify-center max-w-72"
+                                    onClick={() => handleOnClickToggle(subItem.name)}
                                   >
-                                    <Image src={subItem.icon} alt="icon" width={16} height={16} />
-                                    <Typography
-                                      sx={{ fontWeight: 'bold', color: '#111B29', width: '100%' }}
-                                      className="!font-sarabun"
+                                    <a
+                                      href={
+                                        menuItem.name === 'Our Services'
+                                          ? getRouteHref(subItem.name)
+                                          : getRouteHref(subItem.name)
+                                      }
+                                      className="flex items-center py-2 px-2 pl-10 gap-3 w-full h-full"
                                     >
-                                      {subItem.name}
-                                    </Typography>
+                                      <Image src={subItem.icon} alt="icon" width={16} height={16} />
+                                      <Typography
+                                        sx={{ fontWeight: 'bold', color: '#111B29', width: '100%' }}
+                                        className="!font-sarabun"
+                                      >
+                                        {subItem.name}
+                                      </Typography>
+                                    </a>
                                   </li>
                                 ))
                               )}
@@ -272,21 +326,20 @@ const Nav: React.FC<NavProps> = ({ children }) => {
             </ul>
             <div className="flex items-center gap-4 md:gap-16 lg:gap-16">
               {isLoggedIn ? (
-                <button
-                  className="shin bg-white border-gradient sm:text-base xs:text-sm text-xs p-2  sm:w-[180px] rounded-lg font-bold hover:scale-105 transition-custom"
-                  onClick={handleClick}
+                <a
+                  href="/dashboard"
+                  className="shin bg-white border-gradient sm:text-base xs:text-sm text-xs p-2  sm:w-[180px] rounded-lg font-bold hover:scale-105 transition-custom flex items-center justify-center"
                 >
                   <div className="text-gradient">Dashboard</div>
-                </button>
+                </a>
               ) : (
-                <button
-                  className="shin bg-custom-effect hover:scale-105 transition-custom rounded-lg text-white text-base h-10 nav-apply-now-button w-28 lg:w-36 font-bold"
-                  onClick={handleClick}
+                <a
+                  href="/auth"
+                  className="shin bg-custom-effect hover:scale-105 transition-custom rounded-lg text-white text-base h-10 nav-apply-now-button w-28 lg:w-36 font-bold flex items-center justify-center"
                 >
                   Apply Now
-                </button>
+                </a>
               )}
-
 
               <div className="relative lg:hidden xl:hidden">
                 <button

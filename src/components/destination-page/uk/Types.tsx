@@ -60,27 +60,27 @@ const Types = () => {
             </h2>
             <p className='md:text-sm text-xs font-light '>There are two main types of loans students who want to study internationally can apply for. These are:</p>
             <div className=''>
-                <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6  '>
+                <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl md:p-6 p-3  '>
                     <h3 className='md:text-base lg:text-xl text-sm font-bold py-4 text-[#02347d]'>Secured educational loan</h3>
                     <div className="grid grid-cols-1  gap-4">
                         {[
                             "This type of loan requires applicants to provide a collateral along with their application. Also known as a secured educational loan, the interest rate is usually lower. Banks usually require fixed assets, such as property to be put up for security and can issue a loan amount of up to INR 1.5 crores.",
                         ].map((text, index) => (
-                            <div key={index} className="flex items-center gap-4">
-                                <CheckCircleIcon className="text-[#0066FF] mt-1" />
+                            <div key={index} className="flex items-start gap-4">
+                                <CheckCircleIcon className="text-[#0066FF] md:w-5 md:h-5 w-4 h-4" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>
                         ))}
                     </div>
                 </div>
-                <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6 mt-6 '>
+                <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl md:p-6 p-3 mt-6 '>
                     <h3 className='md:text-base lg:text-xl text-sm font-bold py-4 text-[#02347d]'>Unsecured educational loan</h3>
                     <div className="grid grid-cols-1  gap-4">
                         {[
                             "Also known as a non-collateral education loan, there is no requirement to provide any collateral to apply. The rate of interest is usually higher, and applicants can be approved for a loan amount of up to INR 750,000.",
                         ].map((text, index) => (
-                            <div key={index} className="flex items-center gap-4">
-                                <CheckCircleIcon className="text-[#0066FF] mt-1" />
+                            <div key={index} className="flex items-start gap-4">
+                                <CheckCircleIcon className="text-[#0066FF] md:w-5 md:h-5 w-4 h-4" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>
                         ))}
@@ -92,13 +92,13 @@ const Types = () => {
             </h2>
             <p className='md:text-sm text-xs font-light '>A detailed comparison between Secured vs Unsecured education loan to the UK, based on collateral requirement, risk of borrower, interest rates, approval process and loan amount.</p>
             <div className="overflow-auto  max-w-[1280px]">
-                <TableContainer component={Paper}>
+                <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ minWidth: 650, border: '1px solid black' }}>
                         <TableHead>
                             <TableRow sx={{ backgroundColor: '#640075' }}>
-                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/3'>Factor</TableCell>
-                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/3'>Secured Education Loan </TableCell>
-                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/3'>Unsecured Education Loan </TableCell>
+                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/3 md:text-sm text-xs'>Factor</TableCell>
+                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/3 md:text-sm text-xs'>Secured Education Loan </TableCell>
+                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/3 md:text-sm text-xs'>Unsecured Education Loan </TableCell>
                             </TableRow>
                         </TableHead>
                         <TableBody>
@@ -107,9 +107,9 @@ const Types = () => {
                                     key={row.bank}
                                     sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                                 >
-                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }}>{row.bank}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }}>{row.interestRate}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }} >{row.processingFees}</TableCell>
+                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='md:text-sm text-xs'>{row.bank}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className='md:text-sm text-xs'>{row.interestRate}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className='md:text-sm text-xs'>{row.processingFees}</TableCell>
                                 </TableRow>
                             ))}
                         </TableBody>

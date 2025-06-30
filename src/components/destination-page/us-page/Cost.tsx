@@ -45,14 +45,14 @@ const Cost = () => {
             <p className=' text-justify  md:text-sm text-xs  font-light'>
                 Now, let's understand roughly how much it will cost if you are going to pursue higher studies in the USA. There are many factors that we should take into consideration here. Tuition fees have the biggest share of this expense, but with that, there are other expenses like study materials, travel, living expenses, and other expenses. Moreover, these expenses will differ based on factors like the program you have applied to, the type of the university, and your location. Below, I have mentioned the average costs for these factors. This will give you a basic idea about the expenses.
             </p>
-            <div className="w-full overflow-x-auto  max-w-[1260px]   mx-auto">
-                <TableContainer component={Paper}>
+            <div className="w-full overflow-x-auto  max-w-[1280px]   mx-auto">
+                <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ minWidth: 650, border: '1px solid black' }} aria-label="loan comparison table">
                         <TableHead>
                             <TableRow sx={{ backgroundColor: '#640075' }}>
                                 {['Institution Type', 'Tuition & Fees', 'Room & Board', 'Other Expenses', 'Total Estimated Budget'].map(
                                     (header, index) => (
-                                        <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }}>
+                                        <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='md:text-sm text-xs'>
                                             {header}
                                         </TableCell>
                                     )
@@ -65,11 +65,11 @@ const Cost = () => {
                                     key={index}
                                     sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                                 >
-                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }}>{row.bank}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }}>{row.amount}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }}>{row.rate}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }}>{row.tenure}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }}>{row.collateral}</TableCell>
+                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='md:text-sm text-xs'>{row.bank}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className='md:text-sm text-xs'>{row.amount}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className='md:text-sm text-xs'>{row.rate}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className='md:text-sm text-xs'>{row.tenure}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className='md:text-sm text-xs'>{row.collateral}</TableCell>
                                 </TableRow>
                             ))}
                         </TableBody>

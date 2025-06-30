@@ -11,7 +11,7 @@ const WhyStudy = () => {
 
             <p className='md:text-sm text-xs font-light '>The US is very much in vogue at the moment for Indian students seeking abroad studies. To be precise, statistics indicate that during the 2023-24 academic year, there were around 330,000 students in American universities, a 23% increase from the previous year.  </p>
             <p className='md:text-sm text-xs font-light '>There are plenty of reasons why this country is still popular among Indian students despite the fact that the cost is very high. The most obvious reason is that the USA has 25% of the world's top 100 universities. There are many big names in this list like Oxford, MIT, NYU and Harvard. These institutions offer globally recognized degrees and enormous research opportunities. Even the ROI is very high if we compare it to the universities of other countries.</p>
-            <h2 className='md:text-xl lg:text-2xl text-base  py-4 font-bold text-center '>
+            <h2 className='md:text-xl lg:text-2xl text-base lg:mt-6 md:mt-4  font-bold text-center '>
                 <span className='text-gradient'> Education Loan to Study in USA:</span> Eligibility for an Indian Student
             </h2>
 
@@ -36,7 +36,7 @@ const WhyStudy = () => {
                         </p>,
                     ].map((text, index) => (
                         <div key={index} className="flex items-start md:gap-4 gap-2">
-                            <CheckCircleIcon className="text-[#0066FF]" />
+                            <CheckCircleIcon className="text-[#0066FF] md:w-5 md:h-5 w-4 h-4" />
                             <p className="md:text-sm text-xs">{text}</p>
                         </div>
                     ))}

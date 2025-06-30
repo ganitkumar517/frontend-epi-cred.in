@@ -140,14 +140,14 @@ const InterestRates = () => {
             <p className="md:text-sm text-xs  font-light">
                 Here is a detailed Interest rate of the Public Banks that provide educational loans for the USA
             </p>
-            <div className=" overflow-auto max-w-[1070px] mx-auto  w-full">
-                <TableContainer component={Paper}>
+            <div className=" overflow-auto max-w-[1280px] mx-auto  w-full">
+                <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ minWidth: 650 }} aria-label="loan comparison table">
                         <TableHead>
                             <TableRow
                                 sx={{ backgroundColor: "#640075", border: "1px solid black" }}
                             >
-                                {["Step ", "Details "].map((header, index) => (
+                                {["Bank Names", "Interest Rate"].map((header, index) => (
                                     <TableCell
                                         key={index}
                                         sx={{
@@ -155,7 +155,7 @@ const InterestRates = () => {
                                             fontWeight: "bold",
                                             border: "1px solid black",
                                         }}
-                                        className="w-1/3"
+                                        className="w-1/3 md:text-sm text-xs"
                                     >
                                         {header}
                                     </TableCell>
@@ -171,11 +171,11 @@ const InterestRates = () => {
                                     }}
                                 >
                                     <TableCell
-                                        sx={{ fontWeight: "bold", border: "1px solid black" }}
+                                        sx={{ fontWeight: "bold", border: "1px solid black" }} className='md:text-sm text-xs'
                                     >
                                         {row.bank}
                                     </TableCell>
-                                    <TableCell sx={{ border: "1px solid black" }}>
+                                    <TableCell sx={{ border: "1px solid black" }} className='md:text-sm text-xs'>
                                         {row.interestRate}
                                     </TableCell>
                                 </TableRow>
@@ -187,14 +187,14 @@ const InterestRates = () => {
             <p className="md:text-sm text-xs  font-light">
                 When choosing an education loan, understanding the applicable interest rates is essential. The table below outlines the current interest ranges for some of the top private lenders.
             </p>
-            <div className=" overflow-auto max-w-[1070px] mx-auto  w-full">
-                <TableContainer component={Paper}>
+            <div className=" overflow-auto max-w-[1280px] mx-auto  w-full">
+                <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ minWidth: 650 }} aria-label="loan comparison table">
                         <TableHead>
                             <TableRow
                                 sx={{ backgroundColor: "#640075", border: "1px solid black" }}
                             >
-                                {["Step ", "Details "].map((header, index) => (
+                                {["Bank Names", "Interest Rate"].map((header, index) => (
                                     <TableCell
                                         key={index}
                                         sx={{
@@ -202,7 +202,7 @@ const InterestRates = () => {
                                             fontWeight: "bold",
                                             border: "1px solid black",
                                         }}
-                                        className="w-1/3"
+                                        className="w-1/3 md:text-sm text-xs"
                                     >
                                         {header}
                                     </TableCell>
@@ -218,11 +218,11 @@ const InterestRates = () => {
                                     }}
                                 >
                                     <TableCell
-                                        sx={{ fontWeight: "bold", border: "1px solid black" }}
+                                        sx={{ fontWeight: "bold", border: "1px solid black" }} className='md:text-sm text-xs'
                                     >
                                         {row.bank}
                                     </TableCell>
-                                    <TableCell sx={{ border: "1px solid black" }}>
+                                    <TableCell sx={{ border: "1px solid black" }} className='md:text-sm text-xs'>
                                         {row.interestRate}
                                     </TableCell>
                                 </TableRow>
@@ -234,14 +234,14 @@ const InterestRates = () => {
             <p className="md:text-sm text-xs  font-light">
                 To help you assess the cost of borrowing from NBFCs, here’s a detailed view of their interest rates and how they are structured.
             </p>
-            <div className=" overflow-auto max-w-[1070px] mx-auto  w-full">
-                <TableContainer component={Paper}>
+            <div className=" overflow-auto max-w-[1280px] mx-auto  w-full">
+                <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ minWidth: 650 }} aria-label="loan comparison table">
                         <TableHead>
                             <TableRow
                                 sx={{ backgroundColor: "#640075", border: "1px solid black" }}
                             >
-                                {["Step ", "Details "].map((header, index) => (
+                                {["Bank Names", "Interest Rate"].map((header, index) => (
                                     <TableCell
                                         key={index}
                                         sx={{
@@ -249,7 +249,7 @@ const InterestRates = () => {
                                             fontWeight: "bold",
                                             border: "1px solid black",
                                         }}
-                                        className="w-1/3"
+                                        className="w-1/3 md:text-sm text-xs"
                                     >
                                         {header}
                                     </TableCell>
@@ -265,11 +265,11 @@ const InterestRates = () => {
                                     }}
                                 >
                                     <TableCell
-                                        sx={{ fontWeight: "bold", border: "1px solid black" }}
+                                        sx={{ fontWeight: "bold", border: "1px solid black" }} className='md:text-sm text-xs'
                                     >
                                         {row.bank}
                                     </TableCell>
-                                    <TableCell sx={{ border: "1px solid black" }}>
+                                    <TableCell sx={{ border: "1px solid black" }} className='md:text-sm text-xs'>
                                         {row.interestRate}
                                     </TableCell>
                                 </TableRow>

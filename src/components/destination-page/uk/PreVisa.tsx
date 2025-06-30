@@ -30,7 +30,7 @@ const PreVisa = () => {
                         </div>,
                     ].map((text, index) => (
                         <div key={index} className="flex items-start justify-start md:gap-4 gap-2 font-light">
-                            <CheckCircleIcon className="text-[#0066FF] mt-0.5 w-5 h-5" />
+                            <CheckCircleIcon className="text-[#0066FF]  md:w-5 md:h-5 w-4 h-4" />
                             <p className="md:text-sm text-xs">{text}</p>
                         </div>
                     ))}
@@ -49,7 +49,7 @@ const PreVisa = () => {
                         </div>,
                     ].map((text, index) => (
                         <div key={index} className="flex items-start justify-start md:gap-4 gap-2 font-light">
-                            <CheckCircleIcon className="text-[#0066FF] mt-0.5 w-5 h-5" />
+                            <CheckCircleIcon className="text-[#0066FF]  md:w-5 md:h-5 w-4 h-4" />
                             <p className="md:text-sm text-xs">{text}</p>
                         </div>
                     ))}
@@ -72,7 +72,7 @@ const PreVisa = () => {
                         </div>,
                     ].map((text, index) => (
                         <div key={index} className="flex items-start justify-start md:gap-4 gap-2 font-light">
-                            <CheckCircleIcon className="text-[#0066FF] mt-0.5 w-5 h-5" />
+                            <CheckCircleIcon className="text-[#0066FF]md:w-5 md:h-5 w-4 h-4" />
                             <p className="md:text-sm text-xs">{text}</p>
                         </div>
                     ))}

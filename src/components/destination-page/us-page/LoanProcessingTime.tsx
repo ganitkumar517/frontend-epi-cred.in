@@ -13,15 +13,15 @@ const LoanProcessingTime = () => {
             <p className='md:text-sm text-xs    font-light'>Key stages that impact processing time:</p>
             <div className=''>
                 <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6  '>
-                    <div className="grid grid-cols-4  justify-between">
+                    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4  justify-between">
                         {[
                             "Document verification ",
                             "Application processing.",
                             "Loan approval",
                             "Fund disbursement"
                         ].map((text, index) => (
-                            <div key={index} className="flex items-center gap-4">
-                                <CheckCircleIcon className="text-[#0066FF] mt-1" />
+                            <div key={index} className="flex items-start gap-4">
+                                <CheckCircleIcon className="text-[#0066FF] md:w-5 md:h-5 w-4 h-4" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>
                         ))}

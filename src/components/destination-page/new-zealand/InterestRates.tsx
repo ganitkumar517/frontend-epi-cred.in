@@ -110,7 +110,7 @@ const InterestRates = () => {
                 Here is a detailed Interest rate of the Public Banks that provide educational loans for New Zealand
             </p>
             <div className=" overflow-auto max-w-[1280px] mx-auto  w-full">
-                <TableContainer component={Paper}>
+                <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ minWidth: 650 }} aria-label="loan comparison table">
                         <TableHead>
                             <TableRow
@@ -124,7 +124,7 @@ const InterestRates = () => {
                                             fontWeight: "bold",
                                             border: "1px solid black",
                                         }}
-                                        className="w-1/3"
+                                        className="w-1/2 md:text-sm text-xs"
                                     >
                                         {header}
                                     </TableCell>
@@ -140,11 +140,11 @@ const InterestRates = () => {
                                     }}
                                 >
                                     <TableCell
-                                        sx={{ fontWeight: "bold", border: "1px solid black" }}
+                                        sx={{ fontWeight: "bold", border: "1px solid black" }} className='md:text-sm text-xs'
                                     >
                                         {row.bank}
                                     </TableCell>
-                                    <TableCell sx={{ border: "1px solid black" }}>
+                                    <TableCell sx={{ border: "1px solid black" }} className='md:text-sm text-xs'>
                                         {row.interestRate}
                                     </TableCell>
                                 </TableRow>
@@ -157,7 +157,7 @@ const InterestRates = () => {
                 Check out the initial interest rates offered by major private banks for education loans, essential for planning your finances for studying in New Zealand
             </p>
             <div className=" overflow-auto max-w-[1280px] mx-auto  w-full">
-                <TableContainer component={Paper}>
+                <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ minWidth: 650 }} aria-label="loan comparison table">
                         <TableHead>
                             <TableRow
@@ -171,7 +171,7 @@ const InterestRates = () => {
                                             fontWeight: "bold",
                                             border: "1px solid black",
                                         }}
-                                        className="w-1/3"
+                                        className="w-1/2 md:text-sm text-xs"
                                     >
                                         {header}
                                     </TableCell>
@@ -187,11 +187,11 @@ const InterestRates = () => {
                                     }}
                                 >
                                     <TableCell
-                                        sx={{ fontWeight: "bold", border: "1px solid black" }}
+                                        sx={{ fontWeight: "bold", border: "1px solid black" }} className='md:text-sm text-xs'
                                     >
                                         {row.bank}
                                     </TableCell>
-                                    <TableCell sx={{ border: "1px solid black" }}>
+                                    <TableCell sx={{ border: "1px solid black" }} className='md:text-sm text-xs'>
                                         {row.interestRate}
                                     </TableCell>
                                 </TableRow>
@@ -204,7 +204,7 @@ const InterestRates = () => {
                 Here is a detailed comparison of NBFC options for international students applying for education loans to New Zealand
             </p>
             <div className=" overflow-auto max-w-[1280px] mx-auto  w-full">
-                <TableContainer component={Paper}>
+                <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ minWidth: 650 }} aria-label="loan comparison table">
                         <TableHead>
                             <TableRow
@@ -218,7 +218,7 @@ const InterestRates = () => {
                                             fontWeight: "bold",
                                             border: "1px solid black",
                                         }}
-                                        className="w-1/3"
+                                        className="w-1/2 md:text-sm text-xs"
                                     >
                                         {header}
                                     </TableCell>
@@ -234,11 +234,11 @@ const InterestRates = () => {
                                     }}
                                 >
                                     <TableCell
-                                        sx={{ fontWeight: "bold", border: "1px solid black" }}
+                                        sx={{ fontWeight: "bold", border: "1px solid black" }} className='md:text-sm text-xs'
                                     >
                                         {row.bank}
                                     </TableCell>
-                                    <TableCell sx={{ border: "1px solid black" }}>
+                                    <TableCell sx={{ border: "1px solid black" }} className='md:text-sm text-xs'>
                                         {row.interestRate}
                                     </TableCell>
                                 </TableRow>

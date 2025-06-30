@@ -37,8 +37,8 @@ const DocumentsRequired = () => {
             <p className="md:text-sm text-xs  font-light">
                 Apart from the eligibility information we discussed earlier, it is actually very much required that you make sure you have all of your documents ready before you apply for an education loan in the USA. The list is actually very long. So here are some general documents that you will need to get a study abroad loan for the USA–
             </p>
-            <div className=" overflow-auto max-w-[1070px] mx-auto  w-full">
-                <TableContainer component={Paper}>
+            <div className=" overflow-auto max-w-[1280px] mx-auto  w-full">
+                <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ minWidth: 650 }} aria-label="loan comparison table">
                         <TableHead>
                             <TableRow
@@ -53,7 +53,7 @@ const DocumentsRequired = () => {
                                             border: "1px solid black",
                                             textAlign: "center"
                                         }}
-                                        className="w-1/2"
+                                        className="w-1/2 md:text-sm text-xs"
                                     >
                                         {header}
                                     </TableCell>
@@ -69,11 +69,11 @@ const DocumentsRequired = () => {
                                     }}
                                 >
                                     <TableCell
-                                        sx={{ fontWeight: "bold", border: "1px solid black" }}
+                                        sx={{ fontWeight: "bold", border: "1px solid black" }} className='md:text-sm text-xs'
                                     >
                                         {row.bank}
                                     </TableCell>
-                                    <TableCell sx={{ border: "1px solid black" }}>
+                                    <TableCell sx={{ border: "1px solid black" }} className='md:text-sm text-xs'>
                                         {row.interestRate}
                                     </TableCell>
                                 </TableRow>

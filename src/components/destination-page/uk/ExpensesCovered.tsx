@@ -21,8 +21,8 @@ const ExpenseCovered = () => {
                             <p><span className="font-semibold">Study Equipment:</span> Laptops, software, and other tech tools.</p>,
                             <p><span className="font-semibold">Miscellaneous Fees:</span> Lab fees, activity charges, and more.</p>
                         ].map((text, index) => (
-                            <div key={index} className="flex items-center gap-4">
-                                <CheckCircleIcon className="text-[#0066FF] mt-1" />
+                            <div key={index} className="flex items-start gap-4">
+                                <CheckCircleIcon className="text-[#0066FF] md:w-5 md:h-5 w-4 h-4" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>
                         ))}

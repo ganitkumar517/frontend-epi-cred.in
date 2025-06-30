@@ -180,40 +180,40 @@ const TopBanks = () => {
                 <span className='text-gradient'> Providing Loans for USA</span>
             </h2>
             <p className='md:text-sm text-xs    font-light'>There are two categories of lenders that will give you an education loan for studying in the USA. They are Banks and NBFCs. Banks and NBFCs offer education loans under various schemes where the amount, interest rates, and other terms may differ. In the following sections, you can see top lenders and their education loan policies.</p>
-            <div className=''>
-                <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6  '>
-                    <p className='md:text-base text-xs font-bold py-4'>Banks</p>
-                    <div className="grid grid-cols-1  gap-4">
-                        {[
-                            "They provide both secured and unsecured loans at competitive interest rates and flexible repayment terms.",
-                        ].map((text, index) => (
-                            <div key={index} className="flex items-center gap-4">
-                                <CheckCircleIcon className="text-[#0066FF] mt-1" />
-                                <p className="md:text-sm text-xs">{text}</p>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-                <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6 mt-6 '>
-                    <p className='md:text-base text-xs font-bold py-4'>NBFCs (Non- Banking Finance options</p>
-                    <div className="grid grid-cols-1  gap-4">
-                        {[
-                            "They provide unsecured loans for students who cannot put up collateral.",
-                        ].map((text, index) => (
-                            <div key={index} className="flex items-center gap-4">
-                                <CheckCircleIcon className="text-[#0066FF] mt-1" />
-                                <p className="md:text-sm text-xs">{text}</p>
-                            </div>
-                        ))}
-                    </div>
+
+            <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl md:p-6  p-3 '>
+                <h3 className='md:text-base text-xs lg:text-xl font-bold py-2 text-[#02347d]'>Banks</h3>
+                <div className="grid grid-cols-1  gap-4">
+                    {[
+                        "They provide both secured and unsecured loans at competitive interest rates and flexible repayment terms.",
+                    ].map((text, index) => (
+                        <div key={index} className="flex items-start gap-4">
+                            <CheckCircleIcon className="text-[#0066FF] md:w-5 md:h-5 w-4 h-4" />
+                            <p className="md:text-sm text-xs">{text}</p>
+                        </div>
+                    ))}
                 </div>
             </div>
+            <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl md:p-6  p-3 '>
+                <h3 className='md:text-base text-xs lg:text-xl font-bold py-2 text-[#02347d]'>NBFCs (Non- Banking Finance options</h3>
+                <div className="grid grid-cols-1  gap-4">
+                    {[
+                        "They provide unsecured loans for students who cannot put up collateral.",
+                    ].map((text, index) => (
+                        <div key={index} className="flex items-start gap-4">
+                            <CheckCircleIcon className="text-[#0066FF] md:w-5 md:h-5 w-4 h-4" />
+                            <p className="md:text-sm text-xs">{text}</p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+
             <div className="    ">
-                <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 md:gap-16 max-w-[950px]  mx-auto'>
+                <div className='flex flex-row xl:justify-center  gap-8 overflow-x-auto pb-4 scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-100'>
                     {cardData.map((card, index) => (
                         <div
                             key={index}
-                            className='flex flex-col justify-start overflow-hidden gap-2 items-center w-full md:w-[232px] mx-auto border border-[#E6E6E6] pb-4  rounded-xl transition-shadow duration-300 ease-in-out hover:shadow-[0_4px_32px_0px_#D5E3FA]  cursor-default hover:!rounded-xl  '
+                            className='flex flex-col justify-start overflow-hidden gap-2 items-center w-[240px] flex-shrink-0  border border-[#E6E6E6] pb-4 rounded-xl transition-shadow duration-300 ease-in-out hover:shadow-[0_4px_32px_0px_#D5E3FA] cursor-default hover:!rounded-xl '
                         >
                             <div className="flex justify-between items-center px-3 h-20 py-4 w-full overflow-hidden" style={{ backgroundColor: card.color }}>
                                 <h3 className='md:text-sm text-xs  text-start py-4 pt-5 font-semibold'>

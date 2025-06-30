@@ -30,8 +30,8 @@ const PreVisa = () => {
                             </div>
                         </div>,
                     ].map((text, index) => (
-                        <div key={index} className="flex items-start justify-start md:gap-4 gap-2 font-light">
-                            <CheckCircleIcon className="text-[#0066FF] mt-0.5 w-5 h-5" />
+                        <div key={index} className="flex items-start justify-start md:gap-2 gap-2 font-light">
+                            <CheckCircleIcon className="text-[#0066FF]  md:w-5 md:h-5 w-4 h-4" />
                             <p className="md:text-sm text-xs">{text}</p>
                         </div>
                     ))}
@@ -40,7 +40,7 @@ const PreVisa = () => {
                     {[
                         <div className="flex flex-col gap-4 font-semibold">
                             <p><strong>Postgraduate Courses</strong> </p>
-                            <div className="flex xl:flex-row flex-col items-start  gap-4 max-w-full  justify-between">
+                            <div className="flex xl:flex-row flex-col items-start  gap-3 max-w-full  justify-between">
                                 <p><strong>→ Master of Science (MS)</strong ></p>
                                 <p><strong>→ Master of Arts (MA)</strong></p>
                                 <p><strong>→ Master of Business Administration (MBA)</strong></p>
@@ -49,8 +49,8 @@ const PreVisa = () => {
                             </div>
                         </div>,
                     ].map((text, index) => (
-                        <div key={index} className="flex items-start justify-start md:gap-4 gap-2 font-light">
-                            <CheckCircleIcon className="text-[#0066FF] mt-0.5 w-5 h-5" />
+                        <div key={index} className="flex items-start justify-start md:gap-2 gap-2 font-light">
+                            <CheckCircleIcon className="text-[#0066FF]  md:w-5 md:h-5 w-4 h-4" />
                             <p className="md:text-sm text-xs">{text}</p>
                         </div>
                     ))}
@@ -59,13 +59,13 @@ const PreVisa = () => {
                     {[
                         <div className="flex flex-col gap-4 font-semibold">
                             <p>Doctoral and Professional Courses</p>
-                            <div className="flex xl:flex-row flex-col items-start xl:gap-6 gap-4">
+                            <div className="flex xl:flex-row flex-col items-start  gap-3 max-w-full  justify-between">
                                 <p>→ PhD in Engineering, Science, Management, Social Sciences etc.</p>
                                 <p>→ Doctor of Medicine (MD)</p>
                                 <p>→ Juris Doctor (JD) </p>
                                 <p>→ Chartered Financial Analyst (CFA)</p>
                             </div>
-                            <div className="flex xl:flex-row flex-col items-start xl:gap-6 gap-4">
+                            <div className="flex xl:flex-row flex-col items-start  gap-3 max-w-full  justify-between">
                                 <p>→ Certified Public Accountant (CPA)</p>
                                 <p>→ Architecture </p>
                                 <p>→ Fashion Design, Fine Arts</p>
@@ -74,8 +74,8 @@ const PreVisa = () => {
                             <p>→ Data Science, Artificial Intelligence, Machine Learning, Cyber Security </p>
                         </div>,
                     ].map((text, index) => (
-                        <div key={index} className="flex items-start justify-start md:gap-4 gap-2 font-light">
-                            <CheckCircleIcon className="text-[#0066FF] mt-0.5 w-5 h-5" />
+                        <div key={index} className="flex items-start justify-start md:gap-2 gap-2 font-light">
+                            <CheckCircleIcon className="text-[#0066FF]  md:w-5 md:h-5 w-4 h-4" />
                             <p className="md:text-sm text-xs">{text}</p>
                         </div>
                     ))}

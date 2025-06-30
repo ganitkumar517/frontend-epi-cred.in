@@ -45,7 +45,7 @@ const page = () => {
                     serviceCharge="Free of cost"
                     marginMoney="7%"
                 />
-                <div className='flex flex-col gap-12 mt-12'>
+                <div className='flex flex-col lg:gap-12 md:gap-6 gap-4 mt-12'>
                     <div className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4 flex flex-col gap-6'>
                         <p >So, are you a student who is planning to study in the USA? If yes, that is a great choice because the quality of education and even networking opportunities you will get there would help you throughout your career. Congratulations if you have already received an offer letter.  Now, as you are ready to study at your dream school, the cost of education  can be a major challenge. Studying any course in the USA, whether it is a bachelor's, a master's, or even a PhD, can be very expensive and can  can be extremely expensive. This is why most students who go to the USA for their studies also take out education loans.</p>
                     </div>

@@ -1,0 +1,79 @@
+'use client'
+import React, { useRef, useState } from 'react'
+import ListingData from '../common/ListingData'
+import ClaimFormDialog from '@/components/trending-page/ClaimFormDialog';
+import ServiceBanner from '@/components/common/ServiceBanner';
+import ContainerTabs from '../common/ContainerTabs';
+import Introduction from './Introduction';
+import FaqPage from './Faq';
+import Types from './Types';
+import GovernmentScholarship from './GovernmentScholarship';
+import NonGovtScholarship from './NonGovtScholarship';
+import UniversitySpecificScholarship from './UniversitySpecificScholarship';
+import Tips from './Tips';
+import Nav from '@/components/common/Nav';
+import Footer from '@/components/common/Footer';
+import CTAButton from '../common/CTAButton';
+
+const tabItems = [
+    { label: 'Introduction', content: <Introduction /> },
+    { label: 'Types of Scholarships Available in New Zealand', content: <Types /> },
+    { label: 'Government Scholarships', content: <GovernmentScholarship /> },
+    { label: 'Non-Government Scholarships', content: <NonGovtScholarship /> },
+    { label: 'University Specific Scholarships', content: <UniversitySpecificScholarship /> },
+    { label: 'Tips to Maximize Your Chances to Get a Scholarship', content: <Tips /> },
+];
+
+export default function page() {
+    const scholarshipSectionRef = useRef<HTMLDivElement>(null);
+    const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+    const handleFormClose = () => {
+        setIsDialogOpen(false);
+    };
+
+    return (
+        <Nav>
+            <div>
+                <ServiceBanner
+                    title="NEW ZEALAND SCHOLARSHIPS"
+                    listItems={[
+                        'Find Scholarships for Your Course & Country',
+                        'Apply with Expert Guidance',
+                        'Get Funding for Tuition & Living Costs',
+                        'Scholarships with No Repayment Option',
+                    ]}
+                    button1Text="Explore Scholarships"
+                    button2Text="Apply Now"
+                    rightImageSrc="/refer-earn/scholarship-banner.png"
+                    rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
+                    absoluteImageClassName="xl:w-[500px] xl:h-[400px] lg:w-[400px] lg:h-[300px] w-[200px] h-[150px] "
+                    absoluteImageSrc="/refer-earn/scholarship.png"
+                    absoluteImageWidth={500}
+                    absoluteImageHeight={500}
+                    onButton1Click={() => {
+                        scholarshipSectionRef.current?.scrollIntoView({ behavior: 'smooth' });
+                    }}
+                    onButton2Click={() => setIsDialogOpen(true)}
+                />
+
+                <ClaimFormDialog
+                    isShow={isDialogOpen}
+                    onClose={handleFormClose}
+                    prize="Scholarship"
+                    onClickName="Scholarship"
+                    leadBySource={
+                        typeof window !== 'undefined' ? window.location.href : 'fallback-url'
+                    }
+                />
+                <ContainerTabs tabs={tabItems} />
+                <ListingData selectedCountry={"New Zealand"} />
+                <FaqPage />
+                <div className="px-4 md:px-8 lg:px-20">
+                    <CTAButton description='Secure the Remaining Funds for Your Ireland Education' buttonText='Apply Now' onClick={() => { }} />
+                </div>
+            </div>
+            <Footer />
+        </Nav>
+    )
+}

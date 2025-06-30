@@ -248,64 +248,64 @@ const Page = () => {
 
     return (
         <div>
-           <Nav>
-  <div className="home-page">
-    <ServiceBanner
-      title="SCHOLARSHIPS"
-      listItems={[
-        'Find Scholarships for Your Course & Country',
-        'Apply with Expert Guidance',
-        'Get Funding for Tuition & Living Costs',
-        'Scholarships with No Repayment Option',
-      ]}
-      button1Text="Explore Scholarships"
-      button2Text="Apply Now"
-      rightImageSrc="/refer-earn/scholarship-banner.png"
-      rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
-       absoluteImageClassName="xl:w-[500px] xl:h-[400px] lg:w-[400px] lg:h-[300px] w-[200px] h-[150px] "
-      absoluteImageSrc="/refer-earn/scholarship.png"
-      absoluteImageWidth={500}
-      absoluteImageHeight={500}
-      onButton1Click={() => {
-        scholarshipSectionRef.current?.scrollIntoView({ behavior: 'smooth' });
-      }}
-      onButton2Click={() => setIsDialogOpen(true)}
-    />
+            <Nav>
+                <div className="home-page">
+                    <ServiceBanner
+                        title="SCHOLARSHIPS"
+                        listItems={[
+                            'Find Scholarships for Your Course & Country',
+                            'Apply with Expert Guidance',
+                            'Get Funding for Tuition & Living Costs',
+                            'Scholarships with No Repayment Option',
+                        ]}
+                        button1Text="Explore Scholarships"
+                        button2Text="Apply Now"
+                        rightImageSrc="/refer-earn/scholarship-banner.png"
+                        rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
+                        absoluteImageClassName="xl:w-[500px] xl:h-[400px] lg:w-[400px] lg:h-[300px] w-[200px] h-[150px] "
+                        absoluteImageSrc="/refer-earn/scholarship.png"
+                        absoluteImageWidth={500}
+                        absoluteImageHeight={500}
+                        onButton1Click={() => {
+                            scholarshipSectionRef.current?.scrollIntoView({ behavior: 'smooth' });
+                        }}
+                        onButton2Click={() => setIsDialogOpen(true)}
+                    />
 
-    <ClaimFormDialog
-      isShow={isDialogOpen}
-      onClose={handleFormClose}
-      prize="Scholarship"
-      onClickName="Scholarship"
-      leadBySource={
-        typeof window !== 'undefined' ? window.location.href : 'fallback-url'
-      }
-    />
+                    <ClaimFormDialog
+                        isShow={isDialogOpen}
+                        onClose={handleFormClose}
+                        prize="Scholarship"
+                        onClickName="Scholarship"
+                        leadBySource={
+                            typeof window !== 'undefined' ? window.location.href : 'fallback-url'
+                        }
+                    />
 
-    {/* 🎯 Scroll target */}
-    <div
-      ref={scholarshipSectionRef}
-      className="flex flex-col lg:flex-row justify-center gap-10 mt-20"
-    >
-      <SideAccordian
-        selectedFiltersQuery={selectedFiltersQuery}
-        onSliderChange={handleSliderChange}
-        onClearAll={handleClearAllFilters}
-        onFilterChange={handleFilterChange}
-      />
-      <ScholarshipCard
-        selectedFilters={selectedFiltersQuery}
-        onFilterRemove={handleFilterRemove}
-        scholarships={filteredScholarships}
-        isLoading={isLoadingScholarships}
-      />
-    </div>
+                    {/* 🎯 Scroll target */}
+                    <div
+                        ref={scholarshipSectionRef}
+                        className="flex flex-col  justify-center gap-10 mt-20"
+                    >
+                        <SideAccordian
+                            selectedFiltersQuery={selectedFiltersQuery}
+                            onSliderChange={handleSliderChange}
+                            onClearAll={handleClearAllFilters}
+                            onFilterChange={handleFilterChange}
+                        />
+                        <ScholarshipCard
+                            selectedFilters={selectedFiltersQuery}
+                            onFilterRemove={handleFilterRemove}
+                            scholarships={filteredScholarships}
+                            isLoading={isLoadingScholarships}
+                        />
+                    </div>
 
-    <FAQ topic="services/scholarship" />
-    <Services handleSubmitToggle={handleSubmitToggle} title="Scholarship" isLoading={isLoading} />
-  </div>
-  <Footer />
-</Nav>
+                    {/* <FAQ topic="services/scholarship" /> */}
+                    <Services handleSubmitToggle={handleSubmitToggle} title="Scholarship" isLoading={isLoading} />
+                </div>
+                <Footer />
+            </Nav>
 
         </div>
     );

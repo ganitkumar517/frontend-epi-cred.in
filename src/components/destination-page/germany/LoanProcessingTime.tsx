@@ -35,16 +35,16 @@ const LoanProcessingTime = () => {
             </h2>
             <p className='md:text-sm text-xs    font-light'>Loan Processing time is the duration where the loan approval and disbursement take place. It depends on the lender (Banks/ NBFCs etc) and may vary based on the internal procedure and document process. </p>
             <div className=''>
-                <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6  '>
-                    <div className="grid xl:grid-cols-5 md:grid-cols-2 grid-cols-1 justify-between">
+                <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl md:p-6 p-3  '>
+                    <div className="grid xl:grid-cols-5 md:grid-cols-2 grid-cols-1 gap-4 justify-between">
                         {[
                             "Factors affecting the Loan processing time",
                             "Loan approval by lender",
                             "Disbursement of the approval loan amount",
                             "Application review and evaluation etc."
                         ].map((text, index) => (
-                            <div key={index} className="flex items-center gap-4">
-                                <CheckCircleIcon className="text-[#0066FF] mt-1" />
+                            <div key={index} className="flex items-start gap-4">
+                                <CheckCircleIcon className="text-[#0066FF] md:w-5 md:h-5 w-4 h-4" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>
                         ))}
@@ -57,8 +57,8 @@ const LoanProcessingTime = () => {
             <p className="md:text-sm text-xs  font-light">
                 When applying for a study loan there are a few documents you need to provide.
             </p>
-            <div className=" overflow-auto max-w-[1070px] mx-auto  w-full">
-                <TableContainer component={Paper}>
+            <div className=" overflow-auto max-w-[1280px] mx-auto  w-full">
+                <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ minWidth: 650 }} aria-label="loan comparison table">
                         <TableHead>
                             <TableRow
@@ -73,7 +73,7 @@ const LoanProcessingTime = () => {
                                             border: "1px solid black",
                                             textAlign: "center"
                                         }}
-                                        className="w-1/2"
+                                        className="w-1/2 md:text-sm text-xs"
                                     >
                                         {header}
                                     </TableCell>
@@ -89,11 +89,11 @@ const LoanProcessingTime = () => {
                                     }}
                                 >
                                     <TableCell
-                                        sx={{ fontWeight: "bold", border: "1px solid black" }}
+                                        sx={{ fontWeight: "bold", border: "1px solid black" }} className='md:text-sm text-xs'
                                     >
                                         {row.bank}
                                     </TableCell>
-                                    <TableCell sx={{ border: "1px solid black" }}>
+                                    <TableCell sx={{ border: "1px solid black" }} className='md:text-sm text-xs'>
                                         {row.interestRate}
                                     </TableCell>
                                 </TableRow>

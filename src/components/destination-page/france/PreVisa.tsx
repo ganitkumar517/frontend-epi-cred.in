@@ -39,7 +39,7 @@ const PreVisa = () => {
                     {[
                         <div className="flex flex-col gap-4 font-semibold">
                             <p><strong>Postgraduate Courses</strong> </p>
-                            <div className="flex xl:flex-row flex-col items-start  gap-4 max-w-full  justify-between">
+                            <div className="flex xl:flex-row flex-col items-start  gap-2 max-w-full  justify-between">
                                 <p><strong>→ Master of Science (MS)</strong ></p>
                                 <p><strong>→ Master of Arts (MA)</strong></p>
                                 <p><strong>→ Master of Business Administration (MBA)</strong></p>

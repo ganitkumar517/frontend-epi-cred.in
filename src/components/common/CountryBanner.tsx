@@ -47,11 +47,11 @@ const CountryBanner = ({
             <div className="w-full h-full absolute left-0 right-0 top-0 z-10">
                 <Grid />
             </div>
-            <div className="flex flex-col md:flex-row items-center gap-3 md:gap-0">
+            <div className="flex flex-col md:flex-row items-center  gap-3 md:gap-0">
                 <div
                     className="md:w-2/5 w-full flex justify-center items-center  lg:p-14  md:h-[280px] xl:h-[400px] z-20"
                 >
-                    <div className="">
+                    <div className="px-4">
                         <Image
                             src={logoSrc}
                             alt={logoAlt}
@@ -61,7 +61,7 @@ const CountryBanner = ({
                         />
                     </div>
                 </div>
-                <div className="flex flex-col md:w-3/5 w-full items-center md:items-start justify-center gap-2 xl:h-[400px] md:h-[280px] relative lg:pl-16 md:pl-8 pl-4  lg:pt-7">
+                <div className="flex flex-col md:w-3/5 w-full items-start justify-center gap-2 xl:h-[400px] md:h-[280px] relative lg:pl-16 md:pl-8 pl-4  lg:pt-7">
 
                     <h1
                         className="xl:text-4xl lg:text-3xl mxs:text-2xl text-xl font-bold text-nowrap z-20 "
@@ -75,7 +75,7 @@ const CountryBanner = ({
                     >
                         {description}
                     </p>
-                    <div className="flex md:flex-nowrap flex-wrap gap-4 lg:gap-6 xl:gap-20  pt-4 z-20 xs:pl-6 md:pl-0">
+                    <div className="flex md:flex-nowrap flex-wrap  gap-4 lg:gap-6 xl:gap-20  pt-4 z-20 ">
                         <div className="flex gap-2 items-center text-nowrap">
                             <Image src="/banks-logo/percent.svg" alt="Interest rate icon" width={36} height={36} />
                             <div>
@@ -100,13 +100,13 @@ const CountryBanner = ({
                     </div>
                     <div className="flex lg:gap-10  lg:mt-8 mt-6 gap-5 z-20">
                         <button
-                            className="shin bg-white border-gradient xs:text-base text-sm p-2 w-[140px] xs:w-[160px] lg:w-[180px] rounded-lg font-bold hover:scale-105 transition-custom"
+                            className="shin bg-white border-gradient  text-sm p-2 md:text-base  w-[140px] xs:w-[160px] lg:w-[180px] rounded-lg font-bold hover:scale-105 transition-custom"
                             onClick={handleCheckEligibility}
                         >
                             <div className="text-gradient">Check Eligibility</div>
                         </button>
                         <button
-                            className="shin bg-custom-effect p-2 xs:text-base text-sm xs:w-[160px] w-[140px] lg:w-[180px] rounded-lg text-white font-bold hover:scale-105 transition-custom"
+                            className="shin bg-custom-effect p-2  text-sm md:text-base xs:w-[160px] w-[140px] lg:w-[180px] rounded-lg text-white font-bold hover:scale-105 transition-custom"
                             onClick={handleApplyNow}
                         >
                             Apply Now

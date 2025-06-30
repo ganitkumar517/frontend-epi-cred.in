@@ -125,7 +125,7 @@ const LoanAmount = () => {
             </h2>
             <p className='md:text-sm text-xs font-light '>You can choose to apply for an education loan to the UK from a variety of lenders.  They are Banks and NBFCs. Banks and NBFCs offer education loans under various schemes  </p>
             <p className='md:text-sm text-xs font-light '>Public banks include state bank of India, Union bank of India, PNB, Bank of Baroda and bank of India generally offers loan amount up to 1.5 crores. Here is a detailed comparison of the Public Banks that provide educational loans for the UK</p>
-            <div className="overflow-auto  max-w-[1280px]">
+            <div className="overflow-auto  max-w-[1280px] mx-auto w-full">
                 <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ minWidth: 650, border: '1px solid black' }}>
                         <TableHead>
@@ -152,7 +152,7 @@ const LoanAmount = () => {
             </div>
 
             <p className='md:text-sm text-xs font-light '>Here is a detailed comparison of the Private Banks include ICICI bank, Axis bank, HDFC Bank and IDFC first bank that provide educational loans up to 3 crores for the studies in UK </p>
-            <div className="overflow-auto  max-w-[1280px]">
+            <div className="overflow-auto  max-w-[1280px] mx-auto w-full">
                 <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ minWidth: 650, border: '1px solid black' }}>
                         <TableHead>
@@ -182,7 +182,7 @@ const LoanAmount = () => {
             </h2>
             <p className='md:text-sm text-xs font-light '>Here is a detailed comparison of NBFC options for international students applying for education loans to the UK</p>
             <p className='md:text-sm text-xs font-light '>Several NBFCs like Avanse, InCred, Auxilo, Leap Finance, Prodigy Finance and Propelled offers maximum loan amount up to 1.25 crores.</p>
-            <div className="overflow-auto  max-w-[1280px]">
+            <div className="overflow-auto  max-w-[1280px] mx-auto w-full">
                 <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ minWidth: 650, border: '1px solid black' }}>
                         <TableHead>

@@ -4,7 +4,6 @@ import React from 'react'
 const CommonChallenges = () => {
     return (
         <div className='flex flex-col gap-6 lg:px-20 md:px-10 px-4'>
-            <h2 > portfolio</h2>
             <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center '>
                 Common Challenges and
                 <span className='text-gradient'> How We Help Overcome Them</span>

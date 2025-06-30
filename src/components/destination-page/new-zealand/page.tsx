@@ -46,7 +46,7 @@ const page = () => {
                     marginMoney="7%"
                 />
                 <div className='flex flex-col gap-12 mt-12'>
-                    <div className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4 flex flex-col gap-6'>
+                    <div className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4 flex flex-col gap-6 text-justify'>
                         <p >As an Indian student planning to study abroad, the cost of education is a significant factor to consider. Not all students get a scholarship. Here, an education loan becomes essential to help you cover most expenses, from fees to accommodation and more.</p>
                         <p>The amount you spend on your studies will vary from country to country. So, it is wise that you are well aware of how much it is going to cost you in your target country.  </p>
                         <p>You will find this helpful if you are someone who is thinking of studying in New Zealand and needs help to get a loan for that. We will discuss everything around it to help you make a better decision according to your needs.</p>
@@ -68,10 +68,16 @@ const page = () => {
                     <CommonChallenges />
                     <Step />
                     <HowToCalculate />
-                    <OurPartners />
+                    <OurPartners description='We at EpiCred know that finding the best is a complex process and takes too much effort. You will have to remember the jargon and compare it here and there, searching for the best student loan option. Things get worse if you do not have collateral to provide. All in all, there are plenty of things you will have to go through in this process. 
+
+But here what you can do:If you are really looking for the best education loan, EpiCred is here to help.  
+
+We make this complex process simple for you, guiding you through every step with care, and we do so without charging you a service fee. In addition, we have partnered with multiple lenders. Here is the list:'/>
                     <HowToApply />
                     <FaqPage />
-
+                    <ContactForm isShow={false} onClose={function (formSubmitted: boolean): void {
+                        throw new Error('Function not implemented.')
+                    }} prize={undefined} leadBySource={''} country={''} onClickName={''} />
 
 
                 </div>

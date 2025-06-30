@@ -12,7 +12,7 @@ const LoanProcessingTime = () => {
             <p className='md:text-sm text-xs    font-light'>The processing time for an education loan for UK can range from 7 to 20 days. It generally depends on the lender (Banks/NBFCs). There is no standard timeframe, but the process includes the document verification and loan disbursement. </p>
             <div className=''>
                 <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl md:p-6 p-3  '>
-                    <div className="grid xl:grid-cols-5 md:grid-cols-2 grid-cols-1 justify-between">
+                    <div className="grid xl:grid-cols-5 md:grid-cols-2 grid-cols-1 gap-4 justify-between">
                         {[
                             "Loan Processing Time depends on",
                             "Document Verification",
@@ -22,7 +22,7 @@ const LoanProcessingTime = () => {
                         ].map((text, index) => (
                             <div key={index} className="flex items-start gap-4">
                                 <CheckCircleIcon className="text-[#0066FF] md:w-5 md:h-5 w-4 h-4" />
-                                <p className="md:text-sm text-xs">{text}</p>
+                                <p className="md:text-sm text-xs text-nowrap">{text}</p>
                             </div>
                         ))}
                     </div>
@@ -35,7 +35,7 @@ const LoanProcessingTime = () => {
             <p className='md:text-sm text-xs    font-light'>Here is the list of documents you will need to apply for an Education loan for UK:</p>
             <div className=''>
                 <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl md:p-6 p-3 '>
-                    <div className="grid md:grid-cols-2 grid-cols-1  justify-between">
+                    <div className="grid md:grid-cols-2 grid-cols-1 gap-4 justify-between">
                         {[
                             "Admission offer letter",
                             "Collateral documents (if needed)",

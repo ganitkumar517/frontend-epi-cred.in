@@ -161,14 +161,14 @@ const LoanAmount = () => {
                 Public   <span className='text-gradient'>Sector Banks  </span>
             </h3>
             <p className='md:text-sm text-xs font-light '>Public sector banks remain a primary choice for many students due to their widespread presence and comparatively lower processing fees. Below is an overview of loan amounts offered by major public banks for education loans.</p>
-            <div className="overflow-auto  max-w-[1280px]">
-                <TableContainer component={Paper}>
+            <div className="overflow-auto  max-w-[1280px] mx-auto w-full">
+                <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ minWidth: 650, border: '1px solid black' }}>
                         <TableHead>
                             <TableRow sx={{ backgroundColor: '#640075' }}>
-                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/3'>Factor</TableCell>
-                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/3'>Secured Education Loan </TableCell>
-                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/3'>Unsecured Education Loan </TableCell>
+                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/3 md:text-sm text-xs'>Bank Name</TableCell>
+                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/3 md:text-sm text-xs'>Loan Scheme</TableCell>
+                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/3 md:text-sm text-xs' >Maximum Loan Amount</TableCell>
                             </TableRow>
                         </TableHead>
                         <TableBody>
@@ -177,9 +177,9 @@ const LoanAmount = () => {
                                     key={row.bank}
                                     sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                                 >
-                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }}>{row.bank}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }}>{row.interestRate}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }} >{row.processingFees}</TableCell>
+                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='md:text-sm text-xs'>{row.bank}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className='md:text-sm text-xs'>{row.interestRate}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className='md:text-sm text-xs'>{row.processingFees}</TableCell>
                                 </TableRow>
                             ))}
                         </TableBody>
@@ -190,14 +190,14 @@ const LoanAmount = () => {
                 Private    <span className='text-gradient'>Sector Banks  </span>
             </h3>
             <p className='md:text-sm text-xs font-light '>Private sector banks provide competitive education loan options, often with faster processing and higher loan limits. The table below summarizes their maximum loan amounts.</p>
-            <div className="overflow-auto  max-w-[1280px]">
-                <TableContainer component={Paper}>
+            <div className="overflow-auto  max-w-[1280px] mx-auto w-full">
+                <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ minWidth: 650, border: '1px solid black' }}>
                         <TableHead>
                             <TableRow sx={{ backgroundColor: '#640075' }}>
-                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/3'>Factor</TableCell>
-                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/3'>Secured Education Loan </TableCell>
-                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/3'>Unsecured Education Loan </TableCell>
+                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/3 md:text-sm text-xs'>Bank Name</TableCell>
+                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/3 md:text-sm text-xs'>Loan Scheme</TableCell>
+                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/3 md:text-sm text-xs' >Maximum Loan Amount</TableCell>
                             </TableRow>
                         </TableHead>
                         <TableBody>
@@ -206,9 +206,9 @@ const LoanAmount = () => {
                                     key={row.bank}
                                     sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                                 >
-                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }}>{row.bank}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }}>{row.interestRate}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }} >{row.processingFees}</TableCell>
+                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='md:text-sm text-xs'>{row.bank}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className='md:text-sm text-xs'>{row.interestRate}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className='md:text-sm text-xs'>{row.processingFees}</TableCell>
                                 </TableRow>
                             ))}
                         </TableBody>
@@ -219,14 +219,14 @@ const LoanAmount = () => {
                 <span className='text-gradient'>NBFCs  </span>
             </h3>
             <p className='md:text-sm text-xs font-light '>NBFCs also offer education loans with flexible options and often easier approval. Below is a comparison of some popular NBFCs and what they offer.</p>
-            <div className="overflow-auto  max-w-[1280px]">
-                <TableContainer component={Paper}>
+            <div className="overflow-auto  max-w-[1280px] mx-auto w-full">
+                <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ minWidth: 650, border: '1px solid black' }}>
                         <TableHead>
                             <TableRow sx={{ backgroundColor: '#640075' }}>
-                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/3'>Factor</TableCell>
-                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/3'>Secured Education Loan </TableCell>
-                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/3'>Unsecured Education Loan </TableCell>
+                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/3 md:text-sm text-xs'>Bank Name</TableCell>
+                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/3 md:text-sm text-xs'>Loan Scheme</TableCell>
+                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/3 md:text-sm text-xs' >Maximum Loan Amount</TableCell>
                             </TableRow>
                         </TableHead>
                         <TableBody>
@@ -235,9 +235,9 @@ const LoanAmount = () => {
                                     key={row.bank}
                                     sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                                 >
-                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }}>{row.bank}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }}>{row.interestRate}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }} >{row.processingFees}</TableCell>
+                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='md:text-sm text-xs'>{row.bank}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className='md:text-sm text-xs'>{row.interestRate}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className='md:text-sm text-xs'>{row.processingFees}</TableCell>
                                 </TableRow>
                             ))}
                         </TableBody>

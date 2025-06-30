@@ -34,13 +34,13 @@ const Cost = () => {
                 Taking out a study loan is a big deal! Without proper knowledge of future expenses, the cost of education in France might be high. The cost of education in France is dependent on a lot of external factors like your accommodation, utilities, and travel other than the common ones like tuition fees.
             </p>
             <div className="w-full overflow-x-auto  max-w-[1280px]   mx-auto">
-                <TableContainer component={Paper}>
+                <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ minWidth: 650, border: '1px solid black' }} aria-label="loan comparison table">
                         <TableHead>
                             <TableRow sx={{ backgroundColor: '#640075' }}>
                                 {['Cost Type', 'Amount (€)', 'Amount (INR)'].map(
                                     (header, index) => (
-                                        <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }}>
+                                        <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/3 md:text-sm text-xs'>
                                             {header}
                                         </TableCell>
                                     )
@@ -53,9 +53,9 @@ const Cost = () => {
                                     key={index}
                                     sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                                 >
-                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }}>{row.costType}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }}>{row.amountEUR}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }}>{row.amountINR}</TableCell>
+                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='md:text-sm text-xs'>{row.costType}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className='md:text-sm text-xs'>{row.amountEUR}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className='md:text-sm text-xs'>{row.amountINR}</TableCell>
                                 </TableRow>
                             ))}
                         </TableBody>

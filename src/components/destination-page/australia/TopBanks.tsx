@@ -181,26 +181,26 @@ const TopBanks = () => {
             </h2>
             <div className=''>
                 <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6  '>
-                    <p className='md:text-base text-xs font-bold py-4'>Public or Private banks</p>
+                    <h3 className='md:text-base lg:text-xl text-xs font-bold py-4 text-[#02347d]'>Public or Private banks</h3>
                     <div className="grid grid-cols-1  gap-4">
                         {[
                             "Students can get both secured and unsecured study loans from private and public sector banks. They can offer up to 100% education loan depending upon the security or collateral.",
                         ].map((text, index) => (
-                            <div key={index} className="flex items-center gap-4">
-                                <CheckCircleIcon className="text-[#0066FF] mt-1" />
+                            <div key={index} className="flex items-start gap-4">
+                                <CheckCircleIcon className="text-[#0066FF] md:w-5 md:h-5 w-4 h-4" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>
                         ))}
                     </div>
                 </div>
                 <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6 mt-6 '>
-                    <p className='md:text-base text-xs font-bold py-4'>NBFCs (Non- Banking Finance options</p>
+                    <h3 className='md:text-base lg:text-xl text-xs font-bold py-4 text-[#02347d]'>NBFCs (Non- Banking Finance options</h3>
                     <div className="grid grid-cols-1  gap-4">
                         {[
                             "Students can get unsecured study loans from NBFCs without putting up any security or collateral. These loans might have a higher interest rate.",
                         ].map((text, index) => (
-                            <div key={index} className="flex items-center gap-4">
-                                <CheckCircleIcon className="text-[#0066FF] mt-1" />
+                            <div key={index} className="flex items-start gap-4">
+                                <CheckCircleIcon className="text-[#0066FF] md:w-5 md:h-5 w-4 h-4" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>
                         ))}

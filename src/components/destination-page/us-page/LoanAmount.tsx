@@ -146,7 +146,7 @@ const LoanAmount = () => {
                 Public   <span className='text-gradient'>Sector Banks  </span>
             </h2>
             <p className='md:text-sm text-xs font-light '>Here is a quick comparison of maximum loan amounts and processing fees offered by leading public sector banks to help you make an informed decision.</p>
-            <div className="overflow-auto  max-w-[1280px]">
+            <div className="overflow-auto  max-w-[1280px] w-full mx-auto">
                 <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ minWidth: 650, border: '1px solid black' }}>
                         <TableHead>
@@ -175,8 +175,8 @@ const LoanAmount = () => {
                 Private    <span className='text-gradient'>Sector Banks  </span>
             </h2>
             <p className='md:text-sm text-xs font-light '>Looking beyond public banks? These private lenders provide competitive loan amounts and collateral-free options for top institutes.</p>
-            <div className="overflow-auto  max-w-[1280px] className='!rounded-none'">
-                <TableContainer component={Paper}>
+            <div className="overflow-auto  max-w-[1280px] mx-auto w-full">
+                <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ minWidth: 650, border: '1px solid black' }}>
                         <TableHead>
                             <TableRow sx={{ backgroundColor: '#640075' }}>
@@ -200,11 +200,11 @@ const LoanAmount = () => {
                     </Table>
                 </TableContainer>
             </div>
-            <h2 className='md:text-xl  text-base font-bold text-center'>
+            <h2 className=' md:text-xl  text-base font-bold text-center'>
                 <span className='text-gradient'>NBFCs  </span>
             </h2>
-            <p className='md:text-sm text-xs font-light '>To help you evaluate your options, the following table outlines the loan features provided by prominent NBFCs.</p>
-            <div className="overflow-auto  max-w-[1280px]">
+            <p className=' md:text-sm text-xs font-light '>To help you evaluate your options, the following table outlines the loan features provided by prominent NBFCs.</p>
+            <div className="overflow-auto  max-w-[1280px] mx-auto w-full">
                 <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ minWidth: 650, border: '1px solid black' }}>
                         <TableHead>

@@ -116,7 +116,7 @@ const LoanAmount = () => {
                 Public   <span className='text-gradient'>Sector Banks  </span>
             </h2>
             <p className='md:text-sm text-xs font-light '>Public sector banks remain a primary choice for many students due to their widespread presence and comparatively lower processing fees. Below is an overview of loan amounts offered by major public banks for education loans.</p>
-            <div className="overflow-auto  max-w-[1280px]">
+            <div className="overflow-auto  max-w-[1280px] mx-auto w-full">
                 <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ minWidth: 650, border: '1px solid black' }}>
                         <TableHead>
@@ -145,7 +145,7 @@ const LoanAmount = () => {
                 Private    <span className='text-gradient'>Sector Banks  </span>
             </h2>
             <p className='md:text-sm text-xs font-light '>Top private sector banks offer education loans for studying in New Zealand. You can borrow up to ₹3 crore and repay over flexible tenures of up to 15 years, as shown in the table.</p>
-            <div className="overflow-auto  max-w-[1280px]">
+            <div className="overflow-auto  max-w-[1280px] mx-auto w-full">
                 <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ minWidth: 650, border: '1px solid black' }}>
                         <TableHead>
@@ -174,7 +174,7 @@ const LoanAmount = () => {
                 <span className='text-gradient'>NBFCs  </span>
             </h2>
             <p className='md:text-sm text-xs font-light '>Here’s a look at some of the top NBFCs offering education loans to study in New Zealand, including loan amounts and repayment tenure options to suit your needs. </p>
-            <div className="overflow-auto  max-w-[1280px]">
+            <div className="overflow-auto  max-w-[1280px] mx-auto w-full">
                 <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ minWidth: 650, border: '1px solid black' }}>
                         <TableHead>

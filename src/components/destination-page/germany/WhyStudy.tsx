@@ -10,7 +10,7 @@ const WhyStudy = () => {
             </h2>
 
             <p className='md:text-sm text-xs font-light '>Feeling confused about whether to move to Germany? Germany has the highest number of Indian students among their international students. There has been a drastic increase of 262% over a span of eight years in the number of Indian students who have moved to Germany. Germany offers numerous benefits, including high-quality education at affordable or even free public universities, and excellent career opportunities in a strong job market.</p>
-            <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center '>
+            <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center lg:mt-6 md:mt-3 '>
                 Eligibility Criteria for  <span className='text-gradient'> Education Loan in Germany</span>
             </h2>
 

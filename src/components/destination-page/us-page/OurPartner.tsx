@@ -25,7 +25,11 @@ const useWindowSize = () => {
     return isBelowXL;
 };
 
-export default function BankLenders() {
+interface BankLendersProps {
+    description: string;
+}
+
+export default function BankLenders({ description }: BankLendersProps) {
     const [seeMore, setSeeMore] = useState(false);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const [selectedBank, setSelectedBank] = useState<{ name: string; image: string } | null>(null);
@@ -78,7 +82,7 @@ export default function BankLenders() {
             <h2 className='lg:text-3xl md:text-2xl text-base font-bold text-center  '>
                 Our Partner  <span className='text-gradient'>Banks and NBFCs</span>
             </h2>
-            <p className='md:text-sm text-xs font-light '>We at EPiCred know that finding the best is a complex process and takes too much effort. You will have to remember the jargon and compare it here and there, searching for the best student loan option. Things get worse if you do not have collateral to provide. All in all, there are plenty of things you will have to go through in this process. But here is what you can do: If you really want to find the best education loan, EpiCred can help you. We make this complex process very easy for you and take care of everything step by step, and there is no service charge. Additionally, we are partnered with multiple lenders. Here is the list:</p>
+            <p className='md:text-sm text-xs font-light'>{description}</p>
             <div className='grid grid-cols-3 xl:gap-2 xl:grid-cols-5 items-center justify-between pt-6'>
                 {displayedBanks.map((bank, index) => (
                     <div

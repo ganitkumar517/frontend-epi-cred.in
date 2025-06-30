@@ -2,8 +2,10 @@ import Image from 'next/image'
 import React from 'react'
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper } from '@mui/material';
+import { useRouter } from 'next/navigation';
 
 const Types = () => {
+    const router = useRouter();
 
     const column = [
         {
@@ -60,27 +62,27 @@ const Types = () => {
             </h2>
             <p className='md:text-sm text-xs font-light '>International students applying for higher studies in Germany have the option of choosing from any of the two listed options below.</p>
             <div className=''>
-                <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6  '>
+                <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl md:p-6 p-3 '>
                     <h3 className='md:text-base lg:text-xl text-sm font-bold py-4 text-[#02347d]'>Secured educational loan</h3>
                     <div className="grid grid-cols-1  gap-4">
                         {[
                             "With this applicant need to provide additional security or collateral. That collateral can be any movable or immovable asset.",
                         ].map((text, index) => (
-                            <div key={index} className="flex items-center gap-4">
-                                <CheckCircleIcon className="text-[#0066FF] mt-1" />
+                            <div key={index} className="flex items-start gap-4">
+                                <CheckCircleIcon className="text-[#0066FF] md:w-5 md:h-5 w-4 h-4" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>
                         ))}
                     </div>
                 </div>
-                <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6 mt-6 '>
+                <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl md:p-6 p-3 mt-6 '>
                     <h3 className='md:text-base lg:text-xl text-sm font-bold py-4 text-[#02347d]'>Unsecured educational loan</h3>
                     <div className="grid grid-cols-1  gap-4">
                         {[
-                            "With this student are not required to put up any collateral. The loan is sanctioned solely based on the co-applicant’s creditworthiness and the CIBIL score.",
+                            "With this student are not required to put up any collateral. The loan is sanctioned solely based on the co-applicant's creditworthiness and the CIBIL score.",
                         ].map((text, index) => (
-                            <div key={index} className="flex items-center gap-4">
-                                <CheckCircleIcon className="text-[#0066FF] mt-1" />
+                            <div key={index} className="flex items-start gap-4">
+                                <CheckCircleIcon className="text-[#0066FF] md:w-5 md:h-5 w-4 h-4" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>
                         ))}
@@ -91,14 +93,14 @@ const Types = () => {
                 Secured vs  <span className='text-gradient'>Unsecured Loans  </span>
             </h2>
             <p className='md:text-sm text-xs font-light '>Here is a more detailed comparison between secured and unsecured loans:</p>
-            <div className="overflow-auto  max-w-[1280px]">
-                <TableContainer component={Paper}>
+            <div className="overflow-auto  max-w-[1280px] mx-auto w-full">
+                <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ minWidth: 650, border: '1px solid black' }}>
                         <TableHead>
                             <TableRow sx={{ backgroundColor: '#640075' }}>
-                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/3'>Factor</TableCell>
-                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/3'>Secured Education Loan </TableCell>
-                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/3'>Unsecured Education Loan </TableCell>
+                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/3 md:text-sm text-xs '>Factor</TableCell>
+                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/3 md:text-sm text-xs'>Secured Education Loan </TableCell>
+                                <TableCell sx={{ color: 'white', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/3 md:text-sm text-xs'>Unsecured Education Loan </TableCell>
                             </TableRow>
                         </TableHead>
                         <TableBody>
@@ -107,9 +109,9 @@ const Types = () => {
                                     key={row.bank}
                                     sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                                 >
-                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }}>{row.bank}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }}>{row.interestRate}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }} >{row.processingFees}</TableCell>
+                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='md:text-sm text-xs'>{row.bank}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className='md:text-sm text-xs'>{row.interestRate}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className='md:text-sm text-xs'>{row.processingFees}</TableCell>
                                 </TableRow>
                             ))}
                         </TableBody>
@@ -118,7 +120,8 @@ const Types = () => {
             </div>
             <div className='flex flex-col justify-center items-center'>
                 <button
-                    className="shin bg-custom-effect p-2 w-full lg:w-[600px] rounded-lg text-white font-bold hover:scale-105 transition-custom"
+                    className="shin bg-custom-effect p-2 w-full md:text-base text-sm lg:w-[600px] rounded-lg text-white font-bold hover:scale-105 transition-custom"
+                    onClick={() => router.push('./eduction-loan-eligibility-checker')}
                 >
                     Check Your Education Loan Eligibility
                 </button>

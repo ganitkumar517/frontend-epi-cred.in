@@ -1,8 +1,17 @@
 import CheckIcon from '@mui/icons-material/Check';
-import ImpactImage from '../../../../public/images/impact_number_image.webp'
-import Image from 'next/image';
+import { useState } from 'react';
+import ClaimFormDialog from "@/components/trending-page/ClaimFormDialog";
 
-export default function Steps() {
+export default function Step() {
+    const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+    const handleTalkToExpert = () => {
+        setIsDialogOpen(true);
+    };
+
+    const handleFormClose = () => {
+        setIsDialogOpen(false);
+    };
     const steps = [{
         title: "Step 1: Fill out your personal information",
         description: "Connect with our experienced loan advisors who will guide you in selecting the right type of education loan tailored to your needs."
@@ -45,7 +54,7 @@ export default function Steps() {
                         Looking for the best education loan options? Let us help you secure the right loan tailored to your study plans
                     </p>
 
-                    <button className='bg-white text-black w-full text-xs md:text-sm md:w-auto py-2 px-10 rounded-lg'>
+                    <button onClick={handleTalkToExpert} className='bg-white text-black w-full text-xs md:text-sm md:w-auto py-2 px-10 rounded-lg'>
                         <p
                             className='font-bold text-center text-gradient text-xs md:text-sm'
 
@@ -55,6 +64,13 @@ export default function Steps() {
                     </button>
                 </div>
             </div>
+            <ClaimFormDialog
+                isShow={isDialogOpen}
+                onClose={handleFormClose}
+                prize='Education Loan'
+                onClickName="lenders Education Loan"
+                leadBySource={typeof window !== 'undefined' ? window.location.href : 'fallback-url'}
+            />
         </div>
     );
 }

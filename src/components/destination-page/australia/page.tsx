@@ -46,7 +46,7 @@ const page = () => {
                     marginMoney="7%"
                 />
                 <div className='flex flex-col gap-12 mt-12'>
-                    <div className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4 flex flex-col gap-6'>
+                    <div className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4 flex flex-col gap-6 text-justify'>
                         <p >Are you considering whether to move to Australia for your higher education? Like thousands of students moving abroad, you too might want to opt for an education loan to Australia. An education loan to Australia would cover your expenses like tuition, travel costs, laboratory fees, and the purchase of books, laptops, and academic supplies among other things.   </p>
                         <p>You might be eligible for a 100% education loan! Connect with our financial experts at EpiCred to find out more.   </p>
                         <p>Learn everything you need to know about an education loan to Australia in this article. With a comprehensive guide about eligibility criteria, interest rates, and expenses you are ready to turn to the next chapter in your life.</p>
@@ -68,10 +68,14 @@ const page = () => {
                     <CommonChallenges />
                     <Step />
                     <HowToCalculate />
-                    <OurPartners />
+                    <OurPartners description='There are a lot of factors to consider before applying for an education loan. Researching the best lender tailored perfectly to your needs takes time and effort. Let EpiCred help you! Connect with our financial experts today to understand everything about an education loan.  
+
+ we are partnered with multiple lenders. Here is the list:'/>
                     <HowToApply />
                     <FaqPage />
-
+                    <ContactForm isShow={false} onClose={function (formSubmitted: boolean): void {
+                        throw new Error('Function not implemented.')
+                    }} prize={undefined} leadBySource={''} country={''} onClickName={''} />
 
 
                 </div>

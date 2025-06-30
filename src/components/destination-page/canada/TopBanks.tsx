@@ -181,27 +181,27 @@ const TopBanks = () => {
             </h2>
             <p className='md:text-sm text-xs  font-light'>So, there are two kinds of lenders who can offer you an education loan to study in Canada. They're Banks and NBFCs. Both of them have separate schemes for education loans where the amount, interest rates, and other conditions may vary. In the sections that follow, you'll find out about the best lenders and what their education loan policies are.</p>
             <div className=''>
-                <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6  '>
+                <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl md:p-6 p-3  '>
                     <h3 className='md:text-base text-xs font-bold py-4 text-[#02347d]'>Private or Public banks</h3>
                     <div className="grid grid-cols-1  gap-4">
                         {[
                             "They provide both secured and unsecured loans at competitive interest rates and flexible repayment terms.",
                         ].map((text, index) => (
-                            <div key={index} className="flex items-center gap-4">
-                                <CheckCircleIcon className="text-[#0066FF] mt-1" />
+                            <div key={index} className="flex items-start gap-4">
+                                <CheckCircleIcon className="text-[#0066FF] md:w-5 md:h-5 w-4 h-4" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>
                         ))}
                     </div>
                 </div>
-                <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6 mt-6 '>
+                <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl md:p-6 p-3 mt-6 '>
                     <h3 className='md:text-base text-xs lg:text-xl font-bold py-4 text-[#02347d]'>NBFCs (Non- Banking Finance options</h3>
                     <div className="grid grid-cols-1  gap-4">
                         {[
                             "They provide unsecured loans for students who cannot put up collateral.",
                         ].map((text, index) => (
-                            <div key={index} className="flex items-center gap-4">
-                                <CheckCircleIcon className="text-[#0066FF] mt-1" />
+                            <div key={index} className="flex items-start gap-4">
+                                <CheckCircleIcon className="text-[#0066FF] md:w-5 md:h-5 w-4 h-4" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>
                         ))}

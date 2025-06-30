@@ -170,7 +170,7 @@ const InterestRates = () => {
                             <TableRow
                                 sx={{ backgroundColor: "#640075", border: "1px solid black" }}
                             >
-                                {["Step ", "Details "].map((header, index) => (
+                                {["Bank Names", "Interest Rate"].map((header, index) => (
                                     <TableCell
                                         key={index}
                                         sx={{
@@ -178,7 +178,7 @@ const InterestRates = () => {
                                             fontWeight: "bold",
                                             border: "1px solid black",
                                         }}
-                                        className="w-1/3"
+                                        className="w-1/2 md:text-sm text-xs"
                                     >
                                         {header}
                                     </TableCell>
@@ -194,11 +194,11 @@ const InterestRates = () => {
                                     }}
                                 >
                                     <TableCell
-                                        sx={{ fontWeight: "bold", border: "1px solid black" }}
+                                        sx={{ fontWeight: "bold", border: "1px solid black" }} className='md:text-sm text-xs'
                                     >
                                         {row.bank}
                                     </TableCell>
-                                    <TableCell sx={{ border: "1px solid black" }}>
+                                    <TableCell sx={{ border: "1px solid black" }} className='md:text-sm text-xs'>
                                         {row.interestRate}
                                     </TableCell>
                                 </TableRow>
@@ -217,7 +217,7 @@ const InterestRates = () => {
                             <TableRow
                                 sx={{ backgroundColor: "#640075", border: "1px solid black" }}
                             >
-                                {["Step ", "Details "].map((header, index) => (
+                                {["Bank Names", "Interest Rate"].map((header, index) => (
                                     <TableCell
                                         key={index}
                                         sx={{
@@ -225,7 +225,7 @@ const InterestRates = () => {
                                             fontWeight: "bold",
                                             border: "1px solid black",
                                         }}
-                                        className="w-1/3"
+                                        className="w-1/2 md:text-sm text-xs"
                                     >
                                         {header}
                                     </TableCell>
@@ -241,11 +241,11 @@ const InterestRates = () => {
                                     }}
                                 >
                                     <TableCell
-                                        sx={{ fontWeight: "bold", border: "1px solid black" }}
+                                        sx={{ fontWeight: "bold", border: "1px solid black" }} className='md:text-sm text-xs'
                                     >
                                         {row.bank}
                                     </TableCell>
-                                    <TableCell sx={{ border: "1px solid black" }}>
+                                    <TableCell sx={{ border: "1px solid black" }} className='md:text-sm text-xs'>
                                         {row.interestRate}
                                     </TableCell>
                                 </TableRow>
@@ -264,7 +264,7 @@ const InterestRates = () => {
                             <TableRow
                                 sx={{ backgroundColor: "#640075", border: "1px solid black" }}
                             >
-                                {["Step ", "Details "].map((header, index) => (
+                                {["Bank Names", "Interest Rate"].map((header, index) => (
                                     <TableCell
                                         key={index}
                                         sx={{
@@ -272,7 +272,7 @@ const InterestRates = () => {
                                             fontWeight: "bold",
                                             border: "1px solid black",
                                         }}
-                                        className="w-1/3"
+                                        className="w-1/2 md:text-sm text-xs"
                                     >
                                         {header}
                                     </TableCell>
@@ -288,11 +288,11 @@ const InterestRates = () => {
                                     }}
                                 >
                                     <TableCell
-                                        sx={{ fontWeight: "bold", border: "1px solid black" }}
+                                        sx={{ fontWeight: "bold", border: "1px solid black" }} className='md:text-sm text-xs'
                                     >
                                         {row.bank}
                                     </TableCell>
-                                    <TableCell sx={{ border: "1px solid black" }}>
+                                    <TableCell sx={{ border: "1px solid black" }} className='md:text-sm text-xs'>
                                         {row.interestRate}
                                     </TableCell>
                                 </TableRow>

@@ -1,6 +1,8 @@
 import React from 'react'
+import { useRouter } from 'next/navigation'
 
 const HowToCalculate = () => {
+    const router = useRouter();
     return (
         <div className='flex flex-col gap-6 lg:px-20 md:px-10 px-4'>
             <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center '>
@@ -11,12 +13,14 @@ const HowToCalculate = () => {
                     Want to know how much you will pay each month for your New Zealand education loan? No worries, we are here to help. Just use our simple Education Loan EMI Calculator to get a clear estimate of your monthly payments. Whether you are planning your budget or just curious about the numbers, our calculator gives you quick and reliable results.
                 </p>
 
-                <button className='bg-white text-black w-full text-xs md:text-sm md:w-auto py-2 px-10 rounded-lg'>
+                <button onClick={() => {
+                    router.push('/education-loan-emi-calculator')
+                }} className='bg-white text-black w-full text-xs md:text-sm md:w-auto py-2 px-10 rounded-lg'>
                     <p
                         className='font-bold text-center text-gradient '
 
                     >
-                        Talk To Our Expert
+                        EMI Calculator
                     </p>
                 </button>
             </div>

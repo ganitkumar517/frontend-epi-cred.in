@@ -2,9 +2,10 @@ import Image from 'next/image'
 import React from 'react'
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper } from '@mui/material';
-import router from 'next/router';
+import { useRouter } from 'next/navigation';
 
 const Types = () => {
+    const router = useRouter();
 
     const column = [
         {
@@ -64,7 +65,7 @@ const Types = () => {
             <h3 className='md:text-xl lg:text-2xl text-base font-bold text-center'>
                 Secured vs  <span className='text-gradient'>Unsecured Loans  </span>
             </h3>
-            <div className="overflow-auto  max-w-[1280px]">
+            <div className="overflow-auto  max-w-[1280px] mx-auto w-full">
                 <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ minWidth: 650, border: '1px solid black' }}>
                         <TableHead>
@@ -91,7 +92,7 @@ const Types = () => {
             </div>
             <div className='flex flex-col justify-center items-center'>
                 <button
-                    onClick={() => router.push('./education-loan-eligibility-checker')}
+                    onClick={() => router.push('./eduction-loan-eligibility-checker')}
                     className="shin bg-custom-effect p-2 w-full lg:w-[600px] md:text-base text-sm rounded-lg text-white font-bold hover:scale-105 transition-custom"
                 >
                     Check Your Education Loan Eligibility

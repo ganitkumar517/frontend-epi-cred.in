@@ -17,8 +17,8 @@ const RepaymentTerms = () => {
                         {[
                             "Education loans for Canada usually come with a repayment tenure of 10 to 15 years, including the moratorium period. The borrower must repay the full loan amount within this timeframe.",
                         ].map((text, index) => (
-                            <div key={index} className="flex items-center gap-4">
-                                <CheckCircleIcon className="text-[#0066FF] mt-1" />
+                            <div key={index} className="flex items-start gap-4">
+                                <CheckCircleIcon className="text-[#0066FF] md:w-5 md:h-5 w-4 h-4" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>
                         ))}
@@ -30,7 +30,7 @@ const RepaymentTerms = () => {
                         {[
                             "Most loans do not require repayment during the moratorium period, which typically includes the course duration plus a grace period, totalling around 10 to 15 years",
                         ].map((text, index) => (
-                            <div key={index} className="flex items-center gap-4">
+                            <div key={index} className="flex items-start gap-4">
                                 <CheckCircleIcon className="text-[#0066FF] md:w-5 md:h-5 w-4 h-4" />
                                 <p className="md:text-sm text-xs">{text}</p>
                             </div>

@@ -10,7 +10,7 @@ const CommonChallenges = () => {
             </h2>
             <p className='text-justify  md:text-sm text-xs  font-light'>Here are some challenges during the loan process applicant faced: </p>
             <div className=''>
-                <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6 font-semibold'>
+                <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl md:p-6 p-3 font-semibold'>
                     <div className="grid grid-cols-1 md:grid-cols-2  gap-4">
                         {[
                             "→ By providing collateral free loan options",
@@ -32,7 +32,7 @@ const CommonChallenges = () => {
                 <span className='text-gradient'> to overcome these challenges</span>
             </h2>
             <div className=''>
-                <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6 font-semibold '>
+                <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl md:p-6 p-3 font-semibold '>
                     <div className="grid grid-cols-1 md:grid-cols-2  gap-4">
                         {[
                             "→ By providing collateral free loan options",

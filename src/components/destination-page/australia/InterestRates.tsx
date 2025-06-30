@@ -10,7 +10,7 @@ const InterestRates = () => {
         {
             bank: 'State Bank of India',
             interestRate: (
-                <ul style={{ margin: 0, paddingLeft: 16 }}>
+                <ul style={{ margin: 0, paddingLeft: 0 }}>
                     <li>9.65% (for girls)</li>
                     <li>10.15% (for boys)</li>
                 </ul>
@@ -21,7 +21,7 @@ const InterestRates = () => {
             bank: 'Union Bank of India',
             interestRate: '9.25% - 10.5%',
             marginMoney: (
-                <ul style={{ margin: 0, paddingLeft: 16 }}>
+                <ul style={{ margin: 0, paddingLeft: 0 }}>
                     <li>10% (listed universities)</li>
                     <li>15% (non-listed universities)</li>
                 </ul>
@@ -36,7 +36,7 @@ const InterestRates = () => {
             bank: 'Bank of Baroda',
             interestRate: 'Competitive rates',
             marginMoney: (
-                <ul style={{ margin: 0, paddingLeft: 16 }}>
+                <ul style={{ margin: 0, paddingLeft: 0 }}>
                     <li>100% for premier institutions</li>
                     <li>90% for others</li>
                 </ul>
@@ -54,7 +54,7 @@ const InterestRates = () => {
         {
             bank: 'ICICI Bank',
             interestRate: (
-                <ul style={{ margin: 0, paddingLeft: 16 }}>
+                <ul style={{ margin: 0, paddingLeft: 0 }}>
                     <li>9.50 % per annum</li>
                     <li>14.25 % per annum</li>
                 </ul>
@@ -64,7 +64,7 @@ const InterestRates = () => {
         {
             bank: 'Axis Bank',
             interestRate: (
-                <ul style={{ margin: 0, paddingLeft: 16 }}>
+                <ul style={{ margin: 0, paddingLeft: 0 }}>
                     <li>MCLR: 9.35%</li>
                     <li>Above 4 lakh: 11.08%</li>
                 </ul>
@@ -75,7 +75,7 @@ const InterestRates = () => {
             bank: 'HDFC Bank',
             interestRate: 'Contact for more information',
             marginMoney: (
-                <ul style={{ margin: 0, paddingLeft: 16 }}>
+                <ul style={{ margin: 0, paddingLeft: 0 }}>
                     <li>Up to loan amount Rs. 7,50,000 INR : NIL</li>
                     <li>Above loan amount 7,50,000 INR : 1%</li>
                 </ul>
@@ -113,7 +113,7 @@ const InterestRates = () => {
         {
             bank: 'Prodigy Finance',
             interestRate: (
-                <ul style={{ margin: 0, paddingLeft: 16 }}>
+                <ul style={{ margin: 0, paddingLeft: 0 }}>
                     <li>(7.3% fixed + 5.06% variable)</li>
                     <li>Fixed interest rate, +5% administrative fee.</li>
                     <li>Rate depends on the current SOFR (Secured Overnight Financing Rate).</li>
@@ -138,16 +138,16 @@ const InterestRates = () => {
             <p className="md:text-sm text-xs  font-light">
                 The interest rate of public banks includes SBI, Union bank of India, PNB, BOB and Bank of India offers competitive rate starts from 9.25%.
             </p>
-            <div className=" overflow-auto max-w-[1280px] mx-auto  w-full">
-                <TableContainer component={Paper}>
-                    <Table sx={{ minWidth: 650 }} aria-label="loan comparison table">
+            <div className=" overflow-auto max-w-[1280px] mx-auto w-full  ">
+                <TableContainer component={Paper} className='!rounded-none'>
+                    <Table aria-label="loan comparison table">
                         <TableHead>
                             <TableRow
                                 sx={{ backgroundColor: "#640075", border: "1px solid black" }}
                             >
-                                <TableCell sx={{ color: "#fff", fontWeight: "bold", border: "1px solid black" }}>Bank</TableCell>
-                                <TableCell sx={{ color: "#fff", fontWeight: "bold", border: "1px solid black" }}>Interest Rate</TableCell>
-                                <TableCell sx={{ color: "#fff", fontWeight: "bold", border: "1px solid black" }}>Margin Money</TableCell>
+                                <TableCell sx={{ color: "#fff", fontWeight: "bold", border: "1px solid black" }} className='w-1/3 md:text-sm text-xs'>Bank</TableCell>
+                                <TableCell sx={{ color: "#fff", fontWeight: "bold", border: "1px solid black" }} className='w-1/3 md:text-sm text-xs'>Interest Rate</TableCell>
+                                <TableCell sx={{ color: "#fff", fontWeight: "bold", border: "1px solid black" }} className='w-1/3 md:text-sm text-xs'>Margin Money</TableCell>
                             </TableRow>
                         </TableHead>
                         <TableBody>
@@ -156,9 +156,9 @@ const InterestRates = () => {
                                     key={index}
                                     sx={{ backgroundColor: index % 2 === 0 ? "#FFFFFF" : "#EFE5FF" }}
                                 >
-                                    <TableCell sx={{ fontWeight: "bold", border: "1px solid black" }}>{row.bank}</TableCell>
-                                    <TableCell sx={{ border: "1px solid black" }}>{row.interestRate}</TableCell>
-                                    <TableCell sx={{ border: "1px solid black" }}>{row.marginMoney}</TableCell>
+                                    <TableCell sx={{ fontWeight: "bold", border: "1px solid black" }} className='md:text-sm text-xs'>{row.bank}</TableCell>
+                                    <TableCell sx={{ border: "1px solid black" }} className='md:text-sm text-xs'>{row.interestRate}</TableCell>
+                                    <TableCell sx={{ border: "1px solid black" }} className='md:text-sm text-xs'>{row.marginMoney}</TableCell>
                                 </TableRow>
                             ))}
                         </TableBody>
@@ -169,16 +169,16 @@ const InterestRates = () => {
             <p className="md:text-sm text-xs  font-light">
                 For the Australia education loan, private banks like ICICI, Axis Bank, HDFC Bank, and IDFC First Bank offer interest rates starting at 9.35%. Here is a detailed comparison.
             </p>
-            <div className=" overflow-auto max-w-[1280px] mx-auto  w-full">
-                <TableContainer component={Paper}>
-                    <Table sx={{ minWidth: 650 }} aria-label="loan comparison table">
+            <div className=" overflow-auto max-w-[1280px] mx-auto w-full  ">
+                <TableContainer component={Paper} className='!rounded-none'>
+                    <Table aria-label="loan comparison table">
                         <TableHead>
                             <TableRow
                                 sx={{ backgroundColor: "#640075", border: "1px solid black" }}
                             >
-                                <TableCell sx={{ color: "#fff", fontWeight: "bold", border: "1px solid black" }}>Bank</TableCell>
-                                <TableCell sx={{ color: "#fff", fontWeight: "bold", border: "1px solid black" }}>Interest Rate</TableCell>
-                                <TableCell sx={{ color: "#fff", fontWeight: "bold", border: "1px solid black" }}>Margin Money</TableCell>
+                                <TableCell sx={{ color: "#fff", fontWeight: "bold", border: "1px solid black" }} className='w-1/3 md:text-sm text-xs'>Bank</TableCell>
+                                <TableCell sx={{ color: "#fff", fontWeight: "bold", border: "1px solid black" }} className='w-1/3 md:text-sm text-xs'>Interest Rate</TableCell>
+                                <TableCell sx={{ color: "#fff", fontWeight: "bold", border: "1px solid black" }} className='w-1/3 md:text-sm text-xs'>Margin Money</TableCell>
                             </TableRow>
                         </TableHead>
                         <TableBody>
@@ -187,9 +187,9 @@ const InterestRates = () => {
                                     key={index}
                                     sx={{ backgroundColor: index % 2 === 0 ? "#FFFFFF" : "#EFE5FF" }}
                                 >
-                                    <TableCell sx={{ fontWeight: "bold", border: "1px solid black" }}>{row.bank}</TableCell>
-                                    <TableCell sx={{ border: "1px solid black" }}>{row.interestRate}</TableCell>
-                                    <TableCell sx={{ border: "1px solid black" }}>{row.marginMoney}</TableCell>
+                                    <TableCell sx={{ fontWeight: "bold", border: "1px solid black" }} className='md:text-sm text-xs'>{row.bank}</TableCell>
+                                    <TableCell sx={{ border: "1px solid black" }} className='md:text-sm text-xs'>{row.interestRate}</TableCell>
+                                    <TableCell sx={{ border: "1px solid black" }} className='md:text-sm text-xs'>{row.marginMoney}</TableCell>
                                 </TableRow>
                             ))}
                         </TableBody>
@@ -200,16 +200,16 @@ const InterestRates = () => {
             <p className="md:text-sm text-xs  font-light">
                 NBFCs such as Avanse, InCred, Auxilo, Leap Finance, Prodigy Finance, and Propelled offer education loans with varying interest rates. Here is a comparison to help you explore your options.
             </p>
-            <div className=" overflow-auto max-w-[1280px] mx-auto  w-full">
-                <TableContainer component={Paper}>
-                    <Table sx={{ minWidth: 650 }} aria-label="loan comparison table">
+            <div className=" overflow-auto max-w-[1280px] mx-auto w-full   ">
+                <TableContainer component={Paper} className='!rounded-none'>
+                    <Table aria-label="loan comparison table">
                         <TableHead>
                             <TableRow
                                 sx={{ backgroundColor: "#640075", border: "1px solid black" }}
                             >
-                                <TableCell sx={{ color: "#fff", fontWeight: "bold", border: "1px solid black" }}>NBFC</TableCell>
-                                <TableCell sx={{ color: "#fff", fontWeight: "bold", border: "1px solid black" }}>Interest Rate (Abroad)</TableCell>
-                                <TableCell sx={{ color: "#fff", fontWeight: "bold", border: "1px solid black" }}>Processing Fees</TableCell>
+                                <TableCell sx={{ color: "#fff", fontWeight: "bold", border: "1px solid black" }} className='w-1/3 md:text-sm text-xs'>NBFC</TableCell>
+                                <TableCell sx={{ color: "#fff", fontWeight: "bold", border: "1px solid black" }} className='w-1/3 md:text-sm text-xs'>Interest Rate (Abroad)</TableCell>
+                                <TableCell sx={{ color: "#fff", fontWeight: "bold", border: "1px solid black" }} className='w-1/3 md:text-sm text-xs'>Processing Fees</TableCell>
                             </TableRow>
                         </TableHead>
                         <TableBody>
@@ -218,9 +218,9 @@ const InterestRates = () => {
                                     key={index}
                                     sx={{ backgroundColor: index % 2 === 0 ? "#FFFFFF" : "#EFE5FF" }}
                                 >
-                                    <TableCell sx={{ fontWeight: "bold", border: "1px solid black" }}>{row.bank}</TableCell>
-                                    <TableCell sx={{ border: "1px solid black" }}>{row.interestRate}</TableCell>
-                                    <TableCell sx={{ border: "1px solid black" }}>{row.processingFees}</TableCell>
+                                    <TableCell sx={{ fontWeight: "bold", border: "1px solid black" }} className='md:text-sm text-xs'>{row.bank}</TableCell>
+                                    <TableCell sx={{ border: "1px solid black" }} className='md:text-sm text-xs'>{row.interestRate}</TableCell>
+                                    <TableCell sx={{ border: "1px solid black" }} className='md:text-sm text-xs'>{row.processingFees}</TableCell>
                                 </TableRow>
                             ))}
                         </TableBody>

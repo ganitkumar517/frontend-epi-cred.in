@@ -45,7 +45,7 @@ const page = () => {
                     marginMoney="7%"
                 />
                 <div className='flex flex-col gap-12 mt-12'>
-                    <div className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4 flex flex-col gap-6'>
+                    <div className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4 flex flex-col gap-6 text-justify'>
                         <p >Canada is a very popular place for international students worldwide because it has such good universities offering so many opportunities and experiences. But, yes, obtaining higher education in Canada can end up costing quite a lot. This is where you will need an education loan so that you can fund your studies.</p>
                     </div>
                     <WhyStudy />
@@ -64,10 +64,12 @@ const page = () => {
                     <CommonChallenges />
                     <Steps />
                     <HowToCalculate />
-                    <OurPartners />
+                    <OurPartners description='We at EPiCred know that finding the best is a complex process and takes too much effort. You will have to remember the jargon and compare it here and there, searching for the best student loan option. Things get worse if you do not have collateral to provide. All in all, there are plenty of things you will have to go through in this process. But here is what you can do: If you really want to find the best education loan, EpiCred can help you. We make this complex process very easy for you and take care of everything step by step, and there is no service charge. Additionally, we are partnered with multiple lenders. Here is the list:' />
                     <HowToApply />
                     <FaqPage />
-
+                    <ContactForm isShow={false} onClose={function (formSubmitted: boolean): void {
+                        throw new Error('Function not implemented.')
+                    }} prize={undefined} leadBySource={''} country={''} onClickName={''} />
 
 
                 </div>

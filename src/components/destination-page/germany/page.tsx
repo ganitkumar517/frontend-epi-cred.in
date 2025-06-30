@@ -45,7 +45,7 @@ const page = () => {
                     marginMoney="7%"
                 />
                 <div className='flex flex-col gap-12 mt-12'>
-                    <div className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4 flex flex-col gap-6'>
+                    <div className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4 flex flex-col gap-6 text-justify'>
                         <p >If you are planning to move to Germany to pursue your higher education, you will get access to world-class education with innumerable networking and job opportunities.
                             However, moving across the world to Germany can pose a financial issue to students. Hence many students opt for an education loan. An education loan to Germany would cover your expenses like tuition, travel costs, laboratory fees, and the purchase of books, laptops, and academic supplies among other things.</p>
                         <p>We at EpiCred understand that moving abroad to Germany can be a financial burden for students. Connect with our experts today for a seamless transition to Germany.  </p>
@@ -64,13 +64,15 @@ const page = () => {
                     <RepaymentTerms />
                     <LoanProcessingTime />
                     <PreVisa />
-                    <CommonChallenges />
+                    <CommonChallenges />You don’t have to navigate this alone. Speak to one of our financial experts at EpiCred today to figure out the next step in your academic journey. Additionally, we are partnered with multiple lenders. Here is the list:
                     <Step />
                     <HowToCalculate />
-                    <OurPartners />
+                    <OurPartners description='' />
                     <HowToApply />
                     <FaqPage />
-
+                    <ContactForm isShow={false} onClose={function (formSubmitted: boolean): void {
+                        throw new Error('Function not implemented.')
+                    }} prize={undefined} leadBySource={''} country={''} onClickName={''} />
 
 
                 </div>

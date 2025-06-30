@@ -46,9 +46,10 @@ const PreVisa = () => {
                                 <p><strong>→ Master of Arts (MA)</strong></p>
                                 <p><strong>→ Master of Business Administration (MBA)</strong></p>
                                 <p><strong>→ Master of Laws (LLM)</strong></p>
-                                <p><strong>→ Master's in Finance / Accounting / Economics / Management</strong></p>
+                                <p><strong>→ Postgraduate Diplomas and Certificates</strong> </p>
                             </div>
-                            <p><strong>→ Postgraduate Diplomas and Certificates</strong> </p>
+                            <p><strong>→ Master's in Finance / Accounting / Economics / Management</strong></p>
+
                         </div>,
                     ].map((text, index) => (
                         <div key={index} className="flex items-start justify-start md:gap-4 gap-2 font-light">

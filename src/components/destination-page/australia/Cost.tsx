@@ -115,13 +115,13 @@ const Cost = () => {
             <p className=' text-justify  md:text-sm text-xs  font-light'>Now let's break down a rough estimation of the cost a student would have to bear to study abroad in Australia.  </p>
             <p className=' text-justify  md:text-sm text-xs  font-light'>It is important to remember that nothing is set in stone and the prices listed can vary:</p>
             <div className="w-full overflow-x-auto  max-w-[1280px]   mx-auto">
-                <TableContainer component={Paper}>
+                <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ minWidth: 650, border: '1px solid black' }} aria-label="loan comparison table">
                         <TableHead>
                             <TableRow sx={{ backgroundColor: '#640075' }}>
                                 {['Cost Type', 'Amount (£)', 'Amount (INR)'].map(
                                     (header, index) => (
-                                        <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }}>
+                                        <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/3 md:text-sm text-xs'>
                                             {header}
                                         </TableCell>
                                     )
@@ -134,9 +134,9 @@ const Cost = () => {
                                     key={index}
                                     sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                                 >
-                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }}>{row.costType}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }}>{row.amountGBP}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }}>{row.amountINR}</TableCell>
+                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='md:text-sm text-xs'>{row.costType}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className='md:text-sm text-xs'>{row.amountGBP}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className='md:text-sm text-xs'>{row.amountINR}</TableCell>
                                 </TableRow>
                             ))}
                         </TableBody>

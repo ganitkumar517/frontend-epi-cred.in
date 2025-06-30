@@ -11,7 +11,7 @@ const WhyStudy = () => {
 
             <p className='md:text-sm text-xs font-light '>We can say Ireland is one of the top spots for students and for obvious reasons. If we talk about Trinity College Dublin, University College Dublin, and University College Cork, these universities are among the top universities globally. This is why a degree from an Irish university is very much respected. Also, Ireland is a country where English is spoken predominately and almost every course is taught in English only. Thus, an international student does not need to learn a different language, eliminating the language barrier. </p>
             <p className='md:text-sm text-xs font-light '>In addition to these two factors, another compelling reason to choose Ireland is the opportunity to stay back and work after graduation. After the completion of your program, if you start working there, and your job role falls in the Critical Skills Occupations List of the Ireland government, you can apply for permanent residency after just two years.</p>
-            <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center '>
+            <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center mt-6 '>
                 Education Loan to Study in Ireland: <span className='text-gradient'> Eligibility for an Indian Student  </span>
             </h2>
 

@@ -11,7 +11,7 @@ const WhyStudy = () => {
 
             <p className='md:text-sm text-xs font-light '>The popularity of France is growing as an education destination among international students from all around the world. As of last year, a total number of 10,000 Indian students had enrolled in France. French authorities are welcoming more and are targeting 30,000 Indian students by 2027. </p>
             <p className='md:text-sm text-xs font-light '>International students have access to world-class universities and institutions and get global recognition once they graduate. A comparatively lower tuition and living expenses attract students from all around the world. The innumerable opportunities in France might just change your life!</p>
-            <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center '>
+            <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center lg:mt-6 md:mt-3 '>
                 Loan Eligibility Criteria    <span className='text-gradient'> for Studying in France  </span>
             </h2>
 

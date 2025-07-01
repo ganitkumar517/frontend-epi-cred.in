@@ -13,7 +13,7 @@ import { navContent } from '../../constants/navConstant';
 import DrawerContent from './DrawerContent';
 import { useRouter } from 'next/navigation';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
-
+import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 interface NavProps {
   children: ReactNode;
 }
@@ -97,7 +97,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
       {menuItem.subItems.map((subItem: any, subIndex: number) => {
         // For Contact and Dashboard, use <a> with appropriate href
         if (menuItem.name === "Contact") {
-          let href = "#";
+          let href = subItem.href;
           if (subIndex === 0) {
             href = "https://wa.me/918968839609?text=Hello%20Epicred%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services.";
           } else if (subIndex === 1) {
@@ -127,7 +127,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                 className="hover:bg-[#EDF3FD] rounded-[4px]  cursor-pointer flex items-center gap-4"
                 onClick={() => handleDashboardToggle(subItem.name)}
               >
-                <a href="https://agent.epicred.in/" target="_blank" rel="noopener noreferrer" className="flex items-center py-2 px-4 gap-4 w-full h-full">
+                <a href={subItem.href || "https://agent.epicred.in/"} target="_blank" rel="noopener noreferrer" className="flex items-center py-2 px-4 gap-4 w-full h-full">
                   <Image src={subItem.icon} alt="icon" width={16} height={16} />
                   <Typography sx={{ fontWeight: 'bold', color: "#111B29" }} className="!font-sarabun">
                     {subItem.name}
@@ -160,7 +160,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
               className="hover:bg-[#EDF3FD] rounded-[4px] cursor-pointer flex items-center gap-4"
               onClick={() => handleOnClickToggle(subItem.name)}
             >
-              <a href={getRouteHref(subItem.name)} className="flex items-center py-2 px-4 gap-4 w-full h-full">
+              <a href={subItem.href} className="flex items-center py-2 px-4 gap-4 w-full h-full">
                 <Image src={subItem.icon} alt="icon" width={16} height={16} />
                 <Typography sx={{ fontWeight: 'bold', color: "#111B29" }} className="!font-sarabun">
                   {subItem.name}
@@ -172,6 +172,60 @@ const Nav: React.FC<NavProps> = ({ children }) => {
       })}
     </ul>
   );
+
+
+  const countryPopperContent = (menuItem: any) => {
+    // menuItem is expected to be the "Country" navContent item with categories as described
+    const categories = menuItem.categories || [];
+    const [selectedIndex, setSelectedIndex] = React.useState(0);
+
+    // Defensive: if no categories, render nothing
+    if (!categories.length) return null;
+
+    const selectedCategory = categories[selectedIndex];
+
+    return (
+      <div className="flex w-[520px] min-h-[220px] py-4">
+        <div className="w-1/2">
+          <ul>
+            {categories.map((cat: any, idx: number) => (
+              <li
+                key={cat.name}
+                className={`px-4 py-3 flex justify-between items-center cursor-pointer rounded-s-md text-sm ${idx === selectedIndex
+                  ? 'bg-[#4479CE26] font-bold '
+                  : 'text-[#111B29] hover:bg-[#EDF3FD] '
+                  }`}
+                onMouseEnter={() => setSelectedIndex(idx)}
+                style={{ transition: 'background 0.2s' }}
+              >
+                <div className='flex items-center gap-2'>
+                  <Image src={cat.icon} alt="icon" width={16} height={16} />
+                  {cat.name}
+                </div>
+                <ArrowForwardIosIcon className='text-sm' />
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="w-2/3 p-4 flex flex-col justify-start bg-[#4479CE26]">
+          <ul className='flex flex-col gap-5'>
+            {selectedCategory.subItems.map((sub: any) => (
+              <li key={sub.name} className="mb-2 last:mb-0">
+                <a
+                  href={sub.href}
+                  className="flex items-center gap-3 text-[#111B29] hover:text-[#4479ce] hover:underline font-medium text-sm"
+                >
+                  <Image src={sub.icon} alt="icon" width={16} height={16} />
+                  {sub.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    );
+  };
+
 
   return (
     <div>
@@ -244,6 +298,8 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                         >
                           {menuItem.name === 'Resources' || menuItem.name === 'Contact' || menuItem.name === 'Dashboard' ? (
                             popperContent(menuItem)
+                          ) : menuItem.name === 'Country' ? (
+                            countryPopperContent(menuItem)
                           ) : (
                             <ul
                               className={`grid gap-x-6 overflow-auto justify-center list-none p-6 max-h-[500px] overflow-y-auto ${menuItem.name === 'Loans' ? 'grid-cols-2' : 'grid-cols-3'
@@ -267,13 +323,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                                           onClick={() => handleOnClickToggle(subItem.name)}
                                         >
                                           <a
-                                            href={
-                                              menuItem.name === 'Loans'
-                                                ? category.name === 'OUR LENDING PARTNERS'
-                                                  ? `/education-loan/${subItem.name.split(" ").join("-").toLowerCase()}`
-                                                  : `/abroad-education-loan/${subItem.name.split(" ").join("-").toLowerCase()}`
-                                                : getRouteHref(subItem.name)
-                                            }
+                                            href={subItem.href}
                                             className="flex items-center py-2 px-4 gap-4 w-full h-full"
                                           >
                                             <Image src={subItem.icon} alt="icon" width={16} height={16} />
@@ -297,11 +347,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                                     onClick={() => handleOnClickToggle(subItem.name)}
                                   >
                                     <a
-                                      href={
-                                        menuItem.name === 'Our Services'
-                                          ? getRouteHref(subItem.name)
-                                          : getRouteHref(subItem.name)
-                                      }
+                                      href={subItem.href}
                                       className="flex items-center py-2 px-2 pl-10 gap-3 w-full h-full"
                                     >
                                       <Image src={subItem.icon} alt="icon" width={16} height={16} />
@@ -365,9 +411,9 @@ const Nav: React.FC<NavProps> = ({ children }) => {
         <div className="progressBar">
           <ProgressBar height="2" bgcolor="#2196f3" duration="0.2" />
         </div>
-      </header>
+      </header >
       <div className="mb-10">{children}</div>
-    </div>
+    </div >
   );
 };
 

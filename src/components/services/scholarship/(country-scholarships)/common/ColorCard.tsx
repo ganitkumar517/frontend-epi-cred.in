@@ -60,9 +60,8 @@ const ColorCard = ({ data }: { data: any }) => {
     ));
 
     return (
-        <div className='flex flex-col justify-center items-center pt-12 px-4'>
-            <h2 className='md:text-xl lg:text-2xl text-base text-[#3A3A3A] py-4 font-bold text-center'>How to Apply For<span className='text-gradient'> Forex Card</span> </h2>
-            <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-12 py-6'>
+        <div className='flex flex-col justify-center items-center px-4'>
+            <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-12 '>
                 {cardData.map((card, index) => (
                     <div
                         key={index}

@@ -10,9 +10,10 @@ interface TabItem {
 interface ContainerTabsProps {
     tabs: TabItem[];
     defaultIndex?: number;
+    height?: number;
 }
 
-const ContainerTabs: React.FC<ContainerTabsProps> = ({ tabs, defaultIndex = 0 }) => {
+const ContainerTabs: React.FC<ContainerTabsProps> = ({ tabs, defaultIndex = 0, height = 400 }) => {
     const [value, setValue] = useState(defaultIndex);
     const [readMore, setReadMore] = useState(false);
     const sectionRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -63,7 +64,7 @@ const ContainerTabs: React.FC<ContainerTabsProps> = ({ tabs, defaultIndex = 0 })
         <div className='!rounded-xl px-0 md:px-4 lg:px-20 my-16 overflow-hidden'>
             <Box
                 sx={{
-                    height: readMore ? 'auto' : '400px',
+                    height: readMore ? 'auto' : `${height}px`,
                     overflowY: 'auto',
                     display: 'flex',
                     flexDirection: 'column',

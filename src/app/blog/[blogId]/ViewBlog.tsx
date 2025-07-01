@@ -237,7 +237,9 @@ const ViewBlog = () => {
         "author": {
             "@type": "Person",
             "name": blog.overviewWriter?.name || blog.userName || "EpiCred Author",
-            "url": blog.overviewWriter?.linkedInUrl || "https://epicred.in/about-us"
+            "url": blog.overviewWriter?.slug
+                ? `https://epicred.in/writer-page/${blog.overviewWriter.slug}`
+                : "https://epicred.in/about-us"
         },
         "publisher": {
             "@type": "Organization",
@@ -344,46 +346,69 @@ const ViewBlog = () => {
                                         <ContentCopy width={24} height={24} className='cursor-pointer' onClick={handleCopyClick} />
                                     </div>
                                     <p className=" text-xl mb-6">TABLE OF CONTENT</p>
-                                    <div className='h-[70vh] pr-2 overflow-auto toc-scroll-container'>
-                                        {headings
-                                            .filter((heading) => heading.tag !== 'H5' && heading.tag !== 'H6')
-                                            .map((heading, index, arr) => {
-                                                const h3h4Headings = arr.filter((h) => h.tag === 'H3' || h.tag === 'H4');
-                                                const firstH3H4Id = h3h4Headings[0]?.id;
-                                                const lastH3H4Id = h3h4Headings[h3h4Headings.length - 1]?.id;
+                                    <div className='h-[70vh] pr-2 overflow-auto toc-scroll-container flex flex-col gap-8'>
+                                        {(() => {
+                                            // New grouping logic: every H2 is its own group, and all non-H2s between H2s are their own group
+                                            const filteredHeadings = headings.filter(
+                                                (heading) => heading.tag !== 'H5' && heading.tag !== 'H6'
+                                            );
+                                            const groups: Array<Array<typeof headings[0]>> = [];
+                                            let currentGroup: Array<typeof headings[0]> = [];
 
-                                                const isFirst = heading.id === firstH3H4Id;
-                                                const isLast = heading.id === lastH3H4Id;
-                                                console.log(isFirst, isLast, firstH3H4Id, lastH3H4Id, 'this is ids')
-                                                return (
-                                                    <div
-                                                        key={heading.id}
-                                                        className={`relative pl-3 toc-item-${heading.id} ${activeHeading === heading.id ? 'before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-[linear-gradient(180deg,_#da00ff,_#4479ce)]' : ''
-                                                            } ${heading.tag === 'H3' ? '!-my-2' : heading.tag === 'H4' ? '!-my-2' : '!my-6'
-                                                            }  ${heading.isFirstInGroup ? '!mt-[8px]' : ''
-                                                            } ${heading.isLastInGroup ? '!mb-[8px]' : ''}`}
-                                                    >
-                                                        <p
-                                                            onClick={() => {
-                                                                const el = document.getElementById(heading.id);
-                                                                if (el) {
-                                                                    const yOffset = -90;
-                                                                    const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
-                                                                    window.scrollTo({ top: y, behavior: 'smooth' });
-                                                                    history.pushState(null, '', `#${heading.id}`);
-                                                                }
-                                                            }}
-                                                            className={`text-xs block cursor-pointer hover:underline
+                                            filteredHeadings.forEach((heading, idx) => {
+                                                if (heading.tag === 'H2') {
+                                                    // If there is a current group, push it before starting new H2 group
+                                                    if (currentGroup.length > 0) {
+                                                        groups.push(currentGroup);
+                                                        currentGroup = [];
+                                                    }
+                                                    // H2 is always a single-item group
+                                                    groups.push([heading]);
+                                                } else {
+                                                    currentGroup.push(heading);
+                                                }
+                                            });
+                                            // Push any trailing non-H2 group
+                                            if (currentGroup.length > 0) {
+                                                groups.push(currentGroup);
+                                            }
+
+                                            // Find all H2s for first/other logic
+                                            const h2Headings = filteredHeadings.filter((h) => h.tag === 'H2');
+                                            const firstH2Id = h2Headings[0]?.id;
+
+                                            return groups.map((group, groupIdx) => (
+                                                <div className=' flex flex-col gap-3' key={group.map(h => h.id).join('-group')}>
+                                                    {group.map((heading, idx) => {
+                                                        return (
+                                                            <div
+                                                                key={heading.id}
+                                                                className={`relative pl-3 toc-item-${heading.id} `}
+                                                            >
+                                                                <p
+                                                                    onClick={() => {
+                                                                        const el = document.getElementById(heading.id);
+                                                                        if (el) {
+                                                                            const yOffset = -90;
+                                                                            const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
+                                                                            window.scrollTo({ top: y, behavior: 'smooth' });
+                                                                            history.pushState(null, '', `#${heading.id}`);
+                                                                        }
+                                                                    }}
+                                                                    className={`text-xs !m-0 block cursor-pointer hover:underline
             ${heading.tag === 'H2' ? 'text-black' : ''} 
             ${heading.tag === 'H3' ? 'text-[#02345D]' : ''} 
             ${heading.tag === 'H4' ? 'text-[#9100AA]' : ''} 
             ${activeHeading === heading.id ? 'font-bold' : 'font-normal'}`}
-                                                        >
-                                                            {heading.text}
-                                                        </p>
-                                                    </div>
-                                                )
-                                            })}
+                                                                >
+                                                                    {heading.text}
+                                                                </p>
+                                                            </div>
+                                                        );
+                                                    })}
+                                                </div>
+                                            ));
+                                        })()}
                                     </div>
 
                                 </div>
@@ -436,7 +461,22 @@ const ViewBlog = () => {
                                         <FormControl fullWidth>
                                             <Select
                                                 value={activeHeading}
-                                                onChange={handleSelectChange}
+                                                onChange={(event) => {
+                                                    // Fix: event.target.value may be number or string
+                                                    const selectedId = (event.target as HTMLInputElement).value;
+                                                    setActiveHeading(selectedId);
+                                                    setTimeout(() => {
+                                                        const element = document.getElementById(selectedId);
+                                                        if (element) {
+                                                            const offset = 130; // Adjust based on nav height
+                                                            const elementPosition = element.getBoundingClientRect().top + window.scrollY;
+                                                            window.scrollTo({
+                                                                top: elementPosition - offset,
+                                                                behavior: 'smooth',
+                                                            });
+                                                        }
+                                                    }, 0);
+                                                }}
                                                 displayEmpty
                                                 IconComponent={KeyboardArrowDownIcon}
                                                 className="px-4"
@@ -453,7 +493,6 @@ const ViewBlog = () => {
                                                         wordBreak: 'break-word',
                                                     },
                                                     '& .MuiSelect-icon': { right: '16px' },
-
                                                 }}
                                                 MenuProps={{
                                                     PaperProps: {
@@ -472,49 +511,43 @@ const ViewBlog = () => {
                                                 <MenuItem value="" className="text-xs" disabled>
                                                     Table of Contents
                                                 </MenuItem>
-
+                                                {/* Group headings by H2, each group starts with H2 and includes following H3/H4 until next H2 */}
                                                 {headings
                                                     .filter((heading) => heading.tag !== 'H5' && heading.tag !== 'H6')
-                                                    .map((heading, index, arr) => {
-                                                        const h3h4Headings = arr.filter((h) => h.tag === 'H3' || h.tag === 'H4');
-                                                        const firstH3H4Id = h3h4Headings[0]?.id;
-                                                        const lastH3H4Id = h3h4Headings[h3h4Headings.length - 1]?.id;
-
-                                                        const isFirst = heading.id === firstH3H4Id;
-                                                        const isLast = heading.id === lastH3H4Id;
-                                                        console.log(isFirst, isLast, firstH3H4Id, lastH3H4Id, 'this is ids')
-                                                        return (
+                                                    .reduce<JSX.Element[]>((acc, heading, idx, arr) => {
+                                                        // Find if this heading is the start of a new group (H2)
+                                                        const isFirst = idx === 0 || arr[idx - 1].tag === 'H2' && heading.tag !== 'H2';
+                                                        // Find if this heading is H2 (start of group)
+                                                        const isH2 = heading.tag === 'H2';
+                                                        // Find if this heading is the first in its group (H2 or first after H2)
+                                                        let gapClass = '';
+                                                        if (isH2) {
+                                                            gapClass = 'py-4';
+                                                        } else if (!isH2 && idx !== 0 && arr[idx - 1].tag !== 'H2') {
+                                                            gapClass = 'py-1.5';
+                                                        }
+                                                        acc.push(
                                                             <MenuItem
                                                                 key={heading.id}
                                                                 value={heading.id}
                                                                 disableGutters
-                                                                className={`relative !pl-3 !pr-2 ${heading.tag === 'H3' ? '!min-h-0' : heading.tag === 'H4' ? '!min-h-0' : ''
-                                                                    } text-xs ${heading.isFirstInGroup ? '!mt-[4px]' : ''
-                                                                    } ${heading.isLastInGroup ? '!mb-[4px]' : ''}`}
+                                                                className={`relative !pl-3 !pr-2 min-h-0 text-xs ${gapClass} ${heading.isFirstInGroup ? 'pt-2' : heading.isLastInGroup ? 'pb-2' : ''}`}
                                                             >
-                                                                {activeHeading === heading.id && (
-                                                                    <span
-                                                                        className="absolute left-0 top-0 bottom-0 w-1 ml-2.5 my-2"
-                                                                        style={{
-                                                                            background: 'linear-gradient(180deg, #da00ff, #4479ce)',
-                                                                        }}
-                                                                    />
-                                                                )}
                                                                 <span
-                                                                    className={` truncate block w-full
-            ml-2
-            ${heading.tag === 'H2' ? 'text-black' : ''}
-            ${heading.tag === 'H3' ? 'text-[#02345D]' : ''}
-            ${heading.tag === 'H4' ? 'text-[#9100AA]' : ''}
-            ${activeHeading === heading.id ? 'font-bold' : 'font-normal'}
-          `}
+                                                                    className={`truncate block w-full ml-2
+                                                                        ${heading.tag === 'H2' ? 'text-black' : ''}
+                                                                        ${heading.tag === 'H3' ? 'text-[#02345D]' : ''}
+                                                                        ${heading.tag === 'H4' ? 'text-[#9100AA]' : ''}
+                                                                        ${activeHeading === heading.id ? 'font-bold' : 'font-normal'}
+                                                                    `}
                                                                 >
                                                                     {heading.text}
                                                                 </span>
                                                             </MenuItem>
                                                         );
-                                                    })}
-
+                                                        return acc;
+                                                    }, [])
+                                                }
                                             </Select>
                                         </FormControl>
                                     </div>

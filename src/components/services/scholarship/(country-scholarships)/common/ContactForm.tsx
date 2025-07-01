@@ -75,8 +75,10 @@ const ContactForm = ({
     }, [open]);
 
     useEffect(() => {
-        setOpen(true); // Always show by default
-    }, []);
+        setOpen(isShow || false);
+    }, [isShow]);
+
+
 
     useEffect(() => {
         let timer: NodeJS.Timeout;
@@ -267,24 +269,23 @@ const ContactForm = ({
                         </div>
                     ) : (
                         <form onSubmit={formikPersonal.handleSubmit}>
-                            {!mobileVerified ? (
-                                <div
-                                    className="flex flex-col sm:flex-row lg:bg-[#02347D] items-start justify-center md:px-6 p-0 md:py-4 lg:py-8"
-                                    style={{
-                                        backgroundImage: "url('https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/HomePage/q8ccsxkaixleuysefc8i')",
-                                        backgroundSize: "cover",
-                                    }}
-                                >
-                                    <div className='absolute md:right-2 lg:right-4 right-1 top-1 md:top-2' onClick={() => handleClose(false)}>
-                                        <CloseIcon className='text-black md:text-white cursor-pointer hover:scale-125' />
-                                    </div>
-                                    <div className='lg:px-8 hidden md:block text-start'>
-                                        <Image src='/icons/white-logo.svg' alt='EpiCred Logo' width={217} height={64} />
-                                        <div className='text-white text-lg sm:text ary-3xl font-semibold py-4 sm:py-8'>Your Study Dreams Start Here!</div>
-                                        <p className='text-white text-xs sm:text-lg text-justify py-2 sm:py-4'>Fill in your details and take the first step toward securing your education loan with EpiCred.</p>
-                                        <p className='text-white text-xs sm:text-lg text-justify py-4 sm:pt-44'>Let's make it happen—together!</p>
-                                    </div>
-                                    <div className="bg-[#F5F6F7] p-6 px-4 md:rounded-lg shadow-lg w-full lg:w-[600px] md:scale-95">
+
+                            <div
+                                className="flex flex-col sm:flex-row lg:bg-[#02347D] items-start justify-between md:px-6 p-0 md:py-4 lg:py-8"
+                                style={{
+                                    backgroundImage: "url('https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/HomePage/q8ccsxkaixleuysefc8i')",
+                                    backgroundSize: "cover",
+                                }}
+                            >
+
+                                <div className='lg:px-8 hidden md:block text-start'>
+                                    <Image src='/icons/white-logo.svg' alt='EpiCred Logo' width={217} height={64} />
+                                    <div className='text-white text-lg sm:text ary-3xl font-semibold py-4 sm:py-8'>Your Study Dreams Start Here!</div>
+                                    <p className='text-white text-xs sm:text-lg text-justify py-2 sm:py-4 max-w-[600px]'>Fill in your details and take the first step toward securing your education loan with EpiCred.</p>
+                                    <p className='text-white text-xs sm:text-lg text-justify py-4 sm:pt-44'>Let's make it happen—together!</p>
+                                </div>
+                                {!mobileVerified ? (
+                                    <div className="bg-[#F5F6F7] p-6 px-4 md:rounded-lg shadow-lg w-full lg:w-[400px] md:scale-95">
                                         <div className="text-2xl font-bold mb-4">Fill your details to apply</div>
                                         <div className="mb-2">
                                             <label htmlFor="prize" className="block text-sm font-medium text-gray-700 mb-1">
@@ -390,33 +391,33 @@ const ContactForm = ({
                                             </button>
                                         </div>
                                     </div>
-                                </div>
-                            ) : (
-                                <div className='p-4 sm:p-6 w-full flex flex-col gap-6'>
-                                    <div className='absolute right-2 top-2 border rounded-lg' onClick={() => handleClose(false)}>
-                                        <CloseIcon className='text-black cursor-pointer hover:scale-125' />
-                                    </div>
-                                    <div className='flex flex-col gap-2'>
-                                        <p className='text-xl md:text-3xl text-[#525252]'>Verify your mobile number</p>
-                                        <div className='text-xs md:text-base'>
-                                            Enter the OTP sent to <span className='text-[#4479CE]'>{formikPersonal.values.phoneNumber}</span>
+                                ) : (
+                                    <div className='p-4 sm:p-6 w-full max-w-[500px] flex flex-col gap-6 bg-[#F5F6F7] rounded-lg my-auto'>
+                                        <div className='absolute right-2 top-2 border rounded-lg' onClick={() => handleClose(false)}>
+                                            <CloseIcon className='text-black cursor-pointer hover:scale-125' />
+                                        </div>
+                                        <div className='flex flex-col gap-2'>
+                                            <p className='text-xl md:text-3xl text-[#525252]'>Verify your mobile number</p>
+                                            <div className='text-xs md:text-base'>
+                                                Enter the OTP sent to <span className='text-[#4479CE]'>{formikPersonal.values.phoneNumber}</span>
+                                            </div>
+                                        </div>
+                                        <div className='mx-auto'>
+                                            <OTP separator={<span>-</span>} value={otp} onChange={setOtp} length={4} />
+                                        </div>
+                                        <button
+                                            type="submit"
+                                            disabled={otp.length !== 4}
+                                            className={`font-bold text-white py-2 w-full rounded-lg ${otp.length !== 4 ? 'bg-slate-400' : 'bg-custom-effect'}`}
+                                        >
+                                            Verify
+                                        </button>
+                                        <div className='text-center text-xs md:text-base'>
+                                            {otpTimer > 0 ? `Resend OTP in (${otpTimer} sec)` : <button className='underline text-blue-600' type='button' onClick={() => resendOtp(formikPersonal.values.phoneNumber)}>Resend OTP</button>}
                                         </div>
                                     </div>
-                                    <div className='mx-auto'>
-                                        <OTP separator={<span>-</span>} value={otp} onChange={setOtp} length={4} />
-                                    </div>
-                                    <button
-                                        type="submit"
-                                        disabled={otp.length !== 4}
-                                        className={`font-bold text-white py-2 w-full rounded-lg ${otp.length !== 4 ? 'bg-slate-400' : 'bg-custom-effect'}`}
-                                    >
-                                        Verify
-                                    </button>
-                                    <div className='text-center text-xs md:text-base'>
-                                        {otpTimer > 0 ? `Resend OTP in (${otpTimer} sec)` : <button className='underline text-blue-600' type='button' onClick={() => resendOtp(formikPersonal.values.phoneNumber)}>Resend OTP</button>}
-                                    </div>
-                                </div>
-                            )}
+                                )}
+                            </div>
                         </form>
                     )}
                 </>

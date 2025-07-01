@@ -10,6 +10,7 @@ import PublicIcon from '@mui/icons-material/Public';
 import SchoolIcon from '@mui/icons-material/School';
 import MilitaryTechIcon from '@mui/icons-material/MilitaryTech';
 import AccountBalanceIcon from '@mui/icons-material/AccountBalance';
+
 interface ScholarshipCardProps {
   selectedFilters: any;
   onFilterRemove: (title: string, filter: string) => void;
@@ -17,7 +18,45 @@ interface ScholarshipCardProps {
   isLoading: boolean;
 }
 
-
+// Country to flag mapping
+const countryFlagMap: { [key: string]: { url: string; alt: string } } = {
+  "Global": {
+    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Font_Awesome_5_solid_globe.svg/32px-Font_Awesome_5_solid_globe.svg.png",
+    alt: "Global Flag"
+  },
+  "USA": {
+    url: "https://flagcdn.com/w20/us.png",
+    alt: "USA Flag"
+  },
+  "Canada": {
+    url: "https://flagcdn.com/w20/ca.png",
+    alt: "Canada Flag"
+  },
+  "Australia": {
+    url: "https://flagcdn.com/w20/au.png",
+    alt: "Australia Flag"
+  },
+  "Germany": {
+    url: "https://flagcdn.com/w20/de.png",
+    alt: "Germany Flag"
+  },
+  "UK": {
+    url: "https://flagcdn.com/w20/gb.png",
+    alt: "UK Flag"
+  },
+  "New Zealand": {
+    url: "https://flagcdn.com/w20/nz.png",
+    alt: "New Zealand Flag"
+  },
+  "Ireland": {
+    url: "https://flagcdn.com/w20/ie.png",
+    alt: "Ireland Flag"
+  },
+  "France": {
+    url: "https://flagcdn.com/w20/fr.png",
+    alt: "France Flag"
+  }
+};
 
 const ScholarshipCard: React.FC<ScholarshipCardProps> = ({
   selectedFilters,
@@ -30,18 +69,15 @@ const ScholarshipCard: React.FC<ScholarshipCardProps> = ({
   const [convertedScholarships, setConvertedScholarships] = useState<any[]>([]);
   const [fetchConversion] = useLazyConvertCurrencyQuery();
 
-
   useEffect(() => {
     const convertCurrencies = async () => {
       const updatedScholarships = await Promise.all(
         scholarships.map(async (scholarship) => {
           const { TuitionFeesCoverage, TuitionFeesCurrencyCode } = scholarship;
 
-
           if (!TuitionFeesCurrencyCode || TuitionFeesCoverage.includes("%")) {
             return { ...scholarship, convertedAmount: TuitionFeesCoverage };
           }
-
 
           const amountMatch = TuitionFeesCoverage.match(/(\d[\d,]*)/);
           const amount = amountMatch ? parseInt(amountMatch[0].replace(/,/g, ""), 10) : 0;
@@ -69,7 +105,6 @@ const ScholarshipCard: React.FC<ScholarshipCardProps> = ({
     convertCurrencies();
   }, [scholarships, fetchConversion]);
 
-
   const pageCount = Math.ceil(scholarships.length / scholarshipsPerPage);
 
   const displayedScholarships = scholarships.slice(
@@ -84,15 +119,12 @@ const ScholarshipCard: React.FC<ScholarshipCardProps> = ({
     return new Intl.NumberFormat("en-IN").format(roundedAmount);
   };
 
-
   const handleViewDetails = (title: string) => {
     const universitySlug = title.toLowerCase().replace(/ /g, "-");
     if (typeof window !== "undefined") {
       window.location.href = `/scholarships/${universitySlug}`;
     }
   };
-
-
 
   const handlePageChange = (
     event: React.ChangeEvent<unknown>,
@@ -103,6 +135,19 @@ const ScholarshipCard: React.FC<ScholarshipCardProps> = ({
       top: 0,
       behavior: "smooth",
     });
+  };
+
+  // Helper to get flag info for a country
+  const getFlagForCountry = (country: string) => {
+    // Try to match ignoring case and whitespace
+    const normalized = country.trim().toLowerCase();
+    for (const key of Object.keys(countryFlagMap)) {
+      if (key.toLowerCase() === normalized) {
+        return countryFlagMap[key];
+      }
+    }
+    // fallback: show globe for unknown
+    return countryFlagMap["Global"];
   };
 
   return (
@@ -172,14 +217,27 @@ const ScholarshipCard: React.FC<ScholarshipCardProps> = ({
                     <div className="flex items-center text-[#4479CE]">
                       <PublicIcon className='w-4 h-4' />
                       <span className="text-[#3A3A3AB2] text-xs px-2">{scholarship.country}</span>
-                      <img src="https://flagcdn.com/w20/us.png" alt="USA Flag" className="ml-1 w-4 h-3" />
+                      {/* Country flag logic */}
+                      {(() => {
+                        const flag = getFlagForCountry(scholarship.country || "");
+                        return (
+                          scholarship.country === "Global" ? (
+                            <></>) : (
+                            <img
+                              src={flag.url}
+                              alt={flag.alt}
+                              className="ml-1 w-4 h-3"
+                              style={{ objectFit: "cover" }}
+                            />
+                          )
+                        );
+                      })()}
                     </div>
-                    <div className="flex items-center text-[#4479CE]">
+                    {/* <div className="flex items-center text-[#4479CE]">
                       <SchoolIcon className='w-4 h-4' />
                       <span className="text-[#3A3A3AB2] text-xs px-2">{scholarship.courseLevel}</span>
-                    </div>
+                    </div> */}
                   </div>
-
                 </div>
                 <div className="pt-7 w-full">
                   <button

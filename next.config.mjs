@@ -314,8 +314,19 @@ const nextConfig = {
         permanent: true
       },
       {
+        source: "/abroad-education-loan/us-student-loans",
+        destination: "/abroad-education-loan/us-student-loan",
+        permanent: true
+      },
+
+      {
         source: "/country-page/student-loan-uk",
         destination: "/abroad-education-loan/student-loan-uk",
+        permanent: true
+      },
+      {
+        source: "/abroad-education-loan/student-loan-uk",
+        destination: "/abroad-education-loan/uk-education-loan",
         permanent: true
       },
       {
@@ -324,8 +335,18 @@ const nextConfig = {
         permanent: true
       },
       {
+        source: "/abroad-education-loan/student-loan-germany",
+        destination: "/abroad-education-loan/germany-education-loan",
+        permanent: true
+      },
+      {
         source: "/country-page/student-loan-australia",
         destination: "/abroad-education-loan/student-loan-australia",
+        permanent: true
+      },
+      {
+        source: "/abroad-education-loan/student-loan-australia",
+        destination: "/abroad-education-loan/australia-education-loan",
         permanent: true
       },
       {
@@ -334,8 +355,18 @@ const nextConfig = {
         permanent: true
       },
       {
+        source: "/abroad-education-loan/student-loan-france",
+        destination: "/abroad-education-loan/france-education-loan",
+        permanent: true
+      },
+      {
         source: "/country-page/education-loan-for-ireland",
         destination: "/abroad-education-loan/education-loan-for-ireland",
+        permanent: true
+      },
+      {
+        source: "/abroad-education-loan/education-loan-for-ireland",
+        destination: "/abroad-education-loan/ireland-education-loan",
         permanent: true
       },
       {
@@ -344,8 +375,18 @@ const nextConfig = {
         permanent: true
       },
       {
+        source: "/abroad-education-loan/student-loan-canada",
+        destination: "/abroad-education-loan/canada-education-loan",
+        permanent: true
+      },
+      {
         source: "/country-page/education-loan-new-zealand",
         destination: "/abroad-education-loan/education-loan-new-zealand",
+        permanent: true
+      },
+      {
+        destination: "/abroad-education-loan/education-loan-new-zealand",
+        destination: "/abroad-education-loan/new-zealand-education-loan",
         permanent: true
       },
       {

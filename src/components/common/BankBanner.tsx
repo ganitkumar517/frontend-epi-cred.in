@@ -81,12 +81,12 @@ const BankBanner = ({
             <span className="text-[#02347D]">{title}</span>
           </div>
 
-          <p
+          <h1
             className="xl:text-4xl lg:text-3xl md:text-2xl text-xl font-bold text-nowrap z-20  "
             style={{ color: textColor }}
           >
             {title}
-          </p>
+          </h1>
           <p
             className="xl:text-xl  md:text-base  text-xs  mxs:text-sm z-20"
             style={{ color: descriptionColor }}

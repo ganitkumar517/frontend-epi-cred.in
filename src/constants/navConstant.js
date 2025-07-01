@@ -104,14 +104,14 @@ export const navContent = [
             {
                 "name": "TOP DREAM DESTINATION",
                 "subItems": [
-                    { "name": "US Student Loans", "icon": "/vectors/trending-icon.svg" },
-                    { "name": "Student Loan UK", "icon": "/vectors/trending-icon.svg" },
-                    { "name": "Student Loan Germany", "icon": "/vectors/trending-icon.svg" },
-                    { "name": "Student Loan Australia", "icon": "/vectors/trending-icon.svg" },
-                    { "name": "Student Loan France", "icon": "/vectors/trending-icon.svg" },
-                    { "name": "Education Loan for Ireland", "icon": "/vectors/trending-icon.svg" },
-                    { "name": "Student Loan Canada", "icon": "/vectors/trending-icon.svg" },
-                    { "name": "Education Loan New Zealand", "icon": "/vectors/trending-icon.svg" }
+                    { "name": "US Student Loan", "icon": "/vectors/trending-icon.svg" },
+                    { "name": "UK Education Loan", "icon": "/vectors/trending-icon.svg" },
+                    { "name": "Germany Education Loan", "icon": "/vectors/trending-icon.svg" },
+                    { "name": "France Education Loan", "icon": "/vectors/trending-icon.svg" },
+                    { "name": "Ireland Education Loan", "icon": "/vectors/trending-icon.svg" },
+                    { "name": "Australia Education Loan", "icon": "/vectors/trending-icon.svg" },
+                    { "name": "New-Zealand Education Loan", "icon": "/vectors/trending-icon.svg" },
+                    { "name": "Canada Education Loan", "icon": "/vectors/trending-icon.svg" }
                 ]
             },
             // {

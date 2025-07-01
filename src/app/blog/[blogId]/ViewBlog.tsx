@@ -237,7 +237,9 @@ const ViewBlog = () => {
         "author": {
             "@type": "Person",
             "name": blog.overviewWriter?.name || blog.userName || "EpiCred Author",
-            "url": blog.overviewWriter?.linkedInUrl || "https://epicred.in/about-us"
+            "url": blog.overviewWriter?.slug
+                ? `https://epicred.in/writer-page/${blog.overviewWriter.slug}`
+                : "https://epicred.in/about-us"
         },
         "publisher": {
             "@type": "Organization",

@@ -13,9 +13,9 @@ export default function Tips() {
                 <PointWithCheck description={"In the case of a need-based scholarship, try to show your financial hardships and emphasize how this scholarship will reduce the burden."} />
                 <PointWithCheck description={"Avoid misrepresentation, as it can lead to disqualification. They like honesty and if they find that the information given by you was false, you will outrightly be rejected "} />
             </div>
-            <ContactForm isShow={false} onClose={function (formSubmitted: boolean): void {
+            <ContactForm isShow={true} onClose={function (formSubmitted: boolean): void {
                 throw new Error('Function not implemented.')
-            }} prize={undefined} leadBySource={''} country={''} onClickName={''} />
+            }} prize={'Scholarship Canada'} leadBySource={''} country={''} onClickName={''} />
         </div>
     )
 }

@@ -3,7 +3,8 @@ import { TextField, MenuItem, Select, FormControl, InputLabel, ListItemText } fr
 import Checkbox from '@mui/material/Checkbox';
 import Slider from '@mui/material/Slider';
 import { useRouter } from 'next/navigation';
-
+import CloseIcon from '@mui/icons-material/Close';
+import TuneIcon from '@mui/icons-material/Tune';
 interface SideAccordionProps {
   onFilterChange: (title: string, filter: any) => void;
   onClearAll: () => void;
@@ -21,10 +22,10 @@ const SideAccordion: React.FC<SideAccordionProps> = ({
   const [countrySearch, setCountrySearch] = useState<string | null>(null);
   const router = useRouter();
   const accordionData = [
-    { id: '1', title: 'Course Level', content: ["Bachelor's", "Master's", 'Doctoral', 'PG Diploma'] },
-    { id: '2', title: 'Scholarship Type', content: ['Academic Merit', 'Need-based', 'Field-Specific', 'Research and Innovation'] },
-    { id: '3', title: 'Country', isSearchable: true, options: ['Global', 'USA', 'Canada', 'Australia', 'Germany', 'UK', 'New Zealand', 'Ireland', 'France'] },
-    { id: '4', title: 'Scholarship Amount', isSlider: true, rangeAmount: [0, 10000000], rangePercentage: [0, 100] },
+    { id: '1', title: 'Country', isSearchable: true, options: ['Global', 'USA', 'Canada', 'Australia', 'Germany', 'UK', 'New Zealand', 'Ireland', 'France'] },
+    { id: '2', title: 'Course Level', content: ["Bachelor's", "Master's", 'Doctoral', 'PG Diploma'] },
+    { id: '3', title: 'Type', content: ['Academic Merit', 'Need-based', 'Field-Specific', 'Research and Innovation'] },
+    { id: '4', title: 'Amount', isSlider: true, rangeAmount: [], rangePercentage: [] },
     { id: '5', title: 'Deadline', content: ['Before June', 'After June'] },
   ];
 
@@ -62,15 +63,15 @@ const SideAccordion: React.FC<SideAccordionProps> = ({
       <div className='bg-[#E4D4FF99] p-5 rounded-xl px-5'>
         <div className="flex flex-wrap gap-6 justify-center items-center">
           <div className="flex gap-6 py-2">
-            <button className="text-[#3A3A3A] text-xl font-bold">Add Filter</button>
-            <button className="text-blue-600 text-sm font-bold" onClick={clearAll}>
-              Clear All
+            <button className="text-[#3A3A3A] text-xl font-bold flex items-center gap-3"> <TuneIcon /> Filters</button>
+            <button className="bg-white px-3 text-blue-500 py-1 rounded-md text-xs font-bold flex items-center gap-2" onClick={clearAll}>
+              <CloseIcon className='text-sm' /> Clear All
             </button>
           </div>
           {accordionData.map((accordion) => (
             <FormControl key={accordion.id} style={{ minWidth: 180, backgroundColor: '#FFFFFF', borderRadius: '12px', border: 'none' }} className="w-full md:w-auto">
               <InputLabel>{accordion.title}</InputLabel>
-              {accordion.title === 'Scholarship Amount' && (
+              {accordion.title === 'Amount' && (
                 <div>
                   <Select
                     value={activeRange ? [activeRange] : []}
@@ -105,7 +106,7 @@ const SideAccordion: React.FC<SideAccordionProps> = ({
                   ))}
                 </Select>
               )}
-              {accordion.title !== 'Scholarship Amount' && !accordion.isSearchable && (
+              {accordion.title !== 'Amount' && !accordion.isSearchable && (
                 <Select
                   value={selectedFiltersQuery[accordion.title]?.[0] || ''}
                   onChange={(e) => onFilterChange(accordion.title, e.target.value)}
@@ -126,12 +127,17 @@ const SideAccordion: React.FC<SideAccordionProps> = ({
             </FormControl>
           ))}
         </div>
+        {/* Defensive: Only render Sliders if values are arrays and not null/undefined */}
         {activeRange && (
           <div className='mt-4 px-3'>
             {activeRange === 'Amount' && (
               <div className="mt-2 px-3">
                 <Slider
-                  value={selectedFiltersQuery['Scholarship Amount'] || accordionData[3].rangeAmount}
+                  value={
+                    Array.isArray(selectedFiltersQuery['Scholarship Amount']) && selectedFiltersQuery['Scholarship Amount'].length === 2
+                      ? selectedFiltersQuery['Scholarship Amount']
+                      : [0, 10000000]
+                  }
                   onChange={(e, value) =>
                     handleSliderCommit('Scholarship Amount', value as number[], 'Amount')
                   }
@@ -149,7 +155,11 @@ const SideAccordion: React.FC<SideAccordionProps> = ({
             {activeRange === 'Percentage' && (
               <div className="mt-2 px-3">
                 <Slider
-                  value={selectedFiltersQuery['Percentage'] || accordionData[3].rangePercentage}
+                  value={
+                    Array.isArray(selectedFiltersQuery['Percentage']) && selectedFiltersQuery['Percentage'].length === 2
+                      ? selectedFiltersQuery['Percentage']
+                      : [0, 100]
+                  }
                   onChange={(e, value) =>
                     handleSliderCommit('Scholarship Amount', value as number[], 'Percentage')
                   }

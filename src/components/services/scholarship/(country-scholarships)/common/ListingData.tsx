@@ -56,8 +56,8 @@ const ListingData = ({ selectedCountry }: { selectedCountry: string }) => {
         return initialFilters;
     });
     const [sliderValues, setSliderValues] = useState<{ [key: string]: number[] }>({
-        'Scholarship Amount': [0, 10000000],
-        Percentage: [0, 100],
+        'Scholarship Amount': [],
+        Percentage: [],
     });
     const [activeFilter, setActiveFilter] = useState<'Scholarship Amount' | 'Percentage' | null>(null);
     const [convertedScholarships, setConvertedScholarships] = useState<Scholarship[]>(scholarshipData);
@@ -188,8 +188,8 @@ const ListingData = ({ selectedCountry }: { selectedCountry: string }) => {
     const handleClearAllFilters = () => {
         setSelectedFiltersQuery({});
         setSliderValues({
-            'Scholarship Amount': [0, 10000000],
-            Percentage: [0, 100],
+            'Scholarship Amount': [],
+            Percentage: [],
         });
         setActiveFilter(null);
     };

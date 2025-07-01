@@ -66,7 +66,7 @@ export default function page() {
                         typeof window !== 'undefined' ? window.location.href : 'fallback-url'
                     }
                 />
-                <ContainerTabs tabs={tabItems} />
+                <ContainerTabs tabs={tabItems} height={200} />
                 <ListingData selectedCountry={"New Zealand"} />
                 <FaqPage />
                 <div className="px-4 md:px-8 lg:px-20">

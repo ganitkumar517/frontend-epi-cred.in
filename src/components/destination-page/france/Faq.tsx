@@ -27,7 +27,7 @@ const faqProdigy = [
     },
     {
         question: "Can I get a 100% education loan to France?",
-        answer: "Yes! Both public and private sector banks offer 100% education loan coverage depending on your financial status and collateral provided.",
+        answer: <><span className='font-semibold'>Yes!</span> Both public and private sector banks offer 100% education loan coverage depending on your financial status and collateral provided.</>,
     },
     {
         question: "What is the interest rate of education loan to France?",

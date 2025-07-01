@@ -14,7 +14,7 @@ const faqProdigy = [
     {
         question: "Can I apply for an education loan without collateral?",
         answer:
-            "Yes, of course, you can apply for education loan, even if you have no collateral to provide. Many NBFCs and banks provide it, and if you are facing any difficulty in finding collateral free loan at a reasonable interest rate, ask EpiCred for help.",
+            <><span className='font-semibold'>Yes,</span> of course, you can apply for education loan, even if you have no collateral to provide. Many NBFCs and banks provide it, and if you are facing any difficulty in finding collateral free loan at a reasonable interest rate, ask EpiCred for help.</>,
     },
     {
         question: "Which bank is best for education loans for Canada from India?",
@@ -39,7 +39,7 @@ const faqProdigy = [
     {
         question: "Can I get a loan if I have a low CIBIL score?",
         answer:
-            "Yes, but it will be difficult to get. If you have enough assets to give as collateral, in that case, it will be easy. Even some NBFCs will give you a loan without a CIBIL score, but you will need to have a strong academic background.",
+            <><span className='font-semibold'>Yes,</span> but it will be difficult to get. If you have enough assets to give as collateral, in that case, it will be easy. Even some NBFCs will give you a loan without a CIBIL score, but you will need to have a strong academic background.</>,
     },
 
 ];

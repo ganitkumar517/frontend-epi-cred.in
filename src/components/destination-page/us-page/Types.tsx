@@ -92,7 +92,7 @@ const Types = () => {
             </div>
             <div className='flex flex-col justify-center items-center'>
                 <button
-                    onClick={() => router.push('./eduction-loan-eligibility-checker')}
+                    onClick={() => router.push('/education-loan-eligibility-checker')}
                     className="shin bg-custom-effect p-2 w-full lg:w-[600px] md:text-base text-sm rounded-lg text-white font-bold hover:scale-105 transition-custom"
                 >
                     Check Your Education Loan Eligibility

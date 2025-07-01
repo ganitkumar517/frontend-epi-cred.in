@@ -9,12 +9,12 @@ const faqProdigy = [
     {
         question: "Are Blocked Accounts required to study in Germany?",
         answer:
-            "Yes! Blocked Accounts are one of the ways by which you can prove to German authorities that you have enough financial resources to bear your living expenses in Germany.",
+            <><span className='font-semibold'>Yes!</span> Blocked Accounts are one of the ways by which you can prove to German authorities that you have enough financial resources to bear your living expenses in Germany.</>,
     },
     {
         question: "Can I get an education loan to Germany without collateral? ",
         answer:
-            "Yes! You can get an education loan to Germany without any collateral with an unsecured loan. Some private banks and NBFCs offer unsecured loans to students who can not put up any security or collateral.",
+            <><span className='font-semibold'>Yes!</span> You can get an education loan to Germany without any collateral with an unsecured loan. Some private banks and NBFCs offer unsecured loans to students who can not put up any security or collateral.</>,
     },
     {
         question: "Is Germany costly for Indians?",
@@ -29,7 +29,7 @@ const faqProdigy = [
     {
         question: "Can I get a 100% education loan to Germany?",
         answer:
-            "Yes! It is possible to get a 100% education loan for Germany. You need to check with your lender to see the listed expenses they cover with an education loan.",
+            <><span className='font-semibold'>Yes!</span> It is possible to get a 100% education loan for Germany. You need to check with your lender to see the listed expenses they cover with an education loan.</>,
     },
     {
         question: "Is it worth to study in Germany?  ",

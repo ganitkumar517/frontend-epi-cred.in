@@ -9,7 +9,7 @@ const faqProdigy = [
     {
         question: "Can I get a 100% loan to study in New Zealand?",
         answer:
-            "Yes! It is possible to get a 100% loan to study in New Zealand. But for this, you should have a strong academic background, and if you have good work experience, that will add more value. Apart from these factors, what assets you are providing as collateral also matters.",
+            <><span className='font-semibold'>Yes!</span> It is possible to get a 100% loan to study in New Zealand. But for this, you should have a strong academic background, and if you have good work experience, that will add more value. Apart from these factors, what assets you are providing as collateral also matters.</>,
     },
     {
         question: "How much Indian money is required to study in New Zealand?",
@@ -39,7 +39,7 @@ const faqProdigy = [
     {
         question: "Are there tax benefits on education loans for New Zealand?",
         answer:
-            "Yes, under Section 80E of the Income Tax Act, the interest paid on your education loan is eligible for tax deduction for up to 8 years.",
+            <><span className='font-semibold'>Yes,</span> under Section 80E of the Income Tax Act, the interest paid on your education loan is eligible for tax deduction for up to 8 years.</>,
     },
 
 ];

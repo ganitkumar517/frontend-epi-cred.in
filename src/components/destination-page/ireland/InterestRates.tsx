@@ -2,8 +2,21 @@ import Image from 'next/image'
 import React from 'react'
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper } from '@mui/material';
+import { useState } from 'react';
+import ClaimFormDialog from "@/components/trending-page/ClaimFormDialog";
 
-const LoanAmount = () => {
+
+
+const InterestRates = () => {
+    const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+    const handleTalkToExpert = () => {
+        setIsDialogOpen(true);
+    };
+
+    const handleFormClose = () => {
+        setIsDialogOpen(false);
+    };
 
     const publics = [
         {
@@ -201,10 +214,24 @@ const LoanAmount = () => {
                     </Table>
                 </TableContainer>
             </div>
+            <div className='flex flex-col justify-center items-center'>
+                <button onClick={handleTalkToExpert}
+                    className="shin bg-custom-effect p-2 w-full lg:w-[600px] rounded-lg text-white md:text-base mxs:text-sm text-[10px] font-bold hover:scale-105 transition-custom"
+                >
+                    Get the Best Education  Loan for Studying in Ireland
+                </button>
+            </div>
+            <ClaimFormDialog
+                isShow={isDialogOpen}
+                onClose={handleFormClose}
+                prize='Education Loan'
+                onClickName="lenders Education Loan"
+                leadBySource={typeof window !== 'undefined' ? window.location.href : 'fallback-url'}
+            />
 
 
         </div>
     );
 };
 
-export default LoanAmount;
+export default InterestRates;

@@ -64,10 +64,10 @@ const page = () => {
                     <RepaymentTerms />
                     <LoanProcessingTime />
                     <PreVisa />
-                    <CommonChallenges />You don’t have to navigate this alone. Speak to one of our financial experts at EpiCred today to figure out the next step in your academic journey. Additionally, we are partnered with multiple lenders. Here is the list:
+                    <CommonChallenges />
                     <Step />
                     <HowToCalculate />
-                    <OurPartners description='' />
+                    <OurPartners description='You don’t have to navigate this alone. Speak to one of our financial experts at EpiCred today to figure out the next step in your academic journey. Additionally, we are partnered with multiple lenders. Here is the list:' />
                     <HowToApply />
                     <FaqPage />
                     <ContactForm isShow={false} onClose={function (formSubmitted: boolean): void {

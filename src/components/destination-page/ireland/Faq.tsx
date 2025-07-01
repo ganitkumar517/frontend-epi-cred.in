@@ -4,7 +4,7 @@ const faqProdigy = [
     {
         question: "Is Ireland a good option for Indian students?",
         answer:
-            "Yes, indeed. Ireland is a good option for Indian students as there are many universities in Ireland that rank one of the top universities in the world.",
+            <><span className='font-semibold'>Yes</span>, indeed. Ireland is a good option for Indian students as there are many universities in Ireland that rank one of the top universities in the world.</>,
     },
     {
         question: "How much student loan can I get to study in Ireland?",
@@ -29,7 +29,7 @@ const faqProdigy = [
     {
         question: "Can I get a 20 lakhs education loan for Ireland without collateral?",
         answer:
-            "Yes, you can. There are many NMFCs that provide loans without collateral and can give 20 Lakhs easily.",
+            <><span className='font-semibold'>Yes</span>, you can. There are many NMFCs that provide loans without collateral and can give 20 Lakhs easily.</>,
     },
     {
         question: "What is the maximum amount of student loans you can get?",
@@ -39,7 +39,7 @@ const faqProdigy = [
     {
         question: "Can I get an education loan to study in Ireland if my CIBIL score is low?",
         answer:
-            "Yes, this is possible. You can get an education loan even if your CIBIL score is low. But you will have to provide something as collateral that has good value in monetary terms.",
+            <><span className='font-semibold'>Yes</span>, this is possible. You can get an education loan even if your CIBIL score is low. But you will have to provide something as collateral that has good value in monetary terms.</>,
     },
 ];
 

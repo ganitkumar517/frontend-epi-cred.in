@@ -9,12 +9,12 @@ const faqProdigy = [
     {
         question: "WhicCan I get a 100% loan to study in the USA?",
         answer:
-            "Yes, this is possible. There are many private banks and NBFCs that provide 100% education loan. In order to get 100% education loan, they will evaluate your academic history and the prestige of the university you are applying to.",
+            <><span className='font-semibold'>Yes</span>, this is possible. There are many private banks and NBFCs that provide 100% education loan. In order to get 100% education loan, they will evaluate your academic history and the prestige of the university you are applying to.</>,
     },
     {
         question: "Who is eligible for study loan for the USA?",
         answer:
-            "NTo be eligible for an education loan for the USA, you need to between 16 to 35 years. With that, you need to be an Indian citizen and should have received an offer letter from a recognized university.",
+            "To be eligible for an education loan for the USA, you need to between 16 to 35 years. With that, you need to be an Indian citizen and should have received an offer letter from a recognized university.",
     },
     {
         question: "Should I take an international student loan in the USA or from my home country?",

@@ -4,7 +4,7 @@ const faqProdigy = [
     {
         question: "Can I get a 100% study loan to Australia?",
         answer:
-            "Yes! You can get a 100% education loan to Australia depending your financial status. Connect with our financial experts at EpiCred to learn more.",
+            <><span className='font-semibold'>Yes!</span> You can get a 100% education loan to Australia depending your financial status. Connect with our financial experts at EpiCred to learn more.</>,
     },
     {
         question: "When do I have to repay my education loan?",
@@ -19,7 +19,7 @@ const faqProdigy = [
     {
         question: "Can I get an education loan for Australia without any collateral?",
         answer:
-            "Yes! Students can apply for an unsecured loan which does not require any collateral with private or public sector banks, NBFCs and international lenders. These loans are usually sanctioned at a higher interest rate.",
+            <><span className='font-semibold'>Yes!</span> Students can apply for an unsecured loan which does not require any collateral with private or public sector banks, NBFCs and international lenders. These loans are usually sanctioned at a higher interest rate.</>,
     },
     {
         question: "Should I move to Australia for higher studies?",

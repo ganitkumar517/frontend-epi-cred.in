@@ -2,8 +2,21 @@ import Image from 'next/image'
 import React from 'react'
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper } from '@mui/material';
+import { useState } from 'react';
+import ClaimFormDialog from "@/components/trending-page/ClaimFormDialog";
+
+
 
 const InterestRates = () => {
+    const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+    const handleTalkToExpert = () => {
+        setIsDialogOpen(true);
+    };
+
+    const handleFormClose = () => {
+        setIsDialogOpen(false);
+    };
 
     // --- Public Banks Table Data from Image ---
     const publicBanks = [
@@ -232,7 +245,7 @@ const InterestRates = () => {
                     With us, you don't have to worry about endless formalities or delays. Reach out to our experts today.
                 </p>
 
-                <button className='bg-white text-black w-full text-xs md:text-sm md:w-auto py-2 px-10 rounded-lg'>
+                <button onClick={handleTalkToExpert} className='bg-white text-black w-full text-xs md:text-sm md:w-auto py-2 px-10 rounded-lg'>
                     <p
                         className='font-bold text-center text-gradient '
 
@@ -241,6 +254,14 @@ const InterestRates = () => {
                     </p>
                 </button>
             </div>
+            <ClaimFormDialog
+                isShow={isDialogOpen}
+                onClose={handleFormClose}
+                prize='Education Loan'
+                onClickName="lenders Education Loan"
+                leadBySource={typeof window !== 'undefined' ? window.location.href : 'fallback-url'}
+            />
+
 
 
 

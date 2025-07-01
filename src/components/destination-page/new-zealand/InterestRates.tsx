@@ -2,9 +2,15 @@ import Image from 'next/image'
 import React from 'react'
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper } from '@mui/material';
+import { useRouter } from 'next/navigation';
+
 
 const InterestRates = () => {
+    const router = useRouter();
 
+    const handleTalkToExpert = () => {
+        router.push('/education-loan-eligibility-checker');
+    };
 
     const column = [
         {
@@ -247,18 +253,11 @@ const InterestRates = () => {
                     </Table>
                 </TableContainer>
             </div>
-            <div className=' flex flex-col lg:flex-row justify-between items-center gap-6 lg:gap-0 px-4 md:px-16 bg-[#02347D] text-white rounded-3xl py-8 md:py-10'>
-                <p className='md:text-sm text-xs font-light  max-w-full md:max-w-[600px] text-center md:text-left'>
-                    Get the Best Education Loan for Studying in the USA
-                </p>
-
-                <button className='bg-white text-black w-full text-xs md:text-sm md:w-auto py-2 px-10 rounded-lg'>
-                    <p
-                        className='font-bold text-center text-gradient '
-
-                    >
-                        Talk To Our Expert
-                    </p>
+            <div className='flex flex-col justify-center items-center'>
+                <button onClick={handleTalkToExpert}
+                    className="shin bg-custom-effect p-2 w-full lg:w-[600px] rounded-lg text-white md:text-base mxs:text-sm text-[10px] font-bold hover:scale-105 transition-custom"
+                >
+                    Check Your Education Loan Eligibility
                 </button>
             </div>
 

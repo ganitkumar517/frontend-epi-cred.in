@@ -66,10 +66,10 @@ const page = () => {
                     <CommonChallenges />
                     <Step />
                     <HowToCalculate />
-                    <OurPartners description='' />
-                    <HowToApply />There are a lot of factors to consider before applying for an education loan. Researching the best lender tailored perfectly to your needs takes time and effort. Let EpiCred help you! Connect with our financial experts today to understand everything about an education loan.
+                    <OurPartners description='There are a lot of factors to consider before applying for an education loan. Researching the best lender tailored perfectly to your needs takes time and effort. Let EpiCred help you! Connect with our financial experts today to understand everything about an education loan.
 
-                    we are partnered with multiple lenders. Here is the list:
+                    we are partnered with multiple lenders. Here is the list:' />
+                    <HowToApply />
                     <FaqPage />
                     <ContactForm isShow={false} onClose={function (formSubmitted: boolean): void {
                         throw new Error('Function not implemented.')

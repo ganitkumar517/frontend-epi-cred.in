@@ -9,12 +9,12 @@ const faqProdigy = [
     {
         question: "Can I get an education loan for the UK from India?",
         answer:
-            "Yes! You can get a secured or an unsecured education loan for the UK with competitive interest rates and flexible terms from India from various public or private banks, NFBCs and international institutions.",
+            <><span className='font-semibold'>Yes!</span> You can get a secured or an unsecured education loan for the UK with competitive interest rates and flexible terms from India from various public or private banks, NFBCs and international institutions.</>,
     },
     {
         question: "Is it worth moving to the UK from India?",
         answer:
-            "Yes! The UK offers diverse academic and job opportunities to international students. You can benefit greatly from the esteemed colleges and networking opportunities.",
+            <><span className='font-semibold'>Yes!</span> The UK offers diverse academic and job opportunities to international students.You can benefit greatly from the esteemed colleges and networking opportunities.</>,
     },
     {
         question: "How much education loan can I get for the UK?",
@@ -34,12 +34,12 @@ const faqProdigy = [
     {
         question: "Can I get a 100% education loan to the UK?",
         answer:
-            "Yes, you can! It is possible to get a 100% education loan to the UK which covers all your required expenses.",
+            <><span className='font-semibold'>Yes</span>, you can! It is possible to get a 100% education loan to the UK which covers all your required expenses.</>,
     },
     {
         question: "Can I get an education loan without collateral for UK?",
         answer:
-            "Yes! Applicants can get an unsecured education loan that does not require them to provide any security or collateral to the lenders.",
+            <><span className='font-semibold'>Yes</span> Applicants can get an unsecured education loan that does not require them to provide any security or collateral to the lenders.</>,
     },
 
 ];

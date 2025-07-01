@@ -35,7 +35,7 @@ const PreVisa = () => {
                         </div>
                     ))}
                 </div>
-                <div className="grid grid-cols-1 gap-4 rounded-lg  md:p-4 p-2" style={{ background: 'linear-gradient(90deg, #F1F7FF 0%, #F6F3FF 100%)' }}>
+                <div className="grid grid-cols-1 gap-4 rounded-lg  md:p-3 p-2" style={{ background: 'linear-gradient(90deg, #F1F7FF 0%, #F6F3FF 100%)' }}>
                     {[
                         <div className="flex flex-col gap-4 font-semibold">
                             <p><strong>Postgraduate Courses</strong> </p>
@@ -48,7 +48,7 @@ const PreVisa = () => {
                             </div>
                         </div>,
                     ].map((text, index) => (
-                        <div key={index} className="flex items-start justify-start md:gap-4 gap-2 font-light">
+                        <div key={index} className="flex items-start justify-start md:gap-2 gap-2 font-light">
                             <CheckCircleIcon className="text-[#0066FF] mt-0.5 w-5 h-5" />
                             <p className="md:text-sm text-xs">{text}</p>
                         </div>

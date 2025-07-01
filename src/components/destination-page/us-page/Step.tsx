@@ -50,7 +50,7 @@ export default function Step() {
                     ))}
                 </div>
                 <div className='flex flex-col lg:flex-row justify-between items-center gap-6 lg:gap-0 px-4 md:px-6 bg-[#02347D] text-white rounded-3xl py-8 md:py-10 mt-6'>
-                    <p className='md:text-sm text-xs font-light  max-w-full xl:max-w-[350px] md:max-w-[550px] w-full text-center md:text-left'>
+                    <p className='md:text-sm text-xs font-light  max-w-full  md:max-w-[550px] w-full text-center md:text-left'>
                         Still feeling confused about everything? Not to worry! EpiCred is here to guide you through this financial journey.
                     </p>
 

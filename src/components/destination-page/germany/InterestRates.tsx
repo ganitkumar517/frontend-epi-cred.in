@@ -2,15 +2,29 @@ import Image from 'next/image'
 import React from 'react'
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper } from '@mui/material';
+import { useState } from 'react';
+import ClaimFormDialog from "@/components/trending-page/ClaimFormDialog";
+
+
 
 const InterestRates = () => {
+    const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+    const handleTalkToExpert = () => {
+        setIsDialogOpen(true);
+    };
+
+    const handleFormClose = () => {
+        setIsDialogOpen(false);
+    };
+
 
     // --- Public Banks Table Data from Image ---
     const publicBanks = [
         {
             bank: 'State Bank of India',
             interestRate: (
-                <ul style={{ margin: 0, paddingLeft: 16 }}>
+                <ul style={{ margin: 0, paddingLeft: 0 }}>
                     <li>9.65% (for girls)</li>
                     <li>10.15% (for boys)</li>
                 </ul>
@@ -21,7 +35,7 @@ const InterestRates = () => {
             bank: 'Union Bank of India',
             interestRate: '9.25% - 10.5%',
             marginMoney: (
-                <ul style={{ margin: 0, paddingLeft: 16 }}>
+                <ul style={{ margin: 0, paddingLeft: 0 }}>
                     <li>10% (listed universities)</li>
                     <li>15% (non-listed universities)</li>
                 </ul>
@@ -36,7 +50,7 @@ const InterestRates = () => {
             bank: 'Bank of Baroda',
             interestRate: 'Competitive rates',
             marginMoney: (
-                <ul style={{ margin: 0, paddingLeft: 16 }}>
+                <ul style={{ margin: 0, paddingLeft: 0 }}>
                     <li>100% for premier institutions</li>
                     <li>90% for others</li>
                 </ul>
@@ -54,7 +68,7 @@ const InterestRates = () => {
         {
             bank: 'ICICI Bank',
             interestRate: (
-                <ul style={{ margin: 0, paddingLeft: 16 }}>
+                <ul style={{ margin: 0, paddingLeft: 0 }}>
                     <li>9.50 % per annum</li>
                     <li>14.25 % per annum</li>
                 </ul>
@@ -64,7 +78,7 @@ const InterestRates = () => {
         {
             bank: 'Axis Bank',
             interestRate: (
-                <ul style={{ margin: 0, paddingLeft: 16 }}>
+                <ul style={{ margin: 0, paddingLeft: 0 }}>
                     <li>MCLR: 9.35%</li>
                     <li>Above 4 lakh: 11.08%</li>
                 </ul>
@@ -75,7 +89,7 @@ const InterestRates = () => {
             bank: 'HDFC Bank',
             interestRate: 'Contact for more information',
             marginMoney: (
-                <ul style={{ margin: 0, paddingLeft: 16 }}>
+                <ul style={{ margin: 0, paddingLeft: 0 }}>
                     <li>Up to loan amount Rs. 7,50,000 INR : NIL</li>
                     <li>Above loan amount 7,50,000 INR : 1%</li>
                 </ul>
@@ -113,7 +127,7 @@ const InterestRates = () => {
         {
             bank: 'Prodigy Finance',
             interestRate: (
-                <ul style={{ margin: 0, paddingLeft: 16 }}>
+                <ul style={{ margin: 0, paddingLeft: 0 }}>
                     <li>(7.3% fixed + 5.06% variable)</li>
                     <li>Fixed interest rate, +5% administrative fee.</li>
                     <li>Rate depends on the current SOFR (Secured Overnight Financing Rate).</li>
@@ -225,12 +239,19 @@ const InterestRates = () => {
                 </TableContainer>
             </div>
             <div className='flex flex-col justify-center items-center'>
-                <button
-                    className="shin bg-custom-effect p-2 w-full lg:w-[600px] rounded-lg text-white md:text-base text-sm font-bold hover:scale-105 transition-custom"
+                <button onClick={handleTalkToExpert}
+                    className="shin bg-custom-effect p-2 w-full lg:w-[600px] rounded-lg text-white md:text-base mxs:text-sm text-[10px] font-bold hover:scale-105 transition-custom"
                 >
                     Get the Best Education  Loan for Studying in Germany
                 </button>
             </div>
+            <ClaimFormDialog
+                isShow={isDialogOpen}
+                onClose={handleFormClose}
+                prize='Education Loan'
+                onClickName="lenders Education Loan"
+                leadBySource={typeof window !== 'undefined' ? window.location.href : 'fallback-url'}
+            />
 
         </div>
     );

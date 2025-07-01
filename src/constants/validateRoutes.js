@@ -29,7 +29,6 @@ export const validateRoutes = [
     "Student Loan France",
     "Education Loan for Ireland",
     "Student Loan Canada",
-    "Education Loan New Zealand",
     "Education Loan for Pilot Training",
     "Education Loan for BCA",
     "Education Loan for Hotel Management",

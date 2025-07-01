@@ -385,7 +385,7 @@ const nextConfig = {
         permanent: true
       },
       {
-        destination: "/abroad-education-loan/education-loan-new-zealand",
+        source: "/abroad-education-loan/education-loan-new-zealand",
         destination: "/abroad-education-loan/new-zealand-education-loan",
         permanent: true
       },

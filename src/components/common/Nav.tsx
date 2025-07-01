@@ -243,7 +243,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                   onMouseLeave={handleClose}
                 >
                   <div
-                    className={`${open === index ? 'text-gradient' : ''} hover:text-gradient cursor-pointer text-[#3A3A3A] lg:text-sm xl:text-base text-base p-4 bg-transparent`}
+                    className={`${open === index ? 'text-gradient' : ''} hover:text-gradient cursor-pointer text-[#3A3A3A] lg:text-sm xl:text-base text-base p-4 px-2 xl:px-4 bg-transparent`}
                   >
                     {menuItem.name}
                     <KeyboardArrowDownIcon

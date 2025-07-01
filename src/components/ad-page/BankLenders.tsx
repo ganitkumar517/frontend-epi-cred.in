@@ -42,23 +42,23 @@ export default function BankLenders() {
 
     const banks = [
         { name: 'idfc', image: '/banks/idfc.svg', routeSlug: 'idfc-bank-education-loan' },
-        { name: 'Sbi', image: '/banks/sbi.svg' },
         { name: 'Auxilo', image: '/banks/auxilo.svg', routeSlug: 'auxilo-education-loan' },
-        { name: 'Union', image: '/banks/union-bank.svg' },
         { name: 'Avanse', image: '/banks/avanse.svg', routeSlug: 'avanse-education-loan' },
         { name: 'Icici', image: '/banks/icici.svg', routeSlug: 'icici-bank-study-abroad-loan' },
-        { name: 'Axis', image: '/banks/axis.svg' },
         { name: 'Bank of Baroda', image: '/banks/baroda.svg', routeSlug: 'bank-of-baroda-education-loan' },
         { name: 'Credila', image: '/banks/credila.svg', routeSlug: 'hdfc-credila-education-loan' },
-        { name: 'Tata', image: '/banks/tata.svg' },
+        { name: 'Prodigy', image: '/banks/prodigy.svg', routeSlug: 'prodigy-finance-education-loan' },
+        { name: 'Leap finance', image: '/banks/leap-finance.svg', routeSlug: 'leap-finance-education-loan' },
+        { name: 'Incred', image: '/banks/incred.svg', routeSlug: 'incred-education-loan' },
+        { name: 'Axis', image: '/banks/axis.svg' },
     ];
 
     const moreBanks = [
-        { name: 'Incred', image: '/banks/incred.svg', routeSlug: 'incred-education-loan' },
+        { name: 'Union', image: '/banks/union-bank.svg' },
         { name: 'Punjab', image: '/banks/punjab.svg' },
         { name: 'Propelld', image: '/banks/propelld.svg' },
         { name: 'Leap finance', image: '/banks/leap-finance.svg', routeSlug: 'leap-finance-education-loan' },
-        { name: 'Prodigy', image: '/banks/prodigy.svg', routeSlug: 'prodigy-finance-education-loan' },
+        { name: 'Sbi', image: '/banks/sbi.svg' },
         { name: 'Tata', image: '/banks/tata.svg' },
     ];
 
@@ -71,20 +71,17 @@ export default function BankLenders() {
         }
     };
 
-    // Determine how many banks to show based on screen size
-    const initialBanksToShow = isBelowXL ? 9 : 10;
-    const moreBanksToShow = isBelowXL ? 6 : 5;
-
-    // Slice the banks arrays accordingly
+    // Show 4 banks in a row, display 8 items initially, others in "view more"
+    const initialBanksToShow = isBelowXL ? 9 : 8; // Show 8 banks initially
     const displayedBanks = banks.slice(0, initialBanksToShow);
-    const displayedMoreBanks = moreBanks.slice(0, moreBanksToShow);
+    const displayedMoreBanks = banks.slice(initialBanksToShow); // Remaining banks for "view more"
 
     return (
-        <div className=' pt-12 lg:px-20 px-4 flex flex-col gap-10 '>
-            <h2 className='lg:text-3xl md:text-2xl text-base font-bold text-center py-4 '>
+        <div className='pt-12 lg:px-20 px-4 flex flex-col gap-10'>
+            <h2 className='lg:text-3xl md:text-2xl text-base font-bold text-center py-4'>
                 Compare Interest from <span className='text-gradient'>15+ Lenders</span>
             </h2>
-            <div className='grid grid-cols-3 xl:gap-2 xl:grid-cols-5 items-center justify-between pt-6'>
+            <div className='grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2 items-center justify-between pt-6'>
                 {displayedBanks.map((bank, index) => (
                     <div
                         key={index}
@@ -96,11 +93,21 @@ export default function BankLenders() {
                 ))}
             </div>
             <div
-                className={`grid grid-cols-3 xl:gap-2 xl:grid-cols-5 items-center justify-between -mt-8 overflow-hidden transition-all duration-500 ease-in-out ${seeMore ? 'max-h-[1000px] opacity-100' : 'max-h-0 opacity-0'}`}
+                className={`grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2 items-center justify-between -mt-8 overflow-hidden transition-all duration-500 ease-in-out ${seeMore ? 'max-h-[1000px] opacity-100' : 'max-h-0 opacity-0'}`}
             >
                 {displayedMoreBanks.map((bank, index) => (
                     <div
                         key={index}
+                        className='text-center md:mx-auto flex flex-col justify-center items-center md:py-6 py-3 lg:w-[300px] md:px-12 px-4 gap-1 cursor-pointer'
+                        onClick={() => handleBankClick(bank)}
+                    >
+                        <Image src={bank.image} alt={`${bank.name}`} width={280} height={200} />
+                    </div>
+                ))}
+                {/* Also show moreBanks array if you want to include them in "view more" */}
+                {seeMore && moreBanks.map((bank, index) => (
+                    <div
+                        key={`more-${index}`}
                         className='text-center md:mx-auto flex flex-col justify-center items-center md:py-6 py-3 lg:w-[300px] md:px-12 px-4 gap-1 cursor-pointer'
                         onClick={() => handleBankClick(bank)}
                     >

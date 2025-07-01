@@ -23,8 +23,7 @@ const validationSchema = Yup.object({
   email: Yup.string().email('Invalid email format').required('Email is required'),
   contact: Yup.string().required('Contact is required'),
   overview: Yup.string()
-    .required('Overview is required')
-    .max(180, 'Overview must be 180 characters or less'),
+    .required('Overview is required'),
   linkedIn: Yup.string()
     .url('Invalid LinkedIn URL')
     .required('LinkedIn URL is required'),
@@ -214,7 +213,6 @@ export default function BlogDashboard({ overviewData }: { overviewData: any }) {
             multiline
             rows={4}
             name="overview"
-
             value={formik.values.overview}
             onChange={formik.handleChange}
             onBlur={formik.handleBlur}

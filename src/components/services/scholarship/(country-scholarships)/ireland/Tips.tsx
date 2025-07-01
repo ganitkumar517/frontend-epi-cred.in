@@ -14,9 +14,9 @@ export default function Tips() {
                 <PointWithCheck description={"In the case of a need-based scholarship, try to show your financial hardships and emphasize how this scholarship will reduce the burden."} />
                 <PointWithCheck description={"Do not try to fake something because they like honesty, and if they find that the information you provided was false, you will be outright rejected."} />
             </div>
-            <ContactForm isShow={false} onClose={function (formSubmitted: boolean): void {
+            <ContactForm isShow={true} onClose={function (formSubmitted: boolean): void {
                 throw new Error('Function not implemented.')
-            }} prize={undefined} leadBySource={''} country={''} onClickName={''} />
+            }} prize={'Scholarship Ireland'} leadBySource={''} country={''} onClickName={''} />
             <Description description='Scholarships can help you a lot in managing your budget for studying in Ireland. But it is also a fact that  some portion of the expenses needs to be covered by an education loan as  not all scholarships cover full tuition and living costs. Education loans help in this to cover a major portion of your expenses.' />
             <Description description='Now. If you are confused about education loans or finding it difficult to understand the terms, you should seek help from EpiCred. We have expertise in this, and we are also partnered with many banks and NBFCs. We can help you get the best loan at the cheapest interest rate possible. Our team of loan experts will help you in each step by taking care of everything till disbursement. All this is free of cost.' />
         </div>

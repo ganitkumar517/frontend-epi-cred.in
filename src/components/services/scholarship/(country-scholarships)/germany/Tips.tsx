@@ -15,9 +15,9 @@ export default function Tips() {
                 <PointWithCheck description={"Double-check all documentation before submission."} />
                 <PointWithCheck description={" Practice for interviews if required."} />
             </div>
-            <ContactForm isShow={false} onClose={function (formSubmitted: boolean): void {
+            <ContactForm isShow={true} onClose={function (formSubmitted: boolean): void {
                 throw new Error('Function not implemented.')
-            }} prize={undefined} leadBySource={''} country={''} onClickName={''} />
+            }} prize={'Scholarship Germany'} leadBySource={''} country={''} onClickName={''} />
         </div>
     )
 }

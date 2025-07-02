@@ -43,9 +43,9 @@ const page = () => {
                     <EligibilityCriteria />
                     <KeyFactors />
                     <HowToApply />
-                    <ContactForm isShow={false} onClose={function (formSubmitted: boolean): void {
+                    <ContactForm isShow={true} onClose={function (formSubmitted: boolean): void {
                         throw new Error('Function not implemented.')
-                    }} prize={undefined} leadBySource={''} country={''} onClickName={''} />
+                    }} prize={"Education Loan Without Co-applicant"} leadBySource={''} country={''} onClickName={''} />
                     <TopOffers />
                     <PropellFin />
                     <ProsCons />

@@ -52,9 +52,9 @@ const page = () => {
                     <Types />
                     <Cost />
                     <ExpenseCovered />
-                    <ContactForm isShow={false} onClose={function (formSubmitted: boolean): void {
+                    <ContactForm isShow={true} onClose={function (formSubmitted: boolean): void {
                         throw new Error('Function not implemented.')
-                    }} prize={undefined} leadBySource={''} country={''} onClickName={''} />
+                    }} prize={"Canada Education Loan"} leadBySource={''} country={''} onClickName={''} />
                     <TopBanks />
                     <LoanAmount />
                     <InterestRates />
@@ -67,9 +67,9 @@ const page = () => {
                     <OurPartners description='We at EPiCred know that finding the best is a complex process and takes too much effort. You will have to remember the jargon and compare it here and there, searching for the best student loan option. Things get worse if you do not have collateral to provide. All in all, there are plenty of things you will have to go through in this process. But here is what you can do: If you really want to find the best education loan, EpiCred can help you. We make this complex process very easy for you and take care of everything step by step, and there is no service charge. Additionally, we are partnered with multiple lenders. Here is the list:' />
                     <HowToApply />
                     <FaqPage />
-                    <ContactForm isShow={false} onClose={function (formSubmitted: boolean): void {
+                    <ContactForm isShow={true} onClose={function (formSubmitted: boolean): void {
                         throw new Error('Function not implemented.')
-                    }} prize={undefined} leadBySource={''} country={''} onClickName={''} />
+                    }} prize={"Canada Education Loan"} leadBySource={''} country={''} onClickName={''} />
 
 
                 </div>

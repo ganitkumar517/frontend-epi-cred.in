@@ -75,8 +75,8 @@ const ContactForm = ({
     }, [open]);
 
     useEffect(() => {
-        setOpen(true); // Always show by default
-    }, []);
+        setOpen(isShow || false);
+    }, [isShow]);
 
     useEffect(() => {
         let timer: NodeJS.Timeout;

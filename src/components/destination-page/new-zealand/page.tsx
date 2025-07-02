@@ -55,9 +55,9 @@ const page = () => {
                     <Types />
                     <Cost />
                     <ExpenseCovered />
-                    <ContactForm isShow={false} onClose={function (formSubmitted: boolean): void {
+                    <ContactForm isShow={true} onClose={function (formSubmitted: boolean): void {
                         throw new Error('Function not implemented.')
-                    }} prize={undefined} leadBySource={''} country={''} onClickName={''} />
+                    }} prize={"New Zealand Education Loan"} leadBySource={''} country={''} onClickName={''} />
                     <TopBanks />
                     <LoanAmount />
                     <InterestRates />
@@ -75,9 +75,9 @@ But here what you can do:If you are really looking for the best education loan, 
 We make this complex process simple for you, guiding you through every step with care, and we do so without charging you a service fee. In addition, we have partnered with multiple lenders. Here is the list:'/>
                     <HowToApply />
                     <FaqPage />
-                    <ContactForm isShow={false} onClose={function (formSubmitted: boolean): void {
+                    <ContactForm isShow={true} onClose={function (formSubmitted: boolean): void {
                         throw new Error('Function not implemented.')
-                    }} prize={undefined} leadBySource={''} country={''} onClickName={''} />
+                    }} prize={"New Zealand Education Loan"} leadBySource={''} country={''} onClickName={''} />
 
 
                 </div>

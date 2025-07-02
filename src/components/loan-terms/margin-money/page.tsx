@@ -44,9 +44,9 @@ const page = () => {
                     <p className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4 '>When it comes to securing an education loan, one critical aspect to consider is the margin in the education loan. Margin money is the portion of the total education cost that the borrower contributes upfront. The lender covers the remaining amount. This component is crucial in determining the total cost of your education loan and the extent of the financial support you will need.</p>
                     <MarginMoney />
                     <Features />
-                    <ContactForm isShow={false} onClose={function (formSubmitted: boolean): void {
+                    <ContactForm isShow={true} onClose={function (formSubmitted: boolean): void {
                         throw new Error('Function not implemented.')
-                    }} prize={undefined} leadBySource={''} country={''} onClickName={''} />
+                    }} prize={"Margin Money in Education Loans"} leadBySource={''} country={''} onClickName={''} />
                     <Connection />
                     <ZeroPercent />
                     <Significance />

@@ -55,9 +55,9 @@ const page = () => {
                     <Types />
                     <Cost />
                     <ExpenseCovered />
-                    <ContactForm isShow={false} onClose={function (formSubmitted: boolean): void {
+                    <ContactForm isShow={true} onClose={function (formSubmitted: boolean): void {
                         throw new Error('Function not implemented.')
-                    }} prize={undefined} leadBySource={''} country={''} onClickName={''} />
+                    }} prize={"Germany Education Loan"} leadBySource={''} country={''} onClickName={''} />
                     <TopBanks />
                     <LoanAmount />
                     <InterestRates />
@@ -70,9 +70,9 @@ const page = () => {
                     <OurPartners description='You don’t have to navigate this alone. Speak to one of our financial experts at EpiCred today to figure out the next step in your academic journey. Additionally, we are partnered with multiple lenders. Here is the list:' />
                     <HowToApply />
                     <FaqPage />
-                    <ContactForm isShow={false} onClose={function (formSubmitted: boolean): void {
+                    <ContactForm isShow={true} onClose={function (formSubmitted: boolean): void {
                         throw new Error('Function not implemented.')
-                    }} prize={undefined} leadBySource={''} country={''} onClickName={''} />
+                    }} prize={"Germany Education Loan"} leadBySource={''} country={''} onClickName={''} />
 
 
                 </div>

@@ -145,7 +145,7 @@ export const navContent = [
                 "icon": "/country-flag/United-States.svg",
                 "subItems": [
                     { "name": "US Scholarships", "icon": "/icons/money-icon.svg", "href": "/scholarships/usa" },
-                    { "name": "US Education Loan", "icon": "/icons/money-bag.svg", "href": "/abroad-education-loan/usa-education-loan" },
+                    { "name": "US Education Loan", "icon": "/icons/money-bag.svg", "href": "/abroad-education-loan/us-student-loan" },
                     // { "name": "Cost of Study in USA", "icon": "/icons/books.svg", "href": "/cost-of-study-in-usa" },
                     // { "name": "Cost of Living in USA", "icon": "/icons/home-broken.svg", "href": "/cost-of-living-in-usa" }
                 ]

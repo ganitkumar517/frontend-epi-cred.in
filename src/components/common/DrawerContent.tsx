@@ -32,11 +32,10 @@ const DrawerContent: React.FC<DrawerContentProps> = ({ onClose }) => {
         }
     };
 
-    const handleOnClickToggle = (event: React.MouseEvent, name: string) => {
+    const handleOnClickToggle = (event: React.MouseEvent, href: string) => {
         onClose(event);
-        const route = name.split(" ").join("-").toLowerCase();
         if (typeof window !== "undefined") {
-            window.location.href = `/${route}`
+            window.location.href = href;
         }
     }
 
@@ -58,10 +57,10 @@ const DrawerContent: React.FC<DrawerContentProps> = ({ onClose }) => {
             router.push('https://agent.epicred.in/')
         }
     }
-    const handleServiceClick = (event: React.MouseEvent, name: string) => {
+    const handleServiceClick = (event: React.MouseEvent, href: string) => {
         onClose(event);
         if (typeof window !== "undefined") {
-            window.location.href = `/${name.split(' ').join('-').toLowerCase()}`
+            window.location.href = href;
         }
     }
     return (
@@ -98,7 +97,7 @@ const DrawerContent: React.FC<DrawerContentProps> = ({ onClose }) => {
                                                 </ListItemButton>
                                             </ListItem>
                                             {category.subItems.map((subItem, subIndex) => (
-                                                <ListItem key={subIndex} disablePadding onClick={(event) => menuItem.name === "Loans" ? handleOnClickToggle(event, category.name === "OUR LENDING PARTNERS" ? `education-loan/${subItem.name}` : `abroad-education-loan/${subItem.name}`) : handleOnClickToggle(event, subItem.name)}>
+                                                <ListItem key={subIndex} disablePadding onClick={(event) => menuItem.name === "Loans" ? handleOnClickToggle(event, category.name === "OUR LENDING PARTNERS" ? `${subItem.href}` : `${subItem.href}`) : handleOnClickToggle(event, `${subItem.href}`)}>
                                                     <ListItemButton className='flex items-center'>
                                                         <ListItemIcon>
                                                             <Image src={subItem.icon} alt="icon" width={20} height={20} />
@@ -110,7 +109,7 @@ const DrawerContent: React.FC<DrawerContentProps> = ({ onClose }) => {
                                         </div>
                                     ))}
                                     {!menuItem.categories && menuItem.subItems.map((subItem, subIndex) => (
-                                        <ListItem key={subIndex} disablePadding className="!px-4" onClick={(event) => menuItem.name === "Contact" ? handleContactToggle(event, subIndex) : menuItem.name === "Dashboard" ? handleDashboardToggle(subItem.name) : menuItem.name === "Our Services" ? handleServiceClick(event, subItem.name) : handleOnClickToggle(event, subItem.name)}>
+                                        <ListItem key={subIndex} disablePadding className="!px-4" onClick={(event) => menuItem.name === "Contact" ? handleContactToggle(event, subIndex) : menuItem.name === "Dashboard" ? handleDashboardToggle(subItem.name) : menuItem.name === "Our Services" ? handleServiceClick(event, `${subItem.href}`) : handleOnClickToggle(event, `${subItem.href}`)}>
                                             <ListItemButton className='flex items-center'>
                                                 <ListItemIcon>
                                                     <Image src={subItem.icon} alt="icon" width={20} height={20} />

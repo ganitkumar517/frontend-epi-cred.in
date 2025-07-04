@@ -48,7 +48,7 @@ export default function page() {
             <Tax />
             <FaqPage />
             <div className="px-4 md:px-8 lg:px-20 ">
-                <CTAButton description='Worried About Managing the Cost of Studying in Australia? Explore Education Loan Options Now' buttonText='Talk To Our Expert' onClick={() => setIsDialogOpen(true)} />
+                <CTAButton description='Worried About Managing the Cost of Studying in Ireland? Explore Education Loan Options Now' buttonText='Talk To Our Expert' onClick={() => setIsDialogOpen(true)} />
             </div>
             <ClaimFormDialog
                 isShow={isDialogOpen}

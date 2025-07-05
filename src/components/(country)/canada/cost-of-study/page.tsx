@@ -35,7 +35,7 @@ export default function page() {
                 description='Find out how much your study abroad plan will really cost'
                 descriptionColor="#000"
                 logoSrc="/country-image/canada-3d.png"
-                logoAlt="ireland-flag"
+                logoAlt="canada-flag"
                 interestRate="Starting from 9.45%"
                 serviceCharge="Free of cost"
                 marginMoney="7%"

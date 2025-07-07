@@ -71,7 +71,7 @@ export default function HowToApply() {
                     </button>
                 </div>
             </div>
-            <div className='flex items-end justify-end md:-mb-44 -mb-40'>
+            <div className='hidden md:flex items-end justify-end md:-mb-44 -mb-40'>
                 <Image src={ImpactImage} alt="Impact Number Image" />
             </div>
             <ClaimFormDialog

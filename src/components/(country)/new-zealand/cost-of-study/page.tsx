@@ -34,7 +34,7 @@ export default function page() {
                 title="Cost of Study in New Zealand"
                 description='Find out how much your study abroad plan will really cost'
                 descriptionColor="#000"
-                logoSrc="/country-image/new-zealand.png"
+                logoSrc="/country-image/new-zealand.webp"
                 logoAlt="new-zealand-flag"
                 interestRate="Starting from 10.5%"
                 serviceCharge="Free of cost"

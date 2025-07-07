@@ -34,7 +34,7 @@ export default function page() {
                 title="Cost of Study in Ireland"
                 description='Find out how much your study abroad plan will really cost'
                 descriptionColor="#000"
-                logoSrc="/country-image/ireland.png"
+                logoSrc="/country-image/ireland.webp"
                 logoAlt="ireland-flag"
                 interestRate="Starting from 9.45%"
                 serviceCharge="Free of cost"

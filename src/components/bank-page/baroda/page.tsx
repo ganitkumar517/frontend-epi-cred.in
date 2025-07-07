@@ -23,7 +23,7 @@ const Page = () => {
                     textColor='#E65E21'
                     title="BOB Bank Education Loan"
                     descriptionColor='#000000'
-                    logoSrc='/bank-logo/bob.svg'
+                    logoSrc='/bank-logo/bob.webp'
                     logoAlt='Bank of Baroda'
                     interestRate="Starting from 9.45%"
                     serviceCharge="Free of Cost"

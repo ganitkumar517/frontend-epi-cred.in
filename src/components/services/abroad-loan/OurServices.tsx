@@ -1,9 +1,9 @@
 'use client';
 
 import React from 'react';
-import Hidden from '../../../../public/services/hidden.svg';
-import Preadmission from '../../../../public/services/pre-admission.svg';
-import VisaProof from '../../../../public/services/visa-proof.svg';
+import Hidden from '../../../../public/services/hidden.webp';
+import Preadmission from '../../../../public/services/pre-admission.webp';
+import VisaProof from '../../../../public/services/visa-proof.webp';
 import ChooseLoan from './ChooseLoan';
 import Image, { StaticImageData } from 'next/image';
 import { useRouter } from 'next/navigation';

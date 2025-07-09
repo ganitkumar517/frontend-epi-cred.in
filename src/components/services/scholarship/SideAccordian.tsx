@@ -29,6 +29,18 @@ const SideAccordion: React.FC<SideAccordionProps> = ({
     { id: '5', title: 'Deadline', content: ['Before June', 'After June'] },
   ];
 
+  // Helper to set slider filter to default range when switching type
+  const handleAmountTypeChange = (type: 'Amount' | 'Percentage') => {
+    setActiveRange(type);
+    if (type === 'Amount') {
+      // Set default range for amount
+      onSliderChange('Scholarship Amount', [0, 10000000]);
+    } else if (type === 'Percentage') {
+      // Set default range for percentage
+      onSliderChange('Percentage', [0, 100]);
+    }
+  };
+
   const handleSliderCommit = (
     title: 'Scholarship Amount',
     values: number | number[],
@@ -43,11 +55,11 @@ const SideAccordion: React.FC<SideAccordionProps> = ({
   const handleCountryChange = (_: any, value: string | null) => {
     const formattedValue = value?.toLowerCase();
     if (formattedValue === 'global') {
-      router.push('/scholarships');
+      window.location.href = '/scholarships';
     } else if (formattedValue === 'new zealand') {
-      router.push('/scholarships/new-zealand');
+      window.location.href = '/scholarships/new-zealand';
     } else {
-      router.push(`/scholarships/${formattedValue}`);
+      window.location.href = `/scholarships/${formattedValue}`;
     }
     setCountrySearch(value);
     // onFilterChange('Country', value);
@@ -57,16 +69,38 @@ const SideAccordion: React.FC<SideAccordionProps> = ({
     setActiveRange(null);
     onClearAll();
   };
-
+  console.log(selectedFiltersQuery, 'selectedFiltersQuery')
   return (
     <div className="lg:px-20 px-4 ">
       <div className='bg-[#E4D4FF99] p-5 rounded-xl px-5'>
         <div className="flex flex-wrap gap-6 justify-center items-center">
           <div className="flex gap-6 py-2">
             <button className="text-[#3A3A3A] text-xl font-bold flex items-center gap-3"> <TuneIcon /> Filters</button>
-            <button className="bg-white px-3 text-blue-500 py-1 rounded-md text-xs font-bold flex items-center gap-2" onClick={clearAll}>
-              <CloseIcon className='text-sm' /> Clear All
-            </button>
+            {
+              Object.entries(selectedFiltersQuery).some(
+                ([key, value]) =>
+                  Array.isArray(value) && value.length > 0
+              ) && (
+                <button
+                  className="bg-white px-3 text-blue-500 py-1 rounded-md text-xs font-bold flex items-center gap-2"
+                  onClick={() => {
+                    // If country is selected, also push to /scholarships
+                    if (
+                      selectedFiltersQuery['Country'] &&
+                      Array.isArray(selectedFiltersQuery['Country']) &&
+                      selectedFiltersQuery['Country'].length > 0
+                    ) {
+                      clearAll();
+                      window.location.href = '/scholarships';
+                    } else {
+                      clearAll();
+                    }
+                  }}
+                >
+                  <CloseIcon className='text-sm' /> Clear All
+                </button>
+              )
+            }
           </div>
           {accordionData.map((accordion) => (
             <FormControl key={accordion.id} style={{ minWidth: 180, backgroundColor: '#FFFFFF', borderRadius: '12px', border: 'none' }} className="w-full md:w-auto">
@@ -75,7 +109,7 @@ const SideAccordion: React.FC<SideAccordionProps> = ({
                 <div>
                   <Select
                     value={activeRange ? [activeRange] : []}
-                    onChange={(e) => setActiveRange(e.target.value as 'Amount' | 'Percentage')}
+                    onChange={(e) => handleAmountTypeChange(e.target.value as 'Amount' | 'Percentage')}
                     renderValue={(selected) => selected.join(', ')}
                     displayEmpty
                     sx={{ '& .MuiOutlinedInput-notchedOutline': { border: 'none', width: '150px' }, '&:hover .MuiOutlinedInput-notchedOutline': { border: 'none', width: '150px' }, width: '100%' }}

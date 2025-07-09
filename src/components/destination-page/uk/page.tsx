@@ -39,7 +39,7 @@ const page = () => {
                     title="UK Education Loan"
                     description='Get the best education loan to study in the UK with EpiCred'
                     descriptionColor="#000"
-                    logoSrc="/country-image/United.png"
+                    logoSrc="/country-image/United.webp"
                     logoAlt="uk-flag"
                     interestRate="Starting from 9.03%"
                     serviceCharge="Free of cost"

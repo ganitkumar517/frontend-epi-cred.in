@@ -38,7 +38,7 @@ const page = () => {
                     title="Germany Education Loan"
                     description='Get the best education loan to study in the Germany with EpiCred'
                     descriptionColor="#000"
-                    logoSrc="/country-image/german.png"
+                    logoSrc="/country-image/german.webp"
                     logoAlt="germany-flag"
                     interestRate="Starting from 9.03%"
                     serviceCharge="Free of cost"

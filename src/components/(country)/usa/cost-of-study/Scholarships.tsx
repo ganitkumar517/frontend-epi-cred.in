@@ -64,11 +64,11 @@ export default function Scholarships() {
         <div className='flex flex-col gap-6 py-12 lg:px-20 px-4'>
             <TitleToDescription title='Scholarships ' description=' and Financial Aid' />
             <div className='flex flex-col gap-4 p-6 rounded-2xl' style={{ background: 'linear-gradient(90deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }}>
-                <PointWithCheck description={"Education Loan for the cost of study"} />
+                <PointWithCheck description={<div className='font-bold'>Education Loan for the cost of study</div>} />
                 <Description description={`No doubt, the cost of studying in the US is much higher due to the cost of living and other factors. If you follow your dreams, there are a lot of options like scholarship, part-time work, job, assistantship, and Education loans. Now, education loans are easy to avail for students, which reduces the burden of paying high fees.`} />
             </div>
             <div className='flex flex-col gap-4 p-6 rounded-2xl' style={{ background: 'linear-gradient(90deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }}>
-                <PointWithCheck description={"Types of Education Loans for Studying in the US"} />
+                <PointWithCheck description={<div className='font-bold'>Types of Education Loans for Studying in the US</div>} />
                 <p className='font-bold md:text-sm text-xs'>→ Government Loans:</p>
                 <Description description='Government loans are a good option for students because of a longer repayment period, a lower interest rate, and a moratorium period means during studying, no worry about paying EMI.' />
                 <p className='font-bold md:text-sm text-xs'>→ Private Bank Loan:</p>
@@ -89,11 +89,11 @@ export default function Scholarships() {
                     <Description description={`The scholarship benefits Indian students, which pursuing bachelor's degrees in the US. The scholarship offers tuition, fees, living expenses, and travel costs.`} />
                 </div>
                 <div className='flex flex-col gap-4 p-6 rounded-2xl' style={{ background: 'linear-gradient(90deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }}>
-                    <PointWithCheck description={"College/ University Scholarships"} />
+                    <PointWithCheck description={<div className='font-bold'>College/ University Scholarships</div>} />
                     <Description description={`Many institutions offer merit-based scholarships. You can check individual university websites, so you get a better idea of the university-specific scholarships.`} />
                 </div>
                 <div className='flex flex-col gap-4 p-6 rounded-2xl' style={{ background: 'linear-gradient(90deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }}>
-                    <PointWithCheck description={"Private Organizations"} />
+                    <PointWithCheck description={<div className='font-bold'>Private Organizations</div>} />
                     <Description description={`Platforms like Bold.org and Scholarship here the list various scholarships for international students.`} />
                     <p className='font-bold md:text-sm text-xs'>→ The BHW Scholarship:</p>
                     <Description description={`Financial aid for only women students who have received an offer for admission in the USA for a master’s or bachelor’s degree. The scholarship offers a $ 3000 educational grant for one time.`} />

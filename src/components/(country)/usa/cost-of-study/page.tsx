@@ -34,7 +34,7 @@ export default function page() {
                 title="Cost of Study in USA"
                 description='Find out how much your study abroad plan will really cost'
                 descriptionColor="#000"
-                logoSrc="/country-image/usa.webp"
+                logoSrc="/country-image/america.webp"
                 logoAlt="usa-flag"
                 interestRate="Starting from 9.45%"
                 serviceCharge="Free of cost"

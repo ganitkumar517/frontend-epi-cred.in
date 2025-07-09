@@ -61,20 +61,20 @@ export default function Overview() {
                     <Description description='The cost of accommodation mainly depends on the places, like metropolitan cities have higher rent and cost of living as compared to smaller towns or cities.' />
                 </div>
                 <div className='flex flex-col gap-4 p-6 rounded-2xl' style={{ background: 'linear-gradient(90deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }}>
-                    <PointWithCheck description={"Books and stationery"} />
+                    <PointWithCheck description={<div className='font-bold'>Books and stationery</div>} />
                     <Description description='The book cost and other stationery items may vary for the technical or non-technical students. Technical books may be costlier, but colleges offer a library, and now the time everyone uses laptops, digital services, it may reduce the cost of buying books instead of using digital notes or books. ' />
                 </div>
                 <div className='flex flex-col gap-4 p-6 rounded-2xl' style={{ background: 'linear-gradient(90deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }}>
-                    <PointWithCheck description={"Personal expense"} />
+                    <PointWithCheck description={<div className='font-bold'>Personal expense</div>} />
                     <Description description={`The day-to-day cost of living is dependent on the students. It's dependent upon lifestyle choices and personal money management.`} />
                 </div>
                 <div className='flex flex-col gap-4 p-6 rounded-2xl' style={{ background: 'linear-gradient(90deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }}>
-                    <PointWithCheck description={"Health Insurance"} />
+                    <PointWithCheck description={<div className='font-bold'>Health Insurance</div>} />
                     <Description description='It is compulsory for international students. Every international student who is pursuing any course must have health insurance, and the cost depends on the plan. The general cost of health insurance is $1200-$2500/ year.' />
                     <Description description='Some universities or colleges include the cost of health insurance in the fee structure.' />
                 </div>
                 <div className='flex flex-col gap-4 p-6 rounded-2xl' style={{ background: 'linear-gradient(90deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }}>
-                    <PointWithCheck description={"Transportation"} />
+                    <PointWithCheck description={<div className='font-bold'>Transportation</div>} />
                     <Description description='Most of the students choose to live on campus or li colleges, and the cost of transportation is not much. As the US public transportation is good and frequent services so the cost for traveling and expiring is $300-$800/year.' />
                 </div>
             </div>

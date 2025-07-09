@@ -1,7 +1,7 @@
 import React from 'react';
-import Hidden from '../../../../public/services/hidden.svg';
-import Preadmission from '../../../../public/services/pre-admission.svg'
-import VisaProof from '../../../../public/services/visa-proof.svg'
+import Hidden from '../../../../public/services/hidden.webp';
+import Preadmission from '../../../../public/services/pre-admission.webp'
+import VisaProof from '../../../../public/services/visa-proof.webp'
 import ChooseLoan from './ChooseLoan';
 
 const cardData = [
@@ -25,11 +25,11 @@ const cardData = [
 const SpecialBenefits = () => {
   return (
     <div>
-      <ChooseLoan 
-        heading="Special" 
+      <ChooseLoan
+        heading="Special"
         highlight="Benefits"
         paragraph=""
-        cardData={cardData} 
+        cardData={cardData}
       />
     </div>
   );

@@ -25,7 +25,7 @@ const Why = () => {
             <p className=' text-justify  md:text-sm text-xs  font-light'>
                 Every student's lifestyle is different, but understanding these costs early can help you make smart choices once you're there. Germany offers incredible value for education, but don't forget to look beyond tuition. Knowing your potential monthly expenses gives you a clear picture—and if needed, an education loan can also cover your living costs, not just tuition fees.
             </p>
-            <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center'>
+            <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center md:mt-6 mt-4'>
                 Average Monthly <span className='text-gradient'> Living Expense in Germany </span>
             </h2>
             <p className=' text-justify  md:text-sm text-xs  font-light'>

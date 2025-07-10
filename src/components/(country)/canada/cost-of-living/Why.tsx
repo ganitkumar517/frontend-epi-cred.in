@@ -6,7 +6,7 @@ const Why = () => {
 
 
     return (
-        <div className='flex flex-col gap-6 lg:px-20 md:px-10 px-4   '>
+        <div className='flex flex-col gap-6  lg:px-20 md:px-10 px-4   '>
             <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center'>
                 Why Understanding the  <span className='text-gradient'> cost of living in Canada is Important? </span>
             </h2>
@@ -20,10 +20,10 @@ const Why = () => {
                 <li>Plan and set savings goals for better budget management.</li>
                 <li>Reduce unwanted mental stress, so you can confidently and easily manage your cost of living in Canada.</li>
             </ul>
-            <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center'>
+            <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center md:mt-6 mt-4'>
                 Average Monthly <span className='text-gradient'> Living Expense in Canada </span>
             </h2>
-            <p className=' text-justify  md:text-sm text-xs  font-light'>
+            <p className=' text-justify  md:text-sm text-xs  font-light '>
                 The average monthly living expenses in Canada are around CAD 1,000 to CAD 1,500 per month ( INR 62569 to 93,800), according to the real data analysis by experts.
             </p>
             <p className=' text-justify  md:text-sm text-xs  font-light'>

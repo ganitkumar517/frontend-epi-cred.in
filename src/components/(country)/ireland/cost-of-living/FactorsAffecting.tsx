@@ -29,11 +29,11 @@ export default function FactorsAffecting() {
                 Factors Affecting the
                 <span className='text-gradient'> Cost of Living in Ireland</span>
             </h2>
-            <h3 className='md:text-base lg:text-xl text-sm font-bold py-4 text-[#02347d]'>Location:</h3>
+            <h3 className='md:text-base lg:text-xl text-sm font-bold  text-[#02347d]'>Location:</h3>
             <p className=' text-justify  md:text-sm text-xs  font-light'>
                 Dublin is more expensive than Galway, Limerick, or Cork.
             </p>
-            <div className="w-full overflow-x-auto  max-w-[1280px]   mx-auto mt-6">
+            <div className="w-full overflow-x-auto  max-w-[1280px]   mx-auto ">
                 <TableContainer className='!rounded-none' component={Paper}>
                     <Table sx={{ minWidth: 650, border: '1px solid #640075' }}>
                         <TableHead className='!border-b-[#640075]'>
@@ -67,7 +67,7 @@ export default function FactorsAffecting() {
                     </Table>
                 </TableContainer>
             </div>
-            <h3 className='md:text-base lg:text-xl text-sm font-bold py-4 text-[#02347d]'>Lifestyle & Choices</h3>
+            <h3 className='md:text-base lg:text-xl text-sm font-bold  text-[#02347d]'>Lifestyle & Choices</h3>
             <p className=' text-justify  md:text-sm text-xs  font-light'>The student's lifestyle is also one of the biggest factors in deciding the cost of living. The lifestyle based on the habit of spending like some students prefer cooking at home, walking to the class, sticking to simple routine, and others might travel frequently, eating out regularly spend more on personal items like clothing, gadgets etc.  student's monthly expenses also depend on their lifestyle preferences and spending habits. The cost of living can increase significantly if students frequently spend time dining out, shopping, entertainment, and other personal indulgences.
             </p>
         </div>

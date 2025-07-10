@@ -18,11 +18,11 @@ export default function FactorsAffecting() {
                 Factors Affecting the
                 <span className='text-gradient'> Cost of Living in France</span>
             </h2>
-            <h3 className='md:text-base lg:text-xl text-sm font-bold py-4 text-[#02347d]'>Location</h3>
+            <h3 className='md:text-base lg:text-xl text-sm font-bold  text-[#02347d]'>Location</h3>
             <p className=' text-justify  md:text-sm text-xs  font-light'>
                 Location is one of the most important factors to differentiate the budget, if you are staying in Paris, which costs you double as compared to Toulouse, Little, and Lyon. Here is the table to find out the difference.
             </p>
-            <div className="w-full overflow-x-auto  max-w-[1280px]   mx-auto mt-6">
+            <div className="w-full overflow-x-auto  max-w-[1280px]   mx-auto ">
                 <TableContainer className='!rounded-none' component={Paper}>
                     <Table sx={{ minWidth: 650, border: '1px solid #640075' }}>
                         <TableHead className='!border-b-[#640075]'>
@@ -44,7 +44,7 @@ export default function FactorsAffecting() {
                     </Table>
                 </TableContainer>
             </div>
-            <h3 className='md:text-base lg:text-xl text-sm font-bold py-4 text-[#02347d]'>Lifestyle</h3>
+            <h3 className='md:text-base lg:text-xl text-sm font-bold  text-[#02347d]'>Lifestyle</h3>
             <p className=' text-justify  md:text-sm text-xs  font-light'>
                 Students' preferences and daily habits of spending play an important role in the cost of living. How much you spend shopping, transport, and eating out are some factors based on your lifestyle and choices.
             </p>

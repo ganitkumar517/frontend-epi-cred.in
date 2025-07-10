@@ -37,7 +37,7 @@ const page = () => {
                         'Monthly and Annual Estimates',
                     ]}
                 />
-                <div className='flex flex-col gap-12 mt-12'>
+                <div className='flex flex-col lg:gap-12 md:gap-9 gap-6 mt-12'>
                     <div className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4 flex flex-col gap-6 text-justify'>
                         <p > Finding the actual cost of living in different countries was too hard in the past, but due to developed technologies and real analysis, you can also get a real update of the cost of living in New Zealand for international students. In this article, we will share with you the real expense-based cost of living and the factors that affect the cost of living in New Zealand. Studying in New Zealand and planning of budget is a best idea to avoid overspending, so make your plan today and focus on your studies to grab good opportunities. Let's break down the cost of living and understand the factors, tips, and real-based data analysis of the cost of living.</p>
                     </div>

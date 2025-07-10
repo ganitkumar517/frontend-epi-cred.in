@@ -21,7 +21,7 @@ const Why = () => {
 
 
     return (
-        <div className='flex flex-col gap-6 lg:px-20 md:px-10 px-4   '>
+        <div className='flex flex-col gap-6  lg:px-20 md:px-10 px-4   '>
             <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center'>
                 Why Understanding the  <span className='text-gradient'> cost of living in Australia is Important? </span>
             </h2>
@@ -35,10 +35,10 @@ const Why = () => {
                 <li>Focus more on your studies, less on your wallet.</li>
                 <li>Feel secure, knowing what's coming.</li>
             </ul>
-            <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center'>
+            <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center md:mt-6 mt-4'>
                 Average Monthly <span className='text-gradient'> Living Expense in Australia </span>
             </h2>
-            <p className=' text-justify  md:text-sm text-xs  font-light'>
+            <p className=' text-justify  md:text-sm text-xs  font-light '>
                 According to Numbeo, Indian students in Australia typically spend between AUD 1,400 and AUD 2,200 per month, excluding accommodation. That's roughly ₹89,865 in Indian currency, depending on lifestyle and location. The factors affecting the monthly cost of living in Australia are accommodation, food, transportation, utilities, miscellaneous, etc. The amount varies depending on your city, housing, and lifestyle.
             </p>
             <p className=' text-justify  md:text-sm text-xs  font-semibold'>

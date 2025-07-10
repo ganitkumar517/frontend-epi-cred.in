@@ -37,7 +37,7 @@ const page = () => {
                         'Monthly and Annual Estimates',
                     ]}
                 />
-                <div className='flex flex-col gap-12 mt-12'>
+                <div className='flex flex-col lg:gap-12 md:gap-9 gap-6 mt-12'>
                     <div className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4 flex flex-col gap-6 text-justify'>
                         <p >Moving to Canada for higher studies? As an international student, it is essential to understand the financial budget required for living expenses in Canada. In Canada, the cost-of-living factors depend on various factors. According to Numbeo, an Indian student needs INR 88 thousand per month for living in Canada, excluding the house rent, as it varies from place to place. Let's understand each factor one by one that affects the cost of living, and in last, some tips to manage your cost of living in Canada.</p>
                     </div>

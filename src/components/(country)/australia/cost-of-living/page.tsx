@@ -37,7 +37,7 @@ const page = () => {
                         'Monthly and Annual Estimates',
                     ]}
                 />
-                <div className='flex flex-col gap-12 mt-12'>
+                <div className='flex flex-col lg:gap-12 md:gap-9 gap-6 mt-12'>
                     <div className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4 flex flex-col gap-6 text-justify'>
                         <p >Pursuing higher education in Australia will be a great option, because of numerous reasons including world-renowned universities, and great career opportunities after completion of the course. Places like the USA, the UK, or countries of Europe are comparably expensive as compared to Australia, which is more budget-friendly for international students. But this is not enough to estimate the cost of living, while university brochures and travel photos show the exciting side. Understanding the cost of living in Australia and planning can make all the difference.</p>
                         <p>Here, understand all the factors affecting the cost of living and find out the average monthly expenses in Australia for international students.</p>

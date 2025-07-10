@@ -16,15 +16,15 @@ const TableCanadaCities = () => (
             <Table sx={{ minWidth: 650, border: '1px solid #640075' }}>
                 <TableHead>
                     <TableRow sx={{ backgroundColor: '#640075' }}>
-                        <TableCell sx={{ color: 'white', fontWeight: 'bold', textAlign: 'center' }}>City</TableCell>
-                        <TableCell sx={{ color: 'white', fontWeight: 'bold', textAlign: 'center' }}>Average Student Rent (Monthly)(CAD)</TableCell>
+                        <TableCell sx={{ color: 'white', fontWeight: 'bold', textAlign: 'center' }} className='md:text-sm text-xs'>City</TableCell>
+                        <TableCell sx={{ color: 'white', fontWeight: 'bold', textAlign: 'center' }} className='md:text-sm text-xs'>Average Student Rent (Monthly)(CAD)</TableCell>
                     </TableRow>
                 </TableHead>
                 <TableBody>
                     {locationData.map((row, index) => (
                         <TableRow key={row.city} sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}>
-                            <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }}>{row.city}</TableCell>
-                            <TableCell sx={{ border: '1px solid black', textAlign: 'center' }}>{row.rent}</TableCell>
+                            <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='md:text-sm text-xs'>{row.city}</TableCell>
+                            <TableCell sx={{ border: '1px solid black', textAlign: 'center' }} className='md:text-sm text-xs'>{row.rent}</TableCell>
                         </TableRow>
                     ))}
                 </TableBody>

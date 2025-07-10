@@ -14,7 +14,7 @@ const Why = () => {
                 The USA is one of the developed countries in the world, renowned for its strong economy and diverse culture. It is also known for its quality education and top preferences among international students. When we are planning to study in the USA, it's important to understand the cost of living for international students. Let's understand the factors affecting the cost of living like Location, lifestyle, type of accommodation, transportation, personal expense etc. In this article we will find out the cost of living in the USA and get to know about the factors, pro & cons of living in USA, and tips you should do and avoid these mistakes to make your cost-of-living budget friendly.
             </p>
             <p className=' text-justify  md:text-sm text-xs  font-light'>Overview of studying in the USA and the importance of understanding living expenses.  </p>
-            <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center'>
+            <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center md:mt-6 mt-4'>
                 Average Monthly <span className='text-gradient'> Living Expense in USA </span>
             </h2>
             <p className=' text-justify  md:text-sm text-xs  font-light'>

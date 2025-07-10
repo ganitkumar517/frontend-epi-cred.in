@@ -27,7 +27,7 @@ const page = () => {
             <Nav>
                 <Cost0fLivingBanner
                     textColor="#C71010"
-                    title="United Kingdom"
+                    title="UK"
                     description='Find the real and accurate cost of living in just a few easy steps.'
                     descriptionColor="#000"
                     logoSrc="/country-image/united.png"
@@ -38,7 +38,7 @@ const page = () => {
                         'Monthly and Annual Estimates',
                     ]}
                 />
-                <div className='flex flex-col gap-12 mt-12'>
+                <div className='flex flex-col lg:gap-12 md:gap-9 gap-6 mt-12'>
                     <div className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4 flex flex-col gap-6 text-justify'>
                         <p> The United Kingdom is the one of the top places for higher studies. International students in the UK spend around £900–£1,300 per month (approximately INR 1 lakh to INR 1,500 thousand), depending on the location and lifestyle, excluding tuition fees. For the International students the average budget not only depends on the course you want to pursue in the UK, but it also depends on the daily expenses and cost of living. Let’s understand the detailed monthly costs, key factors influencing the cost, and tips to manage your budget in the UK. </p>
                     </div>

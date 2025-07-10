@@ -31,7 +31,7 @@ const Why = () => {
                 <li>Plan if you need a loan or a scholarship</li>
                 <li>Focus on your studies, not your bank balance</li>
             </ul>
-            <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center'>
+            <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center md:mt-6 mt-4'>
                 Average Monthly <span className='text-gradient'> Living Expense in France </span>
             </h2>
             <p className=' text-justify  md:text-sm text-xs  font-light'>The average cost of living in India is around 30,000 rupees per month, but in France, the average living cost is around €700 to €1,500 (INR 68,000 to INR 1,42,000) per month.</p>

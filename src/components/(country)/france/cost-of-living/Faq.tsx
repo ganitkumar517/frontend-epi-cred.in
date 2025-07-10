@@ -18,17 +18,17 @@ const CostOfLivingTable = () => (
             <Table sx={{ minWidth: 650, border: '1px solid #640075' }}>
                 <TableHead>
                     <TableRow sx={{ backgroundColor: '#640075' }}>
-                        <TableCell sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }}>Particulars</TableCell>
-                        <TableCell sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }}>Average Monthly Cost (EUR)</TableCell>
-                        <TableCell sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }}>Average Monthly Cost (INR)</TableCell>
+                        <TableCell sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='md:text-sm text-xs'>Particulars</TableCell>
+                        <TableCell sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='md:text-sm text-xs'>Average Monthly Cost (EUR)</TableCell>
+                        <TableCell sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='md:text-sm text-xs'>Average Monthly Cost (INR)</TableCell>
                     </TableRow>
                 </TableHead>
                 <TableBody>
                     {costOfLivingData.map((row, index) => (
                         <TableRow key={index} sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}>
-                            <TableCell sx={{ fontWeight: row.isTotal ? 'bold' : 'normal', border: '1px solid black' }}>{row.costType}</TableCell>
-                            <TableCell sx={{ fontWeight: row.isTotal ? 'bold' : 'normal', border: '1px solid black' }}>{row.amountEUR}</TableCell>
-                            <TableCell sx={{ fontWeight: row.isTotal ? 'bold' : 'normal', border: '1px solid black' }}>{row.amountINR}</TableCell>
+                            <TableCell sx={{ fontWeight: row.isTotal ? 'bold' : 'normal', border: '1px solid black' }} className='md:text-sm text-xs'>{row.costType}</TableCell>
+                            <TableCell sx={{ fontWeight: row.isTotal ? 'bold' : 'normal', border: '1px solid black' }} className='md:text-sm text-xs'>{row.amountEUR}</TableCell>
+                            <TableCell sx={{ fontWeight: row.isTotal ? 'bold' : 'normal', border: '1px solid black' }} className='md:text-sm text-xs'>{row.amountINR}</TableCell>
                         </TableRow>
                     ))}
                 </TableBody>

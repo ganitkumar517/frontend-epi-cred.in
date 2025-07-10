@@ -26,7 +26,7 @@ const Why = () => {
                 <li>Assists in finding the right scholarships or financial aid</li>
                 <li>Makes settling in Ireland easier and more comfortable</li>
             </ul>
-            <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center'>
+            <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center md:mt-6 mt-4'>
                 Average Monthly <span className='text-gradient'> Living Expense in Ireland </span>
             </h2>
             <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl md:p-6  p-3 '>

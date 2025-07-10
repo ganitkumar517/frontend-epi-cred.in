@@ -33,7 +33,7 @@ const Why = () => {
                 <li>Planning and savings goals for better budget management.</li>
                 <li>Reduce unwanted mental stress, and you can confidently and easily manage your cost of living in UK.</li>
             </ul>
-            <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center'>
+            <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center md:mt-6 mt-4'>
                 Average Monthly <span className='text-gradient'> Living Expense in UK </span>
             </h2>
             <p className=' text-justify  md:text-sm text-xs  font-light'>The cost of living in the United Kingdom is largely relies on various parameters, namely accommodation location, lifestyle, eating habits, and transport. Typically, the approximate monthly expenditure of international students residing in the UK varies between £900 to £1,200 per month in suburban locations and £1.300 to £1,400 in metropolitan cities such as London, etc.

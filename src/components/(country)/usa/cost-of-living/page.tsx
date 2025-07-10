@@ -37,7 +37,7 @@ const page = () => {
                         'Monthly and Annual Estimates',
                     ]}
                 />
-                <div className='flex flex-col gap-12 mt-12'>
+                <div className='flex flex-col lg:gap-12 md:gap-9 gap-6 mt-12'>
                     <div className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4 flex flex-col gap-6 text-justify'>
                         <p >If you are planning to study in the USA, it's important to understand and know about the cost of living in the USA to avoid unexpected costs and expenses. The cost of living varies depending on lifestyle, location, college, etc. On average the international student may spend between $10,000 to $18,000 per year on living expenses excluding the college fee and extracurricular activities. Let's understand briefly about the cost of living in USA: </p>
                     </div>

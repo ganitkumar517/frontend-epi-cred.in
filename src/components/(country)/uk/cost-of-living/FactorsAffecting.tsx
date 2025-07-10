@@ -28,14 +28,14 @@ export default function FactorsAffecting() {
             <h2 className='md:text-xl lg:text-2xl text-base  font-bold text-center '>
                 Factors Affecting <span className='text-gradient'>Cost of living in the UK</span>
             </h2>
-            <h3 className='md:text-base lg:text-xl text-sm font-bold py-4 text-[#02347d]'>Location</h3>
+            <h3 className='md:text-base lg:text-xl text-sm font-bold  text-[#02347d]'>Location</h3>
             <p className=' text-justify  md:text-sm text-xs  font-light'>
                 Location is one of the biggest factors in the cost of living. In urban cities like London, the cost of living is quite high compared to suburban cities.
             </p>
             <p className=' text-justify  md:text-sm text-xs  font-light'>
                 Check the cost of living of London, Manchester, Leeds etc. in the UK
             </p>
-            <div className="w-full overflow-x-auto  max-w-[1280px]   mx-auto mt-6">
+            <div className="w-full overflow-x-auto  max-w-[1280px]   mx-auto ">
                 <TableContainer className='!rounded-none' component={Paper}>
                     <Table sx={{ minWidth: 650, border: '1px solid #640075' }}>
                         <TableHead className='!border-b-[#640075]'>
@@ -57,7 +57,7 @@ export default function FactorsAffecting() {
                     </Table>
                 </TableContainer>
             </div>
-            <h3 className='md:text-base lg:text-xl text-sm font-bold py-4 text-[#02347d]'>Lifestyle</h3>
+            <h3 className='md:text-base lg:text-xl text-sm font-bold  text-[#02347d]'>Lifestyle</h3>
             <p className=' text-justify  md:text-sm text-xs  font-light'>
                 Dining out, shopping habits, and travel increase costs. Check the monthly expense like rent, food, transport and monthly cost in UK
             </p>

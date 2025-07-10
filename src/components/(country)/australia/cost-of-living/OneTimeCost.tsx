@@ -12,7 +12,7 @@ const OneTimeCost = () => {
             </h2>
             <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl md:p-6  p-3 '>
                 <p className="md:text-sm text-xs">These are often forgotten but can dent your budget if you’re not ready:</p>
-                <h3 className='md:text-base text-sm py-3'>Fight Tickets</h3>
+                <h3 className='md:text-base text-sm py-3 font-semibold'>Fight Tickets</h3>
                 <div className="grid grid-cols-1  gap-4">
                     {[
                         <p>
@@ -25,7 +25,7 @@ const OneTimeCost = () => {
                         </div>
                     ))}
                 </div>
-                <h3 className='md:text-base text-sm py-3'>Visa Application Fees</h3>
+                <h3 className='md:text-base text-sm py-3 font-semibold'>Visa Application Fees</h3>
                 <div className="grid grid-cols-1  gap-4">
                     {[
                         <p>

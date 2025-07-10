@@ -30,11 +30,11 @@ export default function FactorsAffecting() {
                 Factors Affecting the
                 <span className='text-gradient'> Cost of Living in Canada</span>
             </h2>
-            <h3 className='md:text-base lg:text-xl text-sm font-bold py-4 text-[#02347d]'>Location</h3>
+            <h3 className='md:text-base lg:text-xl text-sm font-bold  text-[#02347d]'>Location</h3>
             <p className=' text-justify  md:text-sm text-xs  font-light'>
                 Location is one of the major factors of cost of living, not only in Canada but everywhere in the world. The living costs of urban and big cities are more than those of suburban and rural cities.
             </p>
-            <div className="w-full overflow-x-auto  max-w-[1280px]   mx-auto mt-6">
+            <div className="w-full overflow-x-auto  max-w-[1280px]   mx-auto ">
                 <TableContainer className='!rounded-none' component={Paper}>
                     <Table sx={{ minWidth: 650, border: '1px solid #640075' }}>
                         <TableHead className='!border-b-[#640075]'>
@@ -54,7 +54,7 @@ export default function FactorsAffecting() {
                     </Table>
                 </TableContainer>
             </div>
-            <h3 className='md:text-base lg:text-xl text-sm font-bold py-4 text-[#02347d]'>Lifestyle</h3>
+            <h3 className='md:text-base lg:text-xl text-sm font-bold  text-[#02347d]'>Lifestyle</h3>
             <p className=' text-justify  md:text-sm text-xs  font-light'>
                 Lifestyle depends on person to person and their habit of spending. E.g., eating out frequently, entertainment spending, and shopping habits all influence the monthly budget.
             </p>

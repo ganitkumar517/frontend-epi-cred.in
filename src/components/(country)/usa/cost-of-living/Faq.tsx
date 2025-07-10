@@ -47,9 +47,9 @@ const TableUSCities = () => (
             <Table sx={{ minWidth: 650, border: '1px solid #640075' }}>
                 <TableHead>
                     <TableRow sx={{ backgroundColor: '#640075' }}>
-                        <TableCell sx={{ color: 'white', fontWeight: 'bold', textAlign: 'center' }}>City</TableCell>
-                        <TableCell sx={{ color: 'white', fontWeight: 'bold', textAlign: 'center' }}>Average Monthly cost of Living (USD)</TableCell>
-                        <TableCell sx={{ color: 'white', fontWeight: 'bold', textAlign: 'center' }}>In Rupees</TableCell>
+                        <TableCell sx={{ color: 'white', fontWeight: 'bold', textAlign: 'center' }} className='md:text-sm text-xs'>City</TableCell>
+                        <TableCell sx={{ color: 'white', fontWeight: 'bold', textAlign: 'center' }} className='md:text-sm text-xs'>Average Monthly cost of Living (USD)</TableCell>
+                        <TableCell sx={{ color: 'white', fontWeight: 'bold', textAlign: 'center' }} className='md:text-sm text-xs'>In Rupees</TableCell>
                     </TableRow>
                 </TableHead>
                 <TableBody>
@@ -62,9 +62,9 @@ const TableUSCities = () => (
                             </TableRow>
                             {section.rows.map((row, index) => (
                                 <TableRow key={row.city} sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}>
-                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }}>{row.city}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black', textAlign: 'center' }}>{row.usd}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black', textAlign: 'center' }}>{row.inr}</TableCell>
+                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='md:text-sm text-xs'>{row.city}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black', textAlign: 'center' }} className='md:text-sm text-xs'>{row.usd}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black', textAlign: 'center' }} className='md:text-sm text-xs'>{row.inr}</TableCell>
                                 </TableRow>
                             ))}
                         </React.Fragment>

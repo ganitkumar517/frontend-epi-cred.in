@@ -33,7 +33,7 @@ const Why = () => {
                 <li>Better understanding of financial budget preparation and management.</li>
                 <li>Feel confident and prepare for what to do next after the completion of higher education.</li>
             </ul>
-            <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center'>
+            <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center md:mt-6 mt-4'>
                 Average Monthly <span className='text-gradient'> Living Expense in New Zealand </span>
             </h2>
             <p className=' text-justify  md:text-sm text-xs  font-light'>The average monthly cost of living in New Zealand are dependent on these expenses, like housing rent, food, transport, internet, bills etc.</p>

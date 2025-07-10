@@ -20,13 +20,13 @@ export default function FactorsAffecting() {
                 Factors Affecting the
                 <span className='text-gradient'> Cost of Living in New Zealand</span>
             </h2>
-            <h3 className='md:text-base lg:text-xl text-sm font-bold py-4 text-[#02347d]'>Location</h3>
+            <h3 className='md:text-base lg:text-xl text-sm font-bold  text-[#02347d]'>Location</h3>
             <p className=' text-justify  md:text-sm text-xs  font-light'>
                 The cost of living in New Zealand also varies from big cities to small cities; the big cities like Auckland and Wellington are expensive due to higher rent and living standards.
                 Other than big cities, small urban or suburban placesbudget-friendly, and well well-developed infrastructure and a good quality of living.
             </p>
             <p className=' text-justify  md:text-sm text-xs  font-light'>Check the yearly rental comparison in big cities like Auckland & small cities like Hamilton in this table:</p>
-            <div className="w-full overflow-x-auto  max-w-[1280px]   mx-auto mt-6">
+            <div className="w-full overflow-x-auto  max-w-[1280px]   mx-auto ">
                 <TableContainer className='!rounded-none' component={Paper}>
                     <Table sx={{ minWidth: 650, border: '1px solid #640075' }}>
                         <TableHead className='!border-b-[#640075]'>
@@ -50,7 +50,7 @@ export default function FactorsAffecting() {
                     </Table>
                 </TableContainer>
             </div>
-            <h3 className='md:text-base lg:text-xl text-sm font-bold py-4 text-[#02347d]'>Lifestyle</h3>
+            <h3 className='md:text-base lg:text-xl text-sm font-bold  text-[#02347d]'>Lifestyle</h3>
             <p className=' text-justify  md:text-sm text-xs  font-light'>
                 The student's lifestyle is also one of the biggest factors in deciding the cost of living. The lifestyle is based on the habit of spending time like some students prefer cooking at home, walking to class, sticking to a simple routine, etc.
             </p>

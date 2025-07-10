@@ -15,16 +15,16 @@ export default function FactorsAffecting() {
     ];
 
     return (
-        <div className='flex flex-col gap-6 lg:px-20 md:px-10 px-4 '>
+        <div className='flex flex-col  gap-6 lg:px-20 md:px-10 px-4 '>
             <h2 className='md:text-xl lg:text-2xl text-base  font-bold text-center '>
                 What factors affect the
                 <span className='text-gradient'> Cost of living in Australia?</span>
             </h2>
-            <h3 className='md:text-base lg:text-xl text-sm font-bold py-4 text-[#02347d]'>Location</h3>
+            <h3 className='md:text-base lg:text-xl text-sm font-bold  text-[#02347d]'>Location</h3>
             <p className=' text-justify  md:text-sm text-xs  font-light'>
                 The Cost of living in Australia varies from one location from big cities to small suburban cities. Here is the list to check the cost of living from place to place.
             </p>
-            <div className="w-full overflow-x-auto  max-w-[1280px]   mx-auto mt-6">
+            <div className="w-full overflow-x-auto  max-w-[1280px]   mx-auto ">
                 <TableContainer className='!rounded-none' component={Paper}>
                     <Table sx={{ minWidth: 650, border: '1px solid #640075' }}>
                         <TableHead className='!border-b-[#640075]'>
@@ -46,7 +46,7 @@ export default function FactorsAffecting() {
                     </Table>
                 </TableContainer>
             </div>
-            <h3 className='md:text-base lg:text-xl text-sm font-bold py-4 text-[#02347d]'>Lifestyle</h3>
+            <h3 className='md:text-base lg:text-xl text-sm font-bold  text-[#02347d]'>Lifestyle</h3>
             <p className=' text-justify  md:text-sm text-xs  font-light'>
                 The Cost of living generally depends on the students' spending and saving behaviour. It depends on personal choices and preferences. E.g.. Eating out vs cooking at home or savings vs spending.
             </p>

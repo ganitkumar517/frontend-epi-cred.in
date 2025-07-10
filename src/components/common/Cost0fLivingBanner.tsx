@@ -28,7 +28,7 @@ const Cost0fLivingBanner: React.FC<Cost0fLivingBannerProps> = ({
     const [isDialogOpen, setIsDialogOpen] = useState(false);
 
     const handleCheckEligibility = () => {
-        router.push('/loan-eligibility-checker');
+        router.push('/living-calculator');
     };
 
     const handleApplyNow = () => {
@@ -62,10 +62,10 @@ const Cost0fLivingBanner: React.FC<Cost0fLivingBannerProps> = ({
                             <HomeOutlinedIcon className="text-[#DA00FF] cursor-pointer" onClick={() => router.push('/')} />
                             <span className="text-[#02347D]">{'>'}</span>
                             <>
-                                <span className="text-[#02347D] lg:text-base md:text-sm text-xs cursor-pointer hover:underline" onClick={() => router.push('/education-loan')}> {title}</span>
+                                <span className="text-black lg:text-base md:text-sm xs:text-xs text-[10px] " > {title}</span>
                                 <span className="text-[#02347D]">{'>'}</span>
                             </>
-                            <span className="text-[#02347D] lg:text-base md:text-sm text-xs">Cost of Living in {title}</span>
+                            <span className="text-[#DA00FF] lg:text-base md:text-sm xs:text-xs text-[10px] cursor-pointer !hover:underline " >Cost of Living in {title}</span>
                         </div>
                         <Image
                             src={logoSrc}
@@ -76,7 +76,7 @@ const Cost0fLivingBanner: React.FC<Cost0fLivingBannerProps> = ({
                         />
                     </div>
                 </div>
-                <div className="flex flex-col md:w-3/5 w-full items-start justify-center gap-2 xl:h-[400px] md:h-[280px] relative lg:pl-16 md:pl-8 pl-4  lg:pt-7">
+                <div className="flex flex-col md:w-3/5 w-full items-start justify-center gap-2 xl:h-[400px] md:h-[280px] relative lg:pl-16 md:pl-8 px-4 md:px-0  lg:pt-7">
 
                     <h1
                         className="xl:text-4xl lg:text-3xl mxs:text-2xl text-xl font-bold text-nowrap z-20 "
@@ -85,12 +85,12 @@ const Cost0fLivingBanner: React.FC<Cost0fLivingBannerProps> = ({
                         Cost of Living in {title}
                     </h1>
                     <p
-                        className="xl:base md:text-sm text-xs z-20"
+                        className="xl:text-base md:text-sm text-xs z-20"
                         style={{ color: descriptionColor }}
                     >
                         {description}
                     </p>
-                    <ul className="grid grid-cols-1 xl:gap-6  gap-4 xl:text-base text-sm">
+                    <ul className="grid grid-cols-1 xl:gap-6  gap-4 md:text-sm text-xs mt-4">
                         {listItems.map((item, index) => (
                             <li key={index} className="flex items-center gap-2">
                                 <Image
@@ -103,18 +103,18 @@ const Cost0fLivingBanner: React.FC<Cost0fLivingBannerProps> = ({
                             </li>
                         ))}
                     </ul>
-                    <div className="flex lg:gap-10  lg:mt-8 mt-6 gap-5 z-20">
+                    <div className="flex flex-col md:flex-row justify-between lg:gap-16 w-full max-w-[600px] lg:mt-8 mt-6 gap-5 ">
                         <button
-                            className="shin bg-white border-gradient  text-sm p-2 md:text-base  w-[140px] xs:w-[160px] lg:w-[180px] rounded-lg font-bold hover:scale-105 transition-custom"
+                            className="shin bg-white border-gradient  text-sm p-2 md:text-base  w-full  rounded-lg font-bold hover:scale-105 transition-custom"
                             onClick={handleCheckEligibility}
                         >
-                            <div className="text-gradient">Check Eligibility</div>
+                            <div className="text-gradient">Check Real Cost of Living</div>
                         </button>
                         <button
-                            className="shin bg-custom-effect p-2  text-sm md:text-base xs:w-[160px] w-[140px] lg:w-[180px] rounded-lg text-white font-bold hover:scale-105 transition-custom"
+                            className="shin bg-custom-effect p-2  text-sm md:text-base  w-full rounded-lg text-white font-bold hover:scale-105 transition-custom"
                             onClick={handleApplyNow}
                         >
-                            Apply Now
+                            Apply for Study Loan
                         </button>
                     </div>
                 </div>
@@ -123,7 +123,7 @@ const Cost0fLivingBanner: React.FC<Cost0fLivingBannerProps> = ({
                 isShow={isDialogOpen}
                 onClose={handleFormClose}
                 prize={getPrizeFromUrl()}
-                onClickName="forex-card"
+                onClickName="Cost 0f Living"
                 leadBySource={typeof window !== 'undefined' ? window.location.href : 'fallback-url'}
             />
         </div>

@@ -20,17 +20,17 @@ const TableAustraliaExpenses = () => (
             <Table sx={{ minWidth: 650, border: '1px solid #640075' }}>
                 <TableHead>
                     <TableRow sx={{ backgroundColor: '#640075' }}>
-                        <TableCell sx={{ color: 'white', fontWeight: 'bold', textAlign: 'center' }}>Expense Category</TableCell>
-                        <TableCell sx={{ color: 'white', fontWeight: 'bold', textAlign: 'center' }}>Approx. Monthly Cost (AUD)</TableCell>
-                        <TableCell sx={{ color: 'white', fontWeight: 'bold', textAlign: 'center' }}>Approx. Monthly Cost (INR)</TableCell>
+                        <TableCell sx={{ color: 'white', fontWeight: 'bold', textAlign: 'center' }} className='md:text-sm text-xs'>Expense Category</TableCell>
+                        <TableCell sx={{ color: 'white', fontWeight: 'bold', textAlign: 'center' }} className='md:text-sm text-xs'>Approx. Monthly Cost (AUD)</TableCell>
+                        <TableCell sx={{ color: 'white', fontWeight: 'bold', textAlign: 'center' }} className='md:text-sm text-xs'>Approx. Monthly Cost (INR)</TableCell>
                     </TableRow>
                 </TableHead>
                 <TableBody>
                     {expenseData.map((row, index) => (
                         <TableRow key={row.category} sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}>
-                            <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }}>{row.category}</TableCell>
-                            <TableCell sx={{ border: '1px solid black', textAlign: 'center' }}>{row.aud}</TableCell>
-                            <TableCell sx={{ border: '1px solid black', textAlign: 'center' }}>{row.inr}</TableCell>
+                            <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='md:text-sm text-xs'>{row.category}</TableCell>
+                            <TableCell sx={{ border: '1px solid black', textAlign: 'center' }} className='md:text-sm text-xs'>{row.aud}</TableCell>
+                            <TableCell sx={{ border: '1px solid black', textAlign: 'center' }} className='md:text-sm text-xs'>{row.inr}</TableCell>
                         </TableRow>
                     ))}
                 </TableBody>

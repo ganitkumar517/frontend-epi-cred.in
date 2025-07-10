@@ -37,7 +37,7 @@ const page = () => {
                         'Monthly and Annual Estimates',
                     ]}
                 />
-                <div className='flex flex-col gap-12 mt-12'>
+                <div className='flex flex-col lg:gap-12 md:gap-9 gap-6 mt-12'>
                     <div className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4 flex flex-col gap-6 text-justify'>
                         <p >France is a top destination for pursuing higher studies. If you are planning to move and pursue higher studies in France, check the cost of living and all key factors to decide the cost of living. In this article, we will discover all the factors to understand the real value of the cost of living in France.</p>
                     </div>

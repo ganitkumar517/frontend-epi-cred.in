@@ -89,7 +89,7 @@ const Cost = () => {
                     <Table sx={{ minWidth: 650, border: '1px solid black' }} aria-label="loan comparison table">
                         <TableHead>
                             <TableRow sx={{ backgroundColor: '#640075' }}>
-                                {['Study Level', 'Annual Tuition Fees (NZD)', 'Notes'].map(
+                                {['Study Level', 'Annual Tuition Fees (CAD)', 'Notes'].map(
                                     (header, index) => (
                                         <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black', textAlign: 'center' }} className='w-1/3 md:text-sm text-xs'>
                                             {header}

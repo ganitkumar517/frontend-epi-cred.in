@@ -29,7 +29,7 @@ const page = () => {
                     title="USA"
                     description='Find the real and accurate cost of living in just a few easy steps.'
                     descriptionColor="#000"
-                    logoSrc="/country-image/usa.png"
+                    logoSrc="/country-image/america.webp"
                     logoAlt="usa-flag"
                     listItems={[
                         'Ideal for Study Abroad Planning',

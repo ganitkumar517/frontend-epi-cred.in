@@ -161,12 +161,23 @@ const ListingData = ({ selectedCountry }: { selectedCountry: string }) => {
                             );
 
                         case 'Country':
-                            return (filters as string[]).some((selectedCountry) =>
-                                selectedCountry &&
-                                scholarship.country
-                                    ?.toLowerCase()
-                                    .includes(selectedCountry.toLowerCase())
-                            );
+                            return (filters as string[]).some((selectedCountry) => {
+                                if (!selectedCountry) return false;
+                                // Always include scholarships with country "Global"
+                                if (
+                                    scholarship.country &&
+                                    scholarship.country.toLowerCase() === 'global'
+                                ) {
+                                    return true;
+                                }
+                                // Otherwise, match selected country
+                                return (
+                                    scholarship.country &&
+                                    scholarship.country
+                                        .toLowerCase()
+                                        .includes(selectedCountry.toLowerCase())
+                                );
+                            });
 
                         case 'Scholarship Type':
                             return (filters as string[]).some(
@@ -239,7 +250,7 @@ const ListingData = ({ selectedCountry }: { selectedCountry: string }) => {
                 });
             });
     };
-    console.log(selectedFiltersQuery, 'this is selected filters query')
+    console.log(filteredScholarships, 'this is selected filters query')
     return (
 
         <div className="home-page">

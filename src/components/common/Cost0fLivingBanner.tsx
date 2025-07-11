@@ -50,7 +50,7 @@ const Cost0fLivingBanner: React.FC<Cost0fLivingBannerProps> = ({
 
 
     return (
-        <div className="xl:h-[400px] md:h-[300px] relative">
+        <div className="xl:h-[400px] md:h-[300px] md:mt-10 xl:mt-0 mt-0 relative">
 
 
             <div className="flex flex-col md:flex-row items-center  gap-3 md:gap-0">
@@ -58,7 +58,7 @@ const Cost0fLivingBanner: React.FC<Cost0fLivingBannerProps> = ({
                     className="md:w-2/5 w-full flex justify-center items-center  lg:p-14  md:h-[280px] xl:h-[400px] z-20"
                 >
                     <div className="px-4">
-                        <div className='flex items-center gap-1.5 py-3 ' >
+                        <div className='flex items-center gap-1.5 py-3 text-sm md:text-xs ' >
                             <HomeOutlinedIcon className="text-[#DA00FF] cursor-pointer" onClick={() => router.push('/')} />
                             <span className="text-[#02347D]">{'>'}</span>
                             <>

@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import Grid from '@/components/common/Grid';
 import ClaimFormDialog from "@/components/trending-page/ClaimFormDialog";
+import HomeOutlinedIcon from '@mui/icons-material/HomeOutlined';
 
 const CostOfStudyBanner = ({
     textColor = '#F37A1D',
@@ -43,15 +44,26 @@ const CostOfStudyBanner = ({
 
 
     return (
-        <div className="xl:h-[400px] md:h-[300px] relative">
-            <div className="w-full h-full absolute left-0 right-0 top-0 z-10">
+        <div className="xl:h-[400px] md:h-[300px] md:mt-10 xl:mt-0 mt-0 relative">
+            {/* <div className="w-full h-full absolute left-0 right-0 top-0 z-10">
                 <Grid />
-            </div>
+            </div> */}
             <div className="flex flex-col md:flex-row items-center  gap-3 md:gap-0">
                 <div
                     className="md:w-2/5 w-full flex justify-center items-center  lg:p-14  md:h-[280px] xl:h-[400px] z-20"
                 >
                     <div className="px-4">
+                        <div className='flex items-center gap-1.5 py-3 text-sm md:text-xs ' >
+                            <HomeOutlinedIcon className="text-[#DA00FF] cursor-pointer" onClick={() => router.push('/')} />
+                            <span className="text-[#02347D]">{'>'}</span>
+                            <>
+                                <span className="text-black lg:text-base md:text-sm xs:text-xs text-[10px] " >
+                                    {title.trim().split(' ').slice(-1)[0]}
+                                </span>
+                                <span className="text-[#02347D]">{'>'}</span>
+                            </>
+                            <span className="text-[#DA00FF] lg:text-base md:text-sm xs:text-xs text-[10px] cursor-pointer !hover:underline " >{title}</span>
+                        </div>
                         <Image
                             src={logoSrc}
                             alt={logoAlt}

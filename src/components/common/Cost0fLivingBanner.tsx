@@ -50,7 +50,7 @@ const Cost0fLivingBanner: React.FC<Cost0fLivingBannerProps> = ({
 
 
     return (
-        <div className="xl:h-[400px] md:h-[300px] relative">
+        <div className="xl:h-[400px] md:h-[300px] md:mt-10 xl:mt-0 mt-0 relative">
 
 
             <div className="flex flex-col md:flex-row items-center  gap-3 md:gap-0">

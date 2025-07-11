@@ -39,7 +39,7 @@ const page = () => {
                     title="Australia Education Loan"
                     description='Get the best education loan to study in the Australia with EpiCred'
                     descriptionColor="#000"
-                    logoSrc="/country-image/aus.png"
+                    logoSrc="/country-image/aus.webp"
                     logoAlt="australia-flag"
                     interestRate="Starting from 9.03%"
                     serviceCharge="Free of cost"

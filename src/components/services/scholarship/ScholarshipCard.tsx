@@ -58,6 +58,14 @@ const countryFlagMap: { [key: string]: { url: string; alt: string } } = {
   }
 };
 
+function getScholarshipsPerPage() {
+  if (typeof window === "undefined") return 9; // SSR fallback
+  const width = window.innerWidth;
+  if (width >= 1024) return 9; // desktop
+  if (width >= 768) return 10; // tablet
+  return 9; // mobile and default
+}
+
 const ScholarshipCard: React.FC<ScholarshipCardProps> = ({
   selectedFilters,
   onFilterRemove,
@@ -65,9 +73,20 @@ const ScholarshipCard: React.FC<ScholarshipCardProps> = ({
   isLoading,
 }) => {
   const [currentPage, setCurrentPage] = useState(1);
-  const scholarshipsPerPage = 10;
+  const [scholarshipsPerPage, setScholarshipsPerPage] = useState(getScholarshipsPerPage());
   const [convertedScholarships, setConvertedScholarships] = useState<any[]>([]);
   const [fetchConversion] = useLazyConvertCurrencyQuery();
+
+  // Listen for resize to update scholarshipsPerPage
+  useEffect(() => {
+    function handleResize() {
+      setScholarshipsPerPage(getScholarshipsPerPage());
+    }
+    window.addEventListener("resize", handleResize);
+    // Set on mount in case SSR mismatch
+    handleResize();
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   useEffect(() => {
     const convertCurrencies = async () => {
@@ -186,9 +205,9 @@ const ScholarshipCard: React.FC<ScholarshipCardProps> = ({
                 className="rounded-2xl border border-[#E6E6E6] bg-[#F7FAFF] shadow-[0px_8px_32px_8px_rgba(0,0,0,0.08)] hover:shadow-[0px_8px_32px_8px_rgba(0,0,0,0.14)] transition duration-300 ease-in-out lg:mt-16 mt-8 p-4"
               >
                 <div className="flex justify-center items-center text-center mb-2">
-                  <p className="text-xl font-bold text-[#02347D] truncate overflow-hidden whitespace-nowrap w-[330px]">
+                  <a href={`/scholarships/${scholarship.title.toLowerCase().replace(/ /g, "-")}`} className="text-xl font-bold text-[#02347D] truncate overflow-hidden whitespace-nowrap w-[330px]">
                     {scholarship.title}
-                  </p>
+                  </a>
                 </div>
                 <div className="flex justify-center items-center text-lg text-gray-500 my-2">
                   <span className="text-xs text-[#3A3A3AB2]">Provided by {scholarship.sourceCategory}</span>
@@ -219,17 +238,22 @@ const ScholarshipCard: React.FC<ScholarshipCardProps> = ({
                       <span className="text-[#3A3A3AB2] text-xs px-2">{scholarship.country}</span>
                       {/* Country flag logic */}
                       {(() => {
-                        const flag = getFlagForCountry(scholarship.country || "");
+                        // If country is missing, or is "Global", or contains multiple countries, don't show flag
+                        if (
+                          !scholarship.country ||
+                          scholarship.country === "Global" ||
+                          (scholarship.country.includes(","))
+                        ) {
+                          return <></>;
+                        }
+                        const flag = getFlagForCountry(scholarship.country);
                         return (
-                          scholarship.country === "Global" ? (
-                            <></>) : (
-                            <img
-                              src={flag.url}
-                              alt={flag.alt}
-                              className="ml-1 w-4 h-3"
-                              style={{ objectFit: "cover" }}
-                            />
-                          )
+                          <img
+                            src={flag.url}
+                            alt={flag.alt}
+                            className="ml-1 w-4 h-3"
+                            style={{ objectFit: "cover" }}
+                          />
                         );
                       })()}
                     </div>
@@ -244,7 +268,7 @@ const ScholarshipCard: React.FC<ScholarshipCardProps> = ({
                     className=" bg-custom-effect text-white text-xs font-bold py-2 px-4 rounded-lg w-full"
                     onClick={() => handleViewDetails(scholarship.title)}
                   >
-                    Apply Now For {scholarship.title}
+                    Know more about {scholarship.title}
                   </button>
                 </div>
               </div>

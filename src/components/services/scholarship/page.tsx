@@ -62,8 +62,8 @@ const Page = () => {
         return initialFilters;
     });
     const [sliderValues, setSliderValues] = useState<{ [key: string]: number[] }>({
-        'Scholarship Amount': [0, 10000000],
-        Percentage: [0, 100],
+        'Scholarship Amount': [],
+        Percentage: [],
     });
     const [activeFilter, setActiveFilter] = useState<'Scholarship Amount' | 'Percentage' | null>(null);
     const [convertedScholarships, setConvertedScholarships] = useState<Scholarship[]>(scholarshipData);
@@ -167,12 +167,23 @@ const Page = () => {
                             );
 
                         case 'Country':
-                            return (filters as string[]).some((selectedCountry) =>
-                                selectedCountry &&
-                                scholarship.country
-                                    ?.toLowerCase()
-                                    .includes(selectedCountry.toLowerCase())
-                            );
+                            return (filters as string[]).some((selectedCountry) => {
+                                if (!selectedCountry) return false;
+                                // Always include scholarships with country "Global"
+                                if (
+                                    scholarship.country &&
+                                    scholarship.country.toLowerCase() === 'global'
+                                ) {
+                                    return true;
+                                }
+                                // Otherwise, match selected country
+                                return (
+                                    scholarship.country &&
+                                    scholarship.country
+                                        .toLowerCase()
+                                        .includes(selectedCountry.toLowerCase())
+                                );
+                            });
 
                         case 'Scholarship Type':
                             return (filters as string[]).some(
@@ -194,8 +205,8 @@ const Page = () => {
     const handleClearAllFilters = () => {
         setSelectedFiltersQuery({});
         setSliderValues({
-            'Scholarship Amount': [0, 10000000],
-            Percentage: [0, 100],
+            'Scholarship Amount': [],
+            Percentage: [],
         });
         setActiveFilter(null);
     };
@@ -245,7 +256,6 @@ const Page = () => {
                 });
             });
     };
-
     return (
         <div>
             <Nav>
@@ -262,7 +272,7 @@ const Page = () => {
                         button2Text="Apply Now"
                         rightImageSrc="/refer-earn/scholarship-banner.png"
                         rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
-                        absoluteImageClassName="xl:w-[500px] xl:h-[400px] lg:w-[400px] lg:h-[300px] w-[200px] h-[150px] "
+                        absoluteImageClassName="xl:w-[500px] xl:h-[300px] lg:w-[400px] lg:h-[200px] w-[200px] h-[150px] "
                         absoluteImageSrc="/refer-earn/scholarship.png"
                         absoluteImageWidth={500}
                         absoluteImageHeight={500}

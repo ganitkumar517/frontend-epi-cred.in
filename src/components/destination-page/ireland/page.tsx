@@ -38,7 +38,7 @@ const page = () => {
                     title="Ireland Education Loan"
                     description='Get the best education loan to study in the Ireland with EpiCred'
                     descriptionColor="#000"
-                    logoSrc="/country-image/ireland.png"
+                    logoSrc="/country-image/ireland.webp"
                     logoAlt="ireland-flag"
                     interestRate="Starting from 9.03%"
                     serviceCharge="Free of cost"

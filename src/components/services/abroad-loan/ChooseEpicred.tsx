@@ -1,9 +1,9 @@
 import React from 'react';
 import Image, { StaticImageData } from 'next/image';
 import Approval from '../../../../public/services/approval.svg';
-import Hassle from '../../../../public/banks-logo/tailor.png';
-import Expert from '../../../../public/services/expert.svg';
-import Simplified from '../../../../public/services/simplified.svg';
+import Hassle from '../../../../public/services/tail.webp';
+import Expert from '../../../../public/services/expert.webp';
+import Simplified from '../../../../public/services/simpli.webp';
 
 
 const cardData = [

@@ -6,10 +6,10 @@ import emi from '../../../../public/services/emicalc.svg';
 import loan from '../../../../public/services/loancalc.svg';
 import Image from 'next/image';
 
-import freeloan from '../../../../public/credila/freeloan.svg'
-import doc from '../../../../public/credila/docs.svg'
-import bag from '../../../../public/credila/bag.svg'
-import papers from '../../../../public/credila/papers.svg'
+import freeloan from '../../../../public/credila/freeloan.webp'
+import doc from '../../../../public/credila/docs.webp'
+import bag from '../../../../public/credila/bag.webp'
+import papers from '../../../../public/credila/papers.webp'
 import SendIcon from '@mui/icons-material/Send';
 import ToolService from '../avanse/ToolService';
 

@@ -2,8 +2,8 @@
 
 import React from 'react';
 import Hidden from '../../../../public/country-page/submitapp.png';
-import Preadmission from '../../../../public/services/customer-sevice.svg';
-import VisaProof from '../../../../public/services/expert.svg';
+import Preadmission from '../../../../public/services/customer-sevice.webp';
+import VisaProof from '../../../../public/services/expert.webp';
 import Image from 'next/image';
 
 

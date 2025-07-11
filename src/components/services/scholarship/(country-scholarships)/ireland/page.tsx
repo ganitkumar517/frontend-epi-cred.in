@@ -49,7 +49,7 @@ export default function page() {
                     button2Text="Apply Now"
                     rightImageSrc="/refer-earn/scholarship-banner.png"
                     rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
-                    absoluteImageClassName="xl:w-[500px] xl:h-[400px] lg:w-[400px] lg:h-[300px] w-[200px] h-[150px] "
+                    absoluteImageClassName="xl:w-[500px] xl:h-[300px] lg:w-[400px] lg:h-[200px] w-[200px] h-[150px] "
                     absoluteImageSrc="/refer-earn/scholarship.png"
                     absoluteImageWidth={500}
                     absoluteImageHeight={500}

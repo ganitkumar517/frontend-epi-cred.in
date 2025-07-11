@@ -38,7 +38,7 @@ const page = () => {
                     title="France Education Loan"
                     description='Get the best education loan to study in the France with EpiCred'
                     descriptionColor="#000"
-                    logoSrc="/country-image/france.png"
+                    logoSrc="/country-image/france.webp"
                     logoAlt="france-flag"
                     interestRate="Starting from 9.03%"
                     serviceCharge="Free of cost"

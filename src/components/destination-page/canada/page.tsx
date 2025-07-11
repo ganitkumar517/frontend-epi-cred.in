@@ -38,7 +38,7 @@ const page = () => {
                     title="Canada Education Loan"
                     description='Get the best education loan to study in the Canada with EpiCred'
                     descriptionColor="#000"
-                    logoSrc="/country-image/canadas.png"
+                    logoSrc="/country-image/canadas.webp"
                     logoAlt="canada-flag"
                     interestRate="Starting from 9.45%"
                     serviceCharge="Free of cost"

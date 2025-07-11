@@ -146,8 +146,8 @@ export const navContent = [
                 "subItems": [
                     { "name": "US Education Loan", "icon": "/icons/money-bag.svg", "href": "/abroad-education-loan/us-student-loan" },
                     { "name": "US Scholarships", "icon": "/icons/money-icon.svg", "href": "/scholarships/usa" },
-                    // { "name": "Cost of Study in USA", "icon": "/icons/books.svg", "href": "/cost-of-study-in-usa" },
-                    // { "name": "Cost of Living in USA", "icon": "/icons/home-broken.svg", "href": "/cost-of-living-in-usa" }
+                    { "name": "Cost of Study in USA", "icon": "/icons/books.svg", "href": "/usa/cost-of-study" },
+                    { "name": "Cost of Living in USA", "icon": "/icons/home-broken.svg", "href": "/usa/cost-of-living" }
                 ]
             },
             {
@@ -156,8 +156,8 @@ export const navContent = [
                 "subItems": [
                     { "name": "UK Education Loan", "icon": "/icons/money-bag.svg", "href": "/abroad-education-loan/uk-education-loan" },
                     { "name": "UK Scholarships", "icon": "/icons/money-icon.svg", "href": "/scholarships/uk" },
-                    // { "name": "Cost of Study in UK", "icon": "/icons/books.svg", "href": "/cost-of-study-in-uk" },
-                    // { "name": "Cost of Living in UK", "icon": "/icons/home-broken.svg", "href": "/cost-of-living-in-uk" }
+                    { "name": "Cost of Study in UK", "icon": "/icons/books.svg", "href": "/uk/cost-of-study" },
+                    { "name": "Cost of Living in UK", "icon": "/icons/home-broken.svg", "href": "/uk/cost-of-living" }
                 ]
             },
             {
@@ -166,8 +166,8 @@ export const navContent = [
                 "subItems": [
                     { "name": "Germany Education Loan", "icon": "/icons/money-bag.svg", "href": "/abroad-education-loan/germany-education-loan" },
                     { "name": "Germany Scholarships", "icon": "/icons/money-icon.svg", "href": "/scholarships/germany" },
-                    // { "name": "Cost of Study in Germany", "icon": "/icons/books.svg", "href": "/cost-of-study-in-germany" },
-                    // { "name": "Cost of Living in Germany", "icon": "/icons/home-broken.svg", "href": "/cost-of-living-in-germany" }
+                    { "name": "Cost of Study in Germany", "icon": "/icons/books.svg", "href": "/germany/cost-of-study" },
+                    { "name": "Cost of Living in Germany", "icon": "/icons/home-broken.svg", "href": "/germany/cost-of-living" }
                 ]
             },
             {
@@ -176,8 +176,8 @@ export const navContent = [
                 "subItems": [
                     { "name": "Australia Education Loan", "icon": "/icons/money-bag.svg", "href": "/abroad-education-loan/australia-education-loan" },
                     { "name": "Australia Scholarships", "icon": "/icons/money-icon.svg", "href": "/scholarships/australia" },
-                    // { "name": "Cost of Study in Australia", "icon": "/icons/books.svg", "href": "/cost-of-study-in-australia" },
-                    // { "name": "Cost of Living in Australia", "icon": "/icons/home-broken.svg", "href": "/cost-of-living-in-australia" }
+                    { "name": "Cost of Study in Australia", "icon": "/icons/books.svg", "href": "/australia/cost-of-study" },
+                    { "name": "Cost of Living in Australia", "icon": "/icons/home-broken.svg", "href": "/australia/cost-of-living" }
                 ]
             },
             {
@@ -186,8 +186,8 @@ export const navContent = [
                 "subItems": [
                     { "name": "France Education Loan", "icon": "/icons/money-bag.svg", "href": "/abroad-education-loan/france-education-loan" },
                     { "name": "France Scholarships", "icon": "/icons/money-icon.svg", "href": "/scholarships/france" },
-                    // { "name": "Cost of Study in France", "icon": "/icons/books.svg", "href": "/cost-of-study-in-france" },
-                    // { "name": "Cost of Living in France", "icon": "/icons/home-broken.svg", "href": "/cost-of-living-in-france" }
+                    { "name": "Cost of Study in France", "icon": "/icons/books.svg", "href": "/france/cost-of-study" },
+                    { "name": "Cost of Living in France", "icon": "/icons/home-broken.svg", "href": "/france/cost-of-living" }
                 ]
             },
             {
@@ -196,8 +196,8 @@ export const navContent = [
                 "subItems": [
                     { "name": "Ireland Education Loan", "icon": "/icons/money-bag.svg", "href": "/abroad-education-loan/ireland-education-loan" },
                     { "name": "Ireland Scholarships", "icon": "/icons/money-icon.svg", "href": "/scholarships/ireland" },
-                    // { "name": "Cost of Study in Ireland", "icon": "/icons/books.svg", "href": "/cost-of-study-in-ireland" },
-                    // { "name": "Cost of Living in Ireland", "icon": "/icons/home-broken.svg", "href": "/cost-of-living-in-ireland" }
+                    { "name": "Cost of Study in Ireland", "icon": "/icons/books.svg", "href": "/ireland/cost-of-study" },
+                    { "name": "Cost of Living in Ireland", "icon": "/icons/home-broken.svg", "href": "/ireland/cost-of-living" }
                 ]
             },
             {
@@ -206,8 +206,8 @@ export const navContent = [
                 "subItems": [
                     { "name": "Canada Education Loan", "icon": "/icons/money-bag.svg", "href": "/abroad-education-loan/canada-education-loan" },
                     { "name": "Canada Scholarships", "icon": "/icons/money-icon.svg", "href": "/scholarships/canada" },
-                    // { "name": "Cost of Study in Canada", "icon": "/icons/books.svg", "href": "/cost-of-study-in-canada" },
-                    // { "name": "Cost of Living in Canada", "icon": "/icons/home-broken.svg", "href": "/cost-of-living-in-canada" }
+                    { "name": "Cost of Study in Canada", "icon": "/icons/books.svg", "href": "/canada/cost-of-study" },
+                    { "name": "Cost of Living in Canada", "icon": "/icons/home-broken.svg", "href": "/canada/cost-of-living" }
                 ]
             },
             {
@@ -216,8 +216,8 @@ export const navContent = [
                 "subItems": [
                     { "name": "New Zealand Education Loan", "icon": "/icons/money-bag.svg", "href": "/abroad-education-loan/new-zealand-education-loan" },
                     { "name": "New Zealand Scholarships", "icon": "/icons/money-icon.svg", "href": "/scholarships/new-zealand" },
-                    // { "name": "Cost of Study in New Zealand", "icon": "/icons/books.svg", "href": "/cost-of-study-in-new-zealand" },
-                    // { "name": "Cost of Living in New Zealand", "icon": "/icons/home-broken.svg", "href": "/cost-of-living-in-new-zealand" }
+                    { "name": "Cost of Study in New Zealand", "icon": "/icons/books.svg", "href": "/new-zealand/cost-of-study" },
+                    { "name": "Cost of Living in New Zealand", "icon": "/icons/home-broken.svg", "href": "/new-zealand/cost-of-living" }
                 ]
             }
         ]

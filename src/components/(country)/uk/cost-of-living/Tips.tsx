@@ -39,7 +39,7 @@ const Tips = () => {
                     </div>
                 </div>
             </div>
-            <h2 className='md:text-xl lg:text-2xl text-base  font-bold text-center '>
+            <h2 className='md:text-xl lg:text-2xl text-base  font-bold text-center md:mt-6 mt-4 '>
                 Can Education Loans Cover
                 <span className='text-gradient'> Living Expenses in the UK?</span>
             </h2>

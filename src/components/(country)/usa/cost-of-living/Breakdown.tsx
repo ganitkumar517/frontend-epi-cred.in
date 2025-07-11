@@ -53,8 +53,8 @@ const BreakDown = () => {
                         </div>
                     ))}
                 </div>
-                <p className='md:text-sm text-xs py-3 font-semibold'>On-campus vs. off-campus housing:</p>
-                <p className='md:text-sm text-xs py-3 font-semibold'>For international students studying in the USA, the accommodation cost depends on the choice; if you are living in on-campus accommodation, it will be cheaper as compared to off-campus.
+                <p className='md:text-sm text-xs py-3 font-semibold'>Types of accommodation:</p>
+                <p className='md:text-sm text-xs py-3 '>For international students studying in the USA, the accommodation cost depends on the choice; if you are living in on-campus accommodation, it will be cheaper as compared to off-campus.
                     Here are some factors that depend on the type of accommodation:   </p>
                 <div className="w-full overflow-x-auto  max-w-[1280px]   mx-auto mt-6">
                     <TableContainer className='!rounded-none' component={Paper}>

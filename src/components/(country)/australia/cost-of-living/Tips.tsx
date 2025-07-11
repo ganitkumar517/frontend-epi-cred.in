@@ -12,7 +12,7 @@ const Tips = () => {
             </h2>
             <div className=''>
                 <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl md:p-6  p-3 '>
-                    <p className="md:text-sm text-xs font-semibold py-3">Here are some practical, student-tested ideas:</p>
+                    <p className="md:text-sm text-xs  py-3">Here are some practical, student-tested ideas:</p>
                     <div className="grid  grid-cols-1 gap-4 justify-between">
                         {[
                             <p>
@@ -37,7 +37,7 @@ const Tips = () => {
                             </div>
                         ))}
                     </div>
-                    <p className="md:text-sm text-xs font-semibold py-3">And don’t be afraid to say no to unnecessary outings — you’ll thank yourself later!</p>
+                    <p className="md:text-sm text-xs  py-3">And don’t be afraid to say no to unnecessary outings — you’ll thank yourself later!</p>
                 </div>
             </div>
             <h2 className='md:text-xl lg:text-2xl text-base  font-bold text-center mt-6 '>

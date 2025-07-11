@@ -45,7 +45,7 @@ const faqUK = [
         question: 'What are the hidden costs students often forget?',
         answer: (
             <>
-
+                Flight tickets, winter clothing, NHS surcharge, and initial setup (utensils, bedding).
 
             </>
         ),

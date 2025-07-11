@@ -13,7 +13,7 @@ const Tips = () => {
             <div className=''>
                 <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl md:p-6  p-3 '>
                     <p className='md:text-sm text-xs font-semibold py-3'>Here are some tips to avoid overspending: </p>
-                    <div className="grid md:grid-cols-2 grid-cols-1 gap-4 justify-between">
+                    <div className="grid  grid-cols-1 gap-4 justify-between">
                         {[
                             <p>Plan monthly budget and spend according to the budget. </p>,
                             <p>Buy groceries in bulk and cook at home. </p>,
@@ -36,7 +36,7 @@ const Tips = () => {
             <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl md:p-6  p-3 '>
                 <p className='md:text-sm text-xs  py-3'>Most education loans abroad can cover the living expenses of the students till the moratorium period. The expenses include accommodation, food, travel, health insurance, books, and personal expenses. Banks (Public / Private) and NBFCs offer comprehensive coverage with competitive interest rates. Here is the list of expenses generally covered by the education loan,   </p>
                 <p className='md:text-sm text-xs font-semibold py-1'>Here is the list of expenses covered by education loans: </p>
-                <div className="grid xl:grid-cols-5 md:grid-cols-2 grid-cols-1 gap-4 justify-between pb-6">
+                <div className="grid xl:grid-cols-5 md:grid-cols-2 grid-cols-1 gap-4 justify-between py-6">
                     {[
                         "Tuition fees",
                         "Living expenses",

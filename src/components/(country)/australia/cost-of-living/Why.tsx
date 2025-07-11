@@ -35,6 +35,7 @@ const Why = () => {
                 <li>Focus more on your studies, less on your wallet.</li>
                 <li>Feel secure, knowing what's coming.</li>
             </ul>
+            <p className=' text-justify  md:text-sm text-xs  font-light'>Knowing your numbers gives you a real advantage, so plan your budget before moving to Australia.</p>
             <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center md:mt-6 mt-4'>
                 Average Monthly <span className='text-gradient'> Living Expense in Australia </span>
             </h2>

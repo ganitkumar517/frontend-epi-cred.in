@@ -49,9 +49,10 @@ const OneTimeCost = () => {
                         </div>
                     ))}
                 </div>
-                <p className='md:text-sm text-xs list-disc font-semibold pt-3'>What is F-1 Visa? </p>
-                <p className='md:text-sm text-xs pb-6'>       F-1 visa is a non-immigrant visa for students issued by USA government. The visa is for students who wish to pursue academic studies in the USA. </p>
-                <CTAButton description='Students who wish to pursue academic studies in the USA. For more information.' buttonText=' Visa For USA' onClick={() => { }} />
+                <ul className="list-disc md:text-sm text-xs font-semibold pt-3 pl-9">
+                    <li>What is F-1 Visa? </li>
+                </ul>
+                <p className='md:text-sm text-xs py-3 pl-9'>       F-1 visa is a non-immigrant visa for students issued by USA government. The visa is for students who wish to pursue academic studies in the USA. </p>
             </div>
             <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl md:p-6  p-3 '>
                 <h3 className='md:text-base text-sm py-3 font-semibold'>Fight Tickets</h3>

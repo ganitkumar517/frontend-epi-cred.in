@@ -12,7 +12,7 @@ const BreakDown = () => {
                 Breakdown of Key
                 <span className='text-gradient'> Living Costs in France</span>
             </h2>
-            <h3 className='md:text-base lg:text-xl text-sm font-bold py-4 text-[#02347d]'>Accommodation</h3>
+            <h3 className='md:text-base lg:text-xl text-sm font-bold  text-[#02347d]'>Accommodation</h3>
             <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl md:p-6  p-3 '>
                 <p className="md:text-sm text-xs  py-3">Planning to study in France and want to know the housing options available there, then we can ensure that there are many options available, which include</p>
                 <div className="grid grid-cols-1  gap-4">
@@ -22,7 +22,7 @@ const BreakDown = () => {
                         </p>,
                         <div>
                             <p><strong>Off-Campus:</strong> There are many options available in the off-campus housing, which are as follows –</p>
-                            <ul className="list-disc pl-6 text-justify md:text-sm text-xs mt-2  space-y-3">
+                            <ul className="list-disc pl-6 text-justify md:text-sm text-xs mt-2  space-y-5">
                                 <li>
                                     <strong>Private Student Residences:</strong> International students can also choose private student residences in France. These residences are built in a modern design that offers an aesthetic place to live a vibrant student life. Students also get private bathrooms and kitchen facilities with these residences. There are many facilities available for international students, like Wi-Fi, a gym, study rooms, laundry, and others. The average cost of these housing options is around €500 – €800 per month.
                                 </li>
@@ -42,7 +42,7 @@ const BreakDown = () => {
                     ))}
                 </div>
             </div>
-            <h3 className='md:text-base lg:text-xl text-sm font-bold py-4 text-[#02347d]'>Food and Groceries Expenses</h3>
+            <h3 className='md:text-base lg:text-xl text-sm font-bold  text-[#02347d]'>Food and Groceries Expenses</h3>
             <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl md:p-6  p-3 '>
                 <p className="md:text-sm text-xs py-3">To break down the food cost, first, understand what option is preferable to you. If you are living in on-campus accommodation, you don't have to worry about food, because generally universities include food in their accommodation. Let's explore all the options to understand the actual cost of food:</p>
                 <div className="grid grid-cols-1  gap-4">
@@ -64,7 +64,7 @@ const BreakDown = () => {
                     ))}
                 </div>
             </div>
-            <h3 className='md:text-base lg:text-xl text-sm font-bold py-4 text-[#02347d]'>Transportation Options for International Students in France</h3>
+            <h3 className='md:text-base lg:text-xl text-sm font-bold  text-[#02347d]'>Transportation Options for International Students in France</h3>
             <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl md:p-6  p-3 '>
                 <p className='md:text-sm text-xs py-3'>There are various private and public transportation options available for international students in France, which are as follows –</p>
                 <div className="grid grid-cols-1  gap-4">
@@ -83,7 +83,7 @@ const BreakDown = () => {
                     ))}
                 </div>
             </div>
-            <h3 className='md:text-base lg:text-xl text-sm font-bold py-4 text-[#02347d]'>Health Insurance</h3>
+            <h3 className='md:text-base lg:text-xl text-sm font-bold  text-[#02347d]'>Health Insurance</h3>
             <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl md:p-6  p-3 '>
                 <p className='md:text-sm text-xs '>For international students studying in France mandatory to get health insurance, either public or private. Some universities include health insurance in their fees; always check before applying for health insurance. Students get health insurance through a European Health Insurance Card.</p>
             </div>

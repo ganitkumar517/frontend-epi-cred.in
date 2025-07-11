@@ -11,7 +11,7 @@ const OneTimeCost = () => {
                 <span className='text-gradient'> Germany for a Student</span>
             </h2>
             <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl md:p-6  p-3 '>
-                <h3 className='md:text-base text-sm py-3'>Health Insurance</h3>
+                <h3 className='md:text-base text-sm py-3 font-semibold'>Health Insurance</h3>
                 <div className="grid grid-cols-1  gap-4">
                     {[
                         <p>
@@ -26,12 +26,20 @@ const OneTimeCost = () => {
                 </div>
             </div>
             <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl md:p-6  p-3 '>
-                <h3 className='md:text-base text-sm py-3'>Visa Application Fees</h3>
-                <p className='md:text-sm text-xs pb-6'>This is the one-time cost for international students in Germany. The visa application fee is €75 (INR 7,342), and for minors, the cost is €37,5 (INR 3,671). The fees are non-refundable and mandatory for applying for the visa..</p>
-                <CTAButton description='Students who wish to pursue academic studies in the Germany. For more information.' buttonText=' Visa For Germany' onClick={() => { }} />
+                <h3 className='md:text-base text-sm py-3 font-semibold'>Visa Application Fees</h3>
+                <div className="grid grid-cols-1  gap-4">
+                    {[
+                        <p >This is the one-time cost for international students in Germany. The visa application fee is €75 (INR 7,342), and for minors, the cost is €37,5 (INR 3,671). The fees are non-refundable and mandatory for applying for the visa..</p>
+                    ].map((text, index) => (
+                        <div key={index} className="flex items-start md:gap-4 gap-2">
+                            <CheckCircleIcon className="text-[#0066FF] md:w-5 md:h-5 w-4 h-4" />
+                            <p className="md:text-sm text-xs">{text}</p>
+                        </div>
+                    ))}
+                </div>
             </div>
             <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl md:p-6  p-3 '>
-                <h3 className='md:text-base text-sm py-3'>Fight Tickets</h3>
+                <h3 className='md:text-base text-sm py-3 font-semibold'>Fight Tickets</h3>
                 <div className="grid grid-cols-1  gap-4">
                     {[
                         <p>

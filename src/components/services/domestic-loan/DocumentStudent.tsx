@@ -69,11 +69,11 @@ const rows = [
 
 const DocumentStudent = () => {
   return (
-    <div>
+    <div className='px-4 md:px-10 lg:px-20'>
       <h2 className='lg:text-2xl md:text-xl text-base  font-bold text-center mt-12'> Documents Required For An  <span className='text-gradient'> Student Loan in India</span> </h2>
-      <div className="overflow-auto w-full px-4 lg:px-20 ">
+      <div className="overflow-auto w-full max-w-[1280px] ">
         <p className='md:text-sm  text-xs py-6 font-light ' >You will need a long list of documents to get your education loan approved. The table below has the list of documents required to take an education loan in India for both applicants and co-applicants: </p>
-        <TableContainer component={Paper}>
+        <TableContainer component={Paper} className='!rounded-none'>
           <Table sx={{ minWidth: 750 }}>
             <TableHead sx={{ backgroundColor: '#640075' }}>
               <TableRow>
@@ -85,6 +85,7 @@ const DocumentStudent = () => {
                       fontWeight: 'bold',
                       borderRight: i !== 2 ? '1px solid #000000' : 'none',
                     }}
+                    className='w-1/3 md:text-sm text-xs'
                   >
                     {title}
                   </TableCell>
@@ -101,17 +102,17 @@ const DocumentStudent = () => {
                     border: '1px solid #000000',
                   }}
                 >
-                  <TableCell sx={{ border: '1px solid #000000', width: '20%' }}>
+                  <TableCell sx={{ border: '1px solid #000000', width: '20%' }} className='md:text-sm text-xs'>
                     <strong>{row.type}</strong>
                   </TableCell>
-                  <TableCell sx={{ border: '1px solid #000000', width: '40%' }}>
+                  <TableCell sx={{ border: '1px solid #000000', width: '40%' }} className='md:text-sm text-xs'>
                     <ul style={{ paddingLeft: '1rem', margin: 0 }}>
                       {row.applicant.map((item, i) => (
                         <li className={row.applicant.length > 1 ? 'list-disc' : ''} key={i}>{item}</li>
                       ))}
                     </ul>
                   </TableCell>
-                  <TableCell sx={{ width: '40%', border: '1px solid #000000' }}>
+                  <TableCell sx={{ width: '40%', border: '1px solid #000000' }} className='md:text-sm text-xs'>
                     <ul style={{ paddingLeft: '1rem', margin: 0 }}>
                       {row.coApplicant.map((item, i) => (
                         item && (

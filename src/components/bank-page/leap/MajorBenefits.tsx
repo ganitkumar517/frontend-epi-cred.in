@@ -15,10 +15,10 @@ const MajorBenefits = () => {
         <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6  '>
           <div className="grid grid-cols-1  gap-4">
             {[
-              "Interest rates start from 8.45% only, which is lower than many competitors",
-              "Each applicant gets a personalized loan offer so that it fits their individual needs",
-              "Leap Finance does not ask for usually do not ask for any collateral",
-              "Leap Finance also provides up to 100% coverage of tuition and living costs so that you can live without any worry and just focus on your studies"
+              "Interest rates start from 8.45% only, which is lower than many competitors.",
+              "Each applicant gets a personalized loan offer so that it fits their individual needs.",
+              "Leap Finance does not ask for usually do not ask for any collateral.",
+              "Leap Finance also provides up to 100% coverage of tuition and living costs so that you can live without any worry and just focus on your studies."
             ].map((text, index) => (
               <div key={index} className="flex items-center gap-4">
                 <CheckCircleIcon className="text-[#0066FF] mt-1" />

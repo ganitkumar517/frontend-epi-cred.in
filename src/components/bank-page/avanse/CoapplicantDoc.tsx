@@ -71,7 +71,7 @@ const CoapplicantDoc = () => {
                     </Table>
                 </TableContainer>
             </div>
-            <p className=' md:text-sm text-xs py-8  font-light text-justify'>Hate spending hours on paperwork and worrying about making mistakes. Now you can sit back and relax. How? Let EpiCred handle the documentation process.   </p>
+            <p className=' md:text-sm text-xs py-8  font-bold text-center '>Hate spending hours on paperwork and worrying about making mistakes. Now you can sit back and relax. How? Let EpiCred handle the documentation process.   </p>
             <button
                 className="shin bg-custom-effect p-2 w-full lg:w-[180px] md:text-base text-sm rounded-lg text-white font-bold hover:scale-105 transition-custom mx-auto mt-6"
             >

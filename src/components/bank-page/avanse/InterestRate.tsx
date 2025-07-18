@@ -13,7 +13,7 @@ const InterestCard = () => {
       rate: 'Floating rate to ensure competitive pricing globally',
     },
     {
-      bank: 'Interest Formula',
+      bank: 'Interest Rate',
       amount: 'Interest = Base Rate (14.55%) + Spread based on applicant profile',
       rate: 'Interest = Base Rate (14.55%) + Spread based on credit and course profile',
     },

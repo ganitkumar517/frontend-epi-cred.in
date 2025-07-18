@@ -37,7 +37,7 @@ const DocumentsGic = () => {
 
   return (
     <div>
-      <h2 className='md:text-xl lg:text-2xl text-base  font-bold text-center'>
+      <h2 className='md:text-xl lg:text-2xl text-base  font-bold text-center mt-12 '>
         Documents Required For
         <span className='text-gradient'> Indian Student For GIC</span>
       </h2>
@@ -55,9 +55,9 @@ const DocumentsGic = () => {
           How To Transfer Funds To
           <span className='text-gradient'> GIC Account From India?</span>
         </h2>
-        <div className='grid grid-cols-1 lg:grid-cols-2  gap-y-12 mt-12 '>
+        <div className='flex flex-row xl:justify-center  gap-8 overflow-x-auto pb-4 scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-100 min-w-0 w-full mt-12'>
           {cardInfo.map((card, index) => (
-            <div key={index} className='md:w-[90%] w-full max-w-[440px] mx-auto h-auto p-5 border border-[#969696] rounded-2xl'>
+            <div key={index} className='flex flex-col justify-start overflow-hidden gap-2 items-center w-[240px] flex-shrink-0     p-5 border border-[#969696] rounded-2xl'>
               <h3 className='md:text-base text-sm font-bold mb-2'>{card.title}</h3>
               <ul className='list-disc pl-3 text-[#505050] md:text-sm  text-xs space-y-1'>
                 {card.items.map((item, idx) => (

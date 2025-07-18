@@ -42,7 +42,7 @@ const GicWorking = () => {
   const renderCard = (card: typeof cardData[number], index: number) => (
     <div
       key={index}
-      className="flex flex-col justify-center items-center w-full max-w-[250px] mx-auto px-2"
+      className="flex flex-col justify-start overflow-hidden gap-2 items-center w-[240px] flex-shrink-0 p-4"
     >
       <Image
         src={card.imageSrc}
@@ -51,42 +51,29 @@ const GicWorking = () => {
         height={240}
         className="py-3"
       />
-      <p className="text-xs md:text-sm text-[#505050] pt-4 text-justify h-[200px]">
+      <p className="text-xs md:text-sm text-[#505050] pt-4 text-justify ">
         {card.description}
       </p>
     </div>
   );
 
-  const responsive = {
-    0: { items: 1 },
-    480: { items: 1 },
-    640: { items: 2 },
-  };
+
 
   return (
-    <div className="flex flex-col justify-center  px-4 md:px-10 lg:px-20 pt-12">
+    <div className="flex flex-col justify-center  px-4 md:px-10 lg:px-20 xl:px-0 pt-12">
       <h2 className="lg:text-2xl md:text-xl text-base  font-bold text-center">
         Eligibility Criteria For
         <span className="text-gradient"> Indian Student For GIC</span>
       </h2>
-      <p className="  py-6 md:text-sm  text-xs font-light">
+      <p className="  py-6 md:text-sm  text-xs font-light xl:px-20">
         To be eligible for a Canadian Guaranteed Investment Certificate, you must fulfil the following requirements:
       </p>
 
       {/* Carousel for small screens */}
-      <div className="block md:hidden  w-full">
-        <AliceCarousel
-          mouseTracking
-          items={cardData.map((card, index) => renderCard(card, index))}
-          responsive={responsive}
-          disableDotsControls={false}
-          disableButtonsControls={true}
-          autoHeight
-        />
-      </div>
+
 
       {/* Grid for md and up */}
-      <div className="hidden md:grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 ">
+      <div className="flex flex-row xl:justify-center  gap-8 overflow-x-auto pb-4 scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-100 min-w-0 w-full  ">
         {cardData.map((card, index) => renderCard(card, index))}
       </div>
     </div>

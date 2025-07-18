@@ -41,7 +41,7 @@ const InterestRate = () => {
                                 <p>→ <strong>Up to 7.50 lakhs:</strong> 10.90%</p>
                                 <p>→ <strong>Above 7.50 lakhs:</strong>  9.95%</p>
                             </div>
-                            <p>→ <strong>Special rate of interest for Children of defence personnel Under the Baroda Yodha Education Loan Scheme: 9.95s</strong> </p>
+                            <p>→ <strong>Special rate of interest for Children of defence personnel Under the Baroda Yodha Education Loan Scheme: 9.95%</strong> </p>
                         </div>,
                         <div className="flex flex-col gap-4">
                             <p className='max-w-[600px] w-full'><strong>Abroad (for CANADA):</strong></p>

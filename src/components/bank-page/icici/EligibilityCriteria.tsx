@@ -42,7 +42,7 @@ const EligibilityCriteria = () => {
         },
         {
             student: 'Loan Amount',
-            coApplicant: ['Domestic: Up to ₹1 crore ',
+            coApplicant: ['- Domestic: Up to ₹1 crore ',
                 '- International: Up to ₹3 crore',]
         },
         {

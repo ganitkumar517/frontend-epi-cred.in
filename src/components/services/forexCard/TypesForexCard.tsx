@@ -35,19 +35,19 @@ const TypesForexCard = () => {
   ];
 
   return (
-    <div className='flex flex-col justify-center items-center  mt-12'>
+    <div className='flex flex-col justify-center items-center lg:px-20 md:px-10 px-4  mt-12'>
       <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center'>
         Types of
         <span className='text-gradient'> Forex Card</span>
       </h2>
-      <div className="overflow-auto w-full px-4 py-6 lg:px-20">
-        <TableContainer component={Paper}>
+      <div className="overflow-auto w-full max-w-[1280px] py-6 ">
+        <TableContainer component={Paper} className='!rounded-none'>
           <Table sx={{ minWidth: 650, border: '1px solid black' }} aria-label="loan comparison table">
             <TableHead>
               <TableRow sx={{ backgroundColor: '#640075' }}>
                 {['Feature', 'Single Currency Forex Card', 'Multi Currency Forex Card'].map(
                   (header, index) => (
-                    <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }}>
+                    <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='md:text-sm text-xs'>
                       {header}
                     </TableCell>
                   )
@@ -60,9 +60,9 @@ const TypesForexCard = () => {
                   key={index}
                   sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                 >
-                  <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }}>{row.bank}</TableCell>
-                  <TableCell sx={{ border: '1px solid black' }}>{row.amount}</TableCell>
-                  <TableCell sx={{ border: '1px solid black' }}>{row.rate}</TableCell>
+                  <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='md:text-sm text-xs'>{row.bank}</TableCell>
+                  <TableCell sx={{ border: '1px solid black' }} className='md:text-sm text-xs'>{row.amount}</TableCell>
+                  <TableCell sx={{ border: '1px solid black' }} className='md:text-sm text-xs'>{row.rate}</TableCell>
                 </TableRow>
               ))}
             </TableBody>

@@ -35,7 +35,7 @@ const TypesEducation = () => {
         {
             imageSrc: LivingCost,
             title: "Baroda Digital Education Loan",
-            description: "An online application process for education loans, providing convenience and quick processing for eligible courses. Bank of Baroda",
+            description: "An online application process for education loans, providing convenience and quick processing for eligible courses. Bank of Baroda.",
             color: '#FAEBFF'
         }
     ]

@@ -49,22 +49,22 @@ const ProcesssRefinance = () => {
     },
   ];
 
-  const renderCard = (card: any, index: number) => (
+  const renderCard = (card: { title: any; imageSrc: any; description: any; }, index: React.Key | null | undefined) => (
     <div
       key={index}
-      className='flex flex-col justify-center w-full max-w-xs border p-6 items-center rounded-xl transition-shadow duration-300 ease-in-out hover:shadow-[0_4px_32px_0px_#D5E3FA] '
+      className='flex flex-col justify-center w-full max-w-[230px] border p-6 items-center rounded-xl transition-shadow duration-300 ease-in-out hover:shadow-[0_4px_32px_0px_#D5E3FA] snap-center flex-shrink-0 '
     >
       <Image src={card.imageSrc} alt={card.title} width={50} height={50} />
-      <h3 className='md:text-sm text-xs  text-center py-4 font-semibold'>
+      <h3 className='md:text-sm text-xs text-center py-4 font-semibold'>
         {card.title}
       </h3>
-      <p className='md:text-sm text-xs text-[#505050] py-3 text-justify'>
+      <p className='md:text-sm text-xs text-[#505050] py-3 text-justify md:h-[140px]'>
         {card.description}
       </p>
     </div>
   );
 
-  // Group data into chunks of 3
+  // Group data into chunks of 3 for lg and above
   const groupedCards = [];
   for (let i = 0; i < processData.length; i += 3) {
     groupedCards.push(processData.slice(i, i + 3));
@@ -78,24 +78,25 @@ const ProcesssRefinance = () => {
   ];
 
   return (
-    <div className='flex flex-col justify-center  pt-16 px-4 md:px-10 lg:px-20'>
-      <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center'>
-        Process Of  <span className='text-gradient'>Refinancing Your Education Loan With Epicred</span>
+    <div className='flex flex-col justify-center pt-16 px-4 md:px-10 lg:px-20'>
+      <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center'>
+        Process Of <span className='text-gradient'>Refinancing Your Education Loan With Epicred</span>
       </h2>
-      <p className='  py-6 md:text-sm text-xs font-light'>
+      <p className='py-6 md:text-sm text-xs font-light'>
         With EpiCred you can optimise your study loan by following these simple steps:
       </p>
 
       {/* Render grouped cards with paragraph in between */}
-      <div className='flex flex-col gap-6 py-10 flex-wrap'>
+      <div className='flex flex-col justify-center items-center gap-6 py-10 flex-wrap'>
         {groupedCards.map((group, groupIndex) => (
           <React.Fragment key={groupIndex}>
-            <div className='md:max-w-[950px] mx-auto grid grid-cols-1 lg:grid-cols-3 md:grid-cols-2 gap-16'>
+            {/* Horizontal scroll for below lg, grid for lg and above */}
+            <div className='md:max-w-[950px] max-w-full md:mx-auto lg:grid lg:grid-cols-3 md:grid-cols-2 gap-16 flex overflow-x-auto snap-x snap-mandatory scrollbar-hidden py-3'>
               {group.map((card, cardIndex) => renderCard(card, cardIndex + groupIndex * 3))}
             </div>
             {groupIndex < paragraphTexts.length && (
-              <div className='col-span-full w-full text-left '>
-                <p className=' md:text-sm text-xs  py-6 font-light'>
+              <div className='col-span-full w-full text-left'>
+                <p className='md:text-sm text-xs py-6 font-light'>
                   {paragraphTexts[groupIndex]}
                 </p>
               </div>

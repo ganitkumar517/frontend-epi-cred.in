@@ -11,10 +11,36 @@ import ToolService from '../avanse/ToolService'
 import MajorBenefits from './MajorBenefits'
 
 const Page = () => {
+    const breadcrumbSchema =
+    {
+        "@context": "https://schema.org/",
+        "@type": "BreadcrumbList",
+        "itemListElement": [{
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Epicred - Fund your Education Dream",
+            "item": "https://epicred.in/"
+        }, {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Education Loans – Secure the Best Study Loan for India and Abroad",
+            "item": "https://epicred.in/education-loan"
+        }, {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Credila Education Loan"
+        }]
+    }
+
+
+
     return (
         <div>
             <Nav>
-                {/* Bank Banner section*/}
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+                />
                 <BankBanner
                     bgColor='#154685'
                     textColor='#154685'

@@ -33,7 +33,7 @@ const ExpenseCover = () => {
         },
         {
             feature: 'Tuition Fees',
-            details: 'Course fees of the applicants preferred program',
+            details: 'Course fees of the applicants preferred program.',
         },
     ]
     return (
@@ -74,7 +74,7 @@ const ExpenseCover = () => {
             <div className=' mt-12'>
                 <div className=' flex flex-col lg:flex-row justify-between items-center gap-6 lg:gap-0 px-4 md:px-16 bg-[#02347D] text-white rounded-3xl py-8 md:py-10'>
                     <p className='md:text-sm text-xs font-light  max-w-full md:max-w-[600px] text-center md:text-left'>
-                        Confused about what you need to pay for yourself and what is covered by your education loan? Talk to our financial experts today and get your finances in order..
+                        Confused about what you need to pay for yourself and what is covered by your education loan? Talk to our financial experts today and get your finances in order.
                     </p>
 
                     <button className='bg-white text-black w-full text-xs md:text-sm md:w-auto py-2 px-10 rounded-lg'>

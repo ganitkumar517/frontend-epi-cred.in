@@ -11,19 +11,19 @@ const CourseEligible = () => {
         {
             imageSrc: Tuition,
             title: "Supported Courses",
-            description: "Master's degrees, MBA, MS, and other postgraduate programs",
+            description: "Master's degrees, MBA, MS, and other postgraduate programs.",
             color: '#FFF0F1'
         },
         {
             imageSrc: ExaminationFee,
             title: "Supported Fields",
-            description: "Business, Engineering, Public Policy, Information Systems, Law, Health Sciences, and other specialized fields ",
+            description: "Business, Engineering, Public Policy, Information Systems, Law, Health Sciences, and other specialized fields.",
             color: '#FAEBFF'
         },
         {
             imageSrc: Travel,
             title: "Supported Schools",
-            description: "Over 1,500 top universities globally, including many in the US, UK, Canada, Australia, and Europe ",
+            description: "Over 1,500 top universities globally, including many in the US, UK, Canada, Australia, and Europe. ",
             color: '#FFF4EB'
         },
 

@@ -34,7 +34,7 @@ const faqBaroda = [
     {
         question: "Is there a concession for girl students?",
         answer:
-            "Yes, a 0.50% concession in interest rate is offered to female students under eligible schemes.",
+            "Yes, 0.50% concession in interest rate is offered to female students under eligible schemes.",
     },
     {
         question: "Does Bank of Baroda provide education loan insurance?",

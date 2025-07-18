@@ -35,54 +35,21 @@ const EssentialBlock = () => {
 
     ];
 
-    const renderCard = (card: any, index: number) => (
-        <div
-            key={index}
-            className='flex flex-col justify-center w-full max-w-xs h-[330px] border border-[#E6E6E6] p-6 items-center rounded-xl mx-auto'
-        >
-            <Image src={card.imageSrc} alt="" width={100} height={100} className='py-3' />
-            <h3 className='text-xl  text-center py-2 font-semibold'>{card.title}</h3>
-            <p className='text-[#505050] text-base space-y-1 h-[100px] mt-3'>{card.description}</p>
-        </div>
-    )
-    const responsive = {
-        0: { items: 1 },
-        600: { items: 2 },
-        1024: { items: 2 },
-    };
-
-    const items = cardData.map((ele, index) => (
-        <div key={index} className='p-4'>
-            {renderCard(ele, index)}
-        </div>
-    ));
 
     return (
-        <div className='flex flex-col justify-center items-center pt-12 px-4'>
+        <div className='flex flex-col justify-center items-center pt-12 px-4 md:px-10 lg:px-20'>
             <h2 className='md:text-xl lg:text-2xl text-base font-bold text-center'>Essential Things To Remember About Your <span className='text-gradient'> Blocked Account</span> </h2>
-            <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 md:gap-8 lg:gap-12 py-6 mt-6 '>
+            <div className=' flex flex-row  xl:justify-center gap-8 overflow-x-auto pb-4 scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-100 min-w-0 w-full py-6 mt-6 '>
                 {cardData.map((card, index) => (
                     <div
                         key={index}
-                        className='flex flex-col justify-center w-full max-w-[230px]   h-[290px]  p-6 pt-0 items-center rounded-xl mx-auto border  transition-shadow duration-300 ease-in-out hover:shadow-[0_4px_32px_0px_#D5E3FA] border-grad-hover '
+                        className=' overflow-hidden gap-2  w-[240px] flex-shrink-0   max-w-[230px]   flex flex-col justify-center    h-[290px]  p-6 pt-0 items-center rounded-xl mx-auto border  transition-shadow duration-300 ease-in-out hover:shadow-[0_4px_32px_0px_#D5E3FA] border-grad-hover '
                     >
                         <Image src={card.imageSrc} alt="" width={50} height={50} className='py-3' />
                         <h3 className='md:text-sm text-xs  text-center py-2 font-semibold'>{card.title}</h3>
                         <p className='text-[#8D8D8D] md:text-sm text-xs space-y-1 h-[100px]'>{card.description}</p>
                     </div>
                 ))}
-            </div>
-            <div className='block md:hidden w-full mt-10'>
-                <AliceCarousel
-                    items={items}
-                    responsive={responsive}
-                    autoPlay={true}
-                    autoPlayInterval={3000}
-                    infinite={true}
-                    disableDotsControls={false}
-                    disableButtonsControls={true}
-                    mouseTracking={true}
-                />
             </div>
         </div>
     );

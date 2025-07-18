@@ -51,41 +51,41 @@ export default function Typestable() {
 
     return (
         <div className='md:px-10 lg:px-20 px-4 '>
-        <div className="overflow-auto max-w-[840px] w-full mx-auto">
-            <TableContainer component={Paper}>
-                <Table sx={{ minWidth: 650 }} aria-label="types of account table">
-                    <TableHead>
-                        <TableRow sx={{ backgroundColor: '#640075' }}>
-                            {['Type of Account', 'Ideal For', 'Main Features'].map(
-                                (header, index) => (
-                                    <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='w-1/3'>
-                                        {header}
-                                    </TableCell>
-                                )
-                            )}
-                        </TableRow>
-                    </TableHead>
-                    <TableBody>
-                        {TableData.map((row, index) => (
-                            <TableRow
-                                key={index}
-                                sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
-                            >
-                                <TableCell sx={{ fontWeight: 'bold' , border: '1px solid black'}}>{row.type}</TableCell>
-                                <TableCell sx={{  border: '1px solid black'}}>{row.items}</TableCell>
-                                <TableCell sx={{  border: '1px solid black'}} >
-                                    <ul className='list-disc pl-4 '>
-                                        {row.Features.map((feature, idx) => (
-                                            <li key={idx}>{feature}</li>
-                                        ))}
-                                    </ul>
-                                </TableCell>
+            <div className="overflow-auto max-w-[1280px] w-full ">
+                <TableContainer component={Paper} className='!rounded-none'>
+                    <Table sx={{ minWidth: 650 }} aria-label="types of account table">
+                        <TableHead>
+                            <TableRow sx={{ backgroundColor: '#640075' }}>
+                                {['Type of Account', 'Ideal For', 'Main Features'].map(
+                                    (header, index) => (
+                                        <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='w-1/3 md:text-sm text-xs'>
+                                            {header}
+                                        </TableCell>
+                                    )
+                                )}
                             </TableRow>
-                        ))}
-                    </TableBody>
-                </Table>
-            </TableContainer>
-        </div>
+                        </TableHead>
+                        <TableBody>
+                            {TableData.map((row, index) => (
+                                <TableRow
+                                    key={index}
+                                    sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
+                                >
+                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='md:text-sm text-xs'>{row.type}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className='md:text-sm text-xs'>{row.items}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} >
+                                        <ul className='list-disc pl-4 md:text-sm text-xs'>
+                                            {row.Features.map((feature, idx) => (
+                                                <li key={idx}>{feature}</li>
+                                            ))}
+                                        </ul>
+                                    </TableCell>
+                                </TableRow>
+                            ))}
+                        </TableBody>
+                    </Table>
+                </TableContainer>
+            </div>
         </div>
     )
 }

@@ -31,26 +31,26 @@ const cardData = [
 
 const AccountRequired = () => {
   return (
-    <div className='flex flex-col justify-center items-center  '>
+    <div className='flex flex-col justify-center items-center lg:px-20 md:px-10 px-4 '>
       <h2 className='md:text-xl lg:text-2xl text-base  font-bold text-center'>
         Why is a
         <span className='text-gradient'> GIC Account Required?</span>
       </h2>
-      <p className=' text-justify py-6  md:text-sm text-xs lg:px-20 md:px-10 px-4 font-light'>
+      <p className=' text-justify py-6  md:text-sm text-xs  font-light'>
         If you are an Indian student studying in Canada, you need to have a GIC account, particularly if you are a candidate for the Student Direct Stream (SDS) program. Let us understand why it is so necessary to have a GIC account:
       </p>
 
       {/* Cards Grid */}
-      <div className='grid grid-cols-1 md:grid-cols-2 gap-10 place-items-center '>
+      <div className='flex flex-row  xl:justify-center gap-8 overflow-x-auto pb-4 scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-100 min-w-0 w-full'>
         {cardData.map((card, index) => (
           <div
             key={index}
-            className='flex xl:flex-row flex-col justify-between gap-3 items-center w-[90%] max-w-[600px]   border border-[#E6E6E6] p-6 rounded-[40px]  border-grad-hover hover:!rounded-[40px] shadow-sm'
+            className='flex flex-col justify-center overflow-hidden  items-center w-[240px] flex-shrink-0   max-w-[230px]    gap-3    border border-[#E6E6E6] p-6 rounded-[40px]  border-grad-hover hover:!rounded-[40px] shadow-sm'
           >
             <Image src={card.imgSrc} alt={card.title} width={50} height={50} />
-            <div className='ml-4'>
-              <h3 className=' md:text-sm text-xs font-bold'>{card.title}</h3>
-              <p className='text-[#505050] md:text-sm text-xs py-4 xl:h-[92px]'>{card.description}</p>
+            <div className='mt-2'>
+              <h3 className=' md:text-sm text-xs font-bold text-nowrap'>{card.title}</h3>
+              <p className='text-[#505050] md:text-sm text-xs py-4 md:h-[170px]'>{card.description}</p>
             </div>
           </div>
         ))}

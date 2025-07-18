@@ -13,7 +13,7 @@ export default function HowToApply() {
         <div className="mt-16 p-4 flex flex-col xl:flex-row gap-16 bg-gradient-to-r from-[#F1F7FF] to-[#F6F3FF] overflow-hidden px-4 md:px-10 xl:px-20 py-9">
             <div className='w-full gap-6 flex flex-col justify-evenly'>
                 <h2 className="text-xs md:text-base font-bold">
-                    How to apply for an <span className="text-gradient">Auxilo education loan via EpiCred</span>
+                    How to apply for an <span className="text-gradient">Auxilo education loan via EpiCred?</span>
                 </h2>
                 <p className="text-xs md:text-sm font-light">
                     Apply to Auxilo for a costomised education loan at a competitive interest rate today with EpiCred. Our financial experts guarantee a hassle-free experience. We strive to provide you the best deal available and provide you speedy service.

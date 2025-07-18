@@ -37,15 +37,15 @@ const ImportantTerm = () => {
     return (
         <div className='flex flex-col justify-center  mt-12 lg:px-20 md:px-10 px-4' >
             <h2 className='md:text-xl lg:text-2xl text-base  font-bold text-center px-4'>What Important Terms Do You Need To Remember While Taking An     <span className='text-gradient'> Domestic Education Loan?</span> </h2>
-            <p className='  md:text-sm text-xs  py-6 font-light' >But when you are in the stage of comparing your education loan options available from different lenders, you will need to remember some basic terms. Here is the table: </p>
-            <div className="overflow-auto w-full max-w-[880px] mx-auto ">
-                <TableContainer component={Paper}>
+            <p className='  md:text-sm text-xs  py-6 font-light text-justify' >But when you are in the stage of comparing your education loan options available from different lenders, you will need to remember some basic terms. Here is the table: </p>
+            <div className="overflow-auto w-full max-w-[1280px] mx-auto ">
+                <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ minWidth: 650, border: '1px solid black' }} aria-label="loan comparison table">
                         <TableHead>
                             <TableRow sx={{ backgroundColor: '#640075' }}>
                                 {['Terms', 'Detail'].map(
                                     (header, index) => (
-                                        <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='w-1/2'>
+                                        <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='w-1/2 md:text-sm text-xs'>
                                             {header}
                                         </TableCell>
                                     )
@@ -58,8 +58,8 @@ const ImportantTerm = () => {
                                     key={index}
                                     sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                                 >
-                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }}>{row.bank}</TableCell>
-                                    <TableCell sx={{ border: '1px solid black' }}>{row.amount}</TableCell>
+                                    <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='md:text-sm text-xs'>{row.bank}</TableCell>
+                                    <TableCell sx={{ border: '1px solid black' }} className='md:text-sm text-xs'>{row.amount}</TableCell>
                                 </TableRow>
                             ))}
                         </TableBody>

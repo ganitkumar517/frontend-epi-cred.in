@@ -32,7 +32,7 @@ export default function HowToApply() {
                     Now we know that it is a quite complicated process to obtain an education loan. In order to make it smooth and hassle-free, you can contact EpiCred. Our education loan experts will assist you in this regard and will deal with everything right from documentation to disbursal of the loan.
                 </p>
                 <p className="text-xs md:text-sm font-light">
-                    You can start your application in these three easy steps today :
+                    You can start your application in these three easy steps today:
                 </p>
 
                 <div className="mt-6 space-y-6 ">

@@ -62,7 +62,7 @@ const Introduction = () => {
                                     >
                                         <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='text-xs md:text-sm'>{row.studyAbroad}</TableCell>
                                         <TableCell sx={{ border: '1px solid black' }} className='text-xs md:text-sm'>{row.studyInIndia} </TableCell>
-                                        <TableCell sx={{ border: '1px solid black' }} className='text-xs md:text-sm'>{row.remarks} '</TableCell>
+                                        <TableCell sx={{ border: '1px solid black' }} className='text-xs md:text-sm'>{row.remarks}</TableCell>
                                     </TableRow>
                                 ))}
                             </TableBody>
@@ -83,7 +83,7 @@ const Introduction = () => {
                 ].map((text, index) => (
                     <div key={index} className="flex items-start justify-start gap-4">
                         <SendIcon className="text-[#1F3F77] mt-0.5  w-5 h-5" />
-                        <p className="md:text-sm text-xs font-bold"><strong>{text}</strong></p>
+                        <p className="md:text-sm text-xs font-medium">{text}</p>
                     </div>
                 ))}
             </div>
@@ -109,7 +109,7 @@ const Introduction = () => {
                     </div>
                 ))}
             </div>
-            <p className='md:text-sm text-xs font-light  '>
+            <p className='md:text-sm text-xs font-bold text-center  '>
                 Need help getting a Credila Education Loan? Contact us today for expert guidance and a hassle-free loan process
             </p>
             <button

@@ -16,8 +16,8 @@ const RepaymentTerms = () => {
                     <p className='md:text-base text-xs font-bold py-4'>Moratorium Period (Repayment Holiday)</p>
                     <div className="grid grid-cols-1  gap-4">
                         {[
-                            <p><strong>Duration: </strong>Course period + 1 year OR 6 months after getting a job – whichever is earlier</p>,
-                            <p>No EMI during this period, though simple interest may accrue and can be paid during the course or added to the principal</p>,
+                            <p><strong>Duration: </strong>Course period + 1 year OR 6 months after getting a job – whichever is earlier.</p>,
+                            <p>No EMI during this period, though simple interest may accrue and can be paid during the course or added to the principal.</p>,
                         ].map((text, index) => (
                             <div key={index} className="flex items-center gap-4">
                                 <CheckCircleIcon className="text-[#0066FF] mt-1" />
@@ -31,7 +31,7 @@ const RepaymentTerms = () => {
                     <div className="grid grid-cols-1  gap-4">
                         {[
                             <p><strong>Up to ₹7.5 lakh: </strong>Maximum repayment tenure of 10 years .</p>,
-                            <p><strong>Above ₹7.5 lakh: </strong>Maximum repayment tenure of 15 years </p>,
+                            <p><strong>Above ₹7.5 lakh: </strong>Maximum repayment tenure of 15 years. </p>,
                         ].map((text, index) => (
                             <div key={index} className="flex items-center gap-4">
                                 <CheckCircleIcon className="text-[#0066FF] mt-1" />

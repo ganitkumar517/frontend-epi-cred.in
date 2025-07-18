@@ -34,7 +34,7 @@ const faqIcici = [
     {
         question: "What is the maximum amount of loan I can get from ICICI?",
         answer:
-            "You can get up to ₹3 crore for overseas education. The final amount depends on your profile, institute, and repayment capacity. Higher amounts usually require collateral..",
+            "You can get up to ₹3 crore for overseas education. The final amount depends on your profile, institute, and repayment capacity. Higher amounts usually require collateral.",
     },
     {
         question: "Will I get any income tax benefit from taking a loan from ICICI Bank?",

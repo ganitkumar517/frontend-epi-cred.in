@@ -67,7 +67,7 @@ const BestForexCard = () => {
                         className='flex flex-col justify-center w-full max-w-xs h-[390px] border-gradient p-6 items-center rounded-xl mx-auto'
                     >
                         <Image src={card.imageSrc} alt="" width={200} height={100} className='py-3' />
-                        <h3 className='md:text-sm text-xs  text-center py-2 font-semibold'>{card.title}</h3>
+                        <h3 className='md:text-sm text-xs  text-center py-2 font-semibold text-[#02347d]'>{card.title}</h3>
                         <ul className="list-disc list-outside pl-5 text-left text-[#505050] md:text-sm text-xs space-y-1 h-[200px] overflow-auto w-full">
                             {card.description.map((item, idx) => (
                                 <li key={idx}>{item}</li>
@@ -83,7 +83,7 @@ const BestForexCard = () => {
                         className='flex flex-col justify-start overflow-hidden gap-2  w-[240px] flex-shrink-0   border border-[#E6E6E6] pb-4  transition-shadow duration-300 ease-in-out hover:shadow-[0_4px_32px_0px_#D5E3FA] cursor-default hover:!rounded-xl  max-w-xs h-[390px] border-gradient p-6 items-center rounded-xl mx-auto'
                     >
                         <Image src={card.imageSrc} alt="" width={200} height={100} className='py-3' />
-                        <h3 className='md:text-sm text-xs  text-center py-2 font-semibold'>{card.title}</h3>
+                        <h3 className='md:text-sm text-xs  text-center py-2 font-semibold text-[#02347d]'>{card.title}</h3>
                         <ul className="list-disc list-outside pl-5 text-left text-[#505050] md:text-sm text-xs space-y-1 h-[200px] overflow-auto w-full">
                             {card.description.map((item, idx) => (
                                 <li key={idx}>{item}</li>

@@ -50,7 +50,7 @@ const BenefitsRefinance = () => {
             className='flex flex-col justify-start overflow-hidden gap-2 items-center w-[240px] flex-shrink-0 p-4  border border-[#E6E6E6] pb-4 rounded-xl transition-shadow duration-300 ease-in-out hover:shadow-[0_4px_32px_0px_#D5E3FA] cursor-default hover:!rounded-xl'
           >
             <Image src={card.imageSrc} alt={card.title} width={50} height={50} />
-            <h3 className='md:text-sm text-xs  text-center py-4 font-semibold  mt-5'>{card.title}</h3>
+            <h3 className='md:text-sm text-xs  text-center py-4 font-semibold  mt-5 text-[#02347d]'>{card.title}</h3>
             <p className='md:text-sm text-xs  py-3 text-[#505050] text-justify lg:h-[170px]  '>{card.description}</p>
           </div>
         ))}

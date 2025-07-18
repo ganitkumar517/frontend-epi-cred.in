@@ -46,7 +46,7 @@ const EssentialBlock = () => {
                         className=' overflow-hidden gap-2  w-[240px] flex-shrink-0   max-w-[230px]   flex flex-col justify-center    h-[290px]  p-6 pt-0 items-center rounded-xl mx-auto border  transition-shadow duration-300 ease-in-out hover:shadow-[0_4px_32px_0px_#D5E3FA] border-grad-hover '
                     >
                         <Image src={card.imageSrc} alt="" width={50} height={50} className='py-3' />
-                        <h3 className='md:text-sm text-xs  text-center py-2 font-semibold'>{card.title}</h3>
+                        <h3 className='md:text-sm text-xs  text-center py-2 font-semibold text-[#02347d]'>{card.title}</h3>
                         <p className='text-[#8D8D8D] md:text-sm text-xs space-y-1 h-[100px]'>{card.description}</p>
                     </div>
                 ))}

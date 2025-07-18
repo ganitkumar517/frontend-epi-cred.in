@@ -49,7 +49,7 @@ const AccountRequired = () => {
           >
             <Image src={card.imgSrc} alt={card.title} width={50} height={50} />
             <div className='mt-2'>
-              <h3 className=' md:text-sm text-xs font-bold text-nowrap'>{card.title}</h3>
+              <h3 className=' md:text-sm text-xs font-bold text-nowrap text-[#02347d]'>{card.title}</h3>
               <p className='text-[#505050] md:text-sm text-xs py-4 md:h-[170px]'>{card.description}</p>
             </div>
           </div>

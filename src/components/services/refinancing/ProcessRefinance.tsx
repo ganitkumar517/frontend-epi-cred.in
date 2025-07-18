@@ -55,7 +55,7 @@ const ProcesssRefinance = () => {
       className='flex flex-col justify-center w-full max-w-[230px] border p-6 items-center rounded-xl transition-shadow duration-300 ease-in-out hover:shadow-[0_4px_32px_0px_#D5E3FA] snap-center flex-shrink-0 '
     >
       <Image src={card.imageSrc} alt={card.title} width={50} height={50} />
-      <h3 className='md:text-sm text-xs text-center py-4 font-semibold'>
+      <h3 className='md:text-sm text-xs text-center py-4 font-semibold text-[#02347d]'>
         {card.title}
       </h3>
       <p className='md:text-sm text-xs text-[#505050] py-3 text-justify md:h-[140px]'>

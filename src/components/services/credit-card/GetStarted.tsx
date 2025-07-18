@@ -78,7 +78,7 @@ const GetStarted = () => {
                         className='flex flex-col justify-center w-full md:w-[230px]  border border-[#E6E6E6] p-6 items-center rounded-xl mx-auto'
                     >
                         <Image src={card.imageSrc} alt="" width={160} height={150} className='py-3' />
-                        <h3 className='md:text-sm text-xs  text-center py-2 font-semibold'>{card.title}</h3>
+                        <h3 className='md:text-sm text-xs  text-center py-2 font-semibold text-[#02347d]'>{card.title}</h3>
                         <p className='md:text-sm text-xs text-[#505050] pt-3 text-justify whitespace-pre-line h-[250px]'>{card.description}</p>
                     </div>
                 ))}
@@ -91,7 +91,7 @@ const GetStarted = () => {
                         className='flex flex-col justify-start overflow-hidden gap-2 items-center w-[240px] flex-shrink-0 p-4  border border-[#E6E6E6] pb-4 rounded-xl transition-shadow duration-300 ease-in-out hover:shadow-[0_4px_32px_0px_#D5E3FA] cursor-default hover:!rounded-xl'
                     >
                         <Image src={card.imageSrc} alt="" width={160} height={150} className='py-3' />
-                        <h3 className='md:text-sm text-xs  text-center py-2 font-semibold'>{card.title}</h3>
+                        <h3 className='md:text-sm text-xs  text-center py-2 font-semibold text-[#02347d]'>{card.title}</h3>
                         <p className='md:text-sm text-xs text-[#505050] pt-3 text-justify whitespace-pre-line h-[250px]'>{card.description}</p>
                     </div>
                 ))}

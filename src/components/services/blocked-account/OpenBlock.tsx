@@ -38,7 +38,7 @@ const OpenBlock = () => {
             className='flex flex-col justify-center w-full max-w-xs h-[320px] border border-[#E6E6E6] p-6 items-center rounded-xl mx-auto'
         >
             <Image src={card.imageSrc} alt="" width={100} height={100} className='py-3' />
-            <h3 className='text-xl  text-center py-2 font-semibold'>{card.title}</h3>
+            <h3 className='text-xl  text-center py-2 font-semibold text-[#02347d]'>{card.title}</h3>
             <p className='text-base text-[#505050] pt-3 text-center h-[100px]'>{card.description}</p>
         </div>
     )

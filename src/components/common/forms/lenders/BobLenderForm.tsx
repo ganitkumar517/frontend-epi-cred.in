@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
-import { useContactFormMutation, useUnverifiedContactFormMutation } from "@/store/api/homeApi";
+import { useBankContactCreateFormMutation, useBankContactUnVerifyCreateFormMutation } from "@/store/api/homeApi";
 import toast from "react-hot-toast";
 import Image from 'next/image';
 import { Box, createTheme, Dialog, InputAdornment, Slider, TextField, ThemeProvider } from '@mui/material';
@@ -23,7 +23,6 @@ type ClaimFormDialogProps = {
     isShow: boolean;
     onClose: (formSubmitted: boolean) => void;
     prize: string | undefined; // Use lowercase `string` 
-    leadBySource: string; // Use lowercase `string`
     onClickName: string;
 };
 
@@ -72,12 +71,10 @@ const marks = [
 const BobLenderForm = ({
     isShow,
     onClose,
-    prize,
-    leadBySource,
     onClickName,
 }: ClaimFormDialogProps) => {
     const [open, setOpen] = useState(false);
-    const [contactForm, { isLoading }] = useContactFormMutation();
+    const [contactForm, { isLoading }] = useBankContactCreateFormMutation();
     const router = useRouter();
     const [mobileVerified, setMobileVerified] = useState<boolean>(false);
     const [otpUniqueId, setOtpUniqueId] = useState('');
@@ -85,7 +82,7 @@ const BobLenderForm = ({
     const [otpLoading, setOtpLoading] = useState(false)
     const [otpTimer, setOtpTimer] = useState<number>(60); // Timer state
     const [otpTimerStart, setOtpTimerStart] = useState(false)
-    const [unverifiedContactForm] = useUnverifiedContactFormMutation();
+    const [unverifiedContactForm] = useBankContactUnVerifyCreateFormMutation();
 
     useEffect(() => {
         const searchParams = new URLSearchParams(window.location.search);
@@ -150,6 +147,8 @@ const BobLenderForm = ({
             amount: 1000000,
             admissionStatus: "",
             loanType: "",
+            lenders: 'Bank of Baroda'
+
         },
         validationSchema: validationSchemaPersonal,
         onSubmit: async (values, { resetForm }) => {
@@ -159,13 +158,13 @@ const BobLenderForm = ({
                     name: values.name,
                     number: `${values.countryCode}-${values.phoneNumber}`,
                     email: values.email,
+                    websiteUrl: window.location.href,
                     targetCountry: values.country,
-                    leadBySource,
-                    price: prize,
                     onClickName,
-                    amount: values.amount,
+                    loanAmount: values.amount,
                     admissionStatus: values.admissionStatus,
                     loanType: values.loanType,
+                    lenders: values.lenders
                 })
 
                 sendOtp(values.phoneNumber)
@@ -194,24 +193,25 @@ const BobLenderForm = ({
                                 number: `${values.countryCode}-${values.phoneNumber}`,
                                 email: values.email,
                                 targetCountry: values.country,
-                                leadBySource,
-                                price: prize,
+                                websiteUrl: window.location.href,
                                 onClickName,
-                                amount: values.amount,
+                                loanAmount: values.amount,
                                 admissionStatus: values.admissionStatus,
                                 loanType: values.loanType,
+                                lenders: values.lenders
                             }).unwrap();
                             localStorage.setItem("leadForm", JSON.stringify({
                                 name: values.name,
                                 number: `${values.countryCode}-${values.phoneNumber}`,
                                 email: values.email,
                                 targetCountry: values.country,
-                                leadBySource,
-                                price: prize,
+                                websiteUrl: window.location.href,
                                 onClickName,
-                                amount: values.amount,
+                                loanAmount: values.amount,
                                 admissionStatus: values.admissionStatus,
                                 loanType: values.loanType,
+                                lenders: values.lenders
+
                             }));
                             toast.success("Submit successfully!", {
                                 style: { marginTop: "80px" },
@@ -226,12 +226,13 @@ const BobLenderForm = ({
                                     number: `${values.countryCode}-${values.phoneNumber}`,
                                     email: values.email,
                                     targetCountry: values.country,
-                                    leadBySource,
-                                    price: prize,
+                                    websiteUrl: window.location.href,
                                     onClickName,
-                                    amount: values.amount,
+                                    loanAmount: values.amount,
                                     admissionStatus: values.admissionStatus,
                                     loanType: values.loanType,
+                                    lenders: values.lenders
+
                                 }));
                                 router.push("/success");
                             } else {

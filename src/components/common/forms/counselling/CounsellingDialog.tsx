@@ -39,7 +39,7 @@ const validationSchemaPersonal = Yup.object({
         })
         .matches(/^[0-9]{10}$/, 'Mobile number must be 10 digits')
         .required('Mobile number is required'),
-    country: Yup.string().required("Required"),
+    service: Yup.string().required("Required"),
     countryCode: Yup.string().required("Required"),
 });
 
@@ -117,9 +117,9 @@ const CounsellingDialog = ({
             name: "",
             email: "",
             phoneNumber: "",
-            country: "",
+            service: "",
             countryCode: "+91",
-            onClickName: '',
+            onClickName: onClickName,
         },
         validationSchema: validationSchemaPersonal,
         onSubmit: async (values, { resetForm }) => {
@@ -132,10 +132,10 @@ const CounsellingDialog = ({
                     name: values.name,
                     number: `${values.countryCode}-${values.phoneNumber}`,
                     email: values.email,
-                    targetCountry: values.country,
+                    service: values.service,
                     leadBySource,
                     price: prize,
-                    onClickName
+                    onClickName: values.onClickName
                 })
 
                 sendOtp(values.phoneNumber)
@@ -163,19 +163,19 @@ const CounsellingDialog = ({
                                 name: values.name,
                                 number: `${values.countryCode}-${values.phoneNumber}`,
                                 email: values.email,
-                                targetCountry: values.country,
+                                service: values.service,
                                 leadBySource,
                                 price: prize,
-                                onClickName
+                                onClickName: values.onClickName
                             }).unwrap();
                             localStorage.setItem("leadForm", JSON.stringify({
                                 name: values.name,
                                 number: `${values.countryCode}-${values.phoneNumber}`,
                                 email: values.email,
-                                targetCountry: values.country,
+                                service: values.service,
                                 leadBySource,
                                 price: prize,
-                                onClickName,
+                                onClickName: values.onClickName
                             }));
                             toast.success("Submit successfully!", {
                                 style: { marginTop: "80px" },
@@ -189,10 +189,10 @@ const CounsellingDialog = ({
                                     name: values.name,
                                     number: `${values.countryCode}-${values.phoneNumber}`,
                                     email: values.email,
-                                    targetCountry: values.country,
+                                    service: values.service,
                                     leadBySource,
                                     price: prize,
-                                    onClickName
+                                    onClickName: values.onClickName
                                 }));
                                 router.push("/success");
                             } else {
@@ -401,7 +401,7 @@ const CounsellingDialog = ({
                                 </div>
                                 {/* Service you want (select) */}
                                 <div className="mb-2 relative">
-                                    <label htmlFor="country" className="block text-sm font-medium text-[#02347D] mb-1">
+                                    <label htmlFor="service" className="block text-sm font-medium text-[#02347D] mb-1">
                                         Service you want
                                     </label>
                                     <div className='relative'>
@@ -409,10 +409,10 @@ const CounsellingDialog = ({
                                             <Image src={ServiceIcon} alt='advisor-icon' height={18} width={18} />
                                         </span>
                                         <select
-                                            id="country"
-                                            name="country"
-                                            className={`w-full p-2 pl-10 border border-gray-300 rounded-lg h-11 ${!formikPersonal.values.country ? 'text-gray-400' : 'text-black'}`}
-                                            value={formikPersonal.values.country || ""}
+                                            id="service"
+                                            name="service"
+                                            className={`w-full p-2 pl-10 border border-gray-300 rounded-lg h-11 ${!formikPersonal.values.service ? 'text-gray-400' : 'text-black'}`}
+                                            value={formikPersonal.values.service || ""}
                                             onChange={formikPersonal.handleChange}
                                             onBlur={formikPersonal.handleBlur}
                                         >
@@ -430,8 +430,8 @@ const CounsellingDialog = ({
                                             <option value="Bank Account" className="text-black">Bank Account</option>
                                         </select>
                                     </div>
-                                    {formikPersonal.errors.country && (
-                                        <p className="text-sm text-red-500 mt-1">{formikPersonal.errors.country}</p>
+                                    {formikPersonal.errors.service && (
+                                        <p className="text-sm text-red-500 mt-1">{formikPersonal.errors.service}</p>
                                     )}
                                 </div>
                                 <div className="w-full flex flex-col gap-9">

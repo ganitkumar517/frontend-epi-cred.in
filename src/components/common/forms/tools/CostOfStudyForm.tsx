@@ -22,8 +22,6 @@ import PaymentsIcon from '@/../public/icons/cash.webp';
 type ClaimFormDialogProps = {
     isShow: boolean;
     onClose: (formSubmitted: boolean) => void;
-    prize: string | undefined; // Use lowercase `string`
-    leadBySource: string; // Use lowercase `string`
     onClickName: string;
 };
 
@@ -72,8 +70,6 @@ const marks = [
 const CostOfStudyForm = ({
     isShow,
     onClose,
-    prize,
-    leadBySource,
     onClickName,
 }: ClaimFormDialogProps) => {
     const [open, setOpen] = useState(false);
@@ -160,10 +156,9 @@ const CostOfStudyForm = ({
                     number: `${values.countryCode}-${values.phoneNumber}`,
                     email: values.email,
                     targetCountry: values.country,
-                    leadBySource,
-                    price: prize,
+                    leadBySource: window.location.href,
                     onClickName,
-                    amount: values.amount,
+                    loanAmount: values.amount,
                     admissionStatus: values.admissionStatus,
                     loanType: values.loanType,
                 })
@@ -194,10 +189,9 @@ const CostOfStudyForm = ({
                                 number: `${values.countryCode}-${values.phoneNumber}`,
                                 email: values.email,
                                 targetCountry: values.country,
-                                leadBySource,
-                                price: prize,
+                                leadBySource: window.location.href,
                                 onClickName,
-                                amount: values.amount,
+                                loanAmount: values.amount,
                                 admissionStatus: values.admissionStatus,
                                 loanType: values.loanType,
                             }).unwrap();
@@ -206,10 +200,9 @@ const CostOfStudyForm = ({
                                 number: `${values.countryCode}-${values.phoneNumber}`,
                                 email: values.email,
                                 targetCountry: values.country,
-                                leadBySource,
-                                price: prize,
+                                leadBySource: window.location.href,
                                 onClickName,
-                                amount: values.amount,
+                                loanAmount: values.amount,
                                 admissionStatus: values.admissionStatus,
                                 loanType: values.loanType,
                             }));
@@ -226,10 +219,9 @@ const CostOfStudyForm = ({
                                     number: `${values.countryCode}-${values.phoneNumber}`,
                                     email: values.email,
                                     targetCountry: values.country,
-                                    leadBySource,
-                                    price: prize,
+                                    leadBySource: window.location.href,
                                     onClickName,
-                                    amount: values.amount,
+                                    loanAmount: values.amount,
                                     admissionStatus: values.admissionStatus,
                                     loanType: values.loanType,
                                 }));

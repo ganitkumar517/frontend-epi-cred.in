@@ -1,5 +1,5 @@
 'use client'
-import Counselling from '@/components/common/forms/services/TravelInsuranceServiceForm'
+import Counselling from '@/components/common/forms/lenders/TataBankLenderForm'
 import Nav from '@/components/common/Nav'
 import React from 'react'
 
@@ -9,7 +9,7 @@ export default function page() {
             <div>
                 <Counselling isShow={true} onClose={function (formSubmitted: boolean): void {
                     throw new Error('Function not implemented.')
-                }} prize={"Cost of living Germany"} leadBySource={''} onClickName={''} />
+                }} onClickName={'counselling pop-up form'} />
             </div>
         </Nav>
     )

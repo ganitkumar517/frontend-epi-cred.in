@@ -19,7 +19,6 @@ import ServiceIcon from '../../../../../public/icons/advisor_icon.webp';
 type ClaimFormDialogProps = {
     isShow: boolean;
     onClose: (formSubmitted: boolean) => void;
-    prize: string | undefined; // Use lowercase `string`
     leadBySource: string; // Use lowercase `string`
     onClickName: string;
 };
@@ -40,14 +39,13 @@ const validationSchemaPersonal = Yup.object({
         })
         .matches(/^[0-9]{10}$/, 'Mobile number must be 10 digits')
         .required('Mobile number is required'),
-    country: Yup.string().required("Required"),
+    service: Yup.string().required("Required"),
     countryCode: Yup.string().required("Required"),
 });
 
 const CounsellingForm = ({
     isShow,
     onClose,
-    prize,
     leadBySource,
     onClickName,
 }: ClaimFormDialogProps) => {
@@ -118,7 +116,7 @@ const CounsellingForm = ({
             name: "",
             email: "",
             phoneNumber: "",
-            country: "",
+            service: "",
             countryCode: "+91",
             onClickName: '',
         },
@@ -133,9 +131,8 @@ const CounsellingForm = ({
                     name: values.name,
                     number: `${values.countryCode}-${values.phoneNumber}`,
                     email: values.email,
-                    targetCountry: values.country,
+                    service: values.service,
                     leadBySource,
-                    price: prize,
                     onClickName
                 })
 
@@ -164,18 +161,16 @@ const CounsellingForm = ({
                                 name: values.name,
                                 number: `${values.countryCode}-${values.phoneNumber}`,
                                 email: values.email,
-                                targetCountry: values.country,
+                                service: values.service,
                                 leadBySource,
-                                price: prize,
                                 onClickName
                             }).unwrap();
                             localStorage.setItem("leadForm", JSON.stringify({
                                 name: values.name,
                                 number: `${values.countryCode}-${values.phoneNumber}`,
                                 email: values.email,
-                                targetCountry: values.country,
+                                service: values.service,
                                 leadBySource,
-                                price: prize,
                                 onClickName,
                             }));
                             toast.success("Submit successfully!", {
@@ -190,9 +185,8 @@ const CounsellingForm = ({
                                     name: values.name,
                                     number: `${values.countryCode}-${values.phoneNumber}`,
                                     email: values.email,
-                                    targetCountry: values.country,
+                                    service: values.service,
                                     leadBySource,
-                                    price: prize,
                                     onClickName
                                 }));
                                 router.push("/success");
@@ -409,8 +403,8 @@ const CounsellingForm = ({
                                                 <select
                                                     id="country"
                                                     name="country"
-                                                    className={`w-full p-2 pl-10 border border-gray-300 rounded-lg h-11 ${!formikPersonal.values.country ? 'text-gray-400' : 'text-black'}`}
-                                                    value={formikPersonal.values.country || ""}
+                                                    className={`w-full p-2 pl-10 border border-gray-300 rounded-lg h-11 ${!formikPersonal.values.service ? 'text-gray-400' : 'text-black'}`}
+                                                    value={formikPersonal.values.service || ""}
                                                     onChange={formikPersonal.handleChange}
                                                     onBlur={formikPersonal.handleBlur}
                                                 >
@@ -428,8 +422,8 @@ const CounsellingForm = ({
                                                     <option value="Bank Account" className="text-black">Bank Account</option>
                                                 </select>
                                             </div>
-                                            {formikPersonal.errors.country && (
-                                                <p className="text-sm text-red-500 mt-1">{formikPersonal.errors.country}</p>
+                                            {formikPersonal.errors.service && (
+                                                <p className="text-sm text-red-500 mt-1">{formikPersonal.errors.service}</p>
                                             )}
                                         </div>
                                         <div className="w-full flex flex-col gap-9">

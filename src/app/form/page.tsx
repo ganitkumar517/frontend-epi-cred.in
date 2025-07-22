@@ -1,5 +1,5 @@
 'use client'
-import Counselling from '@/components/common/forms/services/TravelInsuranceServiceForm'
+import Counselling from '@/components/common/forms/loan-terms/APREducationLoanForm'
 import Nav from '@/components/common/Nav'
 import React from 'react'
 

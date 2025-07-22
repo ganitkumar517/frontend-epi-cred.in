@@ -16,6 +16,13 @@ export const servicesApi = createApi({
                 body,
             }),
         }),
+        applyUnverifiedServices: builder.mutation({
+            query: (body) => ({
+                method: "post",
+                url: "/form/unverified-service-form",
+                body,
+            }),
+        }),
         addCountryData: builder.mutation({
             query: (body) => ({
                 method: "post",
@@ -41,4 +48,4 @@ export const servicesApi = createApi({
     }),
 });
 
-export const { useApplyServicesMutation, useAddBankDataMutation, useAddCountryDataMutation, useAddScholarshipMutation } = servicesApi;
+export const { useApplyServicesMutation, useAddBankDataMutation, useAddCountryDataMutation, useAddScholarshipMutation, useApplyUnverifiedServicesMutation } = servicesApi;

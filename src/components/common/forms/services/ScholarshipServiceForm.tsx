@@ -15,15 +15,8 @@ import CounsellingImage from '../../../../../public/services/uk_bank_account.web
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined';
 import CallTwoToneIcon from '@mui/icons-material/CallTwoTone';
-import ServiceIcon from '../../../../../public/icons/advisor_icon.webp'; ``
-import AdmissionIcon from '../../../../../public/icons/admision.webp';
-import LoanIcon from '../../../../../public/icons/loan.webp';
-import PaymentsIcon from '@/../public/icons/cash.webp';
+import { useApplyServicesMutation, useApplyUnverifiedServicesMutation } from '@/store/api/servicesApi';
 type ClaimFormDialogProps = {
-    isShow: boolean;
-    onClose: (formSubmitted: boolean) => void;
-    prize: string | undefined; // Use lowercase `string` 
-    leadBySource: string; // Use lowercase `string`
     onClickName: string;
 };
 
@@ -70,14 +63,10 @@ const marks = [
 ];
 
 const ScholarshipServiceForm = ({
-    isShow,
-    onClose,
-    prize,
-    leadBySource,
     onClickName,
 }: ClaimFormDialogProps) => {
     const [open, setOpen] = useState(false);
-    const [contactForm, { isLoading }] = useContactFormMutation();
+    const [contactForm, { isLoading }] = useApplyServicesMutation();
     const router = useRouter();
     const [mobileVerified, setMobileVerified] = useState<boolean>(false);
     const [otpUniqueId, setOtpUniqueId] = useState('');
@@ -85,30 +74,8 @@ const ScholarshipServiceForm = ({
     const [otpLoading, setOtpLoading] = useState(false)
     const [otpTimer, setOtpTimer] = useState<number>(60); // Timer state
     const [otpTimerStart, setOtpTimerStart] = useState(false)
-    const [unverifiedContactForm] = useUnverifiedContactFormMutation();
+    const [unverifiedContactForm] = useApplyUnverifiedServicesMutation();
 
-    useEffect(() => {
-        const searchParams = new URLSearchParams(window.location.search);
-
-        if (open) {
-            searchParams.set("contact", "true");
-        } else {
-            searchParams.delete("contact");
-        }
-        const path = window.location.pathname.endsWith("/") && window.location.pathname !== "/"
-            ? window.location.pathname.slice(0, -1)
-            : window.location.pathname;
-
-        const newUrl = path + (searchParams.toString() ? `?${searchParams.toString()}` : "");
-
-        router.replace(newUrl, { scroll: false });
-
-    }, [open]);
-
-
-    useEffect(() => {
-        setOpen(isShow || false);
-    }, [isShow]);
 
     useEffect(() => {
         let timer: NodeJS.Timeout;
@@ -135,7 +102,6 @@ const ScholarshipServiceForm = ({
         setOtpTimerStart(false)
         setOtpUniqueId('')
         setOpen(false);
-        onClose(formSubmitted);
     };
 
     // Add admissionStatus and loanType to initialValues
@@ -150,6 +116,8 @@ const ScholarshipServiceForm = ({
             amount: 1000000,
             admissionStatus: "",
             loanType: "",
+            service: 'Germany Blocked Account',
+            websiteUrl: window?.location?.href
         },
         validationSchema: validationSchemaPersonal,
         onSubmit: async (values, { resetForm }) => {
@@ -159,13 +127,13 @@ const ScholarshipServiceForm = ({
                     name: values.name,
                     number: `${values.countryCode}-${values.phoneNumber}`,
                     email: values.email,
-                    targetCountry: values.country,
-                    leadBySource,
-                    price: prize,
+                    country: values.country,
                     onClickName,
-                    amount: values.amount,
-                    admissionStatus: values.admissionStatus,
-                    loanType: values.loanType,
+                    // loanAmount: values.amount,
+                    // admissionStatus: values.admissionStatus,
+                    // loanType: values.loanType,
+                    service: values.service,
+                    websiteUrl: values.websiteUrl
                 })
 
                 sendOtp(values.phoneNumber)
@@ -193,25 +161,25 @@ const ScholarshipServiceForm = ({
                                 name: values.name,
                                 number: `${values.countryCode}-${values.phoneNumber}`,
                                 email: values.email,
-                                targetCountry: values.country,
-                                leadBySource,
-                                price: prize,
+                                country: values.country,
                                 onClickName,
-                                amount: values.amount,
-                                admissionStatus: values.admissionStatus,
-                                loanType: values.loanType,
+                                // loanAmount: values.amount,
+                                // admissionStatus: values.admissionStatus,
+                                // loanType: values.loanType,
+                                service: values.service,
+                                websiteUrl: values.websiteUrl
                             }).unwrap();
                             localStorage.setItem("leadForm", JSON.stringify({
                                 name: values.name,
                                 number: `${values.countryCode}-${values.phoneNumber}`,
                                 email: values.email,
-                                targetCountry: values.country,
-                                leadBySource,
-                                price: prize,
+                                country: values.country,
                                 onClickName,
-                                amount: values.amount,
-                                admissionStatus: values.admissionStatus,
-                                loanType: values.loanType,
+                                // loanAmount: values.amount,
+                                // admissionStatus: values.admissionStatus,
+                                // loanType: values.loanType,
+                                service: values.service,
+                                websiteUrl: values.websiteUrl
                             }));
                             toast.success("Submit successfully!", {
                                 style: { marginTop: "80px" },
@@ -225,13 +193,13 @@ const ScholarshipServiceForm = ({
                                     name: values.name,
                                     number: `${values.countryCode}-${values.phoneNumber}`,
                                     email: values.email,
-                                    targetCountry: values.country,
-                                    leadBySource,
-                                    price: prize,
+                                    country: values.country,
                                     onClickName,
-                                    amount: values.amount,
-                                    admissionStatus: values.admissionStatus,
-                                    loanType: values.loanType,
+                                    // loanAmount: values.amount,
+                                    // admissionStatus: values.admissionStatus,
+                                    // loanType: values.loanType,
+                                    service: values.service,
+                                    websiteUrl: values.websiteUrl
                                 }));
                                 router.push("/success");
                             } else {

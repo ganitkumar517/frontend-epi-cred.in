@@ -3,14 +3,32 @@
 import React, { useRef } from 'react'
 import Nav from '@/components/common/Nav'
 import Footer from '@/components/common/Footer'
-import Banner from '../../components/common/Banner'
 import InputValue from './InputValue'
 import ToolBanner from '../common/ToolBanner'
+import OurTools from '../common/OurTools'
+import FaqPage from './Faq'
+import TabsCard from '../common/TabsCard'
+import OurServices from '../common/OurServices'
+import CostSide from '../roi-calculator/CostSide'
+import ReturnSide from '../roi-calculator/ReturnSide'
+import Factors from '../roi-calculator/Factors'
+import HowToApply from '../roi-calculator/HowToApply'
+import WhatRoi from '../roi-calculator/WhatRoi'
+
 
 
 
 export default function page() {
   const internationalSectionRef = useRef<HTMLDivElement>(null);
+
+  const tabItems = [
+    { label: 'What is ROI in Higher Education', content: <WhatRoi /> },
+    { label: 'The Cost Side of ROI', content: <CostSide /> },
+    { label: 'The Returns Side of ROI', content: <ReturnSide /> },
+    { label: 'Factor That Affect ROI', content: <Factors /> },
+    { label: 'How Epicred’s ROI Calculator Works', content: <HowToApply /> },
+  ];
+
   return (
     <Nav>
       <div className='home-page'>
@@ -37,7 +55,13 @@ export default function page() {
 
           <InputValue />
         </div>
+        <div className='lg:px-20 md:px-10 px-4 mt-12'>
+          <TabsCard tabs={tabItems} />
+        </div>
 
+        <OurTools />
+        <OurServices />
+        <FaqPage />
       </div>
       <Footer />
     </Nav>

@@ -18,7 +18,7 @@ const CalculateEmi = () => {
             <p className="mb-6 md:text-sm text-xs font-light mt-4">
                 If you want to manually calculate your EMI you can use the following formula:
                 <br />
-                <strong className="inline-block mr-2 mt-2 py-2">EMI = P x r x (1+r)^n/((1+r)^n-1)</strong>
+                <strong className="inline-block mr-2 mt-2 py-2">EMI = [P × r × (1 + r)n] / [(1 + r)n - 1] </strong>
                 <br />
                 <p className='inline-block py-3'>The terms used as are as followed: </p>
                 <br />

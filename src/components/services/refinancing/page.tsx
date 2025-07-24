@@ -83,7 +83,7 @@ export default function page() {
                         rightImageSrc="/refer-earn/banner-pic.png"
                         absoluteImageSrc="/refer-earn/refinancing.png"
                         rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
-                        absoluteImageClassName="xl:w-[500px] xl:h-[350px] lg:w-[400px] lg:h-[300px] w-[200px] h-[150px] "
+                        absoluteImageClassName="xl:w-[500px] xl:h-[350px] lg:w-[400px] lg:h-[200px] w-[200px] h-[150px] "
                         absoluteImageWidth={500}
                         absoluteImageHeight={500}
                         onButton1Click={() => router.push('/education-loan-eligibility-checker')}

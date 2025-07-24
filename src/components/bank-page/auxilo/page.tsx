@@ -18,9 +18,37 @@ import OurServices from '@/components/services/abroad-loan/OurServices'
 import CountryCard from '@/components/services/abroad-loan/Country'
 
 export default function page() {
+
+    const breadcrumbSchema =
+    {
+        "@context": "https://schema.org/",
+        "@type": "BreadcrumbList",
+        "itemListElement": [{
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Epicred - Fund your Education Dream",
+            "item": "https://epicred.in/"
+        }, {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Education Loans – Secure the Best Study Loan for India and Abroad",
+            "item": "https://epicred.in/education-loan"
+        }, {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Auxilo Education Loan"
+        }]
+    }
+
+
+
     return (
         <div>
             <Nav>
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+                />
                 <BankBanner
                     bgColor="#F36E1C"
                     textColor="#F36E1C"

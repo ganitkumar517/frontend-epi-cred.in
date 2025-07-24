@@ -6,8 +6,7 @@ import Step3 from '../../../../public/services/travel-expense.png'
 import Step4 from '../../../../public/services/study-material.png'
 import Step5 from '../../../../public/services/insurance.png'
 import Step6 from '../../../../public/services/hostel-expense.png'
-import AliceCarousel from 'react-alice-carousel';
-import 'react-alice-carousel/lib/alice-carousel.css';
+
 
 const ExpensesCover = () => {
     const cardData = [
@@ -49,34 +48,12 @@ const ExpensesCover = () => {
         }
     ];
 
-    const renderCard = (card: any, index: number) => (
-        <div
-            key={index}
-            style={{ backgroundColor: card.backgroundColor }}
-            className='flex flex-col justify-center w-full max-w-xs h-[390px] border border-[#E6E6E6] p-6 items-center rounded-xl mx-auto'
-        >
-            <Image src={card.imageSrc} alt="" width={100} height={100} className='py-3' />
-            <h3 className='text-xl  text-center py-2 font-semibold'>{card.title}</h3>
-            <p className='text-base  pt-3 text-center h-[200px]'>{card.description}</p>
-        </div>
-    )
-    const responsive = {
-        0: { items: 1 },
-        600: { items: 2 },
-        1024: { items: 2 },
-    };
-
-    const items = cardData.map((ele, index) => (
-        <div key={index} className='p-4'>
-            {renderCard(ele, index)}
-        </div>
-    ));
 
     return (
-        <div className='flex flex-col justify-center  pt-12 '>
+        <div className='flex flex-col justify-center  pt-12 px-4 md:px-10 lg:px-20 '>
             <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center'>Expenses Covered In A  <span className='text-gradient'> Student Loan In India</span> </h2>
-            <p className='md:text-sm text-xs py-6 px-4 md:px-10 lg:px-20  font-light'>Below is a list of the major expenses that are generally financed by an education loan: </p>
-            <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-12 max-w-[950px] mx-auto py-6'>
+            <p className='md:text-sm text-xs py-6   font-light'>Below is a list of the major expenses that are generally financed by an education loan: </p>
+            <div className='hidden lg:grid  lg:grid-cols-3 gap-6 md:gap-8 lg:gap-12 max-w-[950px] mx-auto py-6'>
                 {cardData.map((card, index) => (
                     <div
                         key={index}
@@ -89,19 +66,20 @@ const ExpensesCover = () => {
                     </div>
                 ))}
             </div>
-            <div className='block md:hidden w-screen mt-10'>
-                <AliceCarousel
-                    items={items}
-                    responsive={responsive}
-                    autoPlay={true}
-                    autoPlayInterval={3000}
-                    infinite={true}
-                    disableDotsControls={false}
-                    disableButtonsControls={true}
-                    mouseTracking={true}
-                />
+            <div className='lg:hidden flex flex-row  gap-8 overflow-x-auto pb-4 scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-100 min-w-0 w-full'>
+                {cardData.map((card, index) => (
+                    <div
+                        key={index}
+                        style={{ backgroundColor: card.backgroundColor }}
+                        className='flex flex-col justify-start overflow-hidden gap-2 items-center w-[240px] flex-shrink-0 p-4  border border-[#E6E6E6] pb-4 rounded-xl transition-shadow duration-300 ease-in-out hover:shadow-[0_4px_32px_0px_#D5E3FA] cursor-default hover:!rounded-xl'
+                    >
+                        <Image src={card.imageSrc} alt="" width={50} height={50} className='py-3' />
+                        <p className='md:text-sm text-xs  text-center py-2 font-semibold'>{card.title}</p>
+                        <p className='md:text-sm text-xs text-[#505050]  pt-3 text-justify '>{card.description}</p>
+                    </div>
+                ))}
             </div>
-            <p className='md:text-sm text-xs py-8 px-4 md:px-12 lg:px-20  font-light'>Please note that different loan options have different expenses covered. Not all education loans will cover all the expenses in one. Some cover only the tuition fees and some mix of it. It is wise to take the loan that meets your requirements. </p>
+            <p className='md:text-sm text-xs py-8   font-light'>Please note that different loan options have different expenses covered. Not all education loans will cover all the expenses in one. Some cover only the tuition fees and some mix of it. It is wise to take the loan that meets your requirements. </p>
         </div>
     );
 }

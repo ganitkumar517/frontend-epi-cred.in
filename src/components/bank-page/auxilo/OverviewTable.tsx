@@ -39,7 +39,7 @@ export default function OverviewTable() {
 
     return (
         <div>
-            <p className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4 my-10 '>Here is an overview of Auxilo Finserv Education Loan</p>
+            <p className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4 my-10 '>Here is an overview of Auxilo Finserv Education Loan:</p>
             <div className="w-full overflow-x-auto px-4  max-w-[1280px] mx-auto lg:px-20">
                 <TableContainer component={Paper} className='!rounded-none'>
                     <Table sx={{ border: '1px solid black' }} aria-label="loan comparison table">

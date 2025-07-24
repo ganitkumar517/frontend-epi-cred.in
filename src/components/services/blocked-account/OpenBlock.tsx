@@ -38,7 +38,7 @@ const OpenBlock = () => {
             className='flex flex-col justify-center w-full max-w-xs h-[320px] border border-[#E6E6E6] p-6 items-center rounded-xl mx-auto'
         >
             <Image src={card.imageSrc} alt="" width={100} height={100} className='py-3' />
-            <h3 className='text-xl  text-center py-2 font-semibold'>{card.title}</h3>
+            <h3 className='text-xl  text-center py-2 font-semibold text-[#02347d]'>{card.title}</h3>
             <p className='text-base text-[#505050] pt-3 text-center h-[100px]'>{card.description}</p>
         </div>
     )
@@ -55,16 +55,16 @@ const OpenBlock = () => {
     ));
 
     return (
-        <div>
-            <div className='flex flex-col justify-center  pt-12 '>
+        <div className='lg:px-20 md:px-10 px-4'>
+            <div className='flex flex-col justify-center  pt-12  '>
                 <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center'>How To Open A <span className='text-gradient'> Blocked Account With Epicred?</span> </h2>
-                <p className='md:text-sm text-xs lg:px-20 md:px-10 px-4 font-light py-6' >Open a Blocked Account with EpiCred today by following these simple steps  </p>
-                <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-16 py-6 max-w-[700px] mx-auto'>
+                <p className='md:text-sm text-xs  font-light py-6' >Open a Blocked Account with EpiCred today by following these simple steps  </p>
+                <div className='flex flex-row  xl:justify-center gap-8 overflow-x-auto pb-4 scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-100 min-w-0 w-full py-6 '>
                     {cardData.map((card, index) => (
                         <div
                             key={index}
                             style={{ backgroundColor: card.backgroundColor }}
-                            className='flex flex-col justify-center w-full max-w-[230px] h-[270px] border border-[#E6E6E6] p-3 items-center rounded-xl mx-auto'
+                            className='overflow-hidden gap-2  w-[240px] flex-shrink-0   max-w-[230px]   flex flex-col justify-center    h-[290px]  p-6  items-center rounded-xl '
                         >
                             <Image src={card.imageSrc} alt="" width={50} height={50} className='py-3' />
                             <h3 className='md:text-sm text-xs text-center py-2 font-semibold'>{card.title}</h3>
@@ -72,26 +72,14 @@ const OpenBlock = () => {
                         </div>
                     ))}
                 </div>
-                <div className='block md:hidden w-screen mt-10'>
-                    <AliceCarousel
-                        items={items}
-                        responsive={responsive}
-                        autoPlay={true}
-                        autoPlayInterval={3000}
-                        infinite={true}
-                        disableDotsControls={false}
-                        disableButtonsControls={true}
-                        mouseTracking={true}
-                    />
-                </div>
-                <p className='md:text-sm text-xs lg:px-20 py-6 md:px-10 px-4 font-light'>Follow these three easy steps today and open a Blocked Account hassle-free.</p>
+                <p className='md:text-sm text-xs  py-6 font-light'>Follow these three easy steps today and open a Blocked Account hassle-free.</p>
             </div>
             <div className=' mt-16'>
                 <h2 className='md:text-xl lg:text-2xl text-base  font-bold text-center'>
                     Documents Required For Opening a
                     <span className='text-gradient'> Blocked Account?</span>
                 </h2>
-                <div className='md:text-sm text-xs lg:px-20  md:px-10 px-4 font-light'>
+                <div className='md:text-sm text-xs  font-light'>
                     <p className='py-6'>Here is a list of the documents that are commonly required for opening a blocked account in Germany :</p>
                     <ul className='list-decimal list-inside space-y-4 mt-6 font-normal md:text-sm text-xs'>
                         <li>Application Form  </li>
@@ -106,7 +94,7 @@ const OpenBlock = () => {
                 What Is The Required Amount For A
                 <span className='text-gradient'> Blocked Account?</span>
             </h2>
-            <p className='md:text-sm text-xs lg:px-20 md:px-10 px-4 py-6 font-light'>German authorities have established the required amount for opening a blocked account. For international students applying for a visa, the law mandates a deposit of €11,904. This amount is necessary to meet the visa requirements.
+            <p className='md:text-sm text-xs  py-6 font-light text-justify'>German authorities have established the required amount for opening a blocked account. For international students applying for a visa, the law mandates a deposit of €11,904. This amount is necessary to meet the visa requirements.
                 This is changed by authorities regularly according to inflation. The calculation of the amount refers to the estimated annual cost of living for students in Germany according to the Federal Training Assistance Act (BAföG).
                 The mentioned amount of €11,904 is only the minimum amount required for a Blocked Account. Students can add funds to their blocked accounts for future use.
             </p>
@@ -114,7 +102,7 @@ const OpenBlock = () => {
                 How Much Time Does It Take To Open A
                 <span className='text-gradient'> Blocked Account?</span>
             </h2>
-            <p className='md:text-sm text-xs lg:px-20 md:px-10 px-4 py-6 font-light'>Opening a German Blocked Account is quite a swift process. Verification and opening of a Blocked Account can take anywhere between 1hour- 24 hours only. The blocked account application process may take anywhere from one to six weeks. To avoid delays, it's important to begin the application well in advance. After receiving confirmation from the bank, you can begin your German Visa Application.
+            <p className='md:text-sm text-xs  py-6 font-light text-justify'>Opening a German Blocked Account is quite a swift process. Verification and opening of a Blocked Account can take anywhere between 1hour- 24 hours only. The blocked account application process may take anywhere from one to six weeks. To avoid delays, it's important to begin the application well in advance. After receiving confirmation from the bank, you can begin your German Visa Application.
             </p>
         </div>
     );

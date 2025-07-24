@@ -63,7 +63,7 @@ const RateBreakdown = () => {
       <div className="flex flex-col   mt-12">
         <p className='md:text-sm text-xs font-light text-justify py-6'>If you take secured loans, it will generally come with lower interest rates unlike unsecured ones. But the main highlight of InCred’s is that it follows a flexible approach. So, even if you do not meet certain pre-defined criteria, they offer you customized loans as well. But interest rates for this customized plan are not fix and may vary on different factors like:</p>
 
-        <div className="grid grid-cols-1  md:gap-6 gap-5 font-bold ">
+        <div className="grid grid-cols-1  md:gap-6 gap-5 font-medium ">
           {[
             "Your academic profile ",
             "Ranking of the university where you want to study ",

@@ -60,8 +60,8 @@ const FinancialService = () => {
   );
 
   const mobileCarouselCard = (item: typeof cardData[0]) => (
-    <div key={item.id} className='overflow-hidden w-full flex justify-center items-center pt-20'>
-      <div className='relative bg-white w-[275px] h-[300px] md:w-[350px] md:h-[300px] lg:w-[400px] lg:h-[350px]'>
+    <div key={item.id} className=' flex justify-center items-center pt-20'>
+      <div className='relative bg-white min-w-[275px] h-[300px] md:min-w-[350px] md:h-[300px] lg:min-w-[400px] lg:h-[350px]'>
         <div className={`rounded-[32px] border ${item.id % 2 === 0 ? "border-[#4479CE]" : "border-[#DA00FF]"} w-full h-full flex justify-between items-center flex-col text-center pt-28 pb-6`}>
           <div className='flex flex-col gap-4 sm:gap-6'>
             <h3 className='font-bold text-base sm:text-xl lg:text-2xl'>{item.toolName}</h3>
@@ -91,22 +91,15 @@ const FinancialService = () => {
       </h2>
 
       {/* Desktop Layout */}
-      <div className="hidden md:flex flex-wrap gap-16 xl:gap-12 justify-center mt-24 ">
+      <div className="hidden xl:flex flex-wrap gap-16 xl:gap-12 justify-center mt-24 ">
         {cardData.map(desktopCard)}
       </div>
 
-      {/* Mobile Carousel */}
-      <div className="md:hidden mt-16 w-full px-4">
-        <AliceCarousel
-          mouseTracking
-          items={cardData.map(mobileCarouselCard)}
-          responsive={{ 0: { items: 1 } }}
-          disableDotsControls={false}
-          disableButtonsControls={true}
-          autoPlay
-          autoPlayInterval={4000}
-          infinite
-        />
+      {/* Mobile Horizontal Scroll */}
+      <div className="xl:hidden mt-16 w-full px-4">
+        <div className="flex flex-nowrap gap-10 overflow-x-auto scrollbar-hide pb-4">
+          {cardData.map(mobileCarouselCard)}
+        </div>
       </div>
     </div>
   );

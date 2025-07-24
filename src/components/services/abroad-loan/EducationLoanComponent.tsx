@@ -31,12 +31,12 @@ const H2 = styled(Typography)(({ theme }) => ({
 
 const H3 = styled(Typography)(({ theme }) => ({
   color: '#4479CE',
-  fontSize: '16px',
+  fontSize: '14px',
   fontWeight: 'bold',
   marginTop: theme.spacing(2),
   marginBottom: theme.spacing(1),
   [theme.breakpoints.up('md')]: {
-    fontSize: '1.5rem',
+    fontSize: '1.25rem', // 20px
   },
 }));
 
@@ -118,27 +118,27 @@ const EducationLoanComponent = () => {
 
   return (
     <div className=" p-2 w-full lg:px-8">
-      <h2 className='text-[#4479CE] lg:text-4xl md:text-xl text-base font-bold'>Loan Schemes and lenders </h2>
-      <H2 variant="h2">Loan Schemes Offered by Indian Banks for Studying Abroad</H2>
+      <h2 className='text-[#4479CE] lg:text-2xl md:text-xl text-base font-bold'>Loan Schemes and lenders </h2>
+      <H3 variant="h3">Loan Schemes Offered by Indian Banks for Studying Abroad</H3>
       <p className='md:text-sm text-xs py-4'>
         Here is a list of the Indian Banks and the study abroad loan schemes offered by them:
       </p>
-      <div className='overflow-auto'>
-        <TableContainer component={Paper}>
+      <div className='overflow-auto max-w-[1280px]'>
+        <TableContainer component={Paper} className='!rounded-none'>
           <Table sx={{ minWidth: 650, border: '1px solid black' }}>
             <TableHead>
               <TableRow>
-                <StyledTableCell sx={{ border: '1px solid black' }}>Bank</StyledTableCell>
-                <StyledTableCell sx={{ border: '1px solid black' }}>Loan Scheme</StyledTableCell>
-                <StyledTableCell sx={{ border: '1px solid black' }}>Repayment Tenure</StyledTableCell>
+                <StyledTableCell sx={{ border: '1px solid black' }} className='md:text-sm text-xs'>Bank</StyledTableCell>
+                <StyledTableCell sx={{ border: '1px solid black' }} className='md:text-sm text-xs'>Loan Scheme</StyledTableCell>
+                <StyledTableCell sx={{ border: '1px solid black' }} className='md:text-sm text-xs'>Repayment Tenure</StyledTableCell>
               </TableRow>
             </TableHead>
             <TableBody>
               {loanSchemes.map((row, index) => (
                 <StyledTableRow key={row.bank} index={index}>
-                  <TableCell sx={{ border: '1px solid black' }}>{row.bank}</TableCell>
-                  <TableCell sx={{ border: '1px solid black' }}>{row.scheme}</TableCell>
-                  <TableCell sx={{ border: '1px solid black' }}>{row.tenure}</TableCell>
+                  <TableCell sx={{ border: '1px solid black' }} className='md:text-sm text-xs font-bold'>{row.bank}</TableCell>
+                  <TableCell sx={{ border: '1px solid black' }} className='md:text-sm text-xs'>{row.scheme}</TableCell>
+                  <TableCell sx={{ border: '1px solid black' }} className='md:text-sm text-xs'>{row.tenure}</TableCell>
                 </StyledTableRow>
               ))}
             </TableBody>
@@ -148,31 +148,31 @@ const EducationLoanComponent = () => {
       </div>
       <div className='pt-8'>
         <H2 variant="h2">Expenses Covered by a Study Abroad Loan</H2>
-        <p className='md:text-sm text-xs pt-3'>
+        <p className='md:text-sm text-xs pt-3 text-justify'>
           Before you apply for a specific loan to study abroad, it is necessary to check for the expenses it covers. Now, different lenders and loan types have their own list of expenses covered. While you apply for a loan to study abroad, you should consider the below-listed aspects and choose the one that would be feasible for you.
         </p>
       </div>
       <div className='pt-5'>
         <H3 variant="h3">Tuition Fees</H3>
-        <p className='md:text-sm text-xs pt-3'>
+        <p className='md:text-sm text-xs pt-3 text-justify'>
           Your tuition fees are the primary component of your study abroad loan and this is covered by every lender. But remember that most of the lenders will disburse this amount directly to the educational institution where you are going to study.
         </p>
       </div>
       <div className='pt-5'>
         <H3 variant="h3">Living Expenses</H3>
-        <p className='md:text-sm text-xs pt-3'>
+        <p className='md:text-sm text-xs pt-3 text-justify'>
           Make sure that your loan for study abroad covers your living expenses and will include your accommodation, food, transport, and even daily expenses. Different lenders have varying policies regarding what living expenses they cover. So, it is advisable to go through this list very carefully.
         </p>
       </div>
       <div className='pt-5'>
         <H3 variant="h3">Health Insurance</H3>
-        <p className='md:text-sm text-xs pt-3'>
+        <p className='md:text-sm text-xs pt-3 text-justify'>
           Health insurance is another major aspect of your study abroad dream and it is mandatory for education abroad. However, these costs are usually covered by private banks. So, plan accordingly if you already do not have health insurance.
         </p>
       </div>
       <div className='pt-5'>
         <H3 variant="h3">Visa Fees</H3>
-        <p className='md:text-sm text-xs pt-3'>
+        <p className='md:text-sm text-xs pt-3 text-justify'>
           The visa fees are not covered by all the lenders, only a few of the NBFCs provide this facility. Hence, if you are not taking your study abroad loan through an NBFC, you will have to arrange it yourself.
         </p>
       </div>
@@ -207,25 +207,25 @@ const EducationLoanComponent = () => {
       </div>
       <div className='pt-5'>
         <H2 variant="h2">Types of Education Loans for Studying Abroad</H2>
-        <p className='md:text-sm text-xs pt-3'>
+        <p className='md:text-sm text-xs pt-3 text-justify'>
           Let's understand what are the different types of education loans that are available in the market. So, these loans basically fall into two categories that are secured and unsecured loans. Both of the options have their own benefits and requirements.
         </p>
       </div>
       <div className='pt-5'>
         <H3 variant="h3">Secured Education Loan</H3>
-        <p className='md:text-sm text-xs pt-3'>
+        <p className='md:text-sm text-xs pt-3 text-justify'>
           When you take a secured loan, you provide collateral such as immovable property, fixed deposits, or an insurance policy, which serves as security for the loan offered by the lender.
         </p>
       </div>
       <div className='pt-5'>
         <H3 variant="h3">Unsecured Education Loan</H3>
-        <p className='md:text-sm text-xs pt-3'>
+        <p className='md:text-sm text-xs pt-3 text-justify'>
           An unsecured study loan that is also referred to as a collateral-free education loan, is a financial aid option that covers educational expenses without the need for the borrower to provide any assets as security.
         </p>
       </div>
       <div className='pt-5'>
         <H4 variant="h4">What does collateral mean</H4>
-        <p className='md:text-sm text-xs pt-3'>
+        <p className='md:text-sm text-xs pt-3 text-justify'>
           Collateral is an asset you give to a lender as security for your loan for study abroad. If you fail to repay the loan, the lender can take ownership of the collateral to recover the money.
         </p>
         <p className='md:text-sm text-xs pt-2'>
@@ -246,33 +246,33 @@ const EducationLoanComponent = () => {
         </p>
       </div>
 
-      <div className='overflow-auto pt-5'>
+      <div className='overflow-auto pt-5 max-w-[1280px]'>
 
-        <TableContainer component={Paper}>
+        <TableContainer component={Paper} className='!rounded-none'>
           <Table sx={{ minWidth: 650, border: '1px solid black' }}>
             <TableHead>
               <TableRow>
-                <StyledTableCell sx={{ border: '1px solid black' }}>Secured Education Loan</StyledTableCell>
-                <StyledTableCell sx={{ border: '1px solid black' }}>Unsecured Education Loan</StyledTableCell>
+                <StyledTableCell sx={{ border: '1px solid black' }} className='md:text-sm text-xs'>Secured Education Loan</StyledTableCell>
+                <StyledTableCell sx={{ border: '1px solid black' }} className='md:text-sm text-xs'>Unsecured Education Loan</StyledTableCell>
               </TableRow>
             </TableHead>
             <TableBody>
               {securedVsUnsecured.map((row, index) => (
                 <StyledTableRow key={index} index={index}>
-                  <TableCell sx={{ border: '1px solid black' }}>{row.secured}</TableCell>
-                  <TableCell sx={{ border: '1px solid black' }}>{row.unsecured}</TableCell>
+                  <TableCell sx={{ border: '1px solid black' }} className='md:text-sm text-xs'>{row.secured}</TableCell>
+                  <TableCell sx={{ border: '1px solid black' }} className='md:text-sm text-xs'>{row.unsecured}</TableCell>
                 </StyledTableRow>
               ))}
             </TableBody>
           </Table>
         </TableContainer>
       </div>
-      <div className='pt-5'>
+      <div className='pt-5 text-justify'>
         <H2 variant="h2">Different Types of Lenders Providing Education Loans for Studying Abroad</H2>
-        <p className='md:text-sm text-xs pt-3'>
+        <p className='md:text-sm text-xs pt-3 '>
           When you think about taking on the expenses of studying abroad, there are lots of different lenders offering education loans with different terms and things to consider. In the following, we have summarized the main categories of lenders from which you can choose to fund your studies.
         </p>
-        <p className='md:text-sm text-xs pt-3'>
+        <p className='md:text-sm text-xs pt-3 '>
           <strong>Banks:</strong> So, banks are among the most popular institutions for availing education loans for studying abroad. Banks provide secured (collateral-based) as well as unsecured loans based on the loan amount and your financial history. Public sector banks have a lower rate of interest but can be more stringent on eligibility as well as longer processing time. Private sector banks provide quicker approval turnaround as well as flexibility in terms but higher interest rates can be charged. Subsidized education loans as well as special schemes for meritorious students are provided by most banks.
         </p>
         <p className='md:text-sm text-xs pt-3'>
@@ -391,21 +391,21 @@ const EducationLoanComponent = () => {
         <p className='md:text-sm text-xs pt-3'>
           The interest rates for your education loan abroad vary from lender to lender and it also depends upon if you are applying with collateral or without it. In the table below, you will find a list of lenders and the interest rates they generally charge:
         </p>
-        <div className='overflow-auto w-[680px] mx-auto pt-5'>
+        <div className='overflow-auto max-w-[1280px] pt-5'>
 
           <TableContainer component={Paper}>
             <Table sx={{ minWidth: 650, border: '1px solid black' }}>
               <TableHead>
                 <TableRow>
-                  <StyledTableCell className='w-1/2' sx={{ border: '1px solid black' }}>Lender</StyledTableCell>
-                  <StyledTableCell className='w-1/2' sx={{ border: '1px solid black' }}>Interest Rate</StyledTableCell>
+                  <StyledTableCell className='w-1/2 md:text-sm text-xs' sx={{ border: '1px solid black' }}>Lender</StyledTableCell>
+                  <StyledTableCell className='w-1/2 md:text-sm text-xs' sx={{ border: '1px solid black' }}>Interest Rate</StyledTableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
                 {interestRates.map((row, index) => (
                   <StyledTableRow key={row.lender} index={index}>
-                    <TableCell sx={{ border: '1px solid black' }}>{row.lender}</TableCell>
-                    <TableCell sx={{ border: '1px solid black' }}>{row.rate}</TableCell>
+                    <TableCell sx={{ border: '1px solid black' }} className='md:text-sm text-xs font-bold'>{row.lender}</TableCell>
+                    <TableCell sx={{ border: '1px solid black' }} className='md:text-sm text-xs'>{row.rate}</TableCell>
                   </StyledTableRow>
                 ))}
               </TableBody>
@@ -418,21 +418,21 @@ const EducationLoanComponent = () => {
         <p className='md:text-sm text-xs pt-3'>
           To be eligible for an education loan for studying abroad, you typically need to meet several criteria set by financial institutions. Here are the common eligibility requirements:
         </p>
-        <div className="overflow-auto w-[680px] mx-auto pt-5">
+        <div className="overflow-auto max-w-[1280px] pt-5">
 
-          <TableContainer component={Paper}>
+          <TableContainer component={Paper} className='!rounded-none'>
             <Table sx={{ minWidth: 650, border: '1px solid black' }}>
               <TableHead>
                 <TableRow>
-                  <StyledTableCell className='w-1/2' sx={{ border: '1px solid black' }}>Requirement</StyledTableCell>
-                  <StyledTableCell className='w-1/2' sx={{ border: '1px solid black' }}>Description</StyledTableCell>
+                  <StyledTableCell className='w-1/2 md:text-sm text-xs' sx={{ border: '1px solid black' }}>Requirement</StyledTableCell>
+                  <StyledTableCell className='w-1/2 md:text-sm text-xs' sx={{ border: '1px solid black' }}>Description</StyledTableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
                 {requirements.map((row, index) => (
                   <StyledTableRow key={row.requirement} index={index}>
-                    <TableCell sx={{ border: '1px solid black' }}>{row.requirement}</TableCell>
-                    <TableCell sx={{ border: '1px solid black' }}>{row.description}</TableCell>
+                    <TableCell sx={{ border: '1px solid black' }} className='md:text-sm text-xs font-bold'>{row.requirement}</TableCell>
+                    <TableCell sx={{ border: '1px solid black' }} className='md:text-sm text-xs'>{row.description}</TableCell>
                   </StyledTableRow>
                 ))}
               </TableBody>

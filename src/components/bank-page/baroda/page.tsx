@@ -15,13 +15,40 @@ import CalculateEmi from './CalculateEmi'
 import RepaymentTerms from './RepaymentTerms'
 
 const Page = () => {
+    const breadcrumbSchema =
+    {
+        "@context": "https://schema.org/",
+        "@type": "BreadcrumbList",
+        "itemListElement": [{
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Epicred - Fund your Education Dream",
+            "item": "https://epicred.in/"
+        }, {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Education Loans – Secure the Best Study Loan for India and Abroad",
+            "item": "https://epicred.in/education-loan"
+        }, {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "BOB Education Loan"
+        }]
+    }
+
+
+
     return (
         <div>
             <Nav>
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+                />
                 <BankBanner
                     bgColor='#E65E21'
                     textColor='#E65E21'
-                    title="BOB Bank Education Loan"
+                    title="BOB Education Loan"
                     descriptionColor='#000000'
                     logoSrc='/bank-logo/bob.webp'
                     logoAlt='Bank of Baroda'

@@ -26,7 +26,7 @@ const MajorBenefits = () => {
         {
             title: 'Easy Going Repayment Tenure',
             imageSrc: Step3,
-            description: 'Education loan can be repaid over a period of up to 15 years, including a moratorium period during the course duration plus one year after completion',
+            description: 'Education loan can be repaid over a period of up to 15 years, including a moratorium period during the course duration plus one year after completion.',
             backgroundColor: '#E2E2FF',
         },
         {

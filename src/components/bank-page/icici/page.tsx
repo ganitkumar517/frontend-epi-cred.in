@@ -17,9 +17,36 @@ import EssentialTerms from './EssentialTerms'
 
 
 const Page = () => {
+    const breadcrumbSchema =
+    {
+        "@context": "https://schema.org/",
+        "@type": "BreadcrumbList",
+        "itemListElement": [{
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Epicred - Fund your Education Dream",
+            "item": "https://epicred.in/"
+        }, {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Education Loans – Secure the Best Study Loan for India and Abroad",
+            "item": "https://epicred.in/education-loan"
+        }, {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "ICICI Bank Education Loan"
+        }]
+    }
+
+
+
     return (
         <div>
             <Nav>
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+                />
                 <BankBanner
                     bgColor='#FD8D0C'
                     textColor='#0B314C'
@@ -29,7 +56,7 @@ const Page = () => {
                     logoAlt='Bank of Baroda'
                     interestRate="Starting from 9.50%"
                     serviceCharge="Free of Cost"
-                    marginMoney="7%"
+                    marginMoney="0 to 15%"
                 />
                 <div className='flex flex-col gap-12 mt-12 '>
                     <Introduction />

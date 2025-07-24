@@ -17,8 +17,12 @@ export default function Introduction() {
         },
         {
             feature: 'Interest Rate',
-            details: ['9.50 % per annum ',
-                '-14.25 % per annum'],
+            details: (
+                <>
+                    <div>- Domestic: 9.50% per annum</div>
+                    <div>- International: 14.25% per annum</div>
+                </>
+            ),
         },
         {
             feature: 'Loan Tenure',

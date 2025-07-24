@@ -1,7 +1,5 @@
 import React from 'react';
 import Image from 'next/image';
-import AliceCarousel from 'react-alice-carousel';
-import 'react-alice-carousel/lib/alice-carousel.css';
 
 import Example1 from '../../../../public/services/protection.png';
 import Example2 from '../../../../public/services/accepted.png';
@@ -36,7 +34,7 @@ const AdvantagesForex = () => {
   const renderCard = (card: typeof cardData[number], index: number) => (
     <div
       key={index}
-      className="flex flex-col justify-center items-center w-full max-w-[250px] mx-auto px-2"
+      className="flex flex-col justify-start overflow-hidden gap-2 items-center w-[240px] flex-shrink-0 p-4 "
     >
       <Image
         src={card.imageSrc}
@@ -51,33 +49,19 @@ const AdvantagesForex = () => {
     </div>
   );
 
-  const responsive = {
-    0: { items: 1 },
-    480: { items: 1 },
-    640: { items: 2 },
-  };
+
 
   return (
-    <div className='flex flex-col justify-center  px-4 md:px-10 lg:px-20 mt-12'>
+    <div className='flex flex-col justify-center  px-4 md:px-10 lg:px-20 xl:px-0 mt-12'>
       <h2 className='lg:text-2xl md:text-xl text-base  py-4 font-bold text-center'>
         Advantages Of
         <span className='text-gradient'> Forex Card For Students</span>
       </h2>
-      <p className='  py-6 lg:text-sm text-xs  font-light '>A Forex card will help you a lot while you are studying abroad as this brings convenience and removes that extra effort. These are some of the major benefits of having a Forex card while studying abroad: </p>
+      <p className='  py-6 lg:text-sm text-xs  font-light xl:px-20 '>A Forex card will help you a lot while you are studying abroad as this brings convenience and removes that extra effort. These are some of the major benefits of having a Forex card while studying abroad: </p>
 
-      <div className="block md:hidden py-10 w-full">
-        <AliceCarousel
-          mouseTracking
-          items={cardData.map((card, index) => renderCard(card, index))}
-          responsive={responsive}
-          disableDotsControls={false}
-          disableButtonsControls={true}
-          autoHeight
-        />
-      </div>
 
       {/* Grid for md and up */}
-      <div className="hidden md:grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-8 ">
+      <div className="flex flex-row xl:justify-center  gap-8 overflow-x-auto pb-4 scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-100 min-w-0 w-full ">
         {cardData.map((card, index) => renderCard(card, index))}
       </div>
     </div>

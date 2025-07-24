@@ -35,22 +35,22 @@ const DifferentCard = () => {
 
 
   return (
-    <div className='flex flex-col justify-center items-center mt-12 '>
+    <div className='flex flex-col justify-center items-center mt-12 lg:px-20 md:px-10 px-4'>
       <h2 className='md:text-xl lg:text-2xl text-base  font-bold text-center'>
         Difference Between
         <span className='text-gradient'> Forex Card And Debit Card?</span>
       </h2>
-      <p className='  text-justify py-6 md:text-sm text-xs lg:px-20 md:px-10 px-4 font-light'>
+      <p className='  text-justify py-6 md:text-sm text-xs  font-light'>
         Forex cards and debit cards may appear alike, but they offer two very different services, especially when you study abroad. Forex cards allow you to cut down on cash transactions, while still connecting to your bank account online. Instead, Forex cards are developed specifically for foreign countries, promoting cashless transactions around the world without a significant financial strain to your budget. While debit cards are linked directly to your bank account, they can promote high foreign transaction fees to your account for using your bank account overseas and may even limit your transaction capabilities. Below will provide a comparison to each account specifically for student studying abroad.
       </p>
-      <div className="overflow-auto w-full px-4 lg:px-20">
-        <TableContainer component={Paper}>
+      <div className="overflow-auto w-full max-w-[1280px]">
+        <TableContainer component={Paper} className='!rounded-none'>
           <Table sx={{ minWidth: 650, border: '1px solid black' }} aria-label="loan comparison table" className='!font-sarabun'>
             <TableHead>
               <TableRow sx={{ backgroundColor: '#640075' }}>
                 {['Feature', 'Forex Card', 'Debit Card'].map(
                   (header, index) => (
-                    <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='!font-sarabun'>
+                    <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='!font-sarabun md:text-sm text-xs'>
                       {header}
                     </TableCell>
                   )
@@ -63,9 +63,9 @@ const DifferentCard = () => {
                   key={index}
                   sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                 >
-                  <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='!font-sarabun'>{row.bank}</TableCell>
-                  <TableCell sx={{ border: '1px solid black' }} className='!font-sarabun'>{row.amount}</TableCell>
-                  <TableCell sx={{ border: '1px solid black' }} className='!font-sarabun'>{row.rate}</TableCell>
+                  <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='!font-sarabun md:text-sm text-xs'>{row.bank}</TableCell>
+                  <TableCell sx={{ border: '1px solid black' }} className='!font-sarabun md:text-sm text-xs'>{row.amount}</TableCell>
+                  <TableCell sx={{ border: '1px solid black' }} className='!font-sarabun md:text-sm text-xs'>{row.rate}</TableCell>
                 </TableRow>
               ))}
             </TableBody>

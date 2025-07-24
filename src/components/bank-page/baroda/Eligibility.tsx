@@ -16,7 +16,7 @@ const Eligbility = () => {
                     <p className='md:text-base text-xs font-bold py-4'>Baroda Gyan Education Loan</p>
                     <div className="grid grid-cols-1  gap-4">
                         {[
-                            "Student of Indian National",
+                            "Student of Indian National.",
                             "Non-resident Indian (NRl), Person of India Origin (PlO) / Overseas citizen of India (OCl), and overseas students born of Indian parents abroad (overseas citizenship by birth, when parents were on deputation with Foreign Government/Government agencies or international /Regional agencies, etc. and now pursuing higher studies in India after repatriation of their parents) an should have obtained confirmed admission for a higher education Course in India alone.. offered for master’s degree programs in fields such as business, engineering, law, public policy, computer science, and information systems.",
                         ].map((text, index) => (
                             <div key={index} className="flex items-start justify-start gap-4">
@@ -30,7 +30,7 @@ const Eligbility = () => {
                     <p className='md:text-base text-xs font-bold py-4'>Baroda Scholar</p>
                     <div className="grid grid-cols-1  gap-4">
                         {[
-                            "Should be an Indian national",
+                            "Should be an Indian national.",
                             "Secured admission to professional/technical courses abroad through entrance test/merit-based selection process.",
                         ].map((text, index) => (
                             <div key={index} className="flex items-start justify-start gap-4">

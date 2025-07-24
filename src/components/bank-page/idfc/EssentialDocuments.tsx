@@ -79,7 +79,7 @@ const EssentialDocuments = () => {
         <div className='flex flex-col gap-6 px-4 md:px-10 lg:px-20'>
             <div>
                 <h2 className='md:text-xl lg:text-2xl text-base  py-4 font-bold text-center'>  Essential Documents Required for Applying for an    <span className='text-gradient'>Education Loan with IDFC First Bank</span> </h2>
-                <p className='md:text-sm text-xs  text-justify '>Students need to gather and submit the following list of documents, both for the  primary applicant and the co-applicant, for an education loan by IDFC First Bank </p>
+                <p className='md:text-sm text-xs  text-justify '>Students need to gather and submit the following list of documents, both for the  primary applicant and the co-applicant, for an education loan by IDFC First Bank.</p>
             </div>
             <h3 className='md:text-xl lg:text-2xl text-base   font-bold text-center'> Applicant   <span className='text-gradient'>Criteria </span> </h3>
             <div className="overflow-auto w-full max-w-[1280px]  mx-auto">

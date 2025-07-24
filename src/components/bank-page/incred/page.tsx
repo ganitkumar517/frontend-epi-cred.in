@@ -17,9 +17,36 @@ import CountryCard from '@/components/services/abroad-loan/Country'
 
 
 const page = () => {
+  const breadcrumbSchema =
+  {
+    "@context": "https://schema.org/",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Epicred - Fund your Education Dream",
+      "item": "https://epicred.in/"
+    }, {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Education Loans – Secure the Best Study Loan for India and Abroad",
+      "item": "https://epicred.in/education-loan"
+    }, {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "InCred Education Loan"
+    }]
+  }
+
+
+
   return (
     <div>
       <Nav>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        />
         <BankBanner />
         <p className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4 mt-16'>Pursuing higher studies, especially abroad, typically costs a lot. While scholarships and savings would help you cover the costs, most students will still need some financial help to cover the whole amount. InCred is one of the emerging players in this domain and it has already helped many students to fund their education abroad. </p>
         <History

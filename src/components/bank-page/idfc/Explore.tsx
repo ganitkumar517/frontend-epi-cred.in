@@ -16,7 +16,7 @@ const Explore = () => {
                 <div className="grid grid-cols-1 gap-4 rounded-lg border-l-4 border-[#07007D] md:p-4 p-3" style={{ background: 'linear-gradient(90deg, #EDF4FF 0%, #F7FAFF 100%)' }}>
                     {[
                         <div className="flex flex-col gap-4">
-                            <p><strong>Secured Loan: </strong> For a secured loan students need to put up some collateral or security. As a collateral students can put up tangible/immovable property or liquid/intangible property. The following are the collateral accepted by IDFC First Bank for a secured education loan:</p>
+                            <p><strong className='font-bold'>Secured Loan: </strong> For a secured loan students need to put up some collateral or security. As a collateral students can put up tangible/immovable property or liquid/intangible property. The following are the collateral accepted by IDFC First Bank for a secured education loan:</p>
                             <div className="flex xl:flex-row flex-col items-start  gap-4 max-w-full  justify-between">
                                 <p><strong>→ Real estate properties, such as houses, flats, and commercial properties (office buildings, shops).</strong ></p>
                                 <p><strong>→ Fixed Deposits (FDs) </strong></p>
@@ -33,7 +33,7 @@ const Explore = () => {
                 <div className="grid grid-cols-1 gap-4 rounded-lg border-l-4 border-[#07007D] md:p-4 p-3" style={{ background: 'linear-gradient(90deg, #EDF4FF 0%, #F7FAFF 100%)' }}>
                     {[
                         <div className="flex flex-col gap-4">
-                            <p><strong>Unsecured Loan: </strong> For an unsecured loan, students do not need to put up any collateral or security. The education loan is provided against the borrower’s creditworthiness and their future employability.</p>
+                            <p><strong className='font-bold'>Unsecured Loan: </strong> For an unsecured loan, students do not need to put up any collateral or security. The education loan is provided against the borrower’s creditworthiness and their future employability.</p>
                         </div>,
                     ].map((text, index) => (
                         <div key={index} className="flex items-start justify-start md:gap-4 gap-2 font-light">

@@ -89,17 +89,17 @@ const Emi = () => {
                 {[
                     {
                         title: 'Moratorium Period', description:
-                            ['The moratorium period typically covers the duration of the course. During this time, only interest payments are required',
-                                'For some cases, the moratorium can extend beyond the course duration, but this is generally not standard practice ',]
+                            ['The moratorium period typically covers the duration of the course. During this time, only interest payments are required.',
+                                'For some cases, the moratorium can extend beyond the course duration, but this is generally not standard practice.',]
                     },
                     {
                         title: 'Repayment Tenure', description:
-                            ['Credila offers a repayment tenure ranging from 12 to 15 years, including the moratorium period',
-                                'The exact tenure is determined based on factors like the borrowers repayment capacity, course prospects, and co - applicants age',]
+                            ['Credila offers a repayment tenure ranging from 12 to 15 years, including the moratorium period.',
+                                'The exact tenure is determined based on factors like the borrowers repayment capacity, course prospects, and co - applicants age.',]
                     },
                     {
                         title: 'Prepayment Terms', description:
-                            ['Credila allows part or full prepayment of the loan without any prepayment charges',
+                            ['Credila allows part or full prepayment of the loan without any prepayment charges.',
                                 'Borrowers can choose to prepay the loan as per their financial convenience, which can help reduce the total interest paid over time.',]
                     },
                 ].map((course, index) => (
@@ -140,7 +140,7 @@ const Emi = () => {
                     </div>
                 ))}
             </div>
-            <p className=' text-justify py-2 md:text-sm text-xs font-light'>Looking for the best education loan options? Let us help you secure the right loan tailored to your study plans</p>
+            <p className='  py-2 md:text-sm text-xs font-bold text-center'>Looking for the best education loan options? Let us help you secure the right loan tailored to your study plans</p>
             <button
                 className=" md:text-base my-4 text-xs shin bg-custom-effect p-2 w-full lg:w-[200px] rounded-lg text-white font-bold hover:scale-105 transition-custom mx-auto mt-5"
             >

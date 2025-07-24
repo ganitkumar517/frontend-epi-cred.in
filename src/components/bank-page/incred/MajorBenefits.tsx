@@ -16,8 +16,8 @@ const MajorBenefits = () => {
 
         <div className="grid grid-cols-1  gap-6 py-4">
           {[
-            "With InCred finance, you can get up to 100% education loan",
-            "An education loan covers your all expenses from tuition fees to travel expenses",
+            "With InCred finance, you can get up to 100% education loan.",
+            "An education loan covers your all expenses from tuition fees to travel expenses.",
             "You will also get flexible repayment terms that are up to 15 years.",
             "There are no prepayment charges. You can repay your education loan early without paying anything extra or a penalty.",
             "You also get a moratorium period of 12 months after completing your course.",

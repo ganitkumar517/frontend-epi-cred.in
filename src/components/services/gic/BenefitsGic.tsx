@@ -57,34 +57,15 @@ const BenefitsGIC = () => {
       description: 'GICs are low-risk investments, as they are backed by the Canadian government or financial institutions. Your principal amount is guaranteed.'
     }
   ];
-  const renderCard = (card: any, index: number) => (
-    <div
-      key={index}
-      className='flex flex-col justify-center w-full h-[300px] border border-[#E6E6E6] p-4 items-center rounded-xl  border-gradient-hover hover:!rounded-xl'
-    >
-      <Image src={card.imageSrc} alt={card.title} width={50} height={50} />
-      <h3 className='md:text-sm text-xs  text-center py-4 font-semibold'>{card.title}</h3>
-      <p className='md:text-sm text-xs  py-3 text-justify'>{card.description}</p>
-    </div>
-  )
-  const responsive = {
-    0: { items: 1 },
-    600: { items: 2 },
-    1024: { items: 2 },
-  };
 
-  const items = processData.map((ele, index) => (
-    <div key={index} className='p-4'>
-      {renderCard(ele, index)}
-    </div>
-  ));
+
   return (
-    <div className='flex flex-col justify-center items-center pt-12 px-4 lg:px-10'>
+    <div className='flex flex-col justify-center items-center pt-12 px-4 md:px-10 '>
       <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center'>
         Benefits of <span className='text-gradient'>GIC</span>
       </h2>
       <p className='  text-center py-2 md:text-sm text-xs'></p>
-      <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-10 lg:gap-14 py-6 cursor-default'>
+      <div className='hidden lg:grid  lg:grid-cols-3 xl:grid-cols-4 gap-10 lg:gap-14 py-6 cursor-default'>
         {processData.map((card, index) => (
           <div
             key={index}
@@ -96,18 +77,19 @@ const BenefitsGIC = () => {
           </div>
         ))}
       </div>
-      <div className='block md:hidden w-screen mt-10'>
-        <AliceCarousel
-          items={items}
-          responsive={responsive}
-          autoPlay={true}
-          autoPlayInterval={3000}
-          infinite={true}
-          disableDotsControls={false}
-          disableButtonsControls={true}
-          mouseTracking={true}
-        />
+      <div className='lg:hidden flex flex-row  xl:justify-center gap-8 overflow-x-auto pb-4 scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-100 min-w-0 w-full py-6'>
+        {processData.map((card, index) => (
+          <div
+            key={index}
+            className='flex flex-col justify-center overflow-hidden gap-2 w-[240px] flex-shrink-0   border p-4 items-center rounded-xl transition-shadow duration-300 ease-in-out hover:shadow-[0_4px_32px_0px_#D5E3FA] border-grad-hover hover:!rounded-xl'
+          >
+            <Image src={card.imageSrc} alt={card.title} width={50} height={50} />
+            <h3 className='md:text-sm text-xs  text-center py-4 font-semibold'>{card.title}</h3>
+            <p className='md:text-sm text-xs  py-3  text-justify h-[130px]'>{card.description}</p>
+          </div>
+        ))}
       </div>
+
     </div>
   );
 };

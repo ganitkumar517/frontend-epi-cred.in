@@ -15,9 +15,9 @@ const CourseEligible = () => {
         <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl p-6  '>
           <div className="grid grid-cols-1  gap-4">
             {[
-              "The course must be a professional or technical program, typically at the master's level or above",
-              "The student must have secured admission or be applying for admission to an eligible university located in one of the states supported by Leap Finance",
-              "The course should be full-time; part-time or diploma courses are generally not covered",
+              "The course must be a professional or technical program, typically at the master's level or above.",
+              "The student must have secured admission or be applying for admission to an eligible university located in one of the states supported by Leap Finance.",
+              "The course should be full-time; part-time or diploma courses are generally not covered.",
             ].map((text, index) => (
               <div key={index} className="flex items-center gap-4">
                 <CheckCircleIcon className="text-[#0066FF] mt-1" />

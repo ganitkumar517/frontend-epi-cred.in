@@ -31,7 +31,7 @@ export default function HowToApply() {
                     With EpiCred you can sit back and relax while our dedicated teams work to handle the loan application process for you. Structure the best possible loan for you with our financial experts today! We guarantee the best deal for you without any hassle. Make an educated choice and take charge of your finances today.
                 </p>
                 <p className="text-xs md:text-sm font-light">
-                    You can start your application in these three easy steps today :
+                    You can start your application in these three easy steps today:
                 </p>
 
                 <div className="mt-6 space-y-6 ">

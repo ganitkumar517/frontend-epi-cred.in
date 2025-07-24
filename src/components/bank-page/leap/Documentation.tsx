@@ -16,13 +16,13 @@ const Documentation = () => {
           <p className='md:text-base text-xs font-bold py-4'>Student (Applicant) documents</p>
           <div className="grid grid-cols-1  gap-4">
             {[
-              "Application form (fully completed and signed)",
-              "Letter of admission from the university (on its letterhead with the address of the Institute)",
-              "Cost break-up of the educational program from the Institute",
-              "Two passport size photos (both Applicant and Co-Applicant)",
-              "The academic record of the student that should contain 12th board mark sheet, Certificates of subsequent years of education- graduation and post-graduation (if any), Scholarship documents (if applicable)",
-              <p><strong>ID Proof:</strong> Passport, PAN card, Voter’s ID card, Driving License or Aadhaar card (any one of these)</p>,
-              <p><strong>Address Proof (any one of the following): </strong> Voter’s ID card, Passport, Aadhaar card, Driving license, Ration card</p>
+              "Application form (fully completed and signed).",
+              "Letter of admission from the university (on its letterhead with the address of the Institute).",
+              "Cost break-up of the educational program from the Institute.",
+              "Two passport size photos (both Applicant and Co-Applicant).",
+              "The academic record of the student that should contain 12th board mark sheet, Certificates of subsequent years of education- graduation and post-graduation (if any), Scholarship documents (if applicable).",
+              <p><strong>ID Proof:</strong> Passport, PAN card, Voter’s ID card, Driving License or Aadhaar card (any one of these).</p>,
+              <p><strong>Address Proof (any one of the following): </strong> Voter’s ID card, Passport, Aadhaar card, Driving license, Ration card.</p>
             ].map((text, index) => (
               <div key={index} className="flex items-center gap-4">
                 <CheckCircleIcon className="text-[#0066FF] mt-1" />

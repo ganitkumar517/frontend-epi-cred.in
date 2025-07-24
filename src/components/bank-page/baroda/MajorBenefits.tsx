@@ -11,7 +11,7 @@ const MajorBenefits = () => {
         {
             imageSrc: Tuition,
             title: "High Loan Limits",
-            description: "You can get up to ₹125 lakh for studying in India and up to ₹150 lakh for studying abroad, sufficient to cover even the most premium programs",
+            description: "You can get up to ₹125 lakh for studying in India and up to ₹150 lakh for studying abroad, sufficient to cover even the most premium programs.",
             color: '#FFF0F1'
         },
         {

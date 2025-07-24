@@ -45,7 +45,7 @@ export default function StepsOpen() {
     return (
         // <div className='flex flex-col justify-center items-center mt-16'>
         <div className="mt-8">
-            <div className="px-4  py-5 md:px-10 lg:px-20 text-justify">
+            <div className=" py-5  text-justify">
 
                 <StepGuide
                     heading="Steps To Open A"

@@ -104,7 +104,7 @@ export default function Page() {
                                     <div className="flex items-start justify-start gap-4">
                                         <SendIcon className="text-[#1F3F77] mt-0.5 w-5 h-5" />
                                         <div>
-                                            <p className="md:text-base text-sm font-normal ">
+                                            <p className="md:text-base text-sm font-bold ">
                                                 {item.title}
                                             </p>
                                             <p className="md:text-sm text-xs font-light  mt-1">
@@ -218,7 +218,7 @@ export default function Page() {
                         </h2>
                         <p className='md:text-sm text-xs   py-6 font-light'>By opening an account with ICICI, you are going to get plenty of benefits. This is what you get:</p>
 
-                        <div className="flex flex-col md:gap-6 gap-5 lg:px-20 md:px-10 px-4">
+                        <div className="flex flex-col md:gap-6 gap-5 ">
                             {[
                                 "You will get a globally accepted visa card.",
                                 "You can access the account anytime through the internet. It will be available 24/7",

@@ -17,7 +17,7 @@ const TypeCredit = () => {
           <p className="mb-2 text-[#505050]">
             Secured cards can be a good option for those who do not possess any credit history in the US. Secured credit cards must be secured with a refundable deposit, which is collateral and also used to determine your credit limit. For example, if you deposited $500, your credit limit would likely be $500.
           </p>
-          <h4 className="font-semibold text-lg mt-6 text-black">
+          <h4 className="font-semibold text-sm mt-6 text-black">
             Why Choose A <span className="text-gradient">Secured Credit Card?</span>
           </h4>
           <ul className="list-disc pl-5 mt-2 space-y-2 text-[#505050]">
@@ -40,7 +40,7 @@ const TypeCredit = () => {
           <p className="mb-2 text-[#505050]">
             Student credit cards are specifically marketed to college students and carry lower credit limits with features appropriate for younger consumers. They do not require a security deposit, unlike secured cards, which is why they are appropriate for students with a very bad or no credit history.
           </p>
-          <h4 className="font-semibold text-lg mt-6 text-black">
+          <h4 className="font-semibold text-sm mt-6 text-black">
             Benefits Of <span className="text-gradient">Student Credit Card</span>
           </h4>
           <ul className="list-disc pl-5 mt-2 space-y-2 text-[#505050]">
@@ -63,7 +63,7 @@ const TypeCredit = () => {
           <p className="mb-2 text-[#505050]">
             If you are someone who does not want to pay any annual fee on a US credit card, this option will be suitable for you. By not paying any annual charges, you will be able to save some money and use your card whenever you need.
           </p>
-          <h4 className="font-semibold text-lg mt-6 text-black">
+          <h4 className="font-semibold text-sm mt-6 text-black">
             Why Choose A <span className="text-gradient">No Fee Credit Card?</span>
           </h4>
           <ul className="list-disc pl-5 mt-2 space-y-2 text-[#505050]">
@@ -87,11 +87,11 @@ const TypeCredit = () => {
     >
       <div className="flex-shrink-0 mb-2 flex flex-col items-center">
         <img src={card.imageSrc} alt={card.title} className="w-[200px] h-16 object-contain" />
-        <h3 className="text-lg font-semibold text-center mt-6">
+        <h3 className="text-xs font-semibold text-center mt-6">
           {card.title} <span className="text-purple-600">{card.subtitle}</span>
         </h3>
       </div>
-      <div className="overflow-y-auto pr-2 mt-3 text-sm text-[#505050] flex-grow">
+      <div className="overflow-y-auto pr-2 mt-3 text-xs text-[#505050] flex-grow">
         {card.content}
       </div>
     </div>
@@ -120,11 +120,11 @@ const TypeCredit = () => {
           >
             <div className="flex-shrink-0 mb-2 flex flex-col items-center">
               <img src={card.imageSrc} alt={card.title} className="w-[200px] h-16 object-contain" />
-              <h3 className="text-lg mt-6 font-semibold text-center">
+              <h3 className="text-sm mt-6 font-semibold text-center">
                 {card.title} <span className="text-gradient">{card.subtitle}</span>
               </h3>
             </div>
-            <div className="overflow-y-auto pr-2 mt-3  text-sm text-[#505050] flex-grow">
+            <div className="overflow-y-auto pr-2 mt-3  text-xs text-[#505050] flex-grow">
               {card.content}
             </div>
           </div>

@@ -18,50 +18,16 @@ interface ChooseProps {
 }
 
 const StepGuide: React.FC<ChooseProps> = ({ cardData, heading, highlight, description1, description2 }) => {
-  const renderCard = (card: any, index: number) => (
-    <div
-      key={index}
-      style={{
-        backgroundColor: card.backgroundColor,
-      }}
-      className='flex flex-col justify-center text-justify w-full h-[300px] border border-[#E6E6E6] p-4 items-center rounded-3xl'
-    >
-      <Image
-        src={card.imageSrc}
-        alt={card.title}
-        width={100}
-        height={100}
-        className='py-3'
-      />
-      <div className='text-center'>
-        <p className='text-base text-center md:text-lg  py-2 font-bold'>
-          {card.title}
-        </p>
-        <p className='text-sm text-justify md:text-base text-[#505050] pt-3'>
-          {card.description}
-        </p>
-      </div>
-    </div>
-  )
-  const responsive = {
-    0: { items: 1 },
-    600: { items: 2 },
-    1024: { items: 2 },
-  };
 
-  const items = cardData.map((ele, index) => (
-    <div key={index} className='p-4'>
-      {renderCard(ele, index)}
-    </div>
-  ));
+
   return (
-    <div className='flex flex-col justify-center items-center pt-12 '>
+    <div className='flex flex-col justify-center items-center pt-12 lg:px-20 md:px-10 px-4 '>
       <div className='lg:text-2xl md:text-xl text-base    font-bold text-center'>
         {heading}{' '}
         <span className='text-gradient'>{highlight}</span>
       </div>
       <p className='  text-justify  md:text-sm text-xs font-light py-6'>{description1}</p>
-      <div className='hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-10   cursor-default'>
+      <div className='flex flex-row  xl:justify-center gap-8 overflow-x-auto pb-4 scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-100 min-w-0 w-full'>
         {cardData.map((card, index) => (
           <div
             key={index}
@@ -69,7 +35,7 @@ const StepGuide: React.FC<ChooseProps> = ({ cardData, heading, highlight, descri
               backgroundColor: card.backgroundColor,
               boxShadow: '0px 12px 32px 10px #F0F0F0',
             }}
-            className='flex flex-col justify-center w-full max-w-[230px]   border border-[#E6E6E6] p-6 items-center rounded-3xl'
+            className='flex flex-col justify-center overflow-hidden gap-2 items-center w-[240px] flex-shrink-0   max-w-[230px]   border border-[#E6E6E6] p-6  rounded-3xl'
           >
             <Image
               src={card.imageSrc}
@@ -88,18 +54,6 @@ const StepGuide: React.FC<ChooseProps> = ({ cardData, heading, highlight, descri
             </div>
           </div>
         ))}
-      </div>
-      <div className='block md:hidden w-screen mt-10'>
-        <AliceCarousel
-          items={items}
-          responsive={responsive}
-          autoPlay={true}
-          autoPlayInterval={3000}
-          infinite={true}
-          disableDotsControls={false}
-          disableButtonsControls={true}
-          mouseTracking={true}
-        />
       </div>
     </div>
   );

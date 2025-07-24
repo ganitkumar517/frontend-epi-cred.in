@@ -50,14 +50,14 @@ const ComparisonLoan = () => {
   ];
 
   return (
-    <div className='flex flex-col justify-center   mt-12'>
+    <div className='flex flex-col justify-center px-4 md:px-12 lg:px-20   mt-12'>
       <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center'>
         Comparison Between
         <span className='text-gradient'> Secured And Unsecured Education Loans</span>
       </h2>
-      <p className='md:text-sm text-xs py-6 px-4 md:px-12 lg:px-20  font-light'>Let's see what the main differences are between these two categories through the table below: </p>
-      <div className="overflow-auto w-full px-4 lg:px-20 ">
-        <TableContainer component={Paper}>
+      <p className='md:text-sm text-xs py-6   font-light'>Let's see what the main differences are between these two categories through the table below: </p>
+      <div className="overflow-auto w-full max-w-[1280px]  ">
+        <TableContainer component={Paper} className='!rounded-none'>
           <Table
             sx={{
               minWidth: 650,
@@ -79,7 +79,7 @@ const ComparisonLoan = () => {
                         fontWeight: 'bold',
                         border: '1px solid #000'
                       }}
-                      className='w-1/3'
+                      className='w-1/3 md:text-sm text-xs'
                     >
                       {header}
                     </TableCell>
@@ -98,9 +98,9 @@ const ComparisonLoan = () => {
                     }
                   }}
                 >
-                  <TableCell sx={{ fontWeight: 'bold' }}>{row.bank}</TableCell>
-                  <TableCell>{row.amount}</TableCell>
-                  <TableCell>{row.rate}</TableCell>
+                  <TableCell sx={{ fontWeight: 'bold' }} className='md:text-sm text-xs'>{row.bank}</TableCell>
+                  <TableCell className='md:text-sm text-xs'>{row.amount}</TableCell>
+                  <TableCell className='md:text-sm text-xs'>{row.rate}</TableCell>
                 </TableRow>
               ))}
             </TableBody>

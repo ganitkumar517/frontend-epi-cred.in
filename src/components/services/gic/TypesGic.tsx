@@ -23,22 +23,22 @@ const TypesGic = () => {
     }
   ];
   return (
-    <div className='flex flex-col justify-center items-center pt-12 '>
+    <div className='flex flex-col justify-center items-center pt-12 lg:px-20 md:px-10 px-4'>
       <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center'>
         Types of
         <span className='text-gradient'> GIC Account For Indian Students</span>
       </h2>
-      <p className='  text-justify py-6 md:text-sm text-xs lg:px-20 md:px-10 px-4 font-light'>
+      <p className='  text-justify py-6 md:text-sm text-xs  font-light'>
         If you are an Indian student studying in Canada, you need to have a GIC account, particularly if you are a candidate for the Student Direct Stream (SDS) program. Let us understand why it is so necessary to have a GIC account:
       </p>
-      <div className="overflow-auto w-full max-w-[980px] px-4 lg:px-20 ">
-        <TableContainer component={Paper}>
+      <div className="overflow-auto w-full max-w-[1280px]  ">
+        <TableContainer component={Paper} className='!rounded-none'>
           <Table sx={{ minWidth: 650, border: '1px solid black' }} aria-label="loan comparison table">
             <TableHead>
               <TableRow sx={{ backgroundColor: '#640075' }}>
                 {['Types of GIC', 'Description', 'Suitability'].map(
                   (header, index) => (
-                    <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='w-1/3'>
+                    <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='w-1/3 md:text-sm text-xs'>
                       {header}
                     </TableCell>
                   )
@@ -51,9 +51,9 @@ const TypesGic = () => {
                   key={index}
                   sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                 >
-                  <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }}>{row.bank}</TableCell>
-                  <TableCell sx={{ border: '1px solid black' }}>{row.amount}</TableCell>
-                  <TableCell sx={{ border: '1px solid black' }}>{row.rate}</TableCell>
+                  <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='md:text-sm text-xs'>{row.bank}</TableCell>
+                  <TableCell sx={{ border: '1px solid black' }} className='md:text-sm text-xs'>{row.amount}</TableCell>
+                  <TableCell sx={{ border: '1px solid black' }} className='md:text-sm text-xs'>{row.rate}</TableCell>
                 </TableRow>
               ))}
             </TableBody>

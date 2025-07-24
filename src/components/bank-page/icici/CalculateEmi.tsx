@@ -112,7 +112,7 @@ const CalculateEmi = () => {
                 <div className="grid grid-cols-1 gap-4 rounded-lg  md:p-4 p-2" style={{ background: 'linear-gradient(90deg, #F1F7FF 0%, #F6F3FF 100%)' }}>
                     {[
                         <div className="flex flex-col gap-4 font-semibold">
-                            <p>EMI = [P * R * (1 + R)^n] / [(1 + R)^n - 1] </p>
+                            <p>EMI = [P × r × (1 + r)n] / [(1 + r)n - 1] </p>
                             <p>Where:</p>
                             <p>P = Principal loan amount. </p>
                             <p>R = Monthly interest rate (annual interest rate divided by 12). </p>

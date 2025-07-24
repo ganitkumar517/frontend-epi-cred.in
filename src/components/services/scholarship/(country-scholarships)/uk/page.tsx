@@ -34,9 +34,34 @@ export default function page() {
         setIsDialogOpen(false);
     };
 
+    const breadcrumbSchema = {
+        "@context": "https://schema.org/",
+        "@type": "BreadcrumbList",
+        "itemListElement": [{
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Epicred - Fund your Education Dream",
+            "item": "https://epicred.in/"
+        }, {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Find Scholarships for Fund your Education Dream",
+            "item": "https://epicred.in/scholarships"
+        }, {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "UK SCHOLARSHIPS"
+        }]
+    }
+
+
     return (
         <Nav>
             <div>
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+                />
                 <ServiceBanner
                     title="UK SCHOLARSHIPS"
                     listItems={[

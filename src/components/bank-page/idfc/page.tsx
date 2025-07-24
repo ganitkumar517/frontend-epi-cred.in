@@ -18,9 +18,36 @@ import EssentialDocuments from './EssentialDocuments'
 
 
 const Page = () => {
+    const breadcrumbSchema =
+    {
+        "@context": "https://schema.org/",
+        "@type": "BreadcrumbList",
+        "itemListElement": [{
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Epicred - Fund your Education Dream",
+            "item": "https://epicred.in/"
+        }, {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Education Loans – Secure the Best Study Loan for India and Abroad",
+            "item": "https://epicred.in/education-loan"
+        }, {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "IDFC Bank Education Loan"
+        }]
+    }
+
+
+
     return (
         <div>
             <Nav>
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+                />
                 <BankBanner
                     bgColor='#910000'
                     textColor='#910000'
@@ -30,7 +57,7 @@ const Page = () => {
                     logoAlt='IDFC First Bank'
                     interestRate="Starting from 9.05%"
                     serviceCharge="Free of Cost"
-                    marginMoney="7%"
+                    marginMoney="Nil"
                 />
                 <div className='flex flex-col gap-12 mt-12 '>
                     <Introduction />

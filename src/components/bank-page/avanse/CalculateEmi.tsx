@@ -17,9 +17,9 @@ const CalculateEmi = () => {
         <p className='text-justify'>
           If you want to manually calculate your EMI you can use the following formula to do so
         </p>
-        <ul className=" text-left">
-          <li>
-            <strong>EMI = [P × R × (1 + R)<sup>n</sup>] / [(1 + R)<sup>n</sup> - 1]</strong>
+        <ul className="text-left">
+          <li className="text-center">
+            <strong className='font-bold text-lg'>EMI = [P × R × (1 + R)<sup>n</sup>] / [(1 + R)<sup>n</sup> - 1]</strong>
           </li>
           <li>
             <strong>P</strong> = The principal amount

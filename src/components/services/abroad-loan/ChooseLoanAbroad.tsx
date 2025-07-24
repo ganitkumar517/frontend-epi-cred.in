@@ -94,7 +94,7 @@ const ChooseLoanAbroad = () => {
         {contentData.map((section, idx) => (
           <div key={idx} className="my-2">
             {section.heading && (
-              <h2 className="text-[#4479CE] lg:text-2xl md:text-xl text-base mb-2 font-bold">
+              <h2 className="text-[#4479CE] md:text-xl lg:text-2xl text-base mb-2 font-bold">
                 {section.heading}
               </h2>
             )}
@@ -125,14 +125,14 @@ const ChooseLoanAbroad = () => {
           <h2 className="text-[#4479CE] lg:text-2xl md:text-xl text-base mb-4 font-bold">
             Compare Popular Lenders:
           </h2>
-          <div className="overflow-auto">
-            <TableContainer component={Paper}>
+          <div className="overflow-auto max-w-[1280px]">
+            <TableContainer component={Paper} className='!rounded-none'>
               <Table sx={{ minWidth: 650, border: '1px solid black' }} aria-label="loan comparison table">
                 <TableHead>
                   <TableRow sx={{ backgroundColor: '#640075', fontSize: 14 }}>
                     {['Bank Name', 'Max Loan Amount', 'Interest Rate', 'Repayment Tenure', 'Collateral Requirement'].map(
                       (header, index) => (
-                        <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }}>
+                        <TableCell key={index} sx={{ color: '#fff', fontWeight: 'bold', border: '1px solid black' }} className='w-1/5 md:text-sm text-xs'>
                           {header}
                         </TableCell>
                       )
@@ -145,11 +145,11 @@ const ChooseLoanAbroad = () => {
                       key={index}
                       sx={{ backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#EFE5FF' }}
                     >
-                      <TableCell sx={{ fontWeight: 'bold', fontSize: 14, border: '1px solid black' }}>{row.bank}</TableCell>
-                      <TableCell sx={{ border: '1px solid black' }}>{row.amount}</TableCell>
-                      <TableCell sx={{ border: '1px solid black' }}>{row.rate}</TableCell>
-                      <TableCell sx={{ border: '1px solid black' }}>{row.tenure}</TableCell>
-                      <TableCell sx={{ border: '1px solid black' }}>{row.collateral}</TableCell>
+                      <TableCell sx={{ fontWeight: 'bold', border: '1px solid black' }} className='md:text-sm text-xs'>{row.bank}</TableCell>
+                      <TableCell sx={{ border: '1px solid black' }} className='md:text-sm text-xs'>{row.amount}</TableCell>
+                      <TableCell sx={{ border: '1px solid black' }} className='md:text-sm text-xs'>{row.rate}</TableCell>
+                      <TableCell sx={{ border: '1px solid black' }} className='md:text-sm text-xs'>{row.tenure}</TableCell>
+                      <TableCell sx={{ border: '1px solid black' }} className='md:text-sm text-xs'>{row.collateral}</TableCell>
                     </TableRow>
                   ))}
                 </TableBody>

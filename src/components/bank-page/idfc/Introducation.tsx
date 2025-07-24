@@ -5,8 +5,13 @@ export default function Introduction() {
     const tableData = [
         {
             feature: 'Loan Amount',
-            details: ['Up to ₹1.5 Cr with collateral ',
-                'Up to ₹75 Lakh without collateral',]
+            details:
+                (
+                    <>
+                        <div>- Up to ₹1.5 Cr with collateral</div>
+                        <div>- Up to ₹75 Lakh without collateral</div>
+                    </>
+                ),
         },
         {
             feature: 'Interest Rate',

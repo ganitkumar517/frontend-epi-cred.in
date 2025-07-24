@@ -25,7 +25,7 @@ const OurServices: React.FC<OurServicesProps> = ({ customCard }) => {
     {
       title: 'Travel Insurance',
       imageSrc: Hidden,
-      description: 'Insure your travel journey with Insurance with minimum charges',
+      description: 'Insure your travel journey with Insurance with minimum charges.',
 
     },
     {

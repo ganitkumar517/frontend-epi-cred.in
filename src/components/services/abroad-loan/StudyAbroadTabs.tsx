@@ -98,7 +98,7 @@ const StudyAbroadTabs = () => {
                 mx: { xs: 1, md: 0 },
                 px: { xs: 1, md: 0 },
                 py: { xs: 0.5, md: 1 },
-                fontSize: { xs: '0.75rem', md: '1rem' },
+                fontSize: '14px',
                 textTransform: 'none',
                 minHeight: '48px',
                 flex: { xs: '0 0 auto', md: 1 }, // make tabs equal width on md+

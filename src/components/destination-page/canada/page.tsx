@@ -29,10 +29,35 @@ import FaqPage from './Faq'
 
 const page = () => {
 
+    const breadcrumbSchema =
+    {
+        "@context": "https://schema.org/",
+        "@type": "BreadcrumbList",
+        "itemListElement": [{
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Epicred - Fund your Education Dream",
+            "item": "https://epicred.in/"
+        }, {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Education Loan for Studying Abroad – Fund Your Global Education",
+            "item": "https://epicred.in/abroad-education-loan"
+        }, {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Canada Education Loan"
+        }]
+    }
+
 
     return (
         <div>
             <Nav>
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+                />
                 <CountryBanner
                     textColor="#C71010"
                     title="Canada Education Loan"

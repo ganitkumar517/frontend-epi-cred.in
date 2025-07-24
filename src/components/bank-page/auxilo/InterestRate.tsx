@@ -15,7 +15,7 @@ const InterestRate = () => {
             international: 'Market-linked floating rate that adjusts as conditions change',
         },
         {
-            parameter: 'Interest Formula',
+            parameter: 'Interest Rate',
             domestic: 'Interest = Base Rate (15.10%) + Spread based on borrower profile',
             international: 'Interest = Base Rate (15.10%) + Spread based on profile and course details',
         },

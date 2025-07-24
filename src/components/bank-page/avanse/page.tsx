@@ -1,3 +1,5 @@
+'use client'
+
 import BankBanner from '@/components/common/BankBanner'
 import Nav from '@/components/common/Nav'
 import React from 'react'
@@ -16,6 +18,7 @@ import ApplyEpicred from './ApplyEpicred'
 import EssentialTerms from './EssentialTerms'
 import CoapplicantDoc from './CoapplicantDoc'
 import ToolService from './ToolService'
+import AvanseLenderForm from '@/components/common/forms/lenders/AvanseLenderForm'
 
 const page = () => {
   const breadcrumbSchema =
@@ -80,6 +83,9 @@ const page = () => {
 
         <RepaymentTerms />
         <ApplyEpicred />
+        <div>
+          <AvanseLenderForm onClickName='submit button' />
+        </div>
         <FaqPage />
         <Footer />
       </Nav>

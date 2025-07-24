@@ -14,6 +14,7 @@ import DocumentsRequired from './DocumentsRequired'
 import ChooseEpicred from './ChooseEpicred'
 import CancelEducation from './CancelEducation'
 import FaqPage from './Faq'
+import LoanDisbursementForm from '@/components/common/forms/loan-terms/LoanDisbursementForm'
 
 
 
@@ -51,6 +52,9 @@ const page = () => {
                     <DocumentsRequired />
                     <ChooseEpicred />
                     <CancelEducation />
+                    <div className='mt-6'>
+                        <LoanDisbursementForm onClickName='apply now button' />
+                    </div>
                     <FaqPage />
 
 

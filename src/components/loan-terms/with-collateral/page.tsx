@@ -20,6 +20,7 @@ import FaqPage from './Faq'
 import Provides from './Provides'
 import DomesticEducation from './DomesticEducation'
 import ClaimFormDialog from "@/components/trending-page/ClaimFormDialog";
+import LoanWithCollateralForm from '@/components/common/forms/loan-terms/LoanWithCollateralForm'
 
 
 const page = () => {
@@ -91,6 +92,9 @@ const page = () => {
                     <DomesticEducation />
                     <ProsConsLoan />
                     <HowToApply />
+                    <div className='mt-6'>
+                        <LoanWithCollateralForm onClickName='apply now button' />
+                    </div>
                     <FaqPage />
                 </div>
 

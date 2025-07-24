@@ -24,6 +24,7 @@ import BankLenders from '@/components/ad-page/BankLenders';
 import CountryCard from '../abroad-loan/Country';
 import FaqPage from './Faq';
 import ReadyApply from '../common/ReadyApply';
+import GICServiceForm from '@/components/common/forms/services/GICServiceForm';
 
 interface FormValues {
     name: string;
@@ -113,7 +114,7 @@ const page = () => {
                     <CountryCard />
                     <ReadyApply />
                     {/* <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="GIC (Canada)!" isLoading={isLoading} /> */}
-
+                    <GICServiceForm onClickName='apply now button' />
                     <FaqPage />
                 </div>
                 <Footer />

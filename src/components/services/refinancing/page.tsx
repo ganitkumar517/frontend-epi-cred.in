@@ -29,6 +29,7 @@ import CountryCard from '../abroad-loan/Country';
 import FaqPage from './Faq';
 import ProcesssRefinance from './ProcessRefinance';
 import FinancialService from '../student-loan/FinancialService';
+import RefinanceServiceForm from '@/components/common/forms/services/RefinanceServiceForm';
 
 interface FormValues {
     name: string;
@@ -116,6 +117,9 @@ export default function page() {
                     <OurServices />
                     <CountryCard />
                     {/* <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Refinancing (Balance Transfer)!" isLoading={isLoading} /> */}
+                    <div className='mt-16'>
+                        <RefinanceServiceForm onClickName='apply now button' />
+                    </div>
                     <FaqPage />
                 </div>
                 <Footer />

@@ -21,6 +21,7 @@ import CountryCard from './Country';
 import Advantage from './Advantage';
 import FaqPage from './Faq';
 import CustomIcon from '../../../../public/services/forex.png'
+import AbroadEducationServiceForm from '@/components/common/forms/services/AbroadEducationServiceForm';
 
 interface FormValues {
   name: string;
@@ -260,6 +261,7 @@ const Page = () => {
           <CountryCard />
           <ReadyApply />
           {/* <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Abroad Education Loan!" isLoading={isLoading} /> */}
+          <AbroadEducationServiceForm onClickName='apply now button' />
           <FaqPage />
         </div>
         <Footer />

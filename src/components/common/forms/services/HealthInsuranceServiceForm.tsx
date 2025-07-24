@@ -17,10 +17,6 @@ import CallTwoToneIcon from '@mui/icons-material/CallTwoTone';
 import { useApplyServicesMutation, useApplyUnverifiedServicesMutation } from '@/store/api/servicesApi';
 
 type ClaimFormDialogProps = {
-    isShow: boolean;
-    onClose: (formSubmitted: boolean) => void;
-    prize: string | undefined; // Use lowercase `string` 
-    leadBySource: string; // Use lowercase `string`
     onClickName: string;
 };
 
@@ -67,10 +63,6 @@ const marks = [
 ];
 
 const HealthInsuranceServiceForm = ({
-    isShow,
-    onClose,
-    prize,
-    leadBySource,
     onClickName,
 }: ClaimFormDialogProps) => {
     const [open, setOpen] = useState(false);
@@ -109,7 +101,6 @@ const HealthInsuranceServiceForm = ({
         setOtpTimerStart(false)
         setOtpUniqueId('')
         setOpen(false);
-        onClose(formSubmitted);
     };
 
     // Add admissionStatus and loanType to initialValues

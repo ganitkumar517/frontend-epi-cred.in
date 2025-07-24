@@ -9,6 +9,7 @@ import Faq from "./Faq";
 import SendIcon from "@mui/icons-material/Send";
 import { useRouter } from "next/navigation";
 import TypesTable from "./Typestable";
+import BankAccountServiceForm from "../common/forms/services/BankAccountServiceForm";
 
 export default function Page() {
     const internationalSectionRef = useRef<HTMLDivElement>(null);
@@ -249,7 +250,9 @@ export default function Page() {
                             Talk To Our Expert
                         </button>
                     </div>
-
+                    <div className='mt-16'>
+                        <BankAccountServiceForm onClickName="apply now button" />
+                    </div>
                     <Faq />
                 </div>
                 <Footer />

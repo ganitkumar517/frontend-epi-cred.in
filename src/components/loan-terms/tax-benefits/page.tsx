@@ -14,6 +14,7 @@ import MaxDeduction from './MaxDeducation'
 import StepsClaim from './StepsClaim'
 import HowToApply from './HowToApply'
 import FaqPage from './Faq'
+import TexBenefitsForm from '@/components/common/forms/loan-terms/TexBenefitsForm'
 
 
 
@@ -50,6 +51,9 @@ const page = () => {
                     <MaxDeduction />
                     <StepsClaim />
                     <HowToApply />
+                    <div className='mt-6'>
+                        <TexBenefitsForm onClickName='apply now button' />
+                    </div>
                     <FaqPage />
                 </div>
 

@@ -14,6 +14,7 @@ import TopOffers from './TopOffers'
 import PropellFin from './PropellFin'
 import ProsCons from './ProsCons'
 import FaqPage from './Faq'
+import WithoutCoApplicantForm from '@/components/common/forms/loan-terms/WithoutCoApplicantForm'
 
 
 const page = () => {
@@ -49,6 +50,9 @@ const page = () => {
                     <TopOffers />
                     <PropellFin />
                     <ProsCons />
+                    <div className='mt-6'>
+                        <WithoutCoApplicantForm onClickName='apply now button' />
+                    </div>
                     <FaqPage />
                 </div>
 

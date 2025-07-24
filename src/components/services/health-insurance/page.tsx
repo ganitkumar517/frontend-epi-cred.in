@@ -15,6 +15,7 @@ import FaqPage from './Faq';
 import HealthInsureChoose from './HealthInsureChoose';
 import HealthService from './HealthService';
 import ExpenseInsurance from './ExpenseInsurance';
+import HealthInsuranceServiceForm from '@/components/common/forms/services/HealthInsuranceServiceForm';
 
 
 interface FormValues {
@@ -107,6 +108,9 @@ const page = () => {
                     <HealthInsureChoose />
 
                     <HealthService />
+                    <div className='mt-16'>
+                        <HealthInsuranceServiceForm onClickName='apply now button' />
+                    </div>
                     <FaqPage />
                     {/* <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Health Insurance!" isLoading={isLoading} /> */}
                 </div>

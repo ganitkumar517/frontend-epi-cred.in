@@ -9,6 +9,7 @@ import FactorsAffect from './FactorsAffect'
 import EducationLoanRates from './EducationLoanRates'
 import TipsGet from './TipsGet'
 import FaqPage from './Faq'
+import InterestRateForm from '@/components/common/forms/loan-terms/InterestRateForm'
 
 
 const page = () => {
@@ -38,6 +39,9 @@ const page = () => {
                     <FactorsAffect />
                     <EducationLoanRates />
                     <TipsGet />
+                    <div className='mt-6'>
+                        <InterestRateForm onClickName='apply now button' />
+                    </div>
                     <FaqPage />
                 </div>
 

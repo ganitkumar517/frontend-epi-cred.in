@@ -25,6 +25,7 @@ import BestForexCard from "./BestForexCard";
 import Review from "../common/Review";
 import FaqPage from "./Faq";
 import { WithContext, FAQPage } from 'schema-dts';
+import ForexCardServiceForm from "@/components/common/forms/services/ForexCardServiceForm";
 
 interface FormValues {
   name: string;
@@ -231,6 +232,9 @@ const page = () => {
           <OurServices />
           <BankLenders />
           <CountryCard />
+          <div className="mt-16">
+            <ForexCardServiceForm onClickName="apply now button " />
+          </div>
           <FaqPage />
 
         </div>

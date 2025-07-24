@@ -19,6 +19,7 @@ import HowToApply from './HowtoApply'
 import FaqPage from './Faq'
 import TopLenders from './TopLenders'
 import ClaimFormDialog from "@/components/trending-page/ClaimFormDialog";
+import LoanWithoutCollateralForm from '@/components/common/forms/loan-terms/LoanWithoutCollateralForm'
 
 
 
@@ -89,6 +90,9 @@ const page = () => {
                     <ProsCons />
                     <TipsImprove />
                     <HowToApply />
+                    <div className='mt-16'>
+                        <LoanWithoutCollateralForm onClickName='apply now button' />
+                    </div>
                     <FaqPage />
                 </div>
 

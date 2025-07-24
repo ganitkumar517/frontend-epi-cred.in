@@ -16,6 +16,7 @@ import Misconception from './Misconception'
 import DomesticAbroad from './DomesticAbroad'
 import FaqPage from './Faq'
 import ChooseEpicred from './ChooseEpicred'
+import MarginMoneyForm from '@/components/common/forms/loan-terms/MarginMoneyForm'
 
 
 const page = () => {
@@ -54,6 +55,9 @@ const page = () => {
                     <Misconception />
                     <DomesticAbroad />
                     <ChooseEpicred />
+                    <div className='mt-6'>
+                        <MarginMoneyForm onClickName='apply now button' />
+                    </div>
                     <FaqPage />
                 </div>
 

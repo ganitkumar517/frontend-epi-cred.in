@@ -22,6 +22,7 @@ import OurServices from '../abroad-loan/OurServices';
 import BankLenders from '@/components/ad-page/BankLenders';
 import CountryCard from '../abroad-loan/Country';
 import FaqPage from './Faq';
+import BlockedAccountServiceForm from '@/components/common/forms/services/BlockedAccountServiceForm';
 
 interface FormValues {
     name: string;
@@ -112,6 +113,9 @@ const page = () => {
                     {/* <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Block Account (Germany)!" isLoading={isLoading} /> */}
                     <BankLenders />
                     <CountryCard />
+                    <div className='mt-16'>
+                        <BlockedAccountServiceForm onClickName='apply now button' />
+                    </div>
                     <FaqPage />
                 </div>
                 <Footer />

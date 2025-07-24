@@ -9,6 +9,7 @@ import GeneralDocuments from './GeneralDocuments'
 import FinancialDocuments from './FinancialDocument'
 import DocumentsRequired from './DocumentsRequired'
 import FaqPage from './Faq'
+import RequireDocumentsForm from '@/components/common/forms/loan-terms/RequireDocumentsForm'
 
 
 
@@ -39,6 +40,9 @@ const page = () => {
                     <GeneralDocuments />
                     <FinancialDocuments />
                     <DocumentsRequired />
+                    <div className='mt-6'>
+                        <RequireDocumentsForm onClickName='apply now button' />
+                    </div>
                     <FaqPage />
                 </div>
 

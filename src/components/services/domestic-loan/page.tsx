@@ -26,6 +26,7 @@ import CountryCard from '../abroad-loan/Country';
 import BankLenders from '@/components/ad-page/BankLenders';
 import OurServices from '../abroad-loan/OurServices';
 import FaqPage from './Faq';
+import DomesticEducationServiceForm from '@/components/common/forms/services/DomesticEducationLoanForm';
 
 interface FormValues {
   name: string;
@@ -158,6 +159,7 @@ const page = () => {
           <CountryCard />
           <ReadyApply />
           {/* <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Domestic Education Loan!" isLoading={isLoading} /> */}
+          <DomesticEducationServiceForm onClickName='apply now button' />
           <FaqPage />
         </div>
         <Footer />

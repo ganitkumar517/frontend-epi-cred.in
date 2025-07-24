@@ -13,6 +13,7 @@ import Tips from './Tips'
 import FaqPage from './Faq'
 import Considerations from './Considerations'
 import ClaimFormDialog from "@/components/trending-page/ClaimFormDialog";
+import MoratoriumPeriodForm from '@/components/common/forms/loan-terms/MoratoriumPeriodForm'
 
 
 
@@ -77,6 +78,9 @@ const page = () => {
                     <Importance />
                     <GracePeriod />
                     <Tips />
+                    <div className='mt-6'>
+                        <MoratoriumPeriodForm onClickName='apply now button' />
+                    </div>
                     <FaqPage />
                 </div>
 

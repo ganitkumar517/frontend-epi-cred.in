@@ -149,7 +149,7 @@ export default function Tax() {
                 <TitleToDescription title='Choose EpiCred ' description=' for Your Education Loan' />
                 <Description description='To meet these expenses most of the students take education loans. Now, many students face challenges while they try to take an education loan. This is because it is something new to them and understanding different terms and conditions can be exhausting. This is very common and that is where EpiCred can help you.' />
                 <Description description='We are already partnered with many banks and NBFCs such as SBI, Avanse, IDFC First Bank, Auxilo, Credila, and many more. We will help you find the best education loan for you based on your profile. Additionally, we will take care of everything from the documentation to disbursement, and you do not even need to spend a single penny for this. Our loan advisors will be helping you with every step.' />
-                <CTAButton description='Need Help with Education Loan? Click Here' buttonText='Talk To Our Expert' onClick={() => setIsDialogOpen(true)} />
+                <CTAButton description='Need Help with Education Loan? Click Here' buttonText='Talk To Our Expert' onClick={() => window.location.href = "#form"} />
             </div>
             <div className='flex flex-col gap-6 mt-6'>
                 <TitleToDescription title='Tips to Manage ' description=' and Reduce Study Costs' />

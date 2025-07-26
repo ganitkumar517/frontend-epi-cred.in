@@ -15,9 +15,9 @@ export default function Tips() {
                 <PointWithCheck description={"In the case of a need-based scholarship, try to show your financial hardships and emphasize how this scholarship will reduce the burden. "} />
                 <PointWithCheck description={"Do not try to fake something because they like honesty, and if they find that the information you provided was false, your application may be rejected outright. "} />
             </div>
-            <ContactForm isShow={true} onClose={function (formSubmitted: boolean): void {
+            {/* <ContactForm isShow={true} onClose={function (formSubmitted: boolean): void {
                 throw new Error('Function not implemented.')
-            }} prize={'Scholarship New Zealand'} leadBySource={''} country={''} onClickName={''} />
+            }} prize={'Scholarship New Zealand'} leadBySource={''} country={''} onClickName={''} /> */}
             <Description description='If you are confused about anything or do not have any idea about which scholarship would be the best, connect with EpiCred. We will help you in this process by evaluating your profile and then suggesting the best options for you. Some scholarships also ask for essays or SOPs. We will help you with that as well and write personalized content that will increase your chances.' />
             <Description description='In a nutshell, if you are in a state of perplexity about the scholarship choice, reach out to EpiCred, and we will sort everything for you.' />
         </div>

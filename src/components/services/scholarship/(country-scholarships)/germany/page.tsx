@@ -14,6 +14,7 @@ import Tips from './Tips';
 import Nav from '@/components/common/Nav';
 import Footer from '@/components/common/Footer';
 import CTAButton from '../common/CTAButton';
+import ScholarshipServiceForm from '@/components/common/forms/services/ScholarshipServiceForm';
 
 const tabItems = [
     { label: 'Introduction', content: <Introduction /> },
@@ -81,7 +82,7 @@ export default function page() {
                     }}
                     onButton2Click={() => setIsDialogOpen(true)}
                 />
-
+                {/* 
                 <ClaimFormDialog
                     isShow={isDialogOpen}
                     onClose={handleFormClose}
@@ -90,12 +91,15 @@ export default function page() {
                     leadBySource={
                         typeof window !== 'undefined' ? window.location.href : 'fallback-url'
                     }
-                />
+                /> */}
                 <ContainerTabs tabs={tabItems} height={180} />
                 <ListingData selectedCountry={"Germany"} />
+                <div id='form' className='pt-12'>
+                    <ScholarshipServiceForm onClickName='apply now button' countryName='Germany' />
+                </div>
                 <FaqPage />
                 <div className="px-4 md:px-8 lg:px-20">
-                    <CTAButton description='Secure the Remaining Funds for Your Germany Education' buttonText='Apply Now' onClick={() => { }} />
+                    <CTAButton description='Secure the Remaining Funds for Your Germany Education' buttonText='Apply Now' onClick={() => window.location.href = "#form"} />
                 </div>
             </div>
             <Footer />

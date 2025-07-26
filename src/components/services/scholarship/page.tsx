@@ -13,6 +13,7 @@ import { useLazyConvertCurrencyQuery } from '@/store/api/toolsApi';
 import { useRouter, useSearchParams } from 'next/navigation'; // Import useSearchParams
 import ServiceBanner from '@/components/common/ServiceBanner';
 import ClaimFormDialog from '@/components/trending-page/ClaimFormDialog';
+import ScholarshipServiceForm from '@/components/common/forms/services/ScholarshipServiceForm';
 
 interface FormValues {
     name: string;
@@ -312,7 +313,10 @@ const Page = () => {
                     </div>
 
                     {/* <FAQ topic="services/scholarship" /> */}
-                    <Services handleSubmitToggle={handleSubmitToggle} title="Scholarship" isLoading={isLoading} />
+                    <div id='form' className='pt-12'>
+                        <ScholarshipServiceForm onClickName='apply now button' countryName='' />
+                    </div>
+                    {/* <Services handleSubmitToggle={handleSubmitToggle} title="Scholarship" isLoading={isLoading} /> */}
                 </div>
                 <Footer />
             </Nav>

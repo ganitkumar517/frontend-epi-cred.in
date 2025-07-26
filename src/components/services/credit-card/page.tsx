@@ -81,7 +81,7 @@ const page = () => {
                         absoluteImageWidth={400}
                         absoluteImageHeight={400}
                         onButton1Click={() => router.push('/education-loan-eligibility-checker')}
-                        onButton2Click={() => setIsDialogOpen(true)}
+                        onButton2Click={() => null}
                     />
                     <ClaimFormDialog
                         isShow={isDialogOpen}
@@ -99,7 +99,7 @@ const page = () => {
                     {/* <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Credit Card!" isLoading={isLoading} /> */}
                     <OurServices />
                     <CountryCard />
-                    <div className='mt-16'>
+                    <div id='form' className='pt-16'>
                         <UsCreditCardServiceForm onClickName='apply now button' />
                     </div>
                     <FaqPage />

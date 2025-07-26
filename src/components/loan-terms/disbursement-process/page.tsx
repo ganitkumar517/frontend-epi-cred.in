@@ -38,6 +38,7 @@ const page = () => {
                     rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px]  h-[300px] hidden md:block"
                     rightImageSrc="/refer-earn/disbursement-process.png"
                     onButton1Click={() => router.push('/education-loan-eligibility-checker')}
+                    onButton2Click={() => null}
                 />
                 <div className='flex flex-col lg:gap-12 md:gap-6 gap-4 mt-12'>
                     <div className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4 flex flex-col gap-6 text-justify'>
@@ -52,7 +53,7 @@ const page = () => {
                     <DocumentsRequired />
                     <ChooseEpicred />
                     <CancelEducation />
-                    <div className='mt-6'>
+                    <div id='form' className='pt-6'>
                         <LoanDisbursementForm onClickName='apply now button' />
                     </div>
                     <FaqPage />

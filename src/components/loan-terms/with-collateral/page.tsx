@@ -52,6 +52,7 @@ const page = () => {
                     rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px]  h-[300px] hidden md:block"
                     rightImageSrc="/refer-earn/with-collateral.png"
                     onButton1Click={() => router.push('/education-loan-eligibility-checker')}
+                    onButton2Click={() => null}
                 />
                 <div className='flex flex-col lg:gap-12 md:gap-6 gap-4 mt-12'>
                     <p className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4 '>Planning for higher education but worried about the high costs? You're not alone. Many students face this challenge—some abandon their dreams, while others use education loans to fund them. If you want to attend a prestigious institution or a prestigious college overseas, taking out an education loan might be your best bet. Having a thorough understanding of your alternatives is crucial, though. Collateralized education loans, sometimes referred to as secured education loans, are among the most dependable choices for students.</p>
@@ -61,15 +62,16 @@ const page = () => {
                             <p className='md:text-sm text-xs font-light  max-w-full md:max-w-[600px] text-center md:text-left'>
                                 Need Help in Getting an Education Loan?
                             </p>
+                            <a href='#form'>
+                                <button className='bg-white text-black w-full text-xs md:text-sm md:w-auto py-2 px-10 rounded-lg'>
+                                    <p
+                                        className='font-bold text-center text-gradient '
 
-                            <button onClick={handleTalkToExpert} className='bg-white text-black w-full text-xs md:text-sm md:w-auto py-2 px-10 rounded-lg'>
-                                <p
-                                    className='font-bold text-center text-gradient '
-
-                                >
-                                    Apply Now
-                                </p>
-                            </button>
+                                    >
+                                        Apply Now
+                                    </p>
+                                </button>
+                            </a>
                         </div>
                         <ClaimFormDialog
                             isShow={isDialogOpen}
@@ -92,7 +94,7 @@ const page = () => {
                     <DomesticEducation />
                     <ProsConsLoan />
                     <HowToApply />
-                    <div className='mt-6'>
+                    <div id='form' className='pt-6'>
                         <LoanWithCollateralForm onClickName='apply now button' />
                     </div>
                     <FaqPage />

@@ -74,7 +74,7 @@ const page = () => {
                         onButton1Click={() => {
                             internationalSectionRef.current?.scrollIntoView({ behavior: 'smooth' });
                         }}
-                        onButton2Click={() => setIsDialogOpen(true)}
+                        onButton2Click={() => null}
                     />
 
                     <ClaimFormDialog
@@ -91,7 +91,7 @@ const page = () => {
 
 
                     {/* <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Travel Insurance!" isLoading={isLoading} /> */}
-                    <div className='my-12'>
+                    <div id='form' className='py-16'>
                         <TravelInsuranceServiceForm onClickName='apply now button' />
                     </div>
                     <Review />

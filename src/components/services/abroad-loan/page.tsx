@@ -221,7 +221,7 @@ const Page = () => {
             rightImageSrc="/refer-earn/banner-pic.png"
             absoluteImageSrc="/refer-earn/airplane.png"
             onButton1Click={() => router.push('/education-loan-eligibility-checker')}
-            onButton2Click={() => setIsDialogOpen(true)}
+            onButton2Click={() => null}
             showStudentLoan={true}
           />
 
@@ -261,7 +261,9 @@ const Page = () => {
           <CountryCard />
           <ReadyApply />
           {/* <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Abroad Education Loan!" isLoading={isLoading} /> */}
-          <AbroadEducationServiceForm onClickName='apply now button' />
+          <div id="form" className='pt-16 '>
+            <AbroadEducationServiceForm onClickName='apply now button' />
+          </div>
           <FaqPage />
         </div>
         <Footer />

@@ -17,9 +17,6 @@ import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined';
 import CallTwoToneIcon from '@mui/icons-material/CallTwoTone';
 import ServiceIcon from '../../../../../public/icons/advisor_icon.webp';
 type ClaimFormDialogProps = {
-    isShow: boolean;
-    onClose: (formSubmitted: boolean) => void;
-    leadBySource: string; // Use lowercase `string`
     onClickName: string;
 };
 
@@ -44,9 +41,6 @@ const validationSchemaPersonal = Yup.object({
 });
 
 const CounsellingForm = ({
-    isShow,
-    onClose,
-    leadBySource,
     onClickName,
 }: ClaimFormDialogProps) => {
     const [open, setOpen] = useState(false);
@@ -60,28 +54,6 @@ const CounsellingForm = ({
     const [otpTimerStart, setOtpTimerStart] = useState(false)
     const [unverifiedContactForm] = useUnverifiedContactFormMutation();
 
-    useEffect(() => {
-        const searchParams = new URLSearchParams(window.location.search);
-
-        if (open) {
-            searchParams.set("contact", "true");
-        } else {
-            searchParams.delete("contact");
-        }
-        const path = window.location.pathname.endsWith("/") && window.location.pathname !== "/"
-            ? window.location.pathname.slice(0, -1)
-            : window.location.pathname;
-
-        const newUrl = path + (searchParams.toString() ? `?${searchParams.toString()}` : "");
-
-        router.replace(newUrl, { scroll: false });
-
-    }, [open]);
-
-
-    useEffect(() => {
-        setOpen(isShow || false);
-    }, [isShow]);
 
     useEffect(() => {
         let timer: NodeJS.Timeout;
@@ -108,7 +80,6 @@ const CounsellingForm = ({
         setOtpTimerStart(false)
         setOtpUniqueId('')
         setOpen(false);
-        onClose(formSubmitted);
     };
 
     const formikPersonal = useFormik({
@@ -119,6 +90,7 @@ const CounsellingForm = ({
             service: "",
             countryCode: "+91",
             onClickName: '',
+            leadBySource: window.location.href
         },
         validationSchema: validationSchemaPersonal,
         onSubmit: async (values, { resetForm }) => {
@@ -132,7 +104,7 @@ const CounsellingForm = ({
                     number: `${values.countryCode}-${values.phoneNumber}`,
                     email: values.email,
                     service: values.service,
-                    leadBySource,
+                    leadBySource: values.leadBySource,
                     onClickName
                 })
 
@@ -162,7 +134,7 @@ const CounsellingForm = ({
                                 number: `${values.countryCode}-${values.phoneNumber}`,
                                 email: values.email,
                                 service: values.service,
-                                leadBySource,
+                                leadBySource: values.leadBySource,
                                 onClickName
                             }).unwrap();
                             localStorage.setItem("leadForm", JSON.stringify({
@@ -170,7 +142,7 @@ const CounsellingForm = ({
                                 number: `${values.countryCode}-${values.phoneNumber}`,
                                 email: values.email,
                                 service: values.service,
-                                leadBySource,
+                                leadBySource: values.leadBySource,
                                 onClickName,
                             }));
                             toast.success("Submit successfully!", {
@@ -186,7 +158,7 @@ const CounsellingForm = ({
                                     number: `${values.countryCode}-${values.phoneNumber}`,
                                     email: values.email,
                                     service: values.service,
-                                    leadBySource,
+                                    leadBySource: values.leadBySource,
                                     onClickName
                                 }));
                                 router.push("/success");
@@ -271,212 +243,208 @@ const CounsellingForm = ({
     }
     return (
         <div className='lg:px-20 md:px-10 px-4'>
-            {open && (
-                <>
-                    {otpLoading ?
-                        <div className='mt-10 fixed right-0 top-0 left-0 bottom-0 flex justify-center items-center'>
-                            <Image src={LoadingGif} alt='loading-gif' className='' />
+            {otpLoading ?
+                <div className='mt-10 fixed right-0 top-0 left-0 bottom-0 flex justify-center items-center'>
+                    <Image src={LoadingGif} alt='loading-gif' className='' />
+                </div>
+                :
+                <form onSubmit={formikPersonal.handleSubmit}>
+                    <div
+                        className="flex flex-col lg:flex-row bg-[#FAFCFF] border border-[#4479CE] rounded-xl justify-between items-center md:px-6 p-0 md:py-4 lg:py-4 md:gap-10 gap-4"
+                    >
+                        <div className='absolute md:right-2 lg:right-4 right-1 top-1 md:top-2' onClick={() => handleClose(false)}>
+                            <CloseIcon className='text-black cursor-pointer hover:scale-125' />
                         </div>
-                        :
-                        <form onSubmit={formikPersonal.handleSubmit}>
-                            <div
-                                className="flex flex-col lg:flex-row bg-[#FAFCFF] border border-[#4479CE] rounded-xl justify-between items-center md:px-6 p-0 md:py-4 lg:py-4 md:gap-10 gap-4"
-                            >
-                                <div className='absolute md:right-2 lg:right-4 right-1 top-1 md:top-2' onClick={() => handleClose(false)}>
+                        <div className='lg:px-8 px-4 pt-6 lg:pt-0 flex flex-col gap-4 text-start max-w-[600px] mt-2'>
+                            <div className='text-[#02347D] text-base md:text-xl font-semibold'>Start Your Education Journey With EpiCred Counselling</div>
+                            <p className='text-xs md:text-sm text-justify'>At EpiCred, we bring together everything you need to start your higher education journey. From funding your course to finding the right documents, travel help, or even setting up your first bank account, we know how overwhelming it can feel. We’ve done the homework, so you don’t have to. Elevate your life with our one-stop experience.</p>
+                            <div className='flex flex-col gap-4'>
+                                <div className='flex items-center gap-2'>
+                                    <CheckCircleIcon className='text-green-500' />
+                                    <p className='text-xs md:text-sm text-justify'>
+                                        We’ve done the homework, so you don’t have to. Elevate your life with our one-stop experience.
+                                    </p>
+                                </div>
+                                <div className='flex items-center gap-2'>
+                                    <CheckCircleIcon className='text-green-500' />
+                                    <p className='text-xs md:text-sm text-justify'>
+                                        Wondering how to pay for tuition, housing, or your next flight? We've got your back—every rupee, dollar, or euro of it.
+                                    </p>
+                                </div>
+                                <div className='flex items-center gap-2'>
+                                    <CheckCircleIcon className='text-green-500' />
+                                    <p className='text-xs md:text-sm text-justify'>
+                                        Lost in visa rules, account setups, or what insurance to pick? We guide you step-by-step, with nothing left unexplained.
+                                    </p>
+                                </div>
+                            </div>
+                            <Image src={CounsellingImage} alt='counselling-image' className='w-full h-full object-cover hidden lg:block' />
+                        </div>
+                        {!mobileVerified ?
+                            (<div className="md:bg-white p-6 md:px-9 px-4 md:rounded-xl w-full lg:max-w-[480px] md:scale-95 flex flex-col gap-4 md:shadow-[0px_16px_32px_0px_rgba(68,121,206,0.16)]">
+                                <div className="text-2xl hidden lg:block font-bold mb-4 text-[#02347D]">Book a free counseling session</div>
+                                {/* Full Name */}
+                                <div className="mb-2 relative">
+                                    <label htmlFor="name" className="block text-sm font-medium text-[#02347D] mb-1">
+                                        Full Name
+                                    </label>
+                                    <div className='relative'>
+                                        <span className="absolute left-3 top-1/2 transform -translate-y-1/2">
+                                            <AccountCircleIcon className="text-gray-400" />
+                                        </span>
+                                        <input
+                                            id="name"
+                                            name="name"
+                                            type="text"
+                                            className="w-full p-2 pl-10 border border-gray-300 rounded-lg"
+                                            placeholder="Enter your full name"
+                                            value={formikPersonal.values.name}
+                                            onChange={formikPersonal.handleChange}
+                                        />
+                                    </div>
+                                    {formikPersonal.touched.name && formikPersonal.errors.name && (
+                                        <p className="text-sm text-red-500 mt-1">{formikPersonal.errors.name}</p>
+                                    )}
+                                </div>
+                                {/* Your Email */}
+                                <div className="mb-2 relative">
+                                    <label htmlFor="email" className="block text-sm font-medium text-[#02347D] mb-1">
+                                        Your Email
+                                    </label>
+                                    <div className='relative'>
+                                        <span className="absolute left-3.5 top-1/2 transform -translate-y-1/2">
+                                            <div className='bg-gray-400 rounded-full p-1 w-5 h-5 flex items-center justify-center'>
+                                                <EmailOutlinedIcon className='text-gray-200 w-4 h-4' />
+                                            </div>
+                                        </span>
+                                        <input
+                                            id="email"
+                                            name="email"
+                                            type="email"
+                                            className="w-full p-2 pl-10 border border-gray-300 rounded-lg"
+                                            placeholder="Enter your email"
+                                            value={formikPersonal.values.email}
+                                            onChange={formikPersonal.handleChange}
+                                        />
+                                    </div>
+                                    {formikPersonal.touched.email && formikPersonal.errors.email && (
+                                        <p className="text-sm text-red-500 mt-1">{formikPersonal.errors.email}</p>
+                                    )}
+                                </div>
+                                {/* Mobile Number */}
+                                <div className="mb-2 relative">
+                                    <label htmlFor="phoneNumber" className="block text-sm font-medium text-[#02347D] mb-1">
+                                        Mobile Number
+                                    </label>
+                                    <div className='relative'>
+                                        <span className="absolute left-3.5 top-1/2 transform -translate-y-1/2">
+                                            <div className='bg-gray-400 rounded-full p-1 w-5 h-5 flex items-center justify-center'>
+                                                <CallTwoToneIcon className='text-gray-200 w-4 h-4' />
+                                            </div>
+                                        </span>
+                                        <input
+                                            disabled={mobileVerified}
+                                            id="phoneNumber"
+                                            name="phoneNumber"
+                                            type="text"
+                                            className="w-full p-2 pl-10 border border-gray-300 rounded-lg"
+                                            placeholder="Enter your mobile number"
+                                            value={formikPersonal.values.phoneNumber}
+                                            onChange={(e) => {
+                                                let value = e.target.value.replace(/^	1|^0/, ''); // Remove +91 or leading 0
+                                                formikPersonal.setFieldValue("phoneNumber", value);
+                                            }}
+                                        />
+                                    </div>
+                                    {formikPersonal.touched.phoneNumber && formikPersonal.errors.phoneNumber && (
+                                        <p className="text-sm text-red-500 mt-1">{formikPersonal.errors.phoneNumber}</p>
+                                    )}
+
+                                </div>
+                                {/* Service you want (select) */}
+                                <div className="mb-2 relative">
+                                    <label htmlFor="country" className="block text-sm font-medium text-[#02347D] mb-1">
+                                        Service you want
+                                    </label>
+                                    <div className='relative'>
+                                        <span className="absolute left-3 top-1/2 transform -translate-y-1/2 pointer-events-none">
+                                            <Image src={ServiceIcon} alt='advisor-icon' height={18} width={18} />
+                                        </span>
+                                        <select
+                                            id="country"
+                                            name="country"
+                                            className={`w-full p-2 pl-10 border border-gray-300 rounded-lg h-11 ${!formikPersonal.values.service ? 'text-gray-400' : 'text-black'}`}
+                                            value={formikPersonal.values.service || ""}
+                                            onChange={formikPersonal.handleChange}
+                                            onBlur={formikPersonal.handleBlur}
+                                        >
+                                            <option value="" disabled className="text-gray-400">Select a service</option>
+                                            <option value="Abroad Education Loan" className="text-black">Abroad Education Loan</option>
+                                            <option value="Domestic Education Loan" className="text-black">Domestic Education Loan</option>
+                                            <option value="Forex Card" className="text-black">Forex Card</option>
+                                            <option value="Travel Insurance" className="text-black">Travel Insurance</option>
+                                            <option value="Sim Card" className="text-black">Sim Card</option>
+                                            <option value="Credit Card" className="text-black">Credit Card</option>
+                                            <option value="Health Insurance" className="text-black">Health Insurance</option>
+                                            <option value="Refinancing" className="text-black">Refinancing</option>
+                                            <option value="GIC" className="text-black">GIC</option>
+                                            <option value="Block Account" className="text-black">Block Account</option>
+                                            <option value="Bank Account" className="text-black">Bank Account</option>
+                                        </select>
+                                    </div>
+                                    {formikPersonal.errors.service && (
+                                        <p className="text-sm text-red-500 mt-1">{formikPersonal.errors.service}</p>
+                                    )}
+                                </div>
+                                <div className="w-full flex flex-col gap-9">
+                                    <div className='md:text-xs text-[10px]'>
+                                        By continuing, I have read Epicred’s{' '}
+                                        <a href="/terms-&-conditions" target="_blank" className="hover:underline text-blue-600 cursor-pointer">
+                                            Terms and Conditions
+                                        </a>{' '}
+                                        and{' '}
+                                        <a href="/privacy-policy" target="_blank" className="hover:underline text-blue-600 cursor-pointer">
+                                            Privacy Policy
+                                        </a>.
+                                    </div>
+                                    <button
+                                        type="submit"
+                                        className={`font-bold  text-white py-2 rounded-lg bg-custom-effect w-full`}
+                                    >
+                                        Submit Now
+                                    </button>
+                                </div>
+                            </div>)
+                            :
+                            (<div className='p-4 sm:p-6 w-full flex flex-col gap-6 lg:max-w-[480px] md:bg-white md:shadow-[0px_16px_32px_0px_rgba(68,121,206,0.16)]  md:rounded-xl' >
+                                <div className='absolute right-2 top-2 border rounded-lg' onClick={() => handleClose(false)}>
                                     <CloseIcon className='text-black cursor-pointer hover:scale-125' />
                                 </div>
-                                <div className='lg:px-8 px-4 pt-6 lg:pt-0 flex flex-col gap-4 text-start max-w-[600px] mt-2'>
-                                    <div className='text-[#02347D] text-base md:text-xl font-semibold'>Start Your Education Journey With EpiCred Counselling</div>
-                                    <p className='text-xs md:text-sm text-justify'>At EpiCred, we bring together everything you need to start your higher education journey. From funding your course to finding the right documents, travel help, or even setting up your first bank account, we know how overwhelming it can feel. We’ve done the homework, so you don’t have to. Elevate your life with our one-stop experience.</p>
-                                    <div className='flex flex-col gap-4'>
-                                        <div className='flex items-center gap-2'>
-                                            <CheckCircleIcon className='text-green-500' />
-                                            <p className='text-xs md:text-sm text-justify'>
-                                                We’ve done the homework, so you don’t have to. Elevate your life with our one-stop experience.
-                                            </p>
-                                        </div>
-                                        <div className='flex items-center gap-2'>
-                                            <CheckCircleIcon className='text-green-500' />
-                                            <p className='text-xs md:text-sm text-justify'>
-                                                Wondering how to pay for tuition, housing, or your next flight? We've got your back—every rupee, dollar, or euro of it.
-                                            </p>
-                                        </div>
-                                        <div className='flex items-center gap-2'>
-                                            <CheckCircleIcon className='text-green-500' />
-                                            <p className='text-xs md:text-sm text-justify'>
-                                                Lost in visa rules, account setups, or what insurance to pick? We guide you step-by-step, with nothing left unexplained.
-                                            </p>
-                                        </div>
+                                <div className='flex flex-col gap-2'>
+                                    <p className='text-base md:text-2xl text-[#525252]'>Verify your mobile number</p>
+                                    <div className='text-xs md:text-sm'>
+                                        Enter the OTP sent to <span className='text-[#4479CE]'>{formikPersonal.values.phoneNumber}</span>
                                     </div>
-                                    <Image src={CounsellingImage} alt='counselling-image' className='w-full h-full object-cover hidden lg:block' />
                                 </div>
-                                {!mobileVerified ?
-                                    (<div className="md:bg-white p-6 md:px-9 px-4 md:rounded-xl w-full lg:max-w-[480px] md:scale-95 flex flex-col gap-4 md:shadow-[0px_16px_32px_0px_rgba(68,121,206,0.16)]">
-                                        <div className="text-2xl hidden lg:block font-bold mb-4 text-[#02347D]">Book a free counseling session</div>
-                                        {/* Full Name */}
-                                        <div className="mb-2 relative">
-                                            <label htmlFor="name" className="block text-sm font-medium text-[#02347D] mb-1">
-                                                Full Name
-                                            </label>
-                                            <div className='relative'>
-                                                <span className="absolute left-3 top-1/2 transform -translate-y-1/2">
-                                                    <AccountCircleIcon className="text-gray-400" />
-                                                </span>
-                                                <input
-                                                    id="name"
-                                                    name="name"
-                                                    type="text"
-                                                    className="w-full p-2 pl-10 border border-gray-300 rounded-lg"
-                                                    placeholder="Enter your full name"
-                                                    value={formikPersonal.values.name}
-                                                    onChange={formikPersonal.handleChange}
-                                                />
-                                            </div>
-                                            {formikPersonal.touched.name && formikPersonal.errors.name && (
-                                                <p className="text-sm text-red-500 mt-1">{formikPersonal.errors.name}</p>
-                                            )}
-                                        </div>
-                                        {/* Your Email */}
-                                        <div className="mb-2 relative">
-                                            <label htmlFor="email" className="block text-sm font-medium text-[#02347D] mb-1">
-                                                Your Email
-                                            </label>
-                                            <div className='relative'>
-                                                <span className="absolute left-3.5 top-1/2 transform -translate-y-1/2">
-                                                    <div className='bg-gray-400 rounded-full p-1 w-5 h-5 flex items-center justify-center'>
-                                                        <EmailOutlinedIcon className='text-gray-200 w-4 h-4' />
-                                                    </div>
-                                                </span>
-                                                <input
-                                                    id="email"
-                                                    name="email"
-                                                    type="email"
-                                                    className="w-full p-2 pl-10 border border-gray-300 rounded-lg"
-                                                    placeholder="Enter your email"
-                                                    value={formikPersonal.values.email}
-                                                    onChange={formikPersonal.handleChange}
-                                                />
-                                            </div>
-                                            {formikPersonal.touched.email && formikPersonal.errors.email && (
-                                                <p className="text-sm text-red-500 mt-1">{formikPersonal.errors.email}</p>
-                                            )}
-                                        </div>
-                                        {/* Mobile Number */}
-                                        <div className="mb-2 relative">
-                                            <label htmlFor="phoneNumber" className="block text-sm font-medium text-[#02347D] mb-1">
-                                                Mobile Number
-                                            </label>
-                                            <div className='relative'>
-                                                <span className="absolute left-3.5 top-1/2 transform -translate-y-1/2">
-                                                    <div className='bg-gray-400 rounded-full p-1 w-5 h-5 flex items-center justify-center'>
-                                                        <CallTwoToneIcon className='text-gray-200 w-4 h-4' />
-                                                    </div>
-                                                </span>
-                                                <input
-                                                    disabled={mobileVerified}
-                                                    id="phoneNumber"
-                                                    name="phoneNumber"
-                                                    type="text"
-                                                    className="w-full p-2 pl-10 border border-gray-300 rounded-lg"
-                                                    placeholder="Enter your mobile number"
-                                                    value={formikPersonal.values.phoneNumber}
-                                                    onChange={(e) => {
-                                                        let value = e.target.value.replace(/^	1|^0/, ''); // Remove +91 or leading 0
-                                                        formikPersonal.setFieldValue("phoneNumber", value);
-                                                    }}
-                                                />
-                                            </div>
-                                            {formikPersonal.touched.phoneNumber && formikPersonal.errors.phoneNumber && (
-                                                <p className="text-sm text-red-500 mt-1">{formikPersonal.errors.phoneNumber}</p>
-                                            )}
-
-                                        </div>
-                                        {/* Service you want (select) */}
-                                        <div className="mb-2 relative">
-                                            <label htmlFor="country" className="block text-sm font-medium text-[#02347D] mb-1">
-                                                Service you want
-                                            </label>
-                                            <div className='relative'>
-                                                <span className="absolute left-3 top-1/2 transform -translate-y-1/2 pointer-events-none">
-                                                    <Image src={ServiceIcon} alt='advisor-icon' height={18} width={18} />
-                                                </span>
-                                                <select
-                                                    id="country"
-                                                    name="country"
-                                                    className={`w-full p-2 pl-10 border border-gray-300 rounded-lg h-11 ${!formikPersonal.values.service ? 'text-gray-400' : 'text-black'}`}
-                                                    value={formikPersonal.values.service || ""}
-                                                    onChange={formikPersonal.handleChange}
-                                                    onBlur={formikPersonal.handleBlur}
-                                                >
-                                                    <option value="" disabled className="text-gray-400">Select a service</option>
-                                                    <option value="Abroad Education Loan" className="text-black">Abroad Education Loan</option>
-                                                    <option value="Domestic Education Loan" className="text-black">Domestic Education Loan</option>
-                                                    <option value="Forex Card" className="text-black">Forex Card</option>
-                                                    <option value="Travel Insurance" className="text-black">Travel Insurance</option>
-                                                    <option value="Sim Card" className="text-black">Sim Card</option>
-                                                    <option value="Credit Card" className="text-black">Credit Card</option>
-                                                    <option value="Health Insurance" className="text-black">Health Insurance</option>
-                                                    <option value="Refinancing" className="text-black">Refinancing</option>
-                                                    <option value="GIC" className="text-black">GIC</option>
-                                                    <option value="Block Account" className="text-black">Block Account</option>
-                                                    <option value="Bank Account" className="text-black">Bank Account</option>
-                                                </select>
-                                            </div>
-                                            {formikPersonal.errors.service && (
-                                                <p className="text-sm text-red-500 mt-1">{formikPersonal.errors.service}</p>
-                                            )}
-                                        </div>
-                                        <div className="w-full flex flex-col gap-9">
-                                            <div className='md:text-xs text-[10px]'>
-                                                By continuing, I have read Epicred’s{' '}
-                                                <a href="/terms-&-conditions" target="_blank" className="hover:underline text-blue-600 cursor-pointer">
-                                                    Terms and Conditions
-                                                </a>{' '}
-                                                and{' '}
-                                                <a href="/privacy-policy" target="_blank" className="hover:underline text-blue-600 cursor-pointer">
-                                                    Privacy Policy
-                                                </a>.
-                                            </div>
-                                            <button
-                                                type="submit"
-                                                className={`font-bold  text-white py-2 rounded-lg bg-custom-effect w-full`}
-                                            >
-                                                Submit Now
-                                            </button>
-                                        </div>
-                                    </div>)
-                                    :
-                                    (<div className='p-4 sm:p-6 w-full flex flex-col gap-6 lg:max-w-[480px] md:bg-white md:shadow-[0px_16px_32px_0px_rgba(68,121,206,0.16)]  md:rounded-xl' >
-                                        <div className='absolute right-2 top-2 border rounded-lg' onClick={() => handleClose(false)}>
-                                            <CloseIcon className='text-black cursor-pointer hover:scale-125' />
-                                        </div>
-                                        <div className='flex flex-col gap-2'>
-                                            <p className='text-base md:text-2xl text-[#525252]'>Verify your mobile number</p>
-                                            <div className='text-xs md:text-sm'>
-                                                Enter the OTP sent to <span className='text-[#4479CE]'>{formikPersonal.values.phoneNumber}</span>
-                                            </div>
-                                        </div>
-                                        <div className='mx-auto'>
-                                            <OTP separator={<span>-</span>} value={otp} onChange={setOtp} length={4} />
-                                        </div>
-                                        <button
-                                            type="submit"
-                                            disabled={otp.length !== 4}
-                                            className={`font-bold text-white py-2 w-full rounded-lg ${otp.length !== 4 ? 'bg-slate-400' : 'bg-custom-effect'}`}
-                                        >
-                                            Verify
-                                        </button>
-                                        <div className='text-center text-xs md:text-sm'>
-                                            {otpTimer > 0 ? `Resend OTP in (${otpTimer} sec)` : <button className='underline text-blue-600' type='button' onClick={() => resendOtp(formikPersonal.values.phoneNumber)}>Resend OTP</button>}
-                                        </div>
-                                    </div>)
-                                }
-                            </div>
-                        </form>
-                    }
-                </>
-            )}
-        </div>
+                                <div className='mx-auto'>
+                                    <OTP separator={<span>-</span>} value={otp} onChange={setOtp} length={4} />
+                                </div>
+                                <button
+                                    type="submit"
+                                    disabled={otp.length !== 4}
+                                    className={`font-bold text-white py-2 w-full rounded-lg ${otp.length !== 4 ? 'bg-slate-400' : 'bg-custom-effect'}`}
+                                >
+                                    Verify
+                                </button>
+                                <div className='text-center text-xs md:text-sm'>
+                                    {otpTimer > 0 ? `Resend OTP in (${otpTimer} sec)` : <button className='underline text-blue-600' type='button' onClick={() => resendOtp(formikPersonal.values.phoneNumber)}>Resend OTP</button>}
+                                </div>
+                            </div>)
+                        }
+                    </div>
+                </form>
+            }
+        </div >
     );
 };
 

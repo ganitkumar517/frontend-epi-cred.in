@@ -1,3 +1,4 @@
+'use client'
 import React from 'react'
 import Nav from '@/components/common/Nav'
 import BankBanner from '@/components/common/BankBanner'
@@ -14,6 +15,7 @@ import RepaymentTerms from './RepaymentTerms'
 import CalculateEmi from './CalculateEmi'
 import EligibilityCriteria from './EligibilityCriteria'
 import EssentialTerms from './EssentialTerms'
+import IciciBankLenderForm from '@/components/common/forms/lenders/IciciBankLenderForm'
 
 
 const Page = () => {
@@ -70,6 +72,9 @@ const Page = () => {
                     <CalculateEmi />
                     <RepaymentTerms />
                     <HowToApply />
+                    <div id='form' className='pt-16'>
+                        <IciciBankLenderForm onClickName='apply now button' />
+                    </div>
                     <FaqPage />
                 </div>
 

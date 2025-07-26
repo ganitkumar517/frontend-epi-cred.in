@@ -40,14 +40,15 @@ const page = () => {
                     rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px]  h-[300px] hidden md:block"
                     rightImageSrc="/refer-earn/margin-money.png"
                     onButton1Click={() => router.push('/education-loan-eligibility-checker')}
+                    onButton2Click={() => null}
                 />
                 <div className='flex flex-col lg:gap-12 md:gap-6 gap-4 mt-12'>
                     <p className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4 '>When it comes to securing an education loan, one critical aspect to consider is the margin in the education loan. Margin money is the portion of the total education cost that the borrower contributes upfront. The lender covers the remaining amount. This component is crucial in determining the total cost of your education loan and the extent of the financial support you will need.</p>
                     <MarginMoney />
                     <Features />
-                    <ContactForm isShow={true} onClose={function (formSubmitted: boolean): void {
+                    {/* <ContactForm isShow={true} onClose={function (formSubmitted: boolean): void {
                         throw new Error('Function not implemented.')
-                    }} prize={"Margin Money in Education Loans"} leadBySource={''} country={''} onClickName={''} />
+                    }} prize={"Margin Money in Education Loans"} leadBySource={''} country={''} onClickName={''} /> */}
                     <Connection />
                     <ZeroPercent />
                     <Significance />
@@ -55,7 +56,7 @@ const page = () => {
                     <Misconception />
                     <DomesticAbroad />
                     <ChooseEpicred />
-                    <div className='mt-6'>
+                    <div id='form' className='pt-6'>
                         <MarginMoneyForm onClickName='apply now button' />
                     </div>
                     <FaqPage />

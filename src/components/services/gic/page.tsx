@@ -83,7 +83,7 @@ const page = () => {
                         absoluteImageWidth={400}
                         absoluteImageHeight={400}
                         onButton1Click={() => router.push('/education-loan-eligibility-checker')}
-                        onButton2Click={() => setIsDialogOpen(true)}
+                        onButton2Click={() => null}
                     />
 
                     <ClaimFormDialog
@@ -114,7 +114,9 @@ const page = () => {
                     <CountryCard />
                     <ReadyApply />
                     {/* <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="GIC (Canada)!" isLoading={isLoading} /> */}
-                    <GICServiceForm onClickName='apply now button' />
+                    <div id='form' className='pt-16'>
+                        <GICServiceForm onClickName='apply now button' />
+                    </div>
                     <FaqPage />
                 </div>
                 <Footer />

@@ -76,7 +76,7 @@ export default function page() {
                 <HowToApply />
                 <OurServices />
                 <CountryCard />
-                <div>
+                <div id='form' className='pt-16'>
                     <AuxiloLenderForm onClickName='submit button' />
                 </div>
                 <FaqPage />

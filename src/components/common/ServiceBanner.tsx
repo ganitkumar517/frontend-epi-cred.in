@@ -95,9 +95,13 @@ const ServiceBanner: React.FC<ServiceBannerProps> = ({
             <button onClick={onButton1Click} className="shin bg-white border-gradient xs:text-base text-sm p-2 w-[130px] xs:w-[160px] lg:w-[200px] rounded-lg font-bold hover:scale-105 transition-custom text-nowrap cursor-pointer">
               <div className="text-gradient">{button1Text}</div>
             </button>
-            <button onClick={onButton2Click} className="shin bg-custom-effect p-2 xs:text-base text-sm xs:w-[160px] w-[130px] lg:w-[200px] rounded-lg text-white font-bold hover:scale-105 transition-custom cursor-pointer">
-              {button2Text}
-            </button>
+            <a
+              href="#form"
+            >
+              <button onClick={onButton2Click} className="shin bg-custom-effect p-2 xs:text-base text-sm xs:w-[160px] w-[130px] lg:w-[200px] rounded-lg text-white font-bold hover:scale-105 transition-custom cursor-pointer">
+                {button2Text}
+              </button>
+            </a>
           </div>
         </div>
 

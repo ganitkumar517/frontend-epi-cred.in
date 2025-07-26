@@ -88,7 +88,7 @@ export default function page() {
                         absoluteImageWidth={500}
                         absoluteImageHeight={500}
                         onButton1Click={() => router.push('/education-loan-eligibility-checker')}
-                        onButton2Click={() => setIsDialogOpen(true)}
+                        onButton2Click={() => null}
                     />
                     <ClaimFormDialog
                         isShow={isDialogOpen}
@@ -117,7 +117,7 @@ export default function page() {
                     <OurServices />
                     <CountryCard />
                     {/* <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Refinancing (Balance Transfer)!" isLoading={isLoading} /> */}
-                    <div className='mt-16'>
+                    <div id='form' className='pt-16'>
                         <RefinanceServiceForm onClickName='apply now button' />
                     </div>
                     <FaqPage />

@@ -82,7 +82,7 @@ const page = () => {
                         onButton1Click={() => {
                             internationalSectionRef.current?.scrollIntoView({ behavior: 'smooth' });
                         }}
-                        onButton2Click={() => setIsDialogOpen(true)}
+                        onButton2Click={() => null}
                     />
 
                     <ClaimFormDialog
@@ -108,7 +108,7 @@ const page = () => {
                     <HealthInsureChoose />
 
                     <HealthService />
-                    <div className='mt-16'>
+                    <div id='form' className='pt-16'>
                         <HealthInsuranceServiceForm onClickName='apply now button' />
                     </div>
                     <FaqPage />

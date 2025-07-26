@@ -83,7 +83,7 @@ const page = () => {
 
         <RepaymentTerms />
         <ApplyEpicred />
-        <div>
+        <div id='form' className='pt-12'>
           <AvanseLenderForm onClickName='submit button' />
         </div>
         <FaqPage />

@@ -13,6 +13,7 @@ import Tips from './Tips'
 import FaqPage from './Faq'
 import Considerations from './Considerations'
 import ClaimFormDialog from "@/components/trending-page/ClaimFormDialog";
+import MoratoriumPeriodForm from '@/components/common/forms/loan-terms/MoratoriumPeriodForm'
 
 
 
@@ -45,6 +46,7 @@ const page = () => {
                     rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px]  h-[300px] hidden md:block"
                     rightImageSrc="/refer-earn/moratorium-period.png"
                     onButton1Click={() => router.push('/education-loan-eligibility-checker')}
+                    onButton2Click={() => null}
                 />
                 <div className='flex flex-col lg:gap-12 md:gap-6 gap-4 mt-12'>
                     <p className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4 '>If I told you, you could easily pursue your dream course from your dream university without worrying about paying back the loan till your college is completed. Yes, this can be possible, choosing a Moratorium period for an education loan. A moratorium period in an education loan is a grace period given by the lender (bank, NBFCs, or any other) where you don't have to start repaying your loan immediately. </p>
@@ -53,15 +55,16 @@ const page = () => {
                             <p className='md:text-sm text-xs font-light  max-w-full md:max-w-[600px] text-center md:text-left'>
                                 Need Help in Getting an Education Loan?
                             </p>
+                            <a href='#form'>
+                                <button className='bg-white text-black w-full text-xs md:text-sm md:w-auto py-2 px-10 rounded-lg'>
+                                    <p
+                                        className='font-bold text-center text-gradient '
 
-                            <button onClick={handleTalkToExpert} className='bg-white text-black w-full text-xs md:text-sm md:w-auto py-2 px-10 rounded-lg'>
-                                <p
-                                    className='font-bold text-center text-gradient '
-
-                                >
-                                    Apply Now
-                                </p>
-                            </button>
+                                    >
+                                        Apply Now
+                                    </p>
+                                </button>
+                            </a>
                             <ClaimFormDialog
                                 isShow={isDialogOpen}
                                 onClose={handleFormClose}
@@ -77,6 +80,9 @@ const page = () => {
                     <Importance />
                     <GracePeriod />
                     <Tips />
+                    <div id="form" className='pt-6'>
+                        <MoratoriumPeriodForm onClickName='apply now button' />
+                    </div>
                     <FaqPage />
                 </div>
 

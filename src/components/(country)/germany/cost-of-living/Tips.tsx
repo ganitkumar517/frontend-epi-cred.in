@@ -51,7 +51,7 @@ const Tips = () => {
                         ))}
                     </div>
                 </div>
-                <CTAButton description='Know the real cost of living in Germany! Use the EpiCred Cost of Living Tool to plan smart.' buttonText='Talk To Our Expert' onClick={() => { }} />
+                <CTAButton description='Know the real cost of living in Germany! Use the EpiCred Cost of Living Tool to plan smart.' buttonText='Talk To Our Expert' onClick={() => window.location.href = "#form"} />
             </div>
         </div>
     )

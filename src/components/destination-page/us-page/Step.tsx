@@ -53,15 +53,16 @@ export default function Step() {
                     <p className='md:text-sm text-xs font-light  max-w-full  md:max-w-[550px] w-full text-center md:text-left'>
                         Still feeling confused about everything? Not to worry! EpiCred is here to guide you through this financial journey.
                     </p>
+                    <a href='#form'>
+                        <button className='bg-white text-black w-full text-xs md:text-sm md:w-auto py-2 px-10 rounded-lg'>
+                            <p
+                                className='font-bold text-center text-gradient text-xs md:text-sm'
 
-                    <button onClick={handleTalkToExpert} className='bg-white text-black w-full text-xs md:text-sm md:w-auto py-2 px-10 rounded-lg'>
-                        <p
-                            className='font-bold text-center text-gradient text-xs md:text-sm'
-
-                        >
-                            Talk To Our Expert
-                        </p>
-                    </button>
+                            >
+                                Talk To Our Expert
+                            </p>
+                        </button>
+                    </a>
                 </div>
             </div>
             <ClaimFormDialog

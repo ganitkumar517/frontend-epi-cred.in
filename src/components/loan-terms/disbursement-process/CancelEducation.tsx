@@ -58,18 +58,19 @@ const CancelEducation = () => {
                         <p className='md:text-sm text-xs font-light  max-w-full md:max-w-[600px] text-center md:text-left'>
                             Looking for the best education loan options? Let us help you secure the right loan tailored to your study plans
                         </p>
+                        <a href='#form'>
+                            <button
 
-                        <button
-                            onClick={handleTalkToExpert}
-                            className='bg-white text-black w-full text-xs md:text-sm md:w-auto py-2 px-10 rounded-lg cursor-pointer hover:scale-105 transition-custom'
-                        >
-                            <p
-                                className='font-bold text-center text-gradient '
-
+                                className='bg-white text-black w-full text-xs md:text-sm md:w-auto py-2 px-10 rounded-lg cursor-pointer hover:scale-105 transition-custom'
                             >
-                                Talk To Our Expert
-                            </p>
-                        </button>
+                                <p
+                                    className='font-bold text-center text-gradient '
+
+                                >
+                                    Talk To Our Expert
+                                </p>
+                            </button>
+                        </a>
                     </div>
                 </div>
             </div>

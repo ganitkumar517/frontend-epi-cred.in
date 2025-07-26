@@ -15,6 +15,7 @@ import FaqPage from './Faq';
 import HealthInsureChoose from './HealthInsureChoose';
 import HealthService from './HealthService';
 import ExpenseInsurance from './ExpenseInsurance';
+import HealthInsuranceServiceForm from '@/components/common/forms/services/HealthInsuranceServiceForm';
 
 
 interface FormValues {
@@ -81,7 +82,7 @@ const page = () => {
                         onButton1Click={() => {
                             internationalSectionRef.current?.scrollIntoView({ behavior: 'smooth' });
                         }}
-                        onButton2Click={() => setIsDialogOpen(true)}
+                        onButton2Click={() => null}
                     />
 
                     <ClaimFormDialog
@@ -107,6 +108,9 @@ const page = () => {
                     <HealthInsureChoose />
 
                     <HealthService />
+                    <div id='form' className='pt-16'>
+                        <HealthInsuranceServiceForm onClickName='apply now button' />
+                    </div>
                     <FaqPage />
                     {/* <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Health Insurance!" isLoading={isLoading} /> */}
                 </div>

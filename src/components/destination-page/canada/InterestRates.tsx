@@ -314,11 +314,13 @@ const InterestRates = () => {
                 </TableContainer>
             </div>
             <div className='flex flex-col justify-center items-center'>
-                <button onClick={handleTalkToExpert}
-                    className="shin bg-custom-effect p-2 w-full lg:w-[600px] rounded-lg text-white md:text-base mxs:text-sm text-[10px] font-bold hover:scale-105 transition-custom"
-                >
-                    Get the Best Education  Loan for Studying in Canada
-                </button>
+                <a href='#form'>
+                    <button
+                        className="shin bg-custom-effect p-2 w-full lg:w-[600px] rounded-lg text-white md:text-base mxs:text-sm text-[10px] font-bold hover:scale-105 transition-custom"
+                    >
+                        Get the Best Education  Loan for Studying in Canada
+                    </button>
+                </a>
             </div>
             <ClaimFormDialog
                 isShow={isDialogOpen}

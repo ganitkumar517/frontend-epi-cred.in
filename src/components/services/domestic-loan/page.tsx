@@ -26,6 +26,7 @@ import CountryCard from '../abroad-loan/Country';
 import BankLenders from '@/components/ad-page/BankLenders';
 import OurServices from '../abroad-loan/OurServices';
 import FaqPage from './Faq';
+import DomesticEducationServiceForm from '@/components/common/forms/services/DomesticEducationLoanForm';
 
 interface FormValues {
   name: string;
@@ -118,7 +119,7 @@ const page = () => {
             absoluteImageWidth={700}
             absoluteImageHeight={500}
             onButton1Click={() => router.push('/education-loan-eligibility-checker')}
-            onButton2Click={() => setIsDialogOpen(true)}
+            onButton2Click={() => null}
             showStudentLoan={true}
           />
 
@@ -158,6 +159,9 @@ const page = () => {
           <CountryCard />
           <ReadyApply />
           {/* <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Domestic Education Loan!" isLoading={isLoading} /> */}
+          <div id='form' className='pt-16'>
+            <DomesticEducationServiceForm onClickName='apply now button' />
+          </div>
           <FaqPage />
         </div>
         <Footer />

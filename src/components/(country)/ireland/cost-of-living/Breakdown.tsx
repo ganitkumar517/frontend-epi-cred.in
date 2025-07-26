@@ -192,7 +192,7 @@ const BreakDown = () => {
                         </Table>
                     </TableContainer>
                 </div>
-                <CTAButton description='Know the real cost of living in Ireland! Use the EpiCred Cost of Living Tool to plan smart.' buttonText='Talk To Our Expert' onClick={() => { }} />
+                <CTAButton description='Know the real cost of living in Ireland! Use the EpiCred Cost of Living Tool to plan smart.' buttonText='Talk To Our Expert' onClick={() => window.location.href = "#form"} />
             </div>
             <h3 className='md:text-base lg:text-xl text-sm font-bold py-4 text-[#02347d]'> Lifestyle & Miscellaneous </h3>
             <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl md:p-6  p-3 '>

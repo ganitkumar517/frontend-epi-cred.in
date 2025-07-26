@@ -1,6 +1,6 @@
 'use client'
 import Banner from '@/components/common/Banner'
-import React, {useRef , useState } from 'react'
+import React, { useRef, useState } from 'react'
 import History from '../common/History'
 import WhatNeed from './WhatNeed'
 import OpenAccount from './OpenAccount'
@@ -24,11 +24,11 @@ interface FormValues {
 export default function page() {
     const [applyService, { isLoading }] = useApplyServicesMutation();
     const [isDialogOpen, setIsDialogOpen] = useState(false);
-          
+
     const handleFormClose = () => {
-            setIsDialogOpen(false);
-        };
-    
+        setIsDialogOpen(false);
+    };
+
     const internationalSectionRef = useRef<HTMLDivElement>(null);
 
     const handleSubmitToggle = (values: FormValues) => {
@@ -53,29 +53,29 @@ export default function page() {
     }
 
     return (
-        <div> 
+        <div>
             <Nav>
                 <div className='home-page'>
-                   <ServiceBanner
-                         title="UK Bank Account"
-                         listItems={[
-                           "Zero Balance Student Accounts",
-                           "No Monthly Fees ",
-                           "Explore Banks",
-                           "Apply now",
-                         ]}
-                         button1Text="Check Plans"
-                         button2Text="Apply Now"
-                         rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
-                          absoluteImageClassName="xl:w-[650px] xl:h-[350px] lg:w-[400px] lg:h-[300px] w-[200px] h-[150px] "
-                         rightImageSrc="/refer-earn/bank-account.png"
-                         absoluteImageSrc="/refer-earn/city.png"
-                         onButton1Click={() => {
+                    <ServiceBanner
+                        title="UK Bank Account"
+                        listItems={[
+                            "Zero Balance Student Accounts",
+                            "No Monthly Fees ",
+                            "Explore Banks",
+                            "Apply now",
+                        ]}
+                        button1Text="Check Plans"
+                        button2Text="Apply Now"
+                        rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
+                        absoluteImageClassName="xl:w-[650px] xl:h-[350px] lg:w-[400px] lg:h-[300px] w-[200px] h-[150px] "
+                        rightImageSrc="/refer-earn/bank-account.png"
+                        absoluteImageSrc="/refer-earn/city.png"
+                        onButton1Click={() => {
                             internationalSectionRef.current?.scrollIntoView({ behavior: 'smooth' });
-                         }}
-                         onButton2Click={() => setIsDialogOpen(true)}
+                        }}
+                        onButton2Click={() => setIsDialogOpen(true)}
                     />
-                           
+
                     <ClaimFormDialog
                         isShow={isDialogOpen}
                         onClose={handleFormClose}
@@ -86,13 +86,13 @@ export default function page() {
                         }
                     />
 
-                    <div  ref={internationalSectionRef} className='mt-12'>
-                    <History
-                        heading="Gateway to "
-                        highlight="Hassle-free banking"
-                        description1="Simplify Money Management During Your UK Journey"
-                        description2="A bank account in the UK is a safe place where you can store your money. It allows you to deposit money, withdraw cash, and manage your finances easily. There are different types of bank accounts, like current accounts for everyday transactions and savings accounts for saving money. With EpiCred, you can open a bank account while you are still in India. This way, you will be ready to use your money as soon as you arrive in the UK. "
-                    />
+                    <div ref={internationalSectionRef} className='mt-12'>
+                        <History
+                            heading="Gateway to "
+                            highlight="Hassle-free banking"
+                            description1="Simplify Money Management During Your UK Journey"
+                            description2="A bank account in the UK is a safe place where you can store your money. It allows you to deposit money, withdraw cash, and manage your finances easily. There are different types of bank accounts, like current accounts for everyday transactions and savings accounts for saving money. With EpiCred, you can open a bank account while you are still in India. This way, you will be ready to use your money as soon as you arrive in the UK. "
+                        />
                     </div>
                     <History
                         heading="Why Do You Need a "

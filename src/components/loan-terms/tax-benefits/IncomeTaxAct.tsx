@@ -26,11 +26,13 @@ const IncomeTaxAct = () => {
                 Whether you are a student or a parent who has borrowed a loan for your child's education, Section 80E provides a worthwhile education loan income tax relief that will decrease your taxable income.
             </p>
             <div className="flex flex-col justfiy-center items-center">
-                <button onClick={handleTalkToExpert}
-                    className="shin bg-custom-effect p-2 w-full lg:w-[600px] rounded-lg text-white font-bold hover:scale-105 transition-custom"
-                >
-                    Talk To Our Expert
-                </button>
+                <a href="#form">
+                    <button
+                        className="shin bg-custom-effect p-2 w-full lg:w-[600px] rounded-lg text-white font-bold hover:scale-105 transition-custom"
+                    >
+                        Talk To Our Expert
+                    </button>
+                </a>
             </div>
             <ClaimFormDialog
                 isShow={isDialogOpen}

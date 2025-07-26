@@ -18,6 +18,7 @@ import CountryCard from '@/components/services/abroad-loan/Country'
 import OurServices from '@/components/services/abroad-loan/OurServices'
 import MajorBenefits from './MajorBenefits'
 import HowToApply from './HowToApply'
+import LeapBankLenderForm from '@/components/common/forms/lenders/LeapBankLenderForm'
 
 
 const page = () => {
@@ -80,6 +81,9 @@ const page = () => {
         <HowToApply />
         <OurServices />
         <CountryCard />
+        <div id='form' className='pt-16'>
+          <LeapBankLenderForm onClickName='apply now button' />
+        </div>
         <FaqPage />
 
         <Footer />

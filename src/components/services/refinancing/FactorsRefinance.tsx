@@ -42,11 +42,13 @@ const FactorsRefinance = () => {
         ))}
         <p className='md:text-sm  text-xs font-light'>Do you want a stress-free transition from one study loan to a better loan? Talk to our experts at EpiCred today and let them handle everything. From researching a new lender to closure of your old loan our experts are there for you every step of the way.</p>
         <div className='flex flex-col justify-center items-center mt-10'>
-          <button
-            className="shin bg-custom-effect p-2 w-[160px] sm:w-[180px] rounded-lg text-white font-bold hover:scale-105 transition-custom"
-          >
-            Talk to our Expert
-          </button>
+          <a href='#form'>
+            <button
+              className="shin bg-custom-effect p-2 w-[160px] sm:w-[180px] rounded-lg text-white font-bold hover:scale-105 transition-custom"
+            >
+              Talk to our Expert
+            </button>
+          </a>
         </div>
       </div>
     </div>

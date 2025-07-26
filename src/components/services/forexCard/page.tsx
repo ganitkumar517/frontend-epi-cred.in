@@ -25,6 +25,7 @@ import BestForexCard from "./BestForexCard";
 import Review from "../common/Review";
 import FaqPage from "./Faq";
 import { WithContext, FAQPage } from 'schema-dts';
+import ForexCardServiceForm from "@/components/common/forms/services/ForexCardServiceForm";
 
 interface FormValues {
   name: string;
@@ -196,7 +197,7 @@ const page = () => {
             absoluteImageWidth={700}
             absoluteImageHeight={500}
             onButton1Click={() => router.push('/education-loan-eligibility-checker')}
-            onButton2Click={() => setIsDialogOpen(true)}
+            onButton2Click={() => null}
           />
           <ClaimFormDialog
             isShow={isDialogOpen}
@@ -231,6 +232,9 @@ const page = () => {
           <OurServices />
           <BankLenders />
           <CountryCard />
+          <div id="form" className="pt-16">
+            <ForexCardServiceForm onClickName="apply now button " />
+          </div>
           <FaqPage />
 
         </div>

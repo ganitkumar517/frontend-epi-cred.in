@@ -1,4 +1,5 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { get } from "http";
 
 const baseURl = process.env.NEXT_PUBLIC_BASE_URL;
 
@@ -13,6 +14,13 @@ export const servicesApi = createApi({
             query: (body) => ({
                 method: "post",
                 url: "/form/apply-services",
+                body,
+            }),
+        }),
+        applyUnverifiedServices: builder.mutation({
+            query: (body) => ({
+                method: "post",
+                url: "/form/unverified-service-form",
                 body,
             }),
         }),
@@ -37,8 +45,47 @@ export const servicesApi = createApi({
                 body,
             }),
         }),
-
+        applyLoanTerms: builder.mutation({
+            query: (body) => ({
+                method: "post",
+                url: "/form/create-loan-terms-contact-form",
+                body,
+            }),
+        }),
+        applyUnverifiedLoanTerms: builder.mutation({
+            query: (body) => ({
+                method: "post",
+                url: "/form/unverified-loan-terms-contact-form",
+                body,
+            }),
+        }),
+        editLoanTerms: builder.mutation({
+            query: (body) => ({
+                method: "put",
+                url: "/form/edit-loan-terms-contact-form",
+                body,
+            }),
+        }),
+        editUnverifiedLoanTerms: builder.mutation({
+            query: (body) => ({
+                method: "put",
+                url: "/form/edit-unverified-loan-terms-contact-form",
+                body,
+            }),
+        }),
+        getAllLoanTerms: builder.query({
+            query: () => ({
+                method: 'get',
+                url: '/get-all-loan-terms-contact-form'
+            })
+        }),
+        getAllUnverifiedLoanTerms: builder.query({
+            query: () => ({
+                method: 'get',
+                url: '/get-all-unverified-loan-terms-contact-form'
+            })
+        })
     }),
 });
 
-export const { useApplyServicesMutation, useAddBankDataMutation, useAddCountryDataMutation, useAddScholarshipMutation } = servicesApi;
+export const { useApplyServicesMutation, useAddBankDataMutation, useAddCountryDataMutation, useAddScholarshipMutation, useApplyUnverifiedServicesMutation, useApplyLoanTermsMutation, useApplyUnverifiedLoanTermsMutation, useEditLoanTermsMutation, useEditUnverifiedLoanTermsMutation, useGetAllLoanTermsQuery, useGetAllUnverifiedLoanTermsQuery } = servicesApi;

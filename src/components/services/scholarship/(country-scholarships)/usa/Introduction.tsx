@@ -12,7 +12,7 @@ export default function Introduction() {
                 <Description description='Even recent data says that in the last academic year, 30% of the international students in the US were Indians. But going for your higher studies in the US might burn a hole in your pocket because fees in these top institutions and living expenses are very high. ' />
                 <Description description='This is why Scholarships for Indian Students in the US can help decrease that burden. My aim in this blog is to make you aware of some of the best scholarships that you can apply to if you are planning to pursue your higher studies in the US. In the end, I will also provide some tips that will help you maximize your chances of getting a scholarship. ' />
             </div>
-            <CTAButton description='Unlock Global Education Opportunities' buttonText='Get Expert Scholarship Guidance for Free! ' onClick={() => { }} />
+            <CTAButton description='Unlock Global Education Opportunities' buttonText='Get Expert Scholarship Guidance for Free! ' onClick={() => window.location.href = "#form"} />
         </div>
     )
 }

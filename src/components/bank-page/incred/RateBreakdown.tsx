@@ -78,11 +78,13 @@ const RateBreakdown = () => {
           ))}
         </div>
         <p className='md:text-sm text-xs font-light text-justify py-3'>Need help getting an InCred Education Loan? Contact us today for expert guidance and a hassle-free loan process</p>
-        <button
-          className="shin bg-custom-effect p-2 w-full lg:w-[180px] rounded-lg text-white font-bold hover:scale-105 transition-custom mx-auto mt-4"
-        >
-          Talk To our Expert
-        </button>
+        <a href='#form' className='mx-auto'>
+          <button
+            className="shin bg-custom-effect p-2 w-full lg:w-[180px] rounded-lg text-white font-bold hover:scale-105 transition-custom mx-auto mt-4"
+          >
+            Talk To our Expert
+          </button>
+        </a>
       </div>
     </div>
   )

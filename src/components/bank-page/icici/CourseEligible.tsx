@@ -31,15 +31,16 @@ const CourseEligible = () => {
                         <p className='md:text-sm text-xs font-light  max-w-full md:max-w-[600px] text-center md:text-left'>
                             Verify whether you are eligible for an ICICI education loan today by talking to our experts.
                         </p>
+                        <a href='#form'>
+                            <button className='bg-white text-black w-full text-xs md:text-sm md:w-auto py-2 px-10 rounded-lg'>
+                                <p
+                                    className='font-bold text-center text-gradient '
 
-                        <button className='bg-white text-black w-full text-xs md:text-sm md:w-auto py-2 px-10 rounded-lg'>
-                            <p
-                                className='font-bold text-center text-gradient '
-
-                            >
-                                Talk To Our Expert
-                            </p>
-                        </button>
+                                >
+                                    Talk To Our Expert
+                                </p>
+                            </button>
+                        </a>
                     </div>
                 </div>
             </div>

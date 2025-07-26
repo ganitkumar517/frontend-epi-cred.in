@@ -22,6 +22,7 @@ import HowToCalculate from './HowToCalculate'
 import OurPartners from '../us-page/OurPartner'
 import HowToApply from './HowToApply'
 import FaqPage from './Faq'
+import CounsellingForm from '@/components/common/forms/counselling/CounsellingForm'
 
 
 
@@ -80,9 +81,9 @@ const page = () => {
                     <Types />
                     <Cost />
                     <ExpensesCovered />
-                    <ContactForm isShow={true} onClose={function (formSubmitted: boolean): void {
+                    {/* <ContactForm isShow={true} onClose={function (formSubmitted: boolean): void {
                         throw new Error('Function not implemented.')
-                    }} prize={"UK Education Loan"} leadBySource={''} country={''} onClickName={''} />
+                    }} prize={"UK Education Loan"} leadBySource={''} country={''} onClickName={''} /> */}
                     <TopBanks />
                     <LoanAmount />
                     <InterestRates />
@@ -97,10 +98,13 @@ const page = () => {
 
 You are not alone! Talk to one of our financial experts at EpiCred today to figure out the next step in your academic journey. Additionally, we are partnered with multiple lenders. Here is the list:'/>
                     <HowToApply />
+                    <div id='form' className='pt-16'>
+                        <CounsellingForm onClickName='apply now button' />
+                    </div>
                     <FaqPage />
-                    <ContactForm isShow={true} onClose={function (formSubmitted: boolean): void {
+                    {/* <ContactForm isShow={true} onClose={function (formSubmitted: boolean): void {
                         throw new Error('Function not implemented.')
-                    }} prize={"UK Education Loan"} leadBySource={''} country={''} onClickName={''} />
+                    }} prize={"UK Education Loan"} leadBySource={''} country={''} onClickName={''} /> */}
 
 
 

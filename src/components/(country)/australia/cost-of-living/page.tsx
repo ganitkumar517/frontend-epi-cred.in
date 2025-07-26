@@ -14,6 +14,7 @@ import FaqPage from './Faq'
 import ContactForm from '@/components/loan-terms/without-coapplicant/ContactForm'
 import HowEpiCred from '../../germany/cost-of-living/HowEpiCred'
 import Cost0fLivingBanner from '@/components/common/Cost0fLivingBanner'
+import CostOfLivingForm from '@/components/common/forms/tools/CostOfLivingForm'
 
 
 
@@ -50,12 +51,15 @@ const page = () => {
                     <HowEpiCred title="How EpiCred Helps You Fund Your "
                         gradient="Living Expenses in Australia" />
                     <div className='  lg:px-20 px-4 flex flex-col gap-6 '>
-                        <CTAButton description='Reach out now and take the first step to move to your dream destination to study in Australia.' buttonText='Book your slot now' onClick={() => { }} />
+                        <CTAButton description='Reach out now and take the first step to move to your dream destination to study in Australia.' buttonText='Book your slot now' onClick={() => window.location.href = "#form"} />
+                    </div>
+                    <div id='form' className='pt-12'>
+                        <CostOfLivingForm onClickName='book slow now button' countryName='Australia' />
                     </div>
                     <FaqPage />
-                    <ContactForm isShow={true} onClose={function (formSubmitted: boolean): void {
+                    {/* <ContactForm isShow={true} onClose={function (formSubmitted: boolean): void {
                         throw new Error('Function not implemented.')
-                    }} prize={"Cost of living Germany"} leadBySource={''} country={''} onClickName={''} />
+                    }} prize={"Cost of living Germany"} leadBySource={''} country={''} onClickName={''} /> */}
 
 
                 </div>

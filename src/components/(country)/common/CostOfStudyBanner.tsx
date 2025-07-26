@@ -109,12 +109,14 @@ const CostOfStudyBanner = ({
                         >
                             <div className="text-gradient">Check the Cost of Study</div>
                         </button>
-                        <button
-                            className="shin bg-custom-effect p-2  text-sm md:text-base w-full rounded-lg text-white font-bold hover:scale-105 transition-custom"
-                            onClick={handleApplyNow}
-                        >
-                            Apply for Study Loan
-                        </button>
+                        <a href='#form' className='w-full'>
+                            <button
+                                className="shin bg-custom-effect p-2  text-sm md:text-base w-full rounded-lg text-white font-bold hover:scale-105 transition-custom"
+                            // onClick={handleApplyNow}
+                            >
+                                Apply for Study Loan
+                            </button>
+                        </a>
                     </div>
                 </div>
             </div>

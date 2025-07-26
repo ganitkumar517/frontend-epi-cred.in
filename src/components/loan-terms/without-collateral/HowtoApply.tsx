@@ -46,11 +46,13 @@ export default function HowToApply() {
                 </div>
                 <p className="text-xs md:text-sm font-light">
                     Apply now with EpiCred to make your higher studies hassle-free and risk-free.                 </p>
-                <button onClick={handleTalkToExpert}
-                    className="shin bg-custom-effect p-2 w-[160px] sm:w-[180px] rounded-lg text-white font-bold hover:scale-105 transition-custom"
-                >
-                    Apply For Loan
-                </button>
+                <a href='#form'>
+                    <button
+                        className="shin bg-custom-effect p-2 w-[160px] sm:w-[180px] rounded-lg text-white font-bold hover:scale-105 transition-custom"
+                    >
+                        Apply For Loan
+                    </button>
+                </a>
             </div>
             <div className='flex items-end justify-end md:-mb-44 -mb-40'>
                 <Image src={ImpactImage} alt="Impact Number Image" />

@@ -16,7 +16,8 @@ const ExploreLoan = () => {
 
   const openDialog = (type: 'Domestic' | 'Abroad') => {
     setSelectedLoanType(type);
-    setIsDialogOpen(true);
+    window.location.href = "#form"
+    // setIsDialogOpen(true);
   };
 
   return (

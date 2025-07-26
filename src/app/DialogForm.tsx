@@ -1,8 +1,8 @@
 'use client'
+import CounsellingDialog from '@/components/common/forms/counselling/CounsellingDialog';
 import dynamic from 'next/dynamic';
 import { usePathname, useSearchParams } from 'next/navigation';
 import React, { useEffect, useState } from 'react'
-const ClaimFormDialog = dynamic(() => import("@/components/explore-more/ClaimFormDialog"));
 
 export default function DialogForm({ children }: { children: any }) {
     const [isDialogOpen, setDialogOpen] = useState(false);
@@ -52,7 +52,7 @@ export default function DialogForm({ children }: { children: any }) {
     return (
         <>
             {children}
-            <ClaimFormDialog isShow={isDialogOpen} onClose={handleFormClose} prize='Explore Best Loan Offers' onClickName='Pop Up Form' leadBySource={typeof window !== "undefined" ? window.location.href : "website other pages"} />
+            <CounsellingDialog isShow={isDialogOpen} onClose={handleFormClose} prize='Explore Best Loan Offers' onClickName='Pop Up Form' leadBySource={typeof window !== "undefined" ? window.location.href : "website other pages"} />
         </>
     )
 }

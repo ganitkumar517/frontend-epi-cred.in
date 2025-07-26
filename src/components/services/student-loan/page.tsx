@@ -22,6 +22,7 @@ import Footer from '@/components/common/Footer';
 import Nav from '@/components/common/Nav';
 import FaqPage from './Faq';
 import ApplyEducationLoan from './ApplyEducationLoan';
+import CounsellingForm from '@/components/common/forms/counselling/CounsellingForm';
 
 const page = () => {
   const router = useRouter();
@@ -135,7 +136,7 @@ const page = () => {
             absoluteImageWidth={400}
             absoluteImageHeight={400}
             onButton1Click={() => router.push('/education-loan-eligibility-checker')}
-            onButton2Click={() => setIsDialogOpen(true)}
+            onButton2Click={() => null}
           />
           <ClaimFormDialog
             isShow={isDialogOpen}
@@ -163,6 +164,9 @@ const page = () => {
           <CalculateEmi />
           <CountryCard />
           {/* <Review /> */}
+          <div id='form' className='pt-16'>
+            <CounsellingForm onClickName='apply now button' />
+          </div>
           <FaqPage />
           <Footer />
         </div>

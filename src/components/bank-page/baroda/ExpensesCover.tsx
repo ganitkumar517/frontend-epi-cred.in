@@ -39,15 +39,16 @@ const ExpenseCover = () => {
                     <p className='md:text-sm text-xs font-light  max-w-full md:max-w-[600px] text-center md:text-left'>
                         Need help getting a Bank of Baroda Education Loan? Contact us today for expert guidance and a hassle-free loan process.
                     </p>
+                    <a href='#form'>
+                        <button className='bg-white text-black w-full text-xs md:text-sm md:w-auto py-2 px-10 rounded-lg'>
+                            <p
+                                className='font-bold text-center text-gradient '
 
-                    <button className='bg-white text-black w-full text-xs md:text-sm md:w-auto py-2 px-10 rounded-lg'>
-                        <p
-                            className='font-bold text-center text-gradient '
-
-                        >
-                            Talk To Our Expert
-                        </p>
-                    </button>
+                            >
+                                Talk To Our Expert
+                            </p>
+                        </button>
+                    </a>
                 </div>
             </div>
 

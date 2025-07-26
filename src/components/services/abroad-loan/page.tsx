@@ -21,6 +21,7 @@ import CountryCard from './Country';
 import Advantage from './Advantage';
 import FaqPage from './Faq';
 import CustomIcon from '../../../../public/services/forex.png'
+import AbroadEducationServiceForm from '@/components/common/forms/services/AbroadEducationServiceForm';
 
 interface FormValues {
   name: string;
@@ -220,7 +221,7 @@ const Page = () => {
             rightImageSrc="/refer-earn/banner-pic.png"
             absoluteImageSrc="/refer-earn/airplane.png"
             onButton1Click={() => router.push('/education-loan-eligibility-checker')}
-            onButton2Click={() => setIsDialogOpen(true)}
+            onButton2Click={() => null}
             showStudentLoan={true}
           />
 
@@ -260,6 +261,9 @@ const Page = () => {
           <CountryCard />
           <ReadyApply />
           {/* <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Abroad Education Loan!" isLoading={isLoading} /> */}
+          <div id="form" className='pt-16 '>
+            <AbroadEducationServiceForm onClickName='apply now button' />
+          </div>
           <FaqPage />
         </div>
         <Footer />

@@ -11,7 +11,7 @@ export default function Introduction() {
                 <Description description='If you dream of studying in Germany, don’t let finances hold you back.   Germany offers a diverse range of scholarships for international students. This page will explore fully funded, partial, and tuition waiver scholarships, so get ready to start your career to pursue a course in Germany.' />
                 <Description description={`Let’s discuss the top scholarships available in Germany, along with application tips, eligibility criteria, and everything else you need to know.`} />
             </div>
-            <CTAButton description='Unlock Global Education Opportunities' buttonText='Get Expert Scholarship Guidance for Free!' onClick={() => { }} />
+            <CTAButton description='Unlock Global Education Opportunities' buttonText='Get Expert Scholarship Guidance for Free!' onClick={() => window.location.href = "#form"} />
         </div>
     )
 }

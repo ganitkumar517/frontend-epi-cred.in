@@ -110,12 +110,14 @@ const Cost0fLivingBanner: React.FC<Cost0fLivingBannerProps> = ({
                         >
                             <div className="text-gradient">Check Real Cost of Living</div>
                         </button>
-                        <button
-                            className="shin bg-custom-effect p-2  text-sm md:text-base  w-full rounded-lg text-white font-bold hover:scale-105 transition-custom"
-                            onClick={handleApplyNow}
-                        >
-                            Apply for Study Loan
-                        </button>
+                        <a href='#form' className='w-full'>
+                            <button
+                                className="shin bg-custom-effect p-2  text-sm md:text-base  w-full rounded-lg text-white font-bold hover:scale-105 transition-custom"
+                            // onClick={handleApplyNow}
+                            >
+                                Apply for Study Loan
+                            </button>
+                        </a>
                     </div>
                 </div>
             </div>

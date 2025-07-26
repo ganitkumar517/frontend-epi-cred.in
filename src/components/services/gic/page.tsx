@@ -24,6 +24,7 @@ import BankLenders from '@/components/ad-page/BankLenders';
 import CountryCard from '../abroad-loan/Country';
 import FaqPage from './Faq';
 import ReadyApply from '../common/ReadyApply';
+import GICServiceForm from '@/components/common/forms/services/GICServiceForm';
 
 interface FormValues {
     name: string;
@@ -82,7 +83,7 @@ const page = () => {
                         absoluteImageWidth={400}
                         absoluteImageHeight={400}
                         onButton1Click={() => router.push('/education-loan-eligibility-checker')}
-                        onButton2Click={() => setIsDialogOpen(true)}
+                        onButton2Click={() => null}
                     />
 
                     <ClaimFormDialog
@@ -113,7 +114,9 @@ const page = () => {
                     <CountryCard />
                     <ReadyApply />
                     {/* <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="GIC (Canada)!" isLoading={isLoading} /> */}
-
+                    <div id='form' className='pt-16'>
+                        <GICServiceForm onClickName='apply now button' />
+                    </div>
                     <FaqPage />
                 </div>
                 <Footer />

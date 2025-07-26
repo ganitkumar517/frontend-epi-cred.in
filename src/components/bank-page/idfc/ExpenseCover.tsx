@@ -76,15 +76,16 @@ const ExpenseCover = () => {
                     <p className='md:text-sm text-xs font-light  max-w-full md:max-w-[600px] text-center md:text-left'>
                         Confused about what you need to pay for yourself and what is covered by your education loan? Talk to our financial experts today and get your finances in order.
                     </p>
+                    <a href='#form'>
+                        <button className='bg-white text-black w-full text-xs md:text-sm md:w-auto py-2 px-10 rounded-lg'>
+                            <p
+                                className='font-bold text-center text-gradient '
 
-                    <button className='bg-white text-black w-full text-xs md:text-sm md:w-auto py-2 px-10 rounded-lg'>
-                        <p
-                            className='font-bold text-center text-gradient '
-
-                        >
-                            Talk To Our Expert
-                        </p>
-                    </button>
+                            >
+                                Talk To Our Expert
+                            </p>
+                        </button>
+                    </a>
                 </div>
             </div>
         </div>

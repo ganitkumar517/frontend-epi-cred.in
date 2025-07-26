@@ -30,6 +30,7 @@ import CardMobile3 from '../../../public/svgs/third-large-right.png'
 import CardMobile4 from '../../../public/svgs/four-large-right.png'
 import CardMobile5 from '../../../public/svgs/five-large-right.png'
 import ClaimFormDialog from '../explore-more/ClaimFormDialog';
+import CounsellingDialog from '../common/forms/counselling/CounsellingDialog';
 
 export default function HowItWorks() {
     // const containerRef = useRef(null);
@@ -200,13 +201,20 @@ export default function HowItWorks() {
         }
       `}</style>
             </div>
-            <ClaimFormDialog
+            <CounsellingDialog
                 isShow={isDialogOpen}
                 onClose={handleFormClose}
                 prize={selectedPrize}
                 leadBySource={typeof window !== "undefined" ? window.location.href : "fallback-url"}
                 onClickName={`HowItWorks - ${selectedPrize}`}
             />
+            {/* <ClaimFormDialog
+                isShow={isDialogOpen}
+                onClose={handleFormClose}
+                prize={selectedPrize}
+                leadBySource={typeof window !== "undefined" ? window.location.href : "fallback-url"}
+                onClickName={`HowItWorks - ${selectedPrize}`}
+            /> */}
         </div>
     );
 }

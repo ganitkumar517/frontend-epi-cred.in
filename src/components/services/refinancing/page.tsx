@@ -29,6 +29,7 @@ import CountryCard from '../abroad-loan/Country';
 import FaqPage from './Faq';
 import ProcesssRefinance from './ProcessRefinance';
 import FinancialService from '../student-loan/FinancialService';
+import RefinanceServiceForm from '@/components/common/forms/services/RefinanceServiceForm';
 
 interface FormValues {
     name: string;
@@ -87,7 +88,7 @@ export default function page() {
                         absoluteImageWidth={500}
                         absoluteImageHeight={500}
                         onButton1Click={() => router.push('/education-loan-eligibility-checker')}
-                        onButton2Click={() => setIsDialogOpen(true)}
+                        onButton2Click={() => null}
                     />
                     <ClaimFormDialog
                         isShow={isDialogOpen}
@@ -116,6 +117,9 @@ export default function page() {
                     <OurServices />
                     <CountryCard />
                     {/* <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Refinancing (Balance Transfer)!" isLoading={isLoading} /> */}
+                    <div id='form' className='pt-16'>
+                        <RefinanceServiceForm onClickName='apply now button' />
+                    </div>
                     <FaqPage />
                 </div>
                 <Footer />

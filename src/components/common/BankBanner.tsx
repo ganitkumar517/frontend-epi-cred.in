@@ -123,12 +123,14 @@ const BankBanner = ({
             >
               <div className="text-gradient">Check Eligibility</div>
             </button>
-            <button
-              className="shin bg-custom-effect p-2 xs:text-base text-sm xs:w-[160px] w-[140px] lg:w-[180px] rounded-lg text-white font-bold hover:scale-105 transition-custom"
-              onClick={handleApplyNow}
-            >
-              Apply Now
-            </button>
+            <a href='#form'>
+              <button
+                className="shin bg-custom-effect p-2 xs:text-base text-sm xs:w-[160px] w-[140px] lg:w-[180px] rounded-lg text-white font-bold hover:scale-105 transition-custom"
+              // onClick={handleApplyNow}
+              >
+                Apply Now
+              </button>
+            </a>
           </div>
         </div>
       </div>

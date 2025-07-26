@@ -1,3 +1,4 @@
+'use client'
 import React from 'react'
 import Nav from '@/components/common/Nav'
 import BankBanner from '@/components/common/BankBanner'
@@ -14,6 +15,7 @@ import KeyBenefits from './KeyBenefits'
 import EligibilityCriteria from './EligibilityCriteria'
 import CalculateEmi from './CalculateEmi'
 import EssentialDocuments from './EssentialDocuments'
+import IdfcBankLenderForm from '@/components/common/forms/lenders/IdfcBankLenderForm'
 
 
 
@@ -71,6 +73,9 @@ const Page = () => {
                     <CalculateEmi />
                     <RepaymentTerms />
                     <HowToApply />
+                    <div id='form' className='pt-16'>
+                        <IdfcBankLenderForm onClickName='apply now button' />
+                    </div>
                     <FaqPage />
                 </div>
 

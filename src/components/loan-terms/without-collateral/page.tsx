@@ -19,6 +19,7 @@ import HowToApply from './HowtoApply'
 import FaqPage from './Faq'
 import TopLenders from './TopLenders'
 import ClaimFormDialog from "@/components/trending-page/ClaimFormDialog";
+import LoanWithoutCollateralForm from '@/components/common/forms/loan-terms/LoanWithoutCollateralForm'
 
 
 
@@ -51,6 +52,7 @@ const page = () => {
                     rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px]  h-[300px] hidden md:block"
                     rightImageSrc="/refer-earn/without-collateral.png"
                     onButton1Click={() => router.push('/education-loan-eligibility-checker')}
+                    onButton2Click={() => null}
                 />
                 <div className='flex flex-col lg:gap-12 md:gap-6 gap-4 mt-12'>
                     <p className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4 '>Millions of students pursue higher courses each year, most of whom face financial problems like high budgets, loan disbursement, and education loans. Sometimes, an education loan is a bigger challenge than an admission. The loans for education do not require any assets or security are ideal for students seeking a hassle-free way to finance their studies.  For many students, collateralizing property or any asset for a loan isn't possible; that's where education loans without collateral come into the picture.</p>
@@ -59,15 +61,16 @@ const page = () => {
                             <p className='md:text-sm text-xs font-light  max-w-full md:max-w-[600px] text-center md:text-left'>
                                 Need Help in Getting an Education Loan?
                             </p>
+                            <a href='#form'>
+                                <button className='bg-white text-black w-full text-xs md:text-sm md:w-auto py-2 px-10 rounded-lg'>
+                                    <p
+                                        className='font-bold text-center text-gradient '
 
-                            <button onClick={handleTalkToExpert} className='bg-white text-black w-full text-xs md:text-sm md:w-auto py-2 px-10 rounded-lg'>
-                                <p
-                                    className='font-bold text-center text-gradient '
-
-                                >
-                                    Apply Now
-                                </p>
-                            </button>
+                                    >
+                                        Apply Now
+                                    </p>
+                                </button>
+                            </a>
                         </div>
                         <ClaimFormDialog
                             isShow={isDialogOpen}
@@ -89,6 +92,9 @@ const page = () => {
                     <ProsCons />
                     <TipsImprove />
                     <HowToApply />
+                    <div id='form' className='pt-6'>
+                        <LoanWithoutCollateralForm onClickName='apply now button' />
+                    </div>
                     <FaqPage />
                 </div>
 

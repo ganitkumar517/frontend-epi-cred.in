@@ -22,6 +22,7 @@ import HowToCalculate from './HowToCalculate'
 import OurPartners from '../us-page/OurPartner'
 import HowToApply from './HowToApply'
 import FaqPage from './Faq'
+import CounsellingForm from '@/components/common/forms/counselling/CounsellingForm'
 
 
 
@@ -81,9 +82,9 @@ const page = () => {
                     <Types />
                     <Cost />
                     <ExpenseCovered />
-                    <ContactForm isShow={true} onClose={function (formSubmitted: boolean): void {
+                    {/* <ContactForm isShow={true} onClose={function (formSubmitted: boolean): void {
                         throw new Error('Function not implemented.')
-                    }} prize={"New Zealand Education Loan"} leadBySource={''} country={''} onClickName={''} />
+                    }} prize={"New Zealand Education Loan"} leadBySource={''} country={''} onClickName={''} /> */}
                     <TopBanks />
                     <LoanAmount />
                     <InterestRates />
@@ -100,11 +101,14 @@ But here what you can do:If you are really looking for the best education loan, 
 
 We make this complex process simple for you, guiding you through every step with care, and we do so without charging you a service fee. In addition, we have partnered with multiple lenders. Here is the list:'/>
                     <HowToApply />
+                    <div id='form' className='pt-16'>
+                        <CounsellingForm onClickName='apply now button' />
+                    </div>
                     <FaqPage />
-                    <ContactForm isShow={true} onClose={function (formSubmitted: boolean): void {
+                    {/* <ContactForm isShow={true} onClose={function (formSubmitted: boolean): void {
                         throw new Error('Function not implemented.')
                     }} prize={"New Zealand Education Loan"} leadBySource={''} country={''} onClickName={''} />
-
+ */}
 
                 </div>
 

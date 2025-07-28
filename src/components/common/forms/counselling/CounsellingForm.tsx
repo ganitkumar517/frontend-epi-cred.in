@@ -97,90 +97,90 @@ const CounsellingForm = ({
         onSubmit: async (values, { resetForm }) => {
 
 
-            setOtpLoading(true);
-            if (!mobileVerified) {
+            // setOtpLoading(true);
+            // if (!mobileVerified) {
 
-                await unverifiedContactForm({
+            //     await unverifiedContactForm({
+            //         name: values.name,
+            //         number: `${values.countryCode}-${values.phoneNumber}`,
+            //         email: values.email,
+            //         service: values.service,
+            //         leadBySource: values.leadBySource,
+            //         onClickName
+            //     })
+
+            //     sendOtp(values.phoneNumber)
+
+            // } else {
+            //     const options = {
+            //         method: 'POST',
+            //         headers: {
+            //             clientId: 'QUY9MNQMOF4SFSU85ZGX84A170ZO17TQ',
+            //             clientSecret: 'f5p05lr9gv32m000oyxsmke7j3024lkd',
+            //             'Content-Type': 'application/json'
+            //         },
+            //         body: `{"requestId":"${otpUniqueId}","otp":"${otp}"}` // Ensure otp is a string
+            //     };
+
+            //     fetch('https://auth.otpless.app/auth/v1/verify/otp', options)
+            //         .then(async (response) => {
+            //             if (!response.ok) {
+            //                 throw new Error('Network response was not ok');
+            //             }
+            //             console.log(response);
+            //             setOtpLoading(false);
+            try {
+                await contactForm({
                     name: values.name,
                     number: `${values.countryCode}-${values.phoneNumber}`,
                     email: values.email,
                     service: values.service,
                     leadBySource: values.leadBySource,
                     onClickName
-                })
-
-                sendOtp(values.phoneNumber)
-
-            } else {
-                const options = {
-                    method: 'POST',
-                    headers: {
-                        clientId: 'QUY9MNQMOF4SFSU85ZGX84A170ZO17TQ',
-                        clientSecret: 'f5p05lr9gv32m000oyxsmke7j3024lkd',
-                        'Content-Type': 'application/json'
-                    },
-                    body: `{"requestId":"${otpUniqueId}","otp":"${otp}"}` // Ensure otp is a string
-                };
-
-                fetch('https://auth.otpless.app/auth/v1/verify/otp', options)
-                    .then(async (response) => {
-                        if (!response.ok) {
-                            throw new Error('Network response was not ok');
-                        }
-                        console.log(response);
-                        setOtpLoading(false);
-                        try {
-                            await contactForm({
-                                name: values.name,
-                                number: `${values.countryCode}-${values.phoneNumber}`,
-                                email: values.email,
-                                service: values.service,
-                                leadBySource: values.leadBySource,
-                                onClickName
-                            }).unwrap();
-                            localStorage.setItem("leadForm", JSON.stringify({
-                                name: values.name,
-                                number: `${values.countryCode}-${values.phoneNumber}`,
-                                email: values.email,
-                                service: values.service,
-                                leadBySource: values.leadBySource,
-                                onClickName,
-                            }));
-                            toast.success("Submit successfully!", {
-                                style: { marginTop: "80px" },
-                            });
-                            handleClose(true);
-                            resetForm();
-                            window.open('/success', '_blank');
-                        } catch (error: any) {
-                            if (error?.status === 409) {
-                                localStorage.setItem("leadForm", JSON.stringify({
-                                    name: values.name,
-                                    number: `${values.countryCode}-${values.phoneNumber}`,
-                                    email: values.email,
-                                    service: values.service,
-                                    leadBySource: values.leadBySource,
-                                    onClickName
-                                }));
-                                router.push("/success");
-                            } else {
-                                toast.error("Failed to submit the form.", {
-                                    style: { marginTop: "80px" },
-                                });
-                            }
-                        }
-                    })
-                    .catch(err => {
-                        console.error(err);
-                        setOtpLoading(false);
-                        toast.error('OTP Verify Failed!', {
-                            style: {
-                                marginTop: "80px",
-                            },
-                        });
+                }).unwrap();
+                localStorage.setItem("leadForm", JSON.stringify({
+                    name: values.name,
+                    number: `${values.countryCode}-${values.phoneNumber}`,
+                    email: values.email,
+                    service: values.service,
+                    leadBySource: values.leadBySource,
+                    onClickName,
+                }));
+                toast.success("Submit successfully!", {
+                    style: { marginTop: "80px" },
+                });
+                handleClose(true);
+                resetForm();
+                window.open('/success', '_blank');
+            } catch (error: any) {
+                if (error?.status === 409) {
+                    localStorage.setItem("leadForm", JSON.stringify({
+                        name: values.name,
+                        number: `${values.countryCode}-${values.phoneNumber}`,
+                        email: values.email,
+                        service: values.service,
+                        leadBySource: values.leadBySource,
+                        onClickName
+                    }));
+                    router.push("/success");
+                } else {
+                    toast.error("Failed to submit the form.", {
+                        style: { marginTop: "80px" },
                     });
-
+                }
             }
+            // })
+            // .catch(err => {
+            //     console.error(err);
+            //     setOtpLoading(false);
+            //     toast.error('OTP Verify Failed!', {
+            //         style: {
+            //             marginTop: "80px",
+            //         },
+            //     });
+            // });
+
+            // }
         },
     });
 
@@ -364,7 +364,7 @@ const CounsellingForm = ({
                                 </div>
                                 {/* Service you want (select) */}
                                 <div className="mb-2 relative">
-                                    <label htmlFor="country" className="block text-sm font-medium text-[#02347D] mb-1">
+                                    <label htmlFor="service" className="block text-sm font-medium text-[#02347D] mb-1">
                                         Service you want
                                     </label>
                                     <div className='relative'>
@@ -372,8 +372,8 @@ const CounsellingForm = ({
                                             <Image src={ServiceIcon} alt='advisor-icon' height={18} width={18} />
                                         </span>
                                         <select
-                                            id="country"
-                                            name="country"
+                                            id="service"
+                                            name="service"
                                             className={`w-full p-2 pl-10 border border-gray-300 rounded-lg h-11 ${!formikPersonal.values.service ? 'text-gray-400' : 'text-black'}`}
                                             value={formikPersonal.values.service || ""}
                                             onChange={formikPersonal.handleChange}

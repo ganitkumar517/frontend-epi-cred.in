@@ -17,6 +17,7 @@ import {
   useLazyGetAllUnverifiedAdsFormQuery,
   useLazyGetAllUnverifiedBankContactFormQuery,
   useLazyGetAllUnverifiedContactFormQuery,
+  useLazyGetAllServicesUnverifiedApplicationQuery,
 } from '@/store/api/homeApi';
 import React, { useEffect, useState } from 'react';
 import * as XLSX from 'xlsx';
@@ -48,6 +49,7 @@ import dayjs from 'dayjs';
 import isSameOrAfter from 'dayjs/plugin/isSameOrAfter';
 import isSameOrBefore from 'dayjs/plugin/isSameOrBefore';
 import toast from 'react-hot-toast';
+import { useEditLoanTermsMutation, useEditUnverifiedLoanTermsMutation, useLazyGetAllLoanTermsQuery, useLazyGetAllUnverifiedLoanTermsQuery } from '@/store/api/servicesApi';
 
 // Extend dayjs with the plugins
 dayjs.extend(isSameOrAfter);
@@ -55,7 +57,7 @@ dayjs.extend(isSameOrBefore);
 
 const formatPhoneNumber = (phone: string | number | undefined): string => {
   if (!phone) return '';
-  const cleaned = phone.toString().replace(/\D/g, '');
+  const cleaned = phone?.toString().replace(/\D/g, '');
   if (cleaned.length === 12 && cleaned.startsWith('91')) {
     return cleaned.slice(2);
   }
@@ -80,6 +82,10 @@ const formatColumnHeader = (header: string): string => {
 
 const Leads = () => {
   const [getAllServicesApplication, { isLoading: servicesLoading }] = useLazyGetAllServicesApplicationQuery();
+  const [getAllServicesUnverifiedApplication, { isLoading: servicesUnverifiedLoading }] = useLazyGetAllServicesUnverifiedApplicationQuery();
+  const [getAllLoanTerms, { isLoading: loanTermsLoading }] = useLazyGetAllLoanTermsQuery();
+  const [getAllUnverifiedLoanTerms, { isLoading: unverifiedLoanTermsLoading }] = useLazyGetAllUnverifiedLoanTermsQuery();
+
   const [getAllContactForm, { isLoading: contactFormLoading }] = useLazyGetAllContactFormQuery();
   const [getAllUnVerifiedContactForm, { isLoading: unverifiedContactFormLoading }] = useLazyGetAllUnverifiedContactFormQuery();
   const [getAllUnVerifiedAdsForm, { isLoading: unverifiedAdsFormLoading }] = useLazyGetAllUnverifiedAdsFormQuery();
@@ -122,8 +128,8 @@ const Leads = () => {
   const [editUnverifiedBankContactForm] = useEditUnverifiedBankContactFormMutation();
   const [editCheckLoanEligibilityForm] = useEditCheckLoanEligibilityFormMutation();
   const [editToolContactForm] = useEditToolContactFormMutation();
-
-
+  const [editLoanTerm] = useEditLoanTermsMutation();
+  const [editUnverifiedLoanTerm] = useEditUnverifiedLoanTermsMutation();
 
   const togglePopup = () => setIsOpen(!isOpen);
   const handleDialogOpen = (row: any) => {
@@ -154,14 +160,10 @@ const Leads = () => {
       try {
         const url = new URL(item.websiteUrl);
         const utmMedium = url.searchParams.get('utm_medium');
-
         if (utmMedium) {
           return { ...item, campaignURL: item.websiteUrl };
         }
-      } catch (e) {
-        // Invalid URL, skip processing
-      }
-
+      } catch (e) { }
       return { ...item };
     });
 
@@ -176,10 +178,8 @@ const Leads = () => {
     XLSX.writeFile(workbook, `${filename}.xlsx`);
   };
 
-
   const extractUtmMedium = (url: string): string => {
     if (!url || !url.includes('utm_medium=')) return 'N/A';
-
     try {
       const urlParams = new URLSearchParams(url.split('?')[1]);
       return urlParams.get('utm_medium') || 'N/A';
@@ -194,9 +194,10 @@ const Leads = () => {
     setSelectedCategory('All Leads');
 
     try {
-      // Fetch all data in parallel
+      // Fetch all data in parallel, including loan terms and unverified loan terms and unverified services
       const [
         servicesResponse,
+        unverifiedServicesResponse,
         contactFormResponse,
         unverifiedContactFormResponse,
         adsFormResponse,
@@ -205,9 +206,12 @@ const Leads = () => {
         unverifiedBankContactFormResponse,
         loanApplicationResponse,
         loanEligibilityResponse,
-        toolContactFormResponse
+        toolContactFormResponse,
+        loanTermsResponse,
+        unverifiedLoanTermsResponse
       ] = await Promise.all([
         getAllServicesApplication({}),
+        getAllServicesUnverifiedApplication({}),
         getAllContactForm({}),
         getAllUnVerifiedContactForm({}),
         getAllAdsForm({}),
@@ -216,13 +220,15 @@ const Leads = () => {
         getAllUnVerifiedBankContactForm({}),
         getAllLoanApplication({}),
         getAllLoanEligibility({}),
-        getAllToolContactForm({})
+        getAllToolContactForm({}),
+        getAllLoanTerms({}),
+        getAllUnverifiedLoanTerms({})
       ]);
 
       // Process all data and combine into a single array
       const allData: any[] = [];
 
-      // Process services data
+      // Process services data (verified)
       if (servicesResponse.data) {
         servicesResponse.data.forEach((item: any) => {
           allData.push({
@@ -235,9 +241,72 @@ const Leads = () => {
             status: item.status || '',
             buttonName: 'Services',
             subCategory: item.service || '',
-            websiteUrl: item.service || '',
+            websiteUrl: item.websiteUrl || '',
             onClickName: 'Fill this form to apply button',
             verified: 'Verified',
+            fullData: item
+          });
+        });
+      }
+
+      // Process services data (unverified)
+      if (unverifiedServicesResponse.data) {
+        unverifiedServicesResponse.data.forEach((item: any) => {
+          allData.push({
+            _id: item._id,
+            name: item.name || '',
+            email: item.email || '',
+            'Phone Number': formatPhoneNumber(item.number) || '',
+            campaignName: 'N/A',
+            createdAt: item.createdAt || '',
+            status: item.status || '',
+            buttonName: 'Services',
+            subCategory: item.service || '',
+            websiteUrl: item.websiteUrl || '',
+            onClickName: 'Fill this form to apply button',
+            verified: 'Unverified',
+            fullData: item
+          });
+        });
+      }
+
+      // Process loan terms data (verified)
+      if (loanTermsResponse.data) {
+        loanTermsResponse.data.forEach((item: any) => {
+          allData.push({
+            _id: item._id,
+            name: item.name || '',
+            email: item.email || '',
+            'Phone Number': formatPhoneNumber(item.number) || '',
+            campaignName: 'N/A',
+            createdAt: item.createdAt || '',
+            status: item.status || '',
+            buttonName: 'Loan Terms',
+            subCategory: item.loanType || '',
+            websiteUrl: item.websiteUrl || '',
+            onClickName: 'Loan Terms Form',
+            verified: 'Verified',
+            fullData: item
+          });
+        });
+      }
+
+      // Process loan terms data (unverified)
+      if (unverifiedLoanTermsResponse.data) {
+        unverifiedLoanTermsResponse.data.forEach((item: any) => {
+          allData.push({
+            _id: item._id,
+            name: item.name || '',
+            email: item.email || '',
+            'Phone Number': formatPhoneNumber(item.number) || '',
+            campaignName: 'N/A',
+            createdAt: item.createdAt || '',
+            status: item.status || '',
+            buttonName: 'Loan Terms',
+            subCategory: item.loanType || '',
+            websiteUrl: item.websiteUrl || '',
+            onClickName: 'Loan Terms Form',
+            verified: 'Unverified',
             fullData: item
           });
         });
@@ -255,8 +324,8 @@ const Leads = () => {
             createdAt: item.createdAt || '',
             status: item.status || '',
             websiteUrl: item.leadBySource || 'Home-page',
-            buttonName: (extractUtmMedium(item.leadBySource) == 'N/A' && !item.leadBySource.includes('education-loan')) ? 'Pop-up Form' : 'Ads Page',
-            subCategory: (extractUtmMedium(item.leadBySource) == 'N/A' && !item.leadBySource.includes('education-loan')) ? 'Pop-up Form' : 'A1 (Feb 2025)',
+            buttonName: (extractUtmMedium(item.leadBySource) == 'N/A' && !item.leadBySource?.includes('education-loan')) ? 'Pop-up Form' : 'Ads Page',
+            subCategory: (extractUtmMedium(item.leadBySource) == 'N/A' && !item.leadBySource?.includes('education-loan')) ? 'Pop-up Form' : 'A1 (Feb 2025)',
             verified: 'Verified',
             fullData: item
           });
@@ -275,8 +344,8 @@ const Leads = () => {
             createdAt: item.createdAt || '',
             status: item.status || '',
             websiteUrl: item.leadBySource || 'Home-page',
-            buttonName: (extractUtmMedium(item.leadBySource) == 'N/A' && !item.leadBySource.includes('education-loan')) ? 'Pop-up Form' : 'Ads Page',
-            subCategory: (extractUtmMedium(item.leadBySource) == 'N/A' && !item.leadBySource.includes('education-loan')) ? 'Pop-up Form' : 'A1 (Feb 2025)',
+            buttonName: (extractUtmMedium(item.leadBySource) == 'N/A' && !item.leadBySource?.includes('education-loan')) ? 'Pop-up Form' : 'Ads Page',
+            subCategory: (extractUtmMedium(item.leadBySource) == 'N/A' && !item.leadBySource?.includes('education-loan')) ? 'Pop-up Form' : 'A1 (Feb 2025)',
             verified: 'Unverified',
             fullData: item
           });
@@ -407,7 +476,6 @@ const Leads = () => {
       // Process tool contact form data
       if (toolContactFormResponse.data) {
         toolContactFormResponse.data.forEach((item: any) => {
-          console.log(item, 'this is tool')
           allData.push({
             _id: item._id,
             name: item.name || '',
@@ -417,8 +485,8 @@ const Leads = () => {
             createdAt: item.createdAt || '',
             status: item.status || '',
             buttonName: 'Tool Contact Form',
-            websiteUrl: item.leadBySource.split('/')[1] || '',
-            subCategory: item.leadBySource.split('/')[1] || '',
+            websiteUrl: item.leadBySource?.split('/')[1] || '',
+            subCategory: item.leadBySource?.split('/')[1] || '',
             onClickName: 'calculate button',
             verified: 'Verified',
             fullData: item
@@ -454,7 +522,6 @@ const Leads = () => {
   useEffect(() => {
     handleFetchAllData();
   }, []);
-
 
   const handleFieldChange = (id: string, field: string, value: any, row: any) => {
     // Create a deep copy of the row to avoid reference issues
@@ -507,6 +574,23 @@ const Leads = () => {
       }).catch((err: any) =>
         toast.error('Failed to update service form application', { style: { marginTop: "80px" } })
       );
+    } else if (row?.buttonName === 'Loan Terms') {
+      // Integrate edit loan terms API
+      if (row.verified === 'Verified') {
+        editLoanTerm({ formId: id, key: field, value }).then((res: any) => {
+          handleFetchAllData();
+          toast.success(res.data.message, { style: { marginTop: "80px" } });
+        }).catch((err: any) =>
+          toast.error('Failed to update loan terms', { style: { marginTop: "80px" } })
+        );
+      } else {
+        editUnverifiedLoanTerm({ formId: id, key: field, value }).then((res: any) => {
+          handleFetchAllData();
+          toast.success(res.data.message, { style: { marginTop: "80px" } });
+        }).catch((err: any) =>
+          toast.error('Failed to update unverified loan terms', { style: { marginTop: "80px" } })
+        );
+      }
     } else if (row?.buttonName === 'Ads Page') {
       if (row.verified === 'Verified') {
         editContactForm({ formId: id, key: field, value }).then((res: any) => {
@@ -709,7 +793,6 @@ const Leads = () => {
             </select>
           </TableCell>
 
-
           {/* <TableCell>
             <div className='w-40 truncate' title={row.fullData?.lenders || row.fullData?.loanDetails?.lenders || 'N/A'}>
               {row.fullData?.lenders || row.fullData?.loanDetails?.lenders || 'N/A'}
@@ -744,7 +827,6 @@ const Leads = () => {
               {getWebsiteUrlIfHasUtm(row?.websiteUrl)}
             </div>
           </TableCell>
-
         </TableRow>
       ));
 
@@ -909,6 +991,19 @@ const Leads = () => {
                 <Grid item xs={6}>
                   <Typography variant="subtitle2" color="textSecondary">Service</Typography>
                   <Typography variant="body1">{fullData.service || 'N/A'}</Typography>
+                </Grid>
+              </>
+            )}
+
+            {buttonName === 'Loan Terms' && (
+              <>
+                <Grid item xs={6}>
+                  <Typography variant="subtitle2" color="textSecondary">Loan Type</Typography>
+                  <Typography variant="body1">{fullData.loanType || 'N/A'}</Typography>
+                </Grid>
+                <Grid item xs={6}>
+                  <Typography variant="subtitle2" color="textSecondary">Website URL</Typography>
+                  <Typography variant="body1">{fullData.websiteUrl || 'N/A'}</Typography>
                 </Grid>
               </>
             )}
@@ -1082,6 +1177,7 @@ const Leads = () => {
                     >
                       <option value="" >Select All</option>
                       <option value="Services">Services</option>
+                      <option value="Loan Terms">Loan Terms</option>
                       <option value="Ads Page">Ads Page</option>
                       <option value="Loan Application Dashboard">Dashboard Leads</option>
                       <option value="Tool Contact Form">Tool Contact Form</option>

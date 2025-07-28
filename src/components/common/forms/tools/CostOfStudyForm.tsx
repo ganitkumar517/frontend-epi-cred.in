@@ -125,9 +125,42 @@ const CostOfStudyForm = ({
         },
         validationSchema: validationSchemaPersonal,
         onSubmit: async (values, { resetForm }) => {
-            setOtpLoading(true);
-            if (!mobileVerified) {
-                await unverifiedContactForm({
+            // setOtpLoading(true);
+            // if (!mobileVerified) {
+            //     await unverifiedContactForm({
+            //         name: values.name,
+            //         number: `${values.countryCode}-${values.phoneNumber}`,
+            //         email: values.email,
+            //         targetCountry: values.country,
+            //         leadBySource: window.location.href,
+            //         onClickName,
+            //         loanAmount: values.amount,
+            //         admissionStatus: values.admissionStatus,
+            //         loanType: values.loanType,
+            //     })
+
+            //     sendOtp(values.phoneNumber)
+
+            // } else {
+            //     const options = {
+            //         method: 'POST',
+            //         headers: {
+            //             clientId: 'QUY9MNQMOF4SFSU85ZGX84A170ZO17TQ',
+            //             clientSecret: 'f5p05lr9gv32m000oyxsmke7j3024lkd',
+            //             'Content-Type': 'application/json'
+            //         },
+            //         body: `{"requestId":"${otpUniqueId}","otp":"${otp}"}` // Ensure otp is a string
+            //     };
+
+            //     fetch('https://auth.otpless.app/auth/v1/verify/otp', options)
+            //         .then(async (response) => {
+            //             if (!response.ok) {
+            //                 throw new Error('Network response was not ok');
+            //             }
+            //             console.log(response);
+            //             setOtpLoading(false);
+            try {
+                await contactForm({
                     name: values.name,
                     number: `${values.countryCode}-${values.phoneNumber}`,
                     email: values.email,
@@ -137,89 +170,56 @@ const CostOfStudyForm = ({
                     loanAmount: values.amount,
                     admissionStatus: values.admissionStatus,
                     loanType: values.loanType,
-                })
-
-                sendOtp(values.phoneNumber)
-
-            } else {
-                const options = {
-                    method: 'POST',
-                    headers: {
-                        clientId: 'QUY9MNQMOF4SFSU85ZGX84A170ZO17TQ',
-                        clientSecret: 'f5p05lr9gv32m000oyxsmke7j3024lkd',
-                        'Content-Type': 'application/json'
-                    },
-                    body: `{"requestId":"${otpUniqueId}","otp":"${otp}"}` // Ensure otp is a string
-                };
-
-                fetch('https://auth.otpless.app/auth/v1/verify/otp', options)
-                    .then(async (response) => {
-                        if (!response.ok) {
-                            throw new Error('Network response was not ok');
-                        }
-                        console.log(response);
-                        setOtpLoading(false);
-                        try {
-                            await contactForm({
-                                name: values.name,
-                                number: `${values.countryCode}-${values.phoneNumber}`,
-                                email: values.email,
-                                targetCountry: values.country,
-                                leadBySource: window.location.href,
-                                onClickName,
-                                loanAmount: values.amount,
-                                admissionStatus: values.admissionStatus,
-                                loanType: values.loanType,
-                            }).unwrap();
-                            localStorage.setItem("leadForm", JSON.stringify({
-                                name: values.name,
-                                number: `${values.countryCode}-${values.phoneNumber}`,
-                                email: values.email,
-                                targetCountry: values.country,
-                                leadBySource: window.location.href,
-                                onClickName,
-                                loanAmount: values.amount,
-                                admissionStatus: values.admissionStatus,
-                                loanType: values.loanType,
-                            }));
-                            toast.success("Submit successfully!", {
-                                style: { marginTop: "80px" },
-                            });
-                            handleClose(true);
-                            resetForm();
-                            window.open('/success', '_blank');
-                        } catch (error: any) {
-                            if (error?.status === 409) {
-                                localStorage.setItem("leadForm", JSON.stringify({
-                                    name: values.name,
-                                    number: `${values.countryCode}-${values.phoneNumber}`,
-                                    email: values.email,
-                                    targetCountry: values.country,
-                                    leadBySource: window.location.href,
-                                    onClickName,
-                                    loanAmount: values.amount,
-                                    admissionStatus: values.admissionStatus,
-                                    loanType: values.loanType,
-                                }));
-                                router.push("/success");
-                            } else {
-                                toast.error("Failed to submit the form.", {
-                                    style: { marginTop: "80px" },
-                                });
-                            }
-                        }
-                    })
-                    .catch(err => {
-                        console.error(err);
-                        setOtpLoading(false);
-                        toast.error('OTP Verify Failed!', {
-                            style: {
-                                marginTop: "80px",
-                            },
-                        });
+                }).unwrap();
+                localStorage.setItem("leadForm", JSON.stringify({
+                    name: values.name,
+                    number: `${values.countryCode}-${values.phoneNumber}`,
+                    email: values.email,
+                    targetCountry: values.country,
+                    leadBySource: window.location.href,
+                    onClickName,
+                    loanAmount: values.amount,
+                    admissionStatus: values.admissionStatus,
+                    loanType: values.loanType,
+                }));
+                toast.success("Submit successfully!", {
+                    style: { marginTop: "80px" },
+                });
+                handleClose(true);
+                resetForm();
+                window.open('/success', '_blank');
+            } catch (error: any) {
+                if (error?.status === 409) {
+                    localStorage.setItem("leadForm", JSON.stringify({
+                        name: values.name,
+                        number: `${values.countryCode}-${values.phoneNumber}`,
+                        email: values.email,
+                        targetCountry: values.country,
+                        leadBySource: window.location.href,
+                        onClickName,
+                        loanAmount: values.amount,
+                        admissionStatus: values.admissionStatus,
+                        loanType: values.loanType,
+                    }));
+                    router.push("/success");
+                } else {
+                    toast.error("Failed to submit the form.", {
+                        style: { marginTop: "80px" },
                     });
-
+                }
             }
+            //         })
+            //         .catch(err => {
+            //             console.error(err);
+            //             setOtpLoading(false);
+            //             toast.error('OTP Verify Failed!', {
+            //                 style: {
+            //                     marginTop: "80px",
+            //                 },
+            //             });
+            //         });
+
+            // }
         },
     });
 

@@ -125,10 +125,41 @@ const CounsellingDialog = ({
         onSubmit: async (values, { resetForm }) => {
 
 
-            setOtpLoading(true);
-            if (!mobileVerified) {
+            // setOtpLoading(true);
+            // if (!mobileVerified) {
 
-                await unverifiedContactForm({
+            //     await unverifiedContactForm({
+            //         name: values.name,
+            //         number: `${values.countryCode}-${values.phoneNumber}`,
+            //         email: values.email,
+            //         service: values.service,
+            //         leadBySource,
+            //         price: prize,
+            //         onClickName: values.onClickName
+            //     })
+
+            //     sendOtp(values.phoneNumber)
+
+            // } else {
+            //     const options = {
+            //         method: 'POST',
+            //         headers: {
+            //             clientId: 'QUY9MNQMOF4SFSU85ZGX84A170ZO17TQ',
+            //             clientSecret: 'f5p05lr9gv32m000oyxsmke7j3024lkd',
+            //             'Content-Type': 'application/json'
+            //         },
+            //         body: `{"requestId":"${otpUniqueId}","otp":"${otp}"}` // Ensure otp is a string
+            //     };
+
+            //     fetch('https://auth.otpless.app/auth/v1/verify/otp', options)
+            //         .then(async (response) => {
+            //             if (!response.ok) {
+            //                 throw new Error('Network response was not ok');
+            //             }
+            //             console.log(response);
+            //             setOtpLoading(false);
+            try {
+                await contactForm({
                     name: values.name,
                     number: `${values.countryCode}-${values.phoneNumber}`,
                     email: values.email,
@@ -136,83 +167,52 @@ const CounsellingDialog = ({
                     leadBySource,
                     price: prize,
                     onClickName: values.onClickName
-                })
-
-                sendOtp(values.phoneNumber)
-
-            } else {
-                const options = {
-                    method: 'POST',
-                    headers: {
-                        clientId: 'QUY9MNQMOF4SFSU85ZGX84A170ZO17TQ',
-                        clientSecret: 'f5p05lr9gv32m000oyxsmke7j3024lkd',
-                        'Content-Type': 'application/json'
-                    },
-                    body: `{"requestId":"${otpUniqueId}","otp":"${otp}"}` // Ensure otp is a string
-                };
-
-                fetch('https://auth.otpless.app/auth/v1/verify/otp', options)
-                    .then(async (response) => {
-                        if (!response.ok) {
-                            throw new Error('Network response was not ok');
-                        }
-                        console.log(response);
-                        setOtpLoading(false);
-                        try {
-                            await contactForm({
-                                name: values.name,
-                                number: `${values.countryCode}-${values.phoneNumber}`,
-                                email: values.email,
-                                service: values.service,
-                                leadBySource,
-                                price: prize,
-                                onClickName: values.onClickName
-                            }).unwrap();
-                            localStorage.setItem("leadForm", JSON.stringify({
-                                name: values.name,
-                                number: `${values.countryCode}-${values.phoneNumber}`,
-                                email: values.email,
-                                service: values.service,
-                                leadBySource,
-                                price: prize,
-                                onClickName: values.onClickName
-                            }));
-                            toast.success("Submit successfully!", {
-                                style: { marginTop: "80px" },
-                            });
-                            handleClose(true);
-                            resetForm();
-                            window.open('/success', '_blank');
-                        } catch (error: any) {
-                            if (error?.status === 409) {
-                                localStorage.setItem("leadForm", JSON.stringify({
-                                    name: values.name,
-                                    number: `${values.countryCode}-${values.phoneNumber}`,
-                                    email: values.email,
-                                    service: values.service,
-                                    leadBySource,
-                                    price: prize,
-                                    onClickName: values.onClickName
-                                }));
-                                router.push("/success");
-                            } else {
-                                toast.error("Failed to submit the form.", {
-                                    style: { marginTop: "80px" },
-                                });
-                            }
-                        }
-                    })
-                    .catch(err => {
-                        console.error(err);
-                        setOtpLoading(false);
-                        toast.error('OTP Verify Failed!', {
-                            style: {
-                                marginTop: "80px",
-                            },
-                        });
+                }).unwrap();
+                localStorage.setItem("leadForm", JSON.stringify({
+                    name: values.name,
+                    number: `${values.countryCode}-${values.phoneNumber}`,
+                    email: values.email,
+                    service: values.service,
+                    leadBySource,
+                    price: prize,
+                    onClickName: values.onClickName
+                }));
+                toast.success("Submit successfully!", {
+                    style: { marginTop: "80px" },
+                });
+                handleClose(true);
+                resetForm();
+                window.open('/success', '_blank');
+            } catch (error: any) {
+                if (error?.status === 409) {
+                    localStorage.setItem("leadForm", JSON.stringify({
+                        name: values.name,
+                        number: `${values.countryCode}-${values.phoneNumber}`,
+                        email: values.email,
+                        service: values.service,
+                        leadBySource,
+                        price: prize,
+                        onClickName: values.onClickName
+                    }));
+                    router.push("/success");
+                } else {
+                    toast.error("Failed to submit the form.", {
+                        style: { marginTop: "80px" },
                     });
-
+                }
             }
+            //         })
+            //         .catch(err => {
+            //             console.error(err);
+            //             setOtpLoading(false);
+            //             toast.error('OTP Verify Failed!', {
+            //                 style: {
+            //                     marginTop: "80px",
+            //                 },
+            //             });
+            //         });
+
+            // }
         },
     });
 

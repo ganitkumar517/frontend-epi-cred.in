@@ -76,16 +76,18 @@ export const servicesApi = createApi({
         getAllLoanTerms: builder.query({
             query: () => ({
                 method: 'get',
-                url: '/get-all-loan-terms-contact-form'
-            })
+                url: '/form/get-all-loan-terms-contact-form'
+            }),
+            transformResponse: (response: any) => response.data,
         }),
         getAllUnverifiedLoanTerms: builder.query({
             query: () => ({
                 method: 'get',
-                url: '/get-all-unverified-loan-terms-contact-form'
-            })
+                url: '/form/get-all-unverified-loan-terms-contact-form'
+            }),
+            transformResponse: (response: any) => response.data,
         })
     }),
 });
 
-export const { useApplyServicesMutation, useAddBankDataMutation, useAddCountryDataMutation, useAddScholarshipMutation, useApplyUnverifiedServicesMutation, useApplyLoanTermsMutation, useApplyUnverifiedLoanTermsMutation, useEditLoanTermsMutation, useEditUnverifiedLoanTermsMutation, useGetAllLoanTermsQuery, useGetAllUnverifiedLoanTermsQuery } = servicesApi;
+export const { useApplyServicesMutation, useAddBankDataMutation, useAddCountryDataMutation, useAddScholarshipMutation, useApplyUnverifiedServicesMutation, useApplyLoanTermsMutation, useApplyUnverifiedLoanTermsMutation, useEditLoanTermsMutation, useEditUnverifiedLoanTermsMutation, useGetAllLoanTermsQuery, useGetAllUnverifiedLoanTermsQuery, useLazyGetAllLoanTermsQuery, useLazyGetAllUnverifiedLoanTermsQuery } = servicesApi;

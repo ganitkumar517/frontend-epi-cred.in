@@ -108,6 +108,14 @@ export const homeApi = createApi({
       transformResponse: (response: any) => response.data,
       providesTags: ['services']
     }),
+    getAllServicesUnverifiedApplication: builder.query({
+      query: () => ({
+        method: "get",
+        url: "/form/get-all-unverified-services",
+      }),
+      transformResponse: (response: any) => response.data,
+      providesTags: ['services']
+    }),
     getAllContactForm: builder.query({
       query: () => ({
         method: "get",
@@ -240,6 +248,7 @@ export const {
   useLazyGetAllContactFormQuery,
   useLazyGetAllLoanApplicationQuery,
   useLazyGetAllServicesApplicationQuery,
+  useLazyGetAllServicesUnverifiedApplicationQuery,
   useGetAllJobsQuery,
   useSubmitApplicationMutation,
   useCreateCareerMutation,

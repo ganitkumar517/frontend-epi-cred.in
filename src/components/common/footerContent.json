@@ -6,7 +6,6 @@
   ],
   "services": [
     { "label": "Abroad Education Loan", "href": "/abroad-education-loan" },
-    { "label": "Scholarships", "href": "/scholarships" },
     { "label": "Domestic Education Loan", "href": "/domestic-education-loan" },
     { "label": "Credit Card", "href": "/credit-card" },
     { "label": "Forex Card", "href": "/forex-card" },
@@ -21,7 +20,9 @@
   "resources": [
     { "label": "Blog", "href": "/blog" },
     { "label": "Webinars", "href": "/webinars" },
-    { "label": "Offline Events", "href": "/offline-events" }
+    { "label": "Offline Events", "href": "/offline-events" },
+    { "label": "Scholarships", "href": "/scholarships" }
+
   ],
   "academicTools": [
     { "label": "GPA Calculator", "href": "/gpa-calculator" },

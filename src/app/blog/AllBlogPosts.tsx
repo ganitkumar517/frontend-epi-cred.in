@@ -28,11 +28,12 @@ type blog = {
     topic: any
     slug_url: string,
     updatedAt: any
+    overviewWriter: any
 
 }
 
 
-export default function AllBlogPosts({ selectedChips, setSelectedChips }: { selectedChips: ISelectedChips[], setSelectedChips: any }) {
+export default function AllBlogPosts({ selectedChips, setSelectedChips, title = "All blog posts" }: { selectedChips: ISelectedChips[], setSelectedChips: any, title: string }) {
     const { data: fetchedBlog, isLoading } = useGetAllBlogQuery(null);
     const [allBlogs, setAllBlogs] = useState<blog[]>(fetchedBlog?.data);
     const colors = [
@@ -83,7 +84,7 @@ export default function AllBlogPosts({ selectedChips, setSelectedChips }: { sele
     return (
         <div className='flex justify-center items-center px-4 md:px-6 lg:px-8'>
             <div className='w-full lg:w-[1216px] flex flex-col gap-6'>
-                <h2 className='text-2xl font-semibold text-[#1A1A1A]'>All blog posts</h2>
+                <h2 className='text-2xl font-semibold text-[#1A1A1A]'>{title}</h2>
                 {selectedChips.length > 0 && (
                     <div>
                         <h4 className='font-semibold text-[#1A1A1A] mb-2'>Filter</h4>
@@ -108,7 +109,16 @@ export default function AllBlogPosts({ selectedChips, setSelectedChips }: { sele
                     {paginatedBlogs?.map((blog: blog, index: number) => (
                         <div key={index} className="p-5 space-y-3 border rounded-lg lg:h-auto sm:h-[400px] md:h-[480px] lg:w-[384px] w-full cursor-pointer" onClick={() => router.push(`/blog/${blog.slug_url}`)}>
                             <Image src={blog.thumbnail_url} width={384} height={240} alt={blog.title} className='object-cover w-full lg:w-[384px]  h-[180px] md:h-[240px]' />
-                            <p className="text-sm font-semibold text-[#6941C6]">{blog.userName} • {formatDate(blog.updatedAt)}</p>
+                            <p className="text-sm font-semibold text-[#667085]">
+                                <a
+                                    className="text-[#4479CE] hover:underline"
+                                    href={`/writer-page/${blog.overviewWriter.slug}`}
+                                    onClick={e => { e.stopPropagation(); }}
+
+                                >
+                                    {blog?.overviewWriter?.name}
+                                </a> • {formatDate(blog.updatedAt)}
+                            </p>
                             <div className='flex justify-between items-center'>
                                 <h3 className="text-lg sm:text-xl md:text-2xl font-semibold text-[#3A3A3A]">{blog.title.split(' ').slice(0, 8).join(' ')}{blog.title.split(' ').length > 8 ? '...' : ''}</h3>
                                 <CallMadeIcon />

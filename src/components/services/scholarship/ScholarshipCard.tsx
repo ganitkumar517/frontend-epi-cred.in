@@ -205,7 +205,7 @@ const ScholarshipCard: React.FC<ScholarshipCardProps> = ({
                 className="rounded-2xl border border-[#E6E6E6] bg-[#F7FAFF] shadow-[0px_8px_32px_8px_rgba(0,0,0,0.08)] hover:shadow-[0px_8px_32px_8px_rgba(0,0,0,0.14)] transition duration-300 ease-in-out lg:mt-16 mt-8 p-4"
               >
                 <div className="flex justify-center items-center text-center mb-2">
-                  <a href={`/scholarships/${scholarship.title.toLowerCase().replace(/ /g, "-")}`} className="text-xl font-bold text-[#02347D] truncate overflow-hidden whitespace-nowrap w-[330px]">
+                  <a href={`/scholarships/${scholarship.title.toLowerCase().replace(/ /g, "-")}`} className="text-xl font-bold text-[#02347D] truncate overflow-hidden whitespace-nowrap w-[330px] hover:underline">
                     {scholarship.title}
                   </a>
                 </div>

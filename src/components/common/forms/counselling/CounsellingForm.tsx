@@ -279,7 +279,7 @@ const CounsellingForm = ({
                                     </p>
                                 </div>
                             </div>
-                            <Image src={CounsellingImage} alt='counselling-image' className='w-full h-full object-cover hidden lg:block' />
+                            <Image src={CounsellingImage} alt='Global Study Abroad Opportunities' className='w-full h-full object-cover hidden lg:block' />
                         </div>
                         {!mobileVerified ?
                             (<div className="md:bg-white p-6 md:px-9 px-4 md:rounded-xl w-full lg:max-w-[480px] md:scale-95 flex flex-col gap-4 md:shadow-[0px_16px_32px_0px_rgba(68,121,206,0.16)]">

@@ -150,10 +150,16 @@ const ScholarshipCard: React.FC<ScholarshipCardProps> = ({
     value: number
   ) => {
     setCurrentPage(value);
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
+    const filterDiv = document.getElementById('filter');
+    if (filterDiv) {
+      const y = filterDiv.getBoundingClientRect().top + window.pageYOffset - 80;
+      window.scrollTo({ top: y, behavior: "smooth" });
+    } else {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
+    }
   };
 
   // Helper to get flag info for a country

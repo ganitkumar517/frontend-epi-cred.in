@@ -22,7 +22,7 @@ import HowToCalculate from './HowToCalculate'
 import OurPartners from '../us-page/OurPartner'
 import HowToApply from './HowToApply'
 import FaqPage from './Faq'
-import CounsellingForm from '@/components/common/forms/counselling/CounsellingForm'
+import CountryForm from '@/components/common/forms/destination/CountryForm'
 
 
 
@@ -102,7 +102,7 @@ But here what you can do:If you are really looking for the best education loan, 
 We make this complex process simple for you, guiding you through every step with care, and we do so without charging you a service fee. In addition, we have partnered with multiple lenders. Here is the list:'/>
                     <HowToApply />
                     <div id='form' className='pt-16'>
-                        <CounsellingForm onClickName='apply now button' />
+                        <CountryForm onClickName='apply now button' countryName='New Zealand' />
                     </div>
                     <FaqPage />
                     {/* <ContactForm isShow={true} onClose={function (formSubmitted: boolean): void {

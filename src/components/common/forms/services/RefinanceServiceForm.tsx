@@ -4,7 +4,7 @@ import { useFormik } from 'formik';
 import * as Yup from 'yup';
 import toast from "react-hot-toast";
 import Image from 'next/image';
-import { Box, createTheme, Dialog, InputAdornment, Slider, TextField, ThemeProvider } from '@mui/material';
+import { Box, createTheme, Dialog, FormControl, InputAdornment, MenuItem, Select, Slider, TextField, ThemeProvider } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import { useRouter } from 'next/navigation';
 import OTP from '@/constants/OtpInput';
@@ -435,35 +435,55 @@ const RefinanceServiceForm = ({
                                         Present Lender
                                     </label>
                                     <div className='relative'>
-                                        <span className="absolute left-3 top-1/2 transform -translate-y-1/2 pointer-events-none">
-                                            <Image src={ServiceIcon} alt='advisor-icon' height={18} width={18} />
-                                        </span>
-                                        <select
-                                            id="lender"
-                                            name="lender"
-                                            className={`w-full p-2 pl-10 border border-gray-300 rounded-lg h-11 ${!formikPersonal.values.lender ? 'text-gray-400' : 'text-black'}`}
-                                            value={formikPersonal.values.lender || ""}
-                                            onChange={formikPersonal.handleChange}
-                                            onBlur={formikPersonal.handleBlur}
-                                        >
-                                            <option value="" disabled className="text-gray-400">Select your present lender</option>
-                                            <option value="HDFC" className="text-black">Credila</option>
-                                            <option value="Axis Bank" className="text-black">Axis Bank</option>
-                                            <option value="ICICI Bank" className="text-black">ICICI Bank</option>
-                                            <option value="State Bank of India" className="text-black">State Bank of India</option>
-                                            <option value="Bank of Baroda" className="text-black">Bank of Baroda</option>
-                                            <option value="Union Bank" className="text-black">Union Bank</option>
-                                            <option value="Avanse" className="text-black">Avanse</option>
-                                            <option value="InCred" className="text-black">InCred</option>
-                                            <option value="Auxilo" className="text-black">Auxilo</option>
-                                            <option value="IDFC" className="text-black">IDFC First Bank</option>
-                                            <option value="Leap Finance" className="text-black">Leap Finance</option>
-                                            <option value="Prodigy" className="text-black">Prodigy</option>
-                                            <option value="PNB" className="text-black">PNB</option>
-                                            <option value="Propelld" className="text-black">Propelld</option>
-                                            <option value="Tata Capital" className="text-black">Tata Capital</option>
-                                            <option value="Other" className="text-black">Other</option>
-                                        </select>
+                                        <FormControl fullWidth variant="outlined" size="small">
+                                            <Select
+                                                id="lender"
+                                                name="lender"
+                                                value={formikPersonal.values.lender || ""}
+                                                onChange={formikPersonal.handleChange}
+                                                onBlur={formikPersonal.handleBlur}
+                                                startAdornment={
+                                                    <InputAdornment position="start">
+                                                        <Image src={ServiceIcon} alt='advisor-icon' height={18} width={18} />
+                                                    </InputAdornment>
+                                                }
+                                                sx={{
+                                                    borderRadius: 2,
+                                                    backgroundColor: 'white',
+                                                    '.MuiSelect-select': {
+                                                        pl: 0,
+                                                        color: !formikPersonal.values.lender ? '#9ca3af' : '#000',
+                                                        fontSize: 16,
+                                                        display: 'flex',
+                                                        alignItems: 'center'
+                                                    },
+                                                    '.MuiOutlinedInput-notchedOutline': {
+                                                        borderColor: '#d1d5db'
+                                                    }
+                                                }}
+                                                displayEmpty
+                                            >
+                                                <MenuItem value="" disabled>
+                                                    <span className="text-gray-400">Select your present lender</span>
+                                                </MenuItem>
+                                                <MenuItem value="HDFC">Credila</MenuItem>
+                                                <MenuItem value="Axis Bank">Axis Bank</MenuItem>
+                                                <MenuItem value="ICICI Bank">ICICI Bank</MenuItem>
+                                                <MenuItem value="State Bank of India">State Bank of India</MenuItem>
+                                                <MenuItem value="Bank of Baroda">Bank of Baroda</MenuItem>
+                                                <MenuItem value="Union Bank">Union Bank</MenuItem>
+                                                <MenuItem value="Avanse">Avanse</MenuItem>
+                                                <MenuItem value="InCred">InCred</MenuItem>
+                                                <MenuItem value="Auxilo">Auxilo</MenuItem>
+                                                <MenuItem value="IDFC">IDFC First Bank</MenuItem>
+                                                <MenuItem value="Leap Finance">Leap Finance</MenuItem>
+                                                <MenuItem value="Prodigy">Prodigy</MenuItem>
+                                                <MenuItem value="PNB">PNB</MenuItem>
+                                                <MenuItem value="Propelld">Propelld</MenuItem>
+                                                <MenuItem value="Tata Capital">Tata Capital</MenuItem>
+                                                <MenuItem value="Other">Other</MenuItem>
+                                            </Select>
+                                        </FormControl>
                                     </div>
                                     {formikPersonal.errors.lender && (
                                         <p className="text-sm text-red-500 mt-1">{formikPersonal.errors.lender}</p>
@@ -487,6 +507,7 @@ const RefinanceServiceForm = ({
                                                     size="small"
                                                     className="w-28 bg-[#EDF4FF] text-[#02347D] font-bold rounded-2xl"
                                                     // placeholder=""
+                                                    type='text'
                                                     InputProps={{
                                                         endAdornment: (
                                                             <InputAdornment position="end">
@@ -502,8 +523,8 @@ const RefinanceServiceForm = ({
                                                     inputProps={{
                                                         min: 0,
                                                         max: 25,
-                                                        type: "number",
-                                                        step: "0.01"
+                                                        inputMode: "numeric",
+                                                        pattern: "[0-9]*"
                                                     }}
                                                     sx={{
                                                         "& .MuiOutlinedInput-root": {

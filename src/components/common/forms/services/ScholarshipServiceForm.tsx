@@ -10,7 +10,7 @@ import { useRouter } from 'next/navigation';
 import OTP from '@/constants/OtpInput';
 import LoadingGif from '../../../../../public/icons/loading.gif';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
-import CounsellingImage from '../../../../../public/services/uk_bank_account.webp'
+import CounsellingImage from '../../../../../public/services/scholarship.webp'
 // import UserIcon from '../../../../../public/icons/profile_icons.webp'
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined';
@@ -312,25 +312,27 @@ const ScholarshipServiceForm = ({
                         </div>
                         <div className='flex flex-col justify-between lg:gap-16'>
                             <div className='lg:px-8 px-4 pt-6 lg:pt-0 flex flex-col gap-4 text-start max-w-[600px] mt-2 max-h-[300px]'>
-                                <div className='text-[#02347D] text-base md:text-xl font-semibold'>Apply Now for the Scholarships</div>
-                                <p className='text-xs md:text-sm text-justify'>You’ve made it to the UK. But we know the paperwork, address proof, and delays can feel overwhelming. That’s why we help you open your UK bank account the easy way – fast, student-friendly, and fully compliant, so you can focus on settling in, not stressing out. </p>
+                                <div className='text-[#02347D] text-base md:text-xl font-semibold'>Apply Now for Financial Support for Abroad Studies</div>
+                                <p className='text-xs md:text-sm text-justify'>
+                                    You have set your places to study abroad. But we know that tuition fees, living costs and loan applications can be heavy. This is why we help you focus on your dreams, so you can focus on the right financial support, student -friendly and completely directed, so you can focus on your dreams.
+                                </p>
                                 <div className='flex flex-col gap-4'>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-success-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            No UK address? No problem, student documents accepted.
+                                            No security? There is no problem, flexible loan options are available.
                                         </p>
                                     </div>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-success-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            Open your account online before or just after arrival.
+                                            Search online from India, get approval before departure.
                                         </p>
                                     </div>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-success-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            Debit card, mobile banking, and fee-free transactions are included.
+                                            Low-interest rates, easy refund and specialist guidance are included.
                                         </p>
                                     </div>
                                 </div>

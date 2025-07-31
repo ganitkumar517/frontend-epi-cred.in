@@ -5,7 +5,7 @@ import * as Yup from 'yup';
 import { useContactFormMutation, useUnverifiedContactFormMutation } from "@/store/api/homeApi";
 import toast from "react-hot-toast";
 import Image from 'next/image';
-import { Box, createTheme, Dialog, InputAdornment, Slider, TextField, ThemeProvider } from '@mui/material';
+import { Box, createTheme, Dialog, FormControl, InputAdornment, MenuItem, Select, Slider, TextField, ThemeProvider } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import { useRouter } from 'next/navigation';
 import OTP from '@/constants/OtpInput';
@@ -425,30 +425,52 @@ const TravelInsuranceServiceForm = ({
                                     <label htmlFor="country" className="block text-sm font-medium text-[#02347D] mb-1">
                                         Country You Want to Study in
                                     </label>
+                                    {/* Country select edit option */}
                                     <div className='relative'>
-                                        <span className="absolute left-3 top-1/2 transform -translate-y-1/2 pointer-events-none">
-                                            <Image src={ServiceIcon} alt='advisor-icon' height={18} width={18} />
-                                        </span>
-                                        <select
-                                            id="country"
-                                            name="country"
-                                            className={`w-full p-2 pl-10 border border-gray-300 rounded-lg h-11 ${!formikPersonal.values.country ? 'text-gray-400' : 'text-black'}`}
-                                            value={formikPersonal.values.country || ""}
-                                            onChange={formikPersonal.handleChange}
-                                            onBlur={formikPersonal.handleBlur}
-                                        >
-                                            <option value="" disabled className="text-gray-400">Select a country</option>
-                                            <option value="Germany" className="text-black">Germany</option>
-                                            <option value="USA" className="text-black">USA</option>
-                                            <option value="UK" className="text-black">UK</option>
-                                            <option value="Canada" className="text-black">Canada</option>
-                                            <option value="Australia" className="text-black">Australia</option>
-                                            <option value="New Zealand" className="text-black">New Zealand</option>
-                                            <option value="France" className="text-black">France</option>
-                                            <option value="Ireland" className="text-black">Ireland</option>
-                                            <option value="Other" className="text-black">Other</option>
-                                        </select>
+                                        <FormControl fullWidth variant="outlined" size="small">
+                                            <Select
+                                                id="country"
+                                                name="country"
+                                                value={formikPersonal.values.country || ""}
+                                                onChange={formikPersonal.handleChange}
+                                                onBlur={formikPersonal.handleBlur}
+                                                startAdornment={
+                                                    <InputAdornment position="start">
+                                                        <Image src={ServiceIcon} alt='advisor-icon' height={18} width={18} />
+                                                    </InputAdornment>
+                                                }
+                                                sx={{
+                                                    borderRadius: 2,
+                                                    backgroundColor: 'white',
+                                                    '.MuiSelect-select': {
+                                                        pl: 0,
+                                                        color: !formikPersonal.values.country ? '#9ca3af' : '#000',
+                                                        fontSize: 16,
+                                                        display: 'flex',
+                                                        alignItems: 'center'
+                                                    },
+                                                    '.MuiOutlinedInput-notchedOutline': {
+                                                        borderColor: '#d1d5db'
+                                                    }
+                                                }}
+                                                displayEmpty
+                                            >
+                                                <MenuItem value="" disabled>
+                                                    <span className="text-gray-400">Select a country</span>
+                                                </MenuItem>
+                                                <MenuItem value="Germany">Germany</MenuItem>
+                                                <MenuItem value="USA">USA</MenuItem>
+                                                <MenuItem value="UK">UK</MenuItem>
+                                                <MenuItem value="Canada">Canada</MenuItem>
+                                                <MenuItem value="Australia">Australia</MenuItem>
+                                                <MenuItem value="New Zealand">New Zealand</MenuItem>
+                                                <MenuItem value="France">France</MenuItem>
+                                                <MenuItem value="Ireland">Ireland</MenuItem>
+                                                <MenuItem value="Other">Other</MenuItem>
+                                            </Select>
+                                        </FormControl>
                                     </div>
+
                                     {formikPersonal.errors.country && (
                                         <p className="text-sm text-red-500 mt-1">{formikPersonal.errors.country}</p>
                                     )}

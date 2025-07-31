@@ -3,7 +3,7 @@ import { useFormik } from 'formik';
 import * as Yup from 'yup';
 import toast from "react-hot-toast";
 import Image from 'next/image';
-import { Box, createTheme, Dialog, InputAdornment, Slider, TextField, ThemeProvider } from '@mui/material';
+import { Box, createTheme, Dialog, FormControl, InputAdornment, MenuItem, Select, Slider, TextField, ThemeProvider } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import { useRouter } from 'next/navigation';
 import OTP from '@/constants/OtpInput';
@@ -287,9 +287,16 @@ const DomesticEducationServiceForm = ({
 
     // Handlers for amount input and slider
     const handleAmountInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-        let value = event.target.value === "" ? 0 : Number(event.target.value);
-        if (value < 0) value = 0;
-        if (value > 20000000) value = 20000000;
+        // Remove all non-digit characters
+        const rawValue = event.target.value.replace(/[^0-9]/g, '');
+        let value = rawValue === "" ? 0 : Number(rawValue);
+
+        // Use min and max from context
+        const minAmount = 1000000;
+        const maxAmount = 15000000;
+
+        if (value < minAmount) value = minAmount;
+        if (value > maxAmount) value = maxAmount;
         formikPersonal.setFieldValue("amount", value);
     };
 
@@ -297,6 +304,13 @@ const DomesticEducationServiceForm = ({
         formikPersonal.setFieldValue("amount", value as number);
     };
 
+    // Fixed formatNumber logic: If value is not a number, return empty string. Otherwise, format as Indian number.
+    const formatNumber = (value: number | string) => {
+        if (value === null || value === undefined || value === "") return "";
+        let num = typeof value === "string" ? Number(value.toString().replace(/[^0-9]/g, "")) : value;
+        if (isNaN(num)) return "";
+        return num.toLocaleString('en-IN');
+    };
     return (
         <div className='lg:px-20 md:px-10 px-4'>
             {otpLoading ?
@@ -467,10 +481,11 @@ const DomesticEducationServiceForm = ({
                                                 <TextField
                                                     id="loan-tenure"
                                                     name='amount'
-                                                    value={formikPersonal.values.amount === 0 ? "" : formikPersonal.values.amount}
+                                                    value={formatNumber(formikPersonal.values.amount)}
                                                     onChange={handleAmountInputChange}
                                                     size="small"
                                                     className="w-44 bg-[#EDF4FF] text-[#02347D] font-bold rounded-2xl"
+                                                    type='text'
                                                     InputProps={{
                                                         startAdornment: (
                                                             <InputAdornment position="start">
@@ -486,7 +501,8 @@ const DomesticEducationServiceForm = ({
                                                     inputProps={{
                                                         min: 1000000,
                                                         max: 15000000,
-                                                        type: "number",
+                                                        inputMode: "numeric",
+                                                        pattern: "[0-9]*"
                                                     }}
                                                     sx={{
                                                         "& .MuiOutlinedInput-root": {
@@ -511,9 +527,6 @@ const DomesticEducationServiceForm = ({
                                                     '& .MuiSlider-thumb': {
                                                         backgroundColor: '#02347D'
                                                     },
-                                                    // '& .MuiSlider-rail': {
-                                                    //     backgroundColor: '#E6E6E6'
-                                                    // }
                                                 }}
                                             />
                                             <div className='text-[#6B6B6B] text-xs'>
@@ -531,23 +544,43 @@ const DomesticEducationServiceForm = ({
                                             Status of Admission
                                         </label>
                                         <div className='relative'>
-                                            <span className="absolute left-3 top-1/2 transform -translate-y-1/2 pointer-events-none">
-                                                <Image src={AdmissionIcon} alt='advisor-icon' height={18} width={18} />
-                                            </span>
-                                            <select
-                                                id="admissionStatus"
-                                                name="admissionStatus"
-                                                className={`w-full p-2 pl-10 border border-gray-300 rounded-lg h-11 ${!formikPersonal.values.admissionStatus ? 'text-gray-400' : 'text-black'}`}
-                                                value={formikPersonal.values.admissionStatus || ""}
-                                                onChange={formikPersonal.handleChange}
-                                                onBlur={formikPersonal.handleBlur}
-                                            >
-                                                <option value="" disabled className="text-gray-400">Select status</option>
-                                                <option value="Admitted" className="text-black">Admitted</option>
-                                                <option value="Applied" className="text-black">Applied</option>
-                                                <option value="Offer Letter" className="text-black">Offer Letter</option>
-                                                <option value="Other" className="text-black">Other</option>
-                                            </select>
+                                            <FormControl fullWidth variant="outlined" size="small">
+                                                <Select
+                                                    id="admissionStatus"
+                                                    name="admissionStatus"
+                                                    value={formikPersonal.values.admissionStatus || ""}
+                                                    onChange={formikPersonal.handleChange}
+                                                    onBlur={formikPersonal.handleBlur}
+                                                    startAdornment={
+                                                        <InputAdornment position="start">
+                                                            <Image src={AdmissionIcon} alt='advisor-icon' height={18} width={18} style={{ marginRight: 8 }} />
+                                                        </InputAdornment>
+                                                    }
+                                                    displayEmpty
+                                                    sx={{
+                                                        borderRadius: 2,
+                                                        backgroundColor: 'white',
+                                                        '.MuiSelect-select': {
+                                                            pl: 0,
+                                                            color: !formikPersonal.values.admissionStatus ? '#9ca3af' : '#000',
+                                                            fontSize: 16,
+                                                            display: 'flex',
+                                                            alignItems: 'center'
+                                                        },
+                                                        '.MuiOutlinedInput-notchedOutline': {
+                                                            borderColor: '#d1d5db'
+                                                        }
+                                                    }}
+                                                >
+                                                    <MenuItem value="" disabled>
+                                                        <span className="text-gray-400">Select status</span>
+                                                    </MenuItem>
+                                                    <MenuItem value="Admitted">Admitted</MenuItem>
+                                                    <MenuItem value="Applied">Applied</MenuItem>
+                                                    <MenuItem value="Offer Letter">Offer Letter</MenuItem>
+                                                    <MenuItem value="Other">Other</MenuItem>
+                                                </Select>
+                                            </FormControl>
                                         </div>
                                         {formikPersonal.touched.admissionStatus && formikPersonal.errors.admissionStatus && (
                                             <p className="text-sm text-red-500 mt-1">{formikPersonal.errors.admissionStatus}</p>
@@ -558,22 +591,42 @@ const DomesticEducationServiceForm = ({
                                             Loan Type
                                         </label>
                                         <div className='relative'>
-                                            <span className="absolute left-3 top-1/2 transform -translate-y-1/2 pointer-events-none">
-                                                <Image src={LoanIcon} alt='advisor-icon' height={18} width={18} />
-                                            </span>
-                                            <select
-                                                id="loanType"
-                                                name="loanType"
-                                                className={`w-full p-2 pl-10 border border-gray-300 rounded-lg h-11 ${!formikPersonal.values.loanType ? 'text-gray-400' : 'text-black'}`}
-                                                value={formikPersonal.values.loanType || ""}
-                                                onChange={formikPersonal.handleChange}
-                                                onBlur={formikPersonal.handleBlur}
-                                            >
-                                                <option value="" disabled className="text-gray-400">Select loan type</option>
-                                                <option value="Secured" className="text-black">Secured</option>
-                                                <option value="Unsecured" className="text-black">Unsecured</option>
-                                                <option value="Both" className="text-black">Both</option>
-                                            </select>
+                                            <FormControl fullWidth variant="outlined" size="small">
+                                                <Select
+                                                    id="loanType"
+                                                    name="loanType"
+                                                    value={formikPersonal.values.loanType || ""}
+                                                    onChange={formikPersonal.handleChange}
+                                                    onBlur={formikPersonal.handleBlur}
+                                                    startAdornment={
+                                                        <InputAdornment position="start">
+                                                            <Image src={LoanIcon} alt='advisor-icon' height={18} width={18} style={{ marginRight: 8 }} />
+                                                        </InputAdornment>
+                                                    }
+                                                    displayEmpty
+                                                    sx={{
+                                                        borderRadius: 2,
+                                                        backgroundColor: 'white',
+                                                        '.MuiSelect-select': {
+                                                            pl: 0,
+                                                            color: !formikPersonal.values.loanType ? '#9ca3af' : '#000',
+                                                            fontSize: 16,
+                                                            display: 'flex',
+                                                            alignItems: 'center'
+                                                        },
+                                                        '.MuiOutlinedInput-notchedOutline': {
+                                                            borderColor: '#d1d5db'
+                                                        }
+                                                    }}
+                                                >
+                                                    <MenuItem value="" disabled>
+                                                        <span className="text-gray-400">Select loan type</span>
+                                                    </MenuItem>
+                                                    <MenuItem value="Secured">Secured</MenuItem>
+                                                    <MenuItem value="Unsecured">Unsecured</MenuItem>
+                                                    <MenuItem value="Both">Both</MenuItem>
+                                                </Select>
+                                            </FormControl>
                                         </div>
                                         {formikPersonal.touched.loanType && formikPersonal.errors.loanType && (
                                             <p className="text-sm text-red-500 mt-1">{formikPersonal.errors.loanType}</p>

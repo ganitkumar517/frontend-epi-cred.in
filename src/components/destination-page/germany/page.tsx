@@ -21,7 +21,7 @@ import HowToCalculate from './HowToCalculate'
 import OurPartners from '../us-page/OurPartner'
 import HowToApply from './HowToApply'
 import FaqPage from './Faq'
-import CounsellingForm from '@/components/common/forms/counselling/CounsellingForm'
+import CountryForm from '@/components/common/forms/destination/CountryForm'
 
 
 
@@ -95,7 +95,7 @@ const page = () => {
                     <OurPartners description='You don’t have to navigate this alone. Speak to one of our financial experts at EpiCred today to figure out the next step in your academic journey. Additionally, we are partnered with multiple lenders. Here is the list:' />
                     <HowToApply />
                     <div id='form' className='pt-16'>
-                        <CounsellingForm onClickName='apply now button' />
+                        <CountryForm onClickName='apply now button' countryName='Germany' />
                     </div>
                     <FaqPage />
                     {/* <ContactForm isShow={true} onClose={function (formSubmitted: boolean): void {

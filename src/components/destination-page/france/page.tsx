@@ -21,7 +21,7 @@ import HowToCalculate from './HowToCalculate'
 import OurPartners from '../us-page/OurPartner'
 import HowToApply from './HowToApply'
 import FaqPage from './Faq'
-import CounsellingForm from '@/components/common/forms/counselling/CounsellingForm'
+import CountryForm from '@/components/common/forms/destination/CountryForm'
 
 
 
@@ -96,7 +96,7 @@ const page = () => {
                     we are partnered with multiple lenders. Here is the list:' />
                     <HowToApply />
                     <div id='form' className='pt-16'>
-                        <CounsellingForm onClickName='apply now button' />
+                        <CountryForm onClickName='apply now button' countryName='France' />
                     </div>
                     <FaqPage />
                     {/* <ContactForm isShow={true} onClose={function (formSubmitted: boolean): void {

@@ -50,9 +50,9 @@ export default function BlogHomePage() {
             </div>
 
             {/* Recent Blog Section */}
-            <div className='px-4 md:px-16 lg:px-4 xl:px-16'>
+            {/* <div className='px-4 md:px-16 lg:px-4 xl:px-16'>
                 <RecentBlog />
-            </div>
+            </div> */}
             {/* Topics Section */}
             <div className='px-4 md:px-16'>
                 <Topics setSelectedChips={setSelectedChips} selectedChips={selectedChips} />
@@ -60,7 +60,7 @@ export default function BlogHomePage() {
 
             {/* All Blog Posts Section */}
             <div className='px-4 md:px-16'>
-                <AllBlogPosts selectedChips={selectedChips} setSelectedChips={setSelectedChips} />
+                <AllBlogPosts selectedChips={selectedChips} setSelectedChips={setSelectedChips} title='All blog posts' />
             </div>
 
             {/* Want to Write Section */}

@@ -79,7 +79,7 @@ export default function BankLenders() {
     return (
         <div className='pt-12 lg:px-20 px-4 flex flex-col gap-10'>
             <h2 className='lg:text-3xl md:text-2xl text-base font-bold text-center py-4'>
-                Compare Interest from <span className='text-gradient'>15+ Lenders</span>
+                Compare Interest from <h2 className='text-gradient inline'>15+ Lenders</h2>
             </h2>
             <div className='grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2 items-center justify-between pt-6'>
                 {displayedBanks.map((bank, index) => (

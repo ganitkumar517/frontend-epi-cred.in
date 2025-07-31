@@ -98,7 +98,7 @@ const ServiceBanner: React.FC<ServiceBannerProps> = ({
             <a
               href="#form"
             >
-              <button onClick={onButton2Click} className="shin bg-custom-effect p-2 xs:text-base text-sm xs:w-[160px] w-[130px] lg:w-[200px] rounded-lg text-white font-bold hover:scale-105 transition-custom cursor-pointer">
+              <button onClick={onButton2Click} className="shin bg-custom-effect p-2 xs:text-base text-sm xs:w-[160px] w-[130px] lg:w-full lg:min-w-[200px] px-6 rounded-lg text-white font-bold hover:scale-105 transition-custom cursor-pointer">
                 {button2Text}
               </button>
             </a>

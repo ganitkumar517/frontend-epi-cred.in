@@ -17,6 +17,7 @@ interface Blog {
     topic: string[];
     slug_url: string;
     updatedAt: any;
+    overviewWriter: any;
 }
 
 interface Topic {
@@ -85,8 +86,15 @@ const RelatedBlog = ({ blogTopic }: { blogTopic: Array<Topic> }) => {
                                 alt={blog.title}
                                 className='object-cover w-full h-[240px]'
                             />
-                            <p className="text-sm font-semibold text-[#6941C6]">
-                                {blog.userName} • {formatDate(blog.updatedAt)}
+                            <p className="text-sm font-semibold text-[#667085]">
+                                <a
+                                    className="text-[#4479CE] hover:underline"
+                                    href={`/writer-page/${blog?.overviewWriter?.slug}`}
+                                    onClick={e => { e.stopPropagation(); }}
+
+                                >
+                                    {blog?.overviewWriter?.name}
+                                </a> • {formatDate(blog.updatedAt)}
                             </p>
                             <div className='flex justify-between items-center'>
                                 <div className="text-lg md:text-xl font-semibold text-[#3A3A3A]">{blog.title.split(' ').slice(0, 10).join(' ')}{blog.title.split(' ').length > 10 ? '...' : ''}</div>

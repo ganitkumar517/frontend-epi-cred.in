@@ -156,7 +156,7 @@ export default function HowItWorks() {
 
     return (
         <div className='flex flex-col gap-16 py-20 md:px-12 px-4'>
-            <p className="text-gradient lg:text-3xl md:text-2xl text-base font-bold text-center md:w-[210px] w-[120px] mx-auto">How it Works?</p>
+            <h2 className="text-gradient lg:text-3xl md:text-2xl text-base font-bold text-center md:w-[210px] w-[120px] mx-auto">How it Works?</h2>
             <div className="flex justify-center items-center flex-col w-full gap-8">
                 {projectsData.map((project, index) => (
                     <div key={index} ref={project.ref} role="listitem" className="project-item w-dyn-item max-w-[1240px] w-full">
@@ -205,7 +205,6 @@ export default function HowItWorks() {
                 isShow={isDialogOpen}
                 onClose={handleFormClose}
                 prize={selectedPrize}
-                leadBySource={typeof window !== "undefined" ? window.location.href : "fallback-url"}
                 onClickName={`HowItWorks - ${selectedPrize}`}
             />
             {/* <ClaimFormDialog

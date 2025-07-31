@@ -5,7 +5,7 @@ import * as Yup from 'yup';
 import { useContactFormMutation, useUnverifiedContactFormMutation } from "@/store/api/homeApi";
 import toast from "react-hot-toast";
 import Image from 'next/image';
-import { Dialog } from '@mui/material';
+import { Dialog, FormControl, InputAdornment, InputLabel, MenuItem, Select } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import { useRouter } from 'next/navigation';
 import OTP from '@/constants/OtpInput';
@@ -261,25 +261,25 @@ const CounsellingForm = ({
                             <p className='text-xs md:text-sm text-justify'>At EpiCred, we bring together everything you need to start your higher education journey. From funding your course to finding the right documents, travel help, or even setting up your first bank account, we know how overwhelming it can feel. We’ve done the homework, so you don’t have to. Elevate your life with our one-stop experience.</p>
                             <div className='flex flex-col gap-4'>
                                 <div className='flex items-center gap-2'>
-                                    <CheckCircleIcon className='text-green-500' />
+                                    <CheckCircleIcon className='text-success-500' />
                                     <p className='text-xs md:text-sm text-justify'>
-                                        We’ve done the homework, so you don’t have to. Elevate your life with our one-stop experience.
+                                        Tired of endless forms, approvals, and last-minute scrambles? We simplify it all so you’re ready faster.
                                     </p>
                                 </div>
                                 <div className='flex items-center gap-2'>
-                                    <CheckCircleIcon className='text-green-500' />
+                                    <CheckCircleIcon className='text-success-500' />
                                     <p className='text-xs md:text-sm text-justify'>
                                         Wondering how to pay for tuition, housing, or your next flight? We've got your back—every rupee, dollar, or euro of it.
                                     </p>
                                 </div>
                                 <div className='flex items-center gap-2'>
-                                    <CheckCircleIcon className='text-green-500' />
+                                    <CheckCircleIcon className='text-success-500' />
                                     <p className='text-xs md:text-sm text-justify'>
                                         Lost in visa rules, account setups, or what insurance to pick? We guide you step-by-step, with nothing left unexplained.
                                     </p>
                                 </div>
                             </div>
-                            <Image src={CounsellingImage} alt='counselling-image' className='w-full h-full object-cover hidden lg:block' />
+                            <Image src={CounsellingImage} alt='Global Study Abroad Opportunities' className='w-full h-full object-cover hidden lg:block' />
                         </div>
                         {!mobileVerified ?
                             (<div className="md:bg-white p-6 md:px-9 px-4 md:rounded-xl w-full lg:max-w-[480px] md:scale-95 flex flex-col gap-4 md:shadow-[0px_16px_32px_0px_rgba(68,121,206,0.16)]">
@@ -368,30 +368,51 @@ const CounsellingForm = ({
                                         Service you want
                                     </label>
                                     <div className='relative'>
-                                        <span className="absolute left-3 top-1/2 transform -translate-y-1/2 pointer-events-none">
-                                            <Image src={ServiceIcon} alt='advisor-icon' height={18} width={18} />
-                                        </span>
-                                        <select
-                                            id="service"
-                                            name="service"
-                                            className={`w-full p-2 pl-10 border border-gray-300 rounded-lg h-11 ${!formikPersonal.values.service ? 'text-gray-400' : 'text-black'}`}
-                                            value={formikPersonal.values.service || ""}
-                                            onChange={formikPersonal.handleChange}
-                                            onBlur={formikPersonal.handleBlur}
-                                        >
-                                            <option value="" disabled className="text-gray-400">Select a service</option>
-                                            <option value="Abroad Education Loan" className="text-black">Abroad Education Loan</option>
-                                            <option value="Domestic Education Loan" className="text-black">Domestic Education Loan</option>
-                                            <option value="Forex Card" className="text-black">Forex Card</option>
-                                            <option value="Travel Insurance" className="text-black">Travel Insurance</option>
-                                            <option value="Sim Card" className="text-black">Sim Card</option>
-                                            <option value="Credit Card" className="text-black">Credit Card</option>
-                                            <option value="Health Insurance" className="text-black">Health Insurance</option>
-                                            <option value="Refinancing" className="text-black">Refinancing</option>
-                                            <option value="GIC" className="text-black">GIC</option>
-                                            <option value="Block Account" className="text-black">Block Account</option>
-                                            <option value="Bank Account" className="text-black">Bank Account</option>
-                                        </select>
+                                        <FormControl fullWidth variant="outlined" size="small">
+                                            <Select
+                                                id="service"
+                                                name="service"
+                                                value={formikPersonal.values.service || ""}
+                                                onChange={formikPersonal.handleChange}
+                                                onBlur={formikPersonal.handleBlur}
+
+                                                startAdornment={
+                                                    <InputAdornment position="start">
+                                                        <Image src={ServiceIcon} alt='advisor-icon' height={18} width={18} style={{ marginRight: 8 }} />
+                                                    </InputAdornment>
+                                                }
+                                                sx={{
+                                                    borderRadius: 2,
+                                                    backgroundColor: 'white',
+                                                    '.MuiSelect-select': {
+                                                        pl: 0,
+                                                        color: !formikPersonal.values.service ? '#9ca3af' : '#000',
+                                                        fontSize: 16,
+                                                        display: 'flex',
+                                                        alignItems: 'center'
+                                                    },
+                                                    '.MuiOutlinedInput-notchedOutline': {
+                                                        borderColor: '#d1d5db'
+                                                    }
+                                                }}
+                                                displayEmpty
+                                            >
+                                                <MenuItem value="" disabled>
+                                                    <span className="text-gray-400">Select a service</span>
+                                                </MenuItem>
+                                                <MenuItem value="Abroad Education Loan">Abroad Education Loan</MenuItem>
+                                                <MenuItem value="Domestic Education Loan">Domestic Education Loan</MenuItem>
+                                                <MenuItem value="Forex Card">Forex Card</MenuItem>
+                                                <MenuItem value="Travel Insurance">Travel Insurance</MenuItem>
+                                                <MenuItem value="Sim Card">Sim Card</MenuItem>
+                                                <MenuItem value="Credit Card">Credit Card</MenuItem>
+                                                <MenuItem value="Health Insurance">Health Insurance</MenuItem>
+                                                <MenuItem value="Refinancing">Refinancing</MenuItem>
+                                                <MenuItem value="GIC">GIC</MenuItem>
+                                                <MenuItem value="Block Account">Block Account</MenuItem>
+                                                <MenuItem value="Bank Account">Bank Account</MenuItem>
+                                            </Select>
+                                        </FormControl>
                                     </div>
                                     {formikPersonal.errors.service && (
                                         <p className="text-sm text-red-500 mt-1">{formikPersonal.errors.service}</p>

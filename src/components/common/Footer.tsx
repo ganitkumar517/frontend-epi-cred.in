@@ -41,7 +41,6 @@ const Footer = () => {
               <CounsellingDialog isShow={isDialogOpen}
                 onClose={handleFormClose}
                 prize='Speak to Expert'
-                leadBySource={typeof window !== "undefined" ? window.location.href : "fallback-url"}
                 onClickName='Footer - Speak to Expert'>
               </CounsellingDialog>
               <button onClick={handleButtonClick} className="bg-custom-effect p-2 rounded-full max-w-44 text-xs text-white !font-sarabun">

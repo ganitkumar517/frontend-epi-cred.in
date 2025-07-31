@@ -205,7 +205,6 @@ export default function HowItWorks() {
                 isShow={isDialogOpen}
                 onClose={handleFormClose}
                 prize={selectedPrize}
-                leadBySource={typeof window !== "undefined" ? window.location.href : "fallback-url"}
                 onClickName={`HowItWorks - ${selectedPrize}`}
             />
             {/* <ClaimFormDialog

@@ -88,7 +88,7 @@ export default function page() {
                             window.scrollTo({ top: y, behavior: 'smooth' });
                         }
                     }}
-                    onButton2Click={() => setIsDialogOpen(true)}
+                    onButton2Click={() => null}
                 />
 
                 <ClaimFormDialog

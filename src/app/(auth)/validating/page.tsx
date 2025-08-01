@@ -17,15 +17,17 @@ const Validating = () => {
         localStorage.setItem("token", token);
 
         localStorage.setItem('user', JSON.stringify({ user: userData.decoded, accessToken: token }));
+
         dispatch(setToken(token));
-        router.push("/dashboard");
+        console.log(token, 'this is token data')
+        window.location.href = "/dashboard"
+        // router.push("/dashboard");
       } else {
         console.error("Token not found in URL");
         router.push("/error");
       }
     }
   }, []);
-
   return (
     <div className="flex w-full h-screen items-center justify-center">
       <p className="text-5xl">Validating...</p>

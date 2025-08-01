@@ -287,17 +287,17 @@ const ViewBlog = () => {
         "@type": "Article",
         "mainEntityOfPage": {
             "@type": "WebPage",
-            "@id": `https://epicred.in/blog/${blog.slug_url || ""}`
+            "@id": `https://epicred.in/blog/${blog?.slug_url || ""}`
         },
-        "headline": blog.metaTitle || blog.title || "",
-        "description": blog.metaDescription || blog.summary || "",
-        "dateModified": blog.updatedAt || new Date().toISOString(),
-        "image": blog.thumbnail_url ? [blog.thumbnail_url] : ["https://epicred.in/default-image.jpg"], // fallback image
+        "headline": blog?.metaTitle || blog?.title || "",
+        "description": blog?.metaDescription || blog?.summary || "",
+        "dateModified": blog?.updatedAt || new Date().toISOString(),
+        "image": blog?.thumbnail_url ? [blog?.thumbnail_url] : ["https://epicred.in/default-image.jpg"], // fallback image
         "author": {
             "@type": "Person",
-            "name": blog.overviewWriter?.name || "EpiCred Author",
-            "url": blog.overviewWriter?.slug
-                ? `https://epicred.in/writer-page/${blog.overviewWriter.slug}`
+            "name": blog?.overviewWriter?.name || "EpiCred Author",
+            "url": blog?.overviewWriter?.slug
+                ? `https://epicred.in/writer-page/${blog?.overviewWriter?.slug}`
                 : "https://epicred.in/about-us"
         },
         "publisher": {

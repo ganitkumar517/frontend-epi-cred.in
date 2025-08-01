@@ -336,7 +336,34 @@ const ViewBlog = () => {
     } : null;
 
     const metaData = blog?.metaData ? extractJsonFromScript(blog.metaData) : "";
-    const schemaData = metaData;
+    // Only use schemaData if it contains "@context": "https://schema.org"
+    let schemaData = "";
+    try {
+        if (metaData) {
+            // Try to parse as JSON, fallback to string check
+            let parsed;
+            if (typeof metaData === "string") {
+                parsed = JSON.parse(metaData);
+            } else {
+                parsed = metaData;
+            }
+            if (
+                typeof parsed === "object" &&
+                parsed !== null &&
+                parsed["@context"] === "https://schema.org"
+            ) {
+                schemaData = JSON.stringify(parsed);
+            }
+        }
+    } catch (e) {
+        // If parsing fails, fallback to string check
+        if (
+            typeof metaData === "string" &&
+            metaData.includes('"@context":"https://schema.org"')
+        ) {
+            schemaData = metaData;
+        }
+    }
 
     if (loading || isLoading) {
         return (

@@ -343,7 +343,6 @@ const ViewBlog = () => {
             <Loading />
         );
     }
-    console.log(headings, 'thsi si headi bg')
     return (
         <>
             {schemaData && (

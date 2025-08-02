@@ -1,12 +1,12 @@
 import React from 'react'
 import WhyUs from '../common/WhyUs';
-import Expert from '../../../../public/services/expert.svg'
+import Expert from '../../../../public/services/support1.webp'
 import GIC from '../../../../public/services/gic.svg'
-import Simplified from '../../../../public/services/simplified.svg'
-import Process from '../../../../public/services/process.svg'
+import Simplified from '../../../../public/services/simpli.webp'
+import Process from '../../../../public/services/process.webp'
 import Trusted from '../../../../public/services/Trusted-partner.svg'
 import Seamless from '../../../../public/services/seamless-coordination.svg'
-import Affordable from '../../../../public/services/affordable-options.svg'
+import Affordable from '../../../../public/services/affordable-options.webp'
 import Indian from '../../../../public/services/indian-focused.svg'
 
 
@@ -33,15 +33,15 @@ const WhyUsBlocked = () => {
       imageSrc: Affordable,
       description: 'We believe everyone deserves the opportunity to chase their dreams without a financial burden. We have got something for everyone!'
     },
-    
-    
+
+
   ];
   return (
     <div>
       <WhyUs
         heading="Why Choose"
         highlight="Epicred?"
-         description1=""
+        description1=""
         processData={processData} />
     </div>
   )

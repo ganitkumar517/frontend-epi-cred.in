@@ -4,31 +4,31 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import Lenis from '@studio-freight/lenis';
 
 import Image from 'next/image';
-import Card1 from '../../../public/svgs/large-right.png'
-import Card2 from '../../../public/svgs/second-large-right.png'
-import Card3 from '../../../public/svgs/third-large-right.png'
-import Card4 from '../../../public/svgs/four-large-right.png'
-import Card5 from '../../../public/svgs/five-large-right.png'
+import Card1 from '../../../public/svgs/large-right.webp'
+import Card2 from '../../../public/svgs/second-large-right.webp'
+import Card3 from '../../../public/svgs/third-large-right.webp'
+import Card4 from '../../../public/svgs/four-large-right.webp'
+import Card5 from '../../../public/svgs/five-large-right.webp'
 
 
-import RightBottomCard1 from '../../../public/svgs/bottom-right.svg'
-import RightBottomCard2 from '../../../public/svgs/second-bottom-right.svg'
-import RightBottomCard3 from '../../../public/svgs/third-bottom-right.svg'
-import RightBottomCard4 from '../../../public/svgs/four-bottom-right.svg'
-import RightBottomCard5 from '../../../public/svgs/five-bottom-right.svg'
+import RightBottomCard1 from '../../../public/svgs/bottom-right.webp'
+import RightBottomCard2 from '../../../public/svgs/second-bottom-right.webp'
+import RightBottomCard3 from '../../../public/svgs/third-bottom-right.webp'
+import RightBottomCard4 from '../../../public/svgs/four-bottom-right.webp'
+import RightBottomCard5 from '../../../public/svgs/five-bottom-right.webp'
 
-import RightTopCard1 from '../../../public/svgs/top-right.svg'
-import RightTopCard2 from '../../../public/svgs/second-top-right.svg'
-import RightTopCard3 from '../../../public/svgs/third-top-right.svg'
-import RightTopCard4 from '../../../public/svgs/four-top-right.svg'
-import RightTopCard5 from '../../../public/svgs/five-top-left.svg'
+import RightTopCard1 from '../../../public/svgs/top-right.webp'
+import RightTopCard2 from '../../../public/svgs/second-top-right.webp'
+import RightTopCard3 from '../../../public/svgs/third-top-right.webp'
+import RightTopCard4 from '../../../public/svgs/four-top-right.webp'
+import RightTopCard5 from '../../../public/svgs/five-top-left.webp'
 
 
-import CardMobile1 from '../../../public/svgs/large-right.png'
-import CardMobile2 from '../../../public/svgs/second-large-right.png'
-import CardMobile3 from '../../../public/svgs/third-large-right.png'
-import CardMobile4 from '../../../public/svgs/four-large-right.png'
-import CardMobile5 from '../../../public/svgs/five-large-right.png'
+import CardMobile1 from '../../../public/svgs/large-right.webp'
+import CardMobile2 from '../../../public/svgs/second-large-right.webp'
+import CardMobile3 from '../../../public/svgs/third-large-right.webp'
+import CardMobile4 from '../../../public/svgs/four-large-right.webp'
+import CardMobile5 from '../../../public/svgs/five-large-right.webp'
 import ClaimFormDialog from '../explore-more/ClaimFormDialog';
 import CounsellingDialog from '../common/forms/counselling/CounsellingDialog';
 
@@ -176,7 +176,7 @@ export default function HowItWorks() {
                                     <button onClick={project.onClick} className={`${index % 2 === 0 ? 'border-[#02347D] text-[#02347D]' : 'border-[#660038] text-[#660038]'} font-bold lg:text-xl text-[10px] border py-2.5 rounded-lg md:mt-7`}>{project.buttonText}</button>
                                 </div>
                                 <div>
-                                    <Image src={project.bannerImage} alt='banner-image' className='md:w-[700px] lg:w-full z-10 relative hidden md:block' />
+                                    <Image src={project.bannerImage} alt='banner-image' className='md:w-[700px] lg:w-full z-10 relative hidden md:block scale-110' />
                                     <Image src={project.bannerImageMobile} alt='banner-image' className=' w-full absolute left-0 right-0 bottom-6 md:hidden' />
                                 </div>
                                 <Image src={project.rightTopImage} alt='right-top-highlighter' className='w-20 h-20 absolute top-0 right-0 hidden md:block' />

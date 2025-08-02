@@ -234,8 +234,8 @@ const Nav: React.FC<NavProps> = ({ children }) => {
           <a href="/" className="flex items-center space-x-3 rtl:space-x-reverse">
             <Image src={Logo} alt="EpiCred" width={142} height={34} layout="intrinsic" />
           </a>
-          <div className="flex items-center gap-4 md:gap-16 lg:gap-6 xl:gap-16">
-            <ul className="hidden font-regular xl:flex lg:flex p-4 md:p-0 mt-4 border border-gray-100 rounded-lg bg-gray-50 md:flex-row gap-10 lg:gap-4 xl:gap-7 md:mt-0 md:border-0 md:bg-white">
+          <div className="flex items-center gap-4 md:gap-16 lg:gap-4 xl:gap-16">
+            <ul className="hidden font-regular xl:flex lg:flex p-4 md:p-0 mt-4 border border-gray-100 rounded-lg bg-gray-50 md:flex-row gap-10 lg:gap-0 xl:gap-4 md:mt-0 md:border-0 md:bg-white">
               {navContent.map((menuItem, index) => (
                 <li
                   key={index}

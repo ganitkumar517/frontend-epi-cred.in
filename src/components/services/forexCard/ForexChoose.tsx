@@ -1,9 +1,9 @@
 import React from 'react';
 import Choose from '../common/Choose';
-import Approval from '../../../../public/services/easy-comparison.svg';
-import Hassle from '../../../../public/services/Trusted-partner.svg';
-import Offers from '../../../../public/services/home-delivery.svg';
-import Quick from '../../../../public/services/support.svg';
+import Approval from '../../../../public/services/easy-comparison.webp';
+import Hassle from '../../../../public/services/Trusted-partner.webp';
+import Offers from '../../../../public/services/home-delivery.webp';
+import Quick from '../../../../public/services/support.webp';
 
 const cardData = [
   {
@@ -31,11 +31,11 @@ const cardData = [
 const ForexChoose = () => {
   return (
     <div>
-      <Choose 
-        heading="Why Should You Choose   " 
+      <Choose
+        heading="Why Should You Choose   "
         highlight="EpiCred For Your Forex Card"
         paragraph="Purchasing a Forex card might seem simple; however, it is a complex process with a lot of time-consuming efforts. Shortlisting different banks, being cautious of extra charges, getting the best exchange rate, and going through lengthy documentation are required. On top of that, choosing a wrong card can lead to extra charges, limited usage, and possible security risk while traveling abroad for study. "
-        cardData={cardData} 
+        cardData={cardData}
       />
     </div>
   );

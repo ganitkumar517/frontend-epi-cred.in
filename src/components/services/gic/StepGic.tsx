@@ -1,9 +1,9 @@
 import React from 'react'
 import Consultation from '../../../../public/country-page/consult.png'
-import Application from '../../../../public/services/application.svg'
-import Documentation from '../../../../public/services/documentation.svg'
-import Funding from '../../../../public/services/funding.svg'
-import Tracking from '../../../../public/services/tracking.svg'
+import Application from '../../../../public/services/application.webp'
+import Documentation from '../../../../public/services/documentation.webp'
+import Funding from '../../../../public/services/funding.webp'
+import Tracking from '../../../../public/services/tracking.webp'
 import StepGuide from '../common/StepGuide'
 
 const StepGic = () => {

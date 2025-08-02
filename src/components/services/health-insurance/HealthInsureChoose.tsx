@@ -3,7 +3,7 @@ import Choose from '../common/Choose';
 import Approval from '../../../../public/country-page/comprehensive.png';
 import Hassle from '../../../../public/country-page/premium.png';
 import Offers from '../../../../public/country-page/tailored.png';
-import Quick from '../../../../public/services/support.svg';
+import Quick from '../../../../public/services/support.webp';
 import Quicks from '../../../../public/country-page/supports.png';
 
 const cardData = [
@@ -37,11 +37,11 @@ const cardData = [
 const HealthInsureChoose = () => {
   return (
     <div>
-      <Choose 
-        heading="Why Choose EpiCred for " 
+      <Choose
+        heading="Why Choose EpiCred for "
         highlight="Health Insurance?"
         paragraph=""
-        cardData={cardData} 
+        cardData={cardData}
       />
     </div>
   );

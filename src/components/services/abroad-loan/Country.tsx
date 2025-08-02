@@ -27,35 +27,35 @@ export default function CountryCard() {
     const countries = [
         {
             "name": "Australia",
-            "image": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731410768/country-image/hbp8utu4ijevgm9qxdj4.svg"
+            "image": "/images/australia.webp"
         },
         {
             "name": "Canada",
-            "image": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731410770/country-image/bffw36jm3uc2g7zqgewu.svg"
+            "image": "/images/canada.webp"
         },
         {
             "name": "France",
-            "image": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731410768/country-image/jimx9jnqrv9xw7qirbee.svg"
+            "image": "/images/france.webp"
         },
         {
             "name": "Germany",
-            "image": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731410771/country-image/llly8scgyogl2tvdkfs9.svg"
+            "image": "/images/germany.webp"
         },
         {
             "name": "Ireland",
-            "image": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731410769/country-image/ws4lq8qtmfeha5hpaikg.svg"
+            "image": "/images/ireland.webp"
         },
         {
             "name": "New Zealand",
-            "image": "/country-image/New-zealand.svg"
+            "image": "/images/new-zealand.webp"
         },
         {
             "name": "United kingdom",
-            "image": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731410768/country-image/spnjnw19uvqdomcmjj3x.svg"
+            "image": "/images/UK.webp"
         },
         {
             "name": "United States",
-            "image": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731410769/country-image/jzm7ygh3tdmhdcjw7i7s.svg"
+            "image": "/images/USA.webp"
         }
     ]
 

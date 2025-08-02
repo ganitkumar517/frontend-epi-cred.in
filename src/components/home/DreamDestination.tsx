@@ -15,14 +15,14 @@ export default function DreamDestination() {
 
     // Country route mapping
     const countryRoutes: { [key: string]: string } = {
-        'Australia': '/images/australia.webp',
-        'Canada': '/images/canada.webp',
-        'France': '/images/france.webp',
-        'Germany': '/images/germany.webp',
-        'Ireland': '/images/ireland.webp',
-        'United kingdom': '/images/UK.webp',
-        'United States': '/images/USA.webp',
-        'New Zealand': '/images/new-zealand.webp'
+        'Australia': 'https://epicred.in/abroad-education-loan/student-loan-australia',
+        'Canada': 'https://epicred.in/abroad-education-loan/student-loan-canada',
+        'France': 'https://epicred.in/abroad-education-loan/student-loan-france',
+        'Germany': 'https://epicred.in/abroad-education-loan/student-loan-germany',
+        'Ireland': 'https://epicred.in/abroad-education-loan/education-loan-for-ireland',
+        'United kingdom': 'https://epicred.in/abroad-education-loan/student-loan-uk',
+        'United States': 'https://epicred.in/abroad-education-loan/us-student-loans',
+        'New Zealand': 'https://epicred.in/abroad-education-loan/education-loan-new-zealand'
     };
 
     const renderCountryCard = (country: Country, index: number) => (

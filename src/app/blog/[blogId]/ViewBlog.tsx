@@ -615,9 +615,9 @@ const ViewBlog = () => {
                                             dangerouslySetInnerHTML={{ __html: contentWithIds }}
                                         />
                                     }
-                                    <div className='border-l-4 border-[#4479CE] p-6 mt-12 w-full flex  gap-4 justify-between rounded-xl' style={{ boxShadow: '0px 4px 32px 0px rgba(68, 115, 206, 0.12)' }}>
+                                    <div className='border-l-4 border-[#4479CE] p-6 mt-12 w-full flex flex-col  gap-4  rounded-xl' style={{ boxShadow: '0px 4px 32px 0px rgba(68, 115, 206, 0.12)' }}>
                                         <div className='flex items-start  gap-4'>
-                                            <Image src={blog?.overviewWriter.userProfilePic} alt={blog?.overviewWriter.name} width={40} height={40} className='rounded-full border w-10 h-10  object-contain p-1 mx-auto md:mx-0' />
+                                            <Image src={blog?.overviewWriter.userProfilePic} alt={blog?.overviewWriter.name} width={40} height={40} className='rounded-full border w-10 h-10  object-contain p-1' />
                                             <div className='flex items-start flex-col gap-1'>
                                                 <div className='md:text-sm text-xs'>Written by:</div>
                                                 <a
@@ -629,8 +629,9 @@ const ViewBlog = () => {
                                             </div>
                                         </div>
                                         <div className='flex items-start flex-col gap-1'>
-                                            <div className='md:text-sm text-xs'>Date:</div>
-                                            <div className='md:text-sm text-xs text-[#6941C6]'>{dayjs(blog?.updatedAt).format('DD/MM/YYYY')}</div>
+                                            {/* <div className='md:text-sm text-xs'>Date:</div>
+                                            <div className='md:text-sm text-xs text-[#6941C6]'>{dayjs(blog?.updatedAt).format('DD/MM/YYYY')}</div> */}
+                                            <div className='text-xs md:text-sm text-[#667085]'>{blog?.overviewWriter?.overviewDescription}</div>
                                         </div>
                                     </div>
                                 </div>

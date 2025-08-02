@@ -94,7 +94,7 @@ export default function RecentBlog({ selectedChips, setSelectedChips }: { select
                 )}
                 <div className='grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-6 lg:gap-10 pb-10'>
                     {recentBlogs?.map((blog: blog, index: number) => (
-                        <div key={index} className="p-5 space-y-3 border rounded-lg lg:h-auto sm:h-[400px] md:h-[480px] lg:w-[384px] w-full cursor-pointer" onClick={() => router.push(`/blog/${blog.slug_url}`)}>
+                        <div key={index} className="mx-auto p-5 space-y-3 border rounded-lg lg:h-auto sm:h-[400px] md:h-[480px] lg:w-[384px] w-full cursor-pointer" onClick={() => router.push(`/blog/${blog.slug_url}`)}>
                             <Image src={blog.thumbnail_url} width={384} height={240} alt={blog.title} className='object-cover w-full lg:w-[384px]  h-[180px] md:h-[240px]' />
                             <p className="text-sm font-semibold text-[#667085]">
                                 <a

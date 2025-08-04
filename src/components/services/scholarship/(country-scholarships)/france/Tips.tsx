@@ -15,9 +15,9 @@ export default function Tips() {
                 <PointWithCheck description={"Write an honest and well-structured SOP that highlights your academic achievements, extracurricular activities, leadership qualities, and future goals. Show how the scholarship will help you achieve them. "} />
                 <PointWithCheck description={"Double-check that all required documents are included, properly formatted, and free from errors before submitting. "} />
             </div>
-            <ContactForm isShow={true} onClose={function (formSubmitted: boolean): void {
+            {/* <ContactForm isShow={true} onClose={function (formSubmitted: boolean): void {
                 throw new Error('Function not implemented.')
-            }} prize={'Scholarship France'} leadBySource={''} country={''} onClickName={''} />
+            }} prize={'Scholarship France'} leadBySource={''} country={''} onClickName={''} /> */}
             <Description description='Scholarships can help you a lot in managing your budget for studying in France. But it is also a fact that some of the expenses need to be covered by an education loan as not all scholarships will offer full living costs and institution fees. Education loans help in this to cover a major portion of your expenses.   ' />
             <Description description='Now. If you are confused about education loans or finding it difficult to understand the terms, you should seek help from EpiCred. We have expertise in this, and we are also partnered with many banks and NBFCs. We can help you get the best loan at the cheapest interest rate possible. Our team of loan experts will help you in each step by taking care of everything till disbursement. All this is free of cost. ' />
         </div>

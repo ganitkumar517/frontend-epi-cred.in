@@ -1,9 +1,9 @@
 import React from 'react';
-const TopBrandsImage = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731404814/services/qzg4aznkoyedxeea2vvd.svg";
-const GlobalCoverageImage = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731404886/services/cq3cyms0w3dbd6mevjdc.svg";
-const FlexiblePlansImage = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731404825/services/f4zw3iltdgznsowpbtco.svg";
-const SeamlessActivationImage = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731404814/services/ys4oeggrnllt00bazely.svg";
-import Seamless from './../../../../public/services/seamless.png'
+import TopBrandsImage from '../../../../public/services/top-brand.webp'
+import GlobalCoverageImage from '../../../../public/services/global.webp'
+import FlexiblePlansImage from '../../../../public/services/flexible-plan.webp'
+import SeamlessActivationImage from '../../../../public/services/support1.webp'
+import Seamless from './../../../../public/services/seamless-activation.webp'
 import WhyUsFeatures from '../common/WhyUsFeatures';
 
 const cardData = [

@@ -9,6 +9,7 @@ import Faq from "./Faq";
 import SendIcon from "@mui/icons-material/Send";
 import { useRouter } from "next/navigation";
 import TypesTable from "./Typestable";
+import BankAccountServiceForm from "../common/forms/services/BankAccountServiceForm";
 
 export default function Page() {
     const internationalSectionRef = useRef<HTMLDivElement>(null);
@@ -42,7 +43,7 @@ export default function Page() {
                         onButton1Click={() =>
                             router.push("/education-loan-eligibility-checker")
                         }
-                        onButton2Click={() => setIsDialogOpen(true)}
+                        onButton2Click={() => null}
                     />
 
                     <div className="md:px-10 lg:px-20 mt-12 px-4">
@@ -235,7 +236,7 @@ export default function Page() {
                         </div>
                     </div>
 
-                    <div className="mt-16  text-center px-4 lg:px-20 md:px-10">
+                    {/* <div className="mt-16  text-center px-4 lg:px-20 md:px-10">
                         <h3 className="md:text-base  text-xs font-normal ">
                             Talk to Our Experts Today and get your account setup in just a few
                             days
@@ -248,8 +249,10 @@ export default function Page() {
                         >
                             Talk To Our Expert
                         </button>
+                    </div> */}
+                    <div id="form" className='pt-16'>
+                        <BankAccountServiceForm onClickName="apply now button" />
                     </div>
-
                     <Faq />
                 </div>
                 <Footer />

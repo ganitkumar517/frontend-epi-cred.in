@@ -61,7 +61,7 @@ export default function DreamDestination() {
             <div className="lg:mb-28 xl:mb-28 mb-10 text-center flex justify-center flex-col items-center">
                 <h2 className="text-[#3A3A3A] font-bold lg:text-3xl md:text-2xl text-base relative">
                     Loan for your
-                    <h2 className="text-gradient ml-2 lg:inline xl:inline md:inline">Dream Destination</h2>
+                    <h2 className="text-gradient ml-2 inline">Dream Destination</h2>
                 </h2>
                 <p className="lg:text-xl mt-6 text-base">
                     You can choose from top countries for your dream

@@ -17,7 +17,7 @@ export default function Introduction() {
                 <Description description='These universities have renowned faculties, and even the research faculties are very advanced. You will get all the resources you need to learn and grow. All these things will help you get high-paying, in-demand jobs, and if you have entrepreneurial aspirations, you are going to learn all about how you can scale a business.' />
                 <Description description='Studying in Ireland is relatively cheaper than studying in the US, UK, or Canada. However, paying the fees and managing other expenses is still a big challenge. Most students take out education loans for this purpose. Apart from this, scholarships are really good options that will help you reduce this burden. Let us discuss what scholarships are available for Indian students to study in Ireland.' />
             </div>
-            <CTAButton description='Unlock Global Education Opportunities' buttonText='Get Expert Scholarship Guidance for Free!' onClick={() => { }} />
+            <CTAButton description='Unlock Global Education Opportunities' buttonText='Get Expert Scholarship Guidance for Free!' onClick={() => window.location.href = "#form"} />
         </div>
     )
 }

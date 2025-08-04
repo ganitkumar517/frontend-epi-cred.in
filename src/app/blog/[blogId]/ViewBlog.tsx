@@ -23,6 +23,9 @@ import './style.css'
 import XIcon from '@mui/icons-material/X';
 import Loading from '../loading'
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
+import RecentBlog from './RecentBlog'
+import { useContactFormMutation } from '@/store/api/homeApi'
+import toast from 'react-hot-toast'
 
 const tools = [
     { name: 'Cost of living abroad', url: '/living-calculator' },
@@ -33,7 +36,6 @@ const tools = [
     { name: 'Loan Repayment Calculator', url: '/loan-repayment-calculator' },
     { name: 'Weather Abroad', url: '/weather-abroad' },
     { name: 'Budget Calculator', url: '/budget-calculator' },
-
 ];
 
 interface ShareUrls {
@@ -45,13 +47,22 @@ interface ShareUrls {
 
 const ViewBlog = () => {
     const { blogId } = useParams()
-    const [getBlogById] = useGetBlogByIdMutation();
+    const [getBlogById, { isLoading }] = useGetBlogByIdMutation();
+    const [contactForm, { isLoading: isContactLoading }] = useContactFormMutation();
     const [blog, setBlog] = useState<any>(null)
     const [contentWithIds, setContentWithIds] = useState<string>("");
     const [loading, setLoading] = useState(true);
     const router = useRouter();
     const [headings, setHeadings] = useState<{ id: string; text: string; number: string; level: number, tag: string, isFirstInGroup: boolean, isLastInGroup: boolean }[]>([]);
     const [activeHeading, setActiveHeading] = useState<string>("");
+
+    // Contact form state
+    const [formData, setFormData] = useState({
+        name: '',
+        email: '',
+        countryCode: 'IN',
+        mobile: '',
+    });
 
     useEffect(() => {
         (async () => {
@@ -123,7 +134,7 @@ const ViewBlog = () => {
 
     useEffect(() => {
         if (contentWithIds) {
-            setActiveHeading(headings[0].id)
+            setActiveHeading(headings[0]?.id)
             const handleScroll = () => {
                 let currentActive = '';
                 headings.forEach((heading) => {
@@ -159,7 +170,6 @@ const ViewBlog = () => {
         }
     };
 
-
     useEffect(() => {
         if (!activeHeading) return;
 
@@ -181,7 +191,6 @@ const ViewBlog = () => {
             });
         }
     }, [activeHeading]);
-
 
     const [showMore, setShowMore] = useState(false)
     const toolsToShow = showMore ? tools : tools.slice(0, 4)
@@ -223,22 +232,72 @@ const ViewBlog = () => {
         }
     };
 
+    // Contact form handlers
+    const handleFormChange = (e: React.ChangeEvent<HTMLInputElement | { name?: string; value: unknown }>) => {
+        const { name, value } = e.target;
+        setFormData((prev) => ({
+            ...prev,
+            [name as string]: value,
+        }));
+    };
+
+    const handleCountryCodeChange = (event: SelectChangeEvent<string>) => {
+        setFormData((prev) => ({
+            ...prev,
+            countryCode: event.target.value,
+        }));
+    };
+
+    const handleContactFormSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+        event.preventDefault();
+
+        // Basic validation
+        if (!formData.name.trim() || !formData.email.trim() || !formData.mobile.trim()) {
+            toast.error('Please fill all required fields.', { style: { marginTop: "80px" } });
+            return;
+        }
+        // Optionally, add more validation here
+
+        try {
+            const payload = {
+                name: formData.name,
+                email: formData.email,
+                countryCode: formData.countryCode,
+                phoneNumber: formData.mobile,
+                number: `${formData.countryCode}-${formData.mobile}`,
+                service: "Counselling",
+                onClickName: 'blog page counselling form',
+                leadBySource: window.location.href
+            };
+            const res = await contactForm(payload as any).unwrap();
+            toast.success('Booking successful! We will contact you soon.', { style: { marginTop: "80px" } });
+            setFormData({
+                name: '',
+                email: '',
+                countryCode: 'IN',
+                mobile: '',
+            });
+        } catch (err: any) {
+            toast.error(err?.data?.message || 'Something went wrong. Please try again.', { style: { marginTop: "80px" } });
+        }
+    };
+
     const articleSchema = blog ? {
         "@context": "https://schema.org",
         "@type": "Article",
         "mainEntityOfPage": {
             "@type": "WebPage",
-            "@id": `https://epicred.in/blog/${blog.slug_url || ""}`
+            "@id": `https://epicred.in/blog/${blog?.slug_url || ""}`
         },
-        "headline": blog.metaTitle || blog.title || "",
-        "description": blog.metaDescription || blog.summary || "",
-        "dateModified": blog.updatedAt || new Date().toISOString(),
-        "image": blog.thumbnail_url ? [blog.thumbnail_url] : ["https://epicred.in/default-image.jpg"], // fallback image
+        "headline": blog?.metaTitle || blog?.title || "",
+        "description": blog?.metaDescription || blog?.summary || "",
+        "dateModified": blog?.updatedAt || new Date().toISOString(),
+        "image": blog?.thumbnail_url ? [blog?.thumbnail_url] : ["https://epicred.in/default-image.jpg"], // fallback image
         "author": {
             "@type": "Person",
-            "name": blog.overviewWriter?.name || blog.userName || "EpiCred Author",
-            "url": blog.overviewWriter?.slug
-                ? `https://epicred.in/writer-page/${blog.overviewWriter.slug}`
+            "name": blog?.overviewWriter?.name || "EpiCred Author",
+            "url": blog?.overviewWriter?.slug
+                ? `https://epicred.in/writer-page/${blog?.overviewWriter?.slug}`
                 : "https://epicred.in/about-us"
         },
         "publisher": {
@@ -250,7 +309,6 @@ const ViewBlog = () => {
             }
         }
     } : null;
-
 
     const breadcrumbSchema = blog ? {
         "@context": "https://schema.org/",
@@ -277,16 +335,15 @@ const ViewBlog = () => {
         ]
     } : null;
 
-
     const metaData = blog?.metaData ? extractJsonFromScript(blog.metaData) : "";
-    const schemaData = metaData;
+    // Only use schemaData if it contains "@context": "https://schema.org"
+    let schemaData = metaData;
 
-    if (loading) {
+    if (loading || isLoading) {
         return (
             <Loading />
         );
     }
-    console.log(headings, 'thsi si headi bg')
     return (
         <>
             {schemaData && (
@@ -558,17 +615,23 @@ const ViewBlog = () => {
                                             dangerouslySetInnerHTML={{ __html: contentWithIds }}
                                         />
                                     }
-                                    <div className='border-l-4 border-[#4479CE] p-6 mt-12 w-full flex  gap-4 justify-between rounded-xl' style={{ boxShadow: '0px 4px 32px 0px rgba(68, 115, 206, 0.12)' }}>
+                                    <div className='border-l-4 border-[#4479CE] p-6 mt-12 w-full flex flex-col  gap-4  rounded-xl' style={{ boxShadow: '0px 4px 32px 0px rgba(68, 115, 206, 0.12)' }}>
                                         <div className='flex items-start  gap-4'>
-                                            <Image src={blog?.overviewWriter.userProfilePic} alt={blog?.overviewWriter.name} width={40} height={40} className='rounded-full border w-10 h-10  object-contain p-1 mx-auto md:mx-0' />
+                                            <Image src={blog?.overviewWriter.userProfilePic} alt={blog?.overviewWriter.name} width={40} height={40} className='rounded-full border w-10 h-10  object-contain p-1' />
                                             <div className='flex items-start flex-col gap-1'>
                                                 <div className='md:text-sm text-xs'>Written by:</div>
-                                                <div className='hover:underline text-[#4479CE] md:text-sm text-xs cursor-pointer' onClick={() => router.push(`/writer-page/${blog?.overviewWriter?.slug}`)}>{blog?.userName.split(' ')[0]}</div>
+                                                <a
+                                                    className='hover:underline text-[#4479CE] md:text-sm text-xs cursor-pointer'
+                                                    href={`/writer-page/${blog?.overviewWriter?.slug}`}
+                                                >
+                                                    {blog?.overviewWriter?.name?.split(' ')[0]}
+                                                </a>
                                             </div>
                                         </div>
                                         <div className='flex items-start flex-col gap-1'>
-                                            <div className='md:text-sm text-xs'>Date:</div>
-                                            <div className='md:text-sm text-xs text-[#4479CE]'>{dayjs(blog?.updatedAt).format('DD/MM/YYYY')}</div>
+                                            {/* <div className='md:text-sm text-xs'>Date:</div>
+                                            <div className='md:text-sm text-xs text-[#6941C6]'>{dayjs(blog?.updatedAt).format('DD/MM/YYYY')}</div> */}
+                                            <div className='text-xs md:text-sm text-[#667085]'>{blog?.overviewWriter?.overviewDescription}</div>
                                         </div>
                                     </div>
                                 </div>
@@ -583,7 +646,7 @@ const ViewBlog = () => {
                                             </span>
                                         </div>
                                         <div className="p-3">
-                                            <Box component="form" onSubmit={(event) => event.preventDefault()} sx={{ mt: 1 }}>
+                                            <Box component="form" onSubmit={handleContactFormSubmit} sx={{ mt: 1 }}>
                                                 <Grid container spacing={2}>
                                                     <Grid item xs={12}>
                                                         <label className="mb-1 text-xs">Name</label>
@@ -596,6 +659,8 @@ const ViewBlog = () => {
                                                             placeholder="Enter your Name"
                                                             InputProps={{ sx: { height: '30px' } }}
                                                             inputProps={{ style: { fontSize: '12px', padding: '6px 8px' } }}
+                                                            value={formData.name}
+                                                            onChange={handleFormChange}
                                                         />
                                                     </Grid>
                                                     <Grid item xs={12}>
@@ -609,6 +674,8 @@ const ViewBlog = () => {
                                                             placeholder="Enter your Email"
                                                             InputProps={{ sx: { height: '30px' } }}
                                                             inputProps={{ style: { fontSize: '12px', padding: '6px 8px' } }}
+                                                            value={formData.email}
+                                                            onChange={handleFormChange}
                                                         />
                                                     </Grid>
                                                     <Grid item xs={10}>
@@ -619,8 +686,9 @@ const ViewBlog = () => {
                                                             <Select
                                                                 labelId="country-code-label"
                                                                 id="outlined-select-currency"
-                                                                value="IN"
-                                                                onChange={() => { }}
+                                                                value={formData.countryCode}
+                                                                name="countryCode"
+                                                                onChange={handleCountryCodeChange}
                                                                 sx={{ height: "30px", fontSize: '12px', width: "85px" }}
                                                             >
                                                                 {[
@@ -649,6 +717,8 @@ const ViewBlog = () => {
                                                             InputProps={{
                                                                 sx: { height: '30px', fontSize: '12px', padding: '6px 8px' },
                                                             }}
+                                                            value={formData.mobile}
+                                                            onChange={handleFormChange}
                                                         />
                                                     </Grid>
                                                 </Grid>
@@ -660,8 +730,12 @@ const ViewBlog = () => {
                                                         By continuing, I have read EpiCred's <span className="text-[#3A71FF]">terms</span> and <span className="text-[#3A71FF]">privacy policy.</span>
                                                     </div>
                                                     <Box className="flex gap-4 justify-center mt-2">
-                                                        <button type="submit" className="bg-custom-effect hover:scale-105 transition-custom py-3 text-xs px-5 w-60 rounded-lg text-white my-2 font-bold">
-                                                            Continue Booking
+                                                        <button
+                                                            type="submit"
+                                                            className="bg-custom-effect hover:scale-105 transition-custom py-3 text-xs px-5 w-60 rounded-lg text-white my-2 font-bold"
+                                                            disabled={isContactLoading}
+                                                        >
+                                                            {isContactLoading ? 'Booking...' : 'Continue Booking'}
                                                         </button>
                                                     </Box>
                                                     <Box className="mt-4">
@@ -695,9 +769,10 @@ const ViewBlog = () => {
                                 </div>
                             </div>
                         </div>
-                        <div className='mt-10 md:pl-64'>
-                            <RelatedBlog blogTopic={blog?.topic} />
-                        </div>
+                    </div>
+                    <div className='mt-28'>
+                        <RelatedBlog blogTopic={blog?.topic} />
+                        <RecentBlog selectedChips={[]} setSelectedChips={() => null} />
                     </div>
                 </div>
                 <Footer />

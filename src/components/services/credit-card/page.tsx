@@ -22,6 +22,7 @@ import OurServices from '../abroad-loan/OurServices';
 import CountryCard from '../abroad-loan/Country';
 import FaqPage from './Faq';
 import Review from '../common/Review';
+import UsCreditCardServiceForm from '@/components/common/forms/services/UsCreditCardServiceForm';
 
 interface FormValues {
     name: string;
@@ -80,7 +81,7 @@ const page = () => {
                         absoluteImageWidth={400}
                         absoluteImageHeight={400}
                         onButton1Click={() => router.push('/education-loan-eligibility-checker')}
-                        onButton2Click={() => setIsDialogOpen(true)}
+                        onButton2Click={() => null}
                     />
                     <ClaimFormDialog
                         isShow={isDialogOpen}
@@ -98,6 +99,9 @@ const page = () => {
                     {/* <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Credit Card!" isLoading={isLoading} /> */}
                     <OurServices />
                     <CountryCard />
+                    <div id='form' className='pt-16'>
+                        <UsCreditCardServiceForm onClickName='apply now button' />
+                    </div>
                     <FaqPage />
                 </div>
                 <Footer />

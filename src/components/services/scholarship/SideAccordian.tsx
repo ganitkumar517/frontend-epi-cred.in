@@ -71,7 +71,7 @@ const SideAccordion: React.FC<SideAccordionProps> = ({
   };
   console.log(selectedFiltersQuery, 'selectedFiltersQuery')
   return (
-    <div className="lg:px-20 px-4 ">
+    <div id='filter' className="lg:px-20 px-4 ">
       <div className='bg-[#E4D4FF99] p-5 rounded-xl px-5'>
         <div className="flex flex-wrap gap-6 justify-center items-center">
           <div className="flex gap-6 py-2">

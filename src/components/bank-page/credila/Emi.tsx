@@ -141,11 +141,13 @@ const Emi = () => {
                 ))}
             </div>
             <p className='  py-2 md:text-sm text-xs font-bold text-center'>Looking for the best education loan options? Let us help you secure the right loan tailored to your study plans</p>
-            <button
-                className=" md:text-base my-4 text-xs shin bg-custom-effect p-2 w-full lg:w-[200px] rounded-lg text-white font-bold hover:scale-105 transition-custom mx-auto mt-5"
-            >
-                Talk To our Expert
-            </button>
+            <a href='#form' className='mx-auto'>
+                <button
+                    className=" md:text-base my-4 text-xs shin bg-custom-effect p-2 w-full lg:w-[200px] rounded-lg text-white font-bold hover:scale-105 transition-custom mx-auto mt-5"
+                >
+                    Talk To our Expert
+                </button>
+            </a>
         </div>
     );
 };

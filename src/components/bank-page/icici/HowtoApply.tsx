@@ -51,15 +51,16 @@ export default function HowToApply() {
                     <p className='md:text-sm text-xs font-light  max-w-full xl:max-w-[350px] md:max-w-[550px] w-full text-center md:text-left'>
                         Looking for the best education loan options? Let us help you secure the right loan tailored to your study plans
                     </p>
+                    <a href='#form'>
+                        <button className='bg-white text-black w-full text-xs md:text-sm md:w-auto py-2 px-10 rounded-lg'>
+                            <p
+                                className='font-bold text-center text-gradient text-xs md:text-sm'
 
-                    <button className='bg-white text-black w-full text-xs md:text-sm md:w-auto py-2 px-10 rounded-lg'>
-                        <p
-                            className='font-bold text-center text-gradient text-xs md:text-sm'
-
-                        >
-                            Talk To Our Expert
-                        </p>
-                    </button>
+                            >
+                                Talk To Our Expert
+                            </p>
+                        </button>
+                    </a>
                 </div>
             </div>
             <div className='flex items-end justify-end md:-mb-44 -mb-40'>

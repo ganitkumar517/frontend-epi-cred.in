@@ -31,15 +31,16 @@ const ZeroPercent = () => {
                     <p className='md:text-sm text-xs font-light  max-w-full md:max-w-[600px] text-justify md:text-left'>
                         EpiCred has helped thousands of students get advice on education loans and studying abroad. Whether you talk to someone directly or just get the information you need, it’s a great place to start your journey.
                     </p>
+                    <a href="#form">
+                        <button className='bg-white text-black w-full text-xs md:text-sm md:w-auto py-2 px-10 rounded-lg'>
+                            <p
+                                className='font-bold text-center text-gradient '
 
-                    <button onClick={handleTalkToExpert} className='bg-white text-black w-full text-xs md:text-sm md:w-auto py-2 px-10 rounded-lg'>
-                        <p
-                            className='font-bold text-center text-gradient '
-
-                        >
-                            Talk To Our Expert
-                        </p>
-                    </button>
+                            >
+                                Talk To Our Expert
+                            </p>
+                        </button>
+                    </a>
                 </div>
             </div>
             <ClaimFormDialog

@@ -12,6 +12,7 @@ import ScholarshipShowCard from '@/components/services/scholarship/ScholarshipSh
 import scholarshipData from '../../../../constants/scholarshipsData.json'
 import { useParams } from 'next/navigation';
 import NotFound from '@/app/not-found';
+import ScholarshipServiceForm from '@/components/common/forms/services/ScholarshipServiceForm';
 
 interface FormValues {
     name: string;
@@ -45,7 +46,7 @@ const page = () => {
     const normalize = (str: string) =>
         str
             .replace(/[\u2018\u2019\u201A\u201B\u2032\u2035]/g, "'") // replace fancy apostrophes with '
-            .replace(/&/g, 'and') 
+            .replace(/&/g, 'and')
             .split(' ')
             .join('-')
             .toLowerCase();
@@ -105,7 +106,10 @@ const page = () => {
                         </div>
                         <AboutScholarship scholarships={scholarshipDetails} />
                         {/* <FAQ topic='services/scholarship' /> */}
-                        <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Scholarship" isLoading={isLoading} />
+                        <div id='form' className='pt-12'>
+                            <ScholarshipServiceForm onClickName='apply now button' countryName='' />
+                        </div>
+                        {/* <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Scholarship" isLoading={isLoading} /> */}
                     </div>
                 </div>
                 <Footer />

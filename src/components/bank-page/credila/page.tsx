@@ -1,3 +1,4 @@
+'use client'
 import React from 'react'
 import Nav from '@/components/common/Nav'
 import BankBanner from '@/components/common/BankBanner'
@@ -9,6 +10,7 @@ import Emi from './Emi'
 import Faq from './Faq'
 import ToolService from '../avanse/ToolService'
 import MajorBenefits from './MajorBenefits'
+import CredilaLenderForm from '@/components/common/forms/lenders/CredilaLenderForm'
 
 const Page = () => {
     const breadcrumbSchema =
@@ -58,6 +60,9 @@ const Page = () => {
                 <MajorBenefits />
                 <Eligibility />
                 <Emi />
+                <div id='form' className='pt-16'>
+                    <CredilaLenderForm onClickName='apply now button' />
+                </div>
                 <Faq />
                 <Footer />
             </Nav>

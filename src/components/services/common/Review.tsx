@@ -1,13 +1,13 @@
 import React from 'react'
-import Review1 from '../../../../public/services/review1.svg'
-import Review2 from '../../../../public/services/review2.svg'
+import Review1 from '../../../../public/services/review1.webp'
+import Review2 from '../../../../public/services/review2.webp'
 import Image from 'next/image'
 import AliceCarousel from 'react-alice-carousel';
 import 'react-alice-carousel/lib/alice-carousel.css';
 
 const Review = () => {
 
-    const cardsData =[
+    const cardsData = [
         {
             id: 1,
             description: "Epicred helped me find the best forex card with zero hassle. The process was smooth, and I felt secure using it while studying in the UK. Highly recommend!",

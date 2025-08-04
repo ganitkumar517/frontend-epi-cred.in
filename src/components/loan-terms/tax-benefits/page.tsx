@@ -14,6 +14,7 @@ import MaxDeduction from './MaxDeducation'
 import StepsClaim from './StepsClaim'
 import HowToApply from './HowToApply'
 import FaqPage from './Faq'
+import TexBenefitsForm from '@/components/common/forms/loan-terms/TexBenefitsForm'
 
 
 
@@ -37,19 +38,23 @@ const page = () => {
                     rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px]  h-[300px] hidden md:block"
                     rightImageSrc="/refer-earn/tax-benefits.png"
                     onButton1Click={() => router.push('/education-loan-eligibility-checker')}
+                    onButton2Click={() => null}
                 />
                 <div className='flex flex-col lg:gap-12 md:gap-6 gap-4 mt-12'>
                     <p className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4 '>Higher studies involve considerable monetary expenses, and hence the majority of students and their parents decide to take education loans to fund these expenses. The good news? The Indian government offers significant education loan tax benefits to ease this financial burden. Under Section 80E of the Income Tax Act, the interest paid on education loans is eligible for tax deduction by the borrower.</p>
                     <IncomeTaxAct />
                     <EducationLoan />
                     <TaxExemption />
-                    <ContactForm isShow={true} onClose={function (formSubmitted: boolean): void {
+                    {/* <ContactForm isShow={true} onClose={function (formSubmitted: boolean): void {
                         throw new Error('Function not implemented.')
-                    }} prize={"Education Loan Tax Benefits"} leadBySource={''} country={''} onClickName={''} />
+                    }} prize={"Education Loan Tax Benefits"} leadBySource={''} country={''} onClickName={''} /> */}
                     <FinancialInstitute />
                     <MaxDeduction />
                     <StepsClaim />
                     <HowToApply />
+                    <div id='form' className='pt-6'>
+                        <TexBenefitsForm onClickName='apply now button' />
+                    </div>
                     <FaqPage />
                 </div>
 

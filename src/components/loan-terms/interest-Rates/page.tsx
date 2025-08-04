@@ -9,6 +9,7 @@ import FactorsAffect from './FactorsAffect'
 import EducationLoanRates from './EducationLoanRates'
 import TipsGet from './TipsGet'
 import FaqPage from './Faq'
+import InterestRateForm from '@/components/common/forms/loan-terms/InterestRateForm'
 
 
 const page = () => {
@@ -32,12 +33,16 @@ const page = () => {
                     rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px]  h-[300px] hidden md:block"
                     rightImageSrc="/refer-earn/interest-rates.png"
                     onButton1Click={() => router.push('/education-loan-eligibility-checker')}
+                    onButton2Click={() => null}
                 />
                 <div className='flex flex-col lg:gap-12 md:gap-6 gap-4 mt-12'>
                     <p className='md:text-sm text-xs font-light lg:px-20 md:px-10 px-4 '>Planning to pursue higher education but worried about expenses? An education loan can be your financial backbone, but choosing the right lender with the best interest rate is very crucial.If you are planning to study in India or heading abroad, this guide will help you understand how education loan interest rates work, what factors affect them, and how different banks and NBFCs compare..</p>
                     <FactorsAffect />
                     <EducationLoanRates />
                     <TipsGet />
+                    <div id='form' className='pt-6'>
+                        <InterestRateForm onClickName='apply now button' />
+                    </div>
                     <FaqPage />
                 </div>
 

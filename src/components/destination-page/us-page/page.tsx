@@ -23,6 +23,7 @@ import HowToCalculate from './HowToCalculate'
 import OurPartners from './OurPartner'
 import HowToApply from './HowToApply'
 import FaqPage from './Faq'
+import CountryForm from '@/components/common/forms/destination/CountryForm'
 
 
 
@@ -78,9 +79,9 @@ const page = () => {
                     <Types />
                     <Cost />
                     <ExpenseCovered />
-                    <ContactForm isShow={true} onClose={function (formSubmitted: boolean): void {
+                    {/* <ContactForm isShow={true} onClose={function (formSubmitted: boolean): void {
                         throw new Error('Function not implemented.')
-                    }} prize={"USA Education Loan"} leadBySource={''} country={''} onClickName={''} />
+                    }} prize={"USA Education Loan"} leadBySource={''} country={''} onClickName={''} /> */}
                     <TopBanks />
                     <LoanAmount />
                     <InterestRates />
@@ -94,10 +95,13 @@ const page = () => {
                     <HowToCalculate />
                     <OurPartners description='We at EPiCred know that finding the best is a complex process and takes too much effort. You will have to remember the jargon and compare it here and there, searching for the best student loan option. Things get worse if you do not have collateral to provide. All in all, there are plenty of things you will have to go through in this process. But here is what you can do: If you really want to find the best education loan, EpiCred can help you. We make this complex process very easy for you and take care of everything step by step, and there is no service charge. Additionally, we are partnered with multiple lenders. Here is the list:' />
                     <HowToApply />
+                    <div id='form' className='pt-16'>
+                        <CountryForm onClickName='apply now button' countryName='USA' />
+                    </div>
                     <FaqPage />
-                    <ContactForm isShow={true} onClose={function (formSubmitted: boolean): void {
+                    {/* <ContactForm isShow={true} onClose={function (formSubmitted: boolean): void {
                         throw new Error('Function not implemented.')
-                    }} prize={"USA Education Loan"} leadBySource={''} country={''} onClickName={''} />
+                    }} prize={"USA Education Loan"} leadBySource={''} country={''} onClickName={''} /> */}
 
                 </div>
 

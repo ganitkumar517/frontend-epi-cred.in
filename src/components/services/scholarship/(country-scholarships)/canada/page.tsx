@@ -14,6 +14,7 @@ import UniversitySpecificScholarship from './UniversitySpecificScholarship';
 import Tips from './Tips';
 import Nav from '@/components/common/Nav';
 import Footer from '@/components/common/Footer';
+import ScholarshipServiceForm from '@/components/common/forms/services/ScholarshipServiceForm';
 
 const tabItems = [
     { label: 'Introduction', content: <Introduction /> },
@@ -69,7 +70,7 @@ export default function page() {
                         'Scholarships with No Repayment Option',
                     ]}
                     button1Text="Explore Scholarships"
-                    button2Text="Apply Now"
+                    button2Text="Finance for Abroad Studies"
                     rightImageSrc="/refer-earn/scholarship-banner.png"
                     rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
                     absoluteImageClassName="xl:w-[500px] xl:h-[300px] lg:w-[400px] lg:h-[200px] w-[200px] h-[150px] "
@@ -77,12 +78,20 @@ export default function page() {
                     absoluteImageWidth={500}
                     absoluteImageHeight={500}
                     onButton1Click={() => {
-                        scholarshipSectionRef.current?.scrollIntoView({ behavior: 'smooth' });
+                        // Try to scroll to the filter section first, fallback to scholarshipSectionRef if not found
+                        const filterDiv = document.getElementById('filter');
+                        if (filterDiv) {
+                            const y = filterDiv.getBoundingClientRect().top + window.pageYOffset - 80;
+                            window.scrollTo({ top: y, behavior: 'smooth' });
+                        } else if (scholarshipSectionRef.current) {
+                            const y = scholarshipSectionRef.current.getBoundingClientRect().top + window.pageYOffset - 80;
+                            window.scrollTo({ top: y, behavior: 'smooth' });
+                        }
                     }}
-                    onButton2Click={() => setIsDialogOpen(true)}
+                    onButton2Click={() => null}
                 />
 
-                <ClaimFormDialog
+                {/* <ClaimFormDialog
                     isShow={isDialogOpen}
                     onClose={handleFormClose}
                     prize="Scholarship"
@@ -90,12 +99,15 @@ export default function page() {
                     leadBySource={
                         typeof window !== 'undefined' ? window.location.href : 'fallback-url'
                     }
-                />
+                /> */}
                 <ContainerTabs tabs={tabItems} height={220} />
                 <ListingData selectedCountry='Canada' />
+                <div id='form' className='pt-12'>
+                    <ScholarshipServiceForm onClickName='apply now button' countryName='Canada' />
+                </div>
                 <FaqPage />
                 <div className="px-4 md:px-8 lg:px-20">
-                    <CTAButton description='Secure the Remaining Funds for Your Canada Education' buttonText='Apply Now' onClick={() => { }} />
+                    <CTAButton description='Secure the Remaining Funds for Your Canada Education' buttonText='Apply Now' onClick={() => window.location.href = "#form"} />
                 </div>
             </div>
             <Footer />

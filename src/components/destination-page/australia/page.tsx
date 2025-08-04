@@ -22,6 +22,7 @@ import HowToCalculate from './HowToCalculate'
 import OurPartners from '../us-page/OurPartner'
 import HowToApply from './HowToApply'
 import FaqPage from './Faq'
+import CountryForm from '@/components/common/forms/destination/CountryForm'
 
 
 
@@ -80,9 +81,9 @@ const page = () => {
                     <Types />
                     <Cost />
                     <ExpensesCovered />
-                    <ContactForm isShow={true} onClose={function (formSubmitted: boolean): void {
+                    {/* <ContactForm isShow={true} onClose={function (formSubmitted: boolean): void {
                         throw new Error('Function not implemented.')
-                    }} prize={"Australia Education Loan"} leadBySource={''} country={''} onClickName={''} />
+                    }} prize={"Australia Education Loan"} leadBySource={''} country={''} onClickName={''} /> */}
                     <TopBanks />
                     <LoanAmount />
                     <InterestRates />
@@ -97,10 +98,13 @@ const page = () => {
 
  we are partnered with multiple lenders. Here is the list:'/>
                     <HowToApply />
+                    <div id='form' className='pt-16'>
+                        <CountryForm onClickName='apply now button' countryName='Australia' />
+                    </div>
                     <FaqPage />
-                    <ContactForm isShow={true} onClose={function (formSubmitted: boolean): void {
+                    {/* <ContactForm isShow={true} onClose={function (formSubmitted: boolean): void {
                         throw new Error('Function not implemented.')
-                    }} prize={"Australia Education Loan"} leadBySource={''} country={''} onClickName={''} />
+                    }} prize={"Australia Education Loan"} leadBySource={''} country={''} onClickName={''} /> */}
 
 
                 </div>

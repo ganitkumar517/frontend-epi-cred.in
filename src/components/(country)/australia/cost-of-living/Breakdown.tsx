@@ -116,7 +116,7 @@ const BreakDown = () => {
             <h3 className='md:text-base lg:text-xl text-sm font-bold py-4 text-[#02347d]'>Healthcare and Student Insurance</h3>
             <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl md:p-6  p-3 '>
                 <p className="md:text-sm text-xs pb-6" >All international students must get Overseas Student Health Cover (OSHC). The cost of OSHC is generally around AUD 500–650 per year. The healthcare insurance includes basic facilities like basic hospital care, medication, visits, etc. Most of the Australian universities include Health insurance in their fees.</p>
-                <CTAButton description='Still confused regarding health insurance? Check out the best Health insurance in Australia.' buttonText='Health insurance in Australia' onClick={() => { }} />
+                <CTAButton description='Still confused regarding health insurance? Check out the best Health insurance in Australia.' buttonText='Health insurance in Australia' onClick={() => window.location.href = "/health-insurance"} />
             </div>
             {/* Utilities & Other Bills Section */}
             <h3 className='md:text-base lg:text-xl text-sm font-bold py-4 text-[#02347d]'>Utilities & Other Bills</h3>

@@ -20,6 +20,7 @@ import CountryCard from "../abroad-loan/Country";
 import FaqPage from "./Faq";
 import SimLocal from "./SimLocal";
 import SimCardComparison from "./SimCardComparison";
+import SimCardServiceForm from "@/components/common/forms/services/SimCardServiceForm";
 
 interface FormValues {
   name: string;
@@ -86,7 +87,7 @@ const page = () => {
                 behavior: "smooth",
               });
             }}
-            onButton2Click={() => setIsDialogOpen(true)}
+            onButton2Click={() => null}
           />
 
           <ClaimFormDialog
@@ -135,6 +136,9 @@ const page = () => {
             title="International Sim Card!"
             isLoading={isLoading}
           /> */}
+          <div id="form" className="pt-16">
+            <SimCardServiceForm onClickName="apply now button" />
+          </div>
           <FaqPage />
         </div>
         <Footer />

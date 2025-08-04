@@ -11,6 +11,7 @@ import FmdGoodOutlinedIcon from '@mui/icons-material/FmdGoodOutlined';
 import footerData from './footerContent.json';
 import ClaimFormDialog from '../explore-more/ClaimFormDialog';
 import XIcon from '@mui/icons-material/X';
+import CounsellingDialog from './forms/counselling/CounsellingDialog';
 
 const getPath = (item: string): string => `/${item.split(' ').join('-').toLowerCase()}`;
 
@@ -37,12 +38,11 @@ const Footer = () => {
               <p className="text-xs !font-sarabun">
                 Know more about our loan options. Book a free counselling session
               </p>
-              <ClaimFormDialog isShow={isDialogOpen}
+              <CounsellingDialog isShow={isDialogOpen}
                 onClose={handleFormClose}
                 prize='Speak to Expert'
-                leadBySource={typeof window !== "undefined" ? window.location.href : "fallback-url"}
                 onClickName='Footer - Speak to Expert'>
-              </ClaimFormDialog>
+              </CounsellingDialog>
               <button onClick={handleButtonClick} className="bg-custom-effect p-2 rounded-full max-w-44 text-xs text-white !font-sarabun">
                 Speak to an expert
               </button>

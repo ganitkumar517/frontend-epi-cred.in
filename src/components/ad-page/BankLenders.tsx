@@ -41,25 +41,25 @@ export default function BankLenders() {
     };
 
     const banks = [
-        { name: 'idfc', image: '/banks/idfc.svg', routeSlug: 'idfc-bank-education-loan' },
-        { name: 'Auxilo', image: '/banks/auxilo.svg', routeSlug: 'auxilo-education-loan' },
-        { name: 'Avanse', image: '/banks/avanse.svg', routeSlug: 'avanse-education-loan' },
-        { name: 'Icici', image: '/banks/icici.svg', routeSlug: 'icici-bank-study-abroad-loan' },
-        { name: 'Bank of Baroda', image: '/banks/baroda.svg', routeSlug: 'bank-of-baroda-education-loan' },
-        { name: 'Credila', image: '/banks/credila.svg', routeSlug: 'hdfc-credila-education-loan' },
-        { name: 'Prodigy', image: '/banks/prodigy.svg', routeSlug: 'prodigy-finance-education-loan' },
-        { name: 'Leap finance', image: '/banks/leap-finance.svg', routeSlug: 'leap-finance-education-loan' },
-        { name: 'Incred', image: '/banks/incred.svg', routeSlug: 'incred-education-loan' },
-        { name: 'Axis', image: '/banks/axis.svg' },
+        { name: 'idfc', image: '/banks/idfc-br.webp', routeSlug: 'idfc-bank-education-loan' },
+        { name: 'Auxilo', image: '/banks/auxilo-br.webp', routeSlug: 'auxilo-education-loan' },
+        { name: 'Avanse', image: '/banks/avanse-br.webp', routeSlug: 'avanse-education-loan' },
+        { name: 'Icici', image: '/banks/icici-br.webp', routeSlug: 'icici-bank-study-abroad-loan' },
+        { name: 'Bank of Baroda', image: '/banks/bob-br.webp', routeSlug: 'bank-of-baroda-education-loan' },
+        { name: 'Credila', image: '/banks/credila-br.webp', routeSlug: 'hdfc-credila-education-loan' },
+        { name: 'Prodigy', image: '/banks/prodigy-br.webp', routeSlug: 'prodigy-finance-education-loan' },
+        { name: 'Leap finance', image: '/banks/leap-br.webp', routeSlug: 'leap-finance-education-loan' },
+        { name: 'Incred', image: '/banks/incred-br.webp', routeSlug: 'incred-education-loan' },
+        { name: 'Axis', image: '/banks/axis-br.webp' },
     ];
 
     const moreBanks = [
-        { name: 'Union', image: '/banks/union-bank.svg' },
-        { name: 'Punjab', image: '/banks/punjab.svg' },
-        { name: 'Propelld', image: '/banks/propelld.svg' },
-        { name: 'Leap finance', image: '/banks/leap-finance.svg', routeSlug: 'leap-finance-education-loan' },
-        { name: 'Sbi', image: '/banks/sbi.svg' },
-        { name: 'Tata', image: '/banks/tata.svg' },
+        { name: 'Union', image: '/banks/union-bank-br.webp' },
+        { name: 'Punjab', image: '/banks/pnb-br.webp' },
+        { name: 'Propelld', image: '/banks/propelld-br.webp' },
+        { name: 'Leap finance', image: '/banks/leap-br.webp', routeSlug: 'leap-finance-education-loan' },
+        { name: 'Sbi', image: '/banks/sbi-br.webp' },
+        { name: 'Tata', image: '/banks/tata-br.webp' },
     ];
 
     const handleBankClick = (bank: { name: string; image: string; routeSlug?: string }) => {
@@ -79,7 +79,7 @@ export default function BankLenders() {
     return (
         <div className='pt-12 lg:px-20 px-4 flex flex-col gap-10'>
             <h2 className='lg:text-3xl md:text-2xl text-base font-bold text-center py-4'>
-                Compare Interest from <span className='text-gradient'>15+ Lenders</span>
+                Compare Interest from <h2 className='text-gradient inline'>15+ Lenders</h2>
             </h2>
             <div className='grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2 items-center justify-between pt-6'>
                 {displayedBanks.map((bank, index) => (
@@ -88,7 +88,7 @@ export default function BankLenders() {
                         className='text-center md:mx-auto flex flex-col justify-center items-center md:py-6 py-3 lg:w-[300px] md:px-12 px-4 gap-1 cursor-pointer'
                         onClick={() => handleBankClick(bank)}
                     >
-                        <Image src={bank.image} alt={`${bank.name}-flag`} width={280} height={200} />
+                        <Image src={bank.image} alt={`${bank.name}-flag`} width={280} height={200} className='border rounded-2xl' />
                     </div>
                 ))}
             </div>
@@ -101,7 +101,7 @@ export default function BankLenders() {
                         className='text-center md:mx-auto flex flex-col justify-center items-center md:py-6 py-3 lg:w-[300px] md:px-12 px-4 gap-1 cursor-pointer'
                         onClick={() => handleBankClick(bank)}
                     >
-                        <Image src={bank.image} alt={`${bank.name}`} width={280} height={200} />
+                        <Image src={bank.image} alt={`${bank.name}`} width={280} height={200} className='border rounded-2xl' />
                     </div>
                 ))}
                 {/* Also show moreBanks array if you want to include them in "view more" */}
@@ -111,7 +111,7 @@ export default function BankLenders() {
                         className='text-center md:mx-auto flex flex-col justify-center items-center md:py-6 py-3 lg:w-[300px] md:px-12 px-4 gap-1 cursor-pointer'
                         onClick={() => handleBankClick(bank)}
                     >
-                        <Image src={bank.image} alt={`${bank.name}`} width={280} height={200} />
+                        <Image src={bank.image} alt={`${bank.name}`} width={280} height={200} className='border rounded-2xl' />
                     </div>
                 ))}
             </div>

@@ -159,7 +159,7 @@ const BreakDown = () => {
             <h3 className='md:text-base lg:text-xl text-sm font-bold py-4 text-[#02347d]'>Utilities and Internet</h3>
             <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl md:p-6  p-3 '>
                 <p className='md:text-sm text-xs pb-6'>In Germany, many options are available for students; generally, students prefer public transportation because it is cheaper and well-connected.</p>
-                <CTAButton description='Know the real cost of living in Germany! Use the EpiCred Cost of Living Tool to plan smart.' buttonText='Talk To Our Expert' onClick={() => { }} />
+                <CTAButton description='Know the real cost of living in Germany! Use the EpiCred Cost of Living Tool to plan smart.' buttonText='Talk To Our Expert' onClick={() => window.location.href = "#form"} />
             </div>
         </div>
     )

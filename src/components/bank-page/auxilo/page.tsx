@@ -1,3 +1,4 @@
+'use client'
 import BankBanner from '@/components/common/BankBanner'
 import React from 'react'
 import OverviewTable from './OverviewTable'
@@ -16,6 +17,7 @@ import Nav from '@/components/common/Nav'
 import Footer from '@/components/common/Footer'
 import OurServices from '@/components/services/abroad-loan/OurServices'
 import CountryCard from '@/components/services/abroad-loan/Country'
+import AuxiloLenderForm from '@/components/common/forms/lenders/AuxiloLenderForm'
 
 export default function page() {
 
@@ -74,6 +76,9 @@ export default function page() {
                 <HowToApply />
                 <OurServices />
                 <CountryCard />
+                <div id='form' className='pt-16'>
+                    <AuxiloLenderForm onClickName='submit button' />
+                </div>
                 <FaqPage />
                 <Footer />
             </Nav>

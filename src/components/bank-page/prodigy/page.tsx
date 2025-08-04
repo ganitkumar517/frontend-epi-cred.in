@@ -18,6 +18,7 @@ import CalculateEmi from './CalculateEmi'
 import RepaymentTerms from './RepaymentsTerms'
 import HowToApply from './HowToApply'
 import FaqPage from './Faq'
+import ProdigyLenderForm from '@/components/common/forms/lenders/ProdigyLenderForm'
 
 
 
@@ -76,6 +77,9 @@ const page = () => {
                 <HowToApply />
                 <OurServices />
                 <CountryCard />
+                <div id='form' className='pt-16'>
+                    <ProdigyLenderForm onClickName='apply now button' />
+                </div>
                 <FaqPage />
                 <Footer />
             </Nav>

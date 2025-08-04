@@ -59,7 +59,7 @@ const Tips = () => {
                         ))}
                     </div>
                 </div>
-                <CTAButton description=' Not sure where to start? Our loan experts are here to guide you — no fees, no pressure.' buttonText='Loan Options' onClick={() => { }} />
+                <CTAButton description=' Not sure where to start? Our loan experts are here to guide you — no fees, no pressure.' buttonText='Loan Options' onClick={() => window.location.href = "#form"} />
             </div>
         </div>
     )

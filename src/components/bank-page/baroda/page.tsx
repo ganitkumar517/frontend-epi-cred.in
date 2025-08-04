@@ -1,3 +1,4 @@
+'use client'
 import React from 'react'
 import Nav from '@/components/common/Nav'
 import BankBanner from '@/components/common/BankBanner'
@@ -13,6 +14,7 @@ import FaqPage from './Faq'
 import ExpenseCover from './ExpensesCover'
 import CalculateEmi from './CalculateEmi'
 import RepaymentTerms from './RepaymentTerms'
+import BobLenderForm from '@/components/common/forms/lenders/BobLenderForm'
 
 const Page = () => {
     const breadcrumbSchema =
@@ -68,6 +70,9 @@ const Page = () => {
                     <CalculateEmi />
                     <RepaymentTerms />
                     <HowToApply />
+                    <div id='form' className='pt-16'>
+                        <BobLenderForm onClickName='apply now button' />
+                    </div>
                     <FaqPage />
                 </div>
 

@@ -1,3 +1,4 @@
+'use client'
 import BankBanner from '@/components/common/BankBanner'
 import Footer from '@/components/common/Footer'
 import Nav from '@/components/common/Nav'
@@ -14,6 +15,7 @@ import FaqPage from './Faq'
 import RateBreakdown from './RateBreakdown'
 import OurServices from '@/components/services/abroad-loan/OurServices'
 import CountryCard from '@/components/services/abroad-loan/Country'
+import IncredBankLenderForm from '@/components/common/forms/lenders/IncredBankLenderForm'
 
 
 const page = () => {
@@ -72,16 +74,21 @@ const page = () => {
         <div className='md:px-10 lg:px-20 px-4'>
           <p className='md:text-sm text-xs font-light '>Looking for the best education loan options? Let us help you secure the right loan tailored to your study plans</p>
           <div className='flex flex-col justfiy-center items-center mt-6'>
-            <button
-              className="shin bg-custom-effect p-2 w-full lg:w-[180px] rounded-lg text-white font-bold hover:scale-105 transition-custom"
-            >
-              Talk To our Expert
-            </button>
+            <a href='#form'>
+              <button
+                className="shin bg-custom-effect p-2 w-full lg:w-[180px] rounded-lg text-white font-bold hover:scale-105 transition-custom"
+              >
+                Talk To our Expert
+              </button>
+            </a>
           </div>
 
         </div>
         <OurServices />
         <CountryCard />
+        <div id='form' className='pt-16'>
+          <IncredBankLenderForm onClickName='apply now button' />
+        </div>
         <FaqPage />
         <Footer />
       </Nav>

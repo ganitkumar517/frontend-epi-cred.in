@@ -65,11 +65,13 @@ const FactorsAffect = () => {
                 </div>
             </div>
             <div className='flex justify-center items-center'>
-                <button onClick={handleTalkToExpert}
-                    className="shin bg-custom-effect p-2 w-full sm:text-base text-sm sm:w-[600px] rounded-lg text-white font-bold hover:scale-105 transition-custom"
-                >
-                    Get Free Education Loan Consultation
-                </button>
+                <a href='#form'>
+                    <button
+                        className="shin bg-custom-effect p-2 w-full sm:text-base text-sm sm:w-[600px] rounded-lg text-white font-bold hover:scale-105 transition-custom"
+                    >
+                        Get Free Education Loan Consultation
+                    </button>
+                </a>
             </div>
             <ClaimFormDialog
                 isShow={isDialogOpen}

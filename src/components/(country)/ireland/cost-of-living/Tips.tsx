@@ -49,7 +49,7 @@ const Tips = () => {
                         </div>
                     ))}
                 </div>
-                <CTAButton description='Click to explore the perfect loan option for studying in Ireland. Take the First step toward studying in Ireland hassle-free.   ' buttonText='Loan Options' onClick={() => { }} />
+                <CTAButton description='Click to explore the perfect loan option for studying in Ireland. Take the First step toward studying in Ireland hassle-free.   ' buttonText='Loan Options' onClick={() => window.location.href = "#form"} />
 
             </div>
         </div>

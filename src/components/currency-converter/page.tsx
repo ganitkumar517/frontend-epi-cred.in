@@ -7,9 +7,26 @@ import Footer from '@/components/common/Footer'
 import Banner from '../../components/common/Banner'
 import FAQ from '@/components/home/FAQ'
 import ToolBanner from '../common/ToolBanner'
+import TabsCard from '../common/TabsCard'
+import OurTools from '../common/OurTools'
+import OurServices from '../common/OurServices'
+import FaqPage from './Faq'
+import WhatCurrency from './WhatCurrency'
+import CountryCover from './CountryCover'
+import Benefits from './Benefits'
+import HowToApply from './HowToApply'
+import WhyUse from './WhyUse'
 
 export default function page() {
   const internationalSectionRef = useRef<HTMLDivElement>(null);
+
+  const tabItems = [
+    { label: 'What is a Currency Converter?', content: <WhatCurrency /> },
+    { label: 'How many countries currency converter covers?', content: <CountryCover /> },
+    { label: 'Benefits of using Currency Converter', content: <Benefits /> },
+    { label: 'How it works', content: <HowToApply /> },
+    { label: 'Why use EpiCred Currency Converter?', content: <WhyUse /> },
+  ];
   return (
     <Nav>
       <div className='home-page'>
@@ -35,8 +52,14 @@ export default function page() {
         <div ref={internationalSectionRef}>
 
           <CurrencyConverter />
+          <div className='lg:px-20 md:px-10 px-4 mt-12'>
+            <TabsCard tabs={tabItems} />
+          </div>
+
+          <OurTools />
+          <OurServices />
+          <FaqPage />
         </div>
-        <FAQ topic='currency-converter' />
       </div>
       <Footer />
     </Nav>

@@ -5,6 +5,13 @@ import Footer from '@/components/common/Footer'
 import Nav from '@/components/common/Nav'
 import CompareTable from '@/components/compare-loan-offers/CompareTable'
 import ToolBanner from '@/components/common/ToolBanner'
+import TabsCard from '../common/TabsCard'
+import OurTools from '../common/OurTools'
+import OurServices from '../common/OurServices'
+import FaqPage from './Faq'
+import WhyCompare from './WhyCompare'
+import WhatMakes from './WhatMakes'
+import HowEpicred from './HowEpicred'
 
 
 
@@ -35,6 +42,12 @@ const Page = () => {
 
   }
   const internationalSectionRef = useRef<HTMLDivElement>(null);
+  const tabItems = [
+    { label: 'Why Should You Compare Education Loan Offers', content: <WhyCompare /> },
+    { label: 'What Make a Good Education Loan offer', content: <WhatMakes /> },
+    { label: 'How Epicred’s Compare Loan Offers Tools Helps', content: <HowEpicred /> },
+  ];
+
   return (
     <div>
       <Nav>
@@ -66,6 +79,13 @@ const Page = () => {
 
           <CompareTable />
         </div>
+        <div className='lg:px-20 md:px-10 px-4 mt-12'>
+          <TabsCard tabs={tabItems} />
+        </div>
+
+        <OurTools />
+        <OurServices />
+        <FaqPage />
         <Footer />
       </Nav>
     </div>

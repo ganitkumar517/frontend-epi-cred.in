@@ -10,7 +10,7 @@ export default function CoastOfLiving() {
   return (
     <div>
       <ToolBanner
-        title="Cost Of Living Abroad"
+        title="Compare Cost of Living in Countries for Study Abroad"
         listItems={[
           "City-wise expense estimates",
           "Rent, food, travel, and utility costs",

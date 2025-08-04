@@ -69,7 +69,7 @@ const Page = () => {
         { label: 'Types of Repayment Options', content: <Types /> },
         { label: 'Why Planning Repayment Matters', content: <WhyPlanning /> },
         { label: 'How EpiCred’s Loan Repayment Calculator Helps?', content: <HowToApply /> },
-        { label: 'Top Mistakes to Avoid in Education Loan Repayment', content: <TopMistakes /> },
+        { label: 'Mistakes to Avoid in Education Loan Repayment', content: <TopMistakes /> },
     ];
 
 

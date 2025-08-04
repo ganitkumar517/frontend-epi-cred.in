@@ -19,9 +19,9 @@ export default function page() {
         { label: 'What is the cost-of-living comparison Tool? ', content: <WhatCost /> },
         { label: 'Cost of Living Comparison Tool', content: <CostTool /> },
         { label: 'Cost of living Comparison tool Process', content: <HowToApply /> },
-        { label: 'Benefits of using the Cost of Living Comparison Tool', content: <Benefits /> },
-        { label: 'Why is the Cost-of-Living Tool ideal for students?', content: <WhyCost /> },
-        { label: 'Here are the top 5 reasons why of cost of living tool is best for students', content: <Reasons /> },
+        { label: 'Benefits of using the Cost of Living  Tool', content: <Benefits /> },
+        { label: ' Cost-of-Living Tool ideal for students?', content: <WhyCost /> },
+        { label: 'Top reasons cost of living tool is best for students', content: <Reasons /> },
     ];
     return (
         <div>

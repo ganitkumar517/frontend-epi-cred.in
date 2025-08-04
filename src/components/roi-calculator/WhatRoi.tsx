@@ -1,12 +1,21 @@
 import React from 'react'
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import { useRouter } from 'next/navigation';
 
 const WhatRoi = () => {
+    const router = useRouter();
     return (
         <div className='flex flex-col gap-6  mt-6'>
             <p className='md:text-sm text-xs font-light '>Worried if that college degree will be a smart investment? With tuition and living costs going up, and no guarantees in the job market, you need to know if the numbers will work in your favor. </p>
             <p className='md:text-sm text-xs font-light '>That's where our Higher Education ROI Calculator comes in. We designed it to cut through the guesswork. It lets you compare the total cost of your degree with your expected earnings, so you can make a financial decision with confidence. </p>
-
+            <div className='flex flex-col justify-center items-center mt-6'>
+                <button
+                    onClick={() => router.push('/roi-calculator')}
+                    className="shin bg-custom-effect p-2 w-full lg:w-[600px] md:text-base text-sm rounded-lg text-white font-bold hover:scale-105 transition-custom"
+                >
+                    Check Your ROI Now
+                </button>
+            </div>
             <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center lg:mt-6 md:mt-3 '>
                 What is  <span className='text-gradient'> ROI in Higher Education?</span>
             </h2>

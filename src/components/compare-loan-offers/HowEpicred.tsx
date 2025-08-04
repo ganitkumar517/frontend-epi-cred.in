@@ -40,7 +40,7 @@ const HowEpicred = () => {
                         onClick={() => router.push('/compare-loan-offers')}
                         className="shin bg-custom-effect p-2 w-full lg:w-[600px] md:text-base text-sm rounded-lg text-white font-bold hover:scale-105 transition-custom"
                     >
-                        Compare Education Loan Offers Now
+                        Explore and Compare Education Loan Offers Now
                     </button>
                 </div>
             </div>

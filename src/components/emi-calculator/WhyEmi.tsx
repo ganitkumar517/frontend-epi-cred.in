@@ -1,8 +1,10 @@
 import React from 'react'
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import { useRouter } from 'next/navigation';
 
 
 const WhyEmi = () => {
+    const router = useRouter();
 
     return (
         <div className='flex flex-col gap-6  '>
@@ -44,6 +46,15 @@ const WhyEmi = () => {
                         </div>
                     ))}
                 </div>
+
+            </div>
+            <div className='flex flex-col justify-center items-center mt-6'>
+                <button
+                    onClick={() => router.push('/education-loan-emi-calculator')}
+                    className="shin bg-custom-effect p-2 w-full lg:w-[600px] md:text-base text-sm rounded-lg text-white font-bold hover:scale-105 transition-custom"
+                >
+                    Real-Time Results with Zero Paperwork
+                </button>
             </div>
         </div>
     )

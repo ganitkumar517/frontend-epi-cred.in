@@ -4,7 +4,7 @@ import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 const Reason = () => {
     return (
         <div className='flex flex-col gap-6  '>
-            <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center lg:mt-6 md:mt-3 '>
+            <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center  '>
                 The reason why is the  <span className='text-gradient'> interest calculator a better choice? </span>
             </h2>
 

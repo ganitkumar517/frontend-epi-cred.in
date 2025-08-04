@@ -77,7 +77,7 @@ export default function HowToApply() {
                                     <div className="flex flex-col pl-4">
                                         <span className="font-bold mr-2 text-xs md:text-sm">{step.title}</span>
                                         {step.description.map((desc, i) => (
-                                            <span key={i} className="text-xs md:text-sm font-light flex items-center">
+                                            <span key={i} className="text-xs md:text-sm font-light flex items-center mt-4">
                                                 <span className="mr-2">→</span>{desc}
                                             </span>
                                         ))}

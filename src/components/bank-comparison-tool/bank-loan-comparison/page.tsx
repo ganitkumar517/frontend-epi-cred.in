@@ -5,9 +5,24 @@ import Loan_Comparison from './bank-Loan_Comparison'
 import Nav from '@/components/common/Nav'
 import Footer from '@/components/common/Footer'
 import ToolBanner from '@/components/common/ToolBanner'
+import TabsCard from '@/components/common/TabsCard'
+import OurTools from '@/components/common/OurTools'
+import OurServices from '@/components/common/OurServices'
+import FaqPage from './Faq'
+import KeyParameters from '../KeyParameters'
+import HowToApply from './HowToApply'
+import TopBanks from './TopBanks'
+import ChooseBank from './ChooseBank'
 
 export default function page() {
   const internationalSectionRef = useRef<HTMLDivElement>(null);
+
+  const tabItems = [
+    { label: 'Key Parameters We Compare ', content: <KeyParameters /> },
+    { label: 'How to Use Bank Comparison Tool', content: <HowToApply /> },
+    { label: 'Top Banks You Can Compare', content: <TopBanks /> },
+    { label: 'How to Choose the Right Bank for Your Education Loan', content: <ChooseBank /> },
+  ];
   return (
     <div>
       <Nav>
@@ -35,6 +50,13 @@ export default function page() {
 
             <Loan_Comparison />
           </div>
+          <div className='lg:px-20 md:px-10 px-4 mt-12'>
+            <TabsCard tabs={tabItems} />
+          </div>
+
+          <OurTools />
+          <OurServices />
+          <FaqPage />
         </div>
         <Footer />
       </Nav>

@@ -10,7 +10,7 @@ const faqDataEducationLoan = [
     {
         question: "Can I use this tool for any country or course?",
         answer:
-            "Yes, the calculator is designed to work globally. Just enter tuition fees, loan terms, and expected salaries according to your destination.",
+            <><span className='font-bold'>Yes,</span> the calculator is designed to work globally. Just enter tuition fees, loan terms, and expected salaries according to your destination.</>
     },
     {
         question: "How can I estimate my future salary after graduation?",

@@ -5,7 +5,7 @@ const faqDataEducationLoan = [
     {
         question: "Can I adjust my loan repayment amount after calculating it?",
         answer:
-            "Yes, you can modify factors like loan tenure or interest rate before finalizing your repayment plan. You can also consider paying extra during your repayment to reduce the principal amount and interest.",
+            <><span className='font-bold'>Yes,</span> you can modify factors like loan tenure or interest rate before finalizing your repayment plan. You can also consider paying extra during your repayment to reduce the principal amount and interest.</>
     },
     {
         question: "How do moratorium periods affect my loan repayment?",
@@ -20,7 +20,7 @@ const faqDataEducationLoan = [
     {
         question: "Can I prepay my education loan?",
         answer:
-            "Yes, absolutely, you can prepay your education loan because many lenders give this option.",
+            <><span className='font-bold'>Yes,</span> absolutely, you can prepay your education loan because many lenders give this option.</>
     },
     {
         question: "What is the grace period for loan repayment?",

@@ -16,7 +16,7 @@ const WhatRoi = () => {
             <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl md:p-6  p-3 '>
                 <div className="grid grid-cols-1  gap-4">
                     {[
-                        <p>
+                        <p className='font-bold'>
                             ROI = (Total Earnings - Total Cost of Education) / Total Cost of Education × 100%
                         </p>,
                     ].map((text, index) => (

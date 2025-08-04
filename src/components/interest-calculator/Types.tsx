@@ -4,7 +4,7 @@ import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 const Types = () => {
     return (
         <div className='flex flex-col gap-6  '>
-            <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center lg:mt-6 md:mt-3 '>
+            <h2 className='md:text-xl lg:text-2xl text-base   font-bold text-center  '>
                 What types of interest  <span className='text-gradient'> can you calculate?  </span>
             </h2>
 
@@ -15,13 +15,13 @@ const Types = () => {
                         <p>
                             <strong> Simple Interest:</strong> It is the interest that is calculated only on the original principal amount throughout the investment or loan tenure. It is ideal for short-term loans because of its straightforwardness and predictability. EpiCred’s calculator helps you to mention the principal, rate, and time to see how much amount of interest you will pay without including any compounding.
                         </p>
-                        <p className='font-bold'>SI = PRT/100   -  SI – Simple Interest, P – Principal , R – Rate of Interest, T – Time</p>
+                        <p className='font-bold py-3'>SI = PRT/100   -  SI – Simple Interest, P – Principal , R – Rate of Interest, T – Time</p>
                     </div>,
                     <div>
                         <p>
                             <strong>Compound Interest:</strong> Compound interest is the interest that is calculated on the principal amount in addition to any interest earned previously. Because of its exponential growth over time, it is best for the long-term of loans. EpiCred calculator provides you access to calculate compound interest by selecting the rate of compounding – annually, semi-annually, quarterly, or monthly, and forecast an accurate result.
                         </p>
-                        <p className='font-bold'>CI = P( 1 + r/n)^nt - P   -  CI – Compound Interest,  P – Principal, R- Rate of Interest,  T- Time,  N - Number of times interest applied per period</p>
+                        <p className='font-bold py-3'>CI = P( 1 + r/n)^nt - P   -  CI – Compound Interest,  P – Principal, R- Rate of Interest,  T- Time,  N - Number of times interest applied per period</p>
                     </div>,
 
                     <p>

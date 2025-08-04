@@ -5,17 +5,17 @@ const faqDataEducationLoan = [
     {
         question: "Can I get an education loan without collateral?",
         answer:
-            "Yes, it is possible to get an education loan without collateral. There are many NBFCs that will help in this and have many flexible offers.",
+            <><span className='font-bold'>Yes,</span> it is possible to get an education loan without collateral. There are many NBFCs that will help in this and have many flexible offers.</>
     },
     {
         question: "Are NBFCs safe for education loans?",
         answer:
-            "Yes, many NBFCs specialize in education loans and offer faster processing. However, they may have slightly higher interest rates. Compare before deciding.",
+            <><span className='font-bold'>Yes,</span> many NBFCs specialize in education loans and offer faster processing. However, they may have slightly higher interest rates. Compare before deciding.</>
     },
     {
         question: "Will using a comparison tool affect my credit score?",
         answer:
-            "No. Our tool uses soft eligibility checks that do not impact your CIBIL score.",
+            <><span className='font-bold'>No.</span> Our tool uses soft eligibility checks that do not impact your CIBIL score.</>
     },
     {
         question: "What is the ideal time to apply for an education loan?",
@@ -35,17 +35,17 @@ const faqDataEducationLoan = [
     {
         question: "Can I switch lenders after taking a loan?",
         answer:
-            "Yes, refinancing or balance transfer is possible with some lenders if you find a better offer later. However, check for prepayment penalties or processing charges before switching.",
+            <><span className='font-bold'>Yes,</span> refinancing or balance transfer is possible with some lenders if you find a better offer later. However, check for prepayment penalties or processing charges before switching.</>
     },
     {
         question: "Is the comparison tool free to use?",
         answer:
-            "Yes, it’s completely free. You can compare multiple loan options, explore lender benefits, and even apply, all without paying a single rupee.",
+            <><span className='font-bold'>Yes,</span> it’s completely free. You can compare multiple loan options, explore lender benefits, and even apply, all without paying a single rupee.",</>
     },
     {
         question: "Do I need to upload documents to use the tool?",
         answer:
-            "No, you do not need to upload any kind of documents to compare loan offers in this tool. However, when you proceed to apply, we’ll guide you through the secure document submission process.",
+            <><span className='font-bold'>No,</span> you do not need to upload any kind of documents to compare loan offers in this tool. However, when you proceed to apply, we’ll guide you through the secure document submission process.",</>
     },
 ];
 

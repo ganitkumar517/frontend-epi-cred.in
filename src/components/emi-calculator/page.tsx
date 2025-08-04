@@ -8,6 +8,17 @@ import Results from './Results';
 import Footer from '@/components/common/Footer';
 import Description from './Description';
 import ToolBanner from '../common/ToolBanner';
+import TabsCard from '../common/TabsCard';
+import OurTools from '../common/OurTools';
+import OurServices from '../common/OurServices';
+import FaqPage from './Faq';
+import WhatEmi from './WhatEmi';
+import WhyEmi from './WhyEmi';
+import Benefits from './Benefits';
+import HowToCalculate from './HowToCalculate';
+import Factors from './Factors';
+import HowToApply from './HowToApply';
+import Partners from './Partners';
 
 const Page = () => {
 
@@ -44,6 +55,16 @@ const Page = () => {
     });
   };
 
+  const tabItems = [
+    { label: 'What is an Education Loan EMI Calculator?', content: <WhatEmi /> },
+    { label: 'Why use EpiCred’s Education Loan EMI Calculator?', content: <WhyEmi /> },
+    { label: 'Benefits of an Education loan EMI Calculator', content: <Benefits /> },
+    { label: 'How to Calculate the Education Loan EMI', content: <HowToCalculate /> },
+    { label: 'Factors Influencing Your Monthly EMI Payments', content: <Factors /> },
+    { label: 'Study Loan EMI Tips for First-Time Borrowers ', content: <HowToApply /> },
+    { label: 'Our Partners', content: <Partners /> },
+  ];
+
 
   return (
     <div>
@@ -76,8 +97,14 @@ const Page = () => {
             <SliderForms setEmiResult={setEmiResult} />
             {emiResult && <Results type="emi" emiResult={emiResult} />}
           </div>
+          <div className='lg:px-20 md:px-10 px-4 mt-12'>
+            <TabsCard tabs={tabItems} />
+          </div>
 
-          <Description />
+          <OurTools />
+          <OurServices />
+          <FaqPage />
+
         </div>
         <Footer />
       </Nav>

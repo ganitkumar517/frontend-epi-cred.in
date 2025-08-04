@@ -8,11 +8,11 @@ const faqDataEducationLoan = [
     },
     {
         question: "Can I use it for foreign loans too?",
-        answer: "Yes, just enter the INR value and terms.",
+        answer: <><span className='font-bold'>Yes,</span> just enter the INR value and terms.</>
     },
     {
         question: "Can I include moratorium or prepayments?",
-        answer: "Absolutely. It shows how those affect your total loan cost.",
+        answer: <><span className='font-bold'>Absolutely</span>. It shows how those affect your total loan cost.</>
     },
     {
         question: "Do I need to track the principal-interest split?",
@@ -24,11 +24,11 @@ const faqDataEducationLoan = [
     },
     {
         question: "Is the Interest calculator simple to use?",
-        answer: "Yes, you can easily use this on your phone, laptop, desktop, or tablet. It starts work just by giving inputs, and you will get the accurate output.",
+        answer: <><span className='font-bold'>Yes,</span> you can easily use this on your phone, laptop, desktop, or tablet. It starts work just by giving inputs, and you will get the accurate output.</>
     },
     {
         question: "Is there any charge for using the EpiCred interest calculator?",
-        answer: "No, there are charges for using the EpiCred interest calculator.",
+        answer: <><span className='font-bold'>No,</span> there are charges for using the EpiCred interest calculator.</>
     },
 ];
 

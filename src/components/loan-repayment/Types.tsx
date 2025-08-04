@@ -23,7 +23,7 @@ const Types = () => {
                             <strong>Step-up Repayment Plans:</strong>  With this option, your EMIs gradually increase after a few years, which can be helpful once you’ve secured a stable job.
                         </p>,
                         <p>
-                            <strong>Bullet Payments (for some NBFCs): This option allows you to pay the entire interest amount during the moratorium period and the principal after your studies.</strong> Bullet Payments (for some NBFCs): This option allows you to pay the entire interest amount during the moratorium period and the principal after your studies.
+                            <strong>Bullet Payments (for some NBFCs): </strong> This option allows you to pay the entire interest amount during the moratorium period and the principal after your studies.
                         </p>,
                     ].map((text, index) => (
                         <div key={index} className="flex items-start md:gap-4 gap-2">

@@ -6,7 +6,7 @@ const WhatLook = () => {
 
     const tableData = [
         {
-            factor: 'Interest Rate',
+            factor: <a href="/education-loan/education-loan-interest-rates">Interest Rate</a>,
             why: 'Affects the total repayment amount; lower is better',
         },
         {
@@ -18,19 +18,18 @@ const WhatLook = () => {
             why: 'Longer tenure = lower EMIs, but more interest overall',
         },
         {
-            factor: 'Moratorium Period',
+            factor: <a href="/education-loan/moratorium-period-for-education-loan">Moratorium Period</a>,
             why: 'Allows you to begin repayment after completing your course',
         },
         {
-            factor: 'Margin Money',
+            factor: <a >Margin Money</a>,
             why: 'The share you pay upfront. Ideally, this should be low or waived',
         },
         {
-            factor: 'Collateral Requirement',
+            factor: <a href="/education-loan/margin-money-in-education-loans">Collateral Requirement</a>,
             why: 'Some loans require property/security. Non-collateral loans are easier',
         },
     ];
-
 
     return (
         <div className='flex flex-col gap-6 mt-12'>

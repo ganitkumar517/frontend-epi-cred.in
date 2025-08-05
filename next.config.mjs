@@ -548,9 +548,87 @@ const nextConfig = {
         source: "/bank/idfc-education-loan",
         destination: "/education-loan/idfc-bank-education-loan",
         permanent: true
-      }
-
-
+      },
+      {
+        source: "/australia/cost-of-study",
+        destination: "/cost-of-study-in-australia",
+        permanent: true
+      },
+      {
+        source: "/australia/cost-of-living",
+        destination: "/cost-of-living-in-australia",
+        permanent: true
+      },
+      {
+        source: "/france/cost-of-study",
+        destination: "/cost-of-study-in-france",
+        permanent: true
+      },
+      {
+        source: "/france/cost-of-living",
+        destination: "/cost-of-living-in-france",
+        permanent: true
+      },
+      {
+        source: "/germany/cost-of-study",
+        destination: "/cost-of-study-in-germany",
+        permanent: true
+      },
+      {
+        source: "/germany/cost-of-living",
+        destination: "/cost-of-living-in-germany",
+        permanent: true
+      },
+      {
+        source: "/ireland/cost-of-study",
+        destination: "/cost-of-study-in-ireland",
+        permanent: true
+      },
+      {
+        source: "/ireland/cost-of-living",
+        destination: "/cost-of-living-in-ireland",
+        permanent: true
+      },
+      {
+        source: "/usa/cost-of-study",
+        destination: "/cost-of-study-in-usa",
+        permanent: true
+      },
+      {
+        source: "/usa/cost-of-living",
+        destination: "/cost-of-living-in-usa",
+        permanent: true
+      },
+      {
+        source: "/uk/cost-of-study",
+        destination: "/cost-of-study-in-uk",
+        permanent: true
+      },
+      {
+        source: "/uk/cost-of-living",
+        destination: "/cost-of-living-in-uk",
+        permanent: true
+      },
+      {
+        source: "/canada/cost-of-study",
+        destination: "/cost-of-study-in-canada",
+        permanent: true
+      },
+      {
+        source: "/canada/cost-of-living",
+        destination: "/cost-of-living-in-canada",
+        permanent: true
+      },
+      {
+        source: "/new-zealand/cost-of-study",
+        destination: "/cost-of-study-in-new-zealand",
+        permanent: true
+      },
+      {
+        source: "/new-zealand/cost-of-living",
+        destination: "/cost-of-living-in-new-zealand",
+        permanent: true
+      },
 
     ]
   },

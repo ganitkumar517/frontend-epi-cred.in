@@ -98,7 +98,6 @@ const ContainerTabs: React.FC<ContainerTabsProps> = ({ tabs, defaultIndex = 0, h
                             '.MuiTab-root': {
                                 color: '#000',
                                 whiteSpace: 'nowrap',
-                                width: 'auto',
                                 fontWeight: 'normal',
                                 mx: { xs: 1, md: 0 },
                                 px: { xs: 1, md: 4 },

@@ -19,7 +19,7 @@ export const metadata: Metadata = {
         ],
     },
     alternates: {
-        canonical: "https://epicred.in/new-zealand/cost-of-living",
+        canonical: "https://epicred.in/cost-of-living-in-new-zealand",
     },
 };
 

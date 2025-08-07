@@ -19,7 +19,7 @@ export const metadata: Metadata = {
         ],
     },
     alternates: {
-        canonical: "https://epicred.in/germany/cost-of-study",
+        canonical: "https://epicred.in/cost-of-study-in-germany",
     },
 };
 

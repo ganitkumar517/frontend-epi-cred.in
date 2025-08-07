@@ -19,7 +19,7 @@ export const metadata: Metadata = {
         ],
     },
     alternates: {
-        canonical: "https://epicred.in/canada/cost-of-living",
+        canonical: "https://epicred.in/cost-of-living-in-canada",
     },
 };
 

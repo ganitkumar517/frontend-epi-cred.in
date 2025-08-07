@@ -18,7 +18,6 @@ module.exports = {
         '/auth',
         '/verify',
         '/create-career',
-        '/education-loan'
     ],
 
     transform: async (config, path) => {
@@ -50,11 +49,11 @@ module.exports = {
             // Example: Scholarships
             const normalize = (str) =>
                 str
-                  .replace(/[\u2018\u2019\u201A\u201B\u2032\u2035]/g, "'")
-                  .replace(/&/g, 'and') 
-                  .split(' ')
-                  .join('-')
-                  .toLowerCase();
+                    .replace(/[\u2018\u2019\u201A\u201B\u2032\u2035]/g, "'")
+                    .replace(/&/g, 'and')
+                    .split(' ')
+                    .join('-')
+                    .toLowerCase();
             const scholarshipsResponse = await axios.get('https://api.epicred.in/api/v1/services/get-all-scholarships');
             const scholarships = scholarshipsResponse.data;
             scholarships.data.forEach((item) => {
@@ -66,29 +65,29 @@ module.exports = {
                 });
             });
 
-            // Add country pages
-            const countriesResponse = await axios.get('https://api.epicred.in/api/v1/services/get-country-page-data');
-            const countries = countriesResponse.data;
-            countries.data.forEach((item) => {
-                paths.push({
-                    loc: `${config.siteUrl}/abroad-education-loan/${item.title.split(' ').join('-').toLowerCase()}`,
-                    changefreq: 'weekly',
-                    priority: 0.8,
-                    lastmod: new Date(item.updatedAt || item.createdAt).toISOString(),
-                });
-            });
+            // // Add country pages
+            // const countriesResponse = await axios.get('https://api.epicred.in/api/v1/services/get-country-page-data');
+            // const countries = countriesResponse.data;
+            // countries.data.forEach((item) => {
+            //     paths.push({
+            //         loc: `${config.siteUrl}/abroad-education-loan/${item.title.split(' ').join('-').toLowerCase()}`,
+            //         changefreq: 'weekly',
+            //         priority: 0.8,
+            //         lastmod: new Date(item.updatedAt || item.createdAt).toISOString(),
+            //     });
+            // });
 
-            // Add bank pages
-            const banksResponse = await axios.get('https://api.epicred.in/api/v1/services/get-bank-page-data');
-            const banks = banksResponse.data;
-            banks.data.forEach((item) => {
-                paths.push({
-                    loc: `${config.siteUrl}/bank/${item.title.split(' ').join('-').toLowerCase()}`,
-                    changefreq: 'weekly',
-                    priority: 0.8,
-                    lastmod: new Date(item.updatedAt || item.createdAt).toISOString(),
-                });
-            });
+            // // Add bank pages
+            // const banksResponse = await axios.get('https://api.epicred.in/api/v1/services/get-bank-page-data');
+            // const banks = banksResponse.data;
+            // banks.data.forEach((item) => {
+            //     paths.push({
+            //         loc: `${config.siteUrl}/bank/${item.title.split(' ').join('-').toLowerCase()}`,
+            //         changefreq: 'weekly',
+            //         priority: 0.8,
+            //         lastmod: new Date(item.updatedAt || item.createdAt).toISOString(),
+            //     });
+            // });
 
         } catch (error) {
             console.error('Failed to fetch additional sitemap paths:', error);

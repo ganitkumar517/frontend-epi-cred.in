@@ -11,6 +11,8 @@ const InsuranceIcon = "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,
 const Forex_TransfersIcon = "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/aiazajsnxifhagqeipbc"
 const Flight_TicketIcon = "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/hbscyxhyspk91ttnybey"
 const Sim_CardIcon = "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/kxg96wscm5ewsv1esylp"
+import SimCardLargeImage from '../../../public/services/sim-card-icon.webp'
+import FlightTicketLargeImage from '../../../public/services/flight-ticket-icon.webp'
 import Image from 'next/image'
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import Heading from '../home/Heading'
@@ -133,13 +135,13 @@ export default function OurServices() {
                             </div>
                         </div>
                     </ HandleOnClick>
-                    <HandleOnClick route="Scholarships">
+                    <HandleOnClick route="Sim Card">
                         <div className="rounded-2xl   transform-gpu will-change-transform  relative w-[280px] h-[600px] pt-10 pb-7 px-6 hover:scale-105 transition-custom" style={{ background: 'linear-gradient(180deg, #66C2FF 0%, #3D7499 100%)' }}>
                             <div className="flex flex-col justify-between h-full w-full">
                                 <div className="flex justify-center items-center flex-col gap-16">
-                                    <Image className='!w-auto !h-auto' width={200} height={200} alt='Scholarships icons' src={ScholarShipIcon} />
+                                    <Image className='!w-auto !h-auto' width={150} height={150} alt='sim card icons' src={SimCardLargeImage} />
                                     <p className="font-bold  h-20 text-3xl text-white text-center">
-                                        Scholarships
+                                        SIM Card
                                     </p>
                                 </div>
                                 <div className="flex justify-start items-center gap-3 cursor-pointer" onClick={() => null}>
@@ -216,34 +218,18 @@ export default function OurServices() {
                         </div>
                     </ HandleOnClick>
                     <HandleOnClick route="Flight Tickets">
-                        <div className="rounded-2xl  transform-gpu will-change-transform   relative bg-[#E4F6D7] border border-[#61E35F] w-[280px] h-[128px] pl-6 pr-[10px] hover:scale-105 transition-custom">
-                            <div className="flex justify-between h-full w-full">
-                                <div className="flex justify-center pt-14 flex-col gap-6 pb-4">
-                                    <p className="font-bold   text-base text-[#3A3A3A] text-start">
+                        <div className="rounded-2xl  transform-gpu will-change-transform   relative bg-[#E4F6D7] border border-[#61E35F] w-[280px] h-[300px] pt-10 pb-7 px-6 hover:scale-105 transition-custom">
+                            <div className="flex flex-col justify-between h-full w-full">
+                                <div className="flex justify-center items-center flex-col gap-10">
+                                    <Image className='!w-auto !h-auto -mt-5' width={200} height={200} alt='Travel Insurance icons' src={FlightTicketLargeImage} />
+                                    <p className="font-bold   text-2xl text-[#3A3A3A] text-center">
                                         Flight Tickets
                                     </p>
-                                    <div className="flex gap-3 item-center cursor-pointer text-[#02347D]" onClick={() => null}>
-                                        <span className=" hover:underline  text-xs font-bold">Book Now</span>
-                                        <ArrowForwardIcon className="h-4 w-4" />
-                                    </div>
                                 </div>
-                                <Image className='!w-auto !h-auto' width={200} height={200} alt='Flight Tickets icons' src={Flight_TicketIcon} />
-                            </div>
-                        </div>
-                    </ HandleOnClick>
-                    <HandleOnClick route="Sim Card">
-                        <div className="rounded-2xl  transform-gpu will-change-transform   relative bg-[#F9D9FF] border border-[#ED8AFF] w-[280px] h-[148px] pl-6 pr-[10px] hover:scale-105 transition-custom">
-                            <div className="flex justify-between h-full w-full">
-                                <div className="flex justify-center pt-16 flex-col gap-6 pb-4">
-                                    <p className="font-bold   text-base text-[#3A3A3A] text-start">
-                                        Sim Card
-                                    </p>
-                                    <div className="flex items-center gap-3 cursor-pointer text-[#02347D]" onClick={() => null}>
-                                        <span className=" hover:underline  text-xs font-bold">Apply Now</span>
-                                        <ArrowForwardIcon className=" h-4 w-4" />
-                                    </div>
+                                <div className="flex justify-start items-center gap-3 cursor-pointer text-[#02347D]" onClick={() => null}>
+                                    <span className=" hover:underline  font-bold text-xs">Book Now</span>
+                                    <ArrowForwardIcon className=" h-7 w-7" />
                                 </div>
-                                <Image className='py-6' width={90} height={90} alt='Sim Card icons' src={Sim_CardIcon} />
                             </div>
                         </div>
                     </ HandleOnClick>
@@ -264,19 +250,6 @@ export default function OurServices() {
                             </div>
                             <ArrowOutwardIcon className="w-5 h-5 absolute top-2 right-2 text-white" />
 
-                        </div>
-                    </ HandleOnClick>
-                    <HandleOnClick route="Scholarships">
-                        <div className="rounded-2xl  transform-gpu will-change-transform transition-custom   relative max-w-[180px] h-[200px] py-6 px-10 hover:scale-105 " style={{ background: 'linear-gradient(180deg, #66C2FF 0%, #3D7499 100%)' }}>
-                            <div className="flex flex-col justify-between h-full w-full">
-                                <div className="flex justify-between items-center h-full flex-col gap-7">
-                                    <Image className=' ' width={80} height={80} alt='Scholarships icons' src={ScholarShipIcon} />
-                                    <p className="font-bold   text-white text-center">
-                                        Scholarships
-                                    </p>
-                                </div>
-                            </div>
-                            <ArrowOutwardIcon className="w-5 h-5 absolute top-2 right-2 text-white" />
                         </div>
                     </ HandleOnClick>
                     <HandleOnClick route="Block Account">
@@ -409,18 +382,21 @@ export default function OurServices() {
                             <ArrowOutwardIcon className="w-5 h-5 absolute top-2 right-2 text-white" />
                         </div>
                     </ HandleOnClick>
-                </div>
-                <HandleOnClick route="Flight Tickets">
-                    <div className=" mt-4 rounded-2xl   transform-gpu will-change-transform transition-custom  relative bg-[#E4F6D7] border border-[#61E35F] w-full h-[100px] py-6 px-10 hover:scale-105 ">
-                        <div className="flex justify-between flex-row-reverse items-center h-full w-full">
-                            <p className="font-bold   text-[#3A3A3A] text-start">
-                                Flight Tickets
-                            </p>
-                            <Image className=' ' width={80} height={80} alt=' Flight Tickets icons' src={Flight_TicketIcon} />
+                    <HandleOnClick route="Flight Tickets">
+                        <div className="rounded-2xl   transform-gpu will-change-transform transition-custom  relative bg-[#E4F6D7] border border-[#61E35F]  max-w-[180px] h-[200px] py-6 px-6 hover:scale-105 " >
+                            <div className="flex flex-col justify-between h-full w-full">
+                                <div className="flex justify-between items-center h-full flex-col gap-7">
+                                    <Image className='' width={80} height={80} alt='flight ticket icons' src={Flight_TicketIcon} />
+                                    <p className="font-bold   text-[#3A3A3A] text-center">
+                                        Flight Tickets
+                                    </p>
+                                </div>
+                            </div>
+                            <ArrowOutwardIcon className="w-5 h-5 absolute top-2 right-2 text-[#3A3A3A]" />
                         </div>
-                        <ArrowOutwardIcon className="w-5 h-5 absolute top-2 right-2 text-[#3A3A3A]" />
-                    </div>
-                </ HandleOnClick>
+                    </ HandleOnClick>
+                </div>
+
             </div>
             <div className='hidden md:block lg:block xl:hidden !text-lg mt-11'>
                 <div className="columns-4 space-y-4 space-x-0 w-[670px] mt-16  relative overflow-visible">
@@ -524,13 +500,13 @@ export default function OurServices() {
                             </div>
                         </div>
                     </ HandleOnClick>
-                    <HandleOnClick route="Scholarships">
+                    <HandleOnClick route="Sim Card">
                         <div className="rounded-2xl    transform-gpu will-change-transform  relative w-[157px] h-[337px] pt-6 pb-2.5 px-3 hover:scale-105 transition-custom" style={{ background: 'linear-gradient(180deg, #66C2FF 0%, #3D7499 100%)' }}>
                             <div className="flex flex-col justify-between h-full w-full">
                                 <div className="flex justify-between items-center flex-col gap-7 ">
-                                    <Image className='  w-28 h-28' width={112} height={112} alt='Scholarships icons' src={ScholarShipIcon} />
+                                    <Image className='  w-28 h-28' width={100} height={100} alt='Scholarships icons' src={SimCardLargeImage} />
                                     <p className="font-bold   text-white text-center">
-                                        Scholarships
+                                        SIM Card
                                     </p>
                                 </div>
                                 <div className="flex justify-start items-center gap-3 cursor-pointer" onClick={() => null}>
@@ -607,34 +583,18 @@ export default function OurServices() {
                         </div>
                     </ HandleOnClick>
                     <HandleOnClick route="Flight Tickets">
-                        <div className="rounded-2xl    transform-gpu will-change-transform  relative bg-[#E4F6D7] border border-[#61E35F] w-[157px] h-[72px] pl-3 pr-1 hover:scale-105 transition-custom">
-                            <div className="flex justify-between items-center h-full w-full">
-                                <div className="flex justify-evenly items-start flex-col ">
-                                    <p className="font-bold   text-[10px] text-[#3A3A3A] text-start">
+                        <div className="rounded-2xl   transform-gpu will-change-transform   relative bg-[#E4F6D7] border border-[#61E35F] w-[157px] h-[168px] pt-6 pb-2.5 px-3 hover:scale-105 transition-custom">
+                            <div className="flex flex-col justify-between h-full w-full">
+                                <div className="flex justify-between items-center flex-col gap-3">
+                                    <Image className='  w-[67px] h-[67px]' width={112} height={112} alt=' Flight Tickets icons' src={Flight_TicketIcon} />
+                                    <p className="font-bold  text-xs text-[#3A3A3A] text-center">
                                         Flight Tickets
                                     </p>
-                                    <div className="flex gap-3 item-center cursor-pointer text-[#02347D]" onClick={() => null}>
-                                        <span className=" hover:underline  text-[8px] whitespace-nowrap font-bold">Book Now</span>
-                                        <ArrowForwardIcon className="h-3 w-3" />
-                                    </div>
                                 </div>
-                                <Image className='  w-[67px] h-[67px]' width={112} height={112} alt=' Flight Tickets icons' src={Flight_TicketIcon} />
-                            </div>
-                        </div>
-                    </ HandleOnClick>
-                    <HandleOnClick route="Sim Card">
-                        <div className="rounded-2xl   transform-gpu will-change-transform   relative bg-[#F9D9FF] border border-[#ED8AFF] w-[157px] h-[84px] pl-3 pr-1 hover:scale-105 transition-custom">
-                            <div className="flex justify-between items-center h-full w-full">
-                                <div className="flex justify-evenly items-start flex-col  ">
-                                    <p className="font-bold   text-[10px] text-[#3A3A3A] text-start">
-                                        Sim Card
-                                    </p>
-                                    <div className="flex items-center gap-3 cursor-pointer text-[#02347D]" onClick={() => null}>
-                                        <span className=" hover:underline  text-[8px] font-bold">Apply Now</span>
-                                        <ArrowForwardIcon className=" h-3 w-3" />
-                                    </div>
+                                <div className="flex justify-start items-center gap-3 cursor-pointer text-[#02347D]" onClick={() => null}>
+                                    <span className=" hover:underline  font-bold text-[8px]">Book Now</span>
+                                    <ArrowForwardIcon className=" h-3 w-3" />
                                 </div>
-                                <Image className='  w-12 h-12' width={112} height={112} alt='Sim Card icons' src={Sim_CardIcon} />
                             </div>
                         </div>
                     </ HandleOnClick>

@@ -175,90 +175,90 @@ const ClaimFormAdsDialog = ({
     },
     validationSchema: validationSchemaPersonal,
     onSubmit: async (values, { resetForm }) => {
-      setOtpLoading(true);
-      if (!mobileVerified) {
-        await unverifiedContactForm({
+      // setOtpLoading(true);
+      // if (!mobileVerified) {
+      //   await unverifiedContactForm({
+      //     name: values.name,
+      //     number: `${values.phoneNumber}`,
+      //     email: values.email,
+      //     loanAmount: values.loanAmount.toString(),
+      //     loanType: values.loanType,
+      //     websiteUrl: leadBySource,
+
+      //     onClickName,
+      //   });
+
+      //   sendOtp(values.phoneNumber);
+      // } else {
+      //   const options = {
+      //     method: 'POST',
+      //     headers: {
+      //       clientId: 'QUY9MNQMOF4SFSU85ZGX84A170ZO17TQ',
+      //       clientSecret: 'f5p05lr9gv32m000oyxsmke7j3024lkd',
+      //       'Content-Type': 'application/json',
+      //     },
+      //     body: `{"requestId":"${otpUniqueId}","otp":"${otp}"}`,
+      //   };
+
+      //   fetch('https://auth.otpless.app/auth/v1/verify/otp', options)
+      //     .then(async (response) => {
+      //       if (!response.ok) {
+      //         throw new Error('Network response was not ok');
+      //       }
+      //       console.log(response);
+      //       setOtpLoading(false);
+      try {
+        await contactForm({
           name: values.name,
           number: `${values.phoneNumber}`,
           email: values.email,
           loanAmount: values.loanAmount.toString(),
           loanType: values.loanType,
           websiteUrl: leadBySource,
-
           onClickName,
+        }).unwrap();
+        localStorage.setItem("leadForm", JSON.stringify({
+          name: values.name,
+          number: `${values.phoneNumber}`,
+          email: values.email,
+          loanAmount: values.loanAmount.toString(),
+          loanType: values.loanType,
+          websiteUrl: leadBySource,
+          onClickName,
+        }));
+        toast.success("Submit successfully!", {
+          style: { marginTop: "80px" },
         });
-
-        sendOtp(values.phoneNumber);
-      } else {
-        const options = {
-          method: 'POST',
-          headers: {
-            clientId: 'QUY9MNQMOF4SFSU85ZGX84A170ZO17TQ',
-            clientSecret: 'f5p05lr9gv32m000oyxsmke7j3024lkd',
-            'Content-Type': 'application/json',
-          },
-          body: `{"requestId":"${otpUniqueId}","otp":"${otp}"}`,
-        };
-
-        fetch('https://auth.otpless.app/auth/v1/verify/otp', options)
-          .then(async (response) => {
-            if (!response.ok) {
-              throw new Error('Network response was not ok');
-            }
-            console.log(response);
-            setOtpLoading(false);
-            try {
-              await contactForm({
-                name: values.name,
-                number: `${values.phoneNumber}`,
-                email: values.email,
-                loanAmount: values.loanAmount.toString(),
-                loanType: values.loanType,
-                websiteUrl: leadBySource,
-                onClickName,
-              }).unwrap();
-              localStorage.setItem("leadForm", JSON.stringify({
-                name: values.name,
-                number: `${values.phoneNumber}`,
-                email: values.email,
-                loanAmount: values.loanAmount.toString(),
-                loanType: values.loanType,
-                websiteUrl: leadBySource,
-                onClickName,
-              }));
-              toast.success("Submit successfully!", {
-                style: { marginTop: "80px" },
-              });
-              handleClose(true);
-              resetForm();
-              window.open('/success', '_blank');
-            } catch (error: any) {
-              if (error?.status === 409) {
-                localStorage.setItem("leadForm", JSON.stringify({
-                  name: values.name,
-                  number: `${values.phoneNumber}`,
-                  email: values.email,
-                  loanAmount: values.loanAmount.toString(),
-                  loanType: values.loanType,
-                  websiteUrl: leadBySource,
-                  onClickName,
-                }));
-                router.push("/success");
-              } else {
-                toast.error("Failed to submit the form.", {
-                  style: { marginTop: "80px" },
-                });
-              }
-            }
-          })
-          .catch(err => {
-            console.error(err);
-            setOtpLoading(false);
-            toast.error('OTP Verify Failed!', {
-              style: { marginTop: "80px" },
-            });
+        handleClose(true);
+        resetForm();
+        window.open('/success', '_blank');
+      } catch (error: any) {
+        if (error?.status === 409) {
+          localStorage.setItem("leadForm", JSON.stringify({
+            name: values.name,
+            number: `${values.phoneNumber}`,
+            email: values.email,
+            loanAmount: values.loanAmount.toString(),
+            loanType: values.loanType,
+            websiteUrl: leadBySource,
+            onClickName,
+          }));
+          router.push("/success");
+        } else {
+          toast.error("Failed to submit the form.", {
+            style: { marginTop: "80px" },
           });
+        }
       }
+      //     })
+      //     .catch(err => {
+      //       console.error(err);
+      //       setOtpLoading(false);
+      //       toast.error('OTP Verify Failed!', {
+      //         style: { marginTop: "80px" },
+      //       });
+      //     });
+      // }
     },
   });
 
@@ -379,7 +379,7 @@ const ClaimFormAdsDialog = ({
           {!mobileVerified ? (
             <div className="flex flex-col sm:flex-row items-start justify-between md:px-3 p-0 md:py-4 lg:py-4">
               <div className='absolute md:right-2 lg:right-4 right-1 top-1 md:top-2' onClick={() => handleClose(false)}>
-               
+
               </div>
               <div className='lg:px-6 lg:pl-12 md:flex flex-col lg:gap-16 gap-12 pt-4  hidden  text-start'>
                 <div className='p-3 w-[200px] rounded-lg flex flex-col justify-center items-center shadow-[0px_4px_32px_0px_#4479CE4D]'>
@@ -549,7 +549,7 @@ const ClaimFormAdsDialog = ({
                     InputLabelProps={{
                       shrink: true, // forces label to float (so it's not overlapping)
                       sx: {
-                         // adjust this for perfect alignment (can tweak)
+                        // adjust this for perfect alignment (can tweak)
                         fontSize: '0.875rem', // matches text-sm
                       },
                     }}

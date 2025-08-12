@@ -75,7 +75,7 @@ const StudyAbroadTabs = () => {
             position: 'sticky',
             overflowY: 'scroll',
             top: 0,
-            zIndex: 1000,
+            zIndex: 10,
             bgcolor: '#ffffff',
             width: '100%',
           }}

@@ -77,7 +77,7 @@ const ContainerTabs: React.FC<ContainerTabsProps> = ({ tabs, defaultIndex = 0, h
                     sx={{
                         position: 'sticky',
                         top: 0,
-                        zIndex: 1000,
+                        zIndex: 10,
                         bgcolor: '#ffffff',
                         width: '100%',
                     }}

@@ -50,7 +50,7 @@ const page = () => {
                     <FactorsAffecting />
                     <Tips />
                     <HowEpiCred title="How EpiCred Helps You Fund Your "
-                        gradient="Living Expenses in Australia" />
+                        gradient="Living Expenses in UK" countryName='UK' />
                     <div className='  lg:px-20 px-4 flex flex-col gap-6 '>
                         <CTAButton description='Reach out now and take the first step to move to your dream destination to study in United Kingdom.' buttonText='Book your slot now' onClick={() => window.location.href = "#form"} />
                     </div>

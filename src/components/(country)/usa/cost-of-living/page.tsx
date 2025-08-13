@@ -48,7 +48,7 @@ const page = () => {
                     <FactorsAffecting />
                     <Tips />
                     <HowEpiCred title="How EpiCred Helps You Fund Your "
-                        gradient="Living Expenses in USA" />
+                        gradient="Living Expenses in USA" countryName='USA' />
                     <div className='  lg:px-20 px-4 flex flex-col gap-6 '>
                         <CTAButton description='Reach out now and take the first step to move to your dream destination to study in USA.' buttonText='Book your slot now' onClick={() => window.location.href = "#form"} />
                         <p className='md:text-sm text-xs font-light'>The USA is one of the most expensive countries, but if you plan and manage properly, you will easily manage your cost of living effectively. Before planning to study in the USA, keep these things in mind and prepare better financial planning to focus on studies and learning, not the unwanted expenses and stress.   </p>

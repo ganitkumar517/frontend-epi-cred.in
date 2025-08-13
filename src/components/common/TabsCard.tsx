@@ -72,7 +72,7 @@ const TabsCard: React.FC<TabsCardProps> = ({ heading, tabs, height, backgroundCo
             <Box
                 ref={containerRef}
                 sx={{
-                    height: height || '1520px',
+                    height: height || '1000px',
                     overflowY: 'auto',
                     display: 'flex',
                     flexDirection: 'column',
@@ -86,7 +86,7 @@ const TabsCard: React.FC<TabsCardProps> = ({ heading, tabs, height, backgroundCo
                         position: 'sticky',
                         overflowY: 'scroll',
                         top: 0,
-                        zIndex: 1000,
+                        zIndex: 10,
                         bgcolor: backgroundColor || '#ffffff',
                         width: '100%',
                     }}
@@ -129,6 +129,7 @@ const TabsCard: React.FC<TabsCardProps> = ({ heading, tabs, height, backgroundCo
                             },
                             'MuiPaper-root': {
                                 display: 'none',
+                                zIndex: '50 !important',
                             },
                         }}
                     >

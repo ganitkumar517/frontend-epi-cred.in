@@ -126,7 +126,6 @@ const Cost0fLivingBanner: React.FC<Cost0fLivingBannerProps> = ({
                 onClose={handleFormClose}
                 prize={getPrizeFromUrl()}
                 onClickName="Cost 0f Living"
-                leadBySource={typeof window !== 'undefined' ? window.location.href : 'fallback-url'}
             />
         </div>
     );

@@ -91,9 +91,7 @@ const page = () => {
                         onClose={handleFormClose}
                         prize="GIC Account"
                         onClickName="GIC Account"
-                        leadBySource={
-                            typeof window !== 'undefined' ? window.location.href : 'fallback-url'
-                        }
+
                     />
                     <History
                         heading="What is "

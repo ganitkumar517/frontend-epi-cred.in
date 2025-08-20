@@ -96,9 +96,7 @@ export default function page() {
                     onClose={handleFormClose}
                     prize="Scholarship"
                     onClickName="Scholarship"
-                    leadBySource={
-                        typeof window !== 'undefined' ? window.location.href : 'fallback-url'
-                    }
+
                 />
                 <ContainerTabs tabs={tabItems} height={220} />
                 <ListingData selectedCountry={"Australia"} />

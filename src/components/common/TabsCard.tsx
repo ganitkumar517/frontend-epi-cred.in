@@ -72,7 +72,7 @@ const TabsCard: React.FC<TabsCardProps> = ({ heading, tabs, height, backgroundCo
             <Box
                 ref={containerRef}
                 sx={{
-                    height: height || '1000px',
+                    height: height || '700px',
                     overflowY: 'auto',
                     display: 'flex',
                     flexDirection: 'column',

@@ -81,9 +81,6 @@ export default function page() {
                         onClose={handleFormClose}
                         prize="UK Bank Account"
                         onClickName="UK Bank Account"
-                        leadBySource={
-                            typeof window !== 'undefined' ? window.location.href : 'fallback-url'
-                        }
                     />
 
                     <div ref={internationalSectionRef} className='mt-12'>

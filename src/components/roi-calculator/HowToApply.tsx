@@ -95,7 +95,6 @@ export default function HowToApply() {
                         onClose={handleFormClose}
                         prize='Education Loan'
                         onClickName="lenders Education Loan"
-                        leadBySource={typeof window !== 'undefined' ? window.location.href : 'fallback-url'}
                     />
                 </div>
                 <div className='flex flex-col lg:flex-row justify-between items-center gap-6 lg:gap-0 px-4 md:px-6 bg-[#02347D] text-white rounded-3xl py-8 md:py-10 mt-10'>

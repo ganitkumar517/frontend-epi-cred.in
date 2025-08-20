@@ -121,7 +121,6 @@ const CountryBanner = ({
                 onClose={handleFormClose}
                 prize={getPrizeFromUrl()}
                 onClickName="forex-card"
-                leadBySource={typeof window !== 'undefined' ? window.location.href : 'fallback-url'}
             />
         </div>
     );

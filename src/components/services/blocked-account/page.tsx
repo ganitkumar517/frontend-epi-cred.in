@@ -90,9 +90,6 @@ const page = () => {
                         onClose={handleFormClose}
                         prize="Block Account"
                         onClickName="Block Account"
-                        leadBySource={
-                            typeof window !== 'undefined' ? window.location.href : 'fallback-url'
-                        }
                     />
                     <div ref={internationalSectionRef} className='mt-12'>
                         <History

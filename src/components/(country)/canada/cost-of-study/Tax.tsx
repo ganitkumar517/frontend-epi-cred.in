@@ -171,7 +171,6 @@ export default function Tax() {
                 onClose={handleFormClose}
                 prize={getPrizeFromUrl()}
                 onClickName="cost-of-study-canada"
-                leadBySource={typeof window !== 'undefined' ? window.location.href : 'fallback-url'}
             />
         </div>
     )

@@ -59,7 +59,7 @@ const page = () => {
                 <div ref={internationalSectionRef} className='flex flex-col justify-center items-center'>
                     <Documents />
                 </div>
-                <div className='lg:px-20 md:px-10 px-4 mt-12'>
+                <div id="tabs" className='lg:px-20 md:px-10 px-4 mt-12'>
                     <TabsCard tabs={tabItems} />
                 </div>
 
@@ -68,6 +68,11 @@ const page = () => {
                 <FaqPage />
 
                 <Footer />
+                <style>{`
+                #tabs .MuiTabs-indicator {
+                    background-color: #1976d2;
+                }
+            `}</style>
             </Nav>
 
         </div>

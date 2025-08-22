@@ -66,8 +66,8 @@ const Page = () => {
     }
 
     const tabItems = [
-        { label: 'About Interest Calculator', content: <InterestCal /> },
-        { label: 'Why It’s Better', content: <Reason /> },
+        { label: 'About Interest Calculator', content: <div className='flex flex-col gap-6'><InterestCal /><Reason /></div> },
+        // { label: 'Why It’s Better', content: <Reason /> },
         { label: 'Why Use It?', content: <WhyUse /> },
         { label: 'Types of Interest', content: <Types /> },
         { label: 'How It Works', content: <HowToApply /> },

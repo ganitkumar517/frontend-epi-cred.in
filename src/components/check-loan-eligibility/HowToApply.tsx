@@ -4,11 +4,13 @@ import Image from 'next/image';
 import { useState } from 'react';
 import ClaimFormDialog from "@/components/trending-page/ClaimFormDialog";
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import { useRouter } from 'next/navigation';
 
 
 
 export default function HowToApply() {
     const [isDialogOpen, setIsDialogOpen] = useState(false);
+    const router = useRouter()
 
     const handleTalkToExpert = () => {
         setIsDialogOpen(true);
@@ -103,7 +105,7 @@ export default function HowToApply() {
                         onClickName="lenders Education Loan"
                     />
                 </div>
-                <div className='flex flex-col lg:flex-row justify-between items-center gap-6 lg:gap-5 px-4 md:px-6 bg-[#02347D] text-white rounded-3xl py-8 md:py-10 mt-10'>
+                <div className='flex flex-col lg:flex-row justify-between items-center gap-6 lg:gap-5 px-4 mx-4 md:px-6 bg-[#02347D] text-white rounded-3xl py-8 md:py-10 mt-10'>
                     <div className='max-w-full  w-full text-center md:text-left'>
                         <p className='font-bold py-4 text-sm'>Get Your Education Loan Without Any Struggle</p>
                         <p className=' text-xs font-light'  >
@@ -112,7 +114,7 @@ export default function HowToApply() {
 
                     </div>
 
-                    <button onClick={handleTalkToExpert} className='bg-white text-black w-full text-xs md:text-sm md:w-[150px] py-2  rounded-lg'>
+                    <button onClick={() => router.push('/education-loan-eligibility-checker')} className='bg-white text-black w-full text-xs md:text-sm md:w-[150px] py-2  rounded-lg'>
                         <p
                             className='font-bold text-center text-gradient text-xs md:text-sm'
 

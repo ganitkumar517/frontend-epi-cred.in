@@ -1,6 +1,6 @@
 export const currencies = [
     { "code": "USD", "name": "United States Dollar" },
-    { "code": "EUR", "name": "Euro" },
+    { "code": "DE", "name": "Euro" },
     { "code": "JPY", "name": "Japanese Yen" },
     { "code": "GBP", "name": "British Pound" },
     { "code": "AUD", "name": "Australian Dollar" },

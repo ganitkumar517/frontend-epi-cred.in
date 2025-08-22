@@ -118,13 +118,11 @@ export default function BannerPage() {
           onClose={handleFormClose}
           prize="Loan Offers"
           onClickName="Education loan Page Banner buttons"
-          leadBySource={typeof window !== "undefined" ? window.location.href : "fallback-url"}
         />
         <ClaimFormDialog
           isShow={isDialogOpenAdvice}
           onClose={handleFormCloseAdvice}
           prize={"Free Loan Advice"}
-          leadBySource={typeof window !== "undefined" ? window.location.href : "fallback-url"}
           onClickName="Education loan Page free-loan-advice"
         />
       </div>

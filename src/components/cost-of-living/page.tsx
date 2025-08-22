@@ -15,14 +15,16 @@ import WhyCost from './WhyCost'
 import Reasons from './Reasons'
 
 export default function page() {
+
     const tabItems = [
-        { label: 'What is the cost-of-living comparison Tool? ', content: <WhatCost /> },
-        { label: 'Cost of Living Comparison Tool', content: <CostTool /> },
-        { label: 'Cost of living Comparison tool Process', content: <HowToApply /> },
-        { label: 'Benefits of using the Cost of Living  Tool', content: <Benefits /> },
-        { label: ' Cost-of-Living Tool ideal for students?', content: <WhyCost /> },
-        { label: 'Top reasons cost of living tool is best for students', content: <Reasons /> },
+        { label: 'Cost of Living Tool', content: <WhatCost /> },
+        { label: 'Tool Overview', content: <CostTool /> },
+        { label: 'How It Works', content: <HowToApply /> },
+        { label: 'Key Benefits', content: <Benefits /> },
+        { label: 'Why this tool is ideal for students', content: <WhyCost /> },
+        { label: 'Top Reasons', content: <Reasons /> },
     ];
+
     return (
         <div>
             <Nav>

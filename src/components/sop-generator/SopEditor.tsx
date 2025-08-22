@@ -97,7 +97,7 @@ What are your career goals after completing this program? ${data.careerGoal || "
 
 
   const downloadFile = (type: "txt" | "pdf" | "doc") => {
-    const sopContent=sopText.replace(/#/g, "")
+    const sopContent = sopText.replace(/#/g, "")
     const plainText = convert(sopContent, {
       wordwrap: 100,
     });
@@ -113,10 +113,10 @@ What are your career goals after completing this program? ${data.careerGoal || "
 
       doc.setFont(fontFamily);
       doc.setFontSize(16);
-      doc.text(heading, 40, 40); 
+      doc.text(heading, 40, 40);
       doc.setFontSize(12);
 
-      const lineHeight = 20; 
+      const lineHeight = 20;
       const marginLeft = 40;
       const marginRight = 40;
       const pageWidth = doc.internal.pageSize.width;
@@ -158,9 +158,9 @@ What are your career goals after completing this program? ${data.careerGoal || "
       window.URL.revokeObjectURL(url);
     }
   };
- 
+
   return (
-    <div className="p-4 flex flex-col ">
+    <div className="p-4 flex flex-col max-w-full w-full mt-16">
       <Typography variant="h5" gutterBottom>
         Edit Your SOP
       </Typography>
@@ -192,9 +192,9 @@ What are your career goals after completing this program? ${data.careerGoal || "
             theme="snow"
             value={sopText}
             onChange={setSopText}
-            className="h-full mb-4"
+            className="h-full lg:min-w-[600px] mb-4"
           />
-          <div className="flex flex-col md:flex-row justify-between mt-8 px-4 lg:px-48 gap-4 lg:gap-0">
+          <div className="flex flex-col md:flex-row justify-between w-full mt-8 px-4  gap-4 lg:gap-0">
             <button
               className="shin bg-white border-gradient p-2 w-full md:w-[180px] rounded-10 text-linear-gradient font-bold hover:scale-105 transition-custom"
               onClick={onBack}

@@ -59,7 +59,6 @@ export default function page() {
                 onClose={handleFormClose}
                 prize={getPrizeFromUrl()}
                 onClickName="cost-of-study-ireland"
-                leadBySource={typeof window !== 'undefined' ? window.location.href : 'fallback-url'}
             />
             <Footer />
         </Nav>

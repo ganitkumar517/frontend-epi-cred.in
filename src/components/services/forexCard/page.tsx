@@ -204,9 +204,6 @@ const page = () => {
             onClose={handleFormClose}
             prize="forex-card"
             onClickName="forex-card"
-            leadBySource={
-              typeof window !== 'undefined' ? window.location.href : 'fallback-url'
-            }
           />
           <History
             heading="Why is a"

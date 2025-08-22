@@ -64,12 +64,12 @@ const Page = () => {
     }
 
     const tabItems = [
-        { label: 'What is Education Loan Repaymnet?', content: <WhatLoan /> },
-        { label: 'Main Components of Loan Repayment ', content: <MainComponent /> },
-        { label: 'Types of Repayment Options', content: <Types /> },
-        { label: 'Why Planning Repayment Matters', content: <WhyPlanning /> },
-        { label: 'How EpiCred’s Loan Repayment Calculator Helps?', content: <HowToApply /> },
-        { label: 'Mistakes to Avoid in Education Loan Repayment', content: <TopMistakes /> },
+        { label: 'Loan Repayment Basics', content: <WhatLoan /> },
+        { label: 'Key Components', content: <MainComponent /> },
+        { label: 'Repayment Options', content: <Types /> },
+        { label: 'Why Planning Matters', content: <WhyPlanning /> },
+        { label: 'EpiCred Repayment Calculator', content: <HowToApply /> },
+        { label: 'Common Repayment Mistakes', content: <TopMistakes /> },
     ];
 
 

@@ -66,16 +66,15 @@ const Page = () => {
     }
 
     const tabItems = [
-        { label: 'Interest Calculator and how it works', content: <InterestCal /> },
-        { label: 'Why is the interest calculator is a better choice ', content: <Reason /> },
-        { label: 'Why use an Interest Calculator', content: <WhyUse /> },
-        { label: 'What type of interest can you calculate', content: <Types /> },
-        { label: 'How does it work?', content: <HowToApply /> },
-        { label: 'Total interest in the EpiCred Interest Calculator', content: <HowToCalculate /> },
-        { label: 'Factors affecting the calculated interest', content: <Factors /> },
-        { label: 'Tips to Manage Your Education Interest Effectively ', content: <Tips /> },
+        { label: 'About Interest Calculator', content: <InterestCal /> },
+        { label: 'Why It’s Better', content: <Reason /> },
+        { label: 'Why Use It?', content: <WhyUse /> },
+        { label: 'Types of Interest', content: <Types /> },
+        { label: 'How It Works', content: <HowToApply /> },
+        { label: 'Total Interest', content: <HowToCalculate /> },
+        { label: 'Affecting Factors', content: <Factors /> },
+        { label: 'Interest Tips', content: <Tips /> },
     ];
-
 
     return (
         <div>

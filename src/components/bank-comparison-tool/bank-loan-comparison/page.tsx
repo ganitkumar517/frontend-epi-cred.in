@@ -21,7 +21,7 @@ export default function page() {
     { label: 'Key Parameters We Compare ', content: <KeyParameters /> },
     { label: 'How to Use Bank Comparison Tool', content: <HowToApply /> },
     { label: 'Top Banks You Can Compare', content: <TopBanks /> },
-    { label: 'Choose the Right Bank for Your Education Loan', content: <ChooseBank /> },
+    { label: 'Right Bank for You', content: <ChooseBank /> },
   ];
   return (
     <div>

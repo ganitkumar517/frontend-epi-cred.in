@@ -24,13 +24,13 @@ const page = () => {
     const internationalSectionRef = useRef<HTMLDivElement>(null);
 
     const tabItems = [
-        { label: 'Key Features and Benefits ', content: <KeyFeatures /> },
-        { label: 'How the EpiCred’s Education Loan Eligibility Checker Works?', content: <HowToApply /> },
-        { label: 'Why Choose EpiCred’s Education Loan Eligibility Checker?', content: <WhyChoose /> },
-        { label: 'Factors Affecting Education Loan Eligibility Criteria', content: <Factors /> },
-        { label: 'Other Factors That Can Affect Your Loan Eligibility', content: <OtherFactors /> },
-        { label: 'Education Loan Documents', content: <LoanDocuments /> },
-        { label: 'Eligibility Criteria of Our Partners', content: <OurPartners /> },
+        { label: 'Key Features', content: <KeyFeatures /> },
+        { label: 'How the Tool Works', content: <HowToApply /> },
+        { label: 'Why Choose EpiCred', content: <WhyChoose /> },
+        { label: 'Eligibility Factors', content: <Factors /> },
+        { label: 'Other Factors', content: <OtherFactors /> },
+        { label: 'Required Documents', content: <LoanDocuments /> },
+        { label: 'Partner Criteria', content: <OurPartners /> },
     ];
 
     return (

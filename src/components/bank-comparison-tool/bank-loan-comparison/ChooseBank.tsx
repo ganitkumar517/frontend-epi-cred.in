@@ -1,10 +1,11 @@
 import React, { useState } from 'react'
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import ClaimFormDialog from "@/components/trending-page/ClaimFormDialog";
+import { useRouter } from 'next/navigation';
 
 const ChooseBank = () => {
     const [isDialogOpen, setIsDialogOpen] = useState(false);
-
+    const router = useRouter();
     const handleTalkToExpert = () => {
         setIsDialogOpen(true);
     };
@@ -43,7 +44,7 @@ const ChooseBank = () => {
                     Use our comparison tool to match your goals with the right bank offering
                 </p>
 
-                <button onClick={handleTalkToExpert} className='bg-white text-black w-full text-xs md:text-sm md:w-[200px] py-2 px-10 rounded-lg'>
+                <button onClick={() => router.push("/bank-comparison-tool")} className='bg-white text-black w-full text-xs md:text-sm md:w-[200px] py-2 px-10 rounded-lg'>
                     <p
                         className='font-bold text-center text-gradient text-xs md:text-sm'
 

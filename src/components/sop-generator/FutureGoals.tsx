@@ -82,7 +82,7 @@ const FutureGoals = ({
             )}
           </div>
         </div>
-        <div className="flex flex-col md:flex-row justify-between mt-8 md:gap-16 gap-4 px-6 md:px-32">
+        <div className="flex flex-col md:flex-row-reverse justify-between mt-8 md:gap-16 gap-4 px-6 md:px-32">
           <button
             type="button"
             className="shin bg-white border-gradient p-2 w-full md:w-[180px] rounded-10 text-linear-gradient font-bold hover:scale-105 transition-custom md:order-1 order-2"

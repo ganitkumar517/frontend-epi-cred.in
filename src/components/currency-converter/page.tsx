@@ -20,13 +20,15 @@ import WhyUse from './WhyUse'
 export default function page() {
   const internationalSectionRef = useRef<HTMLDivElement>(null);
 
+
   const tabItems = [
     { label: 'What is a Currency Converter?', content: <WhatCurrency /> },
-    { label: 'How many countries currency converter covers?', content: <CountryCover /> },
-    { label: 'Benefits of using Currency Converter', content: <Benefits /> },
-    { label: 'How it works', content: <HowToApply /> },
-    { label: 'Why use EpiCred Currency Converter?', content: <WhyUse /> },
+    { label: 'Countries Covered', content: <CountryCover /> },
+    { label: 'Key Benefits', content: <Benefits /> },
+    { label: 'How It Works', content: <HowToApply /> },
+    { label: 'Why Use Our Converter?', content: <WhyUse /> },
   ];
+
   return (
     <Nav>
       <div className='home-page'>

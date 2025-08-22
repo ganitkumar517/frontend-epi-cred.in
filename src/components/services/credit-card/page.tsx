@@ -88,9 +88,6 @@ const page = () => {
                         onClose={handleFormClose}
                         prize="Credit-card"
                         onClickName="Credit-card"
-                        leadBySource={
-                            typeof window !== 'undefined' ? window.location.href : 'fallback-url'
-                        }
                     />
                     <Description />
                     <TypeCredit />

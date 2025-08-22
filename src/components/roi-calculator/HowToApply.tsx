@@ -95,11 +95,10 @@ export default function HowToApply() {
                         onClose={handleFormClose}
                         prize='Education Loan'
                         onClickName="lenders Education Loan"
-                        leadBySource={typeof window !== 'undefined' ? window.location.href : 'fallback-url'}
                     />
                 </div>
-                <div className='flex flex-col lg:flex-row justify-between items-center gap-6 lg:gap-0 px-4 md:px-6 bg-[#02347D] text-white rounded-3xl py-8 md:py-10 mt-10'>
-                    <p className='md:text-sm text-xs font-light  max-w-full  w-full text-center md:text-left'>
+                <div className='flex flex-col lg:flex-row justify-between items-center gap-6 lg:gap-0 px-4 md:px-6 mx-4 bg-[#02347D] text-white rounded-3xl py-8 md:py-10 mt-10'>
+                    <p className='md:text-sm text-xs font-light max-w-[900px] w-full text-center md:text-left'>
                         Applying for an education loan can be exhaustive as you need to go through multiple terms and understand everything. One single mistake and you end up paying high interest. EpiCred has already helped many students secure and find the best loans. Want to know more?
                     </p>
 

@@ -4,6 +4,7 @@ import Image from 'next/image'
 import React, { useState } from 'react'
 import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper } from '@mui/material';
 import ClaimFormDialog from "@/components/trending-page/ClaimFormDialog";
+import { useRouter } from 'next/navigation';
 
 const usaTableData = [
     {
@@ -92,6 +93,7 @@ const NewZealandTableData = [
 ];
 
 function RenderTable({ columns, rows, color }: { columns: string[], rows: any[], color: string }) {
+
     return (
         <TableContainer component={Paper} className='!rounded-none '>
             <Table sx={{ minWidth: 650 }}>
@@ -133,6 +135,7 @@ function RenderTable({ columns, rows, color }: { columns: string[], rows: any[],
 
 const AbroadCost = () => {
     const [isDialogOpen, setIsDialogOpen] = useState(false);
+    const router = useRouter();
 
     const handleTalkToExpert = () => {
         setIsDialogOpen(true);
@@ -173,7 +176,7 @@ const AbroadCost = () => {
                 rows={ukTableData.map(row => ({ type: row.type, amount: row.amount, inr: row.inr }))}
                 color="#640075"
             />
-            <h3 className="md:text-xl  text-base font-bold text-left  text-[#02347d]">Australia</h3>
+            {/* <h3 className="md:text-xl  text-base font-bold text-left  text-[#02347d]">Australia</h3>
             <RenderTable
                 columns={["Type", "Amount (AUD)", "Amount (INR)"]}
                 rows={australiaTableData.map(row => ({ type: row.type, amount: row.amount, inr: row.inr }))}
@@ -191,7 +194,7 @@ const AbroadCost = () => {
                 columns={["Item", "Cost Per Week (NZD)"]}
                 rows={NewZealandTableData.map(row => ({ item: row.item, costPerWeek: row.costPerWeek }))}
                 color="#640075"
-            />
+            /> */}
 
             <p className="md:text-sm text-xs  font-light">Remember that these numbers are general estimates. Your actual costs depend on factors like the program, location, accommodation, and lifestyle.</p>
             <div className='flex flex-col lg:flex-row justify-between items-center gap-6 lg:gap-0 px-4 md:px-6 bg-[#02347D] text-white rounded-3xl py-8 md:py-10 '>
@@ -199,7 +202,7 @@ const AbroadCost = () => {
                     Want an exact estimate based on your profile?
                 </p>
 
-                <button onClick={handleTalkToExpert} className='bg-white text-black w-full text-xs md:text-sm md:w-[600px] py-2  rounded-lg'>
+                <button onClick={() => router.push('/cost-of-studying-abroad')} className='bg-white text-black w-full text-xs md:text-sm md:w-[600px] py-2  rounded-lg'>
                     <p
                         className='font-bold text-center text-gradient text-xs md:text-sm'
 
@@ -213,7 +216,6 @@ const AbroadCost = () => {
                 onClose={handleFormClose}
                 prize='Education Loan'
                 onClickName="lenders Education Loan"
-                leadBySource={typeof window !== 'undefined' ? window.location.href : 'fallback-url'}
             />
         </div >
     );

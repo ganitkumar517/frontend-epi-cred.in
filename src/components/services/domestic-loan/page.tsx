@@ -128,9 +128,6 @@ const page = () => {
             onClose={handleFormClose}
             prize="domestic-education-loan"
             onClickName="domestic-education-loan"
-            leadBySource={
-              typeof window !== 'undefined' ? window.location.href : 'fallback-url'
-            }
           />
           <History
             heading="  "

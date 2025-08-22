@@ -95,11 +95,7 @@ const page = () => {
             onClose={handleFormClose}
             prize="International Sim Card"
             onClickName="International Sim Card"
-            leadBySource={
-              typeof window !== "undefined"
-                ? window.location.href
-                : "fallback-url"
-            }
+
           />
           <div ref={internationalSectionRef} className="mt-12">
             <p className="md:text-sm  text-xs font-light lg:px-20 md:px-10 px-4">

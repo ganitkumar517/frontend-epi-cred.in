@@ -90,9 +90,7 @@ const page = () => {
                         onClose={handleFormClose}
                         prize="Health Insurance"
                         onClickName="Health Insurance"
-                        leadBySource={
-                            typeof window !== 'undefined' ? window.location.href : 'fallback-url'
-                        }
+
                     />
                     <div ref={internationalSectionRef} className='mt-12'>
                         <Compare /></div>

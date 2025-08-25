@@ -98,7 +98,7 @@ const OurTools: React.FC = () => {
     ));
 
     return (
-        <div className='p-6 sm:p-10 md:p-20' style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }} >
+        <div className='p-6 sm:p-10 md:p-20 bg-cover' style={{ backgroundImage: "url('/image/HowItWorkBackground.webp')" }} >
             <Heading startText='Our' endText='Tools' />
             <div>
                 <div className='scroll-hide flex justify-between items-center gap-4 md:gap-10 mt-8 md:mt-16 mb-6 md:mb-11   overflow-scroll'>

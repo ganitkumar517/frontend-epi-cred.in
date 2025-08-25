@@ -31,7 +31,7 @@ export default function Services() {
     return <div onClick={onClickToggle} className='cursor-pointer'>{children}</div>
   }
   return (
-    <div className="flex justify-center items-center flex-col py-20 xl:px-32 lg:px-32" style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')", backgroundSize: 'contain' }}>
+    <div className="flex justify-center items-center flex-col py-20 xl:px-32 lg:px-32" style={{ backgroundImage: "url('/image/HowItWorkBackground.webp')", backgroundSize: 'contain' }}>
       <Heading startText='Our' endText='Services' />
       <div className='hidden xl:block lg:hidden md:hidden'>
         <div className="columns-4 space-y-6 space-x-0 w-[1192px] mt-16  relative overflow-visible">

@@ -385,7 +385,7 @@ export default function Page() {
           <StudentTestimonials />
           <Services />
           <FAQ topic='home-page' />
-          <div className='py-12'>
+          <div className='py-12' id='form'>
             <CounsellingForm onClickName='home-page' />
           </div>
           {/* <BookSession /> */}

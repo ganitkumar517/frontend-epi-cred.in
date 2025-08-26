@@ -8,7 +8,7 @@ import Step4 from '../../../public/HowItWorks/step4.gif'
 import Step5 from '../../../public/HowItWorks/step5.gif'
 
 import StepFrame from '../../../public/HowItWorks/step-frame.webp'
-import ClaimFormDialog from '../trending-page/ClaimFormDialog'
+import Heading from './Heading'
 
 const steps = [
     {
@@ -42,7 +42,7 @@ const steps = [
 export default function HowItWorks() {
     return (
         <div className='flex flex-col gap-16 py-20 md:px-12 px-4'>
-            <h2 className="text-gradient lg:text-3xl md:text-2xl text-base font-bold text-center md:w-[210px] w-[120px] mx-auto">How it Works?</h2>
+            <Heading endText='Journey' startText='Your Loan' />
             <div className='relative flex flex-col items-center max-w-5xl mx-auto'>
                 {/* Desktop Steps */}
                 <div className='hidden md:flex justify-center w-full relative'>

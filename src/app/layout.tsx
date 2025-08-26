@@ -118,7 +118,7 @@ export default function RootLayout({
                 aria-label="Explore More"
               >
                 <Image
-                  src="/icons/spinning.svg"
+                  src="/icons/spinning.webp"
                   alt=""
                   width={50}
                   height={50}

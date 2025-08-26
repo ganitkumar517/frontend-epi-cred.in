@@ -1,6 +1,5 @@
 'use client'
-import React, { useEffect, useState, useRef } from 'react';
-const BannerImage = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731318566/HomePage/nrkv3gnud6yhue802mpi.svg";
+import React, { useEffect } from 'react';
 import Image from 'next/image';
 import { TypeAnimation } from 'react-type-animation';
 import { textSequenceLandingPage } from '../../constants/homeConstant';
@@ -10,8 +9,8 @@ import BannerSearch from './BannerSearch';
 
 export default function LandingPage() {
 
-  
-  
+
+
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -68,7 +67,7 @@ export default function LandingPage() {
 
         <div className=" mb-8 lg:mb-0">
           <div className='font-bold text-2xl xl:mb-12 sm:text-2xl md:text-3xl xl:text-5xl lg:text-2xl py-8 text-[#091E42] pl-3 xs:pl-0 '>
-          <h1>Fund your Education Dream {" "}</h1>
+            <h1>Fund your Education Dream {" "}</h1>
             <p className='!font-normal py-3 px-0.5'>
               <TypeAnimation
                 sequence={textSequenceLandingPage}
@@ -80,7 +79,7 @@ export default function LandingPage() {
             </p>
           </div>
           <div className="">
-           <BannerSearch/>
+            <BannerSearch />
           </div>
         </div>
         <div className="relative mt-11 lg:mt-0 flex flex-col items-center lg:items-end">

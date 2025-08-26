@@ -4,7 +4,6 @@ import RatingSection from './RatingSection';
 const VectorImage = "https://res.cloudinary.com/dydvnnl6r/image/upload/w_300,h_320,c_scale,q_auto:best,f_auto/v1/HomePage/allxpofmz4tiuxmwirfj";
 import Image from 'next/image';
 import Heading from './Heading';
-import HighLighter from '../../../public/vectors/ImpactCrown.svg';
 
 const impactData = [
     {

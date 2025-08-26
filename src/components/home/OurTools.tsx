@@ -2,7 +2,6 @@
 import React, { useState, useEffect } from 'react';
 import Heading from './Heading';
 import { toolCategory } from '../../constants/homeConstant';
-import ToolScreenShot from '../../../public/tools/tool-ss.svg';
 import PinkCircle from '../../../public/tools/Background-circles-pink.svg'
 import BlueCircle from '../../../public/tools/Background-circle-blue.svg'
 import Image from 'next/image';

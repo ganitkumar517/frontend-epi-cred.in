@@ -16,7 +16,7 @@ const TopBanks = () => {
                 <ul className="list-none space-y-4">
                     <li className="flex items-center gap-2">
                         <span className="text-2xl"> <Image
-                            src="/banks/icici.png"
+                            src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1756281479/icici_mnumrj.png"
                             alt=''
                             height={25}
                             width={25}
@@ -25,7 +25,7 @@ const TopBanks = () => {
                     </li>
                     <li className="flex items-center gap-2">
                         <span className="text-2xl"> <Image
-                            src="/banks/axis.png"
+                            src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1756281478/axis_ihlc5f.png"
                             alt=''
                             height={25}
                             width={25}
@@ -34,7 +34,7 @@ const TopBanks = () => {
                     </li>
                     <li className="flex items-center gap-2">
                         <span className="text-2xl"> <Image
-                            src="/banks/hdfc.png"
+                            src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1756281479/hdfc_btkzfo.png"
                             alt=''
                             height={25}
                             width={25}
@@ -43,7 +43,7 @@ const TopBanks = () => {
                     </li>
                     <li className="flex items-center gap-2">
                         <span className="text-2xl">  <Image
-                            src="/banks/idfc.png"
+                            src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1756281479/idfc_dxftni.png"
                             alt=''
                             height={25}
                             width={25}
@@ -62,7 +62,7 @@ const TopBanks = () => {
 
                     <li className="flex items-center gap-2">
                         <span className="text-2xl"> <Image
-                            src="/banks/incred.png"
+                            src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1756281480/incred_kcdq3p.png"
                             alt=''
                             height={25}
                             width={25}
@@ -71,7 +71,7 @@ const TopBanks = () => {
                     </li>
                     <li className="flex items-center gap-2">
                         <span className="text-2xl"> <Image
-                            src="/banks/auxilo.png"
+                            src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1756281478/auxilo_i7ef4f.png"
                             alt=''
                             height={25}
                             width={25}
@@ -80,7 +80,7 @@ const TopBanks = () => {
                     </li>
                     <li className="flex items-center gap-2">
                         <span className="text-2xl"> <Image
-                            src="/banks/avanse.png"
+                            src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1756281478/avanse_phtlgr.png"
                             alt=''
                             height={25}
                             width={25}
@@ -89,7 +89,7 @@ const TopBanks = () => {
                     </li>
                     <li className="flex items-center gap-2">
                         <span className="text-2xl"> <Image
-                            src="/banks/leap.png"
+                            src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1756281479/leap_udrcqq.png"
                             alt=''
                             height={25}
                             width={25}
@@ -98,7 +98,7 @@ const TopBanks = () => {
                     </li>
                     <li className="flex items-center gap-2">
                         <span className="text-2xl"> <Image
-                            src="/banks/prodify.png"
+                            src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1756281479/prodify_ohdgbz.png"
                             alt=''
                             height={25}
                             width={25}
@@ -107,7 +107,7 @@ const TopBanks = () => {
                     </li>
                     <li className="flex items-center gap-2">
                         <span className="text-2xl"> <Image
-                            src="/banks/propelled.png"
+                            src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1756281482/propelled_rmvx14.png"
                             alt=''
                             height={25}
                             width={25}

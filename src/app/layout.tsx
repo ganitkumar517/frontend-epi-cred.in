@@ -118,7 +118,7 @@ export default function RootLayout({
                 aria-label="Explore More"
               >
                 <Image
-                  src="/icons/spinning.webp"
+                  src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1756281135/spinning_wfnqw1.webp"
                   alt=""
                   width={50}
                   height={50}

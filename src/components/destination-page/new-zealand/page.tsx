@@ -66,7 +66,7 @@ const page = () => {
                     title="New Zealand Education Loan"
                     description='Get the best education loan to study in the New-Zealand with EpiCred'
                     descriptionColor="#000"
-                    logoSrc="/country-image/new-zealand.webp"
+                    logoSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/v1756294651/new-zealand_f9x0qk.webp"
                     logoAlt="new-zealand-flag"
                     interestRate="Starting from 9.03%"
                     serviceCharge="Free of cost"

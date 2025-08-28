@@ -76,7 +76,7 @@ const LoanTermBanner: React.FC<LoanTermBannerProps> = ({
                         {listItems.map((item, index) => (
                             <li key={index} className="flex items-center gap-2">
                                 <Image
-                                    src="/refer-earn/check-box.png"
+                                    src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1756377331/check-box_g8u7zo.png"
                                     alt="check-box"
                                     width={18}
                                     height={18}

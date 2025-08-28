@@ -44,7 +44,7 @@ const page = () => {
                     button1Text="Check Eligibility"
                     button2Text="Apply Now"
                     rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px]  h-[300px] hidden md:block"
-                    rightImageSrc="/refer-earn/moratorium-period.png"
+                    rightImageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/v1756378730/moratorium-period_tlh0lp.png"
                     onButton1Click={() => router.push('/education-loan-eligibility-checker')}
                     onButton2Click={() => null}
                 />

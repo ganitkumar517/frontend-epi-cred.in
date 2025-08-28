@@ -2,12 +2,12 @@
 import React, { useState, useEffect } from 'react';
 import Heading from './Heading';
 import { toolCategory } from '../../constants/homeConstant';
-import ToolScreenShot from '../../../public/tools/tool-ss.svg';
 import PinkCircle from '../../../public/tools/Background-circles-pink.svg'
 import BlueCircle from '../../../public/tools/Background-circle-blue.svg'
 import Image from 'next/image';
 import AliceCarousel from 'react-alice-carousel';
 import { useRouter } from 'next/navigation';
+import 'react-alice-carousel/lib/alice-carousel.css';
 
 type Tool = {
     id: number;
@@ -17,6 +17,7 @@ type Tool = {
     icon: string;
     description: string;
     navigate: string;
+    href?: string;
 };
 
 type ToolCategory = {
@@ -40,8 +41,11 @@ const OurTools: React.FC = () => {
     const [selectedTool, setSelectedTool] = useState<string>('');
 
     const router = useRouter();
-    const navigateTo = (toolName: string): void => {
-        router.push(toolName.split(' ').join('-').toLowerCase());
+    // Use href for navigation
+    const navigateTo = (href: string | undefined): void => {
+        if (href) {
+            router.push(href);
+        }
     };
 
     useEffect(() => {
@@ -67,23 +71,33 @@ const OurTools: React.FC = () => {
             <div className='relative  bg-white w-[275px] h-[300px] md:w-[350px] md:h-[300px] lg:w-[400px] lg:h-[350px]'>
                 <div className={`rounded-[32px] border ${item.id % 2 === 0 ? "border-[#4479CE]" : "border-[#DA00FF]"} w-full h-full flex justify-between items-center flex-col text-center pt-28 pb-6`}>
                     <div className='flex flex-col gap-4 sm:gap-6'>
-                        <h2 className='font-bold text-base sm:text-xl lg:text-2xl cursor-pointer  ' onClick={() => navigateTo(selectedToolData.toolName)}>{item.toolName || 'Tool Name'}</h2>
+                        <h2
+                            className='font-bold text-base sm:text-xl lg:text-2xl cursor-pointer'
+                            onClick={() => navigateTo(item.href)}
+                        >
+                            {item.toolName || 'Tool Name'}
+                        </h2>
                         <span className='text-xs sm:text-sm lg:text-base mx-2 sm:mx-3  '>{item.description || 'Description not available.'}</span>
                     </div>
-                    <button onClick={() => navigateTo(selectedToolData.toolName)} className='bg-custom-effect hover:scale-105 transition-custom py-2 sm:py-3 px-4 sm:px-6 rounded-lg w-32 sm:w-44 z-50   text-white font-bold text-xs sm:text-sm lg:text-base'>Use Tool</button>
+                    <button
+                        onClick={() => navigateTo(item.href)}
+                        className='bg-custom-effect hover:scale-105 transition-custom py-2 sm:py-3 px-4 sm:px-6 rounded-lg w-32 sm:w-44 z-50   text-white font-bold text-xs sm:text-sm lg:text-base'
+                    >
+                        Use Tool
+                    </button>
                 </div>
                 <div className='w-36 h-36 p-2 flex justify-center items-center bg-white border-gradient !rounded-full absolute top-1 left-1/2 transform -translate-x-1/2 -translate-y-1/2'>
                     <Image src={item.icon || "/default-icon.png"} alt='icon' width={88} height={88} />
                 </div>
                 <div >
-                    <Image src={item.id % 2 === 0 ? BlueCircle : PinkCircle} alt={selectedToolData.toolName} className='absolute bottom-0 overflow-hidden rounded-[35px]' />
+                    <Image src={item.id % 2 === 0 ? BlueCircle : PinkCircle} alt={item.toolName} className='absolute bottom-0 overflow-hidden rounded-[35px]' />
                 </div>
             </div>
         </div>
     ));
 
     return (
-        <div className='p-6 sm:p-10 md:p-20' style={{ backgroundImage: "url('/image/HowItWorkBackground.svg')" }} >
+        <div className='p-6 sm:p-10 md:p-20 bg-cover' style={{ backgroundImage: "url('/image/HowItWorkBackground.webp')" }} >
             <Heading startText='Our' endText='Tools' />
             <div>
                 <div className='scroll-hide flex justify-between items-center gap-4 md:gap-10 mt-8 md:mt-16 mb-6 md:mb-11   overflow-scroll'>
@@ -115,10 +129,20 @@ const OurTools: React.FC = () => {
                     <div className='relative bg-white'>
                         <div className={`rounded-[32px] border z-10 relative ${selectedToolData.id % 2 === 0 ? "border-[#4479CE]" : "border-[#DA00FF]"} w-[350px] h-[400px] flex justify-between items-center flex-col text-center pt-32 pb-11`} >
                             <div className='flex flex-col gap-6'>
-                                <h2 className='font-bold text-2xl cursor-pointer hover:underline ' onClick={() => navigateTo(selectedToolData.toolName)}>{selectedToolData.toolName || 'Tool Name'}</h2>
+                                <h2
+                                    className='font-bold text-2xl cursor-pointer hover:underline'
+                                    onClick={() => navigateTo(selectedToolData.href)}
+                                >
+                                    {selectedToolData.toolName || 'Tool Name'}
+                                </h2>
                                 <span className='text-base mx-3  '>{selectedToolData.description || 'Description not available.'}</span>
                             </div>
-                            <button onClick={() => navigateTo(selectedToolData.toolName)} className='bg-custom-effect hover:scale-105 transition-custom py-3 px-6 rounded-lg w-44 z-50   text-white font-bold'>Use Tool</button>
+                            <button
+                                onClick={() => navigateTo(selectedToolData.href)}
+                                className='bg-custom-effect hover:scale-105 transition-custom py-3 px-6 rounded-lg w-44 z-50   text-white font-bold'
+                            >
+                                Use Tool
+                            </button>
                         </div>
                         <div className='w-36 h-36 flex justify-center items-center bg-white border-gradient !rounded-full absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10'>
                             <Image src={selectedToolData.icon || "/default-icon.png"} alt={`${selectedToolData.toolName} icons`} width={86} height={100} />
@@ -128,7 +152,7 @@ const OurTools: React.FC = () => {
                         </div>
                     </div>
                     <div className='border  '>
-                        <Image src={selectedToolData.screenshotImage} onClick={() => navigateTo(selectedToolData.toolName)} alt={`${selectedToolData.toolName} Screen-shot`} width={590} height={460} />
+                        <Image src={selectedToolData.screenshotImage} onClick={() => navigateTo(selectedToolData.href)} alt={`${selectedToolData.toolName} Screen-shot`} width={590} height={460} />
                     </div>
                 </div>
                 <div className='xl:hidden lg:hidden'>

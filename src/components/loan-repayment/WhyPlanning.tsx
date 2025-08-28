@@ -34,7 +34,7 @@ const WhyPlanning = () => {
             <p className='md:text-sm text-xs font-light '>By using our Loan Repayment Calculator, you can understand your EMIs upfront and plan your finances accordingly.</p>
             <div className='flex flex-col justify-center items-center mt-6'>
                 <button
-                    onClick={() => router.push('/compare-loan-offers')}
+                    onClick={() => router.push('/loan-repayment-calculator')}
                     className="shin bg-custom-effect p-2 w-full lg:w-[600px] md:text-base text-sm rounded-lg text-white font-bold hover:scale-105 transition-custom"
                 >
                     Calculate Repayment Now

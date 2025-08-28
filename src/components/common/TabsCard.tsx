@@ -15,8 +15,8 @@ interface TabItem {
 interface TabsCardProps {
     heading?: string;
     tabs: TabItem[];
-    height?: string | number; // Optional: allow custom height
-    backgroundColor?: string; // Optional: allow custom background
+    height?: string | number;
+    backgroundColor?: string;
 }
 
 const TabsCard: React.FC<TabsCardProps> = ({ heading, tabs, height, backgroundColor }) => {
@@ -26,7 +26,7 @@ const TabsCard: React.FC<TabsCardProps> = ({ heading, tabs, height, backgroundCo
 
     const handleChange = (event: React.SyntheticEvent, newValue: number) => {
         setValue(newValue);
-        refs.current[newValue]?.scrollIntoView({ behavior: 'smooth' });
+        refs.current[newValue]?.scrollIntoView({ behavior: 'smooth', block: "start" });
     };
 
     // Automatically update active tab based on scroll position
@@ -72,7 +72,7 @@ const TabsCard: React.FC<TabsCardProps> = ({ heading, tabs, height, backgroundCo
             <Box
                 ref={containerRef}
                 sx={{
-                    height: height || '1520px',
+                    height: height || '800px',
                     overflowY: 'auto',
                     display: 'flex',
                     flexDirection: 'column',
@@ -86,7 +86,7 @@ const TabsCard: React.FC<TabsCardProps> = ({ heading, tabs, height, backgroundCo
                         position: 'sticky',
                         overflowY: 'scroll',
                         top: 0,
-                        zIndex: 1000,
+                        zIndex: 10,
                         bgcolor: backgroundColor || '#ffffff',
                         width: '100%',
                     }}
@@ -106,12 +106,13 @@ const TabsCard: React.FC<TabsCardProps> = ({ heading, tabs, height, backgroundCo
                                 color: '#000000',
                                 whiteSpace: 'nowrap',
                                 fontWeight: 'bold',
-                                mx: { xs: 2, md: 3 }, // Increase these values for more gap
-                                px: { xs: 1, md: 0 },
+                                mx: { xs: 1, md: 0 }, // Increase these values for more gap
+                                px: { xs: 1, md: 4 },
                                 py: { xs: 0.5, md: 1 },
                                 fontSize: '14px',
                                 textTransform: 'none',
                                 minHeight: '48px',
+                                minWidth: '0px',
                                 flex: { xs: '0 0 auto', md: 1 }, // make tabs equal width on md+
                                 textAlign: 'center',
                             },
@@ -123,12 +124,13 @@ const TabsCard: React.FC<TabsCardProps> = ({ heading, tabs, height, backgroundCo
                             },
                             '.MuiTabs-flexContainer': {
                                 overflowX: 'auto',
-                                display: 'block',
+                                // display: 'block',
                                 minWidth: 'min-content'
                                 // width: '2150px',
                             },
                             'MuiPaper-root': {
                                 display: 'none',
+                                zIndex: '50 !important',
                             },
                         }}
                     >
@@ -148,6 +150,7 @@ const TabsCard: React.FC<TabsCardProps> = ({ heading, tabs, height, backgroundCo
                         bgcolor: backgroundColor || '#ffffff',
 
                     }}
+                    className="px-4 md:px-0"
                 >
                     {tabs.map((tab, index) => (
                         <Box

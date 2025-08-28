@@ -296,9 +296,7 @@ const Page = () => {
                         onClose={handleFormClose}
                         prize="Scholarship"
                         onClickName="Scholarship"
-                        leadBySource={
-                            typeof window !== 'undefined' ? window.location.href : 'fallback-url'
-                        }
+
                     />
 
                     {/* 🎯 Scroll target */}

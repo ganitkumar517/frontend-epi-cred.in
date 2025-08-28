@@ -8,6 +8,7 @@ import BlueCircle from '../../../public/tools/Background-circle-blue.svg'
 import Image from 'next/image';
 import AliceCarousel from 'react-alice-carousel';
 import { useRouter } from 'next/navigation';
+import 'react-alice-carousel/lib/alice-carousel.css';
 
 type Tool = {
     id: number;

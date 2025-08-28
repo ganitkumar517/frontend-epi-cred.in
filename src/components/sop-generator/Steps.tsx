@@ -20,6 +20,7 @@ interface Data {
     country: string;
     university: string;
     program: string;
+    phone: string;
   };
   AcademicDetails?: {
     highestEducation: string;
@@ -170,7 +171,9 @@ const Steps = () => {
     }
   };
 
-  return <div id='sop-generator'>{renderStepComponent()}</div>;
+  return <div id='sop-generator'>
+    {renderStepComponent()}
+  </div>;
 };
 
 export default Steps;

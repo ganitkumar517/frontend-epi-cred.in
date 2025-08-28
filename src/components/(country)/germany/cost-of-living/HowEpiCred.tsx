@@ -28,9 +28,10 @@ const useWindowSize = () => {
 interface HowEpiCredProps {
     title: string;
     gradient: string;
+    countryName: string;
 }
 
-export default function HowEpiCred({ title, gradient }: HowEpiCredProps) {
+export default function HowEpiCred({ title, gradient, countryName }: HowEpiCredProps) {
     const [seeMore, setSeeMore] = useState(false);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const [selectedBank, setSelectedBank] = useState<{ name: string; image: string } | null>(null);
@@ -89,7 +90,7 @@ export default function HowEpiCred({ title, gradient }: HowEpiCredProps) {
                     <li>Compare lenders side by side.</li>
                     <li>Assist with paperwork and approvals.</li>
                     <li>Help you calculate how much loan you need.</li>
-                    <li>Support from start to finish — till you land in Australia</li>
+                    <li>Support from start to finish — till you land in {countryName}</li>
                 </ul>
                 <p className='md:text-sm text-xs font-semibold'>We are partnered with multiple lenders. Here is the list:</p>
             </div>

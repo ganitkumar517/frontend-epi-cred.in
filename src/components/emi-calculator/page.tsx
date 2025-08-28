@@ -55,13 +55,14 @@ const Page = () => {
     });
   };
 
+
   const tabItems = [
-    { label: ' Education Loan EMI Calculator?', content: <WhatEmi /> },
-    { label: ' EpiCred’s Education Loan EMI Calculator?', content: <WhyEmi /> },
-    { label: 'Benefits of an Education loan EMI Calculator', content: <Benefits /> },
-    { label: ' Calculate the Education Loan EMI', content: <HowToCalculate /> },
-    { label: 'Factors Influencing Your Monthly EMI Payments', content: <Factors /> },
-    { label: 'Study Loan EMI Tips for First-Time Borrowers ', content: <HowToApply /> },
+    { label: 'Education Loan EMI Calculator?', content: <WhatEmi /> },
+    { label: 'Why EpiCred EMI Calculator?', content: <WhyEmi /> },
+    { label: 'Key Benefits', content: <Benefits /> },
+    { label: 'Calculate the Education Loan EMI', content: <HowToCalculate /> },
+    { label: 'EMI Factors', content: <Factors /> },
+    { label: 'First-Time Tips', content: <HowToApply /> },
     { label: 'Our Partners', content: <Partners /> },
   ];
 

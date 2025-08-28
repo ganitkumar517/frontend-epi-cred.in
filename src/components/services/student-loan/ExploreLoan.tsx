@@ -82,7 +82,6 @@ const ExploreLoan = () => {
         onClose={handleFormClose}
         prize={selectedLoanType === 'Domestic' ? 'Domestic Education Loan' : 'Abroad Education Loan'}
         onClickName={selectedLoanType === 'Domestic' ? 'Domestic Education Loan' : 'Abroad Education Loan'}
-        leadBySource={typeof window !== 'undefined' ? window.location.href : 'fallback-url'}
       />
     </div>
   );

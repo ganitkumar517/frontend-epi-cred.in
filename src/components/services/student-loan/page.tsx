@@ -143,9 +143,7 @@ const page = () => {
             onClose={handleFormClose}
             prize="Education-Loan"
             onClickName="Education-loan"
-            leadBySource={
-              typeof window !== 'undefined' ? window.location.href : 'fallback-url'
-            }
+
           />
           <ExploreLoan />
           <EducationLoan />

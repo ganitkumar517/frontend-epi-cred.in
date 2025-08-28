@@ -57,6 +57,8 @@ const CountryBanner = ({
                             alt={logoAlt}
                             width={450}
                             height={300}
+                            priority
+                            decoding="async"
                             className="md:w-[450px] md:h-[300px] w-full  "
                         />
                     </div>
@@ -77,21 +79,21 @@ const CountryBanner = ({
                     </p>
                     <div className="flex md:flex-nowrap flex-wrap  gap-4 lg:gap-6 xl:gap-20  pt-4 z-20 ">
                         <div className="flex gap-2 items-center text-nowrap">
-                            <Image src="/banks-logo/percent.svg" alt="Interest rate icon" width={36} height={36} />
+                            <Image src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1756289158/percent_wwtbur.webp" alt="Interest rate icon" width={36} height={36} />
                             <div>
                                 <p className="font-bold xl:text-base lg:text-sm text-xs">Interest Rates</p>
                                 <p className="lg:text-xs text-[10px]">{interestRate}</p>
                             </div>
                         </div>
                         <div className="flex gap-2 items-center text-nowrap">
-                            <Image src="/banks-logo/ruppee.svg" alt="" width={36} height={36} />
+                            <Image src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1756289158/percent_wwtbur.webp" alt="" width={36} height={36} />
                             <div>
                                 <p className="font-bold xl:text-base lg:text-sm text-xs">Service Charge</p>
                                 <p className="lg:text-xs text-[10px]">{serviceCharge}</p>
                             </div>
                         </div>
                         <div className="flex gap-2 items-center text-nowrap">
-                            <Image src="/banks-logo/margin.svg" alt="" width={36} height={36} />
+                            <Image src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1756289139/money_dwh4gn.webp" alt="" width={36} height={36} />
                             <div>
                                 <p className="font-bold xl:text-base lg:text-sm text-xs">Margin Money</p>
                                 <p className="lg:text-xs text-[10px]">{marginMoney}</p>
@@ -121,7 +123,6 @@ const CountryBanner = ({
                 onClose={handleFormClose}
                 prize={getPrizeFromUrl()}
                 onClickName="forex-card"
-                leadBySource={typeof window !== 'undefined' ? window.location.href : 'fallback-url'}
             />
         </div>
     );

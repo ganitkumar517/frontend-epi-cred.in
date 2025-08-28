@@ -47,12 +47,16 @@ export default function RootLayout({
   return (
     <html suppressHydrationWarning lang="en" style={{ zoom: screenSize >= 125 ? "80%" : "" }}>
       <head>
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800&display=swap"
+        />
         <HeadScript />
         <meta charSet="UTF-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <link rel="preconnect" href="https://fonts.gstatic.com" />
-        {/* <link rel="icon" href="/favicon.ico" type="image/x-icon" /> */}
+        <link rel="icon" href="/favicon.ico" type="image/x-icon" />
         <Script
           id="google-tag-manager"
           strategy="afterInteractive"
@@ -114,7 +118,7 @@ export default function RootLayout({
                 aria-label="Explore More"
               >
                 <Image
-                  src="/icons/spinning.svg"
+                  src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1756281135/spinning_wfnqw1.webp"
                   alt=""
                   width={50}
                   height={50}

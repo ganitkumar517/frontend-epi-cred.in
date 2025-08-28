@@ -34,7 +34,7 @@ const TopMistakes = () => {
                 <p className='md:text-sm text-xs py-3 '>Smart loan repayment planning can save you a great deal of anxiety and financial distress in the long run. By using our Loan Repayment Calculator, you can easily calculate your monthly EMI and understand the overall cost of financing your education loan. It is not just simple but very effective, too, and it gives you the insights required to make well-informed financial decisions.</p>
                 <div className='flex flex-col justify-center items-center mt-6'>
                     <button
-                        onClick={() => router.push('/compare-loan-offers')}
+                        onClick={() => router.push('/loan-repayment-calculator')}
                         className="shin bg-custom-effect p-2 w-full lg:w-[600px] md:text-base text-sm rounded-lg text-white font-bold hover:scale-105 transition-custom"
                     >
                         Launch Calculator

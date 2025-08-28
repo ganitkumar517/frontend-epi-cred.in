@@ -139,7 +139,6 @@ const BankBanner = ({
         onClose={handleFormClose}
         prize={getPrizeFromUrl()}
         onClickName="lenders Education Loan"
-        leadBySource={typeof window !== 'undefined' ? window.location.href : 'fallback-url'}
       />
     </div>
   );

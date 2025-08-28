@@ -95,9 +95,7 @@ export default function page() {
                         onClose={handleFormClose}
                         prize="Refinancing"
                         onClickName="Refinancing"
-                        leadBySource={
-                            typeof window !== 'undefined' ? window.location.href : 'fallback-url'
-                        }
+
                     />
                     <Introducation />
                     <History

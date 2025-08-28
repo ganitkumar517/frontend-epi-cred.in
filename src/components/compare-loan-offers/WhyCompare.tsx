@@ -2,9 +2,11 @@ import React, { useState } from 'react'
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import ClaimFormDialog from "@/components/trending-page/ClaimFormDialog";
 import WhatLook from './WhatLook';
+import { useRouter } from 'next/navigation';
 
 const WhyCompare = () => {
     const [isDialogOpen, setIsDialogOpen] = useState(false);
+    const router = useRouter();
 
     const handleTalkToExpert = () => {
         setIsDialogOpen(true);
@@ -52,7 +54,7 @@ const WhyCompare = () => {
                     Want an exact estimate based on your profile?
                 </p>
 
-                <button onClick={handleTalkToExpert} className='bg-white text-black w-full text-xs md:text-sm md:w-[150px] py-2  rounded-lg'>
+                <button onClick={() => router.push("/compare-loan-offers")} className='bg-white text-black w-full text-xs md:text-sm md:w-[150px] py-2  rounded-lg'>
                     <p
                         className='font-bold text-center text-gradient text-xs md:text-sm'
 
@@ -66,7 +68,6 @@ const WhyCompare = () => {
                 onClose={handleFormClose}
                 prize='Education Loan'
                 onClickName="lenders Education Loan"
-                leadBySource={typeof window !== 'undefined' ? window.location.href : 'fallback-url'}
             />
             <WhatLook />
         </div>

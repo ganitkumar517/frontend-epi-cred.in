@@ -4,11 +4,11 @@ import FaqAccordion from '@/components/services/common/FaqServices';
 const faqDataEducationLoan = [
     {
         question: "Can I convert Indian currency to US currency?",
-        answer: <><span className='font-bold'>Yes,</span> you can easily convert any currency using this Currency Converter.",</>
+        answer: <><span className='font-bold'>Yes,</span> you can easily convert any currency using this Currency Converter.</>
     },
     {
         question: "Can I get the real value of currency?",
-        answer: <><span className='font-bold'>Yes,</span> you can exactly get the real value while using the Currency converter.",</>
+        answer: <><span className='font-bold'>Yes,</span> you can exactly get the real value while using the Currency converter.</>
     },
     {
         question: "What are the benefits of using a Currency Converter?",
@@ -39,7 +39,7 @@ const faqDataEducationLoan = [
     },
     {
         question: "Is this tool free to use and access?",
-        answer: <><span className='font-bold'>Yes,</span> it's completely free to use. You can check out more tools on the EpiCred website, which helps students in the study abroad process.",</>
+        answer: <><span className='font-bold'>Yes,</span> it's completely free to use. You can check out more tools on the EpiCred website, which helps students in the study abroad process.</>
     },
 ];
 

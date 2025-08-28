@@ -28,7 +28,6 @@ export default function WhyChoose() {
                         isShow={isDialogOpenAdvice}
                         onClose={handleFormCloseAdvice}
                         prize={"Free Loan Advice"}
-                        leadBySource={typeof window !== "undefined" ? window.location.href : "new-cta-page"}
                         onClickName="Education loan Page free-loan-advice"
                     />
                 </div>

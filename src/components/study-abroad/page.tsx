@@ -17,12 +17,13 @@ import Tips from "./Tips";
 const Page = () => {
 
   const tabItems = [
-    { label: 'Why Use a Cost of Studying Abroad Calculator?', content: <WhyUse /> },
-    { label: 'Study Abroad Costs for Indian Students by Country ', content: <AbroadCost /> },
-    { label: 'Breakdown of Main Study Abroad Expenses', content: <Breakdown /> },
-    { label: 'EpiCred Cost of Studying Abroad Calculator', content: <HowToApply /> },
-    { label: 'Tips to Manage and Reduce Study Abroad Costs', content: <Tips /> },
+    { label: 'Why Use Calculator?', content: <WhyUse /> },
+    { label: 'Cost of Study Abroad by Country', content: <AbroadCost /> },
+    { label: 'Expense Breakdown', content: <Breakdown /> },
+    { label: 'EpiCred Calculator', content: <HowToApply /> },
+    { label: 'Cost-Saving Tips', content: <Tips /> },
   ];
+
   return (
     <div>
       <Nav>

@@ -157,7 +157,6 @@ const DocumentsRequired = () => {
                 onClose={handleFormClose}
                 prize='Education Loan'
                 onClickName="lenders Education Loan"
-                leadBySource={typeof window !== 'undefined' ? window.location.href : 'fallback-url'}
             />
         </div >
     )

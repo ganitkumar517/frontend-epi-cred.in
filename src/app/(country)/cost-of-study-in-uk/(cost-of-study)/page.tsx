@@ -19,12 +19,94 @@ export const metadata: Metadata = {
         ],
     },
     alternates: {
-        canonical: "https://epicred.in/uk/cost-of-study",
+        canonical: "https://epicred.in/cost-of-study-in-uk",
     },
 };
 
+const faqSchemaData = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "Why Study in UK?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": `Here are the main reasons that attract more students to the UK: 
+
+The UK is home to prestigious universities such as Oxford, Cambridge, Imperial College London, and University College London, all of which consistently rank among the world’s best. 
+
+
+The UK is a major English-speaking country, which means you will get to polish your English-speaking skills. Plus, you will get to polish your English-speaking skills. 
+
+
+Most undergraduate degrees take just 3 years and postgraduate courses 1 year. This can help save both time and money. 
+
+
+The UK’s teaching style is practical and encourages independent thinking, helping students build real-world skills.`
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Which is the cheapest province in the UK for students?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "If you want to live in a place in the UK where prices are not very high, Durham could be a good option."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Is it cheaper to live on-campus or off-campus?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Off-campus shared accommodations are generally cheaper than on-campus residences."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Can part-time work fully cover my tuition and living expenses?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No, part-time work can help with living costs, but not the full tuition, additional funding is usually needed."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Are food costs high in the UK?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It depends on eating habits. Cooking at home is cheaper; eating out often can get expensive."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Can I study in the UK with 10 lakhs?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It is possible, but you will need to be super cautious. There are some universities that have low fees, but other than that, you will need to take care of living expenses as well. So, wise planning can help you study in the UK with just 10 lakhs."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Is the UK costly for Indian students?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Well, the UK is indeed an expensive country. It can cost you a lot if you don’t have a well-structured plan to manage your finances."
+            }
+        }
+    ]
+}
+
 export default function page() {
     return (
-        <CostOfStudy />
+        <div>
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                    __html: JSON.stringify(faqSchemaData),
+                }}
+            />
+            <CostOfStudy />
+        </div>
     )
 }

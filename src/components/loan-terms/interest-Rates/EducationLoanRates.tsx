@@ -11,7 +11,7 @@ const bankData = {
     publicBanks: [
         {
             name: "SBI",
-            image: "/banks/sbi.png",
+            image: "https://res.cloudinary.com/dydvnnl6r/image/upload/v1756281480/sbi_qyebq1.png",
             summary: "SBI Student Loan Scheme (For domestic and abroad): Without Collateral (Upto ₹7.50 lakh): 9.00%, With Collateral (Above ₹7.50 lakh): 9.00%, Takeover above ₹10.00 lakh (with collateral): 9.90%",
             details: [
                 {
@@ -43,7 +43,7 @@ const bankData = {
         },
         {
             name: "Bank of Baroda",
-            image: "/banks/baroda.png",
+            image: "https://res.cloudinary.com/dydvnnl6r/image/upload/v1756281478/baroda_heewej.png",
             summary: "Baroda Digital Education Loan (For Indian Students in full time online courses within India): AA: 7.90%, A: 8.20%",
             details: [
                 {
@@ -87,7 +87,7 @@ const bankData = {
         },
         {
             name: "Punjab National Bank",
-            image: "/banks/punjab.png",
+            image: "https://res.cloudinary.com/dydvnnl6r/image/upload/v1756281479/punjab_vfozdh.png",
             summary: "Special Union Education Loan Schemes for Premier Abroad Studies: Interest rates vary depending on the loan amount",
             details: [
                 {
@@ -120,7 +120,7 @@ const bankData = {
         },
         {
             name: "Union Bank of India",
-            image: "/banks/union.png",
+            image: "https://res.cloudinary.com/dydvnnl6r/image/upload/v1756281483/union_iiupyk.png",
             summary: "PNB Saraswati (Domestic only): 8.70% - 11.10%, PNB Udaan (For Abroad): 10.35% - 12.35%",
             details: [
                 {
@@ -139,11 +139,11 @@ const bankData = {
         }
     ],
     nbfcs: [
-        { name: "Avanse", image: "/banks/avanse.png", interestRateAbroad: "14.55% (Base Rate) + Spread", interestRateIndia: "Varies" },
-        { name: "Auxilo", image: "/banks/auxilo.png", interestRateAbroad: "15.10% (Base Rate) + Spread", interestRateIndia: "Varies" },
-        { name: "Leap Finance", image: "/banks/leap.png", interestRateAbroad: "8.45% - 9.49%", interestRateIndia: "Varies" },
-        { name: "Prodigy Finance", image: "/banks/prodify.png", interestRateAbroad: "(7.3%, fixed interest rate - 0.66% variable), Fixed interest rate - 5%, administrative fee - 5%, Rate depends on the current SOFR (Secured Overnight Financing Rate)", interestRateIndia: "Varies" },
-        { name: "Propelld", image: "/banks/propelled.png", interestRateAbroad: "11% - 15%", interestRateIndia: "Varies" }
+        { name: "Avanse", image: "https://res.cloudinary.com/dydvnnl6r/image/upload/v1756281478/avanse_phtlgr.png", interestRateAbroad: "14.55% (Base Rate) + Spread", interestRateIndia: "Varies" },
+        { name: "Auxilo", image: "https://res.cloudinary.com/dydvnnl6r/image/upload/v1756281478/auxilo_i7ef4f.png", interestRateAbroad: "15.10% (Base Rate) + Spread", interestRateIndia: "Varies" },
+        { name: "Leap Finance", image: "https://res.cloudinary.com/dydvnnl6r/image/upload/v1756281479/leap_udrcqq.png", interestRateAbroad: "8.45% - 9.49%", interestRateIndia: "Varies" },
+        { name: "Prodigy Finance", image: "https://res.cloudinary.com/dydvnnl6r/image/upload/v1756281479/prodify_ohdgbz.png", interestRateAbroad: "(7.3%, fixed interest rate - 0.66% variable), Fixed interest rate - 5%, administrative fee - 5%, Rate depends on the current SOFR (Secured Overnight Financing Rate)", interestRateIndia: "Varies" },
+        { name: "Propelld", image: "https://res.cloudinary.com/dydvnnl6r/image/upload/v1756281482/propelled_rmvx14.png", interestRateAbroad: "11% - 15%", interestRateIndia: "Varies" }
     ]
 };
 

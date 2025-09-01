@@ -1,8 +1,8 @@
 import React from 'react'
 import Image from 'next/image'
-import Step1 from '@/../../public/services/university-icon.png'
-import Step2 from '@/../../public/services/ngo-icon.png'
-import Step3 from '@/../../public/services/book-with-money.png'
+const Step1 = 'https://res.cloudinary.com/dydvnnl6r/image/upload/v1756723094/university-icon_rjqq6p.png'
+const Step2 = 'https://res.cloudinary.com/dydvnnl6r/image/upload/v1756723120/ngo-icon_zmw2i4.png'
+const Step3 = 'https://res.cloudinary.com/dydvnnl6r/image/upload/v1756723147/book-with-money_or9hqm.png'
 import AliceCarousel from 'react-alice-carousel';
 import 'react-alice-carousel/lib/alice-carousel.css';
 

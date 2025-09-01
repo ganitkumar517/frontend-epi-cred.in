@@ -35,7 +35,7 @@ export default function page() {
                 title="Cost of Study in France"
                 description='Find out how much your study abroad plan will really cost'
                 descriptionColor="#000"
-                logoSrc="/country-image/france.webp"
+                logoSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/v1756297583/france_c4pg0v.webp"
                 logoAlt="france-flag"
                 interestRate="Starting from 9.45%"
                 serviceCharge="Free of cost"

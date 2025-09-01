@@ -69,6 +69,8 @@ const CostOfStudyBanner = ({
                             alt={logoAlt}
                             width={450}
                             height={300}
+                            priority
+                            decoding='async'
                             className="md:w-[450px] md:h-[300px] w-full  "
                         />
                     </div>
@@ -90,15 +92,15 @@ const CostOfStudyBanner = ({
                     </div>
                     <div className="flex flex-col gap-3 z-20">
                         <div className="flex gap-2 items-center md:text-sm text-xs">
-                            <Image src="/icons/check-correct.svg" alt="check-circle" width={20} height={20} />
+                            <Image src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1756377331/check-box_g8u7zo.png" alt="check-circle" width={20} height={20} />
                             Covers Tuition, Living, Food, and Commute
                         </div>
                         <div className="flex gap-2 items-center md:text-sm text-xs">
-                            <Image src="/icons/check-correct.svg" alt="check-circle" width={20} height={20} />
+                            <Image src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1756377331/check-box_g8u7zo.png" alt="check-circle" width={20} height={20} />
                             Tailored to Your Course, Location, and Lifestyle
                         </div>
                         <div className="flex gap-2 items-center md:text-sm text-xs">
-                            <Image src="/icons/check-correct.svg" alt="check-circle" width={20} height={20} />
+                            <Image src="https://res.cloudinary.com/dydvnnl6r/image/upload/v1756377331/check-box_g8u7zo.png" alt="check-circle" width={20} height={20} />
                             See Clear Year-by-Year Expense Estimates
                         </div>
                     </div>

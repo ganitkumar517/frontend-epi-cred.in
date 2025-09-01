@@ -35,7 +35,7 @@ export default function page() {
                 title="Cost of Study in UK"
                 description='Find out how much your study abroad plan will really cost'
                 descriptionColor="#000"
-                logoSrc="/country-image/United.webp"
+                logoSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/v1756293965/United_thfjqg.webp"
                 logoAlt="uk-flag"
                 interestRate="Starting from 9.45%"
                 serviceCharge="Free of cost"

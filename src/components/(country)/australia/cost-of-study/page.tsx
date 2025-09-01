@@ -35,7 +35,7 @@ export default function page() {
                 title="Cost of Study in Australia"
                 description='Find out how much your study abroad plan will really cost'
                 descriptionColor="#000"
-                logoSrc="/country-image/aus.webp"
+                logoSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/v1756298236/aus_te0amk.webp"
                 logoAlt="australia-flag"
                 interestRate="Starting from 9.45%"
                 serviceCharge="Free of cost"

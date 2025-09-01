@@ -35,7 +35,7 @@ export default function page() {
                 title="Cost of Study in Canada"
                 description='Find out how much your study abroad plan will really cost'
                 descriptionColor="#000"
-                logoSrc="/country-image/canadas.webp"
+                logoSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/v1756298036/canadas_kdkbkb.webp"
                 logoAlt="canada-flag"
                 interestRate="Starting from 9.45%"
                 serviceCharge="Free of cost"

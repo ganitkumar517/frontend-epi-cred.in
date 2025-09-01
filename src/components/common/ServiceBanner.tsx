@@ -59,6 +59,8 @@ const ServiceBanner: React.FC<ServiceBannerProps> = ({
         alt={absoluteImageAlt}
         width={absoluteImageWidth}
         height={absoluteImageHeight}
+        priority
+        decoding="async"
         className={`absolute top-14 left-20 -z-10  ${absoluteImageClassName || ''}`}
       />
 
@@ -111,6 +113,8 @@ const ServiceBanner: React.FC<ServiceBannerProps> = ({
           alt={rightImageAlt}
           width={rightImageWidth}
           height={rightImageHeight}
+          priority
+          decoding="async"
           className={` z-20 ${rightImageClassName || ''}`}
         />
 

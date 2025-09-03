@@ -157,6 +157,9 @@ p[data-f-id="pbf"] {
   #blog-detail td{
     width: 1%;
   }
+  #blog-detail td p{
+    text-align: start !important;
+  }
 #blog-detail td:first-child {
   font-weight: bold;
 }

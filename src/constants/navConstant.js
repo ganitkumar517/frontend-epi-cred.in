@@ -1,25 +1,46 @@
 export const navContent = [
     {
         "name": "Our Services",
-        "subItems": [
-            { "name": "Abroad Education Loan", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/ikfdijsvkausru9a87uq", "href": "/abroad-education-loan" },
-            { "name": "Domestic Education Loan", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/o3prfk1av8codagwzuej", "href": "/domestic-education-loan" },
-            { "name": "Forex Card", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/ydqknsubkmgryr7xnry2", "href": "/forex-card" },
-            { "name": "Travel Insurance", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/aiazajsnxifhagqeipbc", "href": "/travel-insurance" },
-            { "name": "Sim Card", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/kxg96wscm5ewsv1esylp", "href": "/sim-card" },
-            { "name": "Credit Card", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/ry9sjinamhtse4meez5g", "href": "/credit-card" },
-            { "name": "Health Insurance", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/nmqvch2reaecltg5kq8p", "href": "/health-insurance" },
-            { "name": "Refinancing", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/yvpo5tmxqwpmnw4r3sz6", "href": "/refinancing" },
-            { "name": "GIC", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/w17prfdokaf5czimddkd", "href": "/gic" },
-            { "name": "Block Account", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/hrf7zsuqzptriurnsqz8", "href": "/block-account" },
-            { "name": "Bank Account", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/sxf9hf0oggqs0fg8pjax", "href": "/bank-account" },
+        "categories": [
+            {
+                "name": "Education Loan",
+                "subItems": [
+                    { "name": "Abroad Education Loan", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/ikfdijsvkausru9a87uq", "href": "/abroad-education-loan" },
+                    { "name": "Domestic Education Loan", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/o3prfk1av8codagwzuej", "href": "/domestic-education-loan" },
+                    { "name": "Refinancing Study Loan ", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1756895492/refinencing_txnpao.webp", "href": "/refinancing" },
+
+                ]
+            },
+            {
+                "name": "Insurance",
+                "subItems": [
+                    { "name": "Travel Insurance", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/aiazajsnxifhagqeipbc", "href": "/travel-insurance" },
+                    { "name": "USA Health Insurance", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/nmqvch2reaecltg5kq8p", "href": "/health-insurance" },
+                ]
+            },
+            {
+                "name": "Cards",
+                "subItems": [
+                    { "name": "Forex Card", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/ydqknsubkmgryr7xnry2", "href": "/forex-card" },
+                    { "name": "International Sim Card", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/kxg96wscm5ewsv1esylp", "href": "/sim-card" },
+                    { "name": "USA Credit Card", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/ry9sjinamhtse4meez5g", "href": "/credit-card" },
+                ]
+            },
+            {
+                "name": "Account Opening",
+                "subItems": [
+                    { "name": "GIC Account Canada", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/w17prfdokaf5czimddkd", "href": "/gic" },
+                    { "name": "Block Account Germany", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/hrf7zsuqzptriurnsqz8", "href": "/block-account" },
+                    { "name": "UK Bank Account", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/f_auto,q_auto/v1/services/sxf9hf0oggqs0fg8pjax", "href": "/bank-account" },
+                ]
+            }
         ]
     },
     {
         "name": "Tools",
         "categories": [
             {
-                "name": "LOAN TOOLS",
+                "name": "Loan Tools",
                 "subItems": [
                     { "name": "Compare Loan Offers", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/m339p7wzirrmavp4cfgs", "href": "/compare-loan-offers" },
                     { "name": "Interest Calculator", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/xovtj5romhv6jev7eyxj", "href": "/interest-calculator" },
@@ -30,7 +51,7 @@ export const navContent = [
                 ]
             },
             {
-                "name": "FINANCIAL PLANNING TOOLS",
+                "name": "Financial Planning Tools",
                 "subItems": [
                     { "name": "Cost of Studying Abroad", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/krkf8ybqmj1qdmorwwym", "href": "/cost-of-studying-abroad" },
                     { "name": "Living Calculator", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/ywegvjazayysvxy9cbou", "href": "/living-calculator" },
@@ -39,16 +60,7 @@ export const navContent = [
                 ]
             },
             {
-                "name": "UTILITIES TOOLS",
-                "subItems": [
-                    { "name": "Time Zone Converter", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/j5m03ugjxty6drobnonb", "href": "/time-zone-converter" },
-                    { "name": "Weather Abroad", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/cu1tspdmyjw6sxyz7qpn", "href": "/weather-abroad" },
-                    { "name": "Budget Calculator", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/vojs4fcz4lxhgpj9ztst", "href": "/budget-calculator" },
-                    { "name": "Currency Converter", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/cxa99ldjfvvvnulwaahr", "href": "/currency-converter" }
-                ]
-            },
-            {
-                "name": "ACADEMIC TOOLS",
+                "name": "Academic Tools",
                 "subItems": [
                     { "name": "GPA Calculator", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/nm6jnt8wsusubmprllir", "href": "/gpa-calculator" },
                     // { "name": "University Compare", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/qkirv1i3did9blegxpa9" },
@@ -59,12 +71,21 @@ export const navContent = [
                 ]
             },
             {
-                "name": "TRAVEL & INSURANCE TOOLS",
+                "name": "Travel & Insurance Tools",
                 "subItems": [
                     { "name": "Student Packing List", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/dba9h9nqwkvh6ciwwtgb", "href": "/student-packing-list" },
                     // { "name": "International Sim Cards & Internet Rates", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/rxw3ozcjcsbmetyfwu0z" },
                     // { "name": "Visa Fee Calculator", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/fmho1aqjwckqrh0ia7ld" },
                     { "name": "Health Insurance Compare", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/lwv7k20sr3szx018haip", "href": "/health-insurance-compare" }
+                ]
+            },
+            {
+                "name": "Utilities Tools",
+                "subItems": [
+                    { "name": "Time Zone Converter", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/j5m03ugjxty6drobnonb", "href": "/time-zone-converter" },
+                    { "name": "Weather Abroad", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/cu1tspdmyjw6sxyz7qpn", "href": "/weather-abroad" },
+                    { "name": "Budget Calculator", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/vojs4fcz4lxhgpj9ztst", "href": "/budget-calculator" },
+                    { "name": "Currency Converter", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/cxa99ldjfvvvnulwaahr", "href": "/currency-converter" }
                 ]
             },
         ]

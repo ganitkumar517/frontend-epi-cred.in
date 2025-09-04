@@ -14,6 +14,8 @@ import type { Metadata } from 'next'
 import StudentTestimonials from '@/components/ad-page/StudentTestimonials'
 import BankLenders from '@/components/ad-page/BankLenders'
 import CounsellingForm from '@/components/common/forms/counselling/CounsellingForm'
+import Numbers from '@/components/home/Numbers'
+import WhyChoose from '@/components/home/WhyChoose'
 
 export const metadata: Metadata = {
   title: 'EpiCred – Easy Education Loans for India & Abroad | Compare & Apply',
@@ -371,7 +373,9 @@ export default function Page() {
       <Nav>
         <div className='home-page'>
           <LandingPage />
+          <Numbers />
           <HowItWorks />
+          <WhyChoose />
           <DreamDestination />
           <BankLenders />
           {/* <OurLoanPartners /> */}

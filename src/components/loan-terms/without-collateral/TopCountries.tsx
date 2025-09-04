@@ -5,27 +5,27 @@ const TopCountries = () => {
     const foodTypes = [
         {
             type: "us",
-            image: "/country-image/US.png",
+            image: "https://res.cloudinary.com/dydvnnl6r/image/upload/v1756377080/US_yuepgm.png",
             label: " United States",
         },
         {
             type: "uk",
-            image: "/country-image/uK.png",
+            image: "https://res.cloudinary.com/dydvnnl6r/image/upload/v1756377080/uK_kaprdf.png",
             label: " United Kingdom",
         },
         {
             type: "canada",
-            image: "/country-image/canada.png",
+            image: "https://res.cloudinary.com/dydvnnl6r/image/upload/v1756377079/canada_yyzhga.png",
             label: "Canada",
         },
         {
             type: "australia",
-            image: "/country-image/australia.png",
+            image: "https://res.cloudinary.com/dydvnnl6r/image/upload/v1756377079/australia_spzs8p.png",
             label: " Australia",
         },
         {
             type: "germany",
-            image: "/country-image/germany.png",
+            image: "https://res.cloudinary.com/dydvnnl6r/image/upload/v1756376981/germany_gdawi6.png",
             label: "Germany",
         },
     ];

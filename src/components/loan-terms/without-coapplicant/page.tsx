@@ -35,7 +35,7 @@ const page = () => {
                     button1Text="Check Eligibility"
                     button2Text="Apply Now"
                     rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px]  h-[300px] hidden md:block"
-                    rightImageSrc="/refer-earn/without-coapplicant.png"
+                    rightImageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/v1756378847/without-coapplicant_certwx.png"
                     onButton1Click={() => router.push('/education-loan-eligibility-checker')}
                     onButton2Click={() => null}
                 />

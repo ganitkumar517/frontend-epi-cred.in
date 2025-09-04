@@ -71,10 +71,10 @@ export default function page() {
                     ]}
                     button1Text="Explore Scholarships"
                     button2Text="Finance for Abroad Studies"
-                    rightImageSrc="/refer-earn/scholarship-banner.png"
+                    rightImageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/v1756721137/scholarship-banner_wrfm45.png"
                     rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
                     absoluteImageClassName="xl:w-[500px] xl:h-[300px] lg:w-[400px] lg:h-[200px] w-[200px] h-[150px] "
-                    absoluteImageSrc="/refer-earn/scholarship.png"
+                    absoluteImageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/v1756721114/scholarship_zshuep.png"
                     absoluteImageWidth={500}
                     absoluteImageHeight={500}
                     onButton1Click={() => {

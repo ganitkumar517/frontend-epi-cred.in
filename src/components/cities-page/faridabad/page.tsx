@@ -15,6 +15,7 @@ import Reasons from './Reasons';
 import HowToApply from './HowToApply';
 import FaqPage from './Faq';
 import Intro from './Intro';
+import Description from '../ahmedabad/Description';
 
 
 const Page = () => {
@@ -40,7 +41,7 @@ const Page = () => {
             {
                 "@type": "ListItem",
                 "position": 3,
-                "name": "Abroad Education Loan"
+                "name": "Faridabad Education Loan"
             }
         ]
     };
@@ -63,19 +64,19 @@ const Page = () => {
                     />
                     <CitiesBanner
                         title="Education Loan in Faridabad"
-                        desc='Stay connected from day one abroad with hassle-free SIM solutions!'
+                        desc='Cover tuition, living, and travel costs with the right loan'
                         listItems={[
-                            'Ideal for Study Abroad Planning',
-                            'Monthly and Annual Estimates',
-                            'Location Specific Insights',
+                            'Multiple Lenders, One Platform',
+                            'Personalized Loan Counselling, Free of Cost',
+                            'Get Expert Help from Start to Disbursement',
                         ]}
                         button1Text="Check Real Cost of Living"
                         button2Text="Finance Your Study Abroad"
-                        rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
-                        rightImageSrc="/refer-earn/banner-pic.png"
+                        rightImageSrc="/cities/faridabad.png"
                         onButton1Click={() => router.push('/education-loan-eligibility-checker')}
                         onButton2Click={() => null}
                         showStudentLoan={true}
+                        backgroundImageSrc="/cities/faridabad-banner.jpg"
                     />
 
                     <ClaimFormDialog
@@ -83,16 +84,29 @@ const Page = () => {
                         onClose={handleFormClose}
                         prize="Abroad-education-loan"
                         onClickName="Abroad-education-loan"
-                        leadBySource={typeof window !== 'undefined' ? window.location.href : 'fallback-url'}
                     />
                     <div className='flex flex-col gap-12 mt-12'>
                         <Intro />
+                        <Description
+                            title="Why Do Students in"
+                            highlightedText="Faridabad Prefer Education Loans?"
+                            description="If you are from sectors like 15, 17, 21C, Greenfield Colony, or near the YMCA University, you have probably seen a lot of students around you applying for education loans. It is not because they do not have options. It is because they want to be financially smart. Education loans these days are not limited to tuition rather, they also cover expenses like laptops, coaching classes, visa fees, exam fees, and even your living costs abroad. Many students in Faridabad prefer loans because they want to support their goals independently. You do not have to feel guilty about asking your parents for huge amounts or forcing them to break their savings. With banks and NBFCs giving 100% funding and flexible repayment options, taking a loan has become one of the most practical and empowering choices for students here."
+                            imageSrc="/cities/faridabad-city.png"
+                            imageAlt="faridabad students"
+                        />
                         <BestBanks />
                         <BestStudyAbroad />
                         <Documents />
                         <ExpenseCovered />
                         <TopThings />
                         <Reasons />
+                        <div className='flex flex-col justify-center items-center'>
+                            <button
+                                className="shin bg-custom-effect p-2 w-full lg:w-[600px] md:text-base text-sm rounded-lg text-white font-bold hover:scale-105 transition-custom"
+                            >
+                                Apply Now with Epicred
+                            </button>
+                        </div>
                         <HowToApply />
                         <FaqPage />
                     </div>

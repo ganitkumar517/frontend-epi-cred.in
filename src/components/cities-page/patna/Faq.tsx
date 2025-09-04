@@ -2,34 +2,33 @@ import FaqAccordion from '../../services/common/FaqServices';
 
 const faqProdigy = [
     {
-        "question": "I live in Gomti Nagar. Can I get an education loan without visiting the bank?",
-        "answer": "Yes, you can. Most banks and NBFCs have gone online recently. This means you can submit your application online and upload all your documents. EpiCred can help you in this process to make things easier for you and even get the best deal."
+        "question": "Can I get a 100% loan for my education?",
+        "answer": "Yes, it is possible. Many Non-Banking Financial Companies (NBFCs) in Patna provide 100% financing, covering tuition, living, and travel expenses. However, traditional banks typically provide around 80-90% financing, with the remaining portion being margin money."
     },
     {
-        "question": "Do I need to show property as security for the loan?",
-        "answer": "This is not necessary. You do not need to show property papers for an education loan until it is a secured education loan. Unsecured loans do not have collateral requirements."
+        "question": "Do I need to visit bank branches in Patna, or can I apply online?",
+        "answer": "Most processes can be done online. However, in some cases, a branch visit might be necessary. The text mentions \"EpiCred\" as a service that can help minimize efforts and disburse education loans quickly without a branch visit."
     },
     {
-        "question": "Which banks in Lucknow offer the lowest interest rates for education loans?",
-        "answer": "Public sector banks like SBI and Bank of Baroda generally offer lower interest rates. They also provide special offers for select institutions. But sometimes NBFCs like Credila or Avanse can offer better deals based on your profile. It is best to compare your options before choosing."
+        "question": "Do lenders in Patna require local address proof for education loan processing?",
+        "answer": "Some lenders may request local or current residence proof when applying through a branch in Patna. For local residents, an Aadhaar card or utility bills are usually sufficient. Non-residents are also eligible but may be asked to submit additional documents."
     },
     {
-        "question": "I’m going abroad for my Master’s. What’s the maximum loan amount I can get?",
-        "answer": "If you are going abroad, you can get up to 2cr. But the exact amount will depend on different scenarios. If it is a public sector bank, you may need collateral for higher amounts, like more than INR 20 lakhs. In case you are taking an education loan from an NBFC, you can get 100% financing without any collateral, but the interest rate will be slightly higher."
+        "question": "Which bank gives the lowest interest rate on education loans in Patna?",
+        "answer": "Public sector banks, such as SBI and Bank of Baroda, generally offer lower interest rates. NBFCs might charge slightly higher rates but provide more flexibility."
     },
     {
-        "question": "I have received a conditional offer letter. So, can I still apply for an education loan or not?",
-        "answer": "You can definitely apply for an education loan with a conditional offer letter because there are some banks and NBFCs that start the loan process pre-admission. The disbursement will happen only if you get an unconditional offer letter after that."
+        "question": "Will I get 100% loan coverage or do I have to arrange some money on my own?",
+        "answer": "This depends on the lender. Public or private banks typically require borrowers to arrange 10-15% of the loan amount themselves, especially for high loan amounts. Conversely, there's a high chance of getting 100% coverage if the education loan is taken from an NBFC."
     },
     {
-        "question": "Does CIBIL score matter for student loans?",
-        "answer": "CIBIL score of your co-applicant matters if you are taking an unsecured education loan. In unsecured education loans, as you do not pledge any collateral, lenders see your academic records and the potential for earning after the particular program. But one more thing they look into is your co-applicant's financial history, and a good CIBIL score of a co-applicant can really increase your chances of getting an education loan approved."
+        "question": "Do I need to offer property or land to get the loan?",
+        "answer": "Property or land is required if applying for a secured education loan. This collateral serves as a backup for the lender in case the borrower is unable to repay the loan due to unforeseen circumstances."
     },
     {
-        "question": "I don’t have a PAN card yet. Can I still apply?",
-        "answer": "You will need a PAN card for most financial transactions, and an education loan is no exception. So, it is better that you apply as soon as possible for one so that you get enough time to compare different education loan options."
-    },
-
+        "question": "My visa is not yet approved. Can I still apply for an education loan for abroad?",
+        "answer": "Yes, it is perfectly acceptable to apply for a loan before visa approval. Many students do this. Some lenders even provide a loan sanction letter in advance, which can be beneficial during the visa application process."
+    }
 ]
 
 const FaqPage = () => {

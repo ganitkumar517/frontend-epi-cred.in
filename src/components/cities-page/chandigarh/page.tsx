@@ -15,6 +15,7 @@ import Reasons from './Reasons';
 import HowToApply from '../faridabad/HowToApply';
 import FaqPage from './Faq';
 import Intro from './Intro';
+import Description from '../ahmedabad/Description';
 
 
 const Page = () => {
@@ -40,7 +41,7 @@ const Page = () => {
             {
                 "@type": "ListItem",
                 "position": 3,
-                "name": "Abroad Education Loan"
+                "name": "Chandigarh Education Loan"
             }
         ]
     };
@@ -62,20 +63,21 @@ const Page = () => {
                         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
                     />
                     <CitiesBanner
-                        title="Education Loan in Delhi"
-                        desc='Stay connected from day one abroad with hassle-free SIM solutions!'
+                        title="Education Loan in Chandigarh"
+                        desc='Cover tuition, living, and travel costs with the right loan'
                         listItems={[
-                            'Ideal for Study Abroad Planning',
-                            'Monthly and Annual Estimates',
-                            'Location Specific Insights',
+                            'Multiple Lenders, One Platform',
+                            'Personalized Loan Counselling, Free of Cost',
+                            'Get Expert Help from Start to Disbursement',
                         ]}
                         button1Text="Check Real Cost of Living"
                         button2Text="Finance Your Study Abroad"
                         rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
-                        rightImageSrc="/refer-earn/banner-pic.png"
+                        rightImageSrc="/cities/chandigarh.png"
                         onButton1Click={() => router.push('/education-loan-eligibility-checker')}
                         onButton2Click={() => null}
                         showStudentLoan={true}
+                        backgroundImageSrc="/cities/chandigarh-banner.jpg"
                     />
 
                     <ClaimFormDialog
@@ -83,16 +85,29 @@ const Page = () => {
                         onClose={handleFormClose}
                         prize="Abroad-education-loan"
                         onClickName="Abroad-education-loan"
-                        leadBySource={typeof window !== 'undefined' ? window.location.href : 'fallback-url'}
                     />
                     <div className='flex flex-col gap-12 mt-12'>
                         <Intro />
+                        <Description
+                            title="Why Do Students in"
+                            highlightedText="Chandigarh Prefer Education Loans?"
+                            description="These days, even courses in India like B.Tech, MBBS, law, or MBA can cost anywhere from INR 5 lakhs to INR 25 lakhs or more. If you want to study abroad, it will easily cost you INR 30–50 lakhs depending on your university and country. Now add other costs like hostel or PG rent, food, travel, coaching, a decent phone or laptop, visa fees, and medical insurance. You get the idea. With all this, relying completely on family income or savings can be a huge stretch. This is why more and more students like you in Ahmedabad are turning to education loans."
+                            imageSrc="/cities/chand-city.png"
+                            imageAlt="chandigarh students"
+                        />
                         <BestBanks />
                         <BestStudyAbroad />
                         <Documents />
                         <ExpenseCovered />
                         <TopThings />
                         <Reasons />
+                        <div className='flex flex-col justify-center items-center'>
+                            <button
+                                className="shin bg-custom-effect p-2 w-full lg:w-[600px] md:text-base text-sm rounded-lg text-white font-bold hover:scale-105 transition-custom"
+                            >
+                                Apply Now with Epicred
+                            </button>
+                        </div>
                         <HowToApply />
                         <FaqPage />
                     </div>

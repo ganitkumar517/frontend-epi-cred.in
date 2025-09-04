@@ -1,4 +1,3 @@
-import Grid from '@/components/common/Grid';
 import React from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
@@ -19,36 +18,45 @@ interface CitiesBannerProps {
     onButton2Click?: () => void;
     rightImageClassName?: string;
     showStudentLoan?: boolean;
+    backgroundImageSrc?: string;
 }
 
 const CitiesBanner: React.FC<CitiesBannerProps> = ({
     title,
     desc,
     listItems,
-    button1Text,
-    button2Text,
     rightImageSrc,
     rightImageAlt = 'banner',
-    rightImageWidth = 650,
-    rightImageHeight = 500,
     onButton1Click,
     onButton2Click,
-    rightImageClassName,
-    showStudentLoan = false
+    showStudentLoan = false,
+    backgroundImageSrc
 }) => {
 
     const router = useRouter();
 
     return (
-        <div className="xl:h-[406px] h-[310px] relative ">
-            {/* Grid Overlay */}
-            <div className="w-full h-full absolute left-0 right-0 top-0 z-10 ">
-                <Grid />
-            </div>
+        <div className="xl:h-[406px] h-[340px] lg:h-[310px] relative ">
+            {/* Background Image with 50% opacity */}
+            {backgroundImageSrc && (
+                <div className="w-full h-full absolute left-0 right-0 top-0 z-10">
+                    <Image
+                        src={backgroundImageSrc}
+                        alt="background"
+                        fill
+                        className="object-cover opacity-20"
+                    />
+                </div>
+            )}
+            {/* White background overlay with 70% opacity */}
+            <div
+                className="w-full h-full absolute left-0 right-0 top-0 "
+                style={{ backgroundColor: '#FFFFFF', opacity: 0.7 }}
+            ></div>
             {/* Main Content */}
-            <div className="flex justify-between  items-center z-20">
+            <div className="flex justify-between  items-center lg:px-20 md:px-10 px-4 ">
                 {/* Left Section: Text and Buttons */}
-                <div className="xl:pl-24 md:pl-12 pl-4 flex flex-col xl:gap-5 gap-4 mt-7 z-30">
+                <div className=" flex flex-col xl:gap-5 gap-2 mt-5 xl:mt-7 z-30" >
                     <div className='flex items-center gap-1.5 ' >
                         <HomeOutlinedIcon className="text-[#DA00FF] cursor-pointer" onClick={() => router.push('/')} />
                         <span className="text-[#02347D]">{'>'}</span>
@@ -60,9 +68,9 @@ const CitiesBanner: React.FC<CitiesBannerProps> = ({
                         )}
                         <span className="text-[#02347D] lg:text-base md:text-sm text-xs">{title}</span>
                     </div>
-                    <h1 className=" lg:text-4xl md:text-2xl text-gradient font-bold">{title}</h1>
-                    <p className='lg:text-base md:text-sm text-xs font-normal'>{desc}</p>
-                    <ul className="grid grid-cols-1 xl:gap-6  gap-4 xl:text-base text-sm">
+                    <h1 className=" lg:text-4xl md:text-2xl text-xl text-gradient font-bold">{title}</h1>
+                    <p className='lg:text-base xs:text-sm text-xs  font-normal'>{desc}</p>
+                    <ul className="grid grid-cols-1 xl:gap-6  gap-4 xl:text-base xs:text-sm text-xs">
                         {listItems.map((item, index) => (
                             <li key={index} className="flex items-center gap-2">
                                 <Image
@@ -75,15 +83,18 @@ const CitiesBanner: React.FC<CitiesBannerProps> = ({
                             </li>
                         ))}
                     </ul>
-                    <div className="flex mxs:gap-8 gap-4  mt-2 lg:mt-4 z-30">
-                        <button onClick={onButton1Click} className="shin bg-white border-gradient xs:text-base text-sm p-2 w-[130px] xs:w-[160px] lg:w-[200px] rounded-lg font-bold hover:scale-105 transition-custom text-nowrap cursor-pointer">
-                            <div className="text-gradient">{button1Text}</div>
+                    <div className="flex lg:flex-row flex-col lg:gap-8 gap-4  mt-2 xl:mt-4 ">
+                        <button
+                            onClick={onButton1Click}
+                            className="shin border-gradient bg-transparent text-sm xl:p-4 p-2 w-full lg:w-[250px] rounded-lg font-bold hover:scale-105 transition-custom text-nowrap cursor-pointer"
+                        >
+                            <div className="text-gradient">Secure My Education Loan</div>
                         </button>
                         <a
                             href="#form"
                         >
-                            <button onClick={onButton2Click} className="shin bg-custom-effect p-2 xs:text-base text-sm xs:w-[160px] w-[130px] lg:w-full lg:min-w-[200px] px-6 rounded-lg text-white font-bold hover:scale-105 transition-custom cursor-pointer">
-                                {button2Text}
+                            <button onClick={onButton2Click} className="shin bg-custom-effect xl:p-4 p-2  text-sm w-full  lg:w-[250px]   rounded-lg text-white font-bold hover:scale-105 transition-custom cursor-pointer">
+                                Check Your Study Loan Eligibility
                             </button>
                         </a>
                     </div>
@@ -93,9 +104,9 @@ const CitiesBanner: React.FC<CitiesBannerProps> = ({
                 <Image
                     src={rightImageSrc}
                     alt={rightImageAlt}
-                    width={rightImageWidth}
-                    height={rightImageHeight}
-                    className={` z-20 ${rightImageClassName || ''}`}
+                    width={530}
+                    height={380}
+                    className="z-20 hidden md:block xl:mt-6 w-[300px] lg:w-[400px] xl:w-[530px] h-full "
                 />
 
             </div>

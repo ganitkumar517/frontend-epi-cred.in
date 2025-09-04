@@ -27,9 +27,9 @@ const BestBanks = () => {
             </h2>
             <div style={{ background: 'linear-gradient(90.08deg, #F1F7FF 0.06%, #F6F3FF 99.93%)' }} className='rounded-2xl md:p-6  p-3 '>
                 <p className='md:text-sm text-xs py-3'>If you are staying in Gurugram and planning to study at a college in India, you will find a good range of banks and NBFCs offering education loans with competitive rates. The final terms you get, like interest rate and maximum amount, will depend on your academic record, course, and your co-applicant’s financial profile. These are some of the top loan providers you can check out:</p>
-                <div className="w-full overflow-x-auto  max-w-[1280px]   mx-auto my-6">
+                <div className="w-full   lg:max-w-[1280px]    my-6">
                     <TableContainer component={Paper} className='!rounded-none'>
-                        <Table sx={{ minWidth: 650, border: '1px solid black' }} aria-label="loan comparison table">
+                        <Table sx={{ border: '1px solid black' }} aria-label="loan comparison table">
                             <TableHead>
                                 <TableRow sx={{ backgroundColor: '#640075' }}>
                                     {['Bank/NBFC Name ', 'Interest Rate '].map(

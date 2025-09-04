@@ -15,6 +15,7 @@ import Reasons from './Reasons';
 import HowToApply from '../faridabad/HowToApply';
 import FaqPage from './Faq';
 import Intro from './Intro';
+import Description from '../ahmedabad/Description';
 
 
 const Page = () => {
@@ -40,7 +41,7 @@ const Page = () => {
             {
                 "@type": "ListItem",
                 "position": 3,
-                "name": "Abroad Education Loan"
+                "name": "Surat Education Loan"
             }
         ]
     };
@@ -62,20 +63,21 @@ const Page = () => {
                         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
                     />
                     <CitiesBanner
-                        title="Education Loan in Delhi"
-                        desc='Stay connected from day one abroad with hassle-free SIM solutions!'
+                        title="Education Loan in Surat"
+                        desc='Cover tuition, living, and travel costs with the right loan'
                         listItems={[
-                            'Ideal for Study Abroad Planning',
-                            'Monthly and Annual Estimates',
-                            'Location Specific Insights',
+                            'Multiple Lenders, One Platform',
+                            'Personalized Loan Counselling, Free of Cost',
+                            'Get Expert Help from Start to Disbursement',
                         ]}
                         button1Text="Check Real Cost of Living"
                         button2Text="Finance Your Study Abroad"
                         rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
-                        rightImageSrc="/refer-earn/banner-pic.png"
+                        rightImageSrc="/cities/surat.png"
                         onButton1Click={() => router.push('/education-loan-eligibility-checker')}
                         onButton2Click={() => null}
                         showStudentLoan={true}
+                        backgroundImageSrc="/cities/surat-banner.jpg"
                     />
 
                     <ClaimFormDialog
@@ -83,16 +85,29 @@ const Page = () => {
                         onClose={handleFormClose}
                         prize="Abroad-education-loan"
                         onClickName="Abroad-education-loan"
-                        leadBySource={typeof window !== 'undefined' ? window.location.href : 'fallback-url'}
                     />
                     <div className='flex flex-col gap-12 mt-12'>
                         <Intro />
+                        <Description
+                            title="Why Do Students in"
+                            highlightedText="Surat Prefer Education Loans?"
+                            description="If you are from areas like Vesu, Adajan, Piplod, or close to SVNIT, you have probably seen plenty of students like yourself considering or already taking education loans. It is not just a trend these days. It is rather a smart financial move. Education loans cover almost every part of your study journey. If you need to pay college fees, buy a new laptop, or even book flight tickets to the UK or Canada, your loan can take care of that. The most relaxing part is that you won’t need to ask your parents to sell gold or property. With the right loan, you can take full control of your education plans without any compromises. "
+                            imageSrc="/cities/surat-city.png"
+                            imageAlt="surat students"
+                        />
                         <BestBanks />
                         <BestStudyAbroad />
                         <Documents />
                         <ExpenseCovered />
                         <TopThings />
                         <Reasons />
+                        <div className='flex flex-col justify-center items-center'>
+                            <button
+                                className="shin bg-custom-effect p-2 w-full lg:w-[600px] md:text-base text-sm rounded-lg text-white font-bold hover:scale-105 transition-custom"
+                            >
+                                Apply Now with Epicred
+                            </button>
+                        </div>
                         <HowToApply />
                         <FaqPage />
                     </div>

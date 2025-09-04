@@ -15,6 +15,7 @@ import Reasons from './Reasons';
 import HowToApply from '../faridabad/HowToApply';
 import FaqPage from './Faq';
 import Intro from './Intro';
+import Description from '../ahmedabad/Description';
 
 
 const Page = () => {
@@ -40,7 +41,7 @@ const Page = () => {
             {
                 "@type": "ListItem",
                 "position": 3,
-                "name": "Abroad Education Loan"
+                "name": "Delhi Education Loan"
             }
         ]
     };
@@ -63,19 +64,19 @@ const Page = () => {
                     />
                     <CitiesBanner
                         title="Education Loan in Delhi"
-                        desc='Stay connected from day one abroad with hassle-free SIM solutions!'
+                        desc='Cover tuition, living, and travel costs with the right loan'
                         listItems={[
-                            'Ideal for Study Abroad Planning',
-                            'Monthly and Annual Estimates',
-                            'Location Specific Insights',
+                            'Multiple Lenders, One Platform',
+                            'Personalized Loan Counselling, Free of Cost',
+                            'Get Expert Help from Start to Disbursement',
                         ]}
                         button1Text="Check Real Cost of Living"
                         button2Text="Finance Your Study Abroad"
-                        rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
-                        rightImageSrc="/refer-earn/banner-pic.png"
+                        rightImageSrc="/cities/delhi-desc.png"
                         onButton1Click={() => router.push('/education-loan-eligibility-checker')}
                         onButton2Click={() => null}
                         showStudentLoan={true}
+                        backgroundImageSrc="/cities/delhi-banner.jpg"
                     />
 
                     <ClaimFormDialog
@@ -83,16 +84,29 @@ const Page = () => {
                         onClose={handleFormClose}
                         prize="Abroad-education-loan"
                         onClickName="Abroad-education-loan"
-                        leadBySource={typeof window !== 'undefined' ? window.location.href : 'fallback-url'}
                     />
                     <div className='flex flex-col gap-12 mt-12'>
                         <Intro />
+                        <Description
+                            title="Why Do Students in"
+                            highlightedText="Delhi Prefer Education Loans?"
+                            description="A huge number of students in Delhi, whether from central areas or outer regions like Mundka, Saket, or Malviya Nagar target top universities in India or abroad. Many of these universities have a high fee, and with that, other expenses also play a big role. All these expenses make a huge sum that most of the students are not able to afford. This is the reason that they are looking for education loans. These loans help them study at their desired university so that they can reach their long-term goals. When students have sufficient funds, they focus more on studies as they do not put pressure on the family's finances."
+                            imageSrc="/cities/delhi-city.png"
+                            imageAlt="Delhi students"
+                        />
                         <BestBanks />
                         <BestStudyAbroad />
                         <Documents />
                         <ExpenseCovered />
                         <TopThings />
                         <Reasons />
+                        <div className='flex flex-col justify-center items-center'>
+                            <button
+                                className="shin bg-custom-effect p-2 w-full lg:w-[600px] md:text-base text-sm rounded-lg text-white font-bold hover:scale-105 transition-custom"
+                            >
+                                Apply Now with Epicred
+                            </button>
+                        </div>
                         <HowToApply />
                         <FaqPage />
                     </div>

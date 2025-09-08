@@ -1,12 +1,12 @@
 
 import Footer from '@/components/common/Footer'
 import Nav from '@/components/common/Nav'
-import DreamDestination from '@/components/home/DreamDestination'
+import DreamDestination from '@/components/home/DreamDestinationNew'
 import FAQ from '@/components/home/FAQ'
 import HowItWorks from '@/components/home/HowItWorks'
 import ImpactNumbers from '@/components/home/ImpactNumbers'
 import LandingPage from '@/components/home/LandingPage'
-import OurTools from '@/components/home/OurTools'
+import OurTools from '@/components/home/OurToolsNew'
 import ReferPage from '@/components/home/ReferPage'
 import Services from '@/components/home/Services'
 import React from 'react'
@@ -16,6 +16,7 @@ import BankLenders from '@/components/ad-page/BankLenders'
 import CounsellingForm from '@/components/common/forms/counselling/CounsellingForm'
 import Numbers from '@/components/home/Numbers'
 import WhyChoose from '@/components/home/WhyChoose'
+import OurLoanPartners from '@/components/home/OurLoanPartnerNew'
 
 export const metadata: Metadata = {
   title: 'EpiCred – Easy Education Loans for India & Abroad | Compare & Apply',
@@ -377,8 +378,8 @@ export default function Page() {
           <HowItWorks />
           <WhyChoose />
           <DreamDestination />
-          <BankLenders />
-          {/* <OurLoanPartners /> */}
+          {/* <BankLenders /> */}
+          <OurLoanPartners />
           <ImpactNumbers />
           <OurTools />
           {/* <StudentStories /> */}

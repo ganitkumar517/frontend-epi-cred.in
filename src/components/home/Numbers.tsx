@@ -38,7 +38,7 @@ export default function Numbers() {
                     >
                         <Image src={text.logo} alt={text.description + '-icon'} width={32} height={38} />
                         <p className='lg:text-3xl md:text-xl text-base text-blue-500 font-bold'>{text.title}</p>
-                        <p className='lg:text-sm md:text-xs text-sm'>{text.description}</p>
+                        <p className='lg:text-sm md:text-xs text-sm text-center'>{text.description}</p>
                     </div>
                 ))}
             </div>

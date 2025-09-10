@@ -11,7 +11,7 @@ import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import RemoveCircleOutlineIcon from '@mui/icons-material/RemoveCircleOutline';
 import { generateUniqueIdsForHeadings } from '@/utils/blogContentHealper'
 import Image from 'next/image'
-import { useGetBlogByIdMutation } from '@/store/api/blogApi'
+import { useGetAllBlogQuery, useGetBlogByIdMutation } from '@/store/api/blogApi'
 import Nav from '@/components/common/Nav'
 import Footer from '@/components/common/Footer'
 import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
@@ -26,6 +26,7 @@ import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import RecentBlog from './RecentBlog'
 import { useContactFormMutation } from '@/store/api/homeApi'
 import toast from 'react-hot-toast'
+import Heading from '@/components/home/Heading'
 
 const tools = [
     { name: 'Cost of living abroad', url: '/living-calculator' },
@@ -55,7 +56,7 @@ const ViewBlog = () => {
     const router = useRouter();
     const [headings, setHeadings] = useState<{ id: string; text: string; number: string; level: number, tag: string, isFirstInGroup: boolean, isLastInGroup: boolean }[]>([]);
     const [activeHeading, setActiveHeading] = useState<string>("");
-
+    const { data: fetchedBlog, isLoading: isLoadingRecent } = useGetAllBlogQuery(null);
     // Contact form state
     const [formData, setFormData] = useState({
         name: '',
@@ -634,6 +635,139 @@ const ViewBlog = () => {
                                             <div className='text-xs md:text-sm text-[#667085]'>{blog?.overviewWriter?.overviewDescription}</div>
                                         </div>
                                     </div>
+                                    <div className='lg:hidden py-6 flex flex-col gap-4'>
+                                        <div className="p-4 md:px-16 border border-[#E6E6E6] rounded-md">
+                                            <p className='font-bold'>Book a live counselling session, For <span className='text-gradient'>Free !</span></p>
+                                            <Box component="form" onSubmit={handleContactFormSubmit} sx={{ mt: 1 }}>
+                                                <Grid container spacing={2}>
+                                                    <Grid item xs={12}>
+                                                        <label className="mb-1 text-xs">Name</label>
+                                                        <TextField
+                                                            required
+                                                            fullWidth
+                                                            id="name"
+                                                            name="name"
+                                                            autoComplete="name"
+                                                            placeholder="Enter your Name"
+                                                            InputProps={{ sx: { height: '30px' } }}
+                                                            inputProps={{ style: { fontSize: '12px', padding: '6px 8px' } }}
+                                                            value={formData.name}
+                                                            onChange={handleFormChange}
+                                                        />
+                                                    </Grid>
+                                                    <Grid item xs={12}>
+                                                        <label className="mb-1 text-xs">Email</label>
+                                                        <TextField
+                                                            required
+                                                            fullWidth
+                                                            id="email"
+                                                            name="email"
+                                                            autoComplete="email"
+                                                            placeholder="Enter your Email"
+                                                            InputProps={{ sx: { height: '30px' } }}
+                                                            inputProps={{ style: { fontSize: '12px', padding: '6px 8px' } }}
+                                                            value={formData.email}
+                                                            onChange={handleFormChange}
+                                                        />
+                                                    </Grid>
+                                                    <Grid item xs={10}>
+                                                        <label className="-mb-4 text-xs">Mobile number</label>
+                                                    </Grid>
+                                                    <Grid item xs={4} className="!pt-0">
+                                                        <FormControl fullWidth>
+                                                            <Select
+                                                                labelId="country-code-label"
+                                                                id="outlined-select-currency"
+                                                                value={formData.countryCode}
+                                                                name="countryCode"
+                                                                onChange={handleCountryCodeChange}
+                                                                sx={{ height: "30px", fontSize: '12px', width: "85px" }}
+                                                            >
+                                                                {[
+                                                                    { code: 'IN', countryCode: '+91' }
+                                                                ].map((currency) => (
+                                                                    <MenuItem key={currency.code} value={currency.code} className="flex">
+                                                                        <img
+                                                                            src={`https://flagsapi.com/${currency.code.toUpperCase()}/flat/24.png`}
+                                                                            alt={`${currency.countryCode} flag`}
+                                                                            style={{ marginRight: "1px", width: "24px", height: "24px" }}
+                                                                        />
+                                                                        {currency.countryCode}
+                                                                    </MenuItem>
+                                                                ))}
+                                                            </Select>
+                                                        </FormControl>
+                                                    </Grid>
+                                                    <Grid item xs={8} className="!pt-0">
+                                                        <TextField
+                                                            required
+                                                            fullWidth
+                                                            id="mobile"
+                                                            name="mobile"
+                                                            autoComplete="tel"
+                                                            placeholder=" Mobile Number"
+                                                            InputProps={{
+                                                                sx: { height: '30px', fontSize: '12px', padding: '6px 8px' },
+                                                            }}
+                                                            value={formData.mobile}
+                                                            onChange={handleFormChange}
+                                                        />
+                                                    </Grid>
+                                                </Grid>
+                                                <div className="mt-2 text-[11px] font-sarabun">
+                                                    An OTP will be sent to this number for verification.
+                                                </div>
+                                                <Box className="mt-4">
+                                                    <div className="text-[11px] font-sarabun text-center">
+                                                        By continuing, I have read EpiCred's <span className="text-[#3A71FF]">terms</span> and <span className="text-[#3A71FF]">privacy policy.</span>
+                                                    </div>
+                                                    <Box className="flex gap-4 justify-center mt-2">
+                                                        <button
+                                                            type="submit"
+                                                            className="bg-custom-effect hover:scale-105 transition-custom py-3 text-xs px-5 w-60 rounded-lg text-white my-2 font-bold"
+                                                            disabled={isContactLoading}
+                                                        >
+                                                            {isContactLoading ? 'Booking...' : 'Continue Booking'}
+                                                        </button>
+                                                    </Box>
+                                                    <Box className="mt-4">
+                                                        <div className="text-[11px] font-sarabun text-center">
+                                                            Already have an account? <span className="text-[#0099FF]">Click here</span>
+                                                        </div>
+                                                    </Box>
+                                                </Box>
+                                            </Box>
+                                        </div>
+                                        <div className="border bg-white rounded-lg">
+                                            <div className='p-3 w-full border-b'>
+                                                <span className="font-bold">Recent  <span className='text-gradient'>Blogs</span></span>
+                                            </div>
+                                            <div className="flex flex-col gap-4 px-4 py-6 text-xs">
+                                                {fetchedBlog?.data?.slice(0, 5).map((tool: any, index: number) => (
+                                                    <a href={`/blog/${tool?.slug_url}`} key={index}>{tool?.title}</a>
+                                                ))}
+                                            </div>
+                                        </div>
+                                        <div className="border bg-white rounded-lg">
+                                            <div className='p-3 w-full border-b'>
+                                                <span className="font-bold">Our <span className='text-gradient'>Tools</span></span>
+                                            </div>
+                                            <div className="flex flex-col px-2">
+                                                {toolsToShow.map((tool, index) => (
+                                                    <div key={index} className='flex items-center justify-between py-4 border-b cursor-pointer' onClick={() => router.push(tool.url)}>
+                                                        <p className="text-sm hover:underline cursor-pointer" >{tool.name}</p>
+                                                        <ArrowForwardIosIcon fontSize='small' className='text-[#140503] w-3' />
+                                                    </div>
+                                                ))}
+                                                <div
+                                                    className="py-4 text-[#4479CE] cursor-pointer text-xs"
+                                                    onClick={() => setShowMore(!showMore)}
+                                                >
+                                                    {showMore ? <div className='flex items-center gap-2'><RemoveCircleOutlineIcon fontSize='small' />Show less tools</div> : <div className='flex items-center gap-2'><AddCircleOutlineIcon fontSize='small' />Show more tools</div>}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                             <div className="hidden xl:block max-w-xs p-4 h-screen sticky overflow-y-scroll top-14 pb-14 w-1/4">
@@ -750,6 +884,16 @@ const ViewBlog = () => {
                                 </div>
                                 <div className="border bg-white rounded-lg">
                                     <div className='p-3 w-full border-b'>
+                                        <span className="font-bold">Recent  <span className='text-gradient'>Blogs</span></span>
+                                    </div>
+                                    <div className="flex flex-col gap-4 px-4 py-6 text-xs">
+                                        {fetchedBlog?.data?.slice(0, 5).map((tool: any, index: number) => (
+                                            <a href={`/blog/${tool?.slug_url}`} key={index}>{tool?.title}</a>
+                                        ))}
+                                    </div>
+                                </div>
+                                <div className="border bg-white rounded-lg mt-3">
+                                    <div className='p-3 w-full border-b'>
                                         <span className="font-bold">Our <span className='text-gradient'>Tools</span></span>
                                     </div>
                                     <div className="flex flex-col px-2">
@@ -770,10 +914,10 @@ const ViewBlog = () => {
                             </div>
                         </div>
                     </div>
-                    <div className='mt-28'>
+                    {/* <div className='mt-28'>
                         <RelatedBlog blogTopic={blog?.topic} />
                         <RecentBlog selectedChips={[]} setSelectedChips={() => null} />
-                    </div>
+                    </div> */}
                 </div>
                 <Footer />
             </Nav >

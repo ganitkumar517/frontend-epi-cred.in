@@ -185,7 +185,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
     const selectedCategory = categories[selectedIndex];
 
     return (
-      <div className="flex w-[520px] min-h-[220px] py-4">
+      <div className="flex w-[620px] min-h-[220px] py-4">
         <div className="w-1/2">
           <ul>
             {categories.map((cat: any, idx: number) => (
@@ -199,7 +199,9 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                 style={{ transition: 'background 0.2s' }}
               >
                 <div className='flex items-center gap-2'>
-                  <Image src={cat.icon} alt="icon" width={16} height={16} />
+                  {cat.icon &&
+                    <Image src={cat.icon} alt="icon" width={16} height={16} />
+                  }
                   {cat.name}
                 </div>
                 <ArrowForwardIosIcon className='text-sm' />
@@ -298,7 +300,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                         >
                           {menuItem.name === 'Resources' || menuItem.name === 'Contact' || menuItem.name === 'Dashboard' ? (
                             popperContent(menuItem)
-                          ) : menuItem.name === 'Country' ? (
+                          ) : menuItem.name === 'Country' || menuItem.name === 'Our Services' || menuItem.name === 'Tools' ? (
                             countryPopperContent(menuItem)
                           ) : (
                             <ul

@@ -43,7 +43,7 @@ const BannerSearch = () => {
         <div className='hover:!rounded-xl border-grad-hover rounded-xl lg:w-[300px] lg:h-[56px] text-nowrap  md:w-[200px] w-full'>
           <button
             onClick={() => (window.location.href = "/education-loan")}
-            className=" !text-[#36013F] hover:text-gradient   lg:w-[300px] lg:px-0 px-3 lg:py-0 py-3  lg:h-[56px]  lg:text-base mxs:text-[13px] text-[10px]   hover:font-bold"
+            className=" !text-[#36013F] hover:text-gradient  border border-[#1D3357] hover:border-none rounded-xl lg:w-[300px] lg:px-0 px-3 lg:py-0 py-3  lg:h-[56px]  lg:text-base mxs:text-[13px] text-[10px]   hover:font-bold"
           >
             <div className=""> Get an Education Loan</div>
           </button>

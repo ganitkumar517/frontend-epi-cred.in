@@ -1,19 +1,23 @@
 
 import Footer from '@/components/common/Footer'
 import Nav from '@/components/common/Nav'
-import DreamDestination from '@/components/home/DreamDestination'
-import FAQ from '@/components/home/FAQ'
+import DreamDestination from '@/components/home/DreamDestinationNew'
+import FAQ from '@/components/home/FaqNew'
 import HowItWorks from '@/components/home/HowItWorks'
 import ImpactNumbers from '@/components/home/ImpactNumbers'
 import LandingPage from '@/components/home/LandingPage'
-import OurTools from '@/components/home/OurTools'
+import OurTools from '@/components/home/OurToolsNew'
 import ReferPage from '@/components/home/ReferPage'
-import Services from '@/components/home/Services'
+import Services from '@/components/home/OurServicesNew'
 import React from 'react'
 import type { Metadata } from 'next'
 import StudentTestimonials from '@/components/ad-page/StudentTestimonials'
 import BankLenders from '@/components/ad-page/BankLenders'
 import CounsellingForm from '@/components/common/forms/counselling/CounsellingForm'
+import Numbers from '@/components/home/Numbers'
+import WhyChoose from '@/components/home/WhyChoose'
+import OurLoanPartners from '@/components/home/OurLoanPartnerNew'
+import BlogSection from '@/components/home/BlogSection'
 
 export const metadata: Metadata = {
   title: 'EpiCred – Easy Education Loans for India & Abroad | Compare & Apply',
@@ -371,15 +375,18 @@ export default function Page() {
       <Nav>
         <div className='home-page'>
           <LandingPage />
+          <Numbers />
           <HowItWorks />
+          <WhyChoose />
           <DreamDestination />
-          <BankLenders />
-          {/* <OurLoanPartners /> */}
-          <ImpactNumbers />
+          {/* <BankLenders /> */}
+          <OurLoanPartners />
+          <Services />
+          {/* <ImpactNumbers /> */}
           <OurTools />
           {/* <StudentStories /> */}
           <StudentTestimonials />
-          <Services />
+          <BlogSection />
           <FAQ topic='home-page' />
           <div className='py-12' id='form'>
             <CounsellingForm onClickName='home-page' />

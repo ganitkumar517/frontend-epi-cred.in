@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import { Box, Typography, Grid } from '@mui/material';
 import { LinkedIn, Twitter, YouTube, Instagram, Facebook } from '@mui/icons-material';
-const FooterLogo = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731584312/HomePage/kgovgyoxxkjw23zngowt.svg";
+const FooterLogo = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1757497453/logo_and_tagline_z5hxyn.webp";
 import Image from 'next/image';
 import ExpertLogo from '../../../public/image/FooterExpert.svg';
 import PhoneOutlinedIcon from '@mui/icons-material/PhoneOutlined';
@@ -27,11 +27,11 @@ const Footer = () => {
   };
 
   return (
-    <Box className="bg-[#ECEDEE] text-black py-20 xl:px-16 lg:px-16 px-8 mt-8 pb-6 lg:pb-10 -mb-10">
+    <Box className="bg-[#ECEDEE] text-black py-20 xl:px-16 lg:px-16 px-8 mt-8 pb-6 lg:pb-10 -mb-10" fontStyle={{ background: 'linear-gradient(180deg, #1D3357 0%, #43004F 100%)' }}>
       <Grid container spacing={3}>
         <Grid item xs={12} sm={6} md={4} className="p-4 !pr-0">
           <a className="flex justify-center md:justify-start mb-6" href='/'>
-            <Image src={FooterLogo} alt="EpiCred " width={100} height={100} className=" w-auto h-auto" />
+            <Image src={FooterLogo} alt="EpiCred " width={260} height={100} className=" w-auto h-auto" />
           </a>
           <div className="bg-white rounded-2xl w-full md:w-[350px] md:mt-14 h-36 my-10 flex border p-6  " style={{ boxShadow: "0px 4px 4px 0px #0000001F" }}>
             <div className="flex flex-col justify-between h-full">
@@ -52,7 +52,7 @@ const Footer = () => {
             </div>
           </div>
           <div className="my-16 social-media-div"> {/*desktop view*/}
-            <Typography className="font-bold mb-6 text-base !font-sarabun   ">
+            <Typography className="font-bold mb-6 text-base !font-sarabun  text-[#E654FF] ">
               Follow us on social media
             </Typography>
             <div className="flex gap-4   ">
@@ -72,7 +72,7 @@ const Footer = () => {
                 rel="noopener noreferrer"
                 aria-label="X"
               >
-                <XIcon style={{ color: "#000000", cursor: "pointer" }} />
+                <XIcon style={{ color: "#E654FF", cursor: "pointer" }} />
               </a>
               <a
                 className="mr-2 text-red-600 !font-sarabun"
@@ -103,7 +103,7 @@ const Footer = () => {
               </a>
             </div>
             <div className="mt-16">
-              <Typography className="font-bold mb-6 text-base !font-sarabun">
+              <Typography className="font-bold mb-6 text-base !font-sarabun text-[#E654FF]">
                 Contact Us
               </Typography>
 
@@ -113,7 +113,7 @@ const Footer = () => {
                   className="text-[#A906C5] py-1 rounded-md"
                   style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
                 >
-                  <EmailOutlinedIcon /> {footerData.contact.email}
+                  <EmailOutlinedIcon /> <p className='text-white'>{footerData.contact.email}</p>
                 </a>
               </span>
 
@@ -123,7 +123,7 @@ const Footer = () => {
                   className="text-[#A906C5] py-1 rounded-md"
                   style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
                 >
-                  <PhoneOutlinedIcon /> +91 {footerData.contact.phone}
+                  <PhoneOutlinedIcon /><p className='text-white'>+91 {footerData.contact.phone}</p>
                 </a>
               </span>
             </div>
@@ -140,112 +140,112 @@ const Footer = () => {
             }
           }}>
           <Grid item xs={12} className='  ' sm={6} md={4} >
-            <Typography className="font-bold mb-2 !font-sarabun text-[#3A3A3A] ">
+            <Typography className="font-bold mb-2 !font-sarabun text-[#E654FF] ">
               Company
             </Typography>
             {footerData.company.map((item, index) => (
               <a
                 key={index}
                 href={item.href}
-                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun block"
+                className="cursor-pointer hover:underline text-white !font-sarabun block"
               >
                 {item.label}
               </a>
             ))}
           </Grid>
           <Grid item xs={12} className='  ' sm={6} md={4}>
-            <Typography className="font-bold mb-2 !font-sarabun text-[#3A3A3A] ">
+            <Typography className="font-bold mb-2 !font-sarabun text-[#E654FF] ">
               Services
             </Typography>
             {footerData.services.map((item, index) => (
               <a
                 key={index}
                 href={item.href}
-                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun block"
+                className="cursor-pointer hover:underline text-white !font-sarabun block"
               >
                 {item.label}
               </a>
             ))}
           </Grid>
           <Grid item xs={12} className='  ' sm={6} md={4}>
-            <Typography className="font-bold mb-2 !font-sarabun text-[#3A3A3A] ">
+            <Typography className="font-bold mb-2 !font-sarabun text-[#E654FF] ">
               Resources
             </Typography>
             {footerData.resources.map((item, index) => (
               <a
                 key={index}
                 href={item.href}
-                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun block"
+                className="cursor-pointer hover:underline text-white !font-sarabun block"
               >
                 {item.label}
               </a>
             ))}
           </Grid>
           <Grid item xs={12} className='  ' sm={6} md={4}>
-            <Typography className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
+            <Typography className="font-bold mb-2 !font-sarabun text-[#E654FF]">
               Academic Tools
             </Typography>
             {footerData.academicTools.map((item, index) => (
               <a
                 key={index}
                 href={item.href}
-                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun block"
+                className="cursor-pointer hover:underline text-white !font-sarabun block"
               >
                 {item.label}
               </a>
             ))}
           </Grid>
           <Grid item xs={12} className='  ' sm={6} md={4}>
-            <Typography className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
+            <Typography className="font-bold mb-2 !font-sarabun text-[#E654FF]">
               Loan Tools
             </Typography>
             {footerData.loanTools.map((item, index) => (
               <a
                 key={index}
                 href={item.href}
-                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun block"
+                className="cursor-pointer hover:underline text-white !font-sarabun block"
               >
                 {item.label}
               </a>
             ))}
           </Grid>
           <Grid item xs={12} className='  ' sm={6} md={4}>
-            <Typography className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
+            <Typography className="font-bold mb-2 !font-sarabun text-[#E654FF]">
               Travel & Insurance Tools
             </Typography>
             {footerData.travelAndInsuranceTools.map((item, index) => (
               <a
                 key={index}
                 href={item.href}
-                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun block"
+                className="cursor-pointer hover:underline text-white !font-sarabun block"
               >
                 {item.label}
               </a>
             ))}
           </Grid>
           <Grid item xs={12} className='  ' sm={6} md={4}>
-            <Typography className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
+            <Typography className="font-bold mb-2 !font-sarabun text-[#E654FF]">
               Financial Planning Tools
             </Typography>
             {footerData.financialPlanningTools.map((item, index) => (
               <a
                 key={index}
                 href={item.href}
-                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun block"
+                className="cursor-pointer hover:underline text-white !font-sarabun block"
               >
                 {item.label}
               </a>
             ))}
           </Grid>
           <Grid item xs={12} className='  ' sm={6} md={4}>
-            <Typography className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
+            <Typography className="font-bold mb-2 !font-sarabun text-[#E654FF]">
               Utilities Tools
             </Typography>
             {footerData.utilitiesTools.map((item, index) => (
               <a
                 key={index}
                 href={item.href}
-                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun block"
+                className="cursor-pointer hover:underline text-white !font-sarabun block"
               >
                 {item.label}
               </a>
@@ -254,7 +254,7 @@ const Footer = () => {
         </Grid>
         <div className='flex flex-row-reverse items-start gap-4 pl-5 tools-div'> {/*mobile view*/}
           <div className=" mt-1">
-            <Typography className="font-bold mb-6 !text-sm !font-sarabun   ">
+            <Typography className="font-bold mb-6 !text-sm !font-sarabun  text-[#E654FF] ">
               Follow us on social media
             </Typography>
             <div className="flex gap-1 sm:gap-4   ">
@@ -274,7 +274,7 @@ const Footer = () => {
                 rel="noopener noreferrer"
                 aria-label="X"
               >
-                <XIcon style={{ color: "#1da1f2", cursor: "pointer" }} />
+                <XIcon style={{ color: "#E654FF", cursor: "pointer" }} />
               </a>
               <a
                 className="mr-2 text-red-600 !font-sarabun"
@@ -305,32 +305,32 @@ const Footer = () => {
               </a>
             </div>
             <div className="  mt-6">
-              <Typography className="font-bold mb-6 !text-sm !font-sarabun">
+              <Typography className="font-bold mb-6 !text-sm !font-sarabun text-[#E654FF]">
                 Contact Us
               </Typography>
               <span className="flex items-center gap-2 text-[#A906C5]">
                 <a href={`mailto:${footerData.contact.email}`} className="text-[#A906C5]">
-                  <EmailOutlinedIcon /> {footerData.contact.email}
+                  <EmailOutlinedIcon /> <p className='text-white'>{footerData.contact.email}</p>
                 </a>
               </span>
 
               <span className="flex items-center gap-2 text-[#A906C5]">
                 <a href={`tel:91${footerData.contact.phone}`} className="text-[#A906C5]">
-                  <PhoneOutlinedIcon /> +91 {footerData.contact.phone}
+                  <PhoneOutlinedIcon /><p className='text-white'> +91 {footerData.contact.phone}</p>
                 </a>
               </span>
             </div>
           </div>
           <Grid item xs={12} sm={6} md={8} container spacing={3}>
             <Grid item xs={12} className='  ' sm={6} md={4} >
-              <Typography className="font-bold mb-2 !font-sarabun text-[#3A3A3A] ">
+              <Typography className="font-bold mb-2 !font-sarabun text-[#E654FF] ">
                 Company
               </Typography>
               {footerData.company.map((item, index) => (
                 <a
                   key={index}
                   href={item.href}
-                  className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun block"
+                  className="cursor-pointer hover:underline text-white !font-sarabun block"
                 >
                   {item.label}
                 </a>
@@ -342,98 +342,98 @@ const Footer = () => {
       <div className='md:hidden'>
         <Grid item xs={12} sm={6} md={8} container spacing={3}>
           <Grid item xs={12} className='  ' sm={6} md={4}>
-            <Typography className="font-bold mb-2 !font-sarabun text-[#3A3A3A] ">
+            <Typography className="font-bold mb-2 !font-sarabun text-[#E654FF] ">
               Services
             </Typography>
             {footerData.services.map((item, index) => (
               <a
                 key={index}
                 href={item.href}
-                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun block"
+                className="cursor-pointer hover:underline text-white !font-sarabun block"
               >
                 {item.label}
               </a>
             ))}
           </Grid>
           <Grid item xs={12} className='  ' sm={6} md={4}>
-            <Typography className="font-bold mb-2 !font-sarabun text-[#3A3A3A] ">
+            <Typography className="font-bold mb-2 !font-sarabun text-[#E654FF] ">
               Resources
             </Typography>
             {footerData.resources.map((item, index) => (
               <a
                 key={index}
                 href={item.href}
-                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun block"
+                className="cursor-pointer hover:underline text-white !font-sarabun block"
               >
                 {item.label}
               </a>
             ))}
           </Grid>
           <Grid item xs={12} className='  ' sm={6} md={4}>
-            <Typography className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
+            <Typography className="font-bold mb-2 !font-sarabun text-[#E654FF]">
               Academic Tools
             </Typography>
             {footerData.academicTools.map((item, index) => (
               <a
                 key={index}
                 href={item.href}
-                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun block"
+                className="cursor-pointer hover:underline text-white !font-sarabun block"
               >
                 {item.label}
               </a>
             ))}
           </Grid>
           <Grid item xs={12} className='  ' sm={6} md={4}>
-            <Typography className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
+            <Typography className="font-bold mb-2 !font-sarabun text-[#E654FF]">
               Loan Tools
             </Typography>
             {footerData.loanTools.map((item, index) => (
               <a
                 key={index}
                 href={item.href}
-                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun block"
+                className="cursor-pointer hover:underline text-white !font-sarabun block"
               >
                 {item.label}
               </a>
             ))}
           </Grid>
           <Grid item xs={12} className='  ' sm={6} md={4}>
-            <Typography className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
+            <Typography className="font-bold mb-2 !font-sarabun text-[#E654FF]">
               Travel & Insurance Tools
             </Typography>
             {footerData.travelAndInsuranceTools.map((item, index) => (
               <a
                 key={index}
                 href={item.href}
-                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun block"
+                className="cursor-pointer hover:underline text-white !font-sarabun block"
               >
                 {item.label}
               </a>
             ))}
           </Grid>
           <Grid item xs={12} className='  ' sm={6} md={4}>
-            <Typography className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
+            <Typography className="font-bold mb-2 !font-sarabun text-[#E654FF]">
               Financial Planning Tools
             </Typography>
             {footerData.financialPlanningTools.map((item, index) => (
               <a
                 key={index}
                 href={item.href}
-                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun block"
+                className="cursor-pointer hover:underline text-white !font-sarabun block"
               >
                 {item.label}
               </a>
             ))}
           </Grid>
           <Grid item xs={12} className='  ' sm={6} md={4}>
-            <Typography className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
+            <Typography className="font-bold mb-2 !font-sarabun text-[#E654FF]">
               Utilities Tools
             </Typography>
             {footerData.utilitiesTools.map((item, index) => (
               <a
                 key={index}
                 href={item.href}
-                className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun block"
+                className="cursor-pointer hover:underline text-white !font-sarabun block"
               >
                 {item.label}
               </a>
@@ -441,45 +441,45 @@ const Footer = () => {
           </Grid>
         </Grid>
       </div>
-      <hr className=" bg-[#3A3A3A] my-12   "></hr>
+      <hr className=" bg-[#E654FF] my-12   "></hr>
       <div className='flex justify-between flex-wrap gap-4'>
         <Grid item xs={12} className='  ' sm={6} md={4}>
-          <Typography className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
+          <Typography className="font-bold mb-2 !font-sarabun text-[#E654FF]">
             Our Loan Partners
           </Typography>
           {footerData.loanPartners.map((item, index) => (
             <a
               key={index}
               href={item.href}
-              className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun block"
+              className="cursor-pointer hover:underline text-white !font-sarabun block"
             >
               {item.label}
             </a>
           ))}
         </Grid>
         <Grid item xs={12} className='  ' sm={6} md={4}>
-          <Typography className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
+          <Typography className="font-bold mb-2 !font-sarabun text-[#E654FF]">
             Top Scholarships
           </Typography>
           {footerData.scholarships.map((item, index) => (
             <a
               key={index}
               href={item.href}
-              className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun block"
+              className="cursor-pointer hover:underline text-white !font-sarabun block"
             >
               {item.label}
             </a>
           ))}
         </Grid>
         <Grid item xs={12} className='  ' sm={6} md={4}>
-          <Typography className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
+          <Typography className="font-bold mb-2 !font-sarabun text-[#E654FF]">
             Top Dream Destinations
           </Typography>
           {footerData.destinations.map((item, index) => (
             <a
               key={index}
               href={item.href}
-              className="cursor-pointer hover:underline text-[#2458CC] !font-sarabun block"
+              className="cursor-pointer hover:underline text-white !font-sarabun block"
             >
               {item.label}
             </a>
@@ -500,15 +500,15 @@ const Footer = () => {
           ))}
         </Grid> */}
       </div>
-      <hr className=" bg-[#3A3A3A] my-12   "></hr>
+      <hr className=" bg-[#E654FF] my-12   "></hr>
       <Grid container spacing={4}>
         {footerData.locations.map((location, index) => (
           <Grid item xs={12} sm={6} md={3} key={index} className='  '>
-            <Typography className="font-bold mb-2 !font-sarabun text-[#3A3A3A] flex items-center">
+            <Typography className="font-bold mb-2 !font-sarabun text-[#E654FF] flex items-center">
               <FmdGoodOutlinedIcon /> {location.city}
             </Typography>
             <Typography
-              className=" text-black !font-sarabun"
+              className=" text-white !font-sarabun"
             >
               {location.address}
             </Typography>
@@ -516,7 +516,7 @@ const Footer = () => {
         ))}
       </Grid>
       <hr className="bg-[#3A3A3A] my-12   "></hr>
-      <Grid item xs={12} sm={6} md={2} className="flex gap-6 text-[#2458CC] justify-center">
+      <Grid item xs={12} sm={6} md={2} className="flex gap-6 text-white justify-center">
         <a
           className="cursor-pointer hover:underline !font-sarabun"
           href={getPath("Terms & Conditions")}
@@ -530,13 +530,13 @@ const Footer = () => {
           Privacy Policy
         </a>
       </Grid>
-      <div className='text-[#3A3A3A] text-center mt-10 text-base'>
+      <div className='text-[#E654FF] text-center mt-10 text-base'>
         <div className="flex justify-center items-center gap-4 text-xs lg:text-base">
           <span>Made with <span className="heart-gradient cursor-pointer">♡</span> from <span className='font-bold'>EpiCred</span></span>
           <p>©2025, All Rights Reserved</p>
         </div>
         <div className='my-2'>
-          <span className='text-[#5a5a5a]'>Powered by <span className='text-[#2458CC]'>Epischolar Edtech</span></span>
+          <span className='text-[#E654FF]'>Powered by <span className='text-white'>Epischolar Edtech</span></span>
         </div>
       </div>
     </Box >

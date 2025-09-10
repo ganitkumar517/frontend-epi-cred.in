@@ -227,7 +227,7 @@ export const toolCategory = {
             "screenshotImage": "/screen-shot/compare-loan.svg",
             "styleClassName": "compare-loan-offers",
             "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/m339p7wzirrmavp4cfgs",
-            "description": "Compare loan offers from different providers.",
+            "description": "Find the best education loan for your profile by comparing education loan offers of multiple banks and NBFCs.",
             "navigate": "Compare Loan Offers",
             "href": "/compare-loan-offers"
         },
@@ -237,7 +237,7 @@ export const toolCategory = {
             "screenshotImage": "/screen-shot/interest-calculator.svg",
             "styleClassName": "interest-calculator",
             "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/xovtj5romhv6jev7eyxj",
-            "description": "Calculate interest rates for loans or investments.",
+            "description": "Do not guess. Use the calculator to know your EMI, total repayment, and interest costs before choosing any loan.",
             "navigate": "Interest Calculator",
             "href": "/interest-calculator"
         },
@@ -247,7 +247,7 @@ export const toolCategory = {
             "screenshotImage": "/screen-shot/loan-repayment.svg",
             "styleClassName": "loan-repayment-calculator",
             "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/sznfdyvy4vmqu0ltk9gx",
-            "description": "Plan your loan repayment schedule.",
+            "description": "Why guess when you can actually know about your repayment before you even take any education loan.",
             "navigate": "Loan Repayment Calculator",
             "href": "/loan-repayment-calculator"
         },
@@ -257,7 +257,7 @@ export const toolCategory = {
             "screenshotImage": "/screen-shot/check-loan.svg",
             "styleClassName": "check-loan-eligibility",
             "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/t5aunrdekoq53vipz5c0",
-            "description": "Check your eligibility for various loan options.",
+            "description": "Check your education loan eligibility in minutes with a simple tool. Free, accurate, and helps you avoid unnecessary rejections.",
             "navigate": "Check Loan Eligibility",
             "href": "/education-loan-eligibility-checker"
         },
@@ -267,7 +267,7 @@ export const toolCategory = {
             "screenshotImage": "/screen-shot/emi-calculator.svg",
             "styleClassName": "emi-calculator",
             "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/tso2pknei9zxxiuttifo",
-            "description": "Calculate your EMI (Equated Monthly Installment).",
+            "description": "Calculate your monthly EMI instantly by entering loan amount, tenure, and interest. Simple, accurate, and completely free to use.",
             "navigate": "Education Loan EMI Calculator",
             "href": "/education-loan-emi-calculator"
         },
@@ -277,7 +277,7 @@ export const toolCategory = {
             "screenshotImage": "/screen-shot/bank-comparison.svg",
             "styleClassName": "bank-comparison",
             "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/cx2v61mecnuzerx9lehz",
-            "description": "Compare banks and their financial products.",
+            "description": "Save time by comparing education loan offers from different banks and NBFCs in one simple place.",
             "navigate": "Bank Comparison Tool",
             "href": "/bank-comparison-tool"
         }
@@ -289,7 +289,7 @@ export const toolCategory = {
             "screenshotImage": "/screen-shot/gpa-converter.svg",
             "styleClassName": "gpa-calculator",
             "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/nm6jnt8wsusubmprllir",
-            "description": "Calculate your GPA with ease using our GPA Calculator.",
+            "description": "Our GPA Calculator helps students understand their grades clearly and set goals for academic success while studying abroad.",
             "navigate": "GPA Calculator",
             "href": "/gpa-calculator"
         },
@@ -299,7 +299,7 @@ export const toolCategory = {
             "screenshotImage": "/screen-shot/sop-generator.svg",
             "styleClassName": "sop-generator",
             "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/f7tpb1z6735qmxoozxij",
-            "description": "Generate your SOP with easy steps. ",
+            "description": "Present your story effectively with structured support to make your application stand out to universities.",
             "navigate": "SOP Generator",
             "href": "/sop-generator"
         },
@@ -321,7 +321,7 @@ export const toolCategory = {
             "screenshotImage": "/screen-shot/cost-of-study-abroad.svg",
             "styleClassName": "cost-of-study-abroad",
             "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/krkf8ybqmj1qdmorwwym",
-            "description": "Estimate the cost of studying abroad.",
+            "description": "Be it tuition or living, the Cost of Studying Abroad calculator helps you understand your total financial requirements clearly.",
             "navigate": "Cost of Studying Abroad",
             "href": "/cost-of-studying-abroad"
         },
@@ -331,7 +331,7 @@ export const toolCategory = {
             "screenshotImage": "/screen-shot/cost-of-living.svg",
             "styleClassName": "cost-of-living-abroad",
             "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/ywegvjazayysvxy9cbou",
-            "description": "Estimate the cost of living abroad.",
+            "description": "Our Living Expenses calculator helps you understand real monthly costs abroad so you can budget accordingly.",
             "navigate": "Living calculator",
             "href": "/living-calculator"
         },
@@ -341,7 +341,7 @@ export const toolCategory = {
             "screenshotImage": "/screen-shot/roi-calculator.svg",
             "styleClassName": "roi-calculator",
             "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/k23wbi6x6x9wnlobaj1y",
-            "description": "Calculate the Return on Investment (ROI) for your education.",
+            "description": "Our ROI Calculator compares your education loan, interest, and future earnings to show if your study investment is truly worth it.",
             "navigate": "ROI Calculator",
             "href": "/roi-calculator"
         },
@@ -351,7 +351,7 @@ export const toolCategory = {
             "screenshotImage": "/screen-shot/estimate-future.svg",
             "styleClassName": "future-earnings-calculator",
             "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/ru56jofa300126fxdp0i",
-            "description": "Estimate your future earnings potential based on your education.",
+            "description": "Our Estimated Earnings tool helps you see what salary range you can expect before starting your studies abroad.",
             "navigate": "Estimate Future Earnings",
             "href": "/estimate-future-earnings"
         },
@@ -363,7 +363,7 @@ export const toolCategory = {
             "screenshotImage": "/screen-shot/student-packing.svg",
             "styleClassName": "student-packing-list-generator",
             "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/dba9h9nqwkvh6ciwwtgb",
-            "description": "Generate a packing list for students traveling abroad.",
+            "description": "Do not miss anything while you go abroad for studies. Use our student packing list tool.",
             "navigate": "Student Packing List",
             "href": "/student-packing-list"
         },
@@ -383,7 +383,7 @@ export const toolCategory = {
             "screenshotImage": "/screen-shot/health-insurance.svg",
             "styleClassName": "health-insurance-compare",
             "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/lwv7k20sr3szx018haip",
-            "description": "Compare health insurance plans.",
+            "description": "Compare different health insurance plans, be it coverage, premium, or acceptability. Use our health insurance compare tool now.",
             "navigate": "Health Insurance Compare",
             "href": "/health-insurance-compare"
         }
@@ -395,7 +395,7 @@ export const toolCategory = {
             "screenshotImage": "/screen-shot/time-zone.svg",
             "styleClassName": "time-zone-converter",
             "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/j5m03ugjxty6drobnonb",
-            "description": "Convert between different time zones easily.",
+            "description": "Easily convert time zones to match university classes, visa appointments, or interviews while preparing to study abroad.",
             "navigate": "Time Zone Converter",
             "href": "/time-zone-converter"
         },
@@ -405,7 +405,7 @@ export const toolCategory = {
             "screenshotImage": "/screen-shot/weather-abroad.svg",
             "styleClassName": "Weather Abroad",
             "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/cu1tspdmyjw6sxyz7qpn",
-            "description": "Convert between different time zones easily.",
+            "description": "Know the weather abroad before you fly. Stay prepared for classes, campus life, and travel.",
             "navigate": "Weather Abroad",
             "href": "/weather-abroad"
         },
@@ -415,7 +415,7 @@ export const toolCategory = {
             "screenshotImage": "/screen-shot/budget-calculator.svg",
             "styleClassName": "budget-calculator",
             "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/vojs4fcz4lxhgpj9ztst",
-            "description": "Calculate and manage your budget effectively.",
+            "description": "Make your money last longer abroad by using the Budget Calculator to organize expenses clearly and simply.",
             "navigate": "Budget Calculator",
             "href": "/budget-calculator"
         },
@@ -425,7 +425,7 @@ export const toolCategory = {
             "screenshotImage": "/screen-shot/currency-converter.svg",
             "styleClassName": "currency-converter",
             "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/w_1000,c_scale,q_auto:best,f_auto/v1/tools/our-tools/cxa99ldjfvvvnulwaahr",
-            "description": "Convert currency values with up-to-date exchange rates.",
+            "description": "Convert currencies instantly with our tool and know exactly how much tuition fees or daily expenses abroad will cost you.",
             "navigate": "Currency Converter",
             "href": "/currency-converter"
         }

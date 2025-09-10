@@ -7,7 +7,7 @@ export default function WhyChoose() {
     return (
         <div className='flex flex-col gap-16 py-20 md:px-12 lg:px-28 px-4'>
             <Heading endText='EpiCred?' startText='Why Choose ' />
-            <div className='lg:px-16 lg:py-12 md:py-9 md:px-4 py-4 px-3 rounded-3xl flex justify-between lg:gap-16 md:gap-4 gap-3 max-w-6xl mx-auto' style={{ background: 'rgba(68, 121, 206, 0.06)' }}>
+            <div className='lg:px-16 lg:py-12 md:py-9 md:px-4 py-4 px-3 rounded-3xl flex justify-between lg:gap-16 md:gap-4 gap-3 max-w-7xl mx-auto' style={{ background: 'rgba(68, 121, 206, 0.06)' }}>
                 <div className='lg:max-w-[400px] md:max-w-[180px] max-w-full'>
                     <p className='lg:text-4xl md:text-2xl text-sm font-bold py-12'>Features</p>
                     <hr className='my-6 border-spacing-0.5 border-[#82A5DE]' />

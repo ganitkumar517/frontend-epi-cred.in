@@ -8,6 +8,8 @@ import Image from 'next/image';
 import AliceCarousel from 'react-alice-carousel';
 import { useRouter } from 'next/navigation';
 import 'react-alice-carousel/lib/alice-carousel.css';
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 
 type Tool = {
     id: number;
@@ -60,7 +62,7 @@ const OurToolsNew: React.FC = () => {
     const selectedCategoryToolsArr: Tool[] = Object.values(selectedCategoryToolsObj);
 
     const carouselContent = selectedCategoryToolsArr.map((item) => (
-        <div key={item.id} className={`rounded-xl bg-white border z-10 relative w-full h-[320px] flex justify-between items-center gap-5 flex-col text-center py-8 px-4`} >
+        <div key={item.id} className={`mx-4 rounded-xl bg-white border z-10 relative max-w-full h-[320px] flex justify-between items-center gap-5 flex-col text-center py-8 px-4`} >
             <Image src={item.icon || "/default-icon.png"} alt={`${item.toolName} icons`} width={100} height={100} className='h-[100px]' />
             <div className='flex flex-col justify-center gap-6'>
                 <a href={item.href}>
@@ -72,17 +74,19 @@ const OurToolsNew: React.FC = () => {
                 </a>
                 <span className='text-xs text-blue-300 '>{item.description || 'Description not available.'}</span>
             </div>
-            <button
-                onClick={() => navigateTo(item.href)}
-                className='bg-custom-effect hover:scale-105 transition-custom py-2 px-6 rounded-lg w-full z-50  text-xs  text-white font-bold'
-            >
-                Use Tool
-            </button>
+            <a href={item.href} className='w-full'>
+                <button
+                    // onClick={() => navigateTo(item.href)}
+                    className='bg-custom-effect hover:scale-105 transition-custom py-2 px-6 rounded-lg w-full z-50  text-xs  text-white font-bold'
+                >
+                    Use Tool
+                </button>
+            </a>
         </div>
     ));
 
     return (
-        <div className='py-10 md:p-20 bg-cover' style={{ backgroundImage: "url('https://res.cloudinary.com/dydvnnl6r/image/upload/v1757159831/our_tools-bg_lm0opn.webp')" }} >
+        <div className='px-4 py-10 md:p-20 bg-cover' style={{ backgroundImage: "url('https://res.cloudinary.com/dydvnnl6r/image/upload/v1757159831/our_tools-bg_lm0opn.webp')" }} >
             <Heading startText='Our' endText='Tools' />
             <div>
                 <div className='scroll-hide flex justify-between items-center gap-4 md:gap-10 mt-8 md:mt-16 mb-6 md:mb-11   overflow-scroll'>
@@ -110,22 +114,39 @@ const OurToolsNew: React.FC = () => {
                                 </a>
                                 <span className='text-xs text-blue-300 '>{selectedToolData.description || 'Description not available.'}</span>
                             </div>
-                            <button
-                                onClick={() => navigateTo(selectedToolData.href)}
-                                className='bg-custom-effect hover:scale-105 transition-custom py-2 px-6 rounded-lg w-full z-50 text-xs  text-white font-bold'
-                            >
-                                Use Tool
-                            </button>
+                            <a href={selectedToolData.href} className='w-full'>
+                                <button
+                                    // onClick={() => navigateTo(selectedToolData.href)}
+                                    className='bg-custom-effect hover:scale-105 transition-custom py-2 px-6 rounded-lg w-full z-50 text-xs  text-white font-bold'
+                                >
+                                    Use Tool
+                                </button>
+                            </a>
                         </div>
                     ))}
                 </div>
-                <div className='md:hidden py-6 px-4'>
+                <div className='md:hidden py-6 '>
                     <AliceCarousel
                         mouseTracking
                         items={carouselContent}
                         responsive={responsive}
                         infinite
-                        disableButtonsControls={true}
+                        disableButtonsControls={false}
+                        disableDotsControls={true}
+                        renderPrevButton={() => (
+                            <button
+                                className="absolute -bottom-10 xl:-bottom-20 md:-bottom-14 xl:left-10 md:left-4 bg-white  border border-gray-300 xl:w-20 xl:h-20 md:h-12 md:w-12 h-9 w-9 rounded-full flex items-center justify-center hover:bg-gray-100"
+                            >
+                                <ArrowBackIcon />
+                            </button>
+                        )}
+                        renderNextButton={() => (
+                            <button
+                                className="absolute -bottom-10 xl:-bottom-20 md:-bottom-14 xl:left-40 md:left-24 left-14 bg-blue-500  border border-gray-300 xl:w-20 xl:h-20 md:h-12 md:w-12 h-9 w-9  rounded-full flex items-center justify-center hover:bg-blue-400"
+                            >
+                                <ArrowForwardIcon className='text-white' />
+                            </button>
+                        )}
                     />
                 </div>
             </div>

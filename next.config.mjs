@@ -633,7 +633,7 @@ const nextConfig = {
     ]
   },
   images: {
-    domains: ["res.cloudinary.com", "api.dicebear.com", "cdn.weatherapi.com", "img.youtube.com", "lh3.googleusercontent.com"],
+    domains: ["res.cloudinary.com", "api.dicebear.com", "cdn.weatherapi.com", "img.youtube.com", "lh3.googleusercontent.com", "flagsapi.com"],
     dangerouslyAllowSVG: true,
   },
 };

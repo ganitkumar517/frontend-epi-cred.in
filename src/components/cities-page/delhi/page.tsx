@@ -16,6 +16,7 @@ import HowToApply from '../faridabad/HowToApply';
 import FaqPage from './Faq';
 import Intro from './Intro';
 import Description from '../ahmedabad/Description';
+import CounsellingForm from '@/components/common/forms/counselling/CounsellingForm';
 
 
 const Page = () => {
@@ -74,7 +75,7 @@ const Page = () => {
                         button2Text="Finance Your Study Abroad"
                         rightImageSrc="/cities/delhi-desc.png"
                         onButton1Click={() => router.push('/education-loan-eligibility-checker')}
-                        onButton2Click={() => null}
+                        onButton2Click={() => window.location.href = "#form"}
                         showStudentLoan={true}
                         backgroundImageSrc="/cities/delhi-banner.jpg"
                     />
@@ -102,6 +103,7 @@ const Page = () => {
                         <Reasons />
                         <div className='flex flex-col justify-center items-center'>
                             <button
+                                onClick={() => window.location.href = "#form"}
                                 className="shin bg-custom-effect p-2 w-full lg:w-[600px] md:text-base text-sm rounded-lg text-white font-bold hover:scale-105 transition-custom"
                             >
                                 Apply Now with Epicred
@@ -109,6 +111,9 @@ const Page = () => {
                         </div>
                         <HowToApply />
                         <FaqPage />
+                        <div className='py-12' id='form'>
+                            <CounsellingForm onClickName='delhi-page' />
+                        </div>
                     </div>
 
                 </div>

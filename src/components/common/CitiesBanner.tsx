@@ -86,15 +86,16 @@ const CitiesBanner: React.FC<CitiesBannerProps> = ({
                     <div className="flex lg:flex-row flex-col lg:gap-8 gap-4  mt-2 xl:mt-4 ">
                         <button
                             onClick={onButton1Click}
-                            className="shin border-gradient bg-transparent text-sm xl:p-4 p-2 w-full lg:w-[250px] rounded-lg font-bold hover:scale-105 transition-custom text-nowrap cursor-pointer"
+                            className="shin bg-custom-effect xl:p-4 p-2  text-sm w-full  lg:w-[250px]   rounded-lg text-white font-bold hover:scale-105 transition-custom cursor-pointer"
+
                         >
-                            <div className="text-gradient">Secure My Education Loan</div>
+                            Check your study loan eligibility
                         </button>
                         <a
                             href="#form"
                         >
-                            <button onClick={onButton2Click} className="shin bg-custom-effect xl:p-4 p-2  text-sm w-full  lg:w-[250px]   rounded-lg text-white font-bold hover:scale-105 transition-custom cursor-pointer">
-                                Check Your Study Loan Eligibility
+                            <button onClick={onButton2Click} className="shin border-gradient bg-transparent text-sm xl:p-4 p-2 w-full lg:w-[250px] rounded-lg font-bold hover:scale-105 transition-custom text-nowrap cursor-pointer" >
+                                <div className="text-gradient">Secure My Education Loan</div>
                             </button>
                         </a>
                     </div>

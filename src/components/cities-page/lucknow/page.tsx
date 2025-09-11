@@ -16,6 +16,7 @@ import HowToApply from '../faridabad/HowToApply';
 import Intro from './Intro';
 import FaqPage from './Faq';
 import Description from '../ahmedabad/Description';
+import CounsellingForm from '@/components/common/forms/counselling/CounsellingForm';
 
 
 const Page = () => {
@@ -75,7 +76,7 @@ const Page = () => {
                         rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
                         rightImageSrc="/cities/lucknow.png"
                         onButton1Click={() => router.push('/education-loan-eligibility-checker')}
-                        onButton2Click={() => null}
+                        onButton2Click={() => window.location.href = "#form"}
                         showStudentLoan={true}
                         backgroundImageSrc="/cities/lucknow-banner.jpg"
                     />
@@ -104,6 +105,7 @@ You need money for college fees, books, transport, hostel, and more. Add in coac
                         <Reasons />
                         <div className='flex flex-col justify-center items-center'>
                             <button
+                                onClick={() => window.location.href = "#form"}
                                 className="shin bg-custom-effect p-2 w-full lg:w-[600px] md:text-base text-sm rounded-lg text-white font-bold hover:scale-105 transition-custom"
                             >
                                 Apply Now with Epicred
@@ -111,6 +113,9 @@ You need money for college fees, books, transport, hostel, and more. Add in coac
                         </div>
                         <HowToApply />
                         <FaqPage />
+                        <div className='py-12' id='form'>
+                            <CounsellingForm onClickName='lucknow-page' />
+                        </div>
                     </div>
 
                 </div>

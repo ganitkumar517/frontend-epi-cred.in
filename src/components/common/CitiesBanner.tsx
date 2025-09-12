@@ -68,7 +68,7 @@ const CitiesBanner: React.FC<CitiesBannerProps> = ({
                         )}
                         <span className="text-[#02347D] lg:text-base md:text-sm text-xs">{title}</span>
                     </div>
-                    <h1 className=" lg:text-4xl md:text-2xl text-xl text-gradient font-bold">{title}</h1>
+                    <h1 className=" lg:text-4xl md:text-2xl text-xl text-gradient font-bold h-12">{title}</h1>
                     <p className='lg:text-base xs:text-sm text-xs  font-normal'>{desc}</p>
                     <ul className="grid grid-cols-1 xl:gap-6  gap-4 xl:text-base xs:text-sm text-xs">
                         {listItems.map((item, index) => (

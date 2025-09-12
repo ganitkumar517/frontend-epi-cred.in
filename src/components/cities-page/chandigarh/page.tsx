@@ -74,7 +74,7 @@ const Page = () => {
                         button1Text="Check Real Cost of Living"
                         button2Text="Finance Your Study Abroad"
                         rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
-                        rightImageSrc="/cities/chandigarh.png"
+                        rightImageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/v1757666800/chandigarh_uvzw93.png"
                         onButton1Click={() => router.push('/education-loan-eligibility-checker')}
                         onButton2Click={() => window.location.href = "#form"}
                         showStudentLoan={true}

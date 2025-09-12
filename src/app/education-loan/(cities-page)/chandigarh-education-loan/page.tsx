@@ -24,9 +24,45 @@ export const metadata: Metadata = {
 };
 
 
+const locationSchema = {
+    "@context": "https://schema.org",
+    "@type": "AccountingService",
+    "name": "EpiCred",
+    "image": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1757666800/chandigarh_uvzw93.png",
+    "@id": "",
+    "url": "https://epicred.in/education-loan/chandigarh-education-loan",
+    "telephone": "+91 8968839609",
+    "priceRange": "$",
+    "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "SCO 436, Jubilee Walk, Sector 70",
+        "addressLocality": "Mohali, Punjab",
+        "postalCode": "160071",
+        "addressCountry": "IN"
+    },
+    "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 30.6917912,
+        "longitude": 76.7094456
+    },
+    "sameAs": [
+        "https://www.facebook.com/profile.php?id=61565279232660&mibextid=ZbWKwL",
+        "https://x.com/EpiCredofficial",
+        "https://www.instagram.com/epicred.in?igsh=MTBqNmptejBoeGY4cA==",
+        "https://youtube.com/@epicred.official?si=cIZKbPW9n8dJFRil",
+        "https://www.linkedin.com/company/epicred/"
+    ]
+};
+
 export default function page() {
     return (
         <div>
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                    __html: JSON.stringify(locationSchema)
+                }}
+            />
             <Chandigarh />
         </div>
     )

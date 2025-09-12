@@ -117,7 +117,7 @@ export const navContent = [
                     // { "name": "Bank Of Baroda Education Loan", "icon": "/vectors/trending-icon.svg" },
                     { "name": "Prodigy Finance Education Loan", "icon": "/vectors/trending-icon.svg", "href": "/education-loan/prodigy-finance-education-loan" },
                     { "name": "IDFC Bank Education Loan", "icon": "/vectors/trending-icon.svg", "href": "/education-loan/idfc-bank-education-loan" },
-                    // { "name": "Union Bank Of India Education Loan", "icon": "/vectors/trending-icon.svg" },
+                    { "name": "Union Bank Of India Education Loan", "icon": "/vectors/trending-icon.svg","href": "/education-loan/union-bank-education-loan" },
                     { "name": "Leap Finance Education Loan", "icon": "/vectors/trending-icon.svg", "href": "/education-loan/leap-finance-education-loan" },
                     { "name": "Bank of Baroda Education Loan", "icon": "/vectors/trending-icon.svg", "href": "/education-loan/bank-of-baroda-education-loan" }
                 ]

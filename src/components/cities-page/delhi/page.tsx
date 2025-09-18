@@ -71,6 +71,7 @@ const Page = () => {
                             'Personalized Loan Counselling, Free of Cost',
                             'Get Expert Help from Start to Disbursement',
                         ]}
+                        rightImageAlt={`Top Delhi places - India Gate, Humayun's Tomb, Red For, and Safdarjung Tomb `}
                         button1Text="Check Real Cost of Living"
                         button2Text="Finance Your Study Abroad"
                         rightImageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/v1757666353/delhi-desc_ekcqbv.png"

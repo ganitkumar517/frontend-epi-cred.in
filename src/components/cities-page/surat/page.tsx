@@ -64,6 +64,7 @@ const Page = () => {
                         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
                     />
                     <CitiesBanner
+                        rightImageAlt='Top Surat Places like Dutch Garden and Cemetery, Surat Castle, River Tapi, and Modern Surat '
                         title="Education Loan in Surat"
                         desc='Cover tuition, living, and travel costs with the right loan'
                         listItems={[

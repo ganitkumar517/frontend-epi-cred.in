@@ -532,6 +532,8 @@ const ViewBlog = () => {
                                                                 top: elementPosition - offset,
                                                                 behavior: 'smooth',
                                                             });
+                                                            window.location.href = `#${selectedId}`
+                                                            // history.pushState(null, '', `#${selectedId}`)
                                                         }
                                                     }, 0);
                                                 }}

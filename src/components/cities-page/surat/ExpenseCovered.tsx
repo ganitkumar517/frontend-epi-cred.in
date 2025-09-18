@@ -32,7 +32,7 @@ const ExpenseCovered = () => {
                 </div>
             </div>
             <p className='text-justify  md:text-sm text-xs  font-light'>All the NBFCs and banks add these to the loan. This implies that you can completely focus on settling into your new college, going to classes, and shaping your future without needing to worry about being responsible for daily expenses every single time.</p>
-            <CTAButton description=' Want to know your monthly EMI before applying? Use our free calculator and plan better ' buttonText='Check My EMI ' onClick={() => window.location.href = "#form"} />
+            <CTAButton description=' Want to know your monthly EMI before applying? Use our free calculator and plan better ' buttonText='Check My EMI ' onClick={() => window.location.href = "/education-loan-emi-calculator"} />
         </div>
     )
 }

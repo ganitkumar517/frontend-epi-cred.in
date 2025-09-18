@@ -32,7 +32,7 @@ const ExpenseCovered = () => {
                 </div>
             </div>
             <p className='text-justify  md:text-sm text-xs  font-light'>So basically, most of your major study-related costs can be handled through the loan. </p>
-            <CTAButton description=' Want to know your monthly EMI before applying? Use our free calculator and plan better ' buttonText='Check My EMI ' onClick={() => window.location.href = "#form"} />
+            <CTAButton description=' Want to know your monthly EMI before applying? Use our free calculator and plan better ' buttonText='Check My EMI ' onClick={() => window.location.href = "/education-loan-emi-calculator"} />
         </div>
     )
 }

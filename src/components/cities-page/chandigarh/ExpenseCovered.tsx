@@ -32,7 +32,7 @@ const ExpenseCovered = () => {
                 </div>
             </div>
             <p className='text-justify  md:text-sm text-xs  font-light'>Most of these costs are taken care of by the bank or NBFC. So, you can focus on getting into the right college, instead of worrying about the money.</p>
-            <CTAButton description=' Want to know your monthly EMI before applying? Use our free calculator and plan better ' buttonText='Check My EMI ' onClick={() => window.location.href = "#form"} />
+            <CTAButton description=' Want to know your monthly EMI before applying? Use our free calculator and plan better ' buttonText='Check My EMI ' onClick={() => window.location.href = "/education-loan-emi-calculator"} />
         </div>
     )
 }

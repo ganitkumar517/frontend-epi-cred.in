@@ -59,28 +59,6 @@ const CounsellingDialog = ({
     const [otpTimerStart, setOtpTimerStart] = useState(false)
     const [unverifiedContactForm] = useUnverifiedContactFormMutation();
 
-    useEffect(() => {
-        const searchParams = new URLSearchParams(window.location.search);
-
-        if (open) {
-            searchParams.set("contact", "true");
-        } else {
-            searchParams.delete("contact");
-        }
-        const path = window.location.pathname.endsWith("/") && window.location.pathname !== "/"
-            ? window.location.pathname.slice(0, -1)
-            : window.location.pathname;
-
-        const newUrl = path + (searchParams.toString() ? `?${searchParams.toString()}` : "");
-
-        router.replace(newUrl, { scroll: false });
-
-    }, [open]);
-
-
-    useEffect(() => {
-        setOpen(isShow || false);
-    }, [isShow]);
 
     useEffect(() => {
         let timer: NodeJS.Timeout;
@@ -274,7 +252,7 @@ const CounsellingDialog = ({
         sendOtp(phoneNumber)
     }
     return (
-        <Dialog open={open} onClose={() => handleClose(false)} fullWidth maxWidth={!mobileVerified ? "lg" : "lg"} sx={{
+        <Dialog open={isShow} onClose={() => handleClose(false)} fullWidth maxWidth={!mobileVerified ? "lg" : "lg"} sx={{
             '& .MuiDialog-paper': {
                 border: '1px solid #4479CE',
                 borderRadius: '12px',

@@ -71,6 +71,7 @@ const Page = () => {
                             'Personalized Loan Counselling, Free of Cost',
                             'Get Expert Help from Start to Disbursement',
                         ]}
+                        backgroundAlt='Iconic Image of chennai'
                         rightImageAlt='Top Chennai places - Chennai Central railway station, Madras High Court, temple gopuram, and Ripon Building '
                         button1Text="Check Real Cost of Living"
                         button2Text="Finance Your Study Abroad"
@@ -95,7 +96,7 @@ const Page = () => {
                             highlightedText="Chennai Prefer Education Loans?"
                             description="Bengaluru has students everywhere. From Indiranagar to Jayanagar, Whitefield to Yelahanka, the whole city is full of students chasing big dreams. While cracking exams or getting an admission offer is a big win, funding your studies is a whole different challenge. Courses in good colleges, like Christ University, RVCE, Jain University, do not come cheap. Additionally, things like laptops, books, rent, and even basic groceries make it look a bit scary. That is why many students here take education loans. You get the freedom to pick the course and college that fits your goals, not your wallet. Once the loan is approved, your parents don’t need to stretch themselves thin. You can study with peace of mind."
                             imageSrc="/cities/chennai-city.png"
-                            imageAlt="chennai students"
+                            imageAlt="University of chennai"
                         />
                         <BestBanks />
                         <BestStudyAbroad />

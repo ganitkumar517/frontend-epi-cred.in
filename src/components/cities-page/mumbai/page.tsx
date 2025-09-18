@@ -71,6 +71,7 @@ const Page = () => {
                             'Personalized Loan Counselling, Free of Cost',
                             'Get Expert Help from Start to Disbursement',
                         ]}
+                        backgroundAlt='Iconic Image of mumbai'
                         rightImageAlt='Mumbai’s Top places live Gateway of India, Taj Mahal Palace Hotel, Chhatrapati Shivaji Maharaj Terminus (CSMT), and BMC Building'
                         button1Text="Check Real Cost of Living"
                         button2Text="Finance Your Study Abroad"
@@ -95,7 +96,7 @@ const Page = () => {
                             highlightedText="Mumbai Prefer Education Loans?"
                             description="From students in areas like Dadar, Andheri, Borivali, to Navi Mumbai or Thane, many aim for top-tier universities either in India or abroad. But education today is expensive. Tuition fees, living costs, and travel expenses add up to a large amount. Most families struggle to manage this on their own. That’s why more and more students are turning to education loans. These loans allow students to chase their academic goals without putting financial pressure on their parents. With proper funding in place, they can focus completely on their studies and future plans. Plus, with the rising number of students getting into top global universities each year, taking an education loan has become a smart and common choice among Mumbai students."
                             imageSrc="/cities/mumbai-city.png"
-                            imageAlt="mumbai students"
+                            imageAlt="University of mumbai"
                         />
                         <BestBanks />
                         <BestStudyAbroad />

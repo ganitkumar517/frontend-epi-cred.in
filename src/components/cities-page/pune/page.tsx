@@ -71,6 +71,7 @@ const Page = () => {
                             'Personalized Loan Counselling, Free of Cost',
                             'Get Expert Help from Start to Disbursement',
                         ]}
+                        backgroundAlt='Iconic Image of pune'
                         rightImageAlt='Top Pune places like Mahatma Phule Mandai, Green Mountains, and Sinhagad Fort'
                         button1Text="Check Real Cost of Living"
                         button2Text="Finance Your Study Abroad"
@@ -95,7 +96,7 @@ const Page = () => {
                             highlightedText="Pune Prefer Education Loans?"
                             description="Most students from areas like Kothrud, Hinjewadi, or Hadapsar have one goal, and that is to study in a good college and build a successful career. But getting a top-quality education is not always cheap. Several expenses like tuition fees, daily expenses like books, laptops, coaching, and rent become too much. This is the reason students go with education loans. These loans help students choose their desired course at their desired college. The cost barrier gets mitigated here, and as these education loans cover more than tuition fees, you do not need to be dependent on your parents. This way, students focus more on their studies instead of worrying about finances."
                             imageSrc="/cities/pune-city.png"
-                            imageAlt="pune students"
+                            imageAlt="University of pune"
                         />
                         <BestBanks />
                         <BestStudyAbroad />

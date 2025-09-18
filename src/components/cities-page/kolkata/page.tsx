@@ -71,6 +71,7 @@ const Page = () => {
                             'Personalized Loan Counselling, Free of Cost',
                             'Get Expert Help from Start to Disbursement',
                         ]}
+                        backgroundAlt='Iconic Image of kolkata'
                         rightImageAlt='Kolkata’s top places Victoria Memorial, Howrah Bridge, and Lake Town Clock Tower'
                         button1Text="Check Real Cost of Living"
                         button2Text="Finance Your Study Abroad"
@@ -95,7 +96,7 @@ const Page = () => {
                             highlightedText="Kolkata Prefer Education Loans?"
                             description="If you are from areas like Salt Lake, Gariahat, Behala, or Rajarhat, you have probably seen your seniors or classmates apply for loans to fund their studies. It is a common thing now, and for good reason. Quality education is not cheap these days. Add in coaching fees, project expenses, exam forms, and living costs, and you will see how fast everything piles up. An education loan helps you cut through all that worry. It covers more than just your tuition. You get support for travel, books, and even a laptop. You are no longer dependent on your family for every single rupee. The best part is that you can pick the course and college you want, not just the one that fits your budget."
                             imageSrc="/cities/kolkata-city.png"
-                            imageAlt="kolkata students"
+                            imageAlt="University of kolkata"
                         />
                         <BestBanks />
                         <BestStudyAbroad />

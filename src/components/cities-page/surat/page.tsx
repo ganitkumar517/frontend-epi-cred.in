@@ -72,6 +72,7 @@ const Page = () => {
                             'Personalized Loan Counselling, Free of Cost',
                             'Get Expert Help from Start to Disbursement',
                         ]}
+                        backgroundAlt='Iconic Image of surat'
                         button1Text="Check Real Cost of Living"
                         button2Text="Finance Your Study Abroad"
                         rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
@@ -95,7 +96,7 @@ const Page = () => {
                             highlightedText="Surat Prefer Education Loans?"
                             description="If you are from areas like Vesu, Adajan, Piplod, or close to SVNIT, you have probably seen plenty of students like yourself considering or already taking education loans. It is not just a trend these days. It is rather a smart financial move. Education loans cover almost every part of your study journey. If you need to pay college fees, buy a new laptop, or even book flight tickets to the UK or Canada, your loan can take care of that. The most relaxing part is that you won’t need to ask your parents to sell gold or property. With the right loan, you can take full control of your education plans without any compromises. "
                             imageSrc="/cities/surat-city.png"
-                            imageAlt="surat students"
+                            imageAlt="University of surat"
                         />
                         <BestBanks />
                         <BestStudyAbroad />

@@ -71,6 +71,7 @@ const Page = () => {
                             'Personalized Loan Counselling, Free of Cost',
                             'Get Expert Help from Start to Disbursement',
                         ]}
+                        backgroundAlt='Iconic Image of faridabad'
                         button1Text="Check Real Cost of Living"
                         button2Text="Finance Your Study Abroad"
                         rightImageSrc="/cities/faridabad.png"
@@ -93,7 +94,7 @@ const Page = () => {
                             highlightedText="Faridabad Prefer Education Loans?"
                             description="If you are from sectors like 15, 17, 21C, Greenfield Colony, or near the YMCA University, you have probably seen a lot of students around you applying for education loans. It is not because they do not have options. It is because they want to be financially smart. Education loans these days are not limited to tuition rather, they also cover expenses like laptops, coaching classes, visa fees, exam fees, and even your living costs abroad. Many students in Faridabad prefer loans because they want to support their goals independently. You do not have to feel guilty about asking your parents for huge amounts or forcing them to break their savings. With banks and NBFCs giving 100% funding and flexible repayment options, taking a loan has become one of the most practical and empowering choices for students here."
                             imageSrc="/cities/faridabad-city.png"
-                            imageAlt="faridabad students"
+                            imageAlt="University of faridabad"
                         />
                         <BestBanks />
                         <BestStudyAbroad />

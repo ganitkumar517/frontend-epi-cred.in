@@ -71,6 +71,7 @@ const Page = () => {
                             'Personalized Loan Counselling, Free of Cost',
                             'Get Expert Help from Start to Disbursement',
                         ]}
+                        backgroundAlt='Iconic Image of chandigarh'
                         rightImageAlt='Top Chandigarh places - Statue of Maharaja Ranjit Singh, Open Hand Monument, and Building with prominent architecture '
                         button1Text="Check Real Cost of Living"
                         button2Text="Finance Your Study Abroad"
@@ -95,7 +96,7 @@ const Page = () => {
                             highlightedText="Chandigarh Prefer Education Loans?"
                             description="These days, even courses in India like B.Tech, MBBS, law, or MBA can cost anywhere from INR 5 lakhs to INR 25 lakhs or more. If you want to study abroad, it will easily cost you INR 30–50 lakhs depending on your university and country. Now add other costs like hostel or PG rent, food, travel, coaching, a decent phone or laptop, visa fees, and medical insurance. You get the idea. With all this, relying completely on family income or savings can be a huge stretch. This is why more and more students like you in Ahmedabad are turning to education loans."
                             imageSrc="/cities/chand-city.png"
-                            imageAlt="chandigarh students"
+                            imageAlt="University of chandigarh"
                         />
                         <BestBanks />
                         <BestStudyAbroad />

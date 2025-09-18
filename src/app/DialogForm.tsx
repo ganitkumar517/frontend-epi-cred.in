@@ -19,7 +19,6 @@ export default function DialogForm({ children }: { children: any }) {
         setDialogOpen(true);
     };
 
-    const isContactQueryPresent = searchParams.get("contact") === "true";
 
     // Check hash in Next.js (client-side only)
     useEffect(() => {
@@ -57,14 +56,14 @@ export default function DialogForm({ children }: { children: any }) {
 
         const isExcludedRoute = excludedRoutes.some(route => pathName.includes(route));
 
-        if (!leadFormExist && !isExcludedRoute && !isContactQueryPresent && !showOneTime && !hasFormHash) {
+        if (!leadFormExist && !isExcludedRoute && !showOneTime && !hasFormHash) {
             const timer = setTimeout(() => {
                 handleButtonClicked();
             }, 20000);
 
             return () => clearTimeout(timer);
         }
-    }, [isContactQueryPresent, pathName, hasFormHash, showOneTime]);
+    }, [pathName, hasFormHash, showOneTime]);
     return (
         <>
             {children}

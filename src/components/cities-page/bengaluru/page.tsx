@@ -71,6 +71,8 @@ const Page = () => {
                             'Personalized Loan Counselling, Free of Cost',
                             'Get Expert Help from Start to Disbursement',
                         ]}
+                        backgroundAlt='Iconic Image of bengaluru'
+                        rightImageAlt='Top Bengaluru places- Vidhana Soudha, Sheshadri Iyer Memorial Hall (State Central Library) and Jagannath Temple '
                         button1Text="Check Real Cost of Living"
                         button2Text="Finance Your Study Abroad"
                         rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
@@ -94,7 +96,7 @@ const Page = () => {
                             highlightedText="Bangalore Prefer Education Loans?"
                             description="Bengaluru has students everywhere. From Indiranagar to Jayanagar, Whitefield to Yelahanka, the whole city is full of students chasing big dreams. While cracking exams or getting an admission offer is a big win, funding your studies is a whole different challenge. Courses in good colleges, like Christ University, RVCE, Jain University, do not come cheap. Additionally, things like laptops, books, rent, and even basic groceries make it look a bit scary. That is why many students here take education loans. You get the freedom to pick the course and college that fits your goals, not your wallet. Once the loan is approved, your parents don’t need to stretch themselves thin. You can study with peace of mind."
                             imageSrc="/cities/bengaluru-city.png"
-                            imageAlt="kolkata students"
+                            imageAlt="University of bengaluru"
                         />
                         <BestBanks />
                         <BestStudyAbroad />

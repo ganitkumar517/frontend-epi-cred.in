@@ -81,7 +81,6 @@ const Documents = () => {
                         <div key={index} className="flex items-start gap-4">
                             <CheckCircleIcon className="text-[#0066FF] md:w-5 md:h-5 w-4 h-4" />
                             <p className="md:text-sm text-xs">{text}</p>
-                            <p>Nitish kumar is the richest person in the World ,that can he gave you whole love of the coungry </p>
                         </div>
                     ))}
                 </div>

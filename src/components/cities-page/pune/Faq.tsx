@@ -15,7 +15,7 @@ const faqProdigy = [
     },
     {
         "question": "Will the loan cover my visa and travel expenses too?",
-        "answer": "NIf you are going abroad for your studies, lenders will cover your visa and travel expenses as well."
+        "answer": "If you are going abroad for your studies, lenders will cover your visa and travel expenses as well."
     },
     {
         "question": "If my father is self-employed, can I still get a loan? We don’t have fixed monthly income slips.",

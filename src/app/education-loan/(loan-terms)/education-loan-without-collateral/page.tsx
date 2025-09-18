@@ -20,7 +20,7 @@ export const metadata: Metadata = {
         ],
     },
     alternates: {
-        canonical: "https://epicred.in/education-loan/study-loan-without-collateral",
+        canonical: "https://epicred.in/education-loan/education-loan-without-collateral",
     },
 };
 const faqSchemaData = {
@@ -138,9 +138,41 @@ Health and travel insurance`
         },
     ]
 }
+
+
+const breadcrumbSchemaData = {
+    "@context": "https://schema.org/",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Epicred - Fund your Education Dream",
+            "item": "https://epicred.in/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Education Loans – Secure the Best Study Loan for India and Abroad",
+            "item": "https://epicred.in/education-loan"
+        },
+        {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Education Loan without Collateral"
+        }
+    ]
+};
+
 const page = () => {
     return (
         <div>
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                    __html: JSON.stringify(breadcrumbSchemaData),
+                }}
+            />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{

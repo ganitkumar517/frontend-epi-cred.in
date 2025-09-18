@@ -71,6 +71,8 @@ const Page = () => {
                             'Personalized Loan Counselling, Free of Cost',
                             'Get Expert Help from Start to Disbursement',
                         ]}
+                        backgroundAlt='Iconic Image of patna'
+                        rightImageAlt='Top Patna places like Takht Sri Patna Sahib, Buddha Smriti Park, Gyan Bhawan and bridge over the Ganges River '
                         button1Text="Check Real Cost of Living"
                         button2Text="Finance Your Study Abroad"
                         rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
@@ -93,7 +95,7 @@ const Page = () => {
                             highlightedText="Patna Prefer Education Loans?"
                             description="There are students all over Patna, from Boring Road to Kankarbagh to Rajendra Nagar, and most of them are trying to get into good colleges. But once you get the admit letter, the next big worry is: how will you pay for everything? See, colleges like Patna University, NIT Patna, or even outstation ones, all come with a heavy price tag. Add to that your laptop, rent, coaching, books, and it can start to look like a large sum. That is why students from Patna are going for education loans these days. It is simple, you get the money you need, and your parents do not have to empty their savings or take extra stress."
                             imageSrc="/cities/patna-city.png"
-                            imageAlt="patna students"
+                            imageAlt="University of patna"
                         />
                         <BestBanks />
                         <BestStudyAbroad />

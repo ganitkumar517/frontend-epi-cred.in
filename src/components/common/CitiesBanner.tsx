@@ -19,6 +19,7 @@ interface CitiesBannerProps {
     rightImageClassName?: string;
     showStudentLoan?: boolean;
     backgroundImageSrc?: string;
+    backgroundAlt?: string;
 }
 
 const CitiesBanner: React.FC<CitiesBannerProps> = ({
@@ -30,7 +31,8 @@ const CitiesBanner: React.FC<CitiesBannerProps> = ({
     onButton1Click,
     onButton2Click,
     showStudentLoan = false,
-    backgroundImageSrc
+    backgroundImageSrc,
+    backgroundAlt
 }) => {
 
     const router = useRouter();
@@ -42,7 +44,7 @@ const CitiesBanner: React.FC<CitiesBannerProps> = ({
                 <div className="w-full h-full absolute left-0 right-0 top-0 z-10">
                     <Image
                         src={backgroundImageSrc}
-                        alt="background"
+                        alt={backgroundAlt || ""}
                         fill
                         className="object-cover opacity-20"
                     />

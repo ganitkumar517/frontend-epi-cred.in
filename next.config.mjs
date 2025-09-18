@@ -536,7 +536,12 @@ const nextConfig = {
       },
       {
         source: "/bank/icici-bank-study-abroad-loan",
-        destination: "/education-loan/icici-bank-study-abroad-loan",
+        destination: "/education-loan/icici-bank-study-loan",
+        permanent: true
+      },
+      {
+        source: "/education-loan/icici-bank-study-abroad-loan",
+        destination: "/education-loan/icici-bank-study-loan",
         permanent: true
       },
       {

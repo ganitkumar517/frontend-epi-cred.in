@@ -32,7 +32,7 @@ const ExpenseCovered = () => {
                     </div>
                 </div>
             </div>
-            <CTAButton description=' Want to know your monthly EMI before applying? Use our free calculator and plan better ' buttonText='Check My EMI ' onClick={() => window.location.href = "#form"} />
+            <CTAButton description=' Want to know your monthly EMI before applying? Use our free calculator and plan better ' buttonText='Check My EMI ' onClick={() => window.location.href = "/education-loan-emi-calculator"} />
         </div>
     )
 }

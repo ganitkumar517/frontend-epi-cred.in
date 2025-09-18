@@ -71,6 +71,8 @@ const Page = () => {
                             'Personalized Loan Counselling, Free of Cost',
                             'Get Expert Help from Start to Disbursement',
                         ]}
+                        backgroundAlt='Iconic Image of lucknow'
+                        rightImageAlt='Top Lucknow places like Bara Imambara, Chota Imambara, and Rumi Darwaza'
                         button1Text="Check Real Cost of Living"
                         button2Text="Finance Your Study Abroad"
                         rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
@@ -95,7 +97,7 @@ const Page = () => {
                             description="If you live in areas like Gomti Nagar, Hazratganj, Aliganj, or Indira Nagar, you have probably heard people around you talk about education loans. It is very common now. Your classmates, your seniors, maybe even your cousins have taken one. The reason is simple: good education comes with a cost, whether you stay in India or go abroad. Even if you are planning to study in Lucknow itself, at places like IIM Lucknow or Amity or BBAU, you will still have expenses.  
 You need money for college fees, books, transport, hostel, and more. Add in coaching fees or application charges, and it is no longer a small amount. An education loan helps cover these things, not just the tuition fee. Some loans also include money for travel, food, and even gadgets like a laptop, which is very useful for students today. The best part is that you do not need to limit yourself."
                             imageSrc="/cities/lucknow-city.png"
-                            imageAlt="chandigarh students"
+                            imageAlt="University of lucknow"
                         />
                         <BestBanks />
                         <BestStudyAbroad />

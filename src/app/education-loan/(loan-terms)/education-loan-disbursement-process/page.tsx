@@ -144,9 +144,39 @@ Prodigy	USD 500`
     ]
 }
 
+const breadcrumbSchemaData = {
+    "@context": "https://schema.org/",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Epicred - Fund your Education Dream",
+            "item": "https://epicred.in/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Education Loans – Secure the Best Study Loan for India and Abroad",
+            "item": "https://epicred.in/education-loan"
+        },
+        {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Education Loan Disbursement Process"
+        }
+    ]
+};
+
 const page = () => {
     return (
         <div>
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                    __html: JSON.stringify(breadcrumbSchemaData),
+                }}
+            />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{

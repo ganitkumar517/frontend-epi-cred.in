@@ -32,7 +32,7 @@ const ExpenseCovered = () => {
                 </div>
             </div>
             <p className='text-justify  md:text-sm text-xs  font-light'>So once your loan is approved, most of the big stuff is sorted. You won’t have to worry every time you get a fee reminder or need to buy something for college.</p>
-            <CTAButton description=' Want to know your monthly EMI before applying? Use our free calculator and plan better ' buttonText='Check My EMI ' onClick={() => window.location.href = "#form"} />
+            <CTAButton description=' Want to know your monthly EMI before applying? Use our free calculator and plan better ' buttonText='Check My EMI ' onClick={() => window.location.href = "/education-loan-emi-calculator"} />
         </div>
     )
 }

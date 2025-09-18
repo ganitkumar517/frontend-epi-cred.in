@@ -71,6 +71,8 @@ const Page = () => {
                             'Personalized Loan Counselling, Free of Cost',
                             'Get Expert Help from Start to Disbursement',
                         ]}
+                        backgroundAlt='Iconic Image of delhi'
+                        rightImageAlt={`Top Delhi places - India Gate, Humayun's Tomb, Red For, and Safdarjung Tomb `}
                         button1Text="Check Real Cost of Living"
                         button2Text="Finance Your Study Abroad"
                         rightImageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/v1757666353/delhi-desc_ekcqbv.png"
@@ -93,7 +95,7 @@ const Page = () => {
                             highlightedText="Delhi Prefer Education Loans?"
                             description="A huge number of students in Delhi, whether from central areas or outer regions like Mundka, Saket, or Malviya Nagar target top universities in India or abroad. Many of these universities have a high fee, and with that, other expenses also play a big role. All these expenses make a huge sum that most of the students are not able to afford. This is the reason that they are looking for education loans. These loans help them study at their desired university so that they can reach their long-term goals. When students have sufficient funds, they focus more on studies as they do not put pressure on the family's finances."
                             imageSrc="/cities/delhi-city.png"
-                            imageAlt="Delhi students"
+                            imageAlt="University of delhi"
                         />
                         <BestBanks />
                         <BestStudyAbroad />

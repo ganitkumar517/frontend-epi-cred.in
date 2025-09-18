@@ -71,6 +71,8 @@ const Page = () => {
                             'Personalized Loan Counselling, Free of Cost',
                             'Get Expert Help from Start to Disbursement',
                         ]}
+                        backgroundAlt='Iconic Image of nagpur'
+                        rightImageAlt='Top place of Nagpur is Ambazari Lake, Ram Jhula , Nagpur Metro and Urban landscape with elevated structure '
                         button1Text="Check Real Cost of Living"
                         button2Text="Finance Your Study Abroad"
                         rightImageClassName="xl:w-[600px] xl:h-[400px] lg:w-[500px] w-[370px] lg:h-full h-[300px] hidden md:block"
@@ -95,7 +97,7 @@ const Page = () => {
                             description="You might be from places like Dharampeth, Ramdaspeth, Civil Lines, or even Wardha Road but no matter where you are from, if you are planning to study at top universities, you already know how costly things are. Colleges ask for lakhs in tuition fees, hostels cost a large sum, and if you are planning to study abroad, then add travel and currency expenses too. 
 Most families can not manage such large amounts easily. That is why many students like you are choosing education loans. These loans take care of your financial load so that you can focus on your studies, not money problems. And once you start earning, you repay it in easy EMIs. The best part is that education loans today are super flexible. You can get a loan with or without collateral, depending on your profile and the course you are applying to."
                             imageSrc="/cities/patna-city.png"
-                            imageAlt="nagpur students"
+                            imageAlt="University of nagpur"
                         />
                         <BestBanks />
                         <BestStudyAbroad />

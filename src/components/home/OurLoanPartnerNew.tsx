@@ -70,7 +70,7 @@ const loanPartners = [
         buttonColor: "bg-[#B84D27] hover:bg-[#A13F1A]", // ICICI orange
         bgColor: "bg-[#FFF3E0]", // ICICI light orange
         headingTextColor: "text-[#B84D27]",
-        link: '/education-loan/icici-bank-study-abroad-loan'
+        link: '/education-loan/icici-bank-study-loan'
 
     },
     {

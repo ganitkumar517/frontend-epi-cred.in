@@ -20,7 +20,7 @@ export const metadata: Metadata = {
         ],
     },
     alternates: {
-        canonical: "https://epicred.in/education-loan/study-loan-without-collateral",
+        canonical: "https://epicred.in/education-loan/education-loan-without-collateral",
     },
 };
 const faqSchemaData = {

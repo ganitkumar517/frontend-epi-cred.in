@@ -113,11 +113,11 @@ export const navContent = [
                     { "name": "HDFC Credila Education Loan", "icon": "/vectors/trending-icon.svg", "href": "/education-loan/hdfc-credila-education-loan" },
                     // { "name": "Axis Bank Education Loan", "icon": "/vectors/trending-icon.svg" },
                     { "name": "Auxilo Education Loan", "icon": "/vectors/trending-icon.svg", "href": "/education-loan/auxilo-education-loan" },
-                    { "name": "ICICI Bank Education Loan", "icon": "/vectors/trending-icon.svg", "href": "/education-loan/icici-bank-study-abroad-loan" },
+                    { "name": "ICICI Bank Education Loan", "icon": "/vectors/trending-icon.svg", "href": "/education-loan/icici-bank-study-loan" },
                     // { "name": "Bank Of Baroda Education Loan", "icon": "/vectors/trending-icon.svg" },
                     { "name": "Prodigy Finance Education Loan", "icon": "/vectors/trending-icon.svg", "href": "/education-loan/prodigy-finance-education-loan" },
                     { "name": "IDFC Bank Education Loan", "icon": "/vectors/trending-icon.svg", "href": "/education-loan/idfc-bank-education-loan" },
-                    { "name": "Union Bank Of India Education Loan", "icon": "/vectors/trending-icon.svg","href": "/education-loan/union-bank-education-loan" },
+                    { "name": "Union Bank Of India Education Loan", "icon": "/vectors/trending-icon.svg", "href": "/education-loan/union-bank-education-loan" },
                     { "name": "Leap Finance Education Loan", "icon": "/vectors/trending-icon.svg", "href": "/education-loan/leap-finance-education-loan" },
                     { "name": "Bank of Baroda Education Loan", "icon": "/vectors/trending-icon.svg", "href": "/education-loan/bank-of-baroda-education-loan" }
                 ]

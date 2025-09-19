@@ -74,7 +74,7 @@ const Page = () => {
                         backgroundAlt='Iconic Image of faridabad'
                         button1Text="Check Real Cost of Living"
                         button2Text="Finance Your Study Abroad"
-                        rightImageSrc="/cities/faridabad.png"
+                        rightImageSrc="https://res.cloudinary.com/dydvnnl6r/image/upload/v1758268862/faridabad_itixys.webp"
                         onButton1Click={() => router.push('/education-loan-eligibility-checker')}
                         onButton2Click={() => window.location.href = "#form"}
                         showStudentLoan={true}

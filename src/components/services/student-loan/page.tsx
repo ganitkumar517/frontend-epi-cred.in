@@ -23,6 +23,7 @@ import Nav from '@/components/common/Nav';
 import FaqPage from './Faq';
 import ApplyEducationLoan from './ApplyEducationLoan';
 import CounsellingForm from '@/components/common/forms/counselling/CounsellingForm';
+import Cities from './Cities';
 
 const page = () => {
   const router = useRouter();
@@ -152,7 +153,7 @@ const page = () => {
           <TypeProvider />
           <BankLenders />
           <ComparisonBanks />
-
+          <Cities />
           <DocumentLoan />
           <OurServices />
           <BestEducationLoan />

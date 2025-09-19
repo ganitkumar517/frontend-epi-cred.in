@@ -351,10 +351,10 @@ const ViewBlog = () => {
                                         <DescriptionIcon fontSize='small' className='text-secondary-50' />
                                         <span className='cursor-default'>Written by: </span ><span className='hover:underline text-[#6941C6]' onClick={() => router.push(`/writer-page/${blog?.overviewWriter?.slug}`)}>{blog?.overviewWriter?.name?.split(' ')[0]}</span>
                                     </div>
-                                    <div className='text-[#41DD3E] flex items-center gap-1'>
+                                    {/* <div className='text-[#41DD3E] flex items-center gap-1'>
                                         <VisibilityIcon fontSize='small' className='text-secondary-50' />
                                         {blog?.views + "+ reads"}
-                                    </div>
+                                    </div> */}
                                 </div>
                                 <div className='my-12'>
                                     <Image alt={blog?.thumbnailAlt || 'BLog Thumbnail'} src={blog?.thumbnail_url || "https://res.cloudinary.com/dydvnnl6r/image/upload/v1727241978/Blog/ohbndroceggjmofgmlzy.png"} width={800} height={500} className='object-cover w-full' priority layout="responsive" />

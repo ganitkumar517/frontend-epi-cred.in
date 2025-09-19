@@ -745,9 +745,18 @@ const ViewBlog = () => {
                                                 <span className="font-bold">Recent  <span className='text-gradient'>Blogs</span></span>
                                             </div>
                                             <div className="flex flex-col gap-4 px-4 py-6 text-xs">
-                                                {fetchedBlog?.data?.slice(0, 5).map((tool: any, index: number) => (
-                                                    <a href={`/blog/${tool?.slug_url}`} key={index}>{tool?.title}</a>
-                                                ))}
+                                                {[...(fetchedBlog?.data || [])]
+                                                    .filter((tool: any) => tool?.slug_url !== blogId)
+                                                    .sort(
+                                                        (a: any, b: any) =>
+                                                            new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
+                                                    )
+                                                    .slice(0, 5)
+                                                    .map((tool: any, index: number) => (
+                                                        <a href={`/blog/${tool?.slug_url}`} key={index}>
+                                                            {tool?.title}
+                                                        </a>
+                                                    ))}
                                             </div>
                                         </div>
                                         <div className="border bg-white rounded-lg">
@@ -889,9 +898,18 @@ const ViewBlog = () => {
                                         <span className="font-bold">Recent  <span className='text-gradient'>Blogs</span></span>
                                     </div>
                                     <div className="flex flex-col gap-4 px-4 py-6 text-xs">
-                                        {fetchedBlog?.data?.slice(0, 5).map((tool: any, index: number) => (
-                                            <a href={`/blog/${tool?.slug_url}`} key={index}>{tool?.title}</a>
-                                        ))}
+                                        {[...(fetchedBlog?.data || [])]
+                                            .filter((tool: any) => tool?.slug_url !== blogId)
+                                            .sort(
+                                                (a: any, b: any) =>
+                                                    new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
+                                            )
+                                            .slice(0, 5)
+                                            .map((tool: any, index: number) => (
+                                                <a href={`/blog/${tool?.slug_url}`} key={index}>
+                                                    {tool?.title}
+                                                </a>
+                                            ))}
                                     </div>
                                 </div>
                                 <div className="border bg-white rounded-lg mt-3">

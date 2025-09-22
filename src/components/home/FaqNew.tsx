@@ -121,7 +121,7 @@ export default function FaqNew({ topic }: { topic: string }) {
                         })}
                     </div>
                     <div className='flex flex-col justify-center items-center lg:w-1/2 '>
-                        <Image src='https://res.cloudinary.com/dydvnnl6r/image/upload/v1757329718/faq_exggcs.gif' alt="faq-gif" width={500} height={512} />
+                        <Image src='https://res.cloudinary.com/dydvnnl6r/image/upload/v1758536463/faq_q0afog.gif' alt="faq-gif" width={500} height={512} />
                         <p className='text-gradient text-base lg:text-xl '>Still have doubts?</p>
                         <p className='text-sm  max-w-[400px] text-center'>Scan this QR to reach us to WhatsApp and get answers to all your queries.</p>
                     </div>

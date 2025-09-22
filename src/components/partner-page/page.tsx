@@ -7,14 +7,14 @@ import CompareGlance from './CompareGlance'
 import CoachingPrograms from './CoachingPrograms'
 import WhyPartner from './WhyPartner'
 import Banner from './Banner'
-import Nav from '../common/Nav'
+import Nav from './NavBar'
 import PartnerWorks from './PartnerWorks'
 import PartnerSuccessStory from './PartnerSuccessStory'
 
 export default function page() {
     return (
         <div>
-            <Nav partnerPage={true}>
+            <Nav>
                 <Banner />
                 <WhyPartner />
                 <PartnerWorks />

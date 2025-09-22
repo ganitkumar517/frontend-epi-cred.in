@@ -80,9 +80,9 @@ export default function FaqNew({ topic }: { topic: string }) {
                                     key={index}
                                     disableGutters
                                     elevation={0}
-                                    expanded={!isCollapsed} // reverse: default open
+                                    expanded={!isCollapsed}
                                     onChange={() => handleToggle(index)}
-                                    className="px-4 py-[4px] border border-secondary-50 bg-[#1D3357] w-full !rounded-3xl"
+                                    className="px-4 py-[4px] border border-secondary-50 !bg-[#1D3357] w-full !rounded-3xl"
                                 >
                                     <AccordionSummary
                                         aria-controls={`panel${index}-content`}

@@ -14,7 +14,7 @@ import PartnerSuccessStory from './PartnerSuccessStory'
 export default function page() {
     return (
         <div>
-            <Nav>
+            <Nav partnerPage={true}>
                 <Banner />
                 <WhyPartner />
                 <PartnerWorks />

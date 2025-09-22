@@ -111,7 +111,7 @@ export default function RootLayout({
                 <WhatsAppIcon style={{ fontSize: "36px" }} />
               </div>
             </button>
-            {(pathName !== "/best-education-loans-with-rewards" && pathName !== "/abroad-study-loan" && pathName !== "/partnership-with-us") && (
+            {(pathName !== "/best-education-loans-with-rewards" && pathName !== "/abroad-study-loan" && pathName !== "/skill-loans") && (
               <button
                 onClick={() => window.location.href = "/best-education-loans-with-rewards"}
                 className="fixed bottom-20 w-[50px] h-[50px] right-4 transition-transform duration-500 ease-in-out transform hover:rotate-180"

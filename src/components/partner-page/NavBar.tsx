@@ -7,13 +7,12 @@ import Typography from '@mui/material/Typography';
 import Fade from '@mui/material/Fade';
 import Paper from '@mui/material/Paper';
 import { Popper } from '@mui/material';
-import SwipeableDrawer from '@mui/material/SwipeableDrawer';
-const HamburgerIcon = "https://res.cloudinary.com/dydvnnl6r/image/upload/v1732174561/image/kjsqu0yj0xh1whvkadih.svg";
 import { navContent } from './navConstant';
-import DrawerContent from './PartnerDrawerContent';
 import { useRouter } from 'next/navigation';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
+import { PopupButton } from "react-calendly";
+
 interface NavProps {
     children: ReactNode;
 }
@@ -327,31 +326,13 @@ const NavBar: React.FC<NavProps> = ({ children }) => {
                             ))}
                         </ul>
                         <div className="flex items-center gap-2 md:gap-4 lg:gap-16">
-                            <a
-                                href="/auth"
-                                style={{ background: 'linear-gradient(180deg, #6F00FF 0%, #36007C 100%)' }}
+                            <PopupButton
+                                url="https://calendly.com/simran-jakhar-epicred"
+                                rootElement={document.body} // required
+                                text="Partner With Us"
+                                styles={{ background: 'linear-gradient(180deg, #6F00FF 0%, #36007C 100%)' }}
                                 className="hover:scale-105 transition-custom rounded-lg text-white md:text-base text-[10px] h-10 w-full px-4 md:px-6  font-bold flex items-center justify-center"
-                            >
-                                Partner With Us
-                            </a>
-                            <div className="relative lg:hidden xl:hidden">
-                                <button
-                                    type="button"
-                                    className="inline-flex items-center lg:hidden xl:hidden border border-neutral-400 rounded-md w-10 h-10 justify-center hover:bg-gray-100"
-                                    onClick={toggleDrawer(true)}
-                                >
-                                    <Image src={HamburgerIcon} width={24} height={24} alt="menuIcon" />
-                                </button>
-                                <SwipeableDrawer
-                                    anchor="left"
-                                    open={drawerOpen}
-                                    onClose={toggleDrawer(false)}
-                                    onOpen={toggleDrawer(true)}
-                                    sx={{ width: '100%', zIndex: '500000' }}
-                                >
-                                    <DrawerContent onClose={toggleDrawer(false)} />
-                                </SwipeableDrawer>
-                            </div>
+                            />
                         </div>
                     </div>
                 </div>

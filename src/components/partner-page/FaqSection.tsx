@@ -66,7 +66,7 @@ export default function FaqSection() {
                                     elevation={0}
                                     expanded={!isCollapsed} // reverse: default open
                                     onChange={() => handleToggle(index)}
-                                    className="px-4 py-[4px] border border-secondary-50 bg-[#F6EEFF] w-full !rounded-3xl"
+                                    className="px-4 py-[4px] border border-secondary-50 !bg-[#F6EEFF] w-full !rounded-3xl"
                                 >
                                     <AccordionSummary
                                         aria-controls={`panel${index}-content`}

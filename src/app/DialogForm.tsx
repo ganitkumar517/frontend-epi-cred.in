@@ -51,7 +51,8 @@ export default function DialogForm({ children }: { children: any }) {
             "abroad-study-loan",
             "/admin/leads",
             "/admin",
-            "/admin/agent"
+            "/admin/agent",
+            "/skill-loans"
         ];
 
         const isExcludedRoute = excludedRoutes.some(route => pathName.includes(route));

@@ -15,6 +15,7 @@ import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined';
 import CallTwoToneIcon from '@mui/icons-material/CallTwoTone';
 import ServiceIcon from '../../../../../public/icons/advisor_icon.webp';
+import AvailEducation from '@/components/cta/AvailEducation';
 type ClaimFormDialogProps = {
     isShow: boolean;
     onClose: (formSubmitted: boolean) => void;
@@ -252,13 +253,13 @@ const CounsellingDialog = ({
         sendOtp(phoneNumber)
     }
     return (
-        <Dialog open={isShow} onClose={() => handleClose(false)} fullWidth maxWidth={!mobileVerified ? "lg" : "lg"} sx={{
+        <Dialog open={isShow} onClose={() => handleClose(false)} fullWidth maxWidth={!mobileVerified ? "sm" : "sm"} sx={{
             '& .MuiDialog-paper': {
                 border: '1px solid #4479CE',
                 borderRadius: '12px',
             },
         }} className="mt-10">
-            {otpLoading ?
+            {/* {otpLoading ?
                 <div className='mt-10 fixed right-0 top-0 left-0 bottom-0 flex justify-center items-center'>
                     <Image src={LoadingGif} alt='loading-gif' className='' />
                 </div>
@@ -298,7 +299,7 @@ const CounsellingDialog = ({
                         {!mobileVerified ?
                             (<div className="md:bg-white p-6 md:px-9 px-4 md:rounded-xl w-full lg:max-w-[480px] md:scale-95 flex flex-col gap-4 md:shadow-[0px_16px_32px_0px_rgba(68,121,206,0.16)]">
                                 <div className="text-2xl hidden lg:block font-bold mb-4 text-[#02347D]">Book a free counseling session</div>
-                                {/* Full Name */}
+                               
                                 <div className="mb-2 relative">
                                     <label htmlFor="name" className="block text-sm font-medium text-[#02347D] mb-1">
                                         Full Name
@@ -321,7 +322,7 @@ const CounsellingDialog = ({
                                         <p className="text-sm text-red-500 mt-1">{formikPersonal.errors.name}</p>
                                     )}
                                 </div>
-                                {/* Your Email */}
+                                
                                 <div className="mb-2 relative">
                                     <label htmlFor="email" className="block text-sm font-medium text-[#02347D] mb-1">
                                         Your Email
@@ -346,7 +347,7 @@ const CounsellingDialog = ({
                                         <p className="text-sm text-red-500 mt-1">{formikPersonal.errors.email}</p>
                                     )}
                                 </div>
-                                {/* Mobile Number */}
+                               
                                 <div className="mb-2 relative">
                                     <label htmlFor="phoneNumber" className="block text-sm font-medium text-[#02347D] mb-1">
                                         Mobile Number
@@ -376,7 +377,7 @@ const CounsellingDialog = ({
                                     )}
 
                                 </div>
-                                {/* Service you want (select) */}
+
                                 <div className="mb-2 relative">
                                     <label htmlFor="service" className="block text-sm font-medium text-[#02347D] mb-1">
                                         Service you want
@@ -476,7 +477,8 @@ const CounsellingDialog = ({
                         }
                     </div>
                 </form>
-            }
+            } */}
+            <AvailEducation/>
         </Dialog >
     );
 };

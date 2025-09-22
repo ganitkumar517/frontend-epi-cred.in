@@ -16,9 +16,10 @@ import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 interface NavProps {
   children: ReactNode;
+  partnerPage?: boolean;
 }
 
-const Nav: React.FC<NavProps> = ({ children }) => {
+const Nav: React.FC<NavProps> = ({ children, partnerPage = false }) => {
   const [hasScrolled, setHasScrolled] = useState(false);
   const [open, setOpen] = useState<number | null>(null);
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
@@ -376,14 +377,14 @@ const Nav: React.FC<NavProps> = ({ children }) => {
               {isLoggedIn ? (
                 <a
                   href="/dashboard"
-                  className="shin bg-white border-gradient sm:text-base xs:text-sm text-xs p-2  sm:w-[180px] rounded-lg font-bold hover:scale-105 transition-custom flex items-center justify-center"
+                  className={`${partnerPage ? " border-[#9747FF] border" : "shin border-gradient"}  bg-white sm:text-base xs:text-sm text-xs p-2  sm:w-[180px] rounded-lg font-bold hover:scale-105 transition-custom flex items-center justify-center`}
                 >
-                  <div className="text-gradient">Dashboard</div>
+                  <div className={`${partnerPage ? "text-[#9747FF]" : "text-gradient"}`}>Dashboard</div>
                 </a>
               ) : (
                 <a
                   href="/auth"
-                  className="shin bg-custom-effect hover:scale-105 transition-custom rounded-lg text-white text-base h-10 nav-apply-now-button w-28 lg:w-36 font-bold flex items-center justify-center"
+                  className={` ${partnerPage ? "bg-[#9747FF]" : "bg-custom-effect shin"}  hover:scale-105 transition-custom rounded-lg text-white text-base h-10 nav-apply-now-button w-28 lg:w-36 font-bold flex items-center justify-center`}
                 >
                   Apply Now
                 </a>

@@ -28,7 +28,7 @@ const Banner = () => {
                                 Book a Demo
                             </button>
                         </a>
-                        <button
+                        {/* <button
                             className="border border-[#6F00FF] rounded-xl p-2 md:text-base text-xs w-[150px] md:w-[180px] lg:w-[200px] px-6 font-bold hover:scale-105 transition-custom cursor-pointer bg-white text-transparent bg-clip-text"
                             style={{
                                 background: 'linear-gradient(180deg, #6F00FF 0%, #36007C 100%)',
@@ -38,7 +38,7 @@ const Banner = () => {
                             }}
                         >
                             Partner with Us
-                        </button>
+                        </button> */}
                     </div>
                 </div>
                 {/* Right Section: Banner Image */}

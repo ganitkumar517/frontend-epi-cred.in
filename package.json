@@ -44,6 +44,7 @@
     "react": "^18",
     "react-alice-carousel": "^2.9.1",
     "react-calendar": "^5.1.0",
+    "react-calendly": "^4.4.0",
     "react-chartjs-2": "^5.2.0",
     "react-confetti": "^6.1.0",
     "react-datepicker": "^7.3.0",

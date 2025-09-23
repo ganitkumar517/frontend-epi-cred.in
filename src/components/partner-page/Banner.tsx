@@ -1,6 +1,8 @@
 
+'use client'
 import React from 'react';
 import Image from 'next/image';
+import { PopupButton } from 'react-calendly';
 
 const Banner = () => {
     return (
@@ -18,16 +20,13 @@ const Banner = () => {
                         Join EpiCred’s network and unlock innovation, impact, and shared growth.
                     </p>
                     <div className="flex justify-between md:justify-start pr-4 gap-4 mt-2 lg:mt-4 z-30 flex-wrap">
-                        <a href="#form">
-                            <button
-                                style={{
-                                    background: 'linear-gradient(180deg, #6F00FF 0%, #36007C 100%)'
-                                }}
-                                className="text-white md:text-base text-xs p-2 w-[120px] xs:w-[160px] lg:w-[200px] rounded-lg font-bold hover:scale-105 transition-custom text-nowrap cursor-pointer"
-                            >
-                                Book a Demo
-                            </button>
-                        </a>
+                        <PopupButton
+                            url="https://calendly.com/simran-jakhar-epicred"
+                            rootElement={document.body} // required
+                            text="Book a Demo"
+                            styles={{ background: 'linear-gradient(180deg, #6F00FF 0%, #36007C 100%)' }}
+                            className="text-white md:text-base text-xs px-6 py-3 w-full md:w-[180px] lg:w-[200px] rounded-lg font-bold hover:scale-105 transition-custom text-nowrap cursor-pointer"
+                        />
                         {/* <button
                             className="border border-[#6F00FF] rounded-xl p-2 md:text-base text-xs w-[150px] md:w-[180px] lg:w-[200px] px-6 font-bold hover:scale-105 transition-custom cursor-pointer bg-white text-transparent bg-clip-text"
                             style={{

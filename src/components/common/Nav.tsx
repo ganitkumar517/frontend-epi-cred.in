@@ -217,7 +217,9 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                   href={sub.href}
                   className="flex items-center gap-3 text-[#111B29] hover:text-[#4479ce] hover:underline font-medium text-sm"
                 >
-                  <Image src={sub.icon} alt="icon" width={16} height={16} />
+                  {selectedCategory.name === 'Our Lending Partners' ? <Image src={sub.icon} alt="icon" width={50} height={16} /> :
+                    <Image src={sub.icon} alt="icon" width={16} height={16} />
+                  }
                   {sub.name}
                 </a>
               </li>
@@ -300,7 +302,7 @@ const Nav: React.FC<NavProps> = ({ children }) => {
                         >
                           {menuItem.name === 'Resources' || menuItem.name === 'Contact' || menuItem.name === 'Dashboard' ? (
                             popperContent(menuItem)
-                          ) : menuItem.name === 'Country' || menuItem.name === 'Our Services' || menuItem.name === 'Tools' ? (
+                          ) : menuItem.name === 'Country' || menuItem.name === 'Our Services' || menuItem.name === 'Tools' || menuItem.name === 'Loans' ? (
                             countryPopperContent(menuItem)
                           ) : (
                             <ul

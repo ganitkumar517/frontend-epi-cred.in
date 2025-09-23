@@ -8,7 +8,7 @@ import ExpertLogo from '../../../public/image/FooterExpert.svg';
 import PhoneOutlinedIcon from '@mui/icons-material/PhoneOutlined';
 import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined';
 import FmdGoodOutlinedIcon from '@mui/icons-material/FmdGoodOutlined';
-import footerData from '../common/footerContent.json';
+import footerData from './footerData.json';
 import ClaimFormDialog from '../explore-more/ClaimFormDialog';
 import XIcon from '@mui/icons-material/X';
 import CounsellingDialog from '../common/forms/counselling/CounsellingDialog';
@@ -33,24 +33,7 @@ const Footer = () => {
                     <a className="flex justify-center md:justify-start mb-6" href='/'>
                         <Image src={FooterLogo} alt="EpiCred " width={260} height={100} className=" w-auto h-auto" />
                     </a>
-                    <div className="bg-white rounded-2xl w-full md:w-[350px] md:mt-14 h-36 my-10 flex border p-6  " style={{ boxShadow: "0px 4px 4px 0px #0000001F" }}>
-                        <div className="flex flex-col justify-between h-full">
-                            <p className="text-xs !font-sarabun">
-                                Know more about our loan options. Book a free counselling session
-                            </p>
-                            <CounsellingDialog isShow={isDialogOpen}
-                                onClose={handleFormClose}
-                                prize='Speak to Expert'
-                                onClickName='Footer - Speak to Expert'>
-                            </CounsellingDialog>
-                            <button onClick={handleButtonClick} className="bg-custom-effect p-2 rounded-full max-w-44 text-xs text-white !font-sarabun">
-                                Speak to an expert
-                            </button>
-                        </div>
-                        <div className="flex justify-center items-center ml-4">
-                            <Image src={ExpertLogo} alt="Expert Logo" />
-                        </div>
-                    </div>
+
                     <div className="my-16 social-media-div"> {/*desktop view*/}
                         <Typography className="font-bold mb-6 text-base !font-sarabun  text-[#E654FF] ">
                             Follow us on social media
@@ -63,7 +46,7 @@ const Footer = () => {
                                 rel="noopener noreferrer"
                                 aria-label="LinkedIn"
                             >
-                                <LinkedIn style={{ color: "#0e76a8", cursor: "pointer" }} />
+                                <Image src={"https://res.cloudinary.com/dydvnnl6r/image/upload/v1758627158/linkedln_k2mutg.webp"} width={26} height={26} alt='linkedln-icon' />
                             </a>
                             <a
                                 className="mr-2 !font-sarabun"
@@ -72,7 +55,7 @@ const Footer = () => {
                                 rel="noopener noreferrer"
                                 aria-label="X"
                             >
-                                <XIcon style={{ color: "#E654FF", cursor: "pointer" }} />
+                                <Image src={"https://res.cloudinary.com/dydvnnl6r/image/upload/v1758627168/x_oxmfio.webp"} width={26} height={26} alt='x-icon' />
                             </a>
                             <a
                                 className="mr-2 text-red-600 !font-sarabun"
@@ -81,7 +64,7 @@ const Footer = () => {
                                 rel="noopener noreferrer"
                                 aria-label="YouTube"
                             >
-                                <YouTube color="inherit" style={{ cursor: "pointer" }} />
+                                <Image src={"https://res.cloudinary.com/dydvnnl6r/image/upload/v1758627181/yt_zr5lkz.webp"} width={26} height={26} alt='youtube-icon' />
                             </a>
                             <a
                                 className="mr-2 !font-sarabun"
@@ -90,7 +73,7 @@ const Footer = () => {
                                 rel="noopener noreferrer"
                                 aria-label="Instagram"
                             >
-                                <Instagram style={{ color: "#bc2a8d", cursor: "pointer" }} />
+                                <Image src={"https://res.cloudinary.com/dydvnnl6r/image/upload/v1758627192/instagram_uqnyt8.webp"} width={26} height={26} alt='instagram-icon' />
                             </a>
                             <a
                                 className="mr-2 !font-sarabun"
@@ -99,37 +82,12 @@ const Footer = () => {
                                 rel="noopener noreferrer"
                                 aria-label="Facebook"
                             >
-                                <Facebook style={{ color: "#3b5998", cursor: "pointer" }} />
+                                <Image src={"https://res.cloudinary.com/dydvnnl6r/image/upload/v1758627202/fb_zbtgus.webp"} width={26} height={26} alt='facebook-icon' />
                             </a>
-                        </div>
-                        <div className="mt-16">
-                            <Typography className="font-bold mb-6 text-base !font-sarabun text-[#E654FF]">
-                                Contact Us
-                            </Typography>
-
-                            <span className="flex items-center gap-2 text-[#A906C5]">
-                                <a
-                                    href={`mailto:${footerData.contact.email}`}
-                                    className="text-[#A906C5] py-1 rounded-md"
-                                    style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
-                                >
-                                    <EmailOutlinedIcon /> <p className='text-white'>{footerData.contact.email}</p>
-                                </a>
-                            </span>
-
-                            <span className="flex items-center gap-2 text-[#A906C5]">
-                                <a
-                                    href={`tel:+91${footerData.contact.phone}`}
-                                    className="text-[#A906C5] py-1 rounded-md"
-                                    style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
-                                >
-                                    <PhoneOutlinedIcon /><p className='text-white'>+91 {footerData.contact.phone}</p>
-                                </a>
-                            </span>
                         </div>
                     </div>
                 </Grid>
-                <Grid item xs={12} sm={6} md={6} container spacing={3}
+                <Grid item xs={12} sm={6} md={7} container spacing={3}
                     sx={{
                         display: {
                             xs: 'none',
@@ -155,31 +113,57 @@ const Footer = () => {
                     </Grid>
                     <Grid item xs={12} className='  ' sm={6} md={4}>
                         <Typography className="font-bold mb-2 !font-sarabun text-[#E654FF] ">
-                            Services
+                            Contact Us
                         </Typography>
-                        {footerData.services.map((item, index) => (
-                            <a
-                                key={index}
-                                href={item.href}
-                                className="cursor-pointer hover:underline text-white !font-sarabun block"
-                            >
-                                {item.label}
-                            </a>
-                        ))}
+                        <div className="flex flex-col gap-2">
+                            <span className="flex items-center gap-2 text-[#A906C5]">
+                                <EmailOutlinedIcon />
+                                <a
+                                    href={`mailto:${footerData.contact.email}`}
+                                    className="cursor-pointer hover:underline text-white !font-sarabun block"
+                                >
+                                    {footerData.contact.email}
+                                </a>
+                            </span>
+                            <span className="flex items-center gap-2 text-[#A906C5]">
+                                <PhoneOutlinedIcon />
+                                <a
+                                    href={`tel:91${footerData.contact.phone}`}
+                                    className="cursor-pointer hover:underline text-white !font-sarabun block"
+                                >
+                                    +91 {footerData.contact.phone}
+                                </a>
+                            </span>
+                        </div>
                     </Grid>
                     <Grid item xs={12} className='  ' sm={6} md={4}>
                         <Typography className="font-bold mb-2 !font-sarabun text-[#E654FF] ">
-                            Resources
+                            For queries directly reach at:
                         </Typography>
-                        {footerData.resources.map((item, index) => (
-                            <a
-                                key={index}
-                                href={item.href}
-                                className="cursor-pointer hover:underline text-white !font-sarabun block"
-                            >
-                                {item.label}
-                            </a>
-                        ))}
+                        <div className="mb-2">
+                            <span className="flex items-center gap-2 text-[#A906C5]">
+                                <EmailOutlinedIcon />
+                                <a
+                                    href={`mailto:${footerData.contact2.email}`}
+                                    className="cursor-pointer hover:underline text-white !font-sarabun"
+                                >
+                                    {footerData.contact2.email}
+                                </a>
+                            </span>
+                        </div>
+                        <div>
+                            <span className="flex items-center gap-2 text-[#A906C5]">
+                                <LinkedIn />
+                                <a
+                                    href={footerData.contact2.linkedln.href || "#"}
+                                    className="cursor-pointer hover:underline text-white !font-sarabun"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    {footerData.contact2.linkedln.name}
+                                </a>
+                            </span>
+                        </div>
                     </Grid>
                 </Grid>
                 <div className='flex flex-row-reverse items-start gap-4 pl-5 tools-div'> {/*mobile view*/}
@@ -195,7 +179,7 @@ const Footer = () => {
                                 rel="noopener noreferrer"
                                 aria-label="LinkedIn"
                             >
-                                <LinkedIn style={{ color: "#0e76a8", cursor: "pointer" }} />
+                                <Image src={"https://res.cloudinary.com/dydvnnl6r/image/upload/v1758627158/linkedln_k2mutg.webp"} width={26} height={26} alt='linkedln-icon' />
                             </a>
                             <a
                                 className="mr-2 !font-sarabun"
@@ -204,7 +188,7 @@ const Footer = () => {
                                 rel="noopener noreferrer"
                                 aria-label="X"
                             >
-                                <XIcon style={{ color: "#E654FF", cursor: "pointer" }} />
+                                <Image src={"https://res.cloudinary.com/dydvnnl6r/image/upload/v1758627168/x_oxmfio.webp"} width={26} height={26} alt='x-icon' />
                             </a>
                             <a
                                 className="mr-2 text-red-600 !font-sarabun"
@@ -213,7 +197,7 @@ const Footer = () => {
                                 rel="noopener noreferrer"
                                 aria-label="YouTube"
                             >
-                                <YouTube color="inherit" style={{ cursor: "pointer" }} />
+                                <Image src={"https://res.cloudinary.com/dydvnnl6r/image/upload/v1758627181/yt_zr5lkz.webp"} width={26} height={26} alt='youtube-icon' />
                             </a>
                             <a
                                 className="mr-2 !font-sarabun"
@@ -222,7 +206,7 @@ const Footer = () => {
                                 rel="noopener noreferrer"
                                 aria-label="Instagram"
                             >
-                                <Instagram style={{ color: "#bc2a8d", cursor: "pointer" }} />
+                                <Image src={"https://res.cloudinary.com/dydvnnl6r/image/upload/v1758627192/instagram_uqnyt8.webp"} width={26} height={26} alt='instagram-icon' />
                             </a>
                             <a
                                 className="mr-2 !font-sarabun"
@@ -231,24 +215,8 @@ const Footer = () => {
                                 rel="noopener noreferrer"
                                 aria-label="Facebook"
                             >
-                                <Facebook style={{ color: "#3b5998", cursor: "pointer" }} />
+                                <Image src={"https://res.cloudinary.com/dydvnnl6r/image/upload/v1758627202/fb_zbtgus.webp"} width={26} height={26} alt='facebook-icon' />
                             </a>
-                        </div>
-                        <div className="  mt-6">
-                            <Typography className="font-bold mb-6 !text-sm !font-sarabun text-[#E654FF]">
-                                Contact Us
-                            </Typography>
-                            <span className="flex items-center gap-2 text-[#A906C5]">
-                                <a href={`mailto:${footerData.contact.email}`} className="text-[#A906C5]">
-                                    <EmailOutlinedIcon /> <p className='text-white'>{footerData.contact.email}</p>
-                                </a>
-                            </span>
-
-                            <span className="flex items-center gap-2 text-[#A906C5]">
-                                <a href={`tel:91${footerData.contact.phone}`} className="text-[#A906C5]">
-                                    <PhoneOutlinedIcon /><p className='text-white'> +91 {footerData.contact.phone}</p>
-                                </a>
-                            </span>
                         </div>
                     </div>
 
@@ -256,6 +224,60 @@ const Footer = () => {
             </Grid>
             <div className='md:hidden mt-6'>
                 <Grid item xs={12} sm={6} md={8} container spacing={3}>
+                    <Grid item xs={12} className='  ' sm={6} md={4}>
+                        <Typography className="font-bold mb-2 !font-sarabun text-[#E654FF] ">
+                            Contact Us
+                        </Typography>
+                        <div className="flex flex-col gap-2">
+                            <span className="flex items-center gap-2 text-[#A906C5]">
+                                <EmailOutlinedIcon />
+                                <a
+                                    href={`mailto:${footerData.contact.email}`}
+                                    className="cursor-pointer hover:underline text-white !font-sarabun block"
+                                >
+                                    {footerData.contact.email}
+                                </a>
+                            </span>
+                            <span className="flex items-center gap-2 text-[#A906C5]">
+                                <PhoneOutlinedIcon />
+                                <a
+                                    href={`tel:91${footerData.contact.phone}`}
+                                    className="cursor-pointer hover:underline text-white !font-sarabun block"
+                                >
+                                    +91 {footerData.contact.phone}
+                                </a>
+                            </span>
+                        </div>
+                    </Grid>
+                    <Grid item xs={12} className='  ' sm={6} md={4}>
+                        <Typography className="font-bold mb-2 !font-sarabun text-[#E654FF] ">
+                            For queries directly reach at:
+                        </Typography>
+                        <div className="mb-2">
+                            <span className="flex items-center gap-2 text-[#A906C5]">
+                                <EmailOutlinedIcon />
+                                <a
+                                    href={`mailto:${footerData.contact2.email}`}
+                                    className="cursor-pointer hover:underline text-white !font-sarabun"
+                                >
+                                    {footerData.contact2.email}
+                                </a>
+                            </span>
+                        </div>
+                        <div>
+                            <span className="flex items-center gap-2 text-[#A906C5]">
+                                <LinkedIn />
+                                <a
+                                    href={footerData.contact2.linkedln.href || "#"}
+                                    className="cursor-pointer hover:underline text-white !font-sarabun"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    {footerData.contact2.linkedln.name}
+                                </a>
+                            </span>
+                        </div>
+                    </Grid>
                     <Grid item xs={12} className='  ' sm={6} md={4} >
                         <Typography className="font-bold mb-2 !font-sarabun text-[#E654FF] ">
                             Company
@@ -270,52 +292,9 @@ const Footer = () => {
                             </a>
                         ))}
                     </Grid>
-                    <Grid item xs={12} className='  ' sm={6} md={4}>
-                        <Typography className="font-bold mb-2 !font-sarabun text-[#E654FF] ">
-                            Services
-                        </Typography>
-                        {footerData.services.map((item, index) => (
-                            <a
-                                key={index}
-                                href={item.href}
-                                className="cursor-pointer hover:underline text-white !font-sarabun block"
-                            >
-                                {item.label}
-                            </a>
-                        ))}
-                    </Grid>
-                    <Grid item xs={12} className='  ' sm={6} md={4}>
-                        <Typography className="font-bold mb-2 !font-sarabun text-[#E654FF] ">
-                            Resources
-                        </Typography>
-                        {footerData.resources.map((item, index) => (
-                            <a
-                                key={index}
-                                href={item.href}
-                                className="cursor-pointer hover:underline text-white !font-sarabun block"
-                            >
-                                {item.label}
-                            </a>
-                        ))}
-                    </Grid>
                 </Grid>
             </div>
-            <hr className=" bg-[#E654FF] my-12   "></hr>
-            <Grid container spacing={4}>
-                {footerData.locations.map((location, index) => (
-                    <Grid item xs={12} sm={6} md={3} key={index} className='  '>
-                        <Typography className="font-bold mb-2 !font-sarabun text-[#E654FF] flex items-center">
-                            <FmdGoodOutlinedIcon /> {location.city}
-                        </Typography>
-                        <Typography
-                            className=" text-white !font-sarabun"
-                        >
-                            {location.address}
-                        </Typography>
-                    </Grid>
-                ))}
-            </Grid>
-            <hr className="bg-[#3A3A3A] my-12   "></hr>
+            <hr className="bg-[#3A3A3A] border-[#E654FF] mb-12 mt-12 md:mt-0"></hr>
             <Grid item xs={12} sm={6} md={2} className="flex gap-6 text-white justify-center">
                 <a
                     className="cursor-pointer hover:underline !font-sarabun"

@@ -67,7 +67,7 @@ export default function LandingPage() {
 
         <div className=" mb-8 lg:mb-0">
           <div className='font-bold text-2xl xl:mb-12 sm:text-2xl md:text-3xl xl:text-5xl lg:text-2xl py-8 text-[#091E42] pl-3 xs:pl-0 '>
-            <h1>Fund your Education Dream {" "}</h1>
+            <h1>Education Loan for your {" "}</h1>
             <p className='!font-normal py-3 text-gradient'>
               {/* <TypeAnimation
                 sequence={textSequenceLandingPage}
@@ -76,7 +76,7 @@ export default function LandingPage() {
                 repeat={Infinity}
                 className='text-gradient '
               /> */}
-              affordable education loans
+              Dream Destination
             </p>
           </div>
           <div className="">

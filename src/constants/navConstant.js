@@ -106,24 +106,24 @@ export const navContent = [
         "name": "Loans",
         "categories": [
             {
-                "name": "OUR LENDING PARTNERS",
+                "name": "Our Lending Partners",
                 "subItems": [
-                    { "name": "Avanse Education Loan", "icon": "/vectors/trending-icon.svg", "href": "/education-loan/avanse-education-loan" },
-                    { "name": "Incred Education Loan", "icon": "/vectors/trending-icon.svg", "href": "/education-loan/incred-education-loan" },
-                    { "name": "HDFC Credila Education Loan", "icon": "/vectors/trending-icon.svg", "href": "/education-loan/hdfc-credila-education-loan" },
+                    { "name": "Avanse Education Loan", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731489293/bank-logo/xm4xnrsa8hwtmbz46q7d.svg", "href": "/education-loan/avanse-education-loan" },
+                    { "name": "Incred Education Loan", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731489293/bank-logo/xnlln8slwt2cyrhidao3.svg", "href": "/education-loan/incred-education-loan" },
+                    { "name": "HDFC Credila Education Loan", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731489293/bank-logo/osjihiwool7ldji7q4oz.svg", "href": "/education-loan/hdfc-credila-education-loan" },
                     // { "name": "Axis Bank Education Loan", "icon": "/vectors/trending-icon.svg" },
-                    { "name": "Auxilo Education Loan", "icon": "/vectors/trending-icon.svg", "href": "/education-loan/auxilo-education-loan" },
-                    { "name": "ICICI Bank Education Loan", "icon": "/vectors/trending-icon.svg", "href": "/education-loan/icici-bank-study-loan" },
+                    { "name": "Auxilo Education Loan", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731489291/bank-logo/yoi8mxxirehskpdt32y7.svg", "href": "/education-loan/auxilo-education-loan" },
+                    { "name": "ICICI Bank Education Loan", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731489291/bank-logo/yoi8mxxirehskpdt32y7.svg", "href": "/education-loan/icici-bank-study-loan" },
                     // { "name": "Bank Of Baroda Education Loan", "icon": "/vectors/trending-icon.svg" },
-                    { "name": "Prodigy Finance Education Loan", "icon": "/vectors/trending-icon.svg", "href": "/education-loan/prodigy-finance-education-loan" },
-                    { "name": "IDFC Bank Education Loan", "icon": "/vectors/trending-icon.svg", "href": "/education-loan/idfc-bank-education-loan" },
-                    { "name": "Union Bank Of India Education Loan", "icon": "/vectors/trending-icon.svg", "href": "/education-loan/union-bank-education-loan" },
-                    { "name": "Leap Finance Education Loan", "icon": "/vectors/trending-icon.svg", "href": "/education-loan/leap-finance-education-loan" },
-                    { "name": "Bank of Baroda Education Loan", "icon": "/vectors/trending-icon.svg", "href": "/education-loan/bank-of-baroda-education-loan" }
+                    { "name": "Prodigy Finance Education Loan", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731489294/bank-logo/epqu5pelmvivkuyz495h.svg", "href": "/education-loan/prodigy-finance-education-loan" },
+                    { "name": "IDFC Bank Education Loan", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731489291/bank-logo/hczrrfxcgmcslmuxgwt4.svg", "href": "/education-loan/idfc-bank-education-loan" },
+                    { "name": "Union Bank Of India Education Loan", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731489291/bank-logo/ls67t1qvkcgygtp03lpt.svg", "href": "/education-loan/union-bank-education-loan" },
+                    { "name": "Leap Finance Education Loan", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1757146408/leap_c5ftmb.webp", "href": "/education-loan/leap-finance-education-loan" },
+                    { "name": "Bank of Baroda Education Loan", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731489296/bank-logo/majnyirqxrtpush8yz2f.svg", "href": "/education-loan/bank-of-baroda-education-loan" }
                 ]
             },
             {
-                "name": "IMPORTANT LOAN TERMS",
+                "name": "Important Loan Terms",
                 "subItems": [
                     { "name": "Education Loan Without Collateral", "icon": "/vectors/trending-icon.svg", "href": "/education-loan/education-loan-without-collateral" },
                     { "name": "Documents Required for Education Loan", "icon": "/vectors/trending-icon.svg", "href": "/education-loan/documents-required-for-an-education-loan" },

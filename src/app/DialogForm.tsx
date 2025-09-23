@@ -1,5 +1,6 @@
 'use client'
 import CounsellingDialog from '@/components/common/forms/counselling/CounsellingDialog';
+import EducationLoanDialog from '@/components/common/forms/counselling/EducationLoanDialog';
 import { usePathname, useSearchParams } from 'next/navigation';
 import React, { useEffect, useState } from 'react'
 
@@ -68,7 +69,8 @@ export default function DialogForm({ children }: { children: any }) {
     return (
         <>
             {children}
-            <CounsellingDialog isShow={isDialogOpen} onClose={handleFormClose} prize='Explore Best Loan Offers' onClickName='Pop Up Form' />
+            <EducationLoanDialog isShow={isDialogOpen} onClose={handleFormClose} />
+            {/* <CounsellingDialog isShow={isDialogOpen} onClose={handleFormClose} prize='Explore Best Loan Offers' onClickName='Pop Up Form' /> */}
         </>
     )
 }

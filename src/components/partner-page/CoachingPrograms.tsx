@@ -58,7 +58,10 @@ export default function CoachingPrograms() {
             {/* Desktop/Tablet grid */}
             <div className='hidden md:grid xl:grid-cols-4 md:grid-cols-2 grid-cols-1 gap-9 max-w-6xl mx-auto'>
                 {data.map((ele, idx) => (
-                    <div key={idx} className='relative overflow-hidden w-[260px] max-h-[180px] border rounded-[20px] flex flex-col items-center py-5 px-4 gap-4'>
+                    <div
+                        key={idx}
+                        className='relative overflow-hidden w-[260px] max-h-[180px] border rounded-[20px] flex flex-col items-center py-5 px-4 gap-4 transition-shadow duration-200 hover:shadow-[0_4px_24px_0_rgba(68,121,206,0.24)]'
+                    >
                         <p className='md:text-xl text-sm z-10 font-bold'>{ele.title}</p>
                         <Image src={ele.icon} alt={ele.title} height={80} width={80} className='z-10' />
                         <div className={`w-24 h-24 rounded-full absolute -bottom-8 -right-8 ${ele.color}`} />

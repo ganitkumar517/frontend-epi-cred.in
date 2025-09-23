@@ -38,7 +38,7 @@ export default function WhyPartner() {
                 </div>
             </div>
             <div className='flex flex-col gap-4 items-center text-center'>
-                <p className='text-base text-[#4479CE] font-semibold'>{ele.title}</p>
+                <p className='text-base text-[#4479CE] font-bold'>{ele.title}</p>
                 <p className='text-xs'>{ele.description}</p>
             </div>
         </div>
@@ -48,7 +48,7 @@ export default function WhyPartner() {
         <div className='flex flex-col lg:gap-16 gap-6 py-6 lg:py-12 md:gap-12 md:py-12'>
             <Heading endText=' EpiCred?' startText='Why Partner with ' />
             {/* Desktop/Tablet: grid, Mobile: carousel */}
-            <div className='hidden sm:grid lg:grid-cols-2 grid-cols-1 gap-12 md:mx-12 mx-4 lg:mx-auto max-w-6xl'>
+            <div className='hidden sm:grid lg:grid-cols-2 grid-cols-1 gap-12 md:mx-12 mx-4 xl:mx-auto max-w-7xl'>
                 {data.map((ele, idx) => (
                     <div key={idx} className='flex flex-col md:flex-row items-center md:gap-8 gap-6'>
                         <div className='flex justify-center items-center'>
@@ -57,8 +57,8 @@ export default function WhyPartner() {
                             </div>
                         </div>
                         <div className='flex flex-col md:gap-6 gap-4'>
-                            <p className='md:text-2xl text-base text-[#4479CE]'>{ele.title}</p>
-                            <p className='lg:text-xl md:text-base text-xs'>{ele.description}</p>
+                            <p className='md:text-2xl text-base text-[#4479CE] font-bold'>{ele.title}</p>
+                            <p className='lg:text-xl md:text-base text-xs text-justify'>{ele.description}</p>
                         </div>
                     </div>
                 ))}

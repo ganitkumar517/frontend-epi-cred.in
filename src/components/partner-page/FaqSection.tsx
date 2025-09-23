@@ -82,7 +82,7 @@ export default function FaqSection() {
                                         <Typography
                                             variant="h3"
                                             className={`${!isCollapsed ? '!font-bold' : 'font-normal'
-                                                } text-[#5D38DE] !text-base !font-sarabun`}
+                                                } text-[#5D38DE] !text-base !font-sarabun pr-5`}
                                             sx={{ width: '100%', flexShrink: 0 }}
                                         >
                                             {item.question}

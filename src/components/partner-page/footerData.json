@@ -1,0 +1,19 @@
+
+{
+    "company": [
+        { "label": "Home", "href": "/" },
+        { "label": "About Us", "href": "/about-us" },
+        { "label": "Blogs", "href": "/blog" }
+    ],
+    "contact": {
+        "email": "info@epicred.in",
+        "phone": "8968839609"
+    },
+    "contact2": {
+        "email": "simran.jakhar@epicred.in",
+        "linkedln": {
+            "name":"Simran Jakhar",
+            "href": "https://www.linkedin.com/in/simran-jakhar/"
+        }
+    }
+}

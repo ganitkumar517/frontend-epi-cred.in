@@ -121,7 +121,7 @@ const page = () => {
             }}
           />
           <ServiceBanner
-            title="Student loan"
+            title="Education Loan"
             listItems={[
               "No Credit History Required",
               "Build Your U.S. Credit Score from Day One",

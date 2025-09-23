@@ -96,7 +96,7 @@ export default function FaqSection() {
                                         </span>
                                     </AccordionSummary>
                                     <AccordionDetails>
-                                        <Typography className="text-black !font-sarabun !text-sm">
+                                        <Typography className="text-black !font-sarabun !text-sm text-justify">
                                             {item.answer}
                                         </Typography>
                                     </AccordionDetails>

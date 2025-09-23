@@ -98,7 +98,7 @@ export default function FaqNew({ topic }: { topic: string }) {
                                         <Typography
                                             variant="h3"
                                             className={`${!isCollapsed ? '!font-bold' : 'font-normal'
-                                                } text-white !text-base !font-sarabun`}
+                                                } text-white !text-base !font-sarabun pr-5`}
                                             sx={{ width: '100%', flexShrink: 0 }}
                                         >
                                             {item.question}

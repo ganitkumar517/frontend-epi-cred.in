@@ -33,24 +33,7 @@ const Footer = () => {
                     <a className="flex justify-center md:justify-start mb-6" href='/'>
                         <Image src={FooterLogo} alt="EpiCred " width={260} height={100} className=" w-auto h-auto" />
                     </a>
-                    <div className="bg-white rounded-2xl w-full md:w-[350px] md:mt-14 h-36 my-10 flex border p-6  " style={{ boxShadow: "0px 4px 4px 0px #0000001F" }}>
-                        <div className="flex flex-col justify-between h-full">
-                            <p className="text-xs !font-sarabun">
-                                Know more about our loan options. Book a free counselling session
-                            </p>
-                            <CounsellingDialog isShow={isDialogOpen}
-                                onClose={handleFormClose}
-                                prize='Speak to Expert'
-                                onClickName='Footer - Speak to Expert'>
-                            </CounsellingDialog>
-                            <button onClick={handleButtonClick} className="bg-custom-effect p-2 rounded-full max-w-44 text-xs text-white !font-sarabun">
-                                Speak to an expert
-                            </button>
-                        </div>
-                        <div className="flex justify-center items-center ml-4">
-                            <Image src={ExpertLogo} alt="Expert Logo" />
-                        </div>
-                    </div>
+
                     <div className="my-16 social-media-div"> {/*desktop view*/}
                         <Typography className="font-bold mb-6 text-base !font-sarabun  text-[#E654FF] ">
                             Follow us on social media
@@ -63,7 +46,7 @@ const Footer = () => {
                                 rel="noopener noreferrer"
                                 aria-label="LinkedIn"
                             >
-                                <LinkedIn style={{ color: "#0e76a8", cursor: "pointer" }} />
+                                <Image src={"https://res.cloudinary.com/dydvnnl6r/image/upload/v1758627158/linkedln_k2mutg.webp"} width={26} height={26} alt='linkedln-icon' />
                             </a>
                             <a
                                 className="mr-2 !font-sarabun"
@@ -72,7 +55,7 @@ const Footer = () => {
                                 rel="noopener noreferrer"
                                 aria-label="X"
                             >
-                                <XIcon style={{ color: "#E654FF", cursor: "pointer" }} />
+                                <Image src={"https://res.cloudinary.com/dydvnnl6r/image/upload/v1758627168/x_oxmfio.webp"} width={26} height={26} alt='x-icon' />
                             </a>
                             <a
                                 className="mr-2 text-red-600 !font-sarabun"
@@ -81,7 +64,7 @@ const Footer = () => {
                                 rel="noopener noreferrer"
                                 aria-label="YouTube"
                             >
-                                <YouTube color="inherit" style={{ cursor: "pointer" }} />
+                                <Image src={"https://res.cloudinary.com/dydvnnl6r/image/upload/v1758627181/yt_zr5lkz.webp"} width={26} height={26} alt='youtube-icon' />
                             </a>
                             <a
                                 className="mr-2 !font-sarabun"
@@ -90,7 +73,7 @@ const Footer = () => {
                                 rel="noopener noreferrer"
                                 aria-label="Instagram"
                             >
-                                <Instagram style={{ color: "#bc2a8d", cursor: "pointer" }} />
+                                <Image src={"https://res.cloudinary.com/dydvnnl6r/image/upload/v1758627192/instagram_uqnyt8.webp"} width={26} height={26} alt='instagram-icon' />
                             </a>
                             <a
                                 className="mr-2 !font-sarabun"
@@ -99,7 +82,7 @@ const Footer = () => {
                                 rel="noopener noreferrer"
                                 aria-label="Facebook"
                             >
-                                <Facebook style={{ color: "#3b5998", cursor: "pointer" }} />
+                                <Image src={"https://res.cloudinary.com/dydvnnl6r/image/upload/v1758627202/fb_zbtgus.webp"} width={26} height={26} alt='facebook-icon' />
                             </a>
                         </div>
                     </div>
@@ -196,7 +179,7 @@ const Footer = () => {
                                 rel="noopener noreferrer"
                                 aria-label="LinkedIn"
                             >
-                                <LinkedIn style={{ color: "#0e76a8", cursor: "pointer" }} />
+                                <Image src={"https://res.cloudinary.com/dydvnnl6r/image/upload/v1758627158/linkedln_k2mutg.webp"} width={26} height={26} alt='linkedln-icon' />
                             </a>
                             <a
                                 className="mr-2 !font-sarabun"
@@ -205,7 +188,7 @@ const Footer = () => {
                                 rel="noopener noreferrer"
                                 aria-label="X"
                             >
-                                <XIcon style={{ color: "#E654FF", cursor: "pointer" }} />
+                                <Image src={"https://res.cloudinary.com/dydvnnl6r/image/upload/v1758627168/x_oxmfio.webp"} width={26} height={26} alt='x-icon' />
                             </a>
                             <a
                                 className="mr-2 text-red-600 !font-sarabun"
@@ -214,7 +197,7 @@ const Footer = () => {
                                 rel="noopener noreferrer"
                                 aria-label="YouTube"
                             >
-                                <YouTube color="inherit" style={{ cursor: "pointer" }} />
+                                <Image src={"https://res.cloudinary.com/dydvnnl6r/image/upload/v1758627181/yt_zr5lkz.webp"} width={26} height={26} alt='youtube-icon' />
                             </a>
                             <a
                                 className="mr-2 !font-sarabun"
@@ -223,7 +206,7 @@ const Footer = () => {
                                 rel="noopener noreferrer"
                                 aria-label="Instagram"
                             >
-                                <Instagram style={{ color: "#bc2a8d", cursor: "pointer" }} />
+                                <Image src={"https://res.cloudinary.com/dydvnnl6r/image/upload/v1758627192/instagram_uqnyt8.webp"} width={26} height={26} alt='instagram-icon' />
                             </a>
                             <a
                                 className="mr-2 !font-sarabun"
@@ -232,7 +215,7 @@ const Footer = () => {
                                 rel="noopener noreferrer"
                                 aria-label="Facebook"
                             >
-                                <Facebook style={{ color: "#3b5998", cursor: "pointer" }} />
+                                <Image src={"https://res.cloudinary.com/dydvnnl6r/image/upload/v1758627202/fb_zbtgus.webp"} width={26} height={26} alt='facebook-icon' />
                             </a>
                         </div>
                     </div>

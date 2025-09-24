@@ -324,25 +324,31 @@ const CostOfLivingForm = ({
                             <CloseIcon className='text-black cursor-pointer hover:scale-125' />
                         </div>
                         <div className='lg:px-8 px-4 pt-6 lg:pt-0 flex flex-col gap-4 text-start max-w-[600px] mt-2'>
-                            <div className='text-[#02347D] text-base md:text-xl font-semibold'>Plan for Cost of Living in the {countryName}</div>
-                            <p className='text-xs md:text-sm text-justify'>The reality of living abroad is that of piled-up expenses like rent, groceries, and bus fares, threatening to drown your focus. Studying abroad shouldn’t mean counting every penny. That’s where EpiCred steps in.</p>
+                            <div className='text-[#02347D] text-base md:text-xl font-semibold'>Cover Rent, Food, and More Easily</div>
+                            <p className='text-xs md:text-sm text-justify'>Plan smart. Get loans that cover both education and living expenses</p>
                             <div className='flex flex-col gap-4'>
                                 <div className='flex items-center gap-2'>
                                     <CheckCircleIcon className='text-green-500' />
                                     <p className='text-xs md:text-sm text-justify'>
-                                        <span className='font-bold'>More Than Just Tuition: </span>  Loans that cover rent, meals, and daily life—so you’re never stretched thin.
+                                        Loans covering tuition + living costs
                                     </p>
                                 </div>
                                 <div className='flex items-center gap-2'>
                                     <CheckCircleIcon className='text-green-500' />
                                     <p className='text-xs md:text-sm text-justify'>
-                                        <span className='font-bold'>Tailored to You: </span>  Whether you’re splitting rent or flying solo, we’ve got your back.
+                                        Expert guidance for right loan amount
                                     </p>
                                 </div>
                                 <div className='flex items-center gap-2'>
                                     <CheckCircleIcon className='text-green-500' />
                                     <p className='text-xs md:text-sm text-justify'>
-                                        <span className='font-bold'>No More Money Stress: </span>  Study with confidence, not worry. Your future starts here—fully funded.
+                                        Free support, no service fee
+                                    </p>
+                                </div>
+                                <div className='flex items-center gap-2'>
+                                    <CheckCircleIcon className='text-green-500' />
+                                    <p className='text-xs md:text-sm text-justify'>
+                                        Faster approvals, minimal paperwork
                                     </p>
                                 </div>
                             </div>

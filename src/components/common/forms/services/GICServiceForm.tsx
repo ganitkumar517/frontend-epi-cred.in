@@ -309,25 +309,31 @@ const GICServiceForm = ({
                         </div>
                         <div className='flex flex-col justify-between lg:gap-16'>
                             <div className='lg:px-8 px-4 pt-6 lg:pt-0 flex flex-col gap-4 text-start max-w-[600px] mt-2 max-h-[300px]'>
-                                <div className='text-[#02347D] text-base md:text-xl font-semibold'>Open Your Canada GIC Account Online</div>
-                                <p className='text-xs md:text-sm text-justify'>Studying in Canada? You’ll need a GIC. We make it effortless – no confusion, no delays. Just simple steps to open your GIC account, so you can get your visa on time and start your Canadian journey with confidence.</p>
+                                <div className='text-[#02347D] text-base md:text-xl font-semibold'>No GIC, No Canada Visa </div>
+                                <p className='text-xs md:text-sm text-justify'>Without a valid GIC, your study permit may be rejected. Do not risk your future </p>
                                 <div className='flex flex-col gap-4'>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-success-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            Trusted Canadian banks – approved and secure.
+                                            Multiple trusted Canadian banks available
                                         </p>
                                     </div>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-success-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            Quick online setup – get your certificate within days.
+                                            Easy account opening from India
                                         </p>
                                     </div>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-success-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            Full support to meet all IRCC requirements.
+                                            Fast processing with guaranteed fund safety
+                                        </p>
+                                    </div>
+                                    <div className='flex items-center gap-2'>
+                                        <CheckCircleIcon className='text-success-500' />
+                                        <p className='text-xs md:text-sm text-justify'>
+                                            Guidance at every step
                                         </p>
                                     </div>
                                 </div>

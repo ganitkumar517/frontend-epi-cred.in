@@ -323,25 +323,25 @@ const TexBenefitsForm = ({
                         </div>
                         <div className='flex flex-col justify-between lg:gap-20'>
                             <div className='lg:px-8 px-4 pt-6 lg:pt-0 flex flex-col gap-4 text-start max-w-[600px] mt-2 max-h-[300px]'>
-                                <div className='text-[#02347D] text-base md:text-xl font-semibold'>Tax Benefits on Education Loans</div>
-                                <p className='text-xs md:text-sm text-justify'>What if your education loan could save you money, too? With EpiCred, it can. Our loans qualify for tax benefits, helping you or your family reduce taxable income while investing in your future. </p>
+                                <div className='text-[#02347D] text-base md:text-xl font-semibold'>Education Loan + Section 80E = Smarter Savings</div>
+                                <p className='text-xs md:text-sm text-justify'>Do not miss Section 80E benefits. Your education loan can cut taxes for up to 8 years. </p>
                                 <div className='flex flex-col gap-4'>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-green-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            Interest paid is tax-deductible under Section 80E (as per local laws).
+                                            Interest deduction under Section 80E
                                         </p>
                                     </div>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-green-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            No upper limit on tax savings over the loan tenure.
+                                            Savings for up to 8 years
                                         </p>
                                     </div>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-green-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            Helps reduce financial burden post-graduation.
+                                            Lower tax burden on parents/co-borrowers
                                         </p>
                                     </div>
                                 </div>

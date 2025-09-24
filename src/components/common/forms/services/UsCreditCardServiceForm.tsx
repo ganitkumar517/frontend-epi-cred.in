@@ -310,25 +310,25 @@ const UsCreditCardServiceForm = ({
                         </div>
                         <div className='flex flex-col justify-between lg:gap-16'>
                             <div className='lg:px-8 px-4 pt-6 lg:pt-0 flex flex-col gap-4 text-start max-w-[600px] mt-2 max-h-[300px]'>
-                                <div className='text-[#02347D] text-base md:text-xl font-semibold'>Apply for a US Student Credit Card</div>
-                                <p className='text-xs md:text-sm text-justify'>Living in the US means building your credit history early. But getting a card without an SSN or income can be hard. We make it easy for students with smart, student-first credit card options, so you start strong financially.</p>
+                                <div className='text-[#02347D] text-base md:text-xl font-semibold'>Get Your First Student Credit Card in the USA</div>
+                                <p className='text-xs md:text-sm text-justify'>Start living like a local, not a visitor</p>
                                 <div className='flex flex-col gap-4'>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-success-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            No SSN required: tailored for international students.
+                                            Easy approval for students
                                         </p>
                                     </div>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-success-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            Build credit history from day one in the USA.
+                                            No prior credit history needed
                                         </p>
                                     </div>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-success-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            Rewards on daily spends: save as you live.
+                                            Helps build US credit score
                                         </p>
                                     </div>
                                 </div>

@@ -323,25 +323,25 @@ const CheckCibilScoreForm = ({
                         </div>
                         <div className='flex flex-col justify-between lg:gap-20'>
                             <div className='lg:px-8 px-4 pt-6 lg:pt-0 flex flex-col gap-4 text-start max-w-[600px] mt-2 max-h-[300px]'>
-                                <div className='text-[#02347D] text-base md:text-xl font-semibold'>Check Your CIBIL Score for Loan Help</div>
-                                <p className='text-xs md:text-sm text-justify'>Worried about your or your co-applicant’s credit score? At EpiCred, we don’t just look at numbers—we look at your potential. And we help you understand how credit scores affect your loan options, with solutions for every situation. </p>
+                                <div className='text-[#02347D] text-base md:text-xl font-semibold'>Education Loans Possible Even with Low CIBIL </div>
+                                <p className='text-xs md:text-sm text-justify'>CIBIL matters, but your dream matters more. We match you with lenders who approve based on profile, not just score. </p>
                                 <div className='flex flex-col gap-4'>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-green-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            Moderate CIBIL score? We guide you to improve it or find alternate options.
+                                            Education loan guidance even with moderate CIBIL
                                         </p>
                                     </div>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-green-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            Loan eligibility is explained clearly with or without a co-borrower.
+                                            Lenders who focus on profile, not just score
                                         </p>
                                     </div>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-green-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            No rejection surprises—pre-approval assessments available.
+                                            Improve approval chances with our free support
                                         </p>
                                     </div>
                                 </div>

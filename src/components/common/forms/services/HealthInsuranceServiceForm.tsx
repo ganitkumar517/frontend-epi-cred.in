@@ -309,25 +309,31 @@ const HealthInsuranceServiceForm = ({
                         </div>
                         <div className='flex flex-col justify-between lg:gap-16'>
                             <div className='lg:px-8 px-4 pt-6 lg:pt-0 flex flex-col gap-4 text-start max-w-[600px] mt-2 max-h-[300px]'>
-                                <div className='text-[#02347D] text-base md:text-xl font-semibold'>Buy Student Health Insurance Abroad</div>
-                                <p className='text-xs md:text-sm text-justify'>Getting sick in a new country is scary. Paying for it shouldn’t be. Our student health insurance plans are designed for your safety and peace of mind, so you can focus on classes, not hospital bills.</p>
+                                <div className='text-[#02347D] text-base md:text-xl font-semibold'>Because Health Can’t Be Compromised Abroad </div>
+                                <p className='text-xs md:text-sm text-justify'>Medical bills abroad are costly. We connect you with trusted insurance providers for affordable student coverage.</p>
                                 <div className='flex flex-col gap-4'>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-success-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            Meets university & visa health insurance requirements.
+                                            Plans from trusted global insurance providers
                                         </p>
                                     </div>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-success-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            Covers doctor visits, emergencies, and more.
+                                            Covers hospitalization, emergencies and check-ups
                                         </p>
                                     </div>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-success-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            Claim support – because health worries never wait.
+                                            Affordable premiums for students
+                                        </p>
+                                    </div>
+                                    <div className='flex items-center gap-2'>
+                                        <CheckCircleIcon className='text-success-500' />
+                                        <p className='text-xs md:text-sm text-justify'>
+                                            Support in selecting the right plan
                                         </p>
                                     </div>
                                 </div>

@@ -323,25 +323,31 @@ const APREducationLoanForm = ({
                         </div>
                         <div className='flex flex-col justify-between lg:gap-20'>
                             <div className='lg:px-8 px-4 pt-6 lg:pt-0 flex flex-col gap-4 text-start max-w-[600px] mt-2 max-h-[300px]'>
-                                <div className='text-[#02347D] text-base md:text-xl font-semibold'>Understand APR on Your Education Loan</div>
-                                <p className='text-xs md:text-sm text-justify'>APR sounds complicated, but it’s really just the total cost of your loan. At EpiCred, we break it down for you—what you’re paying, why, and when. So you know exactly what you’re signing up for—and can make a smart, stress-free choice.</p>
+                                <div className='text-[#02347D] text-base md:text-xl font-semibold'>APR Matters. So, Do Not Pay More Than You Should </div>
+                                <p className='text-xs md:text-sm text-justify'>APR includes all charges. We simplify it and connect you with fair lenders. </p>
                                 <div className='flex flex-col gap-4'>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-green-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            APR includes interest + fees, no hidden costs.
+                                            Lowest APR = more savings over years
                                         </p>
                                     </div>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-green-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            Compare offers with clarity before committing.
+                                            Transparent comparison of lenders
                                         </p>
                                     </div>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-green-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            Honest guidance to help you choose the best-fit option.
+                                            Avoid hidden costs
+                                        </p>
+                                    </div>
+                                    <div className='flex items-center gap-2'>
+                                        <CheckCircleIcon className='text-green-500' />
+                                        <p className='text-xs md:text-sm text-justify'>
+                                            Free guidance to pick the best option
                                         </p>
                                     </div>
                                 </div>

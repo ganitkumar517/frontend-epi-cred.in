@@ -11,6 +11,7 @@ import Nav from '../common/Nav'
 import ClaimFormDialog from './ClaimFormDialog'
 import Confetti from "react-confetti";
 import FooterSection from './FooterSection'
+import Footer from '../common/Footer'
 
 
 
@@ -42,7 +43,7 @@ export default function page() {
                     isShow={isDialogOpen}
                     onClose={handleFormClose}
                     prize="Request Callback"
-                     onClickName='Explore more Page Request Callback'
+                    onClickName='Explore more Page Request Callback'
                     leadBySource={typeof window !== "undefined" ? window.location.href : "fallback-url"}
 
                 />
@@ -50,7 +51,7 @@ export default function page() {
                 <BestDeals />
                 <ExploreScholarship />
                 <ExploreChat />
-                <FAQ topic='home-page' />
+                {/* <FAQ topic='home-page' /> */}
                 <BookSession />
                 {showConfetti && (
                     <div className="fixed top-0 left-0 w-full h-full z-[100003] pointer-events-none">
@@ -59,8 +60,8 @@ export default function page() {
                 )}
             </div>
             <FooterSection />
-
+            {/* <Footer /> */}
         </div>
-       
+
     )
 }

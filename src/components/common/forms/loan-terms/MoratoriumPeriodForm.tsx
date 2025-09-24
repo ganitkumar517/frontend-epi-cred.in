@@ -323,25 +323,25 @@ const MoratoriumPeriodForm = ({
                         </div>
                         <div className='flex flex-col justify-between lg:gap-20'>
                             <div className='lg:px-8 px-4 pt-6 lg:pt-0 flex flex-col gap-4 text-start max-w-[600px] mt-2 max-h-[300px]'>
-                                <div className='text-[#02347D] text-base md:text-xl font-semibold'>Use Moratorium Period to Delay EMIs</div>
-                                <p className='text-xs md:text-sm text-justify'>Repaying a loan while still studying? That’s not fair, and we don’t expect you to. EpiCred’s moratorium period gives you the breathing room you need, so you can focus on classes now and repayments later.</p>
+                                <div className='text-[#02347D] text-base md:text-xl font-semibold'>Education Loan with No EMIs While Studying </div>
+                                <p className='text-xs md:text-sm text-justify'>Get an education loan with a moratorium. Get the best deal, study now, and repay later. </p>
                                 <div className='flex flex-col gap-4'>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-green-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            No EMI during your course + extra buffer period after graduation.
+                                            No EMI till after course completion
                                         </p>
                                     </div>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-green-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            Optional interest servicing if you want to reduce future EMIs.
+                                            Extra grace period post-graduation
                                         </p>
                                     </div>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-green-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            Flexible terms that adapt to your career path.
+                                            Flexible repayment aligned with career growth
                                         </p>
                                     </div>
                                 </div>

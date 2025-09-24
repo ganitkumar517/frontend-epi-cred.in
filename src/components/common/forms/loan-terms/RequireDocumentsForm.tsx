@@ -324,25 +324,31 @@ const RequireDocumentsForm = ({
                         </div>
                         <div className='flex flex-col justify-between lg:gap-20'>
                             <div className='lg:px-8 px-4 pt-6 lg:pt-0 flex flex-col gap-4 text-start max-w-[600px] mt-2 max-h-[300px]'>
-                                <div className='text-[#02347D] text-base md:text-xl font-semibold'>Check Required Documents for Loan </div>
-                                <p className='text-xs md:text-sm text-justify'>The paperwork for student loans can feel like a maze, but it doesn’t have to. At EpiCred, we simplify the process and tell you exactly what’s needed, with no hidden surprises. One step at a time, we help you get everything in place easily.</p>
+                                <div className='text-[#02347D] text-base md:text-xl font-semibold'>Documents Sorted. Loan Approved. Dreams Unstoppable</div>
+                                <p className='text-xs md:text-sm text-justify'>From income proofs to admission letters, we help you prepare every document, so no file goes incomplete.</p>
                                 <div className='flex flex-col gap-4'>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-green-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            Clear checklist of required documents, no guesswork.
+                                            Clear checklist of required documents
                                         </p>
                                     </div>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-green-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            Accepts digital submissions to save time and travel.
+                                            End-to-end support in arranging papers
                                         </p>
                                     </div>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-green-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            Dedicated support to guide you through every step.
+                                            Avoid rejection due to missing docs
+                                        </p>
+                                    </div>
+                                    <div className='flex items-center gap-2'>
+                                        <CheckCircleIcon className='text-green-500' />
+                                        <p className='text-xs md:text-sm text-justify'>
+                                            Free guidance, no extra charges
                                         </p>
                                     </div>
                                 </div>

@@ -323,25 +323,31 @@ const AbroadEducationServiceForm = ({
                         </div>
                         <div className='flex flex-col justify-between lg:gap-16'>
                             <div className='lg:px-8 px-4 pt-6 lg:pt-0 flex flex-col gap-4 text-start max-w-[600px] mt-2 max-h-[300px]'>
-                                <div className='text-[#02347D] text-base md:text-xl font-semibold'>Get Education Loan for Studying Abroad </div>
-                                <p className='text-xs md:text-sm text-justify'>Leaving home to study abroad is brave. Financing it shouldn’t be a battle. Our abroad education loans are your passport to global learning, without stressing over bank visits and hidden terms. We’re here to help you go global smoothly.</p>
+                                <div className='text-[#02347D] text-base md:text-xl font-semibold'>Make Your Study Abroad Dream a Reality</div>
+                                <p className='text-xs md:text-sm text-justify'>Finance your abroad dream with fast, affordable education loans</p>
                                 <div className='flex flex-col gap-4'>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-success-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            Pre-admission loans are available so you can apply worry-free.
+                                            Collateral and non-collateral options
                                         </p>
                                     </div>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-success-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            Covers tuition, living, flights, and more – all in one loan.
+                                            Flexible eligibility
                                         </p>
                                     </div>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-success-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            Collateral-free options for top international universities.
+                                            Loans up to INR 1.5 Cr available
+                                        </p>
+                                    </div>
+                                    <div className='flex items-center gap-2'>
+                                        <CheckCircleIcon className='text-success-500' />
+                                        <p className='text-xs md:text-sm text-justify'>
+                                            Free loan assistance
                                         </p>
                                     </div>
                                 </div>

@@ -324,25 +324,25 @@ const LoanWithoutCollateralForm = ({
                         </div>
                         <div className='flex flex-col justify-between lg:gap-20'>
                             <div className='lg:px-8 px-4 pt-6 lg:pt-0 flex flex-col gap-4 text-start max-w-[600px] mt-2 max-h-[300px]'>
-                                <div className='text-[#02347D] text-base md:text-xl font-semibold'>Apply for Loan Without Collateral</div>
-                                <p className='text-xs md:text-sm text-justify'>Not having property or assets shouldn't stop you from studying abroad. At EpiCred, we understand that your dreams matter more than your balance sheet. That’s why we offer education loans without asking for collateral—so you can move forward with confidence, not fear.</p>
+                                <div className='text-[#02347D] text-base md:text-xl font-semibold'>Education Loans Backed by Your Potential, Not Your Property </div>
+                                <p className='text-xs md:text-sm text-justify'>Your talent is your biggest security. Get the loan you deserve, without putting family assets at risk.</p>
                                 <div className='flex flex-col gap-4'>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-green-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            Ideal for students with strong academic profiles or admission to top institutes.
+                                            Based on your future earning potential
                                         </p>
                                     </div>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-green-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            Based on future earning potential, not just current finances.
+                                            Fast approvals with minimal paperwork
                                         </p>
                                     </div>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-green-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            Fast approvals with minimal paperwork.
+                                            Free expert help, no extra charges
                                         </p>
                                     </div>
                                 </div>

@@ -257,25 +257,25 @@ const CounsellingForm = ({
                             <CloseIcon className='text-black cursor-pointer hover:scale-125' />
                         </div>
                         <div className='lg:px-8 px-4 pt-6 lg:pt-0 flex flex-col gap-4 text-start max-w-[600px] mt-2'>
-                            <div className='text-[#02347D] text-base md:text-xl font-semibold'>Start Your Education Journey With EpiCred Counselling</div>
-                            <p className='text-xs md:text-sm text-justify'>At EpiCred, we bring together everything you need to start your higher education journey. From funding your course to finding the right documents, travel help, or even setting up your first bank account, we know how overwhelming it can feel. We’ve done the homework, so you don’t have to. Elevate your life with our one-stop experience.</p>
+                            <div className='text-[#02347D] text-base md:text-xl font-semibold'>Unsure Which Education Loan to Choose? Let’s Talk </div>
+                            <p className='text-xs md:text-sm text-justify'>Education loans can be confusing with so many banks, rates, and terms. Our free counseling helps choose the right one.</p>
                             <div className='flex flex-col gap-4'>
                                 <div className='flex items-center gap-2'>
                                     <CheckCircleIcon className='text-success-500' />
                                     <p className='text-xs md:text-sm text-justify'>
-                                        Tired of endless forms, approvals, and last-minute scrambles? We simplify it all so you’re ready faster.
+                                        Free counseling sessions with zero service charges
                                     </p>
                                 </div>
                                 <div className='flex items-center gap-2'>
                                     <CheckCircleIcon className='text-success-500' />
                                     <p className='text-xs md:text-sm text-justify'>
-                                        Wondering how to pay for tuition, housing, or your next flight? We've got your back—every rupee, dollar, or euro of it.
+                                        Compare multiple lenders in one place, explained simply
                                     </p>
                                 </div>
                                 <div className='flex items-center gap-2'>
                                     <CheckCircleIcon className='text-success-500' />
                                     <p className='text-xs md:text-sm text-justify'>
-                                        Lost in visa rules, account setups, or what insurance to pick? We guide you step-by-step, with nothing left unexplained.
+                                        Full support till disbursement
                                     </p>
                                 </div>
                             </div>

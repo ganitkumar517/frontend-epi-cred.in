@@ -311,25 +311,31 @@ const SimCardServiceForm = ({
                         </div>
                         <div className='flex flex-col justify-between lg:gap-16'>
                             <div className='lg:px-8 px-4 pt-6 lg:pt-0 flex flex-col gap-4 text-start max-w-[600px] mt-2 max-h-[300px]'>
-                                <div className='text-[#02347D] text-base md:text-xl font-semibold'>Order Your International SIM Card </div>
-                                <p className='text-xs md:text-sm text-justify'>You land in a new country, but can’t call your family or access data. Not on our watch. With our international SIM cards, you stay connected from the moment you land. No roaming shock, no signal stress.</p>
+                                <div className='text-[#02347D] text-base md:text-xl font-semibold'>Order Your International SIM Card</div>
+                                <p className='text-xs md:text-sm text-justify'>The first thing you want after landing abroad is to call home. With our international SIM card, you can do that without worrying about roaming bills.</p>
                                 <div className='flex flex-col gap-4'>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-success-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            Affordable data & call plans – tailored for students.
+                                            Affordable student-friendly data and call plans
                                         </p>
                                     </div>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-success-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            SIM delivered before travel – activate instantly.
+                                            SIM delivered before you travel
                                         </p>
                                     </div>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-success-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            Stay connected with family from Day 1.
+                                            Reliable coverage in top study destinations
+                                        </p>
+                                    </div>
+                                    <div className='flex items-center gap-2'>
+                                        <CheckCircleIcon className='text-success-500' />
+                                        <p className='text-xs md:text-sm text-justify'>
+                                            Stay connected with family and friends from Day 1
                                         </p>
                                     </div>
                                 </div>

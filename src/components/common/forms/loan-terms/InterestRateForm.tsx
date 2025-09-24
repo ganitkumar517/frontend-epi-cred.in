@@ -323,25 +323,31 @@ const InterestRateForm = ({
                         </div>
                         <div className='flex flex-col justify-between lg:gap-20'>
                             <div className='lg:px-8 px-4 pt-6 lg:pt-0 flex flex-col gap-4 text-start max-w-[600px] mt-2 max-h-[300px]'>
-                                <div className='text-[#02347D] text-base md:text-xl font-semibold'>Understand Student Loan Interest Rates</div>
-                                <p className='text-xs md:text-sm text-justify'>Interest rates can make or break your loan decision. That’s why at EpiCred, we offer competitive, transparent rates that work in your favor, so you can focus on your education, not the numbers stressing you out.</p>
+                                <div className='text-[#02347D] text-base md:text-xl font-semibold'>Your Education Loan Should Not Cost More Than Your Degree </div>
+                                <p className='text-xs md:text-sm text-justify'>Even a 0.5% difference in rate means lakhs saved. We find the best deal for you.</p>
                                 <div className='flex flex-col gap-4'>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-green-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            Flexible interest rate options, fixed and floating.
+                                            Lowest rate options, all compared in one place
                                         </p>
                                     </div>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-green-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            Lower rates for high-ranked universities or top scorers.
+                                            Flexible interest rate options, fixed and floating
                                         </p>
                                     </div>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-green-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            No hidden charges or fine-print surprises.
+                                            Free expert guidance, no service fee
+                                        </p>
+                                    </div>
+                                    <div className='flex items-center gap-2'>
+                                        <CheckCircleIcon className='text-green-500' />
+                                        <p className='text-xs md:text-sm text-justify'>
+                                            Rates matched to your profile, not random offers
                                         </p>
                                     </div>
                                 </div>

@@ -327,25 +327,31 @@ const DomesticEducationServiceForm = ({
                         </div>
                         <div className='flex flex-col justify-between lg:gap-16'>
                             <div className='lg:px-8 px-4 pt-6 lg:pt-0 flex flex-col gap-4 text-start max-w-[600px] mt-2 max-h-[300px]'>
-                                <div className='text-[#02347D] text-base md:text-xl font-semibold'>Finance Your Education in India</div>
-                                <p className='text-xs md:text-sm text-justify'>You want to study in India but need a hand with the fees. Our education loans for Indian colleges are here to bridge that gap, giving you the freedom to learn first and pay later, without burdening your family.</p>
+                                <div className='text-[#02347D] text-base md:text-xl font-semibold'>Your Path to an Education Loan Without the Headaches</div>
+                                <p className='text-xs md:text-sm text-justify'>Get education loans at lowest market rates</p>
                                 <div className='flex flex-col gap-4'>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-success-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            Zero hidden charges – clear and student-friendly terms.
+                                            Fast disbursement
                                         </p>
                                     </div>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-success-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            Fast-track approval for recognized Indian institutions.
+                                            Collateral and non-collateral options
                                         </p>
                                     </div>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-success-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            EMIs that start small and grow with you.
+                                            Expert guidance
+                                        </p>
+                                    </div>
+                                    <div className='flex items-center gap-2'>
+                                        <CheckCircleIcon className='text-success-500' />
+                                        <p className='text-xs md:text-sm text-justify'>
+                                            No service fee
                                         </p>
                                     </div>
                                 </div>

@@ -113,7 +113,7 @@ export const navContent = [
                     { "name": "HDFC Credila Education Loan", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731489293/bank-logo/osjihiwool7ldji7q4oz.svg", "href": "/education-loan/hdfc-credila-education-loan" },
                     // { "name": "Axis Bank Education Loan", "icon": "/vectors/trending-icon.svg" },
                     { "name": "Auxilo Education Loan", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731489291/bank-logo/yoi8mxxirehskpdt32y7.svg", "href": "/education-loan/auxilo-education-loan" },
-                    { "name": "ICICI Bank Education Loan", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731489291/bank-logo/yoi8mxxirehskpdt32y7.svg", "href": "/education-loan/icici-bank-study-loan" },
+                    { "name": "ICICI Bank Education Loan", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731489293/bank-logo/tjismsq2vlzgshhstzbx.svg", "href": "/education-loan/icici-bank-study-loan" },
                     // { "name": "Bank Of Baroda Education Loan", "icon": "/vectors/trending-icon.svg" },
                     { "name": "Prodigy Finance Education Loan", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731489294/bank-logo/epqu5pelmvivkuyz495h.svg", "href": "/education-loan/prodigy-finance-education-loan" },
                     { "name": "IDFC Bank Education Loan", "icon": "https://res.cloudinary.com/dydvnnl6r/image/upload/v1731489291/bank-logo/hczrrfxcgmcslmuxgwt4.svg", "href": "/education-loan/idfc-bank-education-loan" },

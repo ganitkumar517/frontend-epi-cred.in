@@ -325,25 +325,31 @@ const CountryForm = ({
                         </div>
                         <div className='flex flex-col justify-between lg:gap-16'>
                             <div className='lg:px-8 px-4 pt-6 lg:pt-0 flex flex-col gap-4 text-start max-w-[600px] mt-2 max-h-[300px]'>
-                                <div className='text-[#02347D] text-base md:text-xl font-semibold'>Get a {countryName} Education Loan Without Hassle</div>
-                                <p className='text-xs md:text-sm text-justify'>You’ve worked hard to earn that university offer. The excitement is real, but so is the stress of funding it. At EpiCred, we believe money should never stand between you and your dreams. That’s why we’ve built an education loan process that speaks your needs – simple, quick, and built entirely around your needs. The support that shows up when you need it most.</p>
+                                <div className='text-[#02347D] text-base md:text-xl font-semibold'>Your {countryName} Dream Deserves the Right Education Loan </div>
+                                <p className='text-xs md:text-sm text-justify'>Studying in the {countryName} should excite you, not stress you. With the right education loan, we will handle the money part for you.</p>
                                 <div className='flex flex-col gap-4'>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-success-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            <span className='font-bold'>No collateral required – </span> secure funding even if you don’t own assets.
+                                            Free guidance, zero service charges
                                         </p>
                                     </div>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-success-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            <span className='font-bold'>Get loan approval before admission – </span> apply early and plan confidently.
+                                            Loan options without collateral
                                         </p>
                                     </div>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-success-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            <span className='font-bold'>Covers all costs – </span>  tuition, living, travel, insurance – everything you need abroad.
+                                            Complete help with documentation
+                                        </p>
+                                    </div>
+                                    <div className='flex items-center gap-2'>
+                                        <CheckCircleIcon className='text-success-500' />
+                                        <p className='text-xs md:text-sm text-justify'>
+                                            Quick approvals with multiple lender tie-ups
                                         </p>
                                     </div>
                                 </div>

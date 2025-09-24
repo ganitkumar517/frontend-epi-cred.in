@@ -323,25 +323,31 @@ const WithoutCoApplicantForm = ({
                         </div>
                         <div className='flex flex-col justify-between lg:gap-20'>
                             <div className='lg:px-8 px-4 pt-6 lg:pt-0 flex flex-col gap-4 text-start max-w-[600px] mt-2 max-h-[300px]'>
-                                <div className='text-[#02347D] text-base md:text-xl font-semibold'>Get a Loan Without a Co-applicant</div>
-                                <p className='text-xs md:text-sm text-justify'>Don’t have a co-applicant to support your application? That’s okay. At EpiCred, we believe in second chances. We evaluate your academic merit and university reputation to help you secure a loan even without a financial co-applicant.</p>
+                                <div className='text-[#02347D] text-base md:text-xl font-semibold'>No Collateral? No Problem. Get Your Education Loan </div>
+                                <p className='text-xs md:text-sm text-justify'>Collateral-free education loans mean you study abroad without risking assets. Our expert loan advisors ensure your application gets approved. </p>
                                 <div className='flex flex-col gap-4'>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-green-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            Special schemes for high-ranked global universities.
+                                            No property or assets required
                                         </p>
                                     </div>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-green-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            Support for students without parental financial backing.
+                                            Approval based on your profile and future potential
                                         </p>
                                     </div>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-green-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            Customized assessment based on future employability.
+                                            Faster process with minimal paperwork
+                                        </p>
+                                    </div>
+                                    <div className='flex items-center gap-2'>
+                                        <CheckCircleIcon className='text-green-500' />
+                                        <p className='text-xs md:text-sm text-justify'>
+                                            Free expert support, no hidden charges
                                         </p>
                                     </div>
                                 </div>

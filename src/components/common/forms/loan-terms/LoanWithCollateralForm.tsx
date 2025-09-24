@@ -324,25 +324,31 @@ const LoanWithCollateralForm = ({
                         </div>
                         <div className='flex flex-col justify-between lg:gap-20'>
                             <div className='lg:px-8 px-4 pt-6 lg:pt-0 flex flex-col gap-4 text-start max-w-[600px] mt-2 max-h-[300px]'>
-                                <div className='text-[#02347D] text-base md:text-xl font-semibold'>Apply for Loan With Collateral </div>
-                                <p className='text-xs md:text-sm text-justify'>If you have an asset and are looking for a larger loan amount or a lower interest rate, a collateral-backed loan might be your best bet. EpiCred helps you use what you have to fund where you’re going—securely and smartly.</p>
+                                <div className='text-[#02347D] text-base md:text-xl font-semibold'>Secure Your Dream University with a Collateral Loan </div>
+                                <p className='text-xs md:text-sm text-justify'>Collateral education loan, more money, less worries. Our experts will help you.</p>
                                 <div className='flex flex-col gap-4'>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-green-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            Higher loan amounts—up to the full cost of education.
+                                            Higher loan amounts for top universities
                                         </p>
                                     </div>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-green-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            Lower interest rates and longer repayment periods.
+                                            Lower interest rates
                                         </p>
                                     </div>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-green-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            Quick valuation and legal process assistance.
+                                            Guidance to avoid collateral-related risks
+                                        </p>
+                                    </div>
+                                    <div className='flex items-center gap-2'>
+                                        <CheckCircleIcon className='text-green-500' />
+                                        <p className='text-xs md:text-sm text-justify'>
+                                            Free support, zero extra charges
                                         </p>
                                     </div>
                                 </div>

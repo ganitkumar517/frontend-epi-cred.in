@@ -321,25 +321,31 @@ const RefinanceServiceForm = ({
                         </div>
                         <div className='flex flex-col justify-between lg:gap-16'>
                             <div className='lg:px-8 px-4 pt-6 lg:pt-0 flex flex-col gap-4 text-start max-w-[600px] mt-2 max-h-[300px]'>
-                                <div className='text-[#02347D] text-base md:text-xl font-semibold'>Refinance Your Existing Student Loan</div>
-                                <p className='text-xs md:text-sm text-justify'>Loan EMIs dragging you down after graduation? We help you refinance and reduce that burden. Lower your interest, free up your budget, and take control of your future with smarter repayment options.</p>
+                                <div className='text-[#02347D] text-base md:text-xl font-semibold'>Why Pay More? Refinance and Save Big </div>
+                                <p className='text-xs md:text-sm text-justify'>Refinance your student loan at better rates and reduce your EMI load. Save money, repay faster, and breathe easy.</p>
                                 <div className='flex flex-col gap-4'>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-success-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            Lower your monthly payments.
+                                            Get lower interest rates instantly
                                         </p>
                                     </div>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-success-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            Combine multiple loans into one – easier to manage.
+                                            Reduce monthly EMIs with flexible terms
                                         </p>
                                     </div>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-success-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            Get more time to repay – on your terms.
+                                            Switch from unsecured to secured loans
+                                        </p>
+                                    </div>
+                                    <div className='flex items-center gap-2'>
+                                        <CheckCircleIcon className='text-success-500' />
+                                        <p className='text-xs md:text-sm text-justify'>
+                                            100% free guidance and quick process
                                         </p>
                                     </div>
                                 </div>

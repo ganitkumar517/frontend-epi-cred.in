@@ -323,25 +323,31 @@ const MarginMoneyForm = ({
                         </div>
                         <div className='flex flex-col justify-between lg:gap-20'>
                             <div className='lg:px-8 px-4 pt-6 lg:pt-0 flex flex-col gap-4 text-start max-w-[600px] mt-2 max-h-[300px]'>
-                                <div className='text-[#02347D] text-base md:text-xl font-semibold'>Learn About Margin Money in Loans</div>
-                                <p className='text-xs md:text-sm text-justify'>Ever heard of “margin money” and felt confused? You’re not alone. At EpiCred, we explain everything clearly. And the best part? We offer low-to-zero margin money loans, so you don’t have to dig deep into your savings before help arrives. </p>
+                                <div className='text-[#02347D] text-base md:text-xl font-semibold'>Your Loan Should Fund You, Not Drain You</div>
+                                <p className='text-xs md:text-sm text-justify'>Why pay extra from your pocket? Let’s find options that reduce margin money.</p>
                                 <div className='flex flex-col gap-4'>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-green-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            Margin money as low as 0% for top courses and institutions.
+                                            Clarity on exact margin money required
                                         </p>
                                     </div>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-green-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            EpiCred funds up to 100% of your total education cost.
+                                            Compare lenders with lowest margin money
                                         </p>
                                     </div>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-green-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            Transparent breakdown of what you pay vs. what we cover.
+                                            Avoid last-minute payment shocks
+                                        </p>
+                                    </div>
+                                    <div className='flex items-center gap-2'>
+                                        <CheckCircleIcon className='text-green-500' />
+                                        <p className='text-xs md:text-sm text-justify'>
+                                            Free guidance, zero service charges
                                         </p>
                                     </div>
                                 </div>

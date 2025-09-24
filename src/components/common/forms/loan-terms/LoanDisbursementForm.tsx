@@ -326,25 +326,25 @@ const LoanDisbursementForm = ({
                         </div>
                         <div className='flex flex-col justify-between lg:gap-20'>
                             <div className='lg:px-8 px-4 pt-6 lg:pt-0 flex flex-col gap-4 text-start max-w-[600px] mt-2 max-h-[300px]'>
-                                <div className='text-[#02347D] text-base md:text-xl font-semibold'>Track Your Loan Disbursement Easily</div>
-                                <p className='text-xs md:text-sm text-justify'>You got the loan, but how and when does the money actually reach you? With EpiCred, disbursement is smooth, timely, and in sync with your academic calendar. Because when it’s time to pay fees, there’s no room for delays.</p>
+                                <div className='text-[#02347D] text-base md:text-xl font-semibold'>One Delay in Loan Disbursement Can Cost You Your Seat </div>
+                                <p className='text-xs md:text-sm text-justify'>We coordinate with banks to ensure your loan is released exactly when your university asks for it. </p>
                                 <div className='flex flex-col gap-4'>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-green-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            Disbursed directly to the university or your account, based on your needs.
+                                            End-to-end support until money is released
                                         </p>
                                     </div>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-green-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            Milestone-based disbursement for multi-year courses.
+                                            Timely disbursement aligned with university deadlines
                                         </p>
                                     </div>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-green-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            Transparent tracking so you know exactly when and how much.
+                                            Free help, no charges
                                         </p>
                                     </div>
                                 </div>

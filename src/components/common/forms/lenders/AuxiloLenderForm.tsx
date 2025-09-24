@@ -326,25 +326,31 @@ const AuxiloLenderForm = ({
                         </div>
                         <div className='flex flex-col justify-between lg:gap-16'>
                             <div className='lg:px-8 px-4 pt-6 lg:pt-0 flex flex-col gap-4 text-start max-w-[600px] mt-2 max-h-[300px]'>
-                                <div className='text-[#F36614] text-base md:text-xl font-semibold'>Find Best Loan Offers from Auxilo</div>
-                                <p className='text-xs md:text-sm text-justify'>Dream big? Funding your education shouldn’t hold you back. Loans can feel overwhelming with all the paperwork and delays. EpiCred takes the stress away, guiding you to the right loan with speed and clarity. You focus on your future—we’ll take care of the rest.</p>
+                                <div className='text-[#F36614] text-base md:text-xl font-semibold'>Smooth Loan Process with Auxilo and EpiCred </div>
+                                <p className='text-xs md:text-sm text-justify'>Skip the confusion. Apply for your Auxilo loan with us. Fast, simple, and free.</p>
                                 <div className='flex flex-col gap-4'>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-success-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            <span className='font-bold'>Transparent Guidance, No Hidden Charges: </span> We break down every detail, so you're never surprised by hidden fees or confusing terms.
+                                            Compare Auxilo loan with other lenders
                                         </p>
                                     </div>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-success-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            <span className='font-bold'>Faster Approvals, Less Hassle: </span> We streamline the entire loan process with each lender. So you get your education loan faster without running in circles.
+                                            Increase approval chances with expert guidance
                                         </p>
                                     </div>
                                     <div className='flex items-center gap-2'>
                                         <CheckCircleIcon className='text-success-500' />
                                         <p className='text-xs md:text-sm text-justify'>
-                                            <span className='font-bold'>Best Deals, Always: </span> EpiCred compares offers across multiple institutions to ensure you get the most student-friendly interest rates and terms.
+                                            End-to-end support, no service charges
+                                        </p>
+                                    </div>
+                                    <div className='flex items-center gap-2'>
+                                        <CheckCircleIcon className='text-success-500' />
+                                        <p className='text-xs md:text-sm text-justify'>
+                                            Faster process, fewer rejections
                                         </p>
                                     </div>
                                 </div>

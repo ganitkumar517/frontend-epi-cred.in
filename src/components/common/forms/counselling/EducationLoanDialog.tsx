@@ -6,12 +6,14 @@ import AvailEducation from '@/components/cta/AvailEducation';
 type ClaimFormDialogProps = {
     isShow: boolean;
     onClose: (formSubmitted: boolean) => void;
+    startReopenTimer: any
 };
 
 
 const EducationLoanDialog = ({
     isShow,
     onClose,
+    startReopenTimer
 }: ClaimFormDialogProps) => {
 
 
@@ -31,7 +33,7 @@ const EducationLoanDialog = ({
             <div className='absolute md:right-2 lg:right-4 right-1 top-1 md:top-2' onClick={() => handleClose(false)}>
                 <CloseIcon className='text-black cursor-pointer hover:scale-125' />
             </div>
-            <AvailEducation />
+            <AvailEducation  startReopenTimer={ startReopenTimer} />
         </Dialog >
     );
 };

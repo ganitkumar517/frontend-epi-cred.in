@@ -16,6 +16,7 @@ import CountryCover from './CountryCover'
 import Benefits from './Benefits'
 import HowToApply from './HowToApply'
 import WhyUse from './WhyUse'
+import AuthorName from '../common/AuthorName'
 
 export default function page() {
   const internationalSectionRef = useRef<HTMLDivElement>(null);
@@ -61,6 +62,7 @@ export default function page() {
           <OurTools />
           <OurServices />
           <FaqPage />
+          <AuthorName authorId='Simran-Jakhar-4' />
         </div>
       </div>
       <Footer />

@@ -12,6 +12,7 @@ import FaqPage from './Faq'
 import WhyCompare from './WhyCompare'
 import WhatMakes from './WhatMakes'
 import HowEpicred from './HowEpicred'
+import AuthorName from '../common/AuthorName'
 
 
 
@@ -86,6 +87,8 @@ const Page = () => {
         <OurTools />
         <OurServices />
         <FaqPage />
+        <AuthorName authorId='Abhishek-Rawat-1' />
+
         <Footer />
       </Nav>
     </div>

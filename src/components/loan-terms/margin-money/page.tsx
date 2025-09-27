@@ -17,6 +17,7 @@ import DomesticAbroad from './DomesticAbroad'
 import FaqPage from './Faq'
 import ChooseEpicred from './ChooseEpicred'
 import MarginMoneyForm from '@/components/common/forms/loan-terms/MarginMoneyForm'
+import AuthorName from '@/components/common/AuthorName'
 
 
 const page = () => {
@@ -60,6 +61,8 @@ const page = () => {
                         <MarginMoneyForm onClickName='apply now button' />
                     </div>
                     <FaqPage />
+                    <AuthorName authorId='Abhishek-Rawat-1' />
+
                 </div>
 
 

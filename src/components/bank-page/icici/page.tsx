@@ -16,6 +16,7 @@ import CalculateEmi from './CalculateEmi'
 import EligibilityCriteria from './EligibilityCriteria'
 import EssentialTerms from './EssentialTerms'
 import IciciBankLenderForm from '@/components/common/forms/lenders/IciciBankLenderForm'
+import AuthorName from '@/components/common/AuthorName'
 
 
 const Page = () => {
@@ -76,6 +77,8 @@ const Page = () => {
                         <IciciBankLenderForm onClickName='apply now button' />
                     </div>
                     <FaqPage />
+                    <AuthorName authorId='Simran-Jakhar-4' />
+
                 </div>
 
 

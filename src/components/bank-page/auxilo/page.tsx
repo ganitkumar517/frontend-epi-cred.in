@@ -18,6 +18,7 @@ import Footer from '@/components/common/Footer'
 import OurServices from '@/components/services/abroad-loan/OurServices'
 import CountryCard from '@/components/services/abroad-loan/Country'
 import AuxiloLenderForm from '@/components/common/forms/lenders/AuxiloLenderForm'
+import AuthorName from '@/components/common/AuthorName'
 
 export default function page() {
 
@@ -80,6 +81,8 @@ export default function page() {
                     <AuxiloLenderForm onClickName='submit button' />
                 </div>
                 <FaqPage />
+                <AuthorName authorId='Simran-Jakhar-4' />
+
                 <Footer />
             </Nav>
         </div>

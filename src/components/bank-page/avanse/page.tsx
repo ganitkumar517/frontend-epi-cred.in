@@ -19,6 +19,7 @@ import EssentialTerms from './EssentialTerms'
 import CoapplicantDoc from './CoapplicantDoc'
 import ToolService from './ToolService'
 import AvanseLenderForm from '@/components/common/forms/lenders/AvanseLenderForm'
+import AuthorName from '@/components/common/AuthorName'
 
 const page = () => {
   const breadcrumbSchema =
@@ -87,6 +88,7 @@ const page = () => {
           <AvanseLenderForm onClickName='submit button' />
         </div>
         <FaqPage />
+        <AuthorName authorId='Simran-Jakhar-4' />
         <Footer />
       </Nav>
     </div>

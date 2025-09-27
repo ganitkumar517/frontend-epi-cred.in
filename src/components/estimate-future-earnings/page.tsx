@@ -6,6 +6,7 @@ import Footer from '@/components/common/Footer'
 import Banner from '../../components/common/Banner'
 import InputValue from './InputValue'
 import ToolBanner from '../common/ToolBanner'
+import AuthorName from '../common/AuthorName'
 
 
 
@@ -38,6 +39,8 @@ export default function page() {
           <InputValue />
         </div>
       </div>
+      <AuthorName authorId='Simran-Jakhar-4' />
+
       <Footer />
     </Nav>
   )

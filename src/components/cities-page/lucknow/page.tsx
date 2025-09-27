@@ -17,6 +17,7 @@ import Intro from './Intro';
 import FaqPage from './Faq';
 import Description from '../ahmedabad/Description';
 import CounsellingForm from '@/components/common/forms/counselling/CounsellingForm';
+import AuthorName from '@/components/common/AuthorName';
 
 
 const Page = () => {
@@ -115,6 +116,8 @@ You need money for college fees, books, transport, hostel, and more. Add in coac
                         </div>
                         <HowToApply />
                         <FaqPage />
+                        <AuthorName authorId='Abhishek-Rawat-1' />
+
                         <div className='py-12' id='form'>
                             <CounsellingForm onClickName='lucknow-page' />
                         </div>

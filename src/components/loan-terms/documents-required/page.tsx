@@ -10,6 +10,7 @@ import FinancialDocuments from './FinancialDocument'
 import DocumentsRequired from './DocumentsRequired'
 import FaqPage from './Faq'
 import RequireDocumentsForm from '@/components/common/forms/loan-terms/RequireDocumentsForm'
+import AuthorName from '@/components/common/AuthorName'
 
 
 
@@ -44,6 +45,8 @@ const page = () => {
                         <RequireDocumentsForm onClickName='apply now button' />
                     </div>
                     <FaqPage />
+                    <AuthorName authorId='Simran-Jakhar-4' />
+
                 </div>
 
 

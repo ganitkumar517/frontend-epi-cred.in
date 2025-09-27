@@ -10,6 +10,7 @@ import SendIcon from "@mui/icons-material/Send";
 import { useRouter } from "next/navigation";
 import TypesTable from "./Typestable";
 import BankAccountServiceForm from "../common/forms/services/BankAccountServiceForm";
+import AuthorName from "../common/AuthorName";
 
 export default function Page() {
     const internationalSectionRef = useRef<HTMLDivElement>(null);
@@ -254,6 +255,7 @@ export default function Page() {
                         <BankAccountServiceForm onClickName="apply now button" />
                     </div>
                     <Faq />
+                    <AuthorName authorId='Abhishek-Rawat-1' />
                 </div>
                 <Footer />
             </Nav>

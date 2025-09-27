@@ -15,6 +15,7 @@ import ChooseEpicred from './ChooseEpicred'
 import CancelEducation from './CancelEducation'
 import FaqPage from './Faq'
 import LoanDisbursementForm from '@/components/common/forms/loan-terms/LoanDisbursementForm'
+import AuthorName from '@/components/common/AuthorName'
 
 
 
@@ -57,6 +58,7 @@ const page = () => {
                         <LoanDisbursementForm onClickName='apply now button' />
                     </div>
                     <FaqPage />
+                    <AuthorName authorId='Abhishek-Rawat-1' />
 
 
                 </div>

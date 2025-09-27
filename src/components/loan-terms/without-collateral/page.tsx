@@ -20,6 +20,7 @@ import FaqPage from './Faq'
 import TopLenders from './TopLenders'
 import ClaimFormDialog from "@/components/trending-page/ClaimFormDialog";
 import LoanWithoutCollateralForm from '@/components/common/forms/loan-terms/LoanWithoutCollateralForm'
+import AuthorName from '@/components/common/AuthorName'
 
 
 
@@ -95,6 +96,8 @@ const page = () => {
                         <LoanWithoutCollateralForm onClickName='apply now button' />
                     </div>
                     <FaqPage />
+                    <AuthorName authorId='Simran-Jakhar-4' />
+
                 </div>
 
 

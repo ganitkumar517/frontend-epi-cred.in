@@ -13,6 +13,7 @@ import toast from 'react-hot-toast';
 import ServiceBanner from '@/components/common/ServiceBanner';
 import ClaimFormDialog from '@/components/trending-page/ClaimFormDialog';
 import TravelInsuranceServiceForm from '@/components/common/forms/services/TravelInsuranceServiceForm';
+import AuthorName from '@/components/common/AuthorName';
 
 interface FormValues {
     name: string;
@@ -94,6 +95,8 @@ const page = () => {
                     </div>
                     <Review />
                     <FAQ topic='services/travel-insurance' />
+                    <AuthorName authorId='Abhishek-Rawat-1' />
+
                 </div>
                 <Footer />
             </Nav>

@@ -16,6 +16,7 @@ import RateBreakdown from './RateBreakdown'
 import OurServices from '@/components/services/abroad-loan/OurServices'
 import CountryCard from '@/components/services/abroad-loan/Country'
 import IncredBankLenderForm from '@/components/common/forms/lenders/IncredBankLenderForm'
+import AuthorName from '@/components/common/AuthorName'
 
 
 const page = () => {
@@ -90,6 +91,7 @@ const page = () => {
           <IncredBankLenderForm onClickName='apply now button' />
         </div>
         <FaqPage />
+        <AuthorName authorId='Abhishek-Rawat-1' />
         <Footer />
       </Nav>
     </div>

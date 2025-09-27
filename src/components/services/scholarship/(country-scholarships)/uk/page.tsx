@@ -16,6 +16,7 @@ import Footer from '@/components/common/Footer';
 import CTAButton from '../common/CTAButton';
 import SomeOthers from './SomeOthers';
 import ScholarshipServiceForm from '@/components/common/forms/services/ScholarshipServiceForm';
+import AuthorName from '@/components/common/AuthorName';
 
 const tabItems = [
     { label: 'Introduction', content: <Introduction /> },
@@ -108,6 +109,8 @@ export default function page() {
                     <ScholarshipServiceForm onClickName='apply now button' countryName='UK' />
                 </div>
                 <FaqPage />
+                <AuthorName authorId='Simran-Jakhar-4' />
+
                 <div className="px-4 md:px-8 lg:px-20">
                     <CTAButton description='Secure the Remaining Funds for Your Ireland Education' buttonText='Apply Now' onClick={() => window.location.href = "#form"} />
                 </div>

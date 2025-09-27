@@ -21,6 +21,7 @@ import FaqPage from "./Faq";
 import SimLocal from "./SimLocal";
 import SimCardComparison from "./SimCardComparison";
 import SimCardServiceForm from "@/components/common/forms/services/SimCardServiceForm";
+import AuthorName from "@/components/common/AuthorName";
 
 interface FormValues {
   name: string;
@@ -136,6 +137,7 @@ const page = () => {
             <SimCardServiceForm onClickName="apply now button" />
           </div>
           <FaqPage />
+          <AuthorName authorId='Simran-Jakhar-4' />
         </div>
         <Footer />
       </Nav>

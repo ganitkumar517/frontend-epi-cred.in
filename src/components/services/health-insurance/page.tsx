@@ -16,6 +16,7 @@ import HealthInsureChoose from './HealthInsureChoose';
 import HealthService from './HealthService';
 import ExpenseInsurance from './ExpenseInsurance';
 import HealthInsuranceServiceForm from '@/components/common/forms/services/HealthInsuranceServiceForm';
+import AuthorName from '@/components/common/AuthorName';
 
 
 interface FormValues {
@@ -110,6 +111,7 @@ const page = () => {
                         <HealthInsuranceServiceForm onClickName='apply now button' />
                     </div>
                     <FaqPage />
+                    <AuthorName authorId='Simran-Jakhar-4' />
                     {/* <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Health Insurance!" isLoading={isLoading} /> */}
                 </div>
                 <Footer />

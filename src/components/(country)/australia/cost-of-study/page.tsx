@@ -13,6 +13,7 @@ import CTAButton from '@/components/services/scholarship/(country-scholarships)/
 import Footer from '@/components/common/Footer'
 import ClaimFormDialog from '@/components/trending-page/ClaimFormDialog'
 import CostOfStudyForm from '@/components/common/forms/tools/CostOfStudyForm'
+import AuthorName from '@/components/common/AuthorName'
 
 export default function page() {
     const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -51,6 +52,8 @@ export default function page() {
                 <CostOfStudyForm onClickName='apply now button' countryName='Australia' />
             </div>
             <FaqPage />
+            <AuthorName authorId='Abhishek-Rawat-1' />
+
             <div className="px-4 md:px-8 lg:px-20 ">
                 <CTAButton description='Worried About Managing the Cost of Studying in Australia? Explore Education Loan Options Now' buttonText='Talk To Our Expert' onClick={() => window.location.href = "#form"} />
             </div>

@@ -19,6 +19,7 @@ import RepaymentTerms from './RepaymentsTerms'
 import HowToApply from './HowToApply'
 import FaqPage from './Faq'
 import ProdigyLenderForm from '@/components/common/forms/lenders/ProdigyLenderForm'
+import AuthorName from '@/components/common/AuthorName'
 
 
 
@@ -81,6 +82,8 @@ const page = () => {
                     <ProdigyLenderForm onClickName='apply now button' />
                 </div>
                 <FaqPage />
+                <AuthorName authorId='Abhishek-Rawat-1' />
+
                 <Footer />
             </Nav>
         </div>

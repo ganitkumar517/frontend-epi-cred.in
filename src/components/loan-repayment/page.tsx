@@ -16,6 +16,7 @@ import Types from './Types';
 import WhyPlanning from './WhyPlanning';
 import HowToApply from './HowToApply';
 import TopMistakes from './TopMistakes';
+import AuthorName from '../common/AuthorName';
 
 
 const Page = () => {
@@ -114,6 +115,8 @@ const Page = () => {
                     <OurTools />
                     <OurServices />
                     <FaqPage />
+                    <AuthorName authorId='Abhishek-Rawat-1' />
+
                 </div>
                 <Footer />
             </Nav>

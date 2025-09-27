@@ -15,6 +15,7 @@ import StepsClaim from './StepsClaim'
 import HowToApply from './HowToApply'
 import FaqPage from './Faq'
 import TexBenefitsForm from '@/components/common/forms/loan-terms/TexBenefitsForm'
+import AuthorName from '@/components/common/AuthorName'
 
 
 
@@ -56,6 +57,8 @@ const page = () => {
                         <TexBenefitsForm onClickName='apply now button' />
                     </div>
                     <FaqPage />
+                    <AuthorName authorId='Abhishek-Rawat-1' />
+
                 </div>
 
 

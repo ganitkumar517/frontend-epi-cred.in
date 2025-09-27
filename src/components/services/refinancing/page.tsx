@@ -30,6 +30,7 @@ import FaqPage from './Faq';
 import ProcesssRefinance from './ProcessRefinance';
 import FinancialService from '../student-loan/FinancialService';
 import RefinanceServiceForm from '@/components/common/forms/services/RefinanceServiceForm';
+import AuthorName from '@/components/common/AuthorName';
 
 interface FormValues {
     name: string;
@@ -119,6 +120,7 @@ export default function page() {
                         <RefinanceServiceForm onClickName='apply now button' />
                     </div>
                     <FaqPage />
+                    <AuthorName authorId='Simran-Jakhar-4' />
                 </div>
                 <Footer />
             </Nav>

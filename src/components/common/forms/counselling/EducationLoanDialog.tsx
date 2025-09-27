@@ -27,7 +27,7 @@ const EducationLoanDialog = ({
                 border: '1px solid #4479CE',
                 borderRadius: '12px',
             },
-        }} className="mt-10">
+        }} className="mt-10 z-[500001]">
             <div className='absolute md:right-2 lg:right-4 right-1 top-1 md:top-2' onClick={() => handleClose(false)}>
                 <CloseIcon className='text-black cursor-pointer hover:scale-125' />
             </div>

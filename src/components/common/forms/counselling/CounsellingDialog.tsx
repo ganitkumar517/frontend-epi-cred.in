@@ -258,7 +258,7 @@ const CounsellingDialog = ({
                 border: '1px solid #4479CE',
                 borderRadius: '12px',
             },
-        }} className="mt-10">
+        }} className="mt-10 z-[500001]">
             {otpLoading ?
                 <div className='mt-10 fixed right-0 top-0 left-0 bottom-0 flex justify-center items-center'>
                     <Image src={LoadingGif} alt='loading-gif' className='' />

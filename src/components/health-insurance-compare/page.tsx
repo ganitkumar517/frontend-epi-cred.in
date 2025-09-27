@@ -8,6 +8,7 @@ import Footer from '@/components/common/Footer';
 import Compare from './Compare';
 import toast from 'react-hot-toast';
 import ToolBanner from '../common/ToolBanner';
+import AuthorName from '../common/AuthorName';
 
 interface FormValues {
     name: string;
@@ -46,6 +47,8 @@ const page = () => {
                         <Compare />
                     </div>
                     <FAQ topic='services/health-insurance' />
+                    <AuthorName authorId='Abhishek-Rawat-1' />
+
                 </div>
                 <Footer />
             </Nav>

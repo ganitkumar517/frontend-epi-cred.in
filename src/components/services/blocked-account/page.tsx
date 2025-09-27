@@ -23,6 +23,7 @@ import BankLenders from '@/components/ad-page/BankLenders';
 import CountryCard from '../abroad-loan/Country';
 import FaqPage from './Faq';
 import BlockedAccountServiceForm from '@/components/common/forms/services/BlockedAccountServiceForm';
+import AuthorName from '@/components/common/AuthorName';
 
 interface FormValues {
     name: string;
@@ -114,6 +115,7 @@ const page = () => {
                         <BlockedAccountServiceForm onClickName='apply now button' />
                     </div>
                     <FaqPage />
+                    <AuthorName authorId='Simran-Jakhar-4' />
                 </div>
                 <Footer />
             </Nav>

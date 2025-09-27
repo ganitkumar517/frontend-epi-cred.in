@@ -24,6 +24,7 @@ import FaqPage from './Faq';
 import ApplyEducationLoan from './ApplyEducationLoan';
 import CounsellingForm from '@/components/common/forms/counselling/CounsellingForm';
 import Cities from './Cities';
+import AuthorName from '@/components/common/AuthorName';
 
 const page = () => {
   const router = useRouter();
@@ -167,6 +168,7 @@ const page = () => {
             <CounsellingForm onClickName='apply now button' />
           </div>
           <FaqPage />
+          <AuthorName authorId='Abhishek-Rawat-1' />
           <Footer />
         </div>
       </Nav>

@@ -14,6 +14,7 @@ import ReturnSide from '../roi-calculator/ReturnSide'
 import Factors from '../roi-calculator/Factors'
 import HowToApply from '../roi-calculator/HowToApply'
 import WhatRoi from '../roi-calculator/WhatRoi'
+import AuthorName from '../common/AuthorName'
 
 
 
@@ -62,6 +63,8 @@ export default function page() {
         <OurTools />
         <OurServices />
         <FaqPage />
+        <AuthorName authorId='Abhishek-Rawat-1' />
+
       </div>
       <Footer />
     </Nav>

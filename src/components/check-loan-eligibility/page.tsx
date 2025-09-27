@@ -19,6 +19,7 @@ import Factors from './Factors'
 import WhyChoose from './WhyChoose'
 import KeyFeatures from './KeyFeatures'
 import HowToApply from './HowToApply'
+import AuthorName from '../common/AuthorName'
 
 const page = () => {
     const internationalSectionRef = useRef<HTMLDivElement>(null);
@@ -66,6 +67,7 @@ const page = () => {
                 <OurTools />
                 <OurServices />
                 <FaqPage />
+                <AuthorName authorId='Simran-Jakhar-4' />
 
                 <Footer />
                 <style>{`

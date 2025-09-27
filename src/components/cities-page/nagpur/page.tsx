@@ -17,6 +17,7 @@ import FaqPage from './Faq';
 import Intro from './Intro';
 import Description from '../ahmedabad/Description';
 import CounsellingForm from '@/components/common/forms/counselling/CounsellingForm';
+import AuthorName from '@/components/common/AuthorName';
 
 
 const Page = () => {
@@ -115,6 +116,8 @@ Most families can not manage such large amounts easily. That is why many student
                         </div>
                         <HowToApply />
                         <FaqPage />
+                        <AuthorName authorId='Abhishek-Rawat-1' />
+
                         <div className='py-12' id='form'>
                             <CounsellingForm onClickName='nagpur-page' />
                         </div>

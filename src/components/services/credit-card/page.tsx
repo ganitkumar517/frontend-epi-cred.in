@@ -23,6 +23,7 @@ import CountryCard from '../abroad-loan/Country';
 import FaqPage from './Faq';
 import Review from '../common/Review';
 import UsCreditCardServiceForm from '@/components/common/forms/services/UsCreditCardServiceForm';
+import AuthorName from '@/components/common/AuthorName';
 
 interface FormValues {
     name: string;
@@ -100,6 +101,7 @@ const page = () => {
                         <UsCreditCardServiceForm onClickName='apply now button' />
                     </div>
                     <FaqPage />
+                    <AuthorName authorId='Abhishek-Rawat-1' />
                 </div>
                 <Footer />
             </Nav>

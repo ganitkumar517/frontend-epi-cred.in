@@ -13,6 +13,7 @@ import AbroadCost from "./AbroadCost";
 import Breakdown from "./Breakdown";
 import HowToApply from "./HowToApply";
 import Tips from "./Tips";
+import AuthorName from "../common/AuthorName";
 
 const Page = () => {
 
@@ -37,6 +38,7 @@ const Page = () => {
         <OurTools />
         <OurServices />
         <FaqPage />
+        <AuthorName authorId='Abhishek-Rawat-1' />
         <Footer />
       </Nav>
     </div>

@@ -16,6 +16,7 @@ import EligibilityCriteria from './EligibilityCriteria'
 import CalculateEmi from './CalculateEmi'
 import EssentialDocuments from './EssentialDocuments'
 import IdfcBankLenderForm from '@/components/common/forms/lenders/IdfcBankLenderForm'
+import AuthorName from '@/components/common/AuthorName'
 
 
 
@@ -77,6 +78,8 @@ const Page = () => {
                         <IdfcBankLenderForm onClickName='apply now button' />
                     </div>
                     <FaqPage />
+                    <AuthorName authorId='Simran-Jakhar-4' />
+
                 </div>
 
 

@@ -27,6 +27,7 @@ import BankLenders from '@/components/ad-page/BankLenders';
 import OurServices from '../abroad-loan/OurServices';
 import FaqPage from './Faq';
 import DomesticEducationServiceForm from '@/components/common/forms/services/DomesticEducationLoanForm';
+import AuthorName from '@/components/common/AuthorName';
 
 interface FormValues {
   name: string;
@@ -160,6 +161,7 @@ const page = () => {
             <DomesticEducationServiceForm onClickName='apply now button' />
           </div>
           <FaqPage />
+          <AuthorName authorId='Abhishek-Rawat-1' />
         </div>
         <Footer />
       </Nav>

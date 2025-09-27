@@ -15,6 +15,7 @@ import PropellFin from './PropellFin'
 import ProsCons from './ProsCons'
 import FaqPage from './Faq'
 import WithoutCoApplicantForm from '@/components/common/forms/loan-terms/WithoutCoApplicantForm'
+import AuthorName from '@/components/common/AuthorName'
 
 
 const page = () => {
@@ -55,6 +56,8 @@ const page = () => {
                         <WithoutCoApplicantForm onClickName='apply now button' />
                     </div>
                     <FaqPage />
+                    <AuthorName authorId='Abhishek-Rawat-1' />
+
                 </div>
 
                 <Footer />

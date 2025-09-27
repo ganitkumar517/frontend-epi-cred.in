@@ -11,6 +11,7 @@ import Faq from './Faq'
 import ToolService from '../avanse/ToolService'
 import MajorBenefits from './MajorBenefits'
 import CredilaLenderForm from '@/components/common/forms/lenders/CredilaLenderForm'
+import AuthorName from '@/components/common/AuthorName'
 
 const Page = () => {
     const breadcrumbSchema =
@@ -64,6 +65,7 @@ const Page = () => {
                     <CredilaLenderForm onClickName='apply now button' />
                 </div>
                 <Faq />
+                <AuthorName authorId='Abhishek-Rawat-1' />
                 <Footer />
             </Nav>
         </div>

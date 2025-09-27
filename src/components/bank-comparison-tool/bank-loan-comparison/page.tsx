@@ -13,6 +13,7 @@ import KeyParameters from '../KeyParameters'
 import HowToApply from './HowToApply'
 import TopBanks from './TopBanks'
 import ChooseBank from './ChooseBank'
+import AuthorName from '@/components/common/AuthorName'
 
 export default function page() {
   const internationalSectionRef = useRef<HTMLDivElement>(null);
@@ -57,6 +58,7 @@ export default function page() {
           <OurTools />
           <OurServices />
           <FaqPage />
+          <AuthorName authorId='Abhishek-Rawat-1' />
         </div>
         <Footer />
       </Nav>

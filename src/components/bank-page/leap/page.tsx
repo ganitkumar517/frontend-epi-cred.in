@@ -19,6 +19,7 @@ import OurServices from '@/components/services/abroad-loan/OurServices'
 import MajorBenefits from './MajorBenefits'
 import HowToApply from './HowToApply'
 import LeapBankLenderForm from '@/components/common/forms/lenders/LeapBankLenderForm'
+import AuthorName from '@/components/common/AuthorName'
 
 
 const page = () => {
@@ -85,6 +86,7 @@ const page = () => {
           <LeapBankLenderForm onClickName='apply now button' />
         </div>
         <FaqPage />
+        <AuthorName authorId='Abhishek-Rawat-1' />
 
         <Footer />
       </Nav>

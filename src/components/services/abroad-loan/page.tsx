@@ -22,6 +22,7 @@ import Advantage from './Advantage';
 import FaqPage from './Faq';
 import CustomIcon from '../../../../public/services/forex.png'
 import AbroadEducationServiceForm from '@/components/common/forms/services/AbroadEducationServiceForm';
+import AuthorName from '@/components/common/AuthorName';
 
 interface FormValues {
   name: string;
@@ -264,6 +265,7 @@ const Page = () => {
             <AbroadEducationServiceForm onClickName='apply now button' />
           </div>
           <FaqPage />
+          <AuthorName authorId='Abhishek-Rawat-1' />
         </div>
         <Footer />
       </Nav>

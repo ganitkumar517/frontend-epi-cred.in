@@ -13,6 +13,7 @@ import HowToApply from './HowToApply'
 import Benefits from './Benefits'
 import WhyCost from './WhyCost'
 import Reasons from './Reasons'
+import AuthorName from '../common/AuthorName'
 
 export default function page() {
 
@@ -37,6 +38,7 @@ export default function page() {
                 <OurTools />
                 <OurServices />
                 <FaqPage />
+                <AuthorName authorId='Simran-Jakhar-4' />
                 <Footer />
             </Nav>
         </div>

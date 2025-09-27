@@ -12,6 +12,7 @@ import CalculateEmi from './CalculateEmi'
 import Tips from './Tips'
 import HowToApply from './HowToApply'
 import FaqPage from './Faq'
+import AuthorName from '@/components/common/AuthorName'
 
 
 const page = () => {
@@ -73,6 +74,8 @@ const page = () => {
                     <Tips />
                     <HowToApply />
                     <FaqPage />
+                    <AuthorName authorId='Abhishek-Rawat-1' />
+
                 </div>
 
                 <Footer />

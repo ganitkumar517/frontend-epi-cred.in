@@ -15,6 +15,7 @@ import ContactForm from '@/components/loan-terms/without-coapplicant/ContactForm
 import HowEpiCred from '../../germany/cost-of-living/HowEpiCred'
 import Cost0fLivingBanner from '@/components/common/Cost0fLivingBanner'
 import CostOfLivingForm from '@/components/common/forms/tools/CostOfLivingForm'
+import AuthorName from '@/components/common/AuthorName'
 
 
 
@@ -57,6 +58,8 @@ const page = () => {
                         <CostOfLivingForm onClickName='apply now button' countryName='USA' />
                     </div>
                     <FaqPage />
+                    <AuthorName authorId='Simran-Jakhar-4' />
+
                     {/* <ContactForm isShow={true} onClose={function (formSubmitted: boolean): void {
                         throw new Error('Function not implemented.')
                     }} prize={"Cost of living Germany"} leadBySource={''} country={''} onClickName={''} /> */}

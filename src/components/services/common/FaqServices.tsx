@@ -26,7 +26,7 @@ const FaqServices: React.FC<FaqAccordionProps> = ({ data }) => {
   };
 
   return (
-    <div className="space-y-8 xl:px-44 lg:px-28 md:px-10 px-4">
+    <div className="space-y-8 lg:px-20 md:px-10 px-4">
       {data.map((faq, index) => {
         const isOpen = openStates[index];
         const bgColor = index % 2 === 0 ? 'bg-[#FDEFFF]' : 'bg-[#EDF4FF]';

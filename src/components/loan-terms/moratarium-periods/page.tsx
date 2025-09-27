@@ -14,6 +14,7 @@ import FaqPage from './Faq'
 import Considerations from './Considerations'
 import ClaimFormDialog from "@/components/trending-page/ClaimFormDialog";
 import MoratoriumPeriodForm from '@/components/common/forms/loan-terms/MoratoriumPeriodForm'
+import AuthorName from '@/components/common/AuthorName'
 
 
 
@@ -83,6 +84,8 @@ const page = () => {
                         <MoratoriumPeriodForm onClickName='apply now button' />
                     </div>
                     <FaqPage />
+                    <AuthorName authorId='Simran-Jakhar-4' />
+
                 </div>
 
 

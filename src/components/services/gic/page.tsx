@@ -25,6 +25,7 @@ import CountryCard from '../abroad-loan/Country';
 import FaqPage from './Faq';
 import ReadyApply from '../common/ReadyApply';
 import GICServiceForm from '@/components/common/forms/services/GICServiceForm';
+import AuthorName from '@/components/common/AuthorName';
 
 interface FormValues {
     name: string;
@@ -116,6 +117,7 @@ const page = () => {
                         <GICServiceForm onClickName='apply now button' />
                     </div>
                     <FaqPage />
+                    <AuthorName authorId='Abhishek-Rawat-1' />
                 </div>
                 <Footer />
             </Nav>

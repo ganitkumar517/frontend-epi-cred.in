@@ -10,6 +10,7 @@ import EducationLoanRates from './EducationLoanRates'
 import TipsGet from './TipsGet'
 import FaqPage from './Faq'
 import InterestRateForm from '@/components/common/forms/loan-terms/InterestRateForm'
+import AuthorName from '@/components/common/AuthorName'
 
 
 const page = () => {
@@ -44,6 +45,8 @@ const page = () => {
                         <InterestRateForm onClickName='apply now button' />
                     </div>
                     <FaqPage />
+                    <AuthorName authorId='Abhishek-Rawat-1' />
+
                 </div>
 
 

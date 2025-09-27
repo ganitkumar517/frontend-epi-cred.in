@@ -22,6 +22,7 @@ import OurPartners from '../us-page/OurPartner'
 import HowToApply from './HowToApply'
 import FaqPage from './Faq'
 import CountryForm from '@/components/common/forms/destination/CountryForm'
+import AuthorName from '@/components/common/AuthorName'
 
 
 
@@ -98,6 +99,7 @@ const page = () => {
                         <CountryForm onClickName='apply now button' countryName='Germany' />
                     </div>
                     <FaqPage />
+                    <AuthorName authorId='Simran-Jakhar-4' />
                     {/* <ContactForm isShow={true} onClose={function (formSubmitted: boolean): void {
                         throw new Error('Function not implemented.')
                     }} prize={"Germany Education Loan"} leadBySource={''} country={''} onClickName={''} /> */}

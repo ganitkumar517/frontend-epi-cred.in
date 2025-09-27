@@ -19,6 +19,7 @@ import HowToCalculate from './HowToCalculate';
 import Factors from './Factors';
 import HowToApply from './HowToApply';
 import Partners from './Partners';
+import AuthorName from '../common/AuthorName';
 
 const Page = () => {
 
@@ -105,6 +106,7 @@ const Page = () => {
           <OurTools />
           <OurServices />
           <FaqPage />
+          <AuthorName authorId='Simran-Jakhar-4' />
 
         </div>
         <Footer />

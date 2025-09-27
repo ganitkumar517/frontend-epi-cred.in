@@ -24,6 +24,7 @@ import OurPartners from './OurPartner'
 import HowToApply from './HowToApply'
 import FaqPage from './Faq'
 import CountryForm from '@/components/common/forms/destination/CountryForm'
+import AuthorName from '@/components/common/AuthorName'
 
 
 
@@ -99,6 +100,7 @@ const page = () => {
                         <CountryForm onClickName='apply now button' countryName='USA' />
                     </div>
                     <FaqPage />
+                    <AuthorName authorId='Abhishek-Rawat-1' />
                     {/* <ContactForm isShow={true} onClose={function (formSubmitted: boolean): void {
                         throw new Error('Function not implemented.')
                     }} prize={"USA Education Loan"} leadBySource={''} country={''} onClickName={''} /> */}

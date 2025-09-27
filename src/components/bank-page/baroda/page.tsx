@@ -15,6 +15,7 @@ import ExpenseCover from './ExpensesCover'
 import CalculateEmi from './CalculateEmi'
 import RepaymentTerms from './RepaymentTerms'
 import BobLenderForm from '@/components/common/forms/lenders/BobLenderForm'
+import AuthorName from '@/components/common/AuthorName'
 
 const Page = () => {
     const breadcrumbSchema =
@@ -74,6 +75,7 @@ const Page = () => {
                         <BobLenderForm onClickName='apply now button' />
                     </div>
                     <FaqPage />
+                    <AuthorName authorId='Abhishek-Rawat-1' />
                 </div>
 
 

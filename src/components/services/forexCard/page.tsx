@@ -26,6 +26,7 @@ import Review from "../common/Review";
 import FaqPage from "./Faq";
 import { WithContext, FAQPage } from 'schema-dts';
 import ForexCardServiceForm from "@/components/common/forms/services/ForexCardServiceForm";
+import AuthorName from "@/components/common/AuthorName";
 
 interface FormValues {
   name: string;
@@ -233,7 +234,7 @@ const page = () => {
             <ForexCardServiceForm onClickName="apply now button " />
           </div>
           <FaqPage />
-
+          <AuthorName authorId='Abhishek-Rawat-1' />
         </div>
         <Footer />
       </Nav>

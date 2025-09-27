@@ -21,6 +21,7 @@ import Provides from './Provides'
 import DomesticEducation from './DomesticEducation'
 import ClaimFormDialog from "@/components/trending-page/ClaimFormDialog";
 import LoanWithCollateralForm from '@/components/common/forms/loan-terms/LoanWithCollateralForm'
+import AuthorName from '@/components/common/AuthorName'
 
 
 const page = () => {
@@ -97,6 +98,8 @@ const page = () => {
                         <LoanWithCollateralForm onClickName='apply now button' />
                     </div>
                     <FaqPage />
+                    <AuthorName authorId='Simran-Jakhar-4' />
+
                 </div>
 
 

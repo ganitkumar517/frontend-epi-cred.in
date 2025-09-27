@@ -20,8 +20,7 @@ const AvailEducation = ({ startReopenTimer }: any) => {
 
       <button
         onClick={() => {
-          localStorage.setItem("leadFormStatus", "pending"); // 👈 mark as pending
-          window.location.href = "/education-loan#:~:text=Book%20a%20free%20counseling%20session";
+          // window.location.href = "/education-loan#form";
           startReopenTimer(); // ⏳ reopen in 2 mins if not submitted
         }}
         type="button"

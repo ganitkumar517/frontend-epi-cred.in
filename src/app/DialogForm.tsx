@@ -1,6 +1,6 @@
 'use client'
 import EducationLoanDialog from '@/components/common/forms/counselling/EducationLoanDialog';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import React, { useEffect, useState, useRef } from 'react'
 
 export default function DialogForm({ children }: { children: any }) {
@@ -8,62 +8,73 @@ export default function DialogForm({ children }: { children: any }) {
     const pathName = usePathname();
     const [hasFormHash, setHasFormHash] = useState(false);
     const reopenTimerRef = useRef<NodeJS.Timeout | null>(null);
-
+    const [showOneTime, setShowOneTime] = useState(false);
+    const router = useRouter();
     // ⏳ 2 min reopen logic
     const startReopenTimer = () => {
         if (reopenTimerRef.current) clearTimeout(reopenTimerRef.current);
-
         reopenTimerRef.current = setTimeout(() => {
-            const status = localStorage.getItem("leadFormStatus");
-            if (status === "closed" || status === "pending") {
-                setDialogOpen(true);
-            }
-        }, 5000);
+            setDialogOpen(true);
+            localStorage.removeItem("leadFormStatus")
+        }, 2 * 60 * 1000); // 2 minutes
     };
 
-    // ❌ when popup closed
+    const handleApplyForm = (formSubmitted: boolean) => {
+        localStorage.setItem("leadFormStatus", "submitted");
+        setDialogOpen(false);
+        startReopenTimer();
+        router.push("/education-loan#form");
+        setTimeout(() => {
+            router.push("/education-loan#form");
+        }, 500);
+
+    };
+
     const handleFormClose = (formSubmitted: boolean) => {
         setDialogOpen(false);
-        if (formSubmitted) {
-            localStorage.setItem("leadFormStatus", "submitted"); // never reopen
-        } else {
-            localStorage.setItem("leadFormStatus", "closed"); // reopen in 2 mins
-            startReopenTimer();
-        }
+        startReopenTimer();
     };
 
-    // hash check
     useEffect(() => {
-        const checkHash = () => {
-            if (typeof window !== "undefined") {
-                setHasFormHash(window.location.hash === "#form");
-            }
-        };
-        checkHash();
-        window.addEventListener("hashchange", checkHash);
-        return () => window.removeEventListener("hashchange", checkHash);
-    }, []);
+        const leadFormExist = typeof window !== "undefined" ? localStorage.getItem("leadForm") : null;
+        const applyButtonClicked = typeof window !== "undefined" ? localStorage.getItem("leadFormStatus") : null;
+        if (applyButtonClicked && !leadFormExist) {
+            startReopenTimer();
+        }
+        if (leadFormExist) {
+            localStorage.removeItem("leadFormStatus")
+        }
+    }, [])
 
-    // initial 20s popup (only if no previous action)
     useEffect(() => {
-        const status = localStorage.getItem("leadFormStatus");
+        const leadFormExist = typeof window !== "undefined" ? localStorage.getItem("leadForm") : null;
+        const applyButtonClicked = typeof window !== "undefined" ? localStorage.getItem("leadFormStatus") : null;
         const excludedRoutes = [
-            "/auth", "/verify", "/dashboard", "/profile",
-            "/success", "/education-loan-eligibility-checker",
-            "/dont-do-this", "abroad-study-loan", "/admin/leads",
-            "/admin", "/admin/agent", "/skill-loans"
+            "/auth",
+            "/verify",
+            "/dashboard",
+            "/profile",
+            "/success",
+            "/education-loan-eligibility-checker",
+            "/dont-do-this",
+            "abroad-study-loan",
+            "/admin/leads",
+            "/admin",
+            "/admin/agent",
+            "/skill-loans"
         ];
 
         const isExcludedRoute = excludedRoutes.some(route => pathName.includes(route));
 
-        if (!status && !isExcludedRoute && !hasFormHash) {
+        if (!leadFormExist && !isExcludedRoute && !showOneTime && !hasFormHash && !applyButtonClicked) {
             const timer = setTimeout(() => {
                 setDialogOpen(true);
+                setShowOneTime(true)
             }, 20000);
 
             return () => clearTimeout(timer);
         }
-    }, [pathName, hasFormHash]);
+    }, [pathName, hasFormHash, showOneTime]);
 
     return (
         <>
@@ -71,7 +82,7 @@ export default function DialogForm({ children }: { children: any }) {
             <EducationLoanDialog
                 isShow={isDialogOpen}
                 onClose={handleFormClose}
-                startReopenTimer={startReopenTimer}
+                startReopenTimer={handleApplyForm}
             />
         </>
     )

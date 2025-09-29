@@ -1,59 +1,25 @@
 'use client'
 
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { Chip } from "@mui/material";
-import { useGetBlogByTopicMutation } from "@/store/api/blogApi";
+
+interface ExpertiseItem {
+  _id: string;
+  topic: string;
+  // other fields can be present, but we only care about _id and topic
+}
 
 interface AuthorData {
-  expertise?: string[];
+  expertise?: ExpertiseItem[];
 }
 
 interface ExpertiseProps {
   data?: AuthorData[];
 }
 
-const Expertise = ({ data }: ExpertiseProps) => {
-  const [getTopicById, { isLoading, error }] = useGetBlogByTopicMutation();
-  const [topicMap, setTopicMap] = useState<{ [key: string]: string }>({});
-
+const Expertise = ({ data }: any) => {
   // Access the first element of the data array
   const authorData = data?.[0];
-
-  useEffect(() => {
-    console.log('Expertise data:', data); // Debug: Log incoming data
-    console.log('Expertise authorData:', authorData); // Debug: Log processed authorData
-
-    const fetchTopics = async () => {
-      if (!authorData?.expertise?.length) {
-        console.log('No expertise data available'); // Debug: Log if expertise is empty
-        return;
-      }
-
-      const newTopicMap: { [key: string]: string } = {};
-
-      try {
-        await Promise.all(
-          authorData.expertise.map(async (topicId: string) => {
-            try {
-              console.log(`Fetching topic for ID: ${topicId}`); // Debug: Log topic ID
-              const response = await getTopicById({ topicId }).unwrap();
-              console.log(`Topic response for ${topicId}:`, response); // Debug: Log response
-              newTopicMap[topicId] = response?.data?.topic || "Unknown Topic";
-            } catch (err) {
-              console.error(`Error fetching topic ${topicId}:`, err); // Debug: Log error
-              newTopicMap[topicId] = "Unknown Topic";
-            }
-          })
-        );
-        setTopicMap(newTopicMap);
-        console.log('Updated topicMap:', newTopicMap); // Debug: Log final topicMap
-      } catch (err) {
-        console.error('Error in fetchTopics:', err); // Debug: Log any Promise.all errors
-      }
-    };
-
-    fetchTopics();
-  }, [authorData?.expertise, getTopicById]);
 
   const colors = [
     { text: "#91450f", background: "#F0D8C4" },
@@ -70,21 +36,17 @@ const Expertise = ({ data }: ExpertiseProps) => {
     <div className="lg:px-14 sm:px-10 px-5">
       <h1 className="font-bold text-2xl py-5">Expertise</h1>
       <div className="bg-[#F5F6F7] p-8 rounded-3xl">
-        {error ? (
-          <p>Error loading topics: {JSON.stringify(error)}</p>
-        ) : isLoading ? (
-          <p>Loading topics...</p>
-        ) : !authorData?.expertise?.length ? (
+        {!authorData?.expertise?.length ? (
           <p>No expertise topics available.</p>
         ) : (
           <div className="lg:grid-cols-4 sm:grid-cols-3 grid-cols-1 grid gap-6">
-            {authorData.expertise.map((topicId: string, index: number) => {
-              const topicName = topicMap[topicId] || "Loading...";
+            {authorData.expertise.map((item: ExpertiseItem, index: number) => {
+              const topicName = item.topic || "Unknown Topic";
               const { text, background } = colors[index % colors.length];
 
               return (
                 <Chip
-                  key={topicId}
+                  key={item._id}
                   label={
                     <div className="flex items-center justify-between text-center">
                       <span className="w-[220px] overflow-hidden text-ellipsis whitespace-nowrap">

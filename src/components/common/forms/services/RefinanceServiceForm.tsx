@@ -530,7 +530,7 @@ const RefinanceServiceForm = ({
                                                         min: 0,
                                                         max: 25,
                                                         inputMode: "numeric",
-                                                        pattern: "[0-9]*"
+                                                        // pattern: "[0-9]*"
                                                     }}
                                                     sx={{
                                                         "& .MuiOutlinedInput-root": {

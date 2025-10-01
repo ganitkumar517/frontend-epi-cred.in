@@ -529,7 +529,7 @@ const UnionBankLenderForm = ({
                                                         min: 1000000,
                                                         max: 15000000,
                                                         inputMode: "numeric",
-                                                        pattern: "[0-9]*"
+                                                        // pattern: "[0-9]*"
                                                     }}
                                                     sx={{
                                                         "& .MuiOutlinedInput-root": {

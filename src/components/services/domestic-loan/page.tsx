@@ -28,6 +28,7 @@ import OurServices from '../abroad-loan/OurServices';
 import FaqPage from './Faq';
 import DomesticEducationServiceForm from '@/components/common/forms/services/DomesticEducationLoanForm';
 import AuthorName from '@/components/common/AuthorName';
+import StudentTestimonialsCommon from '@/components/common/StudentTestimonialsCommon';
 
 interface FormValues {
   name: string;
@@ -95,6 +96,76 @@ const page = () => {
         })
       })
   }
+
+  const studentsReviewList = [
+    {
+      studentPicUrl: '/home/testimonials/girl.webp',
+      name: 'Aditi',
+      review: (
+        <>
+          When I decided to go for my MBA in India, I had no clue how the loan process worked. There were too many documents and terms that I didn’t understand. EpiCred explained everything and helped me arrange the paperwork, and connected me with the right bank. Thanks to them, my loan got approved on time.
+        </>
+      ),
+      country: 'India',
+      flag: '/home/testimonials/country/ind.webp',
+      loanAmount: '12 Lakhs',
+      university: 'Ashoka University',
+    },
+    {
+      studentPicUrl: '/home/testimonials/boy.webp',
+      name: 'Zeeshan',
+      review: (
+        <>
+          I tried going to banks directly for an education loan, but it was taking too much time. Through EpiCred, the process was quicker, and I got proper guidance on interest rates and repayment options.
+        </>
+      ),
+      country: 'India',
+      flag: '/home/testimonials/country/ind.webp',
+      loanAmount: '5 Lakhs',
+      university: 'National Law School of India University',
+    },
+    {
+      studentPicUrl: '/home/testimonials/girl.webp',
+      name: 'Kalani',
+      review: (
+        <>
+          After my undergrad, I chose to do an MBA but the cost was way beyond what I could afford. I thought of taking an education loan, but every lender I approached asked for collateral, which I didn’t have. I was losing hope, but while searching online I came across EpiCred’s website. I contacted them, and today I have my loan approved and admission secured in my dream MBA college.
+        </>
+      ),
+      country: 'India',
+      flag: '/home/testimonials/country/ind.webp',
+      loanAmount: '40 Lakhs',
+      university: 'Indian School of Business',
+    },
+    {
+      studentPicUrl: '/home/testimonials/boy.webp',
+      name: "Tarlochan",
+      review: (
+        <>
+          EpiCred did not charge me anything, yet handled the entire loan process. They checked my eligibility and got approval for me. I was honestly surprised at how simple they made it for me. If you are confused about loans, I would say go through them.
+        </>
+      ),
+      country: 'India',
+      flag: '/home/testimonials/country/ind.webp',
+      loanAmount: '15 Lakhs',
+      university: 'O.P. Jindal Global University',
+    },
+    {
+      studentPicUrl: '/home/testimonials/boy.webp',
+      name: 'Florence',
+      review: (
+        <>
+          I recommend EpiCred for their expertise in this field and the way they helped me secure an education loan of 35 lakhs.
+        </>
+      ),
+      country: 'India',
+      flag: '/home/testimonials/country/ind.webp',
+      loanAmount: '35 Lakhs',
+      university: 'Indian Institute of Management (IIM)',
+    },
+
+  ];
+
   return (
     <div>
       <Nav>
@@ -155,6 +226,7 @@ const page = () => {
           <BankLenders />
           <OurServices />
           <CountryCard />
+          <StudentTestimonialsCommon studentsReviewList={studentsReviewList} />
           <ReadyApply />
           {/* <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Domestic Education Loan!" isLoading={isLoading} /> */}
           <div id='form' className='pt-16'>

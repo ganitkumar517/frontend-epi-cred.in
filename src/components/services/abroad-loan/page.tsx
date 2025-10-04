@@ -23,6 +23,7 @@ import FaqPage from './Faq';
 import CustomIcon from '../../../../public/services/forex.png'
 import AbroadEducationServiceForm from '@/components/common/forms/services/AbroadEducationServiceForm';
 import AuthorName from '@/components/common/AuthorName';
+import StudentTestimonialsCommon from '@/components/common/StudentTestimonialsCommon';
 
 interface FormValues {
   name: string;
@@ -192,6 +193,74 @@ const Page = () => {
     imageSrc: CustomIcon,
   };
 
+  const studentsReviewList = [
+    {
+      studentPicUrl: '/home/testimonials/ramandeep.webp',
+      name: 'Ramandeep Kaur',
+      review: (
+        <>
+          EpiCred has really helped me. I needed around 30 lakhs as an education loan. But I did not have any collateral, and I was also confused regarding documents and the process. At that point, I was looking for guidance. Then I came across EpiCred, and they helped me understand things in a simple way about education loans, and also helped me get an education loan that was best for my profile. Thank you.
+        </>
+      ),
+      country: 'England',
+      flag: '/home/testimonials/country/england.webp',
+      loanAmount: '30 Lakhs',
+      university: 'University Of Bedfordshire',
+    },
+    {
+      studentPicUrl: '/home/testimonials/boy.webp',
+      name: 'Saurabh',
+      review: (
+        <>
+          I had very little idea about how education loans worked, but EpiCred made the entire process so simple. They provided free guidance at every step and took care of all the formalities. All I had to do was wait for the disbursement. Highly recommend their services.
+        </>
+      ),
+      country: 'United States',
+      flag: '/home/testimonials/country/usa.svg',
+      loanAmount: '70 Lakhs',
+      university: 'Parsons School Of Design',
+    },
+    {
+      studentPicUrl: '/home/testimonials/girl.webp',
+      name: 'Namita',
+      review: (
+        <>
+          They explained my options clearly and made sure all the paperwork was done correctly. Getting the loan was easier than I expected. I got approved for a huge sum of 50 lakhs.
+        </>
+      ),
+      country: 'Ireland',
+      flag: '/home/testimonials/country/ireland.svg',
+      loanAmount: '50 Lakhs',
+      university: 'Griffith College',
+    },
+    {
+      studentPicUrl: '/home/testimonials/girl.webp',
+      name: "Ankita",
+      review: (
+        <>
+          I didn’t think getting an education loan could be so simple. Going directly through banks seemed like a lot of complex tasks, but EpiCred handled all the steps and kept me updated throughout. I could focus on my admission while they took care of the loan process.
+        </>
+      ),
+      country: 'United Kingdom',
+      flag: '/home/testimonials/country/uk.svg',
+      loanAmount: '50 Lakhs',
+      university: 'Warwick Business School',
+    },
+    {
+      studentPicUrl: '/home/testimonials/boy.webp',
+      name: 'Kanan',
+      review: (
+        <>
+          There are so many terms like moratorium, floating rates, fixed rates, and even collateral. As a student who has never taken an education loan, it was too much for me. That is why I thought, why not get the right guidance? I had already heard of EpiCred, so I decided to try them. It was a really good experience and their loan experts explained everything simply, and I got 50 lakhs, all without collateral.
+        </>
+      ),
+      country: 'New Zealand',
+      flag: '/home/testimonials/country/uk.svg',
+      loanAmount: '50 Lakhs',
+      university: 'University of Otago',
+    },
+
+  ];
 
   return (
     <div>
@@ -259,6 +328,7 @@ const Page = () => {
           <OurServices customCard={customCard} />
           <BankLenders />
           <CountryCard />
+          <StudentTestimonialsCommon studentsReviewList={studentsReviewList} />
           <ReadyApply />
           {/* <Services handleSubmitToggle={(values: FormValues) => handleSubmitToggle(values)} title="Abroad Education Loan!" isLoading={isLoading} /> */}
           <div id="form" className='pt-16 '>

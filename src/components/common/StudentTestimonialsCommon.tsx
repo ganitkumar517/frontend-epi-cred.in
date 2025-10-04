@@ -16,7 +16,7 @@ interface review {
     flag: string
 }
 
-export default function StudentTestimonialsCommon() {
+export default function StudentTestimonialsCommon({ studentsReviewList }: any) {
 
     const responsive = {
         0: { items: 1 },
@@ -25,73 +25,6 @@ export default function StudentTestimonialsCommon() {
     };
 
 
-    const studentsReviewList = [
-        {
-            studentPicUrl: '/home/testimonials/dinesh.webp',
-            name: 'Dinesh',
-            review: (
-                <>
-                    I always dreamed of studying abroad, but financing felt impossible. Without collateral and with an unstable financial situation, every bank I approached turned me away with complex requirements. I was on the verge of giving up when I found <b>EpiCred</b>. Thanks to their support, I’m now studying at <b>Regent College</b>, what once felt like an impossible dream is my reality.
-                </>
-            ),
-            country: 'Canada',
-            flag: '/home/testimonials/country/canada.svg',
-            loanAmount: '30 Lakhs',
-            university: 'Regent College',
-        },
-        {
-            studentPicUrl: '/home/testimonials/amma-zaid.webp',
-            name: 'Amma Zaid',
-            review: (
-                <>
-                    Hey, I’m <b>Amma Zaid</b>. Choosing an education loan wasn’t easy. I spent days researching and feeling lost. <b>EpiCred</b> stood out with their clarity and support, patiently answering all my questions. With their help, I secured <b>70 lakhs</b> and eased my financial burden. Thank you, <b>EpiCred</b>!
-                </>
-            ),
-            country: 'United States',
-            flag: '/home/testimonials/country/usa.svg',
-            loanAmount: '70 Lakhs',
-            university: 'Parsons School Of Design',
-        },
-        {
-            studentPicUrl: '/home/testimonials/annish.webp',
-            name: "Annish D'Souza",
-            review: (
-                <>
-                    Taking an education loan felt overwhelming, but <b>EpiCred</b> made it simple and supportive. They guided me with care, eased my fears, and today I’m studying at my dream university with confidence in my future.
-                </>
-            ),
-            country: 'Ireland',
-            flag: '/home/testimonials/country/ireland.svg',
-            loanAmount: '20 Lakhs',
-            university: 'Griffith College',
-        },
-        {
-            studentPicUrl: '/home/testimonials/amisha.webp',
-            name: 'Amisha Charak',
-            review: (
-                <>
-                    I am <b>Amisha</b>. When I first considered taking an educational loan, I was overwhelmed by the options and worried about making the wrong choice. <b>EpiCred</b> changed my perspective completely. Their personalized approach made me feel valued from the first consultation. This helped me choose the best financial plan for my studies, and I got <b>30 Lakhs</b> as an education loan. I am now studying at the <b>University of Bolton</b>.
-                </>
-            ),
-            country: 'United Kingdom',
-            flag: '/home/testimonials/country/uk.svg',
-            loanAmount: '30 Lakhs',
-            university: 'University Of Bolton',
-        },
-        {
-            studentPicUrl: '/home/testimonials/ramandeep.webp',
-            name: 'Ramandeep Kaur',
-            review: (
-                <>
-                    Choosing <b>EpiCred</b> for my student loan was the best decision. Their friendly experts guided me through confusing options, handled all paperwork, and helped me secure <b>30 lakhs</b>. Now, I’m pursuing my dreams with complete financial security.
-                </>
-            ),
-            country: 'United States',
-            flag: '/home/testimonials/country/usa.svg',
-            loanAmount: '30 Lakhs',
-            university: 'University Of Bedfordshire',
-        },
-    ];
 
 
     const carouselContent = studentsReviewList.map((item: any, index: number) => (

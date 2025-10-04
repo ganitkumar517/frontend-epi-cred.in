@@ -12,6 +12,8 @@ import footerData from './footerContent.json';
 import ClaimFormDialog from '../explore-more/ClaimFormDialog';
 import XIcon from '@mui/icons-material/X';
 import CounsellingDialog from './forms/counselling/CounsellingDialog';
+import AddIcon from '@mui/icons-material/Add';
+import RemoveIcon from '@mui/icons-material/Remove';
 
 const getPath = (item: string): string => `/${item.split(' ').join('-').toLowerCase()}`;
 
@@ -471,20 +473,66 @@ const Footer = () => {
             </a>
           ))}
         </Grid>
+
         <Grid item xs={12} className='  ' sm={6} md={4}>
           <Typography className="font-bold mb-2 !font-sarabun text-[#E654FF]">
             Top Dream Destinations
           </Typography>
-          {footerData.destinations.map((item, index) => (
-            <a
-              key={index}
-              href={item.href}
-              className="cursor-pointer hover:underline text-white !font-sarabun block"
-            >
-              {item.label}
-            </a>
-          ))}
-        </Grid>
+          <div>
+            {(() => {
+              const [openAccordion, setOpenAccordion] = React.useState<number | null>(null);
+
+              return footerData.destinations.map((item, index) => {
+                const checkboxId = `destination-accordion-checkbox-${index}`;
+                const isOpen = openAccordion === index;
+
+                return (
+                  <div key={index}>
+                    <input
+                      type="checkbox"
+                      id={checkboxId}
+                      className="peer hidden"
+                      style={{ display: 'none' }}
+                      checked={isOpen}
+                      onChange={() => setOpenAccordion(isOpen ? null : index)}
+                    />
+                    <label
+                      htmlFor={checkboxId}
+                      className="flex justify-between items-center w-full text-left text-white !font-sarabun cursor-pointer select-none"
+                    >
+                      <div className='flex items-center gap-2'>
+                        <div className='border rounded-full h-4 w-4 flex items-center justify-center p-0.5'>
+                          {isOpen ? <RemoveIcon className='h-3 w-3' /> : <AddIcon className='h-3 w-3' />}
+                        </div>
+                        <span>{item.country}</span>
+                      </div>
+                    </label>
+                    <div
+                      id={`destination-links-${index}`}
+                      className={`pl-4  transition-all duration-300 ${isOpen ? 'max-h-96 pb-2' : 'max-h-0 overflow-hidden'}`}
+                      style={{
+                        transition: 'max-height 0.3s, padding-bottom 0.3s',
+                      }}
+                    >
+                      {item.links.map((link, linkIdx) => (
+                        <a
+                          key={linkIdx}
+                          href={link.href}
+                          className="cursor-pointer hover:underline text-white !font-sarabun block py-1"
+                          style={{
+                            display: 'block',
+                          }}
+                        >
+                          - {link.label}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                );
+              });
+            })()}
+          </div>
+        </Grid >
         {/* <Grid item xs={12} className='  ' sm={6} md={3}>
           <Typography className="font-bold mb-2 !font-sarabun text-[#3A3A3A]">
             Most Popular Courses
@@ -499,7 +547,7 @@ const Footer = () => {
             </a>
           ))}
         </Grid> */}
-      </div>
+      </div >
       <hr className=" bg-[#E654FF] my-12   "></hr>
       <Grid container spacing={4}>
         {footerData.locations.map((location, index) => (

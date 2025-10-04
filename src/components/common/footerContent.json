@@ -76,14 +76,78 @@
     { "label": "Fulbright Scholarship", "href": "/scholarships/fulbright-scholarship" }
   ],
   "destinations": [
-    { "label": "US Student Loans", "href": "/abroad-education-loan/us-student-loans" },
-    { "label": "Student Loan UK", "href": "/abroad-education-loan/student-loan-uk" },
-    { "label": "Student Loan Germany", "href": "/abroad-education-loan/student-loan-germany" },
-    { "label": "Student Loan Australia", "href": "/abroad-education-loan/student-loan-australia" },
-    { "label": "Student Loan France", "href": "/abroad-education-loan/student-loan-france" },
-    { "label": "Education Loan for Ireland", "href": "/abroad-education-loan/education-loan-for-ireland" },
-    { "label": "Student Loan Canada", "href": "/abroad-education-loan/student-loan-canada" },
-    { "label": "Education Loan New Zealand", "href": "/abroad-education-loan/education-loan-new-zealand" }
+    {
+      "country": "USA",
+      "links": [
+        { "label": "US Education Loan", "href": "/abroad-education-loan/us-student-loan" },
+        { "label": "US Scholarships", "href": "/scholarships/usa" },
+        { "label": "Cost of Study in USA", "href": "/cost-of-study-in-usa" },
+        { "label": "Cost of Living in USA", "href": "/cost-of-living-in-usa" }
+      ]
+    },
+    {
+      "country": "UK",
+      "links": [
+        { "label": "UK Education Loan", "href": "/abroad-education-loan/uk-education-loan" },
+        { "label": "UK Scholarships", "href": "/scholarships/uk" },
+        { "label": "Cost of Study in UK", "href": "/cost-of-study-in-uk" },
+        { "label": "Cost of Living in UK", "href": "/cost-of-living-in-uk" }
+      ]
+    },
+    {
+      "country": "Germany",
+      "links": [
+        { "label": "Germany Education Loan", "href": "/abroad-education-loan/germany-education-loan" },
+        { "label": "Germany Scholarships", "href": "/scholarships/germany" },
+        { "label": "Cost of Study in Germany", "href": "/cost-of-study-in-germany" },
+        { "label": "Cost of Living in Germany", "href": "/cost-of-living-in-germany" }
+      ]
+    },
+    {
+      "country": "Australia",
+      "links": [
+        { "label": "Australia Education Loan", "href": "/abroad-education-loan/australia-education-loan" },
+        { "label": "Australia Scholarships", "href": "/scholarships/australia" },
+        { "label": "Cost of Study in Australia", "href": "/cost-of-study-in-australia" },
+        { "label": "Cost of Living in Australia", "href": "/cost-of-living-in-australia" }
+      ]
+    },
+    {
+      "country": "France",
+      "links": [
+        { "label": "France Education Loan", "href": "/abroad-education-loan/france-education-loan" },
+        { "label": "France Scholarships", "href": "/scholarships/france" },
+        { "label": "Cost of Study in France", "href": "/cost-of-study-in-france" },
+        { "label": "Cost of Living in France", "href": "/cost-of-living-in-france" }
+      ]
+    },
+    {
+      "country": "Ireland",
+      "links": [
+        { "label": "Ireland Education Loan", "href": "/abroad-education-loan/ireland-education-loan" },
+        { "label": "Ireland Scholarships", "href": "/scholarships/ireland" },
+        { "label": "Cost of Study in Ireland", "href": "/cost-of-study-in-ireland" },
+        { "label": "Cost of Living in Ireland", "href": "/cost-of-living-in-ireland" }
+      ]
+    },
+    {
+      "country": "Canada",
+      "links": [
+        { "label": "Canada Education Loan", "href": "/abroad-education-loan/canada-education-loan" },
+        { "label": "Canada Scholarships", "href": "/scholarships/canada" },
+        { "label": "Cost of Study in Canada", "href": "/cost-of-study-in-canada" },
+        { "label": "Cost of Living in Canada", "href": "/cost-of-living-in-canada" }
+      ]
+    },
+    {
+      "country": "New Zealand",
+      "links": [
+        { "label": "New Zealand Education Loan", "href": "/abroad-education-loan/new-zealand-education-loan" },
+        { "label": "New Zealand Scholarships", "href": "/scholarships/new-zealand" },
+        { "label": "Cost of Study in New Zealand", "href": "/cost-of-study-in-new-zealand" },
+        { "label": "Cost of Living in New Zealand", "href": "/cost-of-living-in-new-zealand" }
+      ]
+    }
   ],
   "courses": [
     { "label": "Education Loan for Pilot Training", "href": "/education-loan-for-pilot-training" },

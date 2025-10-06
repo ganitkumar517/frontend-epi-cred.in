@@ -502,7 +502,7 @@ const Footer = () => {
                     >
                       <div className='flex items-center gap-2'>
                         <div className='border rounded-full h-4 w-4 flex items-center justify-center p-0.5'>
-                          {isOpen ? <RemoveIcon className='h-3 w-3' /> : <AddIcon className='h-3 w-3' />}
+                          {isOpen ? <RemoveIcon className='!h-3 !w-3' /> : <AddIcon className='!h-3 !w-3' />}
                         </div>
                         <span>{item.country}</span>
                       </div>

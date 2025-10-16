@@ -80,15 +80,15 @@ export default function FaqNew({ topic }: { topic: string }) {
                                     key={index}
                                     disableGutters
                                     elevation={0}
-                                    expanded={!isCollapsed}
-                                    onChange={() => handleToggle(index)}
+                                    expanded={true}
+                                    // removed onChange to always keep open
                                     className="px-4 py-[4px] border border-secondary-50 !bg-[#1D3357] w-full !rounded-3xl"
                                 >
                                     <AccordionSummary
                                         aria-controls={`panel${index}-content`}
                                         id={`panel${index}-header`}
                                         sx={{
-                                            borderBottom: !isCollapsed ? '1px solid #e6e6e6' : 'none',
+                                            borderBottom: '1px solid #e6e6e6',
                                             display: 'flex',
                                             alignItems: 'start',
                                             justifyContent: 'space-between',
@@ -97,19 +97,12 @@ export default function FaqNew({ topic }: { topic: string }) {
                                     >
                                         <Typography
                                             variant="h3"
-                                            className={`${!isCollapsed ? '!font-bold' : 'font-normal'
-                                                } text-white !text-base !font-sarabun pr-5`}
+                                            className="!font-bold text-white !text-base !font-sarabun pr-5"
                                             sx={{ width: '100%', flexShrink: 0 }}
                                         >
                                             {item.question}
                                         </Typography>
-                                        <span className="text-xl font-bold -ml-3">
-                                            {!isCollapsed ? (
-                                                <RemoveIcon className="text-white border border-white rounded-full" />
-                                            ) : (
-                                                <AddIcon className="text-white border border-white rounded-full" />
-                                            )}
-                                        </span>
+                                        {/* Remove expand/collapse icons since always open */}
                                     </AccordionSummary>
                                     <AccordionDetails>
                                         <Typography className="text-white !font-sarabun !text-sm">

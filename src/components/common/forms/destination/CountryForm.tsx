@@ -564,7 +564,7 @@ const CountryForm = ({
                                         </Box>
                                     </ThemeProvider>
                                 </div>
-                                <div className='flex gap-4'>
+                                <div className='flex md:flex-row flex-col gap-4'>
                                     <div className="mb-2 relative w-full">
                                         <label htmlFor="admissionStatus" className="block text-sm font-medium text-[#02347D] mb-1">
                                             Status of Admission

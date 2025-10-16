@@ -64,15 +64,14 @@ export default function FaqSection() {
                                     key={index}
                                     disableGutters
                                     elevation={0}
-                                    expanded={!isCollapsed} // reverse: default open
-                                    onChange={() => handleToggle(index)}
+                                    expanded={true} // Always open
                                     className="px-4 py-[4px] border border-secondary-50 !bg-[#F6EEFF] w-full !rounded-3xl"
                                 >
                                     <AccordionSummary
                                         aria-controls={`panel${index}-content`}
                                         id={`panel${index}-header`}
                                         sx={{
-                                            borderBottom: !isCollapsed ? '1px solid #e6e6e6' : 'none',
+                                            borderBottom: '1px solid #e6e6e6',
                                             display: 'flex',
                                             alignItems: 'start',
                                             justifyContent: 'space-between',
@@ -81,19 +80,11 @@ export default function FaqSection() {
                                     >
                                         <Typography
                                             variant="h3"
-                                            className={`${!isCollapsed ? '!font-bold' : 'font-normal'
-                                                } text-[#5D38DE] !text-base !font-sarabun pr-5`}
+                                            className="!font-bold text-[#5D38DE] !text-base !font-sarabun pr-5"
                                             sx={{ width: '100%', flexShrink: 0 }}
                                         >
                                             {item.question}
                                         </Typography>
-                                        <span className="text-xl font-bold -ml-3">
-                                            {!isCollapsed ? (
-                                                <RemoveIcon className="text-[#5D38DE] border border-[#5D38DE] rounded-full" />
-                                            ) : (
-                                                <AddIcon className="text-[#5D38DE] border border-[#5D38DE] rounded-full" />
-                                            )}
-                                        </span>
                                     </AccordionSummary>
                                     <AccordionDetails>
                                         <Typography className="text-black !font-sarabun !text-sm text-justify">

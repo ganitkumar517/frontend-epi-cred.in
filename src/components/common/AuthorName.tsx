@@ -20,7 +20,7 @@ export default function AuthorName({ authorId = 'Abhishek-Rawat-1' }) {
                         <div className='md:text-sm text-xs'>Written by:</div>
                         <a
                             className='hover:underline text-[#4479CE] md:text-sm text-xs cursor-pointer'
-                            href={`/writer-page/${data?.[0]?.overviewWriter?.slug}`}
+                            href={`/writer-page/${data?.[0]?.slug}`}
                         >
                             {data?.[0]?.name?.split(' ')[0]}
                         </a>

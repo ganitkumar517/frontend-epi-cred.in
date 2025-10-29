@@ -82,7 +82,7 @@ const Introduction = () => {
                     "Employment prospects post-course completion"
                 ].map((text, index) => (
                     <div key={index} className="flex items-start justify-start gap-4">
-                        <SendIcon className="text-[#1F3F77] mt-0.5  w-5 h-5" />
+                        <SendIcon className="text-[#1F3F77] mt-0.5  w-4 h-4" />
                         <p className="md:text-sm text-xs font-medium">{text}</p>
                     </div>
                 ))}
@@ -104,7 +104,7 @@ const Introduction = () => {
                     "Miscellaneous Costs",
                 ].map((text, index) => (
                     <div key={index} className="flex items-center gap-4">
-                        <SendIcon className="text-[#1F3F77] w-5 h-5" />
+                        <SendIcon className="text-[#1F3F77] w-4 h-4 mt-0.5" />
                         <p className="md:text-sm text-xs">{text}</p>
                     </div>
                 ))}
@@ -137,7 +137,7 @@ const Introduction = () => {
                     <div key={index} className="flex flex-col gap-2 p-4 rounded-md" style={{ background: 'linear-gradient(90deg, #EDF4FF 0%, #F7FAFF 100%)', borderLeft: '1.5px solid #07007D' }}>
                         <p className='md:text-base text-sm font-bold'>{course.title}</p>
                         <div className="flex items-center gap-4 font-light">
-                            <SendIcon className="text-[#1F3F77] mt-0.5 w-5 h-5" />
+                            <SendIcon className="text-[#1F3F77] mt-0.5 w-4 h-4" />
                             <p className="md:text-sm text-xs">{course.description}</p>
                         </div>
                     </div>

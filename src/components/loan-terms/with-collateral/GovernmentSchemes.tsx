@@ -14,7 +14,7 @@ const GovernmentSchemes = () => {
                     <p><strong className='text-[#4479CE]'>  CSIS (Central Scheme for Interest Subsidy):</strong> Interest subsidy for EWS students during the moratorium period. </p>,
                 ].map((text, index) => (
                     <div key={index} className="flex items-start justify-start gap-4 ">
-                        <SendIcon className="text-[#1F3F77]  w-5 h-5" />
+                        <SendIcon className="text-[#1F3F77]  mt-0.5 w-4 h-4" />
                         <p className="md:text-sm text-xs">{text}</p>
                     </div>
                 ))}

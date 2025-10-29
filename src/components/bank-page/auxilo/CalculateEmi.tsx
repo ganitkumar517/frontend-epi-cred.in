@@ -47,7 +47,7 @@ const CalculateEmi = () => {
                     "Auxilo also offers students a grace period of 6-12 months after they graduate. During this period students can get settled into their careers.",
                 ].map((text, index) => (
                     <div key={index} className="flex items-start gap-4 font-light">
-                        <SendIcon className="text-[#660038] w-5 h-5" />
+                        <SendIcon className="text-[#660038] w-4 h-4 mt-0.5" />
                         <p className="md:text-sm text-xs">{text}</p>
                     </div>
                 ))}

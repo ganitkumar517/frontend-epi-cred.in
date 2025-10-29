@@ -107,7 +107,7 @@ const Emi = () => {
                         <p className='md:text-base text-sm font-bold'>{course.title}</p>
                         {course.description.map((desc, index) => (
                             <div className="flex items-start gap-4 w-full">
-                                <SendIcon className="text-[#1F3F77] w-5 h-5" />
+                                <SendIcon className="text-[#1F3F77] w-4 h-4 mt-0.5" />
                                 <p className="md:text-sm text-xs">{desc}</p>
                             </div>
                         ))}

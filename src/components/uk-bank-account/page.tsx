@@ -104,7 +104,7 @@ export default function Page() {
                             ].map((item, index) => (
                                 <div key={index} className="flex flex-col md:gap-6 gap-5">
                                     <div className="flex items-start justify-start gap-4">
-                                        <SendIcon className="text-[#1F3F77] mt-0.5 w-5 h-5" />
+                                        <SendIcon className="text-[#1F3F77] mt-1 w-4 h-4" />
                                         <div>
                                             <p className="md:text-base text-sm font-bold ">
                                                 {item.title}
@@ -151,7 +151,7 @@ export default function Page() {
                                 "The bank provides fast and convenient money transfer options to and from India, often with competitive exchange rates",
                             ].map((text, index) => (
                                 <div key={index} className="flex items-start justify-start gap-4">
-                                    <SendIcon className="text-[#1F3F77] mt-0.5 w-5 h-5 " />
+                                    <SendIcon className="text-[#1F3F77] mt-0.5 w-4 h-4" />
                                     <p className="md:text-sm text-xs font-light ">
                                         {text}
                                     </p>
@@ -176,7 +176,7 @@ export default function Page() {
                                 "You must hold a Tier 4 (Student) visa or a Student Route visa that proves your legal right to study in the UK.",
                             ].map((text, index) => (
                                 <div key={index} className="flex items-start justify-start gap-4">
-                                    <SendIcon className="text-[#1F3F77] mt-0.5 w-5 h-5 " />
+                                    <SendIcon className="text-[#1F3F77] mt-0.5 w-4 h-4" />
                                     <p className="md:text-sm text-xs font-light text-[#3A3A3A]">
                                         {text}
                                     </p>
@@ -202,7 +202,7 @@ export default function Page() {
                                 "PAN card & Indian address proof",
                             ].map((text, index) => (
                                 <div key={index} className="flex items-start justify-start gap-4">
-                                    <SendIcon className="text-[#1F3F77] mt-0.5 w-5 h-5 " />
+                                    <SendIcon className="text-[#1F3F77] mt-0.5 w-4 h-4" />
                                     <p className="md:text-sm text-xs font-light ">
                                         {text}
                                     </p>
@@ -228,7 +228,7 @@ export default function Page() {
                                 "You will also get attractive interest rate on linked Savings Account",
                             ].map((text, index) => (
                                 <div key={index} className="flex items-start justify-start gap-4">
-                                    <SendIcon className="text-[#1F3F77] mt-0.5 w-5 h-5" />
+                                    <SendIcon className="text-[#1F3F77] mt-0.5 w-4 h-4" />
                                     <p className="md:text-sm text-xs font-light ">
                                         {text}
                                     </p>

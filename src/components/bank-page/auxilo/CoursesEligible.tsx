@@ -17,7 +17,7 @@ export default function CoursesEligible() {
                         "Includes degree/diploma programs from UGC, AICTE, IMC, or government-approved institutions."
                     ].map((text, index) => (
                         <div key={index} className="flex items-center gap-4 font-light">
-                            <SendIcon className="text-[#660038] w-5 h-5" />
+                            <SendIcon className="text-[#660038] w-4 h-4 mt-0.5" />
                             <p className="md:text-sm text-xs">{text}</p>
                         </div>
                     ))}
@@ -28,7 +28,7 @@ export default function CoursesEligible() {
                         "Covers specialized fields like engineering, management, law, medicine, and aviation."
                     ].map((text, index) => (
                         <div key={index} className="flex items-center gap-4 font-light">
-                            <SendIcon className="text-[#660038] w-5 h-5" />
+                            <SendIcon className="text-[#660038] w-4 h-4 mt-0.5" />
                             <p className="md:text-sm text-xs">{text}</p>
                         </div>
                     ))}
@@ -39,7 +39,7 @@ export default function CoursesEligible() {
                         "Eligible courses from top institutions like IITs, IIMs, and others approved by Auxilo.",
                     ].map((text, index) => (
                         <div key={index} className="flex items-center gap-4 font-light">
-                            <SendIcon className="text-[#660038] w-5 h-5" />
+                            <SendIcon className="text-[#660038] w-4 h-4 mt-0.5" />
                             <p className="md:text-sm text-xs">{text}</p>
                         </div>
                     ))}
@@ -50,7 +50,7 @@ export default function CoursesEligible() {
                         "Covers programs offered by globally recognized universities operating within India.",
                     ].map((text, index) => (
                         <div key={index} className="flex items-center gap-4 font-light">
-                            <SendIcon className="text-[#660038] w-5 h-5" />
+                            <SendIcon className="text-[#660038] w-4 h-4 mt-0.5" />
                             <p className="md:text-sm text-xs">{text}</p>
                         </div>
                     ))}
@@ -61,7 +61,7 @@ export default function CoursesEligible() {
                         "Includes skill-based training, executive education, and other Auxilo-approved programs.",
                     ].map((text, index) => (
                         <div key={index} className="flex items-center gap-4 font-light">
-                            <SendIcon className="text-[#660038] w-5 h-5" />
+                            <SendIcon className="text-[#660038] w-4 h-4 mt-0.5" />
                             <p className="md:text-sm text-xs">{text}</p>
                         </div>
                     ))}

@@ -17,7 +17,7 @@ export default function RepaymentOption() {
                         "A convenient auto-debit facility that ensures timely EMI payments directly from your bank account."
                     ].map((text, index) => (
                         <div key={index} className="flex items-center gap-4 font-light">
-                            <SendIcon className="text-[#660038]  w-5 h-5" />
+                            <SendIcon className="text-[#660038]  w-4 h-4 mt-0.5" />
                             <p className="md:text-sm text-xs">{text}</p>
                         </div>
                     ))}
@@ -28,7 +28,7 @@ export default function RepaymentOption() {
                         "Pre-signed cheques dated for future EMI due dates, used as a repayment method for education loans."
                     ].map((text, index) => (
                         <div key={index} className="flex items-center gap-4 font-light">
-                            <SendIcon className="text-[#660038]  w-5 h-5" />
+                            <SendIcon className="text-[#660038]  w-4 h-4 mt-0.5" />
                             <p className="md:text-sm text-xs">{text}</p>
                         </div>
                     ))}
@@ -39,7 +39,7 @@ export default function RepaymentOption() {
                         "Hassle-free digital payments through net banking or UPI to repay your Auxilo education loan securely and on time.",
                     ].map((text, index) => (
                         <div key={index} className="flex items-center gap-4 font-light">
-                            <SendIcon className="text-[#660038]  w-5 h-5" />
+                            <SendIcon className="text-[#660038]  w-4 h-4 mt-0.5" />
                             <p className="md:text-sm text-xs">{text}</p>
                         </div>
                     ))}

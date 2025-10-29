@@ -25,7 +25,7 @@ const Documentation = () => {
             "Academic records (10th, 12th, graduation, etc.)",
           ].map((text, index) => (
             <div key={index} className="flex items-center gap-4 font-light">
-              <SendIcon className="text-[#660038] w-5 h-5" />
+              <SendIcon className="text-[#660038] mt-0.5 w-4 h-4" />
               <p className="md:text-sm text-xs">{text}</p>
             </div>
           ))}
@@ -39,7 +39,7 @@ const Documentation = () => {
             "Proof of relationship with the applicant ",
           ].map((text, index) => (
             <div key={index} className="flex items-center gap-4 font-light">
-              <SendIcon className="text-[#660038]  w-5 h-5" />
+              <SendIcon className="text-[#660038]  mt-0.5 w-4 h-4" />
               <p className="md:text-sm text-xs">{text}</p>
             </div>
           ))}
@@ -52,7 +52,7 @@ const Documentation = () => {
             "Property ownership papers",
           ].map((text, index) => (
             <div key={index} className="flex items-center gap-4 font-light">
-              <SendIcon className="text-[#660038] w-5 h-5" />
+              <SendIcon className="text-[#660038] mt-0.5 w-4 h-4" />
               <p className="md:text-sm text-xs">{text}</p>
             </div>
           ))}

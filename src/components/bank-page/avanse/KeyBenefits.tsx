@@ -45,7 +45,7 @@ const KeyBenefits = () => {
 
         {loanTypes.map((item, index) => (
           <div key={index} className="flex items-start justify-start gap-4">
-            <SendIcon className="text-[#1F3F77] md:w-5 md:h-5 w-4 h-4 mt-1" />
+            <SendIcon className="text-[#1F3F77]  w-4 h-4 mt-0.5" />
             <div>
               <h3 className="md:text-base  text-sm font-bold text-[#02347D]">{item.title}</h3>
               <p className="md:text-sm text-xs text-[#555] mt-1">{item.description}</p>

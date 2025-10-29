@@ -37,7 +37,7 @@ const EducationLoanManualEMI = () => {
       <div className="border-l-4 border-[#07007D]  p-4 rounded-lg mb-9 mt-6" style={{ background: 'linear-gradient(90deg, #EDF4FF 0%, #F7FAFF 100%)' }}>
         <h3 className="text-base font-semibold mb-2">Step 1: Convert interest rate to monthly</h3>
         <div className='flex gap-1'>
-          <SendIcon className="text-[#660038] w-5 h-5" />
+          <SendIcon className="text-[#660038] mt-0.5 w-4 h-4" />
           <ul className=" pl-5 mb-2 md:text-sm text-xs">
             <li>12% per year →</li>
             <li>12 ÷ 12 = 1% per month</li>
@@ -53,7 +53,7 @@ const EducationLoanManualEMI = () => {
       <div className="border-l-4 border-[#07007D]  p-4 rounded-lg mb-9" style={{ background: 'linear-gradient(90deg, #EDF4FF 0%, #F7FAFF 100%)' }}>
         <h3 className="text-base font-semibold mb-2">Step 2: Convert loan term to months</h3>
         <div className='flex gap-1'>
-          <SendIcon className="text-[#660038] w-5 h-5" />
+          <SendIcon className="text-[#660038] mt-0.5 w-4 h-4" />
           <p className='pl-5 md:text-sm text-xs'>
             10 years × 12 = 120 months <br />
             So, N = 120
@@ -66,7 +66,7 @@ const EducationLoanManualEMI = () => {
       <div className="border-l-4 border-[#07007D]  p-4 rounded-lg mb-9" style={{ background: 'linear-gradient(90deg, #EDF4FF 0%, #F7FAFF 100%)' }}>
         <h3 className="text-base font-semibold mb-2">Step 3: Plug values into formula</h3>
         <div className='flex gap-1'>
-          <SendIcon className="text-[#660038] w-5 h-5" />
+          <SendIcon className="text-[#660038] mt-0.5 w-4 h-4" />
           <div className='pl-5'>
             <p className="mb-2 md:text-sm text-xs ">
               EMI = [10,00,000 × 0.01 × (1 + 0.01)<sup>120</sup>] / [(1 + 0.01)<sup>120</sup> − 1]
@@ -101,7 +101,7 @@ const EducationLoanManualEMI = () => {
           <p><strong className='font-semibold'>Minimum Tenure:</strong> Minimum tenure is typically 10 years </p>,
         ].map((text, index) => (
           <div key={index} className="flex items-center gap-4 font-light">
-            <SendIcon className="text-[#660038] w-5 h-5" />
+            <SendIcon className="text-[#660038] mt-0.5 w-4 h-4" />
             <p className="md:text-sm text-xs">{text}</p>
           </div>
         ))}
@@ -112,7 +112,7 @@ const EducationLoanManualEMI = () => {
           "The moratorium period includes the course duration plus an additional 6 to 12 months. This will help you to focus on your studies without immediate repayment obligations ",
         ].map((text, index) => (
           <div key={index} className="flex items-center gap-4 font-light">
-            <SendIcon className="text-[#660038] w-5 h-5" />
+            <SendIcon className="text-[#660038] mt-0.5 w-4 h-4" />
             <p className="md:text-sm text-xs">{text}</p>
           </div>
         ))}

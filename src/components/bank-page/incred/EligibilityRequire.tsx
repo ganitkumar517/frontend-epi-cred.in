@@ -22,7 +22,7 @@ const EligibleRequire = () => {
             "You should have should have secured admission to a recognized educational institution for undergraduate, postgraduate, or doctoral programs, either in India or abroad",
           ].map((text, index) => (
             <div key={index} className="flex items-center gap-4 font-light">
-              <SendIcon className="text-[#660038] w-5 h-5" />
+              <SendIcon className="text-[#660038] mt-0.5 w-4 h-4" />
               <p className="md:text-sm text-xs">{text}</p>
             </div>
           ))}
@@ -34,7 +34,7 @@ const EligibleRequire = () => {
             "Your co-applicant must have an operational Indian bank account with cheque writing facilities. ",
           ].map((text, index) => (
             <div key={index} className="flex items-center gap-4 font-light">
-              <SendIcon className="text-[#660038] w-5 h-5" />
+              <SendIcon className="text-[#660038] mt-0.5 w-4 h-4" />
               <p className="md:text-sm text-xs">{text}</p>
             </div>
           ))}
@@ -45,7 +45,7 @@ const EligibleRequire = () => {
             "Depending on the loan amount and applicant profile, collateral may be required. InCred offers both secured (with collateral) and unsecured (without collateral) education loans. ",
           ].map((text, index) => (
             <div key={index} className="flex items-center gap-4 font-light">
-              <SendIcon className="text-[#660038] w-5 h-5" />
+              <SendIcon className="text-[#660038] mt-0.5 w-4 h-4" />
               <p className="md:text-sm text-xs">{text}</p>
             </div>
           ))}

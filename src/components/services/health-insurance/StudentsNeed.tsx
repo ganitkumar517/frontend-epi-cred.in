@@ -45,7 +45,7 @@ const StudentsNeed = () => {
 
         {loanTypes.map((item, index) => (
           <div key={index} className="flex items-start gap-4">
-            <SendIcon className="text-[#1F3F77] mt-0.5 w-5 h-5" />
+            <SendIcon className="text-[#1F3F77] mt-0.5 w-4 h-4" />
             <div>
               <p className="md:text-sm text-xs font-medium">{item.title}</p>
               <p className="md:text-sm text-xs  mt-1 font-light">{item.description}</p>

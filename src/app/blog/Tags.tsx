@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { Chip } from '@mui/material';
 import CheckIcon from '@mui/icons-material/Check';
 import { useGetAllTagQuery } from '@/store/api/blogApi';
+import Loading from '../loading';
 
 interface ISelectedChips {
     id: string,
@@ -12,7 +13,6 @@ interface ISelectedChips {
 
 export default function Tags({ selectedChips, setSelectedChips }: { selectedChips: ISelectedChips[], setSelectedChips: any }) {
     const { data: blogTags, isLoading } = useGetAllTagQuery(null);
-
     const colors = [
         '#D7263D', // Red
         '#007F5F', // Green
@@ -37,6 +37,9 @@ export default function Tags({ selectedChips, setSelectedChips }: { selectedChip
             ? blogTags.data.slice(0, 12)
             : blogTags?.data || [];
 
+    if (isLoading) {
+        return <Loading />
+    }
     return (
         <div className='flex justify-center items-center'>
             <div className='w-[1216px]'>
@@ -47,16 +50,13 @@ export default function Tags({ selectedChips, setSelectedChips }: { selectedChip
                     <div className='grid-cols-4 grid gap-2 md:gap-6'>
                         {displayedTags.map((tag: { tag: string, _id: string }, tagIndex: number) => {
                             const color = colors[tagIndex % colors.length];
-                            const isSelected = selectedChips.some((selectedTag) => selectedTag.id === tag._id);
-
+                            const isSelected = selectedChips[0]?.name === tag?.tag;
                             return (
                                 <Chip
                                     key={tagIndex}
                                     label={
-                                        <div className="flex items-center justify-between text-center">
-                                            <span className='w-[220px] overflow-hidden text-ellipsis whitespace-nowrap'>
-                                                {tag.tag}
-                                            </span>
+                                        <div className={`flex items-center justify-between text-center`}>
+                                            <span className='w-[220px] overflow-hidden text-ellipsis whitespace-nowrap '>{tag.tag}</span>
                                             {isSelected && <CheckIcon className="ml-1" />}
                                         </div>
                                     }

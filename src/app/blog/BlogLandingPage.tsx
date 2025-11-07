@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 import Banner from '@/components/common/Banner'
 import NavBreadcrumbs from './NavBreadCrumbs'
@@ -8,6 +8,7 @@ import Topics from './Topics'
 import Tags from './Tags'
 import AllBlogPosts from './AllBlogPosts'
 import WantToWrite from './WantToWrite'
+import { useGetAllBlogQuery } from '@/store/api/blogApi'
 
 interface ISelectedChips {
     id: string,
@@ -23,7 +24,7 @@ export default function BlogHomePage() {
     const tagId = searchParams.get("tag_id");
 
     const isFiltered = filter === "true" && tagId;
-
+    const { data: allBlogs, isLoading: allBlogsLoading } = useGetAllBlogQuery(null);
     const [selectedChips, setSelectedChips] = useState<ISelectedChips[]>([]);
     const [selectedTags, setSelectedTags] = useState<ISelectedChips[]>([]);
 
@@ -64,6 +65,20 @@ export default function BlogHomePage() {
 
         router.push(`/blog?filter=true&tag_id=${cleanTagId}`);
     };
+
+    // Filter blogs by tag if isFiltered
+    const filteredBlogs = useMemo(() => {
+        if (!isFiltered || !allBlogs?.data) return allBlogs;
+        const targetTag = decodeTagId(tagId as string).toLowerCase();
+        // For each blog, must include at least one tag in blog.tag[] matching targetTag (case-insensitive)
+        const filteredData = allBlogs.data.filter((blog: any) =>
+            blog.tag && blog.tag.some((t: string) => t.toLowerCase() === targetTag)
+        );
+        return {
+            ...allBlogs,
+            data: filteredData,
+        };
+    }, [isFiltered, tagId, allBlogs]);
 
     return (
         <div className='flex flex-col lg:gap-20 gap-6'>
@@ -135,6 +150,8 @@ export default function BlogHomePage() {
             <div className='px-4 md:px-16'>
                 <AllBlogPosts
                     selectedChips={isFiltered ? selectedTags : selectedChips}
+                    allBlogs={filteredBlogs}
+                    isLoading={allBlogsLoading}
                     setSelectedChips={
                         isFiltered
                             ? (chips: ISelectedChips[]) => handleTagSelect(chips[0])

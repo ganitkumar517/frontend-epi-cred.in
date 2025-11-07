@@ -47,6 +47,12 @@ interface ShareUrls {
     twitter: string;
 }
 
+interface ISelectedChips {
+    id: string,
+    color: string,
+    name: string
+}
+
 const ViewBlog = () => {
     const { blogId } = useParams()
     const [getBlogById, { isLoading }] = useGetBlogByIdMutation();
@@ -283,6 +289,20 @@ const ViewBlog = () => {
             toast.error(err?.data?.message || 'Something went wrong. Please try again.', { style: { marginTop: "80px" } });
         }
     };
+
+    function encodeTagName(tagName: string) {
+        return tagName.replace(/ /g, '+');
+    }
+
+    const handleTagSelect = (tag: ISelectedChips | undefined) => {
+        if (!tag) {
+            router.push('/blog');
+            return;
+        }
+        const cleanTagId = encodeTagName(tag.name);
+        router.push(`/blog?filter=true&tag_id=${cleanTagId}`);
+    };
+
 
     const articleSchema = blog ? {
         "@context": "https://schema.org",
@@ -620,6 +640,41 @@ const ViewBlog = () => {
                                         />
                                     }
                                     <div className='border-l-4 border-[#4479CE] p-6 mt-12 w-full flex flex-col  gap-4  rounded-xl' style={{ boxShadow: '0px 4px 32px 0px rgba(68, 115, 206, 0.12)' }}>
+                                        <div className='mb-4'>
+                                            <p className='text-xs md:text-sm font-semibold text-justify'>
+                                                {blog?.summary}
+                                            </p>
+                                            <div className="flex flex-wrap gap-2 mt-3">
+                                                {blog?.tag?.map((tag: any, tagIndex: number) => {
+                                                    const colors = [
+                                                        '#91450f', // Deep Orange - High Contrast
+                                                        '#2E7D32', // Dark Green - High Contrast
+                                                        '#0D47A1', // Dark Blue - High Contrast
+                                                        '#6A1B9A', // Dark Purple - High Contrast
+                                                        '#FBC02D', // Yellow - High Contrast
+                                                        '#0288D1', // Cyan - High Contrast
+                                                        '#E65100', // Amber - High Contrast
+                                                        '#33691E', // Olive Green - High Contrast
+                                                    ];
+                                                    const color = colors[tagIndex % colors.length];
+                                                    return (
+                                                        <a href={`/blog?filter=true&tag_id=${encodeTagName(tag.tag)}`} >
+                                                            <span
+                                                                key={tag._id}
+                                                                className="px-3 py-1.5 rounded-full text-xs md:text-sm font-semibold border cursor-pointer"
+                                                                style={{
+                                                                    borderColor: color,
+                                                                    color: color,
+                                                                    backgroundColor: "#fff",
+                                                                }}
+                                                            >
+                                                                {tag.tag}
+                                                            </span>
+                                                        </a>
+                                                    );
+                                                })}
+                                            </div>
+                                        </div>
                                         <div className='flex items-start  gap-4'>
                                             <Image src={blog?.overviewWriter.userProfilePic} alt={blog?.overviewWriter.name} width={40} height={40} className='rounded-full border w-10 h-10  object-contain p-1' />
                                             <div className='flex items-start flex-col gap-1'>

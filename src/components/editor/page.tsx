@@ -851,6 +851,7 @@ export default function Page({ model, onModelChange }: { model: string, onModelC
                     model={model}
                     onModelChange={handleEditorOnChange}
                     config={{
+                        key: "gVG3C-8B2E2A5C4D4mD2A1C1hlC2B1A6C7D5rupD3C10A-16B-13C4E-11G4C-8D3D3B4cA3F-11SLJCKHXOSLMc1YGSGb1ZXHSe1CgHOWe1LE2A15A16A8C9C3E3C5B1C2==",
                         placeholderText: "Start writing...",
                         height: 660,
                         charCounterCount: true,

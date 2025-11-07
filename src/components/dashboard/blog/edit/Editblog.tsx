@@ -11,6 +11,7 @@ import CheckBoxOutlineBlankIcon from "@mui/icons-material/CheckBoxOutlineBlank";
 import CheckBoxIcon from "@mui/icons-material/CheckBox";
 import {
     useEditBlogMutation,
+    useGetAllTagQuery,
     useGetAllTopicQuery,
     useGetBlogByIdForUserMutation,
 } from "@/store/api/blogApi";
@@ -39,6 +40,7 @@ interface FormValues {
     slug: string;
     thumbnail: string;
     topics: Topic[];
+    tags: string[];
     readTime: string;
     blogCode: string;
     metaTitle: string;
@@ -54,6 +56,9 @@ const validationSchema = Yup.object().shape({
     topics: Yup.array()
         .min(1, "At least one topic is required")
         .required("Topics are required"),
+    tags: Yup.array()
+        .min(1, "At least one tag is required")
+        .required("Tags are required"),
     readTime: Yup.string().required("Read Duration is required"),
     blogCode: Yup.string().required("Meta Description is required"),
     metaTitle: Yup.string().required("Meta Title is required"),
@@ -69,6 +74,7 @@ const EditBlog: React.FC = () => {
 
     const [editBlog, { isLoading }] = useEditBlogMutation();
     const { data: topics } = useGetAllTopicQuery(null);
+    const { data: tags } = useGetAllTagQuery(null);
     const [blogContent, setBlogContent] = useState<string>("");
     const [getBlogById, { isLoading: isLoadingBlog }] = useGetBlogByIdForUserMutation();
     const [initialBlogData, setInitialBlogData] = useState<FormValues>({
@@ -77,6 +83,7 @@ const EditBlog: React.FC = () => {
         desc: "",
         thumbnail: "",
         topics: [],
+        tags: [],
         readTime: "",
         blogCode: "",
         metaTitle: "",
@@ -144,6 +151,9 @@ const EditBlog: React.FC = () => {
             values.topics.forEach((topic: any) => {
                 formData.append("blogTopic", topic._id);
             });
+            values.tags.forEach((tag) => {
+                formData.append("blogTag", tag);
+            });
             formData.append("readTime", values.readTime);
 
             console.log(formData, "");
@@ -182,6 +192,7 @@ const EditBlog: React.FC = () => {
                 desc: blog.summary,
                 thumbnail: blog.thumbnail_url,
                 topics: blog.topic.map((t: any) => ({ _id: t._id, topic: t.topic })),
+                tags: blog.tag.map((t: any) => ({ _id: t._id, tag: t.tag })),
                 readTime: blog.readTime,
                 blogCode: blog.metaData,
                 metaTitle: blog.metaTitle,
@@ -415,12 +426,14 @@ const EditBlog: React.FC = () => {
                                             <FormControl fullWidth>
                                                 <Autocomplete
                                                     multiple
-                                                    value={values.topics}
+                                                    value={values.topics || []}
                                                     id="checkboxes-tags-demo"
                                                     options={topics?.data || []}
-                                                    defaultValue={[]}
                                                     disableCloseOnSelect
                                                     getOptionLabel={(option: any) => option?.topic}
+                                                    isOptionEqualToValue={(option: any, value: any) =>
+                                                        option?._id === value?._id
+                                                    }
                                                     onChange={(event: any, value: any) =>
                                                         setFieldValue(
                                                             "topics",
@@ -431,7 +444,6 @@ const EditBlog: React.FC = () => {
                                                         borderRadius: "16px",
                                                     }}
                                                     renderOption={(props, option, { selected }) => {
-                                                        console.log(props, option, selected, 'sel.ectbar')
                                                         return (
                                                             <li {...props} key={option?._id || option?.topic}>
                                                                 <Checkbox
@@ -457,6 +469,61 @@ const EditBlog: React.FC = () => {
                                             {touched.topics && errors.topics && (
                                                 <span className="ml-2 text-sm text-red-500">
                                                     {errors.topics as string}
+                                                </span>
+                                            )}
+                                        </div>
+                                        <div className="rounded-2xl p-8 flex flex-col"
+                                            style={{ boxShadow: "0px 4px 32px 0px #4479CE29" }}
+                                        >
+                                            <label htmlFor="tags" className="text-[#02347D] font-bold mb-3">
+                                                Blog Tags
+                                            </label>
+                                            <FormControl fullWidth>
+                                                <Autocomplete
+                                                    multiple
+                                                    value={values.tags || []}
+                                                    id="checkboxes-tags-demo"
+                                                    options={tags?.data || []}
+                                                    disableCloseOnSelect
+                                                    getOptionLabel={(option: any) => option?.tag}
+                                                    isOptionEqualToValue={(option: any, value: any) =>
+                                                        option?._id === value?._id
+                                                    }
+                                                    onChange={(event: any, value: any) =>
+                                                        setFieldValue(
+                                                            "tags",
+                                                            value.map((v: any) => ({ _id: v?._id, tag: v.tag }))
+                                                        )
+                                                    }
+                                                    sx={{
+                                                        borderRadius: "16px",
+                                                    }}
+                                                    renderOption={(props, option, { selected }) => {
+                                                        return (
+                                                            <li {...props} key={option?._id || option?.tag}>
+                                                                <Checkbox
+                                                                    icon={icon}
+                                                                    checkedIcon={checkedIcon}
+                                                                    style={{ marginRight: 8 }}
+                                                                    checked={selected}
+                                                                />
+                                                                {option?.tag}
+                                                            </li>
+                                                        );
+                                                    }}
+                                                    renderInput={(params) => (
+                                                        <TextField
+                                                            {...params}
+                                                            placeholder="Select tags"
+                                                            error={touched.tags && Boolean(errors.tags)}
+                                                            helperText={touched.tags && errors.tags as string}
+                                                        />
+                                                    )}
+                                                />
+                                            </FormControl>
+                                            {touched.tags && errors.tags && (
+                                                <span className="ml-2 text-sm text-red-500">
+                                                    {errors.tags as string}
                                                 </span>
                                             )}
                                         </div>

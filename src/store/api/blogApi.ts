@@ -50,6 +50,19 @@ export const blogApi = createApi({
                 url: "/blog/get-all-topic",
             }),
         }),
+        getBlogByTag: builder.mutation({
+            query: (body) => ({
+                method: "post",
+                url: "/blog/get-by-tag",
+                body,
+            }),
+        }),
+        getAllTag: builder.query({
+            query: () => ({
+                method: "get",
+                url: "/blog/get-all-tag",
+            }),
+        }),
         editBlog: builder.mutation({
             query: (body) => ({
                 method: "post",
@@ -127,5 +140,7 @@ export const {
     useGetOverviewDataQuery,
     useGetOverviewDataByIdQuery,
     useGetBlogByIdForUserMutation,
-    useGetBlogsByWriterNameQuery
+    useGetBlogsByWriterNameQuery,
+    useGetBlogByTagMutation,
+    useGetAllTagQuery
 } = blogApi;

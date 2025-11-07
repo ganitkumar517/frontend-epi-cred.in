@@ -27,6 +27,7 @@ import RecentBlog from './RecentBlog'
 import { useContactFormMutation } from '@/store/api/homeApi'
 import toast from 'react-hot-toast'
 import Heading from '@/components/home/Heading'
+import BlogTagsSection from './blogTagsSection'
 
 const tools = [
     { name: 'Cost of living abroad', url: '/living-calculator' },
@@ -759,6 +760,7 @@ const ViewBlog = () => {
                                                     ))}
                                             </div>
                                         </div>
+                                        <BlogTagsSection />
                                         <div className="border bg-white rounded-lg">
                                             <div className='p-3 w-full border-b'>
                                                 <span className="font-bold">Our <span className='text-gradient'>Tools</span></span>
@@ -912,6 +914,7 @@ const ViewBlog = () => {
                                             ))}
                                     </div>
                                 </div>
+                                <BlogTagsSection />
                                 <div className="border bg-white rounded-lg mt-3">
                                     <div className='p-3 w-full border-b'>
                                         <span className="font-bold">Our <span className='text-gradient'>Tools</span></span>

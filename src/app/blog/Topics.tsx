@@ -41,7 +41,7 @@ export default function Topics({ selectedChips, setSelectedChips }: { selectedCh
             <div className='w-[1216px]'>
                 <h2 className='font-bold text-3xl py-9'>Topics to Explore</h2>
                 <div>
-                    <div className='grid-cols-4 grid gap-6'>
+                    <div className='grid-cols-4 grid gap-2 md:gap-6'>
                         {studyAbroadTopics?.data?.map((tag: { topic: string, _id: string, }, tagIndex: number) => {
                             const color = colors[tagIndex % colors.length];
                             const isSelected = selectedChips.some((selectedTag) => selectedTag.id === tag._id);

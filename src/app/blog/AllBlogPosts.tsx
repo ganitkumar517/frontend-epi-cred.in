@@ -33,9 +33,7 @@ type blog = {
 }
 
 
-export default function AllBlogPosts({ selectedChips, setSelectedChips, title = "All blog posts" }: { selectedChips: ISelectedChips[], setSelectedChips: any, title: string }) {
-    const { data: fetchedBlog, isLoading } = useGetAllBlogQuery(null);
-    const [allBlogs, setAllBlogs] = useState<blog[]>(fetchedBlog?.data);
+export default function AllBlogPosts({ selectedChips, setSelectedChips, title = "All blog posts", allBlogs, isLoading }: { selectedChips: ISelectedChips[], setSelectedChips: any, title: string, allBlogs: any, isLoading: boolean }) {
     const colors = [
         '#91450f', // Deep Orange - High Contrast
         '#2E7D32', // Dark Green - High Contrast
@@ -53,18 +51,14 @@ export default function AllBlogPosts({ selectedChips, setSelectedChips, title = 
     const filterBlog = () => {
         if (selectedChips.length > 0) {
             const selectedIds = selectedChips.map(topic => topic.id);
-            const filteredBlogs = fetchedBlog?.data.filter((blog: blog) =>
+            const filteredBlogs = allBlogs?.data.filter((blog: blog) =>
                 blog.topic.some((blogTopic: { _id: string }) => selectedIds.includes(blogTopic._id))
             );
-            setAllBlogs(filteredBlogs);
+            return filteredBlogs;
         } else {
-            setAllBlogs(fetchedBlog?.data);
+            return allBlogs?.data;
         }
-    }
-
-    useEffect(() => {
-        filterBlog();
-    }, [selectedChips, fetchedBlog]);
+    };
 
     const handleDelete = (chipToDelete: string) => {
         setSelectedChips((chips: ISelectedChips[]) => chips.filter((chip) => chip.id !== chipToDelete));
@@ -77,7 +71,7 @@ export default function AllBlogPosts({ selectedChips, setSelectedChips, title = 
         setCurrentPage(value);
     };
 
-    const paginatedBlogs = [...(allBlogs || [])]
+    const paginatedBlogs = [...(filterBlog() || [])]
         .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime())
         .slice((currentPage - 1) * blogsPerPage, currentPage * blogsPerPage);
 
@@ -112,7 +106,7 @@ export default function AllBlogPosts({ selectedChips, setSelectedChips, title = 
                             <p className="text-sm font-semibold text-[#667085]">
                                 <a
                                     className="text-[#4479CE] hover:underline"
-                                    href={`/writer-page/${blog.overviewWriter.slug}`}
+                                    href={`/writer-page/${blog.overviewWriter?.slug}`}
                                     onClick={e => { e.stopPropagation(); }}
 
                                 >
@@ -145,7 +139,7 @@ export default function AllBlogPosts({ selectedChips, setSelectedChips, title = 
                         Prev
                     </button>
                     <Pagination
-                        count={Math.ceil(allBlogs?.length / blogsPerPage)}
+                        count={Math.ceil(filterBlog()?.length / blogsPerPage)}
                         page={currentPage}
                         onChange={handleChangePage}
                         color="primary"

@@ -70,10 +70,15 @@ export default function BlogHomePage() {
     const filteredBlogs = useMemo(() => {
         if (!isFiltered || !allBlogs?.data) return allBlogs;
         const targetTag = decodeTagId(tagId as string).toLowerCase();
-        // For each blog, must include at least one tag in blog.tag[] matching targetTag (case-insensitive)
-        const filteredData = allBlogs.data.filter((blog: any) =>
-            blog.tag && blog.tag.some((t: string) => t.toLowerCase() === targetTag)
-        );
+
+        // Filter blogs such that any tag in blog.tag[] matches targetTag
+        const filteredData = allBlogs.data.filter((blog: any) => {
+            if (!Array.isArray(blog.tag)) return false;
+            return blog.tag.some(
+                (t: any) => (t && typeof t.tag === "string" && t.tag.toLowerCase() === targetTag)
+            );
+        });
+
         return {
             ...allBlogs,
             data: filteredData,
@@ -150,6 +155,7 @@ export default function BlogHomePage() {
             <div className='px-4 md:px-16'>
                 <AllBlogPosts
                     selectedChips={isFiltered ? selectedTags : selectedChips}
+                    isFiltered={isFiltered}
                     allBlogs={filteredBlogs}
                     isLoading={allBlogsLoading}
                     setSelectedChips={

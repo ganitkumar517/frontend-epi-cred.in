@@ -33,7 +33,7 @@ type blog = {
 }
 
 
-export default function AllBlogPosts({ selectedChips, setSelectedChips, title = "All blog posts", allBlogs, isLoading }: { selectedChips: ISelectedChips[], setSelectedChips: any, title: string, allBlogs: any, isLoading: boolean }) {
+export default function AllBlogPosts({ selectedChips, setSelectedChips, title = "All blog posts", allBlogs, isLoading, isFiltered }: { selectedChips: ISelectedChips[], setSelectedChips: any, title: string, allBlogs: any, isLoading: boolean, isFiltered: any }) {
     const colors = [
         '#91450f', // Deep Orange - High Contrast
         '#2E7D32', // Dark Green - High Contrast
@@ -51,9 +51,13 @@ export default function AllBlogPosts({ selectedChips, setSelectedChips, title = 
     const filterBlog = () => {
         if (selectedChips.length > 0) {
             const selectedIds = selectedChips.map(topic => topic.id);
-            const filteredBlogs = allBlogs?.data.filter((blog: blog) =>
-                blog.topic.some((blogTopic: { _id: string }) => selectedIds.includes(blogTopic._id))
-            );
+            const filteredBlogs = allBlogs?.data.filter((blog: blog) => {
+                if (!isFiltered) {
+                    return blog.topic.some((blogTopic: { _id: string }) => selectedIds.includes(blogTopic._id))
+                } else {
+                    return blog;
+                }
+            });
             return filteredBlogs;
         } else {
             return allBlogs?.data;

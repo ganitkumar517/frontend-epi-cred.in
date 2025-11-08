@@ -151,8 +151,9 @@ const EditBlog: React.FC = () => {
             values.topics.forEach((topic: any) => {
                 formData.append("blogTopic", topic._id);
             });
-            values.tags.forEach((tag) => {
-                formData.append("blogTag", tag);
+            values.tags.forEach((tag: any) => {
+                console.log(tag, "tag");
+                formData.append("blogTag", tag._id);
             });
             formData.append("readTime", values.readTime);
 
